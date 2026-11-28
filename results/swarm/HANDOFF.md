@@ -6,7 +6,7 @@ processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  P
 are never committed; they are passed to the successor by session message.  The manuscripts are
 in the repository (`manuscripts/`).
 
-Last updated: 28 November 2026, 16:40 UTC (six workers: wave10/verified, wave11 shriek-calculus and verified, wave 12 points-perfectness, perfect-locality, relative-perfect (Fable); local SpacesVerified build being completed by scripts/axiommath/complete_build.sh, log in the scratchpad `vbuild.log`; wave10/verified to become the persistent verifier).
+Last updated: 28 November 2026, 17:55 UTC (wave 10 closed; persistent verifier session_0111iGd9FCbVBJSawK1bbwZN doing wave 11 verified work; wave11/verified asked to stop; shriek-calculus and three wave 12 workers running; local SpacesVerified build being completed).
 
 ## Running in the background
 
