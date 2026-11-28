@@ -25,8 +25,15 @@ perfect").  GL26 reduces to schemes and cites Görtz–Wedhorn, Proposition 22.5
 fpqc descent of pseudo-coherence for algebraic spaces (Stacks 0DL1) and of *relative* Tor
 amplitude (Stacks 0DL2, over `f⁻¹𝒪_Y`), but no descent of (absolute) perfectness, or of absolute
 Tor amplitude, along a faithfully flat morphism of algebraic spaces; it is recorded as open in the
-report of `wave12/gl26-perfect-locality`.  GL26 uses Lemma 3.7 only in its pseudo-coherent reading
-(Lemma 3.8, and §§6, 10).
+report of `wave12/gl26-perfect-locality`.  A route for Noetherian (quasi-compact) `X`: `E` is
+pseudo-coherent by the pseudo-coherent converse, and AxiomMath's Stacks 068V for spaces
+(`isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology`) makes it perfect once
+the derived fibres of `E` at all field-valued points are bounded in one window `[a, b]`; every
+point of `X` lifts to `Y` and the fibres there are those of the perfect `Lf^*E` (Lemma 3.8's
+argument), so what is missing is a uniform window for the derived fibres of a perfect object on a
+quasi-compact space (from `exists_isGE_smallEtaleDerivedTensor_of_isPerfect` and its upper
+analogue through `Ri_*Li^*P ≅ P ⊗^L Ri_*𝒪`, the projection formula of GL26 Lemma 3.3).  GL26 uses
+Lemma 3.7 only in its pseudo-coherent reading (Lemma 3.8, and §§6, 10).
 
 ## Proof
 

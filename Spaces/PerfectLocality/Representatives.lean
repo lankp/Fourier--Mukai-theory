@@ -36,6 +36,18 @@ quasi-coherence of `Lx^*E` hold for every representative (Stacks 08H4 for spaces
   cohomology; GL26 §2.2).
 * **Weaker hypotheses than GL26**: `X` need not be quasi-compact or quasi-separated.
 
+## Not proved here: Lemma 3.9
+
+**Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`: boundedness of `Li^*E` at a closed point
+`p` implies boundedness at every generalization of `p`) is not formalized.  Two routes, each
+missing a bridge in AxiomMath: (a) GL26's, through an étale chart `U`, a lift of the
+specialization (Stacks 03K2, AxiomMath's `exists_specializes_pointsMap_eq_of_isEtale`), the local
+ring `𝒪_{U,u}` and Stacks 068W, 08HG, which needs the space-to-ring comparison of derived fibres
+on a chart at non-closed points of a localization; (b) upper semicontinuity of the Betti numbers
+`β_i` of a pseudo-coherent object (Stacks 0D1Y (2), AxiomMath's
+`upperSemicontinuous_geometricFibreBettiFunction`), which needs `β_i(x) = 0 ⇔ Hⁱ(Lx^*E) = 0`,
+i.e. finite-dimensionality of `Γ(Spec k, Hⁱ(Lx^*E))` for pseudo-coherent `E`, not in AxiomMath.
+
 ## Assumptions
 
 The tagged AxiomMath inputs `PseudoCoherentPullbackInput`, `Tag08JLInput` (this directory),
