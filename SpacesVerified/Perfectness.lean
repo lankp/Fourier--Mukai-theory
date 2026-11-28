@@ -4,6 +4,7 @@ import SpacesVerified.BaseChange
 import SpacesVerified.Conservative
 import SpacesVerified.Discharge
 import SpacesVerified.LP26Inputs
+import SpacesVerified.PerfectFibres
 import SpacesVerified.QuasiPerfect
 import SpacesVerified.Statements
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineDerivedPushforwardQuasicoherentCohomology
@@ -28,10 +29,14 @@ Guisado Villalgordo–Lank (GL26), §3 (`sec:perfectness`).  The five tagged inp
 
 Then, with every input proved (the others from `SpacesVerified/Discharge.lean`, `BaseChange.lean`,
 `Conservative.lean`, `LP26Inputs.lean`, `QuasiPerfect.lean`): **Lemma 3.1**
-(`lem:pushforward_from_point_bounded`), **Lemma 3.3** (`lem:bounded_after_tensor_point`), the proved
+(`lem:23`), **Lemma 3.3** (`lem:34`), the proved
 implications of **Proposition 3.12** (`prop:perfectness`): (1) ⇒ (2) ⇒ (3) ⇒ (4), (1) ⇒ (5) ⇒ (6)
 in GL26's numbering, and (1) ⟺ (4u) (`isPerfect_iff_fibreUniformlyBoundedBelow_unconditional`), and
-Lemma 3.4 for a uniform bound.  The statements are those of `Spaces/Perfectness/` with the inputs
+Lemma 3.4 for a uniform bound.
+
+Then, by Stacks 068W on `X` (`SpacesVerified/PerfectFibres.lean`), Proposition 3.12 **(4) ⇒ (1)**
+as stated (pointwise bounds), hence **(1) ⟺ (4)** and **(3) ⇒ (1)**, and **Lemma 3.4**
+(`lem:45`) as stated.  The statements are those of `Spaces/Perfectness/` with the inputs
 filled in.
 -/
 
@@ -85,7 +90,7 @@ variable {B S hS} {X : AlgebraicSpaces B S hS} {E : D B S hS X}
 
 /-! ### Lemmas 3.1 and 3.3 -/
 
-/-- **Lemma 3.1** (`lem:pushforward_from_point_bounded`), unconditional: for `X` quasi-separated
+/-- **Lemma 3.1** (`lem:23`), unconditional: for `X` quasi-separated
 and a representative `x : Spec k ⟶ X` of a point, `Rx_*` carries `D^b_qc(Spec k)` into
 `D^b_qc(X)` (`Spaces.Perfectness.lemma_3_1` with 08FA, 08D5 (2) and the left t-exactness proved). -/
 theorem lemma_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -94,14 +99,14 @@ theorem lemma_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   Perfectness.lemma_3_1 (tag08FA B S hS) (affinePushforwardLE B S hS) (pushforwardGE B S hS) hZ
     hXqs x hF
 
-/-- **Lemma 3.1** (`lem:pushforward_from_point_bounded`) at `𝒪_{Spec k}`, unconditional. -/
+/-- **Lemma 3.1** (`lem:23`) at `𝒪_{Spec k}`, unconditional. -/
 theorem lemma_3_1_structureSheaf_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X) :
     Dbqc X ((push x.hom).obj (BoxGeneration.unitD x.space)) :=
   Perfectness.lemma_3_1_structureSheaf (tag08FA B S hS) (affinePushforwardLE B S hS)
     (pushforwardGE B S hS) (structureSheafQcoh B S hS) hZ hXqs x
 
-/-- **Lemma 3.3** (`lem:bounded_after_tensor_point`), unconditional: for `E ∈ D_qc(X)` and a
+/-- **Lemma 3.3** (`lem:34`), unconditional: for `E ∈ D_qc(X)` and a
 representative `x : Spec k ⟶ X`, if `E ⊗^L Rx_*𝒪_{Spec k} ∈ D^b_qc(X)` then `Lx^*E ∈ D^b_qc(Spec k)`
 (`Spaces.Perfectness.lemma_3_3` with its inputs proved). -/
 theorem lemma_3_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -171,5 +176,51 @@ theorem lemma_3_4_of_fibreUniformlyBoundedBelow_unconditional
     (h : FibreUniformlyBoundedBelow X E) : HomBounded X E :=
   Perfectness.lemma_3_4_of_fibreUniformlyBoundedBelow (tag068V B S hS) (perfectQcoh B S hS)
     (tag08F5 B S hS) (perfectTensorGE B S hS) (perfectTensorLE B S hS) hXqc hE hpc h
+
+/-! ### Proposition 3.12, (4) ⇒ (1), and Lemma 3.4 as stated -/
+
+/-- **Proposition 3.12, (4) ⇒ (1)** (`prop:perfectness4` ⇒ `prop:perfectness1`), unconditional,
+as stated: on a quasi-compact `X`, a pseudo-coherent `E ∈ D^b_qc(X)` with
+`Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every point is perfect.  The bounds may
+depend on `i`; the proof is Stacks 068W on `X`
+(`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint`,
+`SpacesVerified/PerfectFibres.lean`).  GL26 also assumes `X` quasi-separated; it is not used. -/
+theorem proposition_3_12_4_1_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hE : Dbqc X E) (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : Spaces.Perf X E := by
+  obtain ⟨⟨a, -, ha, -⟩, -⟩ := (dbqc_iff E).1 hE
+  refine isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint X hXqc E hpc a ha
+    fun p => ?_
+  obtain ⟨⟨c, -, hc, -⟩, -⟩ := (dbqc_iff _).1 (h p)
+  exact ⟨c, fun i hi => DerivedCategory.isZero_of_isGE _ c i hi (hX := hc)⟩
+
+/-- **Proposition 3.12, (1) ⟺ (4)** (`prop:perfectness1` ⟺ `prop:perfectness4`), unconditional,
+as stated: for `X` quasi-compact and quasi-separated and `E ∈ D^b_qc(X)` pseudo-coherent, `E` is
+perfect iff `Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every point. -/
+theorem proposition_3_12_1_iff_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+    (hE : Dbqc X E) (hpc : IsPseudoCoherent X E) : Spaces.Perf X E ↔ FibreBounded X E :=
+  ⟨fun hP => proposition_3_12_3_4_unconditional hZ hXqs ((dbqc_iff E).1 hE).2
+      (proposition_3_12_2_3_unconditional hZ hXqs (proposition_3_12_1_2_unconditional hXqc hP)),
+    proposition_3_12_4_1_unconditional hXqc hE hpc⟩
+
+/-- **Proposition 3.12, (3) ⇒ (1)** (`prop:perfectness3` ⇒ `prop:perfectness1`), unconditional,
+as stated: for `X` quasi-compact and quasi-separated and `E ∈ D^b_qc(X)` pseudo-coherent with
+`E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` for every representative `i` of every point, `E` is perfect
+((3) ⇒ (4) by Lemma 3.3, then (4) ⇒ (1)).  This is the step GL26 Lemma 5.7 uses. -/
+theorem proposition_3_12_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+    (hE : Dbqc X E) (hpc : IsPseudoCoherent X E) (h : TensorPointBounded X E) :
+    Spaces.Perf X E :=
+  proposition_3_12_4_1_unconditional hXqc hE hpc
+    (proposition_3_12_3_4_unconditional hZ hXqs ((dbqc_iff E).1 hE).2 h)
+
+/-- **Lemma 3.4** (`lem:45`), unconditional, as stated: on a quasi-compact quasi-separated `X`, a
+pseudo-coherent `E ∈ D^b_qc(X)` with `Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every
+point satisfies `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`.  The proof goes through
+perfectness (Proposition 3.12 (4) ⇒ (1), then (1) ⇒ (5)) instead of GL26's affine-local argument;
+quasi-separatedness is not used. -/
+theorem lemma_3_4_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Dbqc X E)
+    (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : HomBounded X E :=
+  proposition_3_12_1_5_unconditional hXqc (proposition_3_12_4_1_unconditional hXqc hE hpc h)
 
 end RelativeFM.SpacesVerified
