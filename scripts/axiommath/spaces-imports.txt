@@ -105,3 +105,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.AffineArtinian
 StacksFrontier.AlgebraicGeometry.Spaces.Limits.DescendingFiniteTypeLimitImage
 StacksFrontier.AlgebraicGeometry.Spaces.DescendingProperties.Separated
 StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
+# GL26 §4 (wave12/gl26-relative-perfect): "separated ⇒ quasi-separated" in the absolute sense
+# (`isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated`).  Already in the closure of the list
+# above (adds 0 modules).
+StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
