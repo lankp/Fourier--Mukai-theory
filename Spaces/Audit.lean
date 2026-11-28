@@ -13,6 +13,7 @@ import Spaces.InternalHom.NonVacuity
 import Spaces.InternalHom.TensorHomNatural
 import Spaces.QuasiPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
+import Spaces.Perfectness.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -531,3 +532,39 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BoxGeneration.lemma_5_4_nonVacuity
 #print axioms RelativeFM.Spaces.BoxGeneration.lemma_5_4_of_factorization_nonVacuity
 #print axioms RelativeFM.Spaces.BoxGeneration.isZero_of_orthogonal_box_unit_iff_nonVacuity
+-- GL26 §3 (`sec:perfectness`): Lemmas 3.1 (`lem:23`), 3.3 (`lem:34`), Proposition 3.12
+-- (`prop:perfectness`), the implications proved (wave 12, `Spaces/Perfectness/`)
+#print axioms RelativeFM.Spaces.Perfectness.AffinePushforwardLEInput
+#print axioms RelativeFM.Spaces.Perfectness.PushforwardGEInput
+#print axioms RelativeFM.Spaces.Perfectness.Tag068VInput
+#print axioms RelativeFM.Spaces.Perfectness.PerfectTensorGEInput
+#print axioms RelativeFM.Spaces.Perfectness.PerfectTensorLEInput
+#print axioms RelativeFM.Spaces.Perfectness.isAffineHom_representative
+#print axioms RelativeFM.Spaces.Perfectness.dbqc_push_of_isAffineHom
+#print axioms RelativeFM.Spaces.Perfectness.isLE_of_isLE_push
+#print axioms RelativeFM.Spaces.Perfectness.isGE_of_isGE_push
+#print axioms RelativeFM.Spaces.Perfectness.dbqc_of_dbqc_push
+#print axioms RelativeFM.Spaces.Perfectness.lemma_3_1
+#print axioms RelativeFM.Spaces.Perfectness.lemma_3_1_structureSheaf
+#print axioms RelativeFM.Spaces.Perfectness.projectionIso
+#print axioms RelativeFM.Spaces.Perfectness.lemma_3_3
+#print axioms RelativeFM.Spaces.Perfectness.HasFiniteFlatDimension
+#print axioms RelativeFM.Spaces.Perfectness.FibreUniformlyBoundedBelow
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_1_2
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_2_3
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_3_4
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_4_4some
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_4_4closed
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_4some_4someclosed
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_4closed_4someclosed
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_1_5
+#print axioms RelativeFM.Spaces.Perfectness.proposition_3_12_5_6
+#print axioms RelativeFM.Spaces.Perfectness.fibreUniformlyBoundedBelow_of_perf
+#print axioms RelativeFM.Spaces.Perfectness.perf_of_fibreUniformlyBoundedBelow
+#print axioms RelativeFM.Spaces.Perfectness.isPerfect_iff_fibreUniformlyBoundedBelow
+#print axioms RelativeFM.Spaces.Perfectness.baseRepresentative
+#print axioms RelativeFM.Spaces.Perfectness.baseSpace_qcqs
+#print axioms RelativeFM.Spaces.Perfectness.hasFiniteFlatDimension_of_isZero
+#print axioms RelativeFM.Spaces.Perfectness.conditions_of_isZero
+#print axioms RelativeFM.Spaces.Perfectness.lemma_3_1_nonVacuity
+#print axioms RelativeFM.Spaces.Perfectness.lemma_3_3_nonVacuity
