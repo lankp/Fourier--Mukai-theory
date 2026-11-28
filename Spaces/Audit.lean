@@ -534,7 +534,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BoxGeneration.isZero_of_orthogonal_box_unit_iff_nonVacuity
 #print axioms RelativeFM.Spaces.RelPerfect.AffinePushIsLEInput
 #print axioms RelativeFM.Spaces.RelPerfect.Tag08GBFourInput
-#print axioms RelativeFM.Spaces.RelPerfect.AffineYonedaMapInput
+#print axioms RelativeFM.Spaces.RelPerfect.AffineSeparatedInput
 #print axioms RelativeFM.Spaces.RelPerfect.isLE_of_isLE_obj
 #print axioms RelativeFM.Spaces.RelPerfect.isGE_of_isGE_obj
 #print axioms RelativeFM.Spaces.RelPerfect.dbqc_iff

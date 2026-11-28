@@ -17,13 +17,12 @@ the tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CL
 |---|---|---|---|
 | `AffinePushIsLEInput` | 08F7, 073H | `AlgebraicGeometry.Space.isLE_rightDerived_modulePushforward_of_isAffineHom` | `Spaces/QuasicoherentDerivedPushforwardAffine.lean` |
 | `Tag08GBFourInput` | 08GB (4) | `AlgebraicGeometry.Space.isAffineHom_of_isAffineSpace_source_of_isAbsolutelySeparated` | `Spaces/ChowLemma/SelfProdAffine.lean` |
-| `AffineYonedaMapInput` | — (01S8 for the site) | `AlgebraicGeometry.Space.isAffineHom_yoneda_map` | `Spaces/WeaklyAssociatedPushforward.lean` |
+| `AffineSeparatedInput` | 03BS (1) for affine spaces | `AlgebraicGeometry.Space.isAbsolutelySeparated_of_isAffineSpace` | `Spaces/DescendingProperties/Affine.lean` |
 
-(paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`; "—": the
-AxiomMath declaration carries no Stacks tag.)  The first module has
-`StacksFrontier.RingTheory.MilnorPatching.Relative` in its import closure, so it cannot be
-imported into `Spaces`; the second is 566 modules beyond the closure and the third 14.
-`AffineYonedaMapInput` is used only for non-vacuity (`Spaces/RelPerfect/NonVacuity.lean`).
+(paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)  The first
+and the third module have `StacksFrontier.RingTheory.MilnorPatching.Relative` in their import
+closure, so they cannot be imported into `Spaces`; the second is 566 modules beyond the closure.
+`AffineSeparatedInput` is used only for non-vacuity (`Spaces/RelPerfect/NonVacuity.lean`).
 
 The other inputs used by `Spaces/RelPerfect/` are already in the tree: `Tag06UQInput`,
 `Tag08F4Input`, `Tag08F5Input`, `Tag08FAInput` (`Spaces/AxiomMathInputs.lean`);
@@ -96,13 +95,11 @@ def Tag08GBFourInput : Prop :=
     (_hF : IsAffineSpace B S hS F) (_hG : IsAbsolutelySeparated B S hS hZ G),
     IsAffineHom B S hS f
 
-/-- **A morphism of affine objects of the site is an affine morphism of algebraic spaces.**
-AxiomMath: `AlgebraicGeometry.Space.isAffineHom_yoneda_map B S hS f`
-(`Spaces/WeaklyAssociatedPushforward.lean`), verbatim.  Used only for non-vacuity. -/
-def AffineYonedaMapInput : Prop :=
-  ∀ {U V : BigFppfOver B S hS} (f : U ⟶ V)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)],
-    IsAffineHom B S hS (yoneda.map f)
+/-- **An affine algebraic space is separated** (in the absolute sense of Stacks 03BS (1)).
+AxiomMath: `AlgebraicGeometry.Space.isAbsolutelySeparated_of_isAffineSpace B S hS hZ hF`
+(`Spaces/DescendingProperties/Affine.lean`), verbatim.  Used only for non-vacuity. -/
+def AffineSeparatedInput : Prop :=
+  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (_hF : IsAffineSpace B S hS F), IsAbsolutelySeparated B S hS hZ F
 
 end RelativeFM.Spaces.RelPerfect

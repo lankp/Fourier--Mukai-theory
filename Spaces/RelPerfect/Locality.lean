@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.RelPerfect.QuasiAffine
 import Spaces.Kernels.Basic
+import StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
 
 /-!
 # GL26 Propositions 4.5, 4.6, Corollary 4.7 and Theorem 4.8 over algebraic spaces
@@ -559,22 +560,22 @@ include hZ h08F4 h08F5 hex hsupp hempty h073B h08FA h08FAb hF hIN h073B2 haffqs 
   haff in
 /-- **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`) **for `X` separated**,
 unconditionally (AxiomMath inputs only): let `X` be a quasi-compact separated algebraic space
-(separated and quasi-separated in the absolute sense of Stacks 03BS) and `f : Y ⟶ X` a
+(separated in the absolute sense of Stacks 03BS; then `X` is quasi-separated) and `f : Y ⟶ X` a
 quasi-compact morphism of algebraic spaces.  Then `E ∈ D_qc(Y)` is `f`-perfect if and only if
 `Lq^*E` is `g`-perfect for every commutative square `q ≫ f = g ≫ p` with `p : U ⟶ X`, `q : V ⟶ Y`
 étale surjective morphisms from quasi-compact quasi-separated schemes.  A morphism from an affine
 scheme to a separated space is affine (Stacks 08GB (4), `Tag08GBFourInput`).
 
 GL26 states the theorem for `X` quasi-compact quasi-separated; the general case needs Lemmas 2.19
-and 4.4 (`thm_4_8_of_pushReflectsBounded`). -/
+and 4.4 (`thm_4_8_of_lemma_4_4`). -/
 theorem thm_4_8_of_isAbsolutelySeparated (h08GB : Tag08GBFourInput B S hS)
     (hsrc : LP26.QuasiCompactSourceInput B S hS) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
-    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (hXsep : IsAbsolutelySeparated B S hS hZ X.1) (hfqc : IsQuasiCompact B S hS f.hom)
-    {E : D B S hS Y} (hE : Dqc Y E) :
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXsep : IsAbsolutelySeparated B S hS hZ X.1)
+    (hfqc : IsQuasiCompact B S hS f.hom) {E : D B S hS Y} (hE : Dqc Y E) :
     IsRelativelyPerfect f E ↔ EtaleLocallyRelativelyPerfect f E :=
   thm_4_8_of_affine_charts hZ h08F4 h08F5 hex hsupp hempty h073B h08FA h08FAb hF hIN h073B2
-    haffqs h06UQ htr hle haff hsrc f hXqc hXqs hfqc
+    haffqs h06UQ htr hle haff hsrc f hXqc
+    (isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B S hS hZ X.1 hXsep) hfqc
     (fun U' u hU' _ => h08GB hZ u.hom ⟨U', hU', ⟨Iso.refl _⟩⟩ hXsep) hE
 
 end Local

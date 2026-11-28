@@ -21,13 +21,14 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of GL26 §4
   `prop_4_5_of_factorization` hold for `j = p = 𝟙 X`;
 * `T₀` is a quasi-compact quasi-separated scheme of the site (`isQcqsScheme_of_isAffine`), and the
   conditions `FlatLocallyRelativelyPerfect`, `EtaleLocallyRelativelyPerfect` hold for `E = 0`;
-* the hypothesis `haffu` of `thm_4_8_of_affine_charts` (hence `hrefl` of
-  `thm_4_8_of_pushReflectsBounded`) holds: an étale morphism `h_{U'} ⟶ h_{T₀}` of affine objects
-  of the site is affine (`AffineYonedaMapInput`).
+* `X` is separated (`AffineSeparatedInput`), so `thm_4_8_of_isAbsolutelySeparated` applies; in
+  particular the hypothesis `haffu` of `thm_4_8_of_affine_charts` and `hrefl` of
+  `thm_4_8_of_pushReflectsBounded` are satisfiable (every morphism from an affine scheme to `X` is
+  affine, Stacks 08GB (4)).
 
 So Lemmas 4.3, 4.4 (factorized), Propositions 4.5, 4.6, Corollary 4.7 and Theorem 4.8 apply
 (`nonVacuity_section_4`).  Inputs used beyond those of the statements:
-`AffineYonedaMapInput`; an AxiomMath theorem.
+`AffineSeparatedInput`; an AxiomMath theorem.
 -/
 
 noncomputable section
@@ -81,14 +82,14 @@ variable (h06UQ : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (haffqs : Supported.AffineQuasiSeparatedInput B S hS)
-  (haffmap : AffineYonedaMapInput B S hS)
+  (h08GB : Tag08GBFourInput B S hS) (hsep : AffineSeparatedInput B S hS)
 
 include h06UQ h08F4 h08F5 h08FA h08FAb hle htr haff hcounit hF hIN hex hsupp hempty h073B
-  h073B2 hsrc haffqs haffmap in
+  h073B2 hsrc haffqs h08GB hsep in
 /-- **Non-vacuity of GL26 §4 as rendered in `Spaces/RelPerfect/`**: on the affine space
 `X = h_{T₀}` with `f = 𝟙 X` and `E = 0`, every hypothesis of `lemma_4_3`,
 `lemma_4_4_of_factorization`, `prop_4_5_of_factorization`, `prop_4_6`, `cor_4_7` and
-`thm_4_8_of_affine_charts` holds, and their conclusions follow. -/
+`thm_4_8_of_isAbsolutelySeparated` holds, and their conclusions follow. -/
 theorem nonVacuity_section_4 (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     IsQuasiCompactSpace B S hS (yonedaSpace B S hS T₀).1 ∧
@@ -133,12 +134,9 @@ theorem nonVacuity_section_4 (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppf
     prop_4_6 h08F4 h08F5 hex hsupp hempty (𝟙 X) (𝟙 X) (IsPullback.of_hasPullback _ _) hfl
       hsurj hD0 (isRelativelyPerfect_of_isZero _ (isZero_pull_obj _ (isZero_zero _))),
     hflat, ?_⟩
-  -- Theorem 4.8: the étale charts of the affine `X` from affine schemes are affine morphisms
-  refine thm_4_8_of_affine_charts hZ h08F4 h08F5 hex hsupp hempty h073B h08FA h08FAb hF hIN
-    h073B2 haffqs h06UQ htr hle haff hsrc (𝟙 X) hXqc hXqs hqc (fun U' u hU' _ => ?_) hD0
-  have := hU'
-  have := hT₀
-  have := haffmap (yoneda.preimage u.hom)
-  rwa [Functor.map_preimage] at this
+  -- Theorem 4.8: the affine `X` is separated
+  exact thm_4_8_of_isAbsolutelySeparated hZ h08F4 h08F5 hex hsupp hempty h073B h08FA h08FAb hF
+    hIN h073B2 haffqs h06UQ htr hle haff h08GB hsrc (𝟙 X) hXqc
+    (hsep hZ ⟨T₀, hT₀, ⟨Iso.refl _⟩⟩) hqc hD0
 
 end RelativeFM.Spaces.RelPerfect
