@@ -11,6 +11,7 @@ import Spaces.Conservative.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
 import Spaces.InternalHom.TensorHomNatural
+import Spaces.PerfectLocality.NonVacuity
 import Spaces.QuasiPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
@@ -569,3 +570,23 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Perfectness.conditions_of_isZero
 #print axioms RelativeFM.Spaces.Perfectness.lemma_3_1_nonVacuity
 #print axioms RelativeFM.Spaces.Perfectness.lemma_3_3_nonVacuity
+-- GL26 Lemmas 3.5, 3.7, 3.8 (wave 12, `Spaces/PerfectLocality/`)
+#print axioms RelativeFM.Spaces.PerfectLocality.exists_isEtalePresentation
+#print axioms RelativeFM.Spaces.PerfectLocality.perf_of_perf_pull_of_isEtale_of_isSurjective
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_5
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_5_forall
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_7_pseudoCoherent
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_7_perf
+#print axioms RelativeFM.Spaces.PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_7_converse_pseudoCoherent
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_7
+#print axioms RelativeFM.Spaces.PerfectLocality.hom_eq_of_dominates
+#print axioms RelativeFM.Spaces.PerfectLocality.isFlat_domHom
+#print axioms RelativeFM.Spaces.PerfectLocality.isSurjective_domHom
+#print axioms RelativeFM.Spaces.PerfectLocality.isBounded_pull_iff_of_isFlat_of_isSurjective
+#print axioms RelativeFM.Spaces.PerfectLocality.isBounded_pull_iff_of_dominates
+#print axioms RelativeFM.Spaces.PerfectLocality.dbCoh_pull_iff_isBounded
+#print axioms RelativeFM.Spaces.PerfectLocality.lemma_3_8
+#print axioms RelativeFM.Spaces.PerfectLocality.nonVacuity_lemma_3_5
+#print axioms RelativeFM.Spaces.PerfectLocality.nonVacuity_lemma_3_7
+#print axioms RelativeFM.Spaces.PerfectLocality.nonVacuity_lemma_3_8
