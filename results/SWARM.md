@@ -85,10 +85,10 @@ Uses wave 10's conservativity, `RHom` and `f^×`.  Cloud workers, all Opus, high
 | `wave11/gl26-shriek-calculus` (`session_0111iGd9ceBjn6Kwy76sLfgW`, launched 12:40 UTC) | Lemmas 2.21 (`lem:neeman186`), 2.23 (`lem:neeman188`), 2.24 (`lem:neeman189`), in `SpacesVerified` with the full build (their AxiomMath inputs lie outside the `Spaces` closure) | `SpacesVerified/Duality/` |
 | `wave11/verified` (persistent verifier `session_0111iGd9FCbVBJSawK1bbwZN`, 18:06–18:41 UTC on the shared build; merged `9b6b719`: wave 11 inputs discharged; Lemmas 2.16 (2), 5.4 as stated, 2.25, 2.26, 5.9, 5.3 (1)–(2) unconditional; 193 pins) | the `SpacesVerified` forms of wave 11; Lemma 2.16 (2); Lemma 5.4 in general (after `wave10/verified`) | `SpacesVerified/` |
 
-## Wave 12: GL26 §§3–4 over algebraic spaces (tasks merged `ad4e835` and archived; verified work with the persistent verifier)
+## Wave 12: GL26 §§3–4 over algebraic spaces (closed 28 Nov: tasks and `wave12/verified` merged; briefs in `results/swarm/archive/wave12/`)
 
 Launched after wave 11's tasks are merged (or recorded) and archived, as cloud workers, all Opus,
-high, at most four at a time; briefs in `results/swarm/wave12/` (preamble `00-preamble.md`):
+high, at most four at a time; briefs now in `results/swarm/archive/wave12/`:
 
 | task | results | files |
 |---|---|---|
@@ -96,7 +96,7 @@ high, at most four at a time; briefs in `results/swarm/wave12/` (preamble `00-pr
 | `wave12/gl26-perfect-locality` (`session_0111iGd7NNPTQcLVDBaw2FNn`, Opus; merged, archived: 3.5, 3.8, 3.7 but the perfect converse; 3.9 open) | Lemmas 3.5 (`lem:perf_pullback_characterize`), 3.7, 3.8, 3.9 | `Spaces/PerfectLocality/` |
 | `wave12/gl26-relative-perfect` (`session_0111iGd7wH4JdDWVy5VvZLcx`, **Fable trial**; merged, archived: 4.3, 4.6, 4.7, 4.8 ⇐ and separated case; 4.4, 4.5 for a factorization. Trial: the most complete and careful report of the wave, about twice the cost of an Opus task ($33 vs $15)) | Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8 (`thm:relative_perf_iff_smooth_locally`) | `Spaces/RelPerfect/` |
 
-`wave12/verified` (persistent verifier): `results/swarm/wave12/verified.md`.
+`wave12/verified` (persistent verifier; merged 28 Nov): discharged all wave 12 inputs; Stacks 068W on spaces; Proposition 3.12 (4)⇒(1), (3)⇒(1); Lemmas 3.4 and 3.7 as stated; Lemma 4.4, Proposition 4.5, Theorem 4.8 as stated.  Lemma 3.6 (= 3.12 (6)⇒(1)) and Lemma 2.19 in general left open.
 
 ## Wave 13: GL26 Lemma 5.7 and §6 over algebraic spaces (launched 20:55 UTC 28 Nov)
 
@@ -110,6 +110,8 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 | `wave13/gl26-appendix-a` (`session_0111iGd7cYvTtXgqYgLbqgiT`, Opus, added 21:47) | Lemmas A.1, A.2, A.3, A.7, A.8 | `Spaces/AppendixA/` |
 | `wave13/gl26-prelim-points` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, added 21:47) | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
 | `wave13/gl26-mates-geometry` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, added 21:47) | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
+
+`wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
 Then: Theorem 1.3 (from Propositions 6.2 and 6.8), §§9–10, §12, §11.
 
