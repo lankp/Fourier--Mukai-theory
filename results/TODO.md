@@ -17,7 +17,7 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | # | label | status | where / note |
 |---|---|---|---|
 | Prop 3.12 | `prop:perfectness` | C ((1)–(4) and the (4)-variants equivalent, (1)⇒(5)⇒(6) proved; (5)⇒(1), (6)⇒(1) open) | **Over algebraic spaces, unconditional**: `Spaces/Perfectness/Proposition.lean` (wave 12) and `SpacesVerified/Perfectness.lean` (wave12/verified): (4)⇒(1) `prop |
-| Lem 5.3 | `lem:quasi-perfect_bounded` | C (claims (1), (2) proved, unconditional; claim (3) open) | **Over algebraic spaces**: `Spaces/QuasiPerfect/Bounded.lean` `lemma_5_3_tensor` (1), `lemma_5_3_bounded` (2; every bounded `P`), unconditional in `SpacesVerifi |
+| Lem 5.3 | `lem:quasi-perfect_bounded` | C (claims (1)–(3) proved, unconditional; non-vacuity of (3)'s coherence hypothesis not yet shown) | **Over algebraic spaces, unconditional**: `Spaces/QuasiPerfect/Bounded.lean` `lemma_5_3_tensor` (1), `lemma_5_3_bounded` (2; every bounded `P`), `SpacesVerified |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Rmk 2.7 | `rem:rel_perfect_is_free` | H | `TransformPreservationForcesRelativePerfect` |
 | Lem 9.1 | `lem:base_change_relative_formula` | H | field of `DerivedMorphismData` |
