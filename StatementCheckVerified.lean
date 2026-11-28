@@ -47,6 +47,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.tag08IN
 #check @RelativeFM.SpacesVerified.lemma_6_11_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_1_of_flatBaseChange
+#check @RelativeFM.SpacesVerified.flatBaseChangePulled
+#check @RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
+#check @RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#check @RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
 #check @RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
 #check @RelativeFM.SpacesVerified.tag0GFI
@@ -285,6 +289,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.tag08IN
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_of_flatBaseChange
+#print axioms RelativeFM.SpacesVerified.flatBaseChangePulled
+#print axioms RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
+#print axioms RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
 #print axioms RelativeFM.SpacesVerified.tag0GFI

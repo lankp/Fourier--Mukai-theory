@@ -2,8 +2,13 @@
 import Spaces
 import SpacesVerified.Discharge
 import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionAgree
+import StacksFrontier.AlgebraicGeometry.Spaces.IdentityMorphismProperties
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.CohomologyBaseChangeIso
+import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ProperFlatSingleDegreeRankLocus
+import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedTorIndependentBaseChange
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleProjectionFormulaIso
+import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceComp
+import StacksFrontier.AlgebraicGeometry.Stacks.QuasiSeparatedDiagonal
 
 /-!
 # Discharge of the tagged inputs for base change; GL26 Lemmas 6.11 and 10.1 over spaces
@@ -22,12 +27,13 @@ Consequences, with the inputs of `Spaces/AxiomMathInputs.lean` proved in
 
 * **GL26 Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) over algebraic spaces,
   unconditional: `lemma_6_11_unconditional` (`Spaces.BaseChange.lemma_6_11_of_isFlat`).
-* **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) over algebraic spaces:
-  `lemma_10_1_of_flatBaseChange` (`Spaces.BaseChange.lemma_10_1_of`), with the tagged inputs
-  (08IN, 08F4) proved.  **Not unconditional**: it keeps the hypothesis `h`, flat base change on
-  `D_qc` for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat *pulled* morphism), which is
-  an open item of `Spaces/BaseChange/Cube.lean` (module docstring there: AxiomMath states it
-  through `TorIndependent`, outside the `Spaces` import list), not a tagged input.
+* **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) over algebraic spaces,
+  unconditional: `lemma_10_1_unconditional`.  The flat base change it needs for the face
+  `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat *pulled* morphism `f'₂`, the hypothesis `h` of
+  `lemma_10_1_of_flatBaseChange`) is `flatBaseChangeLeftQc_of_isFlat`, from AxiomMath's
+  `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` (08IR) and the Tor-independence of a
+  square with a flat side (`torIndependent_of_isFlat_left`, `TorIndependent.symm`), which are
+  outside the `Spaces` import list (`flatBaseChangePulled`).
 
 The differences from the paper are those recorded in `Spaces/BaseChange/Cube.lean`
 (objectwise on `D_qc`; flatness and quasi-compactness of the individual morphisms the proofs use
@@ -65,7 +71,36 @@ theorem flatBaseChange : FlatBaseChangeInput B S hS := fun sq hfqc hfqs hfl E hE
 theorem tag08IN : Tag08INInput B S hS := fun f hfqc hfqs E hE K hK =>
   isIso_smallEtaleProjectionFormulaMap B S hS f hfqc hfqs E hE K hK
 
+/-- **Stacks 08IR, flat base change with the pulled morphism flat**, proved: for a cartesian
+square `g' ≫ f = f' ≫ g` with `f` quasi-compact and quasi-separated and `g` flat, the base change
+map `Lg^* Rf_* E ⟶ Rf'_* Lg'^* E` is invertible for `E ∈ D_qc(X)`.  The statement is that of
+`FlatBaseChangeInput` with the flatness moved from `f` to `g`.  AxiomMath:
+`isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` (08IR), with the square Tor-independent
+by `torIndependent_of_isFlat_left` (for `g`) and `TorIndependent.symm`. -/
+theorem flatBaseChangePulled {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y}
+    {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
+    (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
+    (hgfl : IsFlat B S hS g.hom) (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E) :
+    IsIso (Stacks.CategoryTheory.BaseChange.map (Spaces.pullPushAdj f) (Spaces.pullPushAdj f')
+      (moduleCompIso f' g) (moduleCompIso g' f ≪≫ eqToIso (congrArg (fun f ↦ Spaces.pull f) sq.w))
+      E) :=
+  isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent B S hS (sq := sq) (hfqc := hfqc)
+    (hfqs := hfqs) (hTor := (torIndependent_of_isFlat_left g f hgfl).symm) (E := E) (hE := hE)
+
 variable {B S hS}
+
+/-- **Flat base change on `D_qc` for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T`**, proved: if
+`f'₂ : Y₁₂ ⟶ Y₁` is flat and `t₁ : Y₁T ⟶ Y₁` is quasi-compact and quasi-separated, then
+`θ₁ : L(f'₂)^* R(t₁)_* E ⟶ R t'_* L(g'₂)^* E` is invertible for every `E ∈ D_qc(Y₁T)`
+(`flatBaseChangePulled` with `theta_app_eq_baseChangeMap`).  This is the hypothesis `h` of
+`lemma_10_1_of_flatBaseChange`. -/
+theorem flatBaseChangeLeftQc_of_isFlat (C : FMCube (AlgebraicSpaces B S hS))
+    (hfl : IsFlat B S hS C.f'₂.hom) (hqc : IsQuasiCompact B S hS C.t₁.hom)
+    (hqs : IsQuasiSeparated B S hS C.t₁.hom) :
+    ∀ E : Spaces.D B S hS C.Y₁T, Spaces.Dqc C.Y₁T E →
+      IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E) := fun E hE =>
+  (congrArg IsIso (theta_app_eq_baseChangeMap (compIsoAgree B S hS) C.sq₁ C.isPullback₁.flip.w
+    E)).mpr (flatBaseChangePulled B S hS C.isPullback₁.flip hqc hqs hfl E hE)
 
 /-- **GL26 Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces,
 unconditional: in a cube of algebraic spaces (Setup 2.20, `FMCube`) with
@@ -97,6 +132,24 @@ theorem lemma_10_1_of_flatBaseChange (C : FMCube (AlgebraicSpaces B S hS))
       IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
   lemma_10_1_of C h (tag08IN B S hS) (tag08F4 B S hS) hqc hqs hK
 
+/-- **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces,
+unconditional: in a cube of algebraic spaces (Setup 2.20, `FMCube`) with `f'₂ : Y₁ ×_S Y₂ ⟶ Y₁`
+flat, `t₁ : Y₁ ×_S T ⟶ Y₁` and `t' : Y₁ ×_S Y₂ ×_S T ⟶ Y₁ ×_S Y₂` quasi-compact and
+quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
+`β^K : Φ_K ∘ R(t₁)_* ⟶ R(t₂)_* ∘ Φ_{L(t')^*K}` is invertible at every object of `D_qc(Y₁ ×_S T)`.
+`lemma_10_1_of_flatBaseChange` with its hypothesis proved (`flatBaseChangeLeftQc_of_isFlat`).
+As for Lemma 6.11, the properties of the individual morphisms the proof uses (flatness of `f'₂`,
+quasi-compactness and quasi-separatedness of `t₁`, `t'`) replace Setup 2.20's hypotheses
+(`Spaces/BaseChange/Cube.lean`, "Deviations from GL26"). -/
+theorem lemma_10_1_unconditional (C : FMCube (AlgebraicSpaces B S hS))
+    (hfl : IsFlat B S hS C.f'₂.hom) (ht₁qc : IsQuasiCompact B S hS C.t₁.hom)
+    (ht₁qs : IsQuasiSeparated B S hS C.t₁.hom) (hqc : IsQuasiCompact B S hS C.t'.hom)
+    (hqs : IsQuasiSeparated B S hS C.t'.hom) {K : Spaces.D B S hS C.Y₁₂}
+    (hK : Spaces.Dqc C.Y₁₂ K) :
+    ∀ E : Spaces.D B S hS C.Y₁T, Spaces.Dqc C.Y₁T E →
+      IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
+  lemma_10_1_of_flatBaseChange C (flatBaseChangeLeftQc_of_isFlat C hfl ht₁qc ht₁qs) hqc hqs hK
+
 /-- Non-vacuity of Lemma 6.11, unconditional: the identity cube on any algebraic space, at a zero
 kernel (`Spaces.BaseChange.lemma_6_11_id` with 08F4, 08F5 proved). -/
 theorem lemma_6_11_id_unconditional (X : AlgebraicSpaces B S hS) :
@@ -111,6 +164,20 @@ theorem lemma_10_1_id_unconditional (X : AlgebraicSpaces B S hS) :
       (tensorPullPushData B S hS) (zeroObj X)).app E) :=
   lemma_10_1_id X (tag08F4 B S hS)
 
+/-- **Non-vacuity of `lemma_10_1_unconditional`**: the identity cube on any algebraic space, with a
+zero kernel, satisfies all its hypotheses (identities are flat, quasi-compact and
+quasi-separated: AxiomMath's `isFlat_id`, `isQuasiCompact_of_isIso`, `isQuasiSeparated_of_mono`). -/
+theorem nonVacuity_lemma_10_1_unconditional (X : AlgebraicSpaces B S hS) :
+    IsFlat B S hS (constFMCube (AlgebraicSpaces B S hS) X).f'₂.hom ∧
+      IsQuasiCompact B S hS (constFMCube (AlgebraicSpaces B S hS) X).t₁.hom ∧
+      IsQuasiSeparated B S hS (constFMCube (AlgebraicSpaces B S hS) X).t₁.hom ∧
+      IsQuasiCompact B S hS (constFMCube (AlgebraicSpaces B S hS) X).t'.hom ∧
+      IsQuasiSeparated B S hS (constFMCube (AlgebraicSpaces B S hS) X).t'.hom ∧
+      Spaces.Dqc X (zeroObj X) :=
+  ⟨isFlat_id B S hS X.2, isQuasiCompact_of_isIso B S hS (𝟙 X.1),
+    isQuasiSeparated_of_mono B S hS (𝟙 X.1) inferInstance, isQuasiCompact_of_isIso B S hS (𝟙 X.1),
+    isQuasiSeparated_of_mono B S hS (𝟙 X.1) inferInstance, Spaces.Dqc_of_isZero (isZero_zeroObj X)⟩
+
 end RelativeFM.SpacesVerified
 
 #print axioms RelativeFM.SpacesVerified.compIsoAgree
@@ -118,5 +185,9 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.tag08IN
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_of_flatBaseChange
+#print axioms RelativeFM.SpacesVerified.flatBaseChangePulled
+#print axioms RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
+#print axioms RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
