@@ -4,6 +4,7 @@ import SpacesVerified.BaseChange
 import SpacesVerified.Discharge
 import SpacesVerified.Duality
 import SpacesVerified.InternalHom
+import SpacesVerified.InternalHomCoherence
 import SpacesVerified.LP26Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.AffineGenerator
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.DerivedTensorPowersPerfect
@@ -35,6 +36,10 @@ Then, with every input proved (the other inputs from `SpacesVerified/Discharge.l
 * **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (1): `lemma_5_3_tensor_unconditional`;
   claim (2): `lemma_5_3_bounded_unconditional` (and `lemma_5_3_bounded_of_bounded_unconditional`
   for any bounded `P ∈ D_qc(X)` in place of `𝒪_X`).
+* **Lemma 5.3**, claim (3): `lemma_5_3_pseudoCoherent_unconditional` (for `Y` Noetherian and
+  `f^× 𝒪_X` with coherent cohomology, `ℝ𝓗om(E, f^× 𝒪_X)` is pseudo-coherent) and
+  `lemma_5_3_dbCoh_unconditional` (hence in `D^b_coh(Y)`), through Stacks 0D0S for `ℝ𝓗om`
+  (`SpacesVerified/InternalHomCoherence.lean`).
 
 The statements are those of `Spaces/QuasiPerfect/` with the inputs filled in.
 -/
@@ -144,5 +149,46 @@ theorem lemma_5_3_bounded_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (tag0A8A B S hS) (tag08FABound B S hS) (qcohTruncLE B S hS) (perfectQcoh B S hS)
     (tag09M8 B S hS) (tag09MB B S hS) (perfectBoundedAbove B S hS) (tag0GFH B S hS)
     (tag0GFIQuasiPerfect B S hS) (structureSheafQcoh B S hS) f hf hXqc hE hpc
+
+/-- **Lemma 5.3** (`lem:quasi-perfect_bounded`), third claim, unconditional: let `f : Y ⟶ X` be
+a morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X` quasi-compact)
+and `E` an `f`-quasi-perfect pseudo-coherent object.  If `f^× 𝒪_X` has coherent cohomology and `Y`
+is Noetherian, then `ℝ𝓗om(E, f^× 𝒪_X)` is pseudo-coherent.
+
+Proof: `f^× 𝒪_X` is bounded below (Stacks 0E56, `QuasiPerfect.upperTimes_isGE`) and
+`ℝ𝓗om(E, f^× 𝒪_X)` is bounded (claim (2)); Stacks 0D0S for `ℝ𝓗om` and Stacks 08IK
+(`isPseudoCoherent_smallEtaleDerivedSheafHom`, `SpacesVerified/InternalHomCoherence.lean`) then
+give pseudo-coherence. -/
+theorem lemma_5_3_pseudoCoherent_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
+    (hpc : IsPseudoCoherent Y E) (hY : Statements.IsNoetherianSpace hZ Y)
+    (hω : DerivedCategoryB.derivedCategoryB (coh Y)
+      ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj
+        (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X)).obj) :
+    IsPseudoCoherent Y (sheafHomObj E ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj
+      (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X)).obj) := by
+  obtain ⟨N, hN⟩ := QuasiPerfect.upperTimes_isGE (tag08FA B S hS) (tag0E55 B S hS)
+    (tag08FABound B S hS) (qcohTruncLE B S hS) f hf hXqc
+  have hge := hN (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X) 0
+    (DerivedCategory.instIsGEObjSingleFunctor _ _)
+  obtain ⟨⟨-, hba⟩, -⟩ := lemma_5_3_bounded_unconditional f hf hXqc hE hpc
+  exact isPseudoCoherent_smallEtaleDerivedSheafHom hZ Y hY E _ hpc (0 - N) hge
+    (fun i => (hω i).2) hba
+
+/-- **Lemma 5.3** (`lem:quasi-perfect_bounded`), third claim with its parenthetical, unconditional:
+under the hypotheses of `lemma_5_3_pseudoCoherent_unconditional`,
+`ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_coh(Y)` (claims (2) and (3)). -/
+theorem lemma_5_3_dbCoh_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
+    (hpc : IsPseudoCoherent Y E) (hY : Statements.IsNoetherianSpace hZ Y)
+    (hω : DerivedCategoryB.derivedCategoryB (coh Y)
+      ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj
+        (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X)).obj) :
+    DbCoh Y (sheafHomObj E ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj
+      (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X)).obj) :=
+  ⟨lemma_5_3_bounded_unconditional f hf hXqc hE hpc,
+    lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω⟩
 
 end RelativeFM.SpacesVerified
