@@ -25,8 +25,9 @@ are proved here by the AxiomMath/Stacks declarations they name (commit `f56a316`
 
 Then, with every input proved:
 
-* Remark 4.2 (1), **Lemma 4.3** (`lem:relative_perfect_bounded`), **Proposition 4.6**
-  (`prop:relative_perfect_flat_descent`), **Corollary 4.7**, and Theorem 4.8 for `X` separated;
+* Remark 4.2 (1), **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`),
+  **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`), **Corollary 4.7**
+  (`cor:smooth_locally_f_perfect_implies_f_perfect`), and Theorem 4.8 for `X` separated;
 * **Lemma 4.4** (`lem:quasi_affine_reflects_boundedness`) **as stated** (`lemma_4_4_unconditional :
   Lemma44Statement`): for `f` quasi-affine and qcqs, the canonical factorization
   `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` (Stacks 081X), whose first map is a quasi-compact open
@@ -88,8 +89,9 @@ theorem remark_4_2_1_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) 
     (hE : Spaces.IsRelativelyPerfect f E) : Dbqc Y E :=
   RelPerfect.remark_4_2_1 (structureSheafQcoh B S hS) f hE
 
-/-- **Lemma 4.3** (`lem:relative_perfect_bounded`), unconditional: for `f` quasi-compact and
-quasi-separated and `X` quasi-compact, `Rf_*` carries `D^b_qc(Y)` into `D^b_qc(X)`. -/
+/-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), unconditional: for `f`
+quasi-compact and quasi-separated and `X` quasi-compact, `Rf_*` carries `D^b_qc(Y)` into
+`D^b_qc(X)`. -/
 theorem lemma_4_3_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : Dbqc Y E) :
@@ -149,8 +151,9 @@ theorem prop_4_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (tag073BTwo B S hS) (lemma_4_4_unconditional hZ) (quasiCompactSource B S hS) f s sq hYqc
     hYqs hXqc hXqs hUqc hUqs hsfl hsqa hE
 
-/-- **Proposition 4.6** (`prop:relative_perfect_flat_descent`), unconditional: for `s : U ⟶ X`
-flat and surjective and the fibred square, if `L(s')^*E` is `f'`-perfect then `E` is `f`-perfect. -/
+/-- **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`), unconditional: for `s : U
+⟶ X` flat and surjective and the fibred square, if `L(s')^*E` is `f'`-perfect then `E` is
+`f`-perfect. -/
 theorem prop_4_6_unconditional {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) (s : U ⟶ X)
     {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s) (hsfl : IsFlatHom s)
     (hssurj : IsSurjective B S hS s.hom) {E : D B S hS Y} (hE : Spaces.Dqc Y E)
@@ -158,7 +161,8 @@ theorem prop_4_6_unconditional {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) 
   RelPerfect.prop_4_6 (tag08F4 B S hS) (tag08F5 B S hS) (flatPullbackExact B S hS)
     (flatPullbackSupport B S hS) (supportEmpty B S hS) f s sq hsfl hssurj hE h
 
-/-- **Corollary 4.7**, unconditional (`Spaces.RelPerfect.cor_4_7` with its inputs proved). -/
+/-- **Corollary 4.7** (`cor:smooth_locally_f_perfect_implies_f_perfect`), unconditional
+(`Spaces.RelPerfect.cor_4_7` with its inputs proved). -/
 theorem cor_4_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)

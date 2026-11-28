@@ -236,6 +236,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_3_5_forall_unconditional
 #check @RelativeFM.SpacesVerified.lemma_3_7_unconditional
 #check @RelativeFM.SpacesVerified.lemma_3_8_unconditional
+#check @RelativeFM.SpacesVerified.lemma_3_7_perf_converse_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_3_5_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_3_7_unconditional
 #check @RelativeFM.SpacesVerified.affinePushIsLE
@@ -473,6 +474,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_3_5_forall_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_3_7_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_3_8_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_3_7_perf_converse_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_3_5_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_3_7_unconditional
 #print axioms RelativeFM.SpacesVerified.affinePushIsLE

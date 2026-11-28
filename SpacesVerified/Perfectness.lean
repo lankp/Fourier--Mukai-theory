@@ -29,7 +29,7 @@ Guisado Villalgordo–Lank (GL26), §3 (`sec:perfectness`).  The five tagged inp
 
 Then, with every input proved (the others from `SpacesVerified/Discharge.lean`, `BaseChange.lean`,
 `Conservative.lean`, `LP26Inputs.lean`, `QuasiPerfect.lean`): **Lemma 3.1**
-(`lem:pushforward_from_point_bounded`), **Lemma 3.3** (`lem:bounded_after_tensor_point`), the proved
+(`lem:23`), **Lemma 3.3** (`lem:34`), the proved
 implications of **Proposition 3.12** (`prop:perfectness`): (1) ⇒ (2) ⇒ (3) ⇒ (4), (1) ⇒ (5) ⇒ (6)
 in GL26's numbering, and (1) ⟺ (4u) (`isPerfect_iff_fibreUniformlyBoundedBelow_unconditional`), and
 Lemma 3.4 for a uniform bound.
@@ -90,7 +90,7 @@ variable {B S hS} {X : AlgebraicSpaces B S hS} {E : D B S hS X}
 
 /-! ### Lemmas 3.1 and 3.3 -/
 
-/-- **Lemma 3.1** (`lem:pushforward_from_point_bounded`), unconditional: for `X` quasi-separated
+/-- **Lemma 3.1** (`lem:23`), unconditional: for `X` quasi-separated
 and a representative `x : Spec k ⟶ X` of a point, `Rx_*` carries `D^b_qc(Spec k)` into
 `D^b_qc(X)` (`Spaces.Perfectness.lemma_3_1` with 08FA, 08D5 (2) and the left t-exactness proved). -/
 theorem lemma_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -99,14 +99,14 @@ theorem lemma_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   Perfectness.lemma_3_1 (tag08FA B S hS) (affinePushforwardLE B S hS) (pushforwardGE B S hS) hZ
     hXqs x hF
 
-/-- **Lemma 3.1** (`lem:pushforward_from_point_bounded`) at `𝒪_{Spec k}`, unconditional. -/
+/-- **Lemma 3.1** (`lem:23`) at `𝒪_{Spec k}`, unconditional. -/
 theorem lemma_3_1_structureSheaf_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X) :
     Dbqc X ((push x.hom).obj (BoxGeneration.unitD x.space)) :=
   Perfectness.lemma_3_1_structureSheaf (tag08FA B S hS) (affinePushforwardLE B S hS)
     (pushforwardGE B S hS) (structureSheafQcoh B S hS) hZ hXqs x
 
-/-- **Lemma 3.3** (`lem:bounded_after_tensor_point`), unconditional: for `E ∈ D_qc(X)` and a
+/-- **Lemma 3.3** (`lem:34`), unconditional: for `E ∈ D_qc(X)` and a
 representative `x : Spec k ⟶ X`, if `E ⊗^L Rx_*𝒪_{Spec k} ∈ D^b_qc(X)` then `Lx^*E ∈ D^b_qc(Spec k)`
 (`Spaces.Perfectness.lemma_3_3` with its inputs proved). -/
 theorem lemma_3_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
