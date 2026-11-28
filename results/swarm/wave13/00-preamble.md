@@ -70,3 +70,8 @@ Branch + final commit hash (or "nothing pushed"), what was done, every open poin
   put the precise question in your report (or send it to the orchestrator) rather than guessing.
 * Independence of the Nagata compactification follows Neeman's argument (Neeman 2023,
   Construction 9.4); GL26 Theorem 1.7 has only the manuscript's proof.
+* **Check the closure first**: before writing proofs, list the AxiomMath results you need and check
+  they are inside the `Spaces` closure (`python3 -I scripts/axiommath/built.py`, no
+  `MilnorPatching.Relative`); if a key one is not, report at once instead of working around it.
+* When you finish, keep your container's build: the orchestrator may give you the next task in the
+  same session.

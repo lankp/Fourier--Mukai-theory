@@ -57,10 +57,10 @@ scripts/check_statements.sh --spaces    # pinned statements of Spaces
 
 `lake build SpacesVerified` (the unconditional forms) compiles ~14 700 AxiomMath modules
 (~12 h) and peaks above 16 GB (16 GB of swap, `vm.max_map_count=262144`, heavy modules with
-`LEAN_NUM_THREADS=1`).  It is run only where a complete build is kept: by the persistent
-verifier worker, by a task whose brief says so, or by the orchestrator
-(`scripts/axiommath/complete_build.sh`); see `results/swarm/ORCHESTRATOR.md`, "Shared AxiomMath
-build".  Other workers do not run it.
+`LEAN_NUM_THREADS=1`).  It is run only by sessions that keep a complete build (the persistent
+verifier, or a task whose brief says so); see `results/swarm/ORCHESTRATOR.md`, "Builds and
+workers".  Other workers do not run it.  Before writing proofs, check whether the AxiomMath
+results you need are inside the `Spaces` closure; if not, report at once.
 
 In a cloud session, the environment `fourier--mukai-theory` installs all of this
 at start-up.  If `lean` is missing, see `results/SWARM.md` ("Environment").

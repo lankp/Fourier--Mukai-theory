@@ -1,17 +1,26 @@
 # Orchestrator handoff
 
 
-**Shared AxiomMath build** (maintainer, 28 November 2026).  GitHub releases cannot be written from
-these sessions, but a session's disk survives container restarts.  So the full AxiomMath build
-is kept, not rebuilt: (1) a persistent **verifier** worker (the session that last completed
-`lake build SpacesVerified`) receives each wave's `verified` task by `send_message` and is not
-archived between tasks; (2) the orchestrator's own checkout holds a second complete build
-(`scripts/axiommath/complete_build.sh`, single-threaded, restartable), so it can run
-`lake build SpacesVerified` and `check_statements.sh --verified` on a merge itself.  A new
-full-build task is launched only if neither is available.
+**Builds and workers** (maintainer, 28 November 2026: quality, accuracy and speed first).
+* *Full build kept, not rebuilt.*  Only sessions that already hold the complete AxiomMath build do
+  `SpacesVerified` work: the persistent verifier `session_0111iGd9FCbVBJSawK1bbwZN` (and a second
+  one when another full-build worker finishes).  They are not archived between tasks; each new
+  task compiles only new modules (minutes, not 12 h).  GitHub releases are not writable from
+  these sessions, so the build cannot be shared any other way.
+* *The orchestrator runs only light checks* (`lake build Spaces`, `lake build`, the Mathlib and
+  Spaces statement checks, the Spaces audit), one at a time.  It does not keep a local
+  `SpacesVerified` build: hourly container restarts kill it and it competes with merge checks for
+  memory.  For `SpacesVerified` branches the verifier's full build is the check of record.
+* *Warm workers.*  A finished worker holds the `Spaces` build (~4 700 AxiomMath modules, 1–2 h
+  to build).  Instead of archiving it, the orchestrator gives it the next task in its area (a
+  new brief, same session, new branch); this counts as closing its previous task.  Workers that
+  are not reused are archived as before.
+* *Route by closure first.*  Each brief asks the worker to check, before writing proofs, whether
+  the AxiomMath results it needs lie inside the `Spaces` closure
+  (`scripts/axiommath/built.py`, `MilnorPatching.Relative`).  A task that needs results outside
+  it goes to a full-build session from the start.
 
-**Models** (maintainer, 28 November 2026): Fable (`claude-fable-5-2`) may be used under the
-maintainer's plan; trial it on one proof task and compare against Opus before wider use.
+**Models** (maintainer, 28 November 2026): Opus, high effort, by default; Fable (`claude-fable-5-2`) for the hardest proof tasks (trial in wave 12: the most complete and careful result, about twice the cost).
 
 **Maintainer's answers** (28 November 2026): GL26 Theorem 1.7 has only one known proof (the
 manuscript's); independence of the Nagata compactification follows Neeman's argument (Neeman

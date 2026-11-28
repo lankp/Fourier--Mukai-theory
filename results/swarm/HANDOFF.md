@@ -6,7 +6,7 @@ processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  P
 are never committed; they are passed to the successor by session message.  The manuscripts are
 in the repository (`manuscripts/`).
 
-Last updated: 28 November 2026, 21:00 UTC (wave 12 merged; persistent verifier doing wave12/verified; wave 13 launched: properness-perfect (Opus), dbcoh-preservation (Fable); shriek-calculus running; local SpacesVerified build being completed).
+Last updated: 28 November 2026, 21:45 UTC (local SpacesVerified build stopped by decision; persistent verifier is the full-build session; warm-worker reuse; wave 13 and shriek-calculus running).
 
 ## Running in the background
 
@@ -21,7 +21,6 @@ Last updated: 28 November 2026, 21:00 UTC (wave 12 merged; persistent verifier d
 |---|---|---|
 | AxiomMath checkout with its build (~17 GB) | scratchpad; `.lake/packages/Stacks` is a symlink to it | `lake build Spaces` / `SpacesVerified` rebuilds it (hours; `SpacesVerified` needs ~14 GB of memory: swap, `vm.max_map_count=262144`) |
 | other private material of the maintainer's (one directory, readable only by the orchestrator) | scratchpad | handed over by session message (`send_message`) to the new orchestrator, never through the repository |
-| complete AxiomMath build for `SpacesVerified` (shared build, ORCHESTRATOR.md) | the AxiomMath checkout in the scratchpad (`.lake/packages/Stacks`); `scripts/axiommath/complete_build.sh` finishes it, restartable | rerun the script after a restart; a new orchestrator without it uses the persistent verifier worker |
 | local subagent clones | `/home/user/wt-<slug>` | each pushes its branch; delete after merge |
 
 ## Scratchpad contents

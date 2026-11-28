@@ -48,12 +48,12 @@ is refused by the session proxy, so the setup script fetches the toolchain
 archive with `curl` and unpacks it into `~/.elan/toolchains/` (that is all
 `elan toolchain install` does).
 
-## Shared AxiomMath build
+## Builds and workers
 
-The full AxiomMath build (~12 h) is reused, not rebuilt: the persistent verifier
-`session_0111iGd9FCbVBJSawK1bbwZN` keeps its complete build and receives each wave's
-`verified` work; the orchestrator's checkout holds a second copy
-(`scripts/axiommath/complete_build.sh`).  See `results/swarm/ORCHESTRATOR.md`.
+Full-build (`SpacesVerified`) work goes to sessions that keep the complete AxiomMath build (the
+persistent verifier `session_0111iGd9FCbVBJSawK1bbwZN`); finished workers are reused for the next
+task in their area (their `Spaces` build is kept); the orchestrator runs only light checks.  See
+`results/swarm/ORCHESTRATOR.md`, "Builds and workers".
 
 ## History
 

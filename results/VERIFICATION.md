@@ -28,9 +28,9 @@ A result is proved only after all of:
 6. the whole project builds;
 7. the pinned statements still match (below).
 
-Workers run them on their branch; the orchestrator re-runs 1–3 and 5–7 on the merge (the
-`SpacesVerified` build only in the `verified` worker's container: it does not fit the
-orchestrator's) and does step 4 itself.
+Workers run them on their branch; the orchestrator re-runs 1–3 and 5–7 on the merge (for
+`SpacesVerified`, the full build of the persistent verifier is the check of record) and does
+step 4 itself.
 
 ## Pinned statements
 
