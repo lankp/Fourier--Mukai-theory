@@ -6,7 +6,7 @@ processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  P
 are never committed; they are passed to the successor by session message.  The manuscripts are
 in the repository (`manuscripts/`).
 
-Last updated: 28 November 2026, 18:10 UTC (persistent verifier doing wave 11 verified work; shriek-calculus and three wave 12 workers running; local SpacesVerified build being completed).
+Last updated: 28 November 2026, 21:00 UTC (wave 12 merged; persistent verifier doing wave12/verified; wave 13 launched: properness-perfect (Opus), dbcoh-preservation (Fable); shriek-calculus running; local SpacesVerified build being completed).
 
 ## Running in the background
 

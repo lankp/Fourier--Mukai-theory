@@ -85,7 +85,7 @@ Uses wave 10's conservativity, `RHom` and `f^×`.  Cloud workers, all Opus, high
 | `wave11/gl26-shriek-calculus` (`session_0111iGd9ceBjn6Kwy76sLfgW`, launched 12:40 UTC) | Lemmas 2.21 (`lem:neeman186`), 2.23 (`lem:neeman188`), 2.24 (`lem:neeman189`), in `SpacesVerified` with the full build (their AxiomMath inputs lie outside the `Spaces` closure) | `SpacesVerified/Duality/` |
 | `wave11/verified` (persistent verifier `session_0111iGd9FCbVBJSawK1bbwZN`, 18:06–18:41 UTC on the shared build; merged `9b6b719`: wave 11 inputs discharged; Lemmas 2.16 (2), 5.4 as stated, 2.25, 2.26, 5.9, 5.3 (1)–(2) unconditional; 193 pins) | the `SpacesVerified` forms of wave 11; Lemma 2.16 (2); Lemma 5.4 in general (after `wave10/verified`) | `SpacesVerified/` |
 
-## Wave 12: GL26 §§3–4 over algebraic spaces (launched 15:51 UTC 28 Nov; exception extended by the maintainer: wave 11's full-build tasks keep running)
+## Wave 12: GL26 §§3–4 over algebraic spaces (tasks merged `ad4e835` and archived; verified work with the persistent verifier)
 
 Launched after wave 11's tasks are merged (or recorded) and archived, as cloud workers, all Opus,
 high, at most four at a time; briefs in `results/swarm/wave12/` (preamble `00-preamble.md`):
@@ -98,7 +98,17 @@ high, at most four at a time; briefs in `results/swarm/wave12/` (preamble `00-pr
 
 `wave12/verified` (persistent verifier): `results/swarm/wave12/verified.md`.
 
-Then (wave 13): Lemma 5.7 (needs 3.12 and 4.3), §6 (Propositions 6.2, 6.8, Theorem 1.3).
+## Wave 13: GL26 Lemma 5.7 and §6 over algebraic spaces (launched 20:55 UTC 28 Nov)
+
+Wave 12's three tasks are merged and archived; its verified work is with the persistent verifier.
+Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
+
+| task | results | files |
+|---|---|---|
+| `wave13/gl26-properness-perfect` (`session_0111iGd9Fed7EZQjnMFBqHum`, Opus) | Lemma 5.7, Lemmas 6.1, 6.5, 6.7, Proposition 6.2 (`prop:stacky_all_coincide`) | `Spaces/Properness/` |
+| `wave13/gl26-dbcoh-preservation` (`session_0111iGd5xi542ZWPBUkqyNzB`, Fable) | Proposition 6.8 (`prop:preservation_of_dbcoh`), Lemmas 6.10, 6.12; if time, 6.13–6.16, Corollary 6.18 | `Spaces/Dbcoh/` |
+
+Then: Theorem 1.3 (from Propositions 6.2 and 6.8), §§9–10, §12, §11.
 
 Later waves: §9–10 (base change for adjoints, Theorems 10.13 / 1.6), §12 (the loci, Theorems
 12.3, 12.9 / 1.2), §11 (Theorem 1.7, once Gorenstein morphisms and fibre genus are available).
