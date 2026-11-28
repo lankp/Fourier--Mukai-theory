@@ -25,18 +25,17 @@ beyond AxiomMath/Stacks.
 | §5 (Definition 5.3, Lemmas 5.5–5.9, Proposition 5.8) | proved over algebraic spaces |
 | Corollary 1.2 (`cor:weak_approx_spaces`) | proved for qcqs algebraic spaces: weak and standard weak approximability, coherence for Noetherian `X` |
 
-**GL26** is in progress (98 to-dos).
+**GL26** is in progress (93 to-dos).
 
 | GL26 | |
 |---|---|
 | §2.2 notions: `D_qc`, `D^b_coh`, `Perf`, support, `Lf^* ⊣ Rf_*`, `⊗^L`, `R𝓗om`, `f^×`, `f^!`; Definitions 4.1, 5.1; integral transforms | defined over algebraic spaces |
-| Lemmas 2.4, 2.10, 2.11, 2.14, 2.15, 2.18, 2.22, 3.2, 6.11, 7.12, 7.17, A.4, A.6, A.9; 2.16 (1) | proved over algebraic spaces, nothing assumed |
+| Lemmas 2.4, 2.10, 2.11, 2.14, 2.15, 2.16, 2.18, 2.22, 2.25, 2.26, 3.2, 5.4, 5.9, 6.11, 7.12, 7.17, A.4, A.6, A.9; 5.3 (1)–(2) | proved over algebraic spaces, nothing assumed |
 | Lemmas 2.3, 2.5 | proved (triangulated categories) |
-| Lemmas 2.25, 2.26, 5.9; 5.3 (1)–(2); 5.4 for `f₁` affine | proved from tagged AxiomMath theorems; unconditional forms next |
 | Lemma 10.1 | proved from one flat-base-change hypothesis (open) |
 | §7, Appendices B, C (Lemmas 7.2–7.11, 10.2, B.2–B.10, C.1) | proved over abstract data or in `Cat`; versions over spaces to do |
-| In progress | Lemmas 2.16 (2), 2.21, 2.23, 2.24, 5.4; §§3–4 (Proposition 3.12, Theorem 4.8) |
-| Open | Lemma 5.7, §6 and the main theorems 1.2, 1.3, 1.6, 1.7 (1.2, 1.3, 1.6 already stated over spaces) |
+| In progress | Lemmas 2.21, 2.23, 2.24; §§3–4 (Proposition 3.12, Theorem 4.8) |
+| Open | Lemmas 5.3 (3), 5.7, §6 and the main theorems 1.2, 1.3, 1.6, 1.7 (1.2, 1.3, 1.6 already stated over spaces) |
 
 Result by result: [`results/COVERAGE.md`](results/COVERAGE.md); to-do list:
 [`results/TODO.md`](results/TODO.md) (generated).
@@ -60,7 +59,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 172 results (unconditional)
+scripts/check_statements.sh --verified   # 193 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
