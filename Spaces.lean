@@ -40,6 +40,10 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.NonVacuity
+import Spaces.Perfectness.Affine
+import Spaces.Perfectness.Inputs
+import Spaces.Perfectness.NonVacuity
+import Spaces.Perfectness.Proposition
 import Spaces.QuasiPerfect.Bounded
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53
