@@ -12,8 +12,11 @@ import SpacesVerified.Kernels
 import SpacesVerified.LocallySmall
 import SpacesVerified.LP26
 import SpacesVerified.LP26Inputs
+import SpacesVerified.PerfectLocality
+import SpacesVerified.Perfectness
 import SpacesVerified.PullbackHom
 import SpacesVerified.QuasiPerfect
+import SpacesVerified.RelPerfect
 import SpacesVerified.StandardWA
 import SpacesVerified.Statements
 import SpacesVerified.Supported
@@ -24,7 +27,8 @@ import SpacesVerified.Supported
 Discharges every tagged AxiomMath input of the `Spaces` library by the AxiomMath
 theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.lean`,
 `Supported.lean`, `BaseChange.lean`, `LP26Inputs.lean`, `Detecting.lean`, `Conservative.lean`,
-`Duality.lean`, `InternalHom.lean`, `QuasiPerfect.lean`, `BoxGeneration.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`), so that the results over algebraic
+`Duality.lean`, `InternalHom.lean`, `QuasiPerfect.lean`, `BoxGeneration.lean`, `Perfectness.lean`, `PerfectLocality.lean`,
+`RelPerfect.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`), so that the results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".
 -/
