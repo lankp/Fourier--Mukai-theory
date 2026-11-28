@@ -12,10 +12,16 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | # | label | status | where / note |
 |---|---|---|---|
 
-## GL26: not proved (88)
+## GL26: not proved (81)
 
 | # | label | status | where / note |
 |---|---|---|---|
+| Lem 3.4 | `lem:45` | C (weaker form: uniform fibre bound assumed) | **Over algebraic spaces**: `lemma_3_4_of_fibreUniformlyBoundedBelow` (wave 12) assumes a uniform lower bound of the derived fibres. **Open**: the paper's form,  |
+| Lem 3.7 | `lem:pseudocoherence_affine_faithfully_flat_cover` | C (all but the converse for perfectness) | **Over algebraic spaces**: `Spaces/PerfectLocality/Descent.lean` (wave 12): pullback preserves pseudo-coherence and perfectness (no Noetherian hypothesis), conv |
+| Prop 3.12 | `prop:perfectness` | C ((1)⇒(2)⇒(3)⇒(4), (1)⇒(5)⇒(6) proved; (4)⇒(1) open) | **Over algebraic spaces**: `Spaces/Perfectness/Proposition.lean` (wave 12): (1)⇒(2)⇒(3)⇒(4), (1)⇒(5)⇒(6), the trivial (4)-variants, and `isPerfect_iff_fibreUnif |
+| Lem 4.4 | `lem:quasi_affine_reflects_boundedness` | C (for a given factorization) | **Over algebraic spaces**: `Spaces/RelPerfect/QuasiAffine.lean` `lemma_4_4_of_factorization` (wave 12); `Lemma44Statement` recorded. **Open**: the general case  |
+| Prop 4.5 | `prop:relative_perfect_smooth_locality_ascent` | C (from Lemma 4.4) | **Over algebraic spaces**: `Spaces/RelPerfect/Locality.lean` `prop_4_5_of_factorization`, `prop_4_5_of_lemma_4_4` (wave 12). **Open**: as stated, after Lemma 4. |
+| Thm 4.8 | `thm:relative_perf_iff_smooth_locally` | C (⇐ proved; ⇔ for X separated; ⇒ in general from Lemmas 2.19, 4.4) | **Over algebraic spaces**: `Spaces/RelPerfect/Locality.lean` (wave 12): ⇐ `isRelativelyPerfect_of_etaleLocally`; ⇔ `thm_4_8_of_isAbsolutelySeparated` for `X` qc |
 | Lem 5.3 | `lem:quasi-perfect_bounded` | C (claims (1), (2) proved, unconditional; claim (3) open) | **Over algebraic spaces**: `Spaces/QuasiPerfect/Bounded.lean` `lemma_5_3_tensor` (1), `lemma_5_3_bounded` (2; every bounded `P`), unconditional in `SpacesVerifi |
 | Lem 10.1 | `lem:fm_cube_pullback_natural_isomorphism` | C (one flat-base-change hypothesis) | **over algebraic spaces**: `Spaces/BaseChange/Cube.lean` `lemma_10_1_of_flatBaseChange`, with flat base change for one face of the cube as a hypothesis (AxiomMa |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
@@ -48,21 +54,8 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces (wave 10 did 2.22 only). Needs Neeman's `ρ(f,g)`, `σ`, `χ` and the base change map for `f^!`, independence of the compactification |
 | Lem 2.23 | `lem:neeman188` | — | Not yet over algebraic spaces (wave 10 did 2.22 only). Needs Neeman's `ρ(f,g)`, `σ`, `χ` and the base change map for `f^!`, independence of the compactification |
 | Lem 2.24 | `lem:neeman189` | — | Not yet over algebraic spaces (wave 10 did 2.22 only). Needs Neeman's `ρ(f,g)`, `σ`, `χ` and the base change map for `f^!`, independence of the compactification |
-| Lem 3.1 | `lem:23` | — |  |
-| Lem 3.3 | `lem:34` | — |  |
-| Lem 3.4 | `lem:45` | — |  |
-| Lem 3.5 | `lem:perf_pullback_characterize` | — |  |
-| Lem 3.6 | `lem:61` | — |  |
-| Lem 3.7 | `lem:pseudocoherence_affine_faithfully_flat_cover` | — |  |
-| Lem 3.8 | `lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class` | — |  |
-| Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — |  |
-| Prop 3.12 | `prop:perfectness` | — | cited in a docstring only |
-| Lem 4.3 | `lem:finite_coh_dim_implies_restriction_to_bounded` | — |  |
-| Lem 4.4 | `lem:quasi_affine_reflects_boundedness` | — |  |
-| Prop 4.5 | `prop:relative_perfect_smooth_locality_ascent` | — |  |
-| Prop 4.6 | `prop:relative_perfect_smooth_locality_descent` | — |  |
-| Cor 4.7 | `cor:smooth_locally_f_perfect_implies_f_perfect` | — |  |
-| Thm 4.8 | `thm:relative_perf_iff_smooth_locally` | — |  |
+| Lem 3.6 | `lem:61` | — | Not yet: needs Prop 3.12 (6) ⇒ (1) (the 068W step, in `SpacesVerified`). |
+| Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — | Not yet (wave 12 found no route inside AxiomMath: the paper's route needs derived fibres at non-closed points of a localization; Betti semicontinuity (0D1Y) nee |
 | Prop 5.6 | `prop:preservation_of_perfect` | — | a lemma in the arXiv version |
 | Lem 5.7 | `lem:f_perf_implies_perf_preserved` | — | Not yet: needs GL26 Prop 3.12 (`prop:perfectness`, (3)⇒(1)), Lemma 4.3, Remark 4.2(3) over spaces (wave 11 found none in the tree or AxiomMath); after GL26 §3–4 |
 | Lem 5.10 | `lem:Ballard_relative_perf_implies_dual_is_such` | — |  |
@@ -105,13 +98,20 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Lem A.7 | `lem:pullback_compact_generator` | — |  |
 | Def C.3 | `cmp:def:induced` | — |  |
 
-## GL26: proved only in a restricted form (5)
+## GL26: proved only in a restricted form (12)
 
 Proved abstractly, in `Cat`, affinely or over the interface; the version over
 algebraic spaces is still to do.
 
 | # | label | status | where / note |
 |---|---|---|---|
+| Lem 3.1 | `lem:23` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/Perfectness/Affine.lean` `lemma_3_1` (every `E ∈ D^b_qc(Spec k)`; `X` only quasi-separated), from tagged AxiomMath inputs (wa |
+| Lem 3.3 | `lem:34` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/Perfectness/Affine.lean` `lemma_3_3` (projection formula 08IN; `Ri_*` reflects boundedness for affine `i`), `E ∈ D_qc` explic |
+| Lem 3.5 | `lem:perf_pullback_characterize` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/PerfectLocality/Etale.lean` `lemma_3_5`, `lemma_3_5_forall` (wave 12); the descent direction for every algebraic space. |
+| Lem 3.8 | `lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/PerfectLocality/Representatives.lean` `lemma_3_8` (wave 12; no qcqs hypothesis). |
+| Lem 4.3 | `lem:finite_coh_dim_implies_restriction_to_bounded` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/RelPerfect/Bounded.lean` `lemma_4_3`, `lemma_4_3_of_isQcqsHom` (wave 12, Fable). |
+| Prop 4.6 | `prop:relative_perfect_smooth_locality_descent` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/RelPerfect/Locality.lean` `prop_4_6` (wave 12; qcqs not needed). |
+| Cor 4.7 | `cor:smooth_locally_f_perfect_implies_f_perfect` | P (SpacesVerified form open (wave12/verified)) | **Over algebraic spaces**: `Spaces/RelPerfect/Locality.lean` `cor_4_7` (wave 12). |
 | Lem 7.4 | `lem:morph_adj` | P (in `Cat`) | `lemma_7_4` (`Prelim/MatesCalculus.lean`), all four conditions as a `List.TFAE` |
 | Lem 7.6 | `lem:taking_conjugates_is_taking_mates_twice` | P (in `Cat`) | `lemma_7_6`; it is Mathlib's `iterated_mateEquiv_conjugateEquiv` |
 | Lem 7.9 | `lem:conjugates_are_functorial` | P (in `Cat`) | `lemma_7_9_id`, `lemma_7_9_comp`, from Mathlib's `conjugateEquiv_id`/`_comp`; does not use 7.8 |

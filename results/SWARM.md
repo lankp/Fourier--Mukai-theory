@@ -92,9 +92,11 @@ high, at most four at a time; briefs in `results/swarm/wave12/` (preamble `00-pr
 
 | task | results | files |
 |---|---|---|
-| `wave12/gl26-points-perfectness` (`session_0111iGd5r4TgY98XLQeKPopX`) | Lemmas 3.1 (`lem:23`), 3.3 (`lem:34`), 3.4 (`lem:45`), 3.6 (`lem:61`), Proposition 3.12 (`prop:perfectness`) | `Spaces/Perfectness/` |
-| `wave12/gl26-perfect-locality` (`session_0111iGd7NNPTQcLVDBaw2FNn`, Opus) | Lemmas 3.5 (`lem:perf_pullback_characterize`), 3.7, 3.8, 3.9 | `Spaces/PerfectLocality/` |
-| `wave12/gl26-relative-perfect` (`session_0111iGd7wH4JdDWVy5VvZLcx`, **Fable trial**) | Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8 (`thm:relative_perf_iff_smooth_locally`) | `Spaces/RelPerfect/` |
+| `wave12/gl26-points-perfectness` (`session_0111iGd5r4TgY98XLQeKPopX`; merged, archived: 3.1, 3.3, most of 3.12, 3.4 weak; (4)⇒(1) to `wave12/verified`) | Lemmas 3.1 (`lem:23`), 3.3 (`lem:34`), 3.4 (`lem:45`), 3.6 (`lem:61`), Proposition 3.12 (`prop:perfectness`) | `Spaces/Perfectness/` |
+| `wave12/gl26-perfect-locality` (`session_0111iGd7NNPTQcLVDBaw2FNn`, Opus; merged, archived: 3.5, 3.8, 3.7 but the perfect converse; 3.9 open) | Lemmas 3.5 (`lem:perf_pullback_characterize`), 3.7, 3.8, 3.9 | `Spaces/PerfectLocality/` |
+| `wave12/gl26-relative-perfect` (`session_0111iGd7wH4JdDWVy5VvZLcx`, **Fable trial**; merged, archived: 4.3, 4.6, 4.7, 4.8 ⇐ and separated case; 4.4, 4.5 for a factorization. Trial: the most complete and careful report of the wave, about twice the cost of an Opus task ($33 vs $15)) | Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8 (`thm:relative_perf_iff_smooth_locally`) | `Spaces/RelPerfect/` |
+
+`wave12/verified` (persistent verifier): `results/swarm/wave12/verified.md`.
 
 Then (wave 13): Lemma 5.7 (needs 3.12 and 4.3), §6 (Propositions 6.2, 6.8, Theorem 1.3).
 
