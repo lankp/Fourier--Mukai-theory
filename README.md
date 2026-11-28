@@ -25,16 +25,15 @@ beyond AxiomMath/Stacks.
 | §5 (Definition 5.3, Lemmas 5.5–5.9, Proposition 5.8) | proved over algebraic spaces |
 | Corollary 1.2 (`cor:weak_approx_spaces`) | proved for qcqs algebraic spaces: weak and standard weak approximability, coherence for Noetherian `X` |
 
-**GL26** is in progress (81 to-dos).
+**GL26** is in progress (80 to-dos).
 
 | GL26 | |
 |---|---|
 | §2.2 notions: `D_qc`, `D^b_coh`, `Perf`, support, `Lf^* ⊣ Rf_*`, `⊗^L`, `R𝓗om`, `f^×`, `f^!`; Definitions 4.1, 5.1; integral transforms | defined over algebraic spaces |
-| Lemmas 2.4, 2.10, 2.11, 2.14, 2.15, 2.16, 2.18, 2.22, 2.25, 2.26, 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8, 4.3, 4.4, 5.4, 5.9, 6.11, 7.12, 7.17, A.4, A.6, A.9; Propositions 4.5, 4.6; Corollary 4.7; Theorem 4.8; 5.3 (1)–(2) | proved over algebraic spaces, nothing assumed |
+| Lemmas 10.1 (Setup 2.20's hypotheses as used), 2.4, 2.10, 2.11, 2.14, 2.15, 2.16, 2.18, 2.22, 2.25, 2.26, 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8, 4.3, 4.4, 5.4, 5.9, 6.11, 7.12, 7.17, A.4, A.6, A.9; Propositions 4.5, 4.6; Corollary 4.7; Theorem 4.8; 5.3 (1)–(2) | proved over algebraic spaces, nothing assumed |
 | Lemmas 2.3, 2.5 | proved (triangulated categories) |
-| Lemma 10.1 | proved from one flat-base-change hypothesis (open) |
 | §7, Appendices B, C (Lemmas 7.2–7.11, 10.2, B.2–B.10, C.1) | proved over abstract data or in `Cat`; versions over spaces to do |
-| In progress | Lemmas 2.21, 2.23, 2.24; Lemma 5.7 and §6; Appendix A; §2.2 points; §7 over spaces; Lemmas 10.1, 5.3 (3) |
+| In progress | Lemmas 2.21, 2.23, 2.24; Lemma 5.7 and §6; Appendix A; §2.2 points; §7 over spaces; Lemma 5.3 (3) |
 | Proposition 3.12 | (1)–(4) and the (4)-variants equivalent, (1)⇒(5)⇒(6) proved; (5)⇒(1), (6)⇒(1) (Lemma 3.6) open |
 | Open | Lemmas 3.6, 3.9; the main theorems 1.2, 1.3, 1.6, 1.7 (1.2, 1.3, 1.6 already stated over spaces) |
 
@@ -60,7 +59,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 238 results (unconditional)
+scripts/check_statements.sh --verified   # 242 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

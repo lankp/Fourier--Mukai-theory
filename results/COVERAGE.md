@@ -187,7 +187,7 @@ absent.
 
 | # | label | status | note |
 |---|---|---|---|
-| Lem 10.1 | `lem:fm_cube_pullback_natural_isomorphism` | C (one flat-base-change hypothesis) | **over algebraic spaces**: `Spaces/BaseChange/Cube.lean` `lemma_10_1_of_flatBaseChange`, with flat base change for one face of the cube as a hypothesis (AxiomMath states it via `TorIndependent`, outside the import list); satisfiable by the identity cube. |
+| Lem 10.1 | `lem:fm_cube_pullback_natural_isomorphism` | P | **Over algebraic spaces, unconditional**: `lemma_10_1_unconditional` (`SpacesVerified/BaseChange.lean`, wave13/verified): `lemma_10_1_of_flatBaseChange` (`Spaces/BaseChange/Cube.lean`) with its face hypothesis proved from AxiomMath's Tor-independent base change (08IR).  Difference: Setup 2.20's Noetherian/proper/flat hypotheses are replaced by those the proof uses (`f'₂` flat, `t₁`, `t'` qcqs), which follow from Setup 2.20 by base change (that implication is not formalized), as for Lemma 6.11; objectwise on `D_qc`. |
 | Lem 10.2 | `lem:integral_transform_is_morphism_of_adjoints` | P (abstract) | `FMCube.lemma_10_2`: `mateEquiv (adj t₁) (adj t₂) α^K = β^K`, with no input, over abstract pull/push/tensor data |
 | Prop 10.5 | `prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms` | — | cited in a docstring only |
 | Lem 10.9 | `lem:equivalences_induced` | H | `Scheme/Inputs.lean` |
