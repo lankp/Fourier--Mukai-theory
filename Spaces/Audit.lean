@@ -562,6 +562,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Perfectness.fibreUniformlyBoundedBelow_of_perf
 #print axioms RelativeFM.Spaces.Perfectness.perf_of_fibreUniformlyBoundedBelow
 #print axioms RelativeFM.Spaces.Perfectness.isPerfect_iff_fibreUniformlyBoundedBelow
+#print axioms RelativeFM.Spaces.Perfectness.lemma_3_4_of_fibreUniformlyBoundedBelow
 #print axioms RelativeFM.Spaces.Perfectness.baseRepresentative
 #print axioms RelativeFM.Spaces.Perfectness.baseSpace_qcqs
 #print axioms RelativeFM.Spaces.Perfectness.hasFiniteFlatDimension_of_isZero

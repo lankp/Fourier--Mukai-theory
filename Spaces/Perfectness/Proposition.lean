@@ -31,6 +31,8 @@ docstrings below use GL26's labels `prop:perfectness1`, …, `prop:perfectness6`
   `…_5_6`, following GL26's proof: Lemmas 3.1, 3.3 and the perfect-object bounds of AxiomMath);
 * (4) ⇒ (5), (4) ⇒ (6), (5) ⇒ (7), (6) ⇒ (7) (the trivial directions; every point has a
   representative);
+* Lemma 3.4 (`lem:45`) with its hypothesis made uniform in the point
+  (`lemma_3_4_of_fibreUniformlyBoundedBelow`);
 * **(1) ⟺ (4u)**, where (4u) (`FibreUniformlyBoundedBelow`) is (4) with a lower bound for
   `Li^*E` that does not depend on the representative (`isPerfect_iff_fibreUniformlyBoundedBelow`).
   The converse direction is Stacks 068V on a quasi-compact space (`Tag068VInput`).
@@ -265,6 +267,20 @@ theorem isPerfect_iff_fibreUniformlyBoundedBelow (hPq : LP26.PerfectQcohInput B 
     Perf X E ↔ FibreUniformlyBoundedBelow X E :=
   ⟨fibreUniformlyBoundedBelow_of_perf hPq h08F4 h08IN hcons hLE hGE hO hGEt hZ hXqc hXqs,
     perf_of_fibreUniformlyBoundedBelow h068V hXqc hE hpc⟩
+
+/-- **Lemma 3.4** (`lem:45`) **with a uniform bound**: on a quasi-compact `X`, a pseudo-coherent
+`E ∈ D^b_qc(X)` whose derived fibres `Li^*E` are bounded below uniformly in the representative
+`i` satisfies `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`.  **Weaker than GL26's
+Lemma 3.4**, whose hypothesis is only `Li^*E ∈ D^b_qc(Spec k)` for each `i` (bounds depending on
+`i`); the gap is the uniformity step of the module docstring.  The proof goes through perfectness
+(Stacks 068V) instead of GL26's affine-local argument. -/
+theorem lemma_3_4_of_fibreUniformlyBoundedBelow (h068V : Tag068VInput B S hS)
+    (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input B S hS)
+    (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Dbqc X E) (hpc : IsPseudoCoherent X E)
+    (h : FibreUniformlyBoundedBelow X E) : HomBounded X E :=
+  proposition_3_12_1_5 hPq h08F5 hGEt hLEt hXqc
+    (perf_of_fibreUniformlyBoundedBelow h068V hXqc hE hpc h)
 
 end Implications
 
