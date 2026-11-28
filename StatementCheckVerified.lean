@@ -200,6 +200,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_5_3_tensor_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_3_bounded_of_bounded_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_3_bounded_unconditional
+#check @RelativeFM.SpacesVerified.isCoherentOnSite_homology_smallEtaleDerivedSheafHom
+#check @RelativeFM.SpacesVerified.isPseudoCoherent_smallEtaleDerivedSheafHom
+#check @RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_3_dbCoh_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_25_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_26_unconditional
 #check @RelativeFM.SpacesVerified.etaleBaseChange
@@ -442,6 +446,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_5_3_tensor_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_3_bounded_of_bounded_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_3_bounded_unconditional
+#print axioms RelativeFM.SpacesVerified.isCoherentOnSite_homology_smallEtaleDerivedSheafHom
+#print axioms RelativeFM.SpacesVerified.isPseudoCoherent_smallEtaleDerivedSheafHom
+#print axioms RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_3_dbCoh_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_25_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_26_unconditional
 #print axioms RelativeFM.SpacesVerified.etaleBaseChange
