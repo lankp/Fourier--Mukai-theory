@@ -34,14 +34,13 @@ unproven parts except the Stacks Project as formalized by AxiomMath.
 |---|---|
 | §2.2 over algebraic spaces: `D_qc`, `D^b_coh`, `Perf`, support, `Lf^* ⊣ Rf_*`, `⊗^L`, `R𝓗om`, `f^×`, `f^!`; Definitions 4.1, 5.1; integral transforms | defined (`Spaces/`) |
 | Lemmas 2.3, 2.5 (triangulated categories) | proved |
-| Lemmas 2.4, 6.11, 7.12, 7.17, A.4, A.6, A.9 | proved over algebraic spaces, nothing assumed |
+| Lemmas 2.4, 2.10, 2.11, 2.14, 2.15, 2.18, 2.22, 3.2, 6.11, 7.12, 7.17, A.4, A.6, A.9; Lemma 2.16 (1) | proved over algebraic spaces, nothing assumed |
 | Lemma-Definition 7.13 | over abstract data (`Prelim/BaseChangeMates.lean`) |
-| Lemmas 2.10, 2.11, 2.14, 2.15, 2.18, 2.22, 2.25, 2.26, 5.9; Lemma 2.16 (1); Lemma 5.3 (1)–(2) | proved over algebraic spaces from tagged AxiomMath theorems; their `SpacesVerified` forms are next (waves 10–11) |
-| Lemma 3.2 | proved for a morphism given as open immersion then affine; the general case in `SpacesVerified` (wave 10) |
+| Lemmas 2.25, 2.26, 5.9; Lemma 5.3 (1)–(2); Lemma 5.4 for `f₁` affine | proved over algebraic spaces from tagged AxiomMath theorems; their `SpacesVerified` forms are next (wave 11) |
 | Lemma 10.1 | proved over algebraic spaces from one flat-base-change hypothesis (open) |
 | Lemmas 7.2, 7.4, 7.6, 7.9, 7.11, Lemma-Definition 7.10, Lemmas 10.2, B.2, B.4, B.5, B.7, B.10, C.1 | proved over abstract data or in `Cat`; the versions over spaces are to do |
-| Lemmas 2.16 (2), 2.21, 2.23, 2.24, 5.4 | in progress (wave 11) |
-| §§3–4 (Proposition 3.12, Theorem 4.8) | prepared (wave 12) |
+| Lemmas 2.16 (2), 2.21, 2.23, 2.24, 5.4 (general) | in progress (wave 11) |
+| §§3–4 (Proposition 3.12, Theorem 4.8) | in progress (wave 12) |
 | Theorems 1.2, 1.3, 1.6, 1.7 and the rest | open; Theorems 1.2, 1.3, 1.6 are stated over algebraic spaces (`Spaces/Statements/Main.lean`) |
 
 Result by result: [`results/COVERAGE.md`](results/COVERAGE.md).  Everything not yet
@@ -71,7 +70,7 @@ spaces.  Ledger:
 assumed beyond AxiomMath/Stacks (28 November 2026).
 
 **GL26 over algebraic spaces**, in dependency order: the rest of §2 (Lemmas 2.16 (2), 2.21,
-2.23, 2.24) and §5 (wave 11), §§3–4 (wave 12), then §6, §§9–10, §12, §11.
+2.23, 2.24) and §5 (wave 11), §§3–4 (wave 12), then Lemma 5.7 and §6 (wave 13), §§9–10, §12, §11.
 
 ## Checking
 
@@ -83,7 +82,7 @@ results are pinned, so a weakened statement fails even if every proof compiles:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 98 results recorded, 48 more to record (AxiomMath inputs discharged)
+scripts/check_statements.sh --verified   # 172 results (AxiomMath inputs discharged)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

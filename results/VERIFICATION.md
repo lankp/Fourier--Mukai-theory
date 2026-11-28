@@ -42,7 +42,7 @@ compiles.  Only the orchestrator re-records a baseline (`--update`), for additio
 |---|---|---|---|
 | `scripts/check_statements.sh` | `StatementCheck.lean` | `results/statement-baseline.txt` | 15 |
 | `scripts/check_statements.sh --spaces` | `StatementCheckSpaces.lean` | `results/statement-baseline-spaces.txt` | 9 |
-| `scripts/check_statements.sh --verified` | `StatementCheckVerified.lean` | `results/statement-baseline-verified.txt` | 98 recorded; 48 added in wave 9 (LP26's unconditional forms), to be re-recorded by `wave10/verified` |
+| `scripts/check_statements.sh --verified` | `StatementCheckVerified.lean` | `results/statement-baseline-verified.txt` | 172 |
 
 ## CI
 

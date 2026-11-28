@@ -249,9 +249,9 @@ After wave 9, LP26 is complete up to the discharge of its AxiomMath inputs; GL26
 
 **Closed** 28 November 2026, 12:30 UTC: `wave9/verified` merged (`806e155`): all wave 9 inputs discharged, LP26 complete.  Archived.  The `--verified` baseline update for its 48 new pins (additions only) is delegated to `wave10/verified` (message of 13:01 UTC).
 
-## Wave 10: GL26 §2–3 over algebraic spaces (all tasks merged and archived; `wave10/verified` running)
+## Wave 10: GL26 §2–3 over algebraic spaces (closed 28 Nov, 17:45 UTC; `wave10/verified` merged: Lemmas 2.11, 2.14, 2.15, 2.16 (1), 2.18, 2.22 and the general Lemma 3.2 unconditional; its session kept as the persistent verifier)
 
-Launched 28 November 2026, 00:52 UTC (maintainer's exception: `wave9/verified` still running), as cloud workers, all Opus, high; briefs in `results/swarm/wave10/`
+Launched 28 November 2026, 00:52 UTC (maintainer's exception: `wave9/verified` still running), as cloud workers, all Opus, high; briefs in `results/swarm/archive/wave10/`
 (preamble `00-preamble.md`).  From the top of `results/TODO.md`, in dependency order:
 
 | task | results | files |
@@ -259,7 +259,7 @@ Launched 28 November 2026, 00:52 UTC (maintainer's exception: `wave9/verified` s
 | `wave10/gl26-conservativity` (`session_0111iGd9EqGEkn9JWtabwe1W`; archived; merged: 2.14, 2.15, 2.18; 3.2 for a given factorization, the rest in `wave10/verified`; 5 new inputs; verified: `lake build Spaces`, default build, audit 340 clean, both statement checks, non-vacuity (identity)) | Lemmas 2.14 (`lem:faithfully_flat_is_conservative`), 2.15 (`lem:zero_object_via_covers`), 2.18 (`lem:quasi-affine_via_diagonal`), 3.2 (`lem:quasi-affine_is_conservative`) | `Spaces/Conservative/` |
 | `wave10/gl26-internal-hom` (`session_0111iGd62y3xTpdZRCZuCS3X`; archived; merged: `R𝓗om`, coherator; 2.10 (natural in `L`), 2.11, 2.16 (1); 2.16 (2) open; 3 new inputs, 3 modules added to the import list; verified: `lake build Spaces`, default build, audit 382 clean, both statement checks, non-vacuity (affine, zero objects)) | `RHom` over spaces; Lemmas 2.10 (`lem:rhom_tensor_morphism`), 2.11 (`lem:internal_hom`), 2.16 (`lem:gortz_wedhorn_internal_hom`) | `Spaces/InternalHom/` |
 | `wave10/gl26-upper-shriek` (`session_0111iGd9NyeYUSKeFg71vUEW`; archived; merged: 2.22 for every compactification; 2.21, 2.23, 2.24 not attempted (AxiomMath results outside the `Spaces` closure): wave 11 `gl26-shriek-calculus`; 2 new inputs; verified: `lake build Spaces`, default build, audit 356 clean, both statement checks, non-vacuity (identity, trivial compactification)) | Lemmas 2.21–2.24 (`lem:neeman186`–`189`) | `Spaces/Duality/` |
-| `wave10/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, launched 04:52 UTC 28 Nov; running) | the `SpacesVerified` forms of wave 10 and the general case of Lemma 3.2 (`results/swarm/wave10/verified.md`) | `SpacesVerified/` |
+| `wave10/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`; merged `ad5082e`; kept as the persistent verifier) | the `SpacesVerified` forms of wave 10 and the general case of Lemma 3.2 (`results/swarm/archive/wave10/verified.md`) | `SpacesVerified/` |
 
 ## Wave 11: GL26 §2 (rest) and §5 over algebraic spaces (launched 04:52 UTC 28 Nov)
 
