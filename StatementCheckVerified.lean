@@ -159,6 +159,33 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.inPreferredClass_standardTStructure_unconditional
 #check @RelativeFM.SpacesVerified.minusC_boundedC_eq_standard_of_standardWA_unconditional
 #check @RelativeFM.SpacesVerified.minusC_boundedC_eq_standard_unconditional
+#check @RelativeFM.SpacesVerified.flatPullbackExact
+#check @RelativeFM.SpacesVerified.flatPullbackSupport
+#check @RelativeFM.SpacesVerified.flatOfSmooth
+#check @RelativeFM.SpacesVerified.quasiAffineComp
+#check @RelativeFM.SpacesVerified.affinePushforwardConservative
+#check @RelativeFM.SpacesVerified.lemma_2_14_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_14_isIso_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_15_homology_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_15_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_18_unconditional
+#check @RelativeFM.SpacesVerified.lemma_3_2_of_factorization_unconditional
+#check @RelativeFM.SpacesVerified.lemma_3_2_unconditional
+#check @RelativeFM.SpacesVerified.nonVacuity_faithfullyFlat_unconditional
+#check @RelativeFM.SpacesVerified.lemma_3_2_nonVacuity_unconditional
+#check @RelativeFM.SpacesVerified.tag0E55
+#check @RelativeFM.SpacesVerified.tag04NX
+#check @RelativeFM.SpacesVerified.lemma_2_22_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_22_hypotheses_satisfiable_unconditional
+#check @RelativeFM.SpacesVerified.tag0CR4
+#check @RelativeFM.SpacesVerified.tag0A8A
+#check @RelativeFM.SpacesVerified.tag08I3Perfect
+#check @RelativeFM.SpacesVerified.internalHomAdj_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_11_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_11_of_isPseudoCoherent_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_16_perfect_qcqs_unconditional
+#check @RelativeFM.SpacesVerified.exists_coherator_affine_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_11_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -304,3 +331,30 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.inPreferredClass_standardTStructure_unconditional
 #print axioms RelativeFM.SpacesVerified.minusC_boundedC_eq_standard_of_standardWA_unconditional
 #print axioms RelativeFM.SpacesVerified.minusC_boundedC_eq_standard_unconditional
+#print axioms RelativeFM.SpacesVerified.flatPullbackExact
+#print axioms RelativeFM.SpacesVerified.flatPullbackSupport
+#print axioms RelativeFM.SpacesVerified.flatOfSmooth
+#print axioms RelativeFM.SpacesVerified.quasiAffineComp
+#print axioms RelativeFM.SpacesVerified.affinePushforwardConservative
+#print axioms RelativeFM.SpacesVerified.lemma_2_14_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_14_isIso_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_15_homology_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_15_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_18_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_3_2_of_factorization_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_3_2_unconditional
+#print axioms RelativeFM.SpacesVerified.nonVacuity_faithfullyFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_3_2_nonVacuity_unconditional
+#print axioms RelativeFM.SpacesVerified.tag0E55
+#print axioms RelativeFM.SpacesVerified.tag04NX
+#print axioms RelativeFM.SpacesVerified.lemma_2_22_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_22_hypotheses_satisfiable_unconditional
+#print axioms RelativeFM.SpacesVerified.tag0CR4
+#print axioms RelativeFM.SpacesVerified.tag0A8A
+#print axioms RelativeFM.SpacesVerified.tag08I3Perfect
+#print axioms RelativeFM.SpacesVerified.internalHomAdj_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_11_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_11_of_isPseudoCoherent_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_16_perfect_qcqs_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_coherator_affine_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_11_nonVacuity_unconditional
