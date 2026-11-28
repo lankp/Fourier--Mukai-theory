@@ -107,9 +107,9 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 |---|---|---|
 | `wave13/gl26-properness-perfect` (`session_0111iGd9Fed7EZQjnMFBqHum`, Opus) | Lemma 5.7, Lemmas 6.1, 6.5, 6.7, Proposition 6.2 (`prop:stacky_all_coincide`) | `Spaces/Properness/` |
 | `wave13/gl26-dbcoh-preservation` (`session_0111iGd5xi542ZWPBUkqyNzB`, Fable) | Proposition 6.8 (`prop:preservation_of_dbcoh`), Lemmas 6.10, 6.12; if time, 6.13–6.16, Corollary 6.18 | `Spaces/Dbcoh/` |
-| `wave13/gl26-appendix-a` (Opus, added 28 Nov) | Lemmas A.1, A.2, A.3, A.7, A.8 | `Spaces/AppendixA/` |
-| `wave13/gl26-prelim-points` (Opus, added 28 Nov) | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
-| `wave13/gl26-mates-geometry` (Fable, added 28 Nov) | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
+| `wave13/gl26-appendix-a` (`session_0111iGd7cYvTtXgqYgLbqgiT`, Opus, added 21:47) | Lemmas A.1, A.2, A.3, A.7, A.8 | `Spaces/AppendixA/` |
+| `wave13/gl26-prelim-points` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, added 21:47) | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
+| `wave13/gl26-mates-geometry` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, added 21:47) | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
 
 Then: Theorem 1.3 (from Propositions 6.2 and 6.8), §§9–10, §12, §11.
 
