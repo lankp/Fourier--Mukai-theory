@@ -71,7 +71,7 @@ to you.
    regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
    usage limit is near (status `allowed_warning`, or the window is already
    heavily used), do not launch; schedule the launch (`send_later`) for just
-   after the next reset.**  Launch at most six workers at a time (maintainer, 28 November 2026; was four).
+   after the next reset.**  Launch at most eight workers at a time (maintainer, 28 November 2026; was six), as long as each can be verified promptly.
 5. If the orchestrator session ends, a new orchestrator session continues.  An
    automatic successor is **not** possible: sessions started by a scheduled task,
    and worker sessions, do not get the session-management tools (`get_session`,
