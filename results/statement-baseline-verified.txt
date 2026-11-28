@@ -160,6 +160,52 @@ RelativeFM.SpacesVerified.tag08IN : ∀ (B : AlgebraicGeometry.BigFppfSite) (S :
               RelativeFM.Spaces.Dqc C.Y₁T E →
                 CategoryTheory.IsIso
                   ((RelativeFM.FMCube.beta (RelativeFM.Spaces.BaseChange.tensorPullPushData B S hS) C K).app E)
+RelativeFM.SpacesVerified.flatBaseChangePulled : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S) {X Y X' Y' : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
+  {g' : X' ⟶ X} (sq : CategoryTheory.IsPullback g' f' f g),
+  AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom →
+    AlgebraicGeometry.Space.IsQuasiSeparated B S hS f.hom →
+      AlgebraicGeometry.Space.IsFlat B S hS g.hom →
+        ∀ (E : RelativeFM.Spaces.D B S hS X),
+          RelativeFM.Spaces.Dqc X E →
+            CategoryTheory.IsIso
+              (Stacks.CategoryTheory.BaseChange.map (RelativeFM.Spaces.pullPushAdj f) (RelativeFM.Spaces.pullPushAdj f')
+                (RelativeFM.Spaces.BaseChange.moduleCompIso f' g)
+                (RelativeFM.Spaces.BaseChange.moduleCompIso g' f ≪≫ CategoryTheory.eqToIso ⋯) E)
+@RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (C : RelativeFM.FMCube (AlgebraicGeometry.AlgebraicSpaces B S hS)),
+  AlgebraicGeometry.Space.IsFlat B S hS C.f'₂.hom →
+    AlgebraicGeometry.Space.IsQuasiCompact B S hS C.t₁.hom →
+      AlgebraicGeometry.Space.IsQuasiSeparated B S hS C.t₁.hom →
+        ∀ (E : RelativeFM.Spaces.D B S hS C.Y₁T),
+          RelativeFM.Spaces.Dqc C.Y₁T E →
+            CategoryTheory.IsIso (((RelativeFM.Spaces.BaseChange.tensorPullPushData B S hS).theta ⋯).app E)
+@RelativeFM.SpacesVerified.lemma_10_1_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (C : RelativeFM.FMCube (AlgebraicGeometry.AlgebraicSpaces B S hS)),
+  AlgebraicGeometry.Space.IsFlat B S hS C.f'₂.hom →
+    AlgebraicGeometry.Space.IsQuasiCompact B S hS C.t₁.hom →
+      AlgebraicGeometry.Space.IsQuasiSeparated B S hS C.t₁.hom →
+        AlgebraicGeometry.Space.IsQuasiCompact B S hS C.t'.hom →
+          AlgebraicGeometry.Space.IsQuasiSeparated B S hS C.t'.hom →
+            ∀ {K : RelativeFM.Spaces.D B S hS C.Y₁₂},
+              RelativeFM.Spaces.Dqc C.Y₁₂ K →
+                ∀ (E : RelativeFM.Spaces.D B S hS C.Y₁T),
+                  RelativeFM.Spaces.Dqc C.Y₁T E →
+                    CategoryTheory.IsIso
+                      ((RelativeFM.FMCube.beta (RelativeFM.Spaces.BaseChange.tensorPullPushData B S hS) C K).app E)
+@RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (X : AlgebraicGeometry.AlgebraicSpaces B S hS),
+  AlgebraicGeometry.Space.IsFlat B S hS
+      (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X).f'₂.hom ∧
+    AlgebraicGeometry.Space.IsQuasiCompact B S hS
+        (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X).t₁.hom ∧
+      AlgebraicGeometry.Space.IsQuasiSeparated B S hS
+          (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X).t₁.hom ∧
+        AlgebraicGeometry.Space.IsQuasiCompact B S hS
+            (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X).t'.hom ∧
+          AlgebraicGeometry.Space.IsQuasiSeparated B S hS
+              (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X).t'.hom ∧
+            RelativeFM.Spaces.Dqc X (RelativeFM.Spaces.BaseChange.zeroObj X)
 @RelativeFM.SpacesVerified.lemma_6_11_id_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
   {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (X : AlgebraicGeometry.AlgebraicSpaces B S hS)
   (E : RelativeFM.Spaces.D B S hS X),
@@ -1724,6 +1770,12 @@ RelativeFM.SpacesVerified.affineSeparated : ∀ (B : AlgebraicGeometry.BigFppfSi
 'RelativeFM.SpacesVerified.tag08IN' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_6_11_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_10_1_of_flatBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.flatBaseChangePulled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_10_1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.lemma_6_11_id_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_10_1_id_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag0GFI' depends on axioms: [propext, Classical.choice, Quot.sound]
