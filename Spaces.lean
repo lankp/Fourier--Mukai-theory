@@ -40,6 +40,11 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.NonVacuity
+import Spaces.PerfectLocality.Descent
+import Spaces.PerfectLocality.Etale
+import Spaces.PerfectLocality.Inputs
+import Spaces.PerfectLocality.NonVacuity
+import Spaces.PerfectLocality.Representatives
 import Spaces.QuasiPerfect.Bounded
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53
