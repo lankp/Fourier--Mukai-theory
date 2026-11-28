@@ -1272,6 +1272,67 @@ RelativeFM.SpacesVerified.structureSheafQcoh : ∀ (B : AlgebraicGeometry.BigFpp
             (RelativeFM.Spaces.sheafHomObj E
               ((RelativeFM.Spaces.Duality.upperTimes ⋯ ⋯ f hf).obj
                   (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X)).obj)
+@RelativeFM.SpacesVerified.isCoherentOnSite_homology_smallEtaleDerivedSheafHom : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (X : AlgebraicGeometry.AlgebraicSpaces B S hS),
+  (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj fun V => AlgebraicGeometry.IsLocallyNoetherian V) →
+    ∀ (K L : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯)) (d b : ℤ),
+      K.IsLE d →
+        L.IsGE b →
+          (∀ (i : ℤ),
+              SheafOfModules.IsCoherentOnSite
+                ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯) i).obj K)) →
+            (∀ (i : ℤ),
+                SheafOfModules.IsCoherentOnSite
+                  ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯) i).obj L)) →
+              ∀ (n : ℤ),
+                SheafOfModules.IsCoherentOnSite
+                  ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯) n).obj
+                    (((AlgebraicGeometry.Space.smallEtaleDerivedSheafHom B S hS X).obj (Opposite.op K)).obj L))
+@RelativeFM.SpacesVerified.isPseudoCoherent_smallEtaleDerivedSheafHom : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  (X : AlgebraicGeometry.AlgebraicSpaces B S hS),
+  AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj →
+    ∀ (K L : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯)),
+      (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj ⋯).IsPseudoCoherent K →
+        ∀ (b : ℤ),
+          L.IsGE b →
+            (∀ (i : ℤ),
+                SheafOfModules.IsCoherentOnSite
+                  ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯) i).obj L)) →
+              DerivedCategoryB.IsBoundedAbove
+                  (((AlgebraicGeometry.Space.smallEtaleDerivedSheafHom B S hS X).obj (Opposite.op K)).obj L) →
+                (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj ⋯).IsPseudoCoherent
+                  (((AlgebraicGeometry.Space.smallEtaleDerivedSheafHom B S hS X).obj (Opposite.op K)).obj L)
+@RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : RelativeFM.Spaces.Duality.IsQcqsHom hZ f),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    ∀ {E : RelativeFM.Spaces.D B S hS Y},
+      RelativeFM.Spaces.IsQuasiPerfect f E →
+        RelativeFM.Spaces.IsPseudoCoherent Y E →
+          RelativeFM.Spaces.Statements.IsNoetherianSpace hZ Y →
+            DerivedCategoryB.derivedCategoryB (RelativeFM.Spaces.coh Y)
+                ((RelativeFM.Spaces.Duality.upperTimes ⋯ ⋯ f hf).obj
+                    (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X)).obj →
+              RelativeFM.Spaces.IsPseudoCoherent Y
+                (RelativeFM.Spaces.sheafHomObj E
+                  ((RelativeFM.Spaces.Duality.upperTimes ⋯ ⋯ f hf).obj
+                      (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X)).obj)
+@RelativeFM.SpacesVerified.lemma_5_3_dbCoh_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : RelativeFM.Spaces.Duality.IsQcqsHom hZ f),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    ∀ {E : RelativeFM.Spaces.D B S hS Y},
+      RelativeFM.Spaces.IsQuasiPerfect f E →
+        RelativeFM.Spaces.IsPseudoCoherent Y E →
+          RelativeFM.Spaces.Statements.IsNoetherianSpace hZ Y →
+            DerivedCategoryB.derivedCategoryB (RelativeFM.Spaces.coh Y)
+                ((RelativeFM.Spaces.Duality.upperTimes ⋯ ⋯ f hf).obj
+                    (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X)).obj →
+              RelativeFM.Spaces.DbCoh Y
+                (RelativeFM.Spaces.sheafHomObj E
+                  ((RelativeFM.Spaces.Duality.upperTimes ⋯ ⋯ f hf).obj
+                      (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X)).obj)
 @RelativeFM.SpacesVerified.lemma_2_25_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
   {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {S' Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ S')
   (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
@@ -2007,6 +2068,16 @@ RelativeFM.SpacesVerified.affineSeparated : ∀ (B : AlgebraicGeometry.BigFppfSi
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.lemma_5_3_bounded_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isCoherentOnSite_homology_smallEtaleDerivedSheafHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.isPseudoCoherent_smallEtaleDerivedSheafHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_5_3_dbCoh_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_2_25_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_2_26_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.etaleBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
