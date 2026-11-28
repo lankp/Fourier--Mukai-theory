@@ -32,7 +32,7 @@ scheme-level model (`Dqc X`, `DqcSupported X Z`, `SchemeD X`: Mathlib's
 `DerivedCategory X.Modules` on the Zariski site).  AxiomMath's model is different
 (`D(𝒪_X)` on the small étale site, `QcohDerived`).  A Stacks field stated in the
 repository's model is discharged by AxiomMath only after a model comparison, which
-nobody has proposed to build.  The plan in `results/SWARM.md` ("Direction") restates
+nobody has proposed to build.  The plan in `results/archive/SWARM-waves1-9.md` ("Direction") restates
 the results in AxiomMath's model instead.  So for the scheme-level rows below the
 realistic verdict is "restate in AxiomMath's model, then delete the repo row", and
 the size estimates are for that restatement.

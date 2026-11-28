@@ -86,13 +86,13 @@ to you.
    results in their full generality as stated in GL26 and LP26 (LaTeX files, not on
    arXiv; algebraic spaces)."  Plan waves towards the geometric statements over
    algebraic spaces, built on AxiomMath/Stacks as a Lake dependency; see
-   `results/SWARM.md`, "Direction".  Affine-model and interface-only work is done
+   `results/archive/SWARM-waves1-9.md`, "Direction".  Affine-model and interface-only work is done
    only where it feeds that.
 9. **Neeman's affine weak approximability is to be proved, not assumed**
    (26 November 2026, for the next wave): LP26 is addressed with Neeman's weak
    approximability for affine schemes with support (Neeman 2024, Thm 3.2(iv), affine
    case `D_qc,V(I)(Spec A)`, `I` finitely generated) formalized and verified.  See
-   `results/SWARM.md`, "Wave 5".
+   `results/archive/SWARM-waves1-9.md`, "Wave 5".
 
 10. **Neeman 2024, Theorem 3.2 is not assumed** (26 November 2026): "the goal should
    include not assuming Neeman … Theorem 3.2 … compact implies perfect …  We should

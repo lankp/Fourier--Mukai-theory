@@ -27,7 +27,7 @@ GL26 §2.2.  The abstract interfaces (`Paper/DerivedSetup.lean`, `FMSetup`,
 `StacksInterface`, the affine `D(A-Mod)` model) are the categorical engine, not the
 target; a result proved only for an interface or an affine model is recorded as
 such and is not the paper's result.  The geometric foundation is AxiomMath/Stacks,
-imported as a Lake dependency (see `results/SWARM.md`, "Direction").
+imported as a Lake dependency (`results/STACKS_POLICY.md`).
 
 ## Manuscripts
 
@@ -51,15 +51,16 @@ lake exe cache get                      # Mathlib oleans; fast if present
 lake build                              # FourierMukai, WeakApprox, StatementCheck
 lake env lean FourierMukai/Prelim/Mates.lean   # one file
 scripts/check_statements.sh             # statement surface vs. baseline
-lake build Spaces                       # algebraic-space layer: also builds ~2 000 AxiomMath modules (~40 min) the first time
+lake build Spaces                       # algebraic-space layer: ~4 700 AxiomMath modules (~1 h) the first time
 scripts/check_statements.sh --spaces    # pinned statements of Spaces
 ```
 
-`lake build SpacesVerified` (full verification) compiles ~14 600 AxiomMath modules (~12 h)
-and peaks above 16 GB (add 16 GB of swap on a 16 GB machine; build memory-heavy modules
-alone).  Only the worker whose task says so
-(the `axiommath-verified` task) runs it and `scripts/check_statements.sh --verified`; other
-workers do not.
+`lake build SpacesVerified` (the unconditional forms) compiles ~14 700 AxiomMath modules
+(~12 h) and peaks above 16 GB (16 GB of swap, `vm.max_map_count=262144`, heavy modules with
+`LEAN_NUM_THREADS=1`).  It is run only where a complete build is kept: by the persistent
+verifier worker, by a task whose brief says so, or by the orchestrator
+(`scripts/axiommath/complete_build.sh`); see `results/swarm/ORCHESTRATOR.md`, "Shared AxiomMath
+build".  Other workers do not run it.
 
 In a cloud session, the environment `fourier--mukai-theory` installs all of this
 at start-up.  If `lean` is missing, see `results/SWARM.md` ("Environment").
