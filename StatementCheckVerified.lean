@@ -186,6 +186,27 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_2_16_perfect_qcqs_unconditional
 #check @RelativeFM.SpacesVerified.exists_coherator_affine_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_11_nonVacuity_unconditional
+#check @RelativeFM.SpacesVerified.tag09JB
+#check @RelativeFM.SpacesVerified.tag0GFH
+#check @RelativeFM.SpacesVerified.tag0GFIQuasiPerfect
+#check @RelativeFM.SpacesVerified.qcohTruncLE
+#check @RelativeFM.SpacesVerified.structureSheafQcoh
+#check @RelativeFM.SpacesVerified.gl26_lemma_5_9_unconditional
+#check @RelativeFM.SpacesVerified.gl26_lemma_5_9_app_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_3_tensor_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_3_bounded_of_bounded_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_3_bounded_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_25_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_26_unconditional
+#check @RelativeFM.SpacesVerified.etaleBaseChange
+#check @RelativeFM.SpacesVerified.lemma_5_4_of_isAffineHom_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_4_of_factorization_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_4_unconditional
+#check @RelativeFM.SpacesVerified.exists_isCompactGeneratorQc_unconditional
+#check @RelativeFM.SpacesVerified.isIso_sheafHomPullbackMap_of_hasFiniteTorDimension
+#check @RelativeFM.SpacesVerified.lemma_2_16_pseudoCoherent_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_16_pseudoCoherent_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -358,3 +379,24 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_2_16_perfect_qcqs_unconditional
 #print axioms RelativeFM.SpacesVerified.exists_coherator_affine_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_11_nonVacuity_unconditional
+#print axioms RelativeFM.SpacesVerified.tag09JB
+#print axioms RelativeFM.SpacesVerified.tag0GFH
+#print axioms RelativeFM.SpacesVerified.tag0GFIQuasiPerfect
+#print axioms RelativeFM.SpacesVerified.qcohTruncLE
+#print axioms RelativeFM.SpacesVerified.structureSheafQcoh
+#print axioms RelativeFM.SpacesVerified.gl26_lemma_5_9_unconditional
+#print axioms RelativeFM.SpacesVerified.gl26_lemma_5_9_app_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_3_tensor_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_3_bounded_of_bounded_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_3_bounded_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_25_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_26_unconditional
+#print axioms RelativeFM.SpacesVerified.etaleBaseChange
+#print axioms RelativeFM.SpacesVerified.lemma_5_4_of_isAffineHom_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_4_of_factorization_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_4_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_isCompactGeneratorQc_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_sheafHomPullbackMap_of_hasFiniteTorDimension
+#print axioms RelativeFM.SpacesVerified.lemma_2_16_pseudoCoherent_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_16_pseudoCoherent_nonVacuity_unconditional
