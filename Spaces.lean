@@ -12,6 +12,13 @@ import Spaces.Conservative.Flat
 import Spaces.Conservative.Inputs
 import Spaces.Conservative.NonVacuity
 import Spaces.Conservative.QuasiAffine
+import Spaces.Dbcoh.Coherent
+import Spaces.Dbcoh.Converse
+import Spaces.Dbcoh.Inputs
+import Spaces.Dbcoh.NonVacuity
+import Spaces.Dbcoh.Proposition68
+import Spaces.Dbcoh.TorIndependent
+import Spaces.Dbcoh.TrivialFibre
 import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity

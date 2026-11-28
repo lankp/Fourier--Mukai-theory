@@ -109,3 +109,12 @@ StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
 # (`isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated`).  Already in the closure of the list
 # above (adds 0 modules).
 StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
+# GL26 §6, second half (wave13/gl26-dbcoh-preservation): Tor independence (Stacks 08IP,
+# `TorIndependent`; 1 module), supports proper over a base (Stacks 0CZD, `IsProperOver`,
+# `HasProperSupport`; 18 modules), the class `IsCoherent` (Stacks 07UA) and stability of
+# properness under base change (Stacks 04WP), the last two already in the closure.  Together 19
+# modules beyond the list above (total closure 4 773), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
+StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
+StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange

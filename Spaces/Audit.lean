@@ -8,6 +8,8 @@ import Spaces.Supported.Preferred
 import Spaces.BaseChange.Cube
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
+import Spaces.Dbcoh.Converse
+import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
 import Spaces.InternalHom.TensorHomNatural
@@ -641,3 +643,47 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_id_unitD
 #print axioms RelativeFM.Spaces.RelPerfect.id_properties
 #print axioms RelativeFM.Spaces.RelPerfect.nonVacuity_section_4
+-- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
+#print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
+#print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
+#print axioms RelativeFM.Spaces.Dbcoh.Tag08GKInput
+#print axioms RelativeFM.Spaces.Dbcoh.ProperSupportOfIsProperInput
+#print axioms RelativeFM.Spaces.Dbcoh.CoherentFiniteTypeInput
+#print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
+#print axioms RelativeFM.Spaces.Dbcoh.PerfectTensorPseudoCoherentInput
+#print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare
+#print axioms RelativeFM.Spaces.Dbcoh.cubeMap_fst
+#print axioms RelativeFM.Spaces.Dbcoh.cubeMap_snd
+#print axioms RelativeFM.Spaces.Dbcoh.isPullback_cubeMap_fst
+#print axioms RelativeFM.Spaces.Dbcoh.isPullback_cubeMap_snd
+#print axioms RelativeFM.Spaces.Dbcoh.lemma_6_10
+#print axioms RelativeFM.Spaces.Dbcoh.isProperHom_fst
+#print axioms RelativeFM.Spaces.Dbcoh.isProperHom_snd
+#print axioms RelativeFM.Spaces.Dbcoh.isNoetherianSpace_of_isProperHom
+#print axioms RelativeFM.Spaces.Dbcoh.isClosedMap_ptsMap_of_isProperHom
+#print axioms RelativeFM.Spaces.Dbcoh.dbCoh_iff_of_isNoetherian
+#print axioms RelativeFM.Spaces.Dbcoh.isPseudoCoherent_tensorObj
+#print axioms RelativeFM.Spaces.Dbcoh.dbCoh_push_of_isProper
+#print axioms RelativeFM.Spaces.Dbcoh.DbCohSupported
+#print axioms RelativeFM.Spaces.Dbcoh.lemma_6_12
+#print axioms RelativeFM.Spaces.Dbcoh.Proposition68Statement
+#print axioms RelativeFM.Spaces.Dbcoh.dbCoh_tensorObj_pull
+#print axioms RelativeFM.Spaces.Dbcoh.proposition_6_8_mp
+#print axioms RelativeFM.Spaces.Dbcoh.ptsMap_comp_apply
+#print axioms RelativeFM.Spaces.Dbcoh.ptsMap_hom_eq
+#print axioms RelativeFM.Spaces.Dbcoh.isZero_baseChangeKernel
+#print axioms RelativeFM.Spaces.Dbcoh.lemma_6_13
+#print axioms RelativeFM.Spaces.Dbcoh.Lemma61Statement
+#print axioms RelativeFM.Spaces.Dbcoh.sheafHomUnitIsoDual
+#print axioms RelativeFM.Spaces.Dbcoh.dualPullIso
+#print axioms RelativeFM.Spaces.Dbcoh.sheafHomPullIso
+#print axioms RelativeFM.Spaces.Dbcoh.boxHomEquiv
+#print axioms RelativeFM.Spaces.Dbcoh.proposition_6_8_mpr
+#print axioms RelativeFM.Spaces.Dbcoh.proposition_6_8
+#print axioms RelativeFM.Spaces.Dbcoh.supp_eq_empty_of_isZero
+#print axioms RelativeFM.Spaces.Dbcoh.dbCohSupported_of_isZero
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_10
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_proposition_6_8
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_12
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_13
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_proposition_6_8_preserves
