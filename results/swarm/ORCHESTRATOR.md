@@ -71,7 +71,12 @@ to you.
    regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
    usage limit is near (status `allowed_warning`, or the window is already
    heavily used), do not launch; schedule the launch (`send_later`) for just
-   after the next reset.**  Launch at most eight workers at a time (maintainer, 28 November 2026; was six), as long as each can be verified promptly.
+   after the next reset.**  Launch at most eight workers at a time (maintainer, 28 November 2026; was six), as long as each can be verified promptly.  **Balance usage and productivity** (maintainer, 28 November 2026): keep about seven workers
+   busy, not more; a new task goes first to a finished (warm) worker, and a new session is started
+   only when no warm worker fits; Fable only for the hardest proofs, Opus otherwise; on
+   `allowed_warning` start no new task (running ones finish) and schedule the next for after the
+   reset; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
+   and drop a model or task shape that costs much for little.
 5. If the orchestrator session ends, a new orchestrator session continues.  An
    automatic successor is **not** possible: sessions started by a scheduled task,
    and worker sessions, do not get the session-management tools (`get_session`,
