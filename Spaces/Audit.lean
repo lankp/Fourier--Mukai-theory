@@ -12,6 +12,7 @@ import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
 import Spaces.InternalHom.TensorHomNatural
 import Spaces.QuasiPerfect.NonVacuity
+import Spaces.RelPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
@@ -531,3 +532,53 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BoxGeneration.lemma_5_4_nonVacuity
 #print axioms RelativeFM.Spaces.BoxGeneration.lemma_5_4_of_factorization_nonVacuity
 #print axioms RelativeFM.Spaces.BoxGeneration.isZero_of_orthogonal_box_unit_iff_nonVacuity
+#print axioms RelativeFM.Spaces.RelPerfect.AffinePushIsLEInput
+#print axioms RelativeFM.Spaces.RelPerfect.Tag08GBFourInput
+#print axioms RelativeFM.Spaces.RelPerfect.AffineYonedaMapInput
+#print axioms RelativeFM.Spaces.RelPerfect.isLE_of_isLE_obj
+#print axioms RelativeFM.Spaces.RelPerfect.isGE_of_isGE_obj
+#print axioms RelativeFM.Spaces.RelPerfect.dbqc_iff
+#print axioms RelativeFM.Spaces.RelPerfect.dbqc_of_iso
+#print axioms RelativeFM.Spaces.RelPerfect.isGE_push
+#print axioms RelativeFM.Spaces.RelPerfect.lemma_4_3
+#print axioms RelativeFM.Spaces.RelPerfect.lemma_4_3_of_isQcqsHom
+#print axioms RelativeFM.Spaces.RelPerfect.dbqc_pull_of_isFlat
+#print axioms RelativeFM.Spaces.RelPerfect.dbqc_of_dbqc_pull
+#print axioms RelativeFM.Spaces.RelPerfect.pullTensorIso
+#print axioms RelativeFM.Spaces.RelPerfect.pullSquareIso
+#print axioms RelativeFM.Spaces.RelPerfect.pullTensorSquareIso
+#print axioms RelativeFM.Spaces.RelPerfect.dbqc_unitD
+#print axioms RelativeFM.Spaces.RelPerfect.remark_4_2_1
+#print axioms RelativeFM.Spaces.RelPerfect.PushReflectsBounded
+#print axioms RelativeFM.Spaces.RelPerfect.Lemma44Statement
+#print axioms RelativeFM.Spaces.RelPerfect.pushM
+#print axioms RelativeFM.Spaces.RelPerfect.pushUnit
+#print axioms RelativeFM.Spaces.RelPerfect.pushUnit_isRightDerivedFunctor
+#print axioms RelativeFM.Spaces.RelPerfect.isLE_push_of_isAffineHom
+#print axioms RelativeFM.Spaces.RelPerfect.pushReflectsBounded_of_isAffineHom
+#print axioms RelativeFM.Spaces.RelPerfect.pushReflectsBounded_of_isOpenImmersion
+#print axioms RelativeFM.Spaces.RelPerfect.lemma_4_4_of_factorization
+#print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_of_iso
+#print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_pull_comp
+#print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_of_pull
+#print axioms RelativeFM.Spaces.RelPerfect.prop_4_6
+#print axioms RelativeFM.Spaces.RelPerfect.prop_4_5_of_pushReflectsBounded
+#print axioms RelativeFM.Spaces.RelPerfect.prop_4_5_of_factorization
+#print axioms RelativeFM.Spaces.RelPerfect.IsQcqsScheme
+#print axioms RelativeFM.Spaces.RelPerfect.isQcqsScheme_of_isAffine
+#print axioms RelativeFM.Spaces.RelPerfect.FlatLocallyRelativelyPerfect
+#print axioms RelativeFM.Spaces.RelPerfect.EtaleLocallyRelativelyPerfect
+#print axioms RelativeFM.Spaces.RelPerfect.etaleLocally_of_flatLocally
+#print axioms RelativeFM.Spaces.RelPerfect.exists_affine_etale_chart
+#print axioms RelativeFM.Spaces.RelPerfect.isQuasiCompactSpace_yonedaSpace
+#print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_of_etaleLocally
+#print axioms RelativeFM.Spaces.RelPerfect.cor_4_7
+#print axioms RelativeFM.Spaces.RelPerfect.etaleLocally_of_isRelativelyPerfect
+#print axioms RelativeFM.Spaces.RelPerfect.thm_4_8_of_pushReflectsBounded
+#print axioms RelativeFM.Spaces.RelPerfect.prop_4_5_of_lemma_4_4
+#print axioms RelativeFM.Spaces.RelPerfect.thm_4_8_of_lemma_4_4
+#print axioms RelativeFM.Spaces.RelPerfect.thm_4_8_of_affine_charts
+#print axioms RelativeFM.Spaces.RelPerfect.thm_4_8_of_isAbsolutelySeparated
+#print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_id_unitD
+#print axioms RelativeFM.Spaces.RelPerfect.id_properties
+#print axioms RelativeFM.Spaces.RelPerfect.nonVacuity_section_4

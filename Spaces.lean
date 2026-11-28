@@ -44,6 +44,11 @@ import Spaces.QuasiPerfect.Bounded
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53
 import Spaces.QuasiPerfect.NonVacuity
+import Spaces.RelPerfect.Bounded
+import Spaces.RelPerfect.Inputs
+import Spaces.RelPerfect.Locality
+import Spaces.RelPerfect.NonVacuity
+import Spaces.RelPerfect.QuasiAffine
 import Spaces.RelativePerfect
 import Spaces.Stacks.Bridges
 import Spaces.Stacks.Corollaries
