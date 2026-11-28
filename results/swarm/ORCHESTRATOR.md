@@ -79,7 +79,8 @@ to you.
    and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm runs within the
    subscription only.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
    (or status `rejected`), start nothing, ask the running workers to commit and pause, and tell the
-   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)
+   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  The maintainer has extra usage turned off, so a session that reaches the limit
+   stops and waits; after the reset, ask each stopped worker to continue.
 5. If the orchestrator session ends, a new orchestrator session continues.  An
    automatic successor is **not** possible: sessions started by a scheduled task,
    and worker sessions, do not get the session-management tools (`get_session`,
