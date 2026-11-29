@@ -2080,6 +2080,30 @@ RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity : ∀ (B : Alge
   [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
   AlgebraicGeometry.Space.IsNoetherian B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj ∧
     ∃ c, Nonempty (RelativeFM.SpacesVerified.Duality.CompactificationHom c c)
+@RelativeFM.SpacesVerified.Duality.exists_dominating_compactification : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X}
+  (c₁ c₂ : RelativeFM.Spaces.Duality.Compactification f),
+  AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom →
+    ∃ c₃,
+      Nonempty (RelativeFM.SpacesVerified.Duality.CompactificationHom c₃ c₁) ∧
+        Nonempty (RelativeFM.SpacesVerified.Duality.CompactificationHom c₃ c₂)
+@RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X} (c₁ c₂ : RelativeFM.Spaces.Duality.Compactification f)
+  (hXN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj →
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
+      Nonempty
+        (RelativeFM.SpacesVerified.Duality.upperShriek c₁ ⋯ ⋯ ≅ RelativeFM.SpacesVerified.Duality.upperShriek c₂ ⋯ ⋯)
+RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  AlgebraicGeometry.Space.IsNoetherian B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj ∧
+    AlgebraicGeometry.Space.IsQuasiCompact B S hS
+        (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)).hom ∧
+      Nonempty
+        (RelativeFM.Spaces.Duality.Compactification
+          (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)))
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2502,5 +2526,12 @@ RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity : ∀ (B : Alge
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.exists_dominating_compactification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

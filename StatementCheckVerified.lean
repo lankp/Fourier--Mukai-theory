@@ -280,6 +280,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
 #check @RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom
 #check @RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_dominating_compactification
+#check @RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso
+#check @RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -546,3 +549,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom
 #print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_dominating_compactification
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
