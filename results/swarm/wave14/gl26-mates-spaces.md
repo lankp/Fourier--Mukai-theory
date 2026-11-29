@@ -13,8 +13,8 @@ the latest `origin/formalization`, in order, committing each verified piece:
    monoidal part as far as the `Spaces` closure allows; anything outside it is reported for
    `SpacesVerified` with the exact AxiomMath modules.
 
-The maintainer has been asked whether Lemmas 7.19 and 7.20 should assume the square fibered
-(your counterexample); keep the fibered statements until an answer arrives.  Files:
+The maintainer confirms Lemmas 7.19 and 7.20 require the square fibered: keep the fibered
+statements.  Files:
 `Spaces/Mates/` (new modules), `Spaces/BaseChange/` (new modules only; do not edit `Cube.lean`),
 import lines and audits.  Check the closure first.  Seven verification steps; `lake build Spaces`;
 both statement checks.  No `lake build SpacesVerified`.
