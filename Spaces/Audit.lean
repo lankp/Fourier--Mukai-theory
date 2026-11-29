@@ -801,3 +801,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
 #print axioms RelativeFM.Spaces.Mates.lemma_7_20_id
 #print axioms RelativeFM.Spaces.Mates.lemma_7_21_id
+-- GL26 Lemma 5.10 and Stacks 08J9 (wave 14, `Spaces/QuasiPerfectRest/Ballard.lean`)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIsoApp
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.exists_isGE_of_perf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_10
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_10_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorQcHomAdj
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isCompactAb_iff_perf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
