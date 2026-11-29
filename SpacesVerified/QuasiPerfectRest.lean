@@ -14,6 +14,7 @@ import SpacesVerified.PerfectLocality
 import SpacesVerified.Perfectness
 import SpacesVerified.Properness
 import SpacesVerified.QuasiPerfect
+import SpacesVerified.Statements
 import SpacesVerified.Supported
 
 /-!
@@ -24,6 +25,8 @@ Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The resul
 `SpacesVerified` and GL26 Lemma 5.4 (`lemma_5_4_unconditional`,
 `SpacesVerified/BoxGeneration.lean`):
 
+* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): `lemma_5_10_unconditional`;
+* **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`): `lemma_5_11_unconditional`;
 * **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): `lemma_5_13_unconditional`;
 * **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`): `lemma_5_14_unconditional`;
 * **Proposition 5.6** (`prop:preservation_of_perfect`): `proposition_5_6_unconditional`;
@@ -32,6 +35,8 @@ Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The resul
   other premise proved.
 
 The statements are those of `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean`.
+Non-vacuity of Lemmas 5.10 and 5.11: `lemma_5_10_nonVacuity_unconditional`,
+`lemma_5_11_nonVacuity_unconditional` (`f = 𝟙` on an affine space).
 -/
 
 noncomputable section
@@ -41,7 +46,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Sp
 namespace RelativeFM.SpacesVerified
 
 open RelativeFM.Spaces RelativeFM.Spaces.Duality RelativeFM.Spaces.BoxGeneration
-  RelativeFM.Spaces.QuasiPerfectRest
+  RelativeFM.Spaces.QuasiPerfectRest ZeroObject
 
 universe u
 
@@ -49,6 +54,67 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SheafOfModules.instAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-- **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`), unconditional: for `f : Y ⟶ X` a morphism of quasi-compact
+quasi-separated algebraic spaces and `E` an `f`-quasi-perfect pseudo-coherent complex on `Y`,
+`R𝓗om(E, f^× P)` is `f`-quasi-perfect for every `P ∈ Perf(X)`
+(`Spaces.QuasiPerfectRest.lemma_5_10` with its inputs proved). -/
+theorem lemma_5_10_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
+    (f : Y ⟶ X) (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1)
+    {E : D B S hS Y} (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E)
+    (P : (Spaces.Dqc X).FullSubcategory) (hP : Spaces.Perf X P.obj) :
+    IsQuasiPerfect f
+      (sheafHomObj E ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj P).obj) :=
+  lemma_5_10 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS)
+    (h0E55 := tag0E55 B S hS) (h08IN := tag08IN B S hS) (h0CR4 := tag0CR4 B S hS)
+    (h0A8A := tag0A8A B S hS) (h08FAb := tag08FABound B S hS) (htr := qcohTruncLE B S hS)
+    (hPq := perfectQcoh B S hS) (h09JB := tag09JB B S hS) (hGEt := perfectTensorGE B S hS)
+    (hpt := perfectTensorPseudoCoherent B S hS) f hf hXqc hE hpc P hP
+
+/-- **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`), unconditional: for
+`f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`, `E`
+is `f`-quasi-perfect iff `R𝓗om(E, f^×(-)) : D_qc(X) ⥤ D_qc(Y)` preserves small coproducts
+(`Spaces.QuasiPerfectRest.lemma_5_11` with its inputs proved). -/
+theorem lemma_5_11_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
+    (f : Y ⟶ X) (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
+    (adjY : (Spaces.Dqc Y).ι ⊣ Q) (E : (Spaces.Dqc Y).FullSubcategory)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) :
+    IsQuasiPerfect f E.obj ↔ ∀ J : Type u,
+      PreservesColimitsOfShape (Discrete J)
+        (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf ⋙ qcHom adjY E) :=
+  lemma_5_11 (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS) (h08F5 := tag08F5 B S hS)
+    (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h09M8 := tag09M8 B S hS)
+    (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
+    (hPq := perfectQcoh B S hS) f hf adjY E hXqc
+
+/-- **Lemma 5.10, non-vacuity**, unconditional: on an affine space `X = h_{T₀}`, with `f = 𝟙`,
+`E = 0` and `P = 0`, all hypotheses of `lemma_5_10_unconditional` hold
+(`Spaces.QuasiPerfectRest.lemma_5_10_nonVacuity` with its inputs proved). -/
+theorem lemma_5_10_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    ∃ (_ : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
+      (_ : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
+      IsQcqsHom hZ (𝟙 (Supported.representedSpace T₀)) ∧
+      IsQuasiPerfect (𝟙 (Supported.representedSpace T₀)) 0 ∧
+      IsPseudoCoherent (Supported.representedSpace T₀) 0 ∧
+      Spaces.Perf (Supported.representedSpace T₀) (zeroQc (Supported.representedSpace T₀)).obj :=
+  lemma_5_10_nonVacuity (affineQuasiSeparatedYoneda B S hS) (isQuasiCompactOfIsIso B S hS) hZ T₀
+    hT₀
+
+/-- **Lemma 5.11, non-vacuity**, unconditional: on an affine space `X = h_{T₀}`, with `f = 𝟙`, a
+coherator of `X` exists and `0 ∈ D_qc(X)`, so all hypotheses of `lemma_5_11_unconditional` hold
+(`Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity` with its inputs proved). -/
+theorem lemma_5_11_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    ∃ (_ : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
+      (_ : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
+      IsQcqsHom hZ (𝟙 (Supported.representedSpace T₀)) ∧
+      (∃ Q : D B S hS (Supported.representedSpace T₀) ⥤
+          (Spaces.Dqc (Supported.representedSpace T₀)).FullSubcategory,
+        Nonempty ((Spaces.Dqc (Supported.representedSpace T₀)).ι ⊣ Q)) ∧
+      Spaces.Dqc (Supported.representedSpace T₀) 0 :=
+  lemma_5_11_nonVacuity (affineQuasiSeparatedYoneda B S hS) (isQuasiCompactOfIsIso B S hS)
+    (tag0CR4 B S hS) hZ T₀ hT₀
 
 /-- **Lemma 5.13** (`lem:zero_iff_pushforward_zero`), unconditional: for `f : Y ⟶ X` a morphism of
 quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`,
