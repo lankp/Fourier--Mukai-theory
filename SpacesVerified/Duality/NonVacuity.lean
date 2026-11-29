@@ -2,6 +2,7 @@
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.ProperRestriction
+import SpacesVerified.Duality.UnboundedRestriction
 import Spaces.LP26.NonVacuity
 import SpacesVerified.Statements
 import Spaces.Duality.NonVacuity
@@ -22,6 +23,9 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
 * `upperTimesBaseChange_open_nonVacuity`: the square of identities of `h_S`, with `g = 𝟙` proper
   between Noetherian spaces, `v = 𝟙` a quasi-compact open immersion and `E = 0 ∈ D^+_qc`, satisfies
   every hypothesis of `isIso_upperTimesBaseChange_app_of_isOpenImmersion`;
+* `upperTimesBaseChange_isIso_nonVacuity`: the same square satisfies every hypothesis of
+  `isIso_upperTimesBaseChange_app_of_isPerfect_pull` (including its perfectness hypothesis) and of
+  `isIso_upperTimesBaseChange_app_of_isIso` (`f = 𝟙` is an isomorphism);
 * `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `lemma_2_23_times_affine` holds.
@@ -134,8 +138,37 @@ theorem upperTimesBaseChange_open_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     isIso_upperTimesBaseChange_app_of_isOpenImmersion hZ sq hf.isQcqsHom hp hN hN hoi hqc hN.1
       hN.2.1 hv _ hE⟩
 
+/-- **Non-vacuity of the unbounded open-immersion case of Lemma 2.23** (`lem:neeman188`, second
+part, case (1)), unconditionally: over an affine, locally Noetherian base `S`, the square of
+identities of `h_S` satisfies every hypothesis of `isIso_upperTimesBaseChange_app_of_isPerfect_pull`
+(its perfectness hypothesis included) and of `isIso_upperTimesBaseChange_app_of_isIso`. -/
+theorem upperTimesBaseChange_isIso_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (𝟙 (baseSpace B S hS)))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hYqc : IsQuasiCompactSpace B S hS (baseSpace B S hS).1)
+      (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom),
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧ IsNoetherian B S hS hZ (baseSpace B S hS).1 ∧
+        IsOpenImmersion B S hS
+          (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        IsQuasiCompact B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        IsIso (𝟙 (baseSpace B S hS)) ∧
+        (∀ c : Space.QuasicoherentDerivedCategory.{u, u} B S hS (baseSpace B S hS).1
+            (baseSpace B S hS).2, IsCompactObject.{u} c →
+          Spaces.Perf (baseSpace B S hS) ((pull (𝟙 (baseSpace B S hS))).obj
+            ((pushQc (𝟙 (baseSpace B S hS)) hg.qc hg.qs).obj c).obj)) ∧
+        IsIso ((upperTimesBaseChange sq hg hYqc hYqs hv).app (zeroQc _)) := by
+  obtain ⟨sq, hg, hYqc, hYqs, hv, hp, hN, hoi, hqc, -, -⟩ :=
+    upperTimesBaseChange_open_nonVacuity B S hS hZ
+  have hperf := isPerfect_pull_push_of_isIso hZ sq hg hv (inferInstance : IsIso (𝟙 _))
+  exact ⟨sq, hg, hYqc, hYqs, hv, hp, hN, hoi, hqc, inferInstance, hperf,
+    isIso_upperTimesBaseChange_app_of_isIso hZ sq hg hp hN hN hoi hqc hYqc hYqs hv inferInstance _⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity

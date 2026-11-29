@@ -170,24 +170,25 @@ abbrev upperTimesQAdj (g : X ⟶ Z) (hg : IsQcqsHom hZ g) :
     (chiData g hg).pushforward ⊣ upperTimesQ g hg :=
   upperTimesAdj g hg
 
-attribute [local instance] Dqc_isTriangulated in
-/-- **A map out of `c` into `g^×Q` is killed on a neighbourhood** (the core of the proof of
-Stacks 0A9P for algebraic spaces): in a cartesian square `W = X ×_Z Y` with `v : Y ⟶ Z` a
-quasi-compact open immersion, `g` satisfying the hypotheses of Stacks 0E55 and `Z` quasi-compact,
-let `Q ∈ D^+_qc(Z)` vanish on `Y` and let `c ∈ D_qc(X)` have `Rg_*c` pseudo-coherent.  Every
-`β : c ⟶ g^×Q` is killed by some `φ : M ⟶ c` with `Lu^*φ` invertible.
+variable (v) in
+/-- `Annihilates v P E`: every map `α : P ⟶ E` is killed by `I ⊗^L P ⟶ 𝒪_Z ⊗^L P ≅ P` for some
+perfect `s : I ⟶ 𝒪_Z` with `Lv^*s` invertible (the conclusion of Stacks 0A9C). -/
+def Annihilates (P E : D B S hS Z) : Prop :=
+  ∀ α : P ⟶ E, ∃ (I : D B S hS Z) (s : I ⟶ structureObj Z), Spaces.Perf Z I ∧
+    IsIso ((pull v).map s) ∧ ((tensor Z).map s).app P ≫ (tensorLeftUnitor Z).hom.app P ≫ α = 0
 
-The source's proof: the transpose `Rg_*c ⟶ Q` is killed by `I ⊗^L Rg_*c ⟶ Rg_*c` for a perfect
-`s : I ⟶ 𝒪_Z` invertible on `Y` (Stacks 0A9C, `exists_annihilator`); the projection formula
-(Stacks 08IN, AxiomMath's `isIso_quasicoherentPullbackComparisonData_projectionFormulaMap`) moves
-this up to `Lg^*I ⊗^L c ⟶ c ⟶ g^×Q`, and `Lg^*I ⊗^L c ⟶ c` is invertible on `W`. -/
-theorem exists_comp_eq_zero_upperTimes (sq : IsPullback u f g v) (hg : IsQcqsHom hZ g)
-    (hv : IsOpenImmersion B S hS v.hom) (hvqc : IsQuasiCompact B S hS v.hom)
-    (hZqc : IsQuasiCompactSpace B S hS Z.1)
-    (Q : Space.QuasicoherentDerivedCategory.{u, u} B S hS Z.1 Z.2) (hQ : DplusQc Z Q.obj)
-    (hQv : IsZero ((pull v).obj Q.obj))
+/-- **A map out of `c` into `g^×Q` is killed on a neighbourhood, given an annihilator on the
+base** (the formal half of the proof of Stacks 0A9P for algebraic spaces): in a cartesian square
+`W = X ×_Z Y` with `Lv^*` and `g` as in Stacks 0E55, let `β : c ⟶ g^×Q`.  If every map
+`Rg_*c ⟶ Q` is killed by `I ⊗^L Rg_*c ⟶ 𝒪_Z ⊗^L Rg_*c ≅ Rg_*c` for some perfect `s : I ⟶ 𝒪_Z`
+with `Lv^*s` invertible, then `β` is killed by some `φ : M ⟶ c` with `Lu^*φ` invertible: the
+projection formula (Stacks 08IN, AxiomMath's
+`isIso_quasicoherentPullbackComparisonData_projectionFormulaMap`) moves the vanishing up to
+`Lg^*I ⊗^L c ⟶ c ⟶ g^×Q`, and `Lg^*I ⊗^L c ⟶ c` is invertible on `W`. -/
+theorem exists_comp_eq_zero_upperTimes_of_annihilator (sq : IsPullback u f g v)
+    (hg : IsQcqsHom hZ g) (Q : Space.QuasicoherentDerivedCategory.{u, u} B S hS Z.1 Z.2)
     (c : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2)
-    (hc : IsPseudoCoherent Z ((pushQc g hg.qc hg.qs).obj c).obj)
+    (hann : Annihilates v ((pushQc g hg.qc hg.qs).obj c).obj Q.obj)
     (β : c ⟶ (upperTimesQ g hg).obj Q) :
     ∃ (M : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2) (φ : M ⟶ c),
       IsIso ((quasicoherentDerivedModulePullback u).map φ) ∧ φ ≫ β = 0 := by
@@ -205,8 +206,7 @@ theorem exists_comp_eq_zero_upperTimes (sq : IsPullback u f g v) (hg : IsQcqsHom
     (Dd.projectionFormulaMap c O).hom ≫ (Dd.pushforward.map θ.hom).hom ≫
       ((adj.homEquiv _ _).symm β).hom
   let α' : P ⟶ Qo := (tensorLeftUnitor Z).inv.app P ≫ rest
-  obtain ⟨I, s, hIperf, hsv, hz⟩ :=
-    exists_annihilator hZ v hv hvqc hZqc hg.tgtQs hc hQ hQv α'
+  obtain ⟨I, s, hIperf, hsv, hz⟩ := hann α'
   have hz2 : ((tensor Z).map s).app P ≫ rest = 0 := by
     have e1 : (tensorLeftUnitor Z).hom.app P ≫ (tensorLeftUnitor Z).inv.app P ≫ rest = rest :=
       Iso.hom_inv_id_app_assoc _ _ _
@@ -231,6 +231,26 @@ theorem exists_comp_eq_zero_upperTimes (sq : IsPullback u f g v) (hg : IsQcqsHom
     Functor.map_comp _ _ _]
   exact IsIso.comp_isIso' (isIso_pull_tensor_pull_map sq.w s hsv c.obj)
     (Iso.isIso_hom ((pull u).mapIso θa))
+
+attribute [local instance] Dqc_isTriangulated in
+/-- **A map out of `c` into `g^×Q` is killed on a neighbourhood** (the core of the proof of
+Stacks 0A9P for algebraic spaces): in a cartesian square `W = X ×_Z Y` with `v : Y ⟶ Z` a
+quasi-compact open immersion, `g` satisfying the hypotheses of Stacks 0E55 and `Z` quasi-compact,
+let `Q ∈ D^+_qc(Z)` vanish on `Y` and let `c ∈ D_qc(X)` have `Rg_*c` pseudo-coherent.  Every
+`β : c ⟶ g^×Q` is killed by some `φ : M ⟶ c` with `Lu^*φ` invertible: the annihilator is
+Stacks 0A9C (`exists_annihilator`). -/
+theorem exists_comp_eq_zero_upperTimes (sq : IsPullback u f g v) (hg : IsQcqsHom hZ g)
+    (hv : IsOpenImmersion B S hS v.hom) (hvqc : IsQuasiCompact B S hS v.hom)
+    (hZqc : IsQuasiCompactSpace B S hS Z.1)
+    (Q : Space.QuasicoherentDerivedCategory.{u, u} B S hS Z.1 Z.2) (hQ : DplusQc Z Q.obj)
+    (hQv : IsZero ((pull v).obj Q.obj))
+    (c : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2)
+    (hc : IsPseudoCoherent Z ((pushQc g hg.qc hg.qs).obj c).obj)
+    (β : c ⟶ (upperTimesQ g hg).obj Q) :
+    ∃ (M : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2) (φ : M ⟶ c),
+      IsIso ((quasicoherentDerivedModulePullback u).map φ) ∧ φ ≫ β = 0 :=
+  exists_comp_eq_zero_upperTimes_of_annihilator hZ sq hg Q c
+    (fun α => exists_annihilator hZ v hv hvqc hZqc hg.tgtQs hc hQ hQv α) β
 
 /-- For `g : X ⟶ Z` proper with `X`, `Z` Noetherian, `Rg_*` carries compact (= perfect) objects of
 `D_qc(X)` to pseudo-coherent objects (Stacks 08E8, 08IK, 09M8; AxiomMath's
@@ -272,22 +292,21 @@ variable (hZ : B.Contains (⊤_ Scheme.{u})) {W X Y Z : AlgebraicSpaces B S hS} 
   {f : W ⟶ Y} {g : X ⟶ Z} {v : Y ⟶ Z}
 
 attribute [local instance] Dqc_isTriangulated in
-/-- **Stacks 0A9P (2) for algebraic spaces** (GL26 `lem:neeman188`, second part, case (2), for an
-open immersion; Neeman, arXiv:1406.7599, Lemma 5.20 (ii)): in a cartesian square `W = X ×_Z Y`
-with `g : X ⟶ Z` proper between Noetherian spaces and `v : Y ⟶ Z` a quasi-compact open immersion,
-the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D, `upperTimesBaseChange`) is an
-isomorphism for every `E ∈ D^+_qc(Z)`.
-
-The proof is that of Stacks 0A9N: the map is `Lu^*` of `g^×` of the unit `E ⟶ Rv_*Lv^*E`,
-followed by isomorphisms (Stacks 0E5C; the counit of `Lu^* ⊣ Ru_*` is invertible, `u` being an
-open immersion); the fibre `C` of the unit lies in `D^+_qc(Z)` and vanishes on `Y`, so
-`Lu^*g^×C = 0` (`isZero_pull_upperTimes_of_isProper`). -/
-theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion (sq : IsPullback u f g v)
-    (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
-    (hZN : IsNoetherian B S hS hZ Z.1) (hv : IsOpenImmersion B S hS v.hom)
+/-- **The base change map at `E` is invertible once `Lu^*g^×` kills the fibre of the unit**
+(the reduction of Stacks 0A9N): in a cartesian square `W = X ×_Z Y` with `v : Y ⟶ Z` a
+quasi-compact open immersion, the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is
+`Lu^*` of `g^×` of the unit `E ⟶ Rv_*Lv^*E` followed by isomorphisms (Stacks 0E5C; the counit of
+`Lu^* ⊣ Ru_*` is invertible).  So it is invertible as soon as `Lu^*g^×C = 0` for every `C`
+vanishing on `Y` that is bounded below when `E` is (the fibre of the unit is such a `C`). -/
+theorem isIso_upperTimesBaseChange_app_of_isZero (sq : IsPullback u f g v)
+    (hg : IsQcqsHom hZ g) (hv : IsOpenImmersion B S hS v.hom)
     (hvqc : IsQuasiCompact B S hS v.hom) (hYqc : IsQuasiCompactSpace B S hS Y.1)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (hvf : IsFlat B S hS v.hom)
-    (E : (Spaces.Dqc Z).FullSubcategory) (hE : DplusQc Z E.obj) :
+    (E : (Spaces.Dqc Z).FullSubcategory)
+    (hker : ∀ C : Space.QuasicoherentDerivedCategory.{u, u} B S hS Z.1 Z.2,
+      IsZero ((pull v).obj C.obj) →
+        (DerivedCategoryB.IsBoundedBelow E.obj → DerivedCategoryB.IsBoundedBelow C.obj) →
+          IsZero ((quasicoherentDerivedModulePullback u).obj ((upperTimesQ g hg).obj C))) :
     IsIso ((upperTimesBaseChange sq hg hYqc hYqs hvf).app E) := by
   have hu : IsOpenImmersion B S hS u.hom := isOpenImmersion_of_isPullback _ _ _ sq.flip hv
   have huqc : IsQuasiCompact B S hS u.hom := isQuasiCompact_of_isPullback' sq.flip hvqc
@@ -323,30 +342,43 @@ theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion (sq : IsPullback u f g
         adjV.counit.app ((quasicoherentDerivedModulePullback v).obj E)) := by
       rw [h]; exact IsIso.id _
     exact IsIso.of_isIso_comp_right _ (adjV.counit.app _)
-  -- `C ∈ D^+_qc(Z)`: `E` and `Rv_*Lv^*E` are bounded below (Stacks 08FA-free: `Rv_*` is left
-  -- t-exact, `Lv^*` is exact for `v` étale)
-  have hpush : DerivedCategoryB.IsBoundedBelow
-      ((quasicoherentDerivedPushforward B S hS v
-        (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Z.2 hg.tgtQs hYqc v.hom)
-        (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs v.hom)).obj
-          ((quasicoherentDerivedModulePullback v).obj E)).obj := by
-    obtain ⟨n, hn⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).1
-      (isBoundedBelow_smallEtaleDerivedModulePullback_of_isEtale v hét E.obj hE.1)
-    exact (DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
-      ⟨n, isGE_derivedModulePushforward_obj_of_isGE B S hS v _ n hn⟩
-  have hC : DplusQc Z C.obj := by
-    refine ⟨?_, C.property⟩
+  -- `C` is bounded below when `E` is: `Rv_*` is left t-exact, `Lv^*` exact (`v` étale)
+  have hCb : DerivedCategoryB.IsBoundedBelow E.obj → DerivedCategoryB.IsBoundedBelow C.obj := by
+    intro hEb
+    have hpush : DerivedCategoryB.IsBoundedBelow
+        ((quasicoherentDerivedPushforward B S hS v
+          (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Z.2 hg.tgtQs hYqc v.hom)
+          (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs v.hom)).obj
+            ((quasicoherentDerivedModulePullback v).obj E)).obj := by
+      obtain ⟨n, hn⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).1
+        (isBoundedBelow_smallEtaleDerivedModulePullback_of_isEtale v hét E.obj hEb)
+      exact (DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
+        ⟨n, isGE_derivedModulePushforward_obj_of_isGE B S hS v _ n hn⟩
     have hTD := (ObjectProperty.ι (Spaces.Dqc Z)).map_distinguished _ hT
     have hinv := inv_rot_of_distTriang _ hTD
     exact DerivedCategoryB.isBoundedBelow_mem_obj₂_of_distinguished _ hinv
-      (DerivedCategoryB.isBoundedBelow_shift _ hpush) hE.1
-  have hZero : IsZero ((quasicoherentDerivedModulePullback u).obj ((upperTimesQ g hg).obj C)) :=
-    isZero_pull_upperTimes_of_isProper hZ sq hg hgp hXN hZN hv hvqc C hC
-      ((isZero_iff_isZero_obj _).1 hCv)
+      (DerivedCategoryB.isBoundedBelow_shift _ hpush) hEb
+  have hZero := hker C ((isZero_iff_isZero_obj _).1 hCv) hCb
   have hT1 := (quasicoherentDerivedRightAdjoint hZ g hg.srcQc hg.srcQs hg.tgtQs).map_distinguished
     _ hT
   have hT2 := (quasicoherentDerivedModulePullback u).map_distinguished _ hT1
   exact (Triangle.isZero₁_iff_isIso₂ _ hT2).1 hZero
+
+/-- **Stacks 0A9P (2) for algebraic spaces** (GL26 `lem:neeman188`, second part, case (2), for an
+open immersion; Neeman, arXiv:1406.7599, Lemma 5.20 (ii)): in a cartesian square `W = X ×_Z Y`
+with `g : X ⟶ Z` proper between Noetherian spaces and `v : Y ⟶ Z` a quasi-compact open immersion,
+the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D, `upperTimesBaseChange`) is an
+isomorphism for every `E ∈ D^+_qc(Z)`: the fibre of the unit `E ⟶ Rv_*Lv^*E` lies in
+`D^+_qc(Z)` and vanishes on `Y`, so `isZero_pull_upperTimes_of_isProper` applies. -/
+theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion (sq : IsPullback u f g v)
+    (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
+    (hZN : IsNoetherian B S hS hZ Z.1) (hv : IsOpenImmersion B S hS v.hom)
+    (hvqc : IsQuasiCompact B S hS v.hom) (hYqc : IsQuasiCompactSpace B S hS Y.1)
+    (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (hvf : IsFlat B S hS v.hom)
+    (E : (Spaces.Dqc Z).FullSubcategory) (hE : DplusQc Z E.obj) :
+    IsIso ((upperTimesBaseChange sq hg hYqc hYqs hvf).app E) :=
+  isIso_upperTimesBaseChange_app_of_isZero hZ sq hg hv hvqc hYqc hYqs hvf E fun C hCv hCb =>
+    isZero_pull_upperTimes_of_isProper hZ sq hg hgp hXN hZN hv hvqc C ⟨hCb hE.1, C.property⟩ hCv
 
 end Locality
 
@@ -355,4 +387,5 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.isZero_pull_of_forall_exists_comp_eq_zero
 #print axioms RelativeFM.SpacesVerified.Duality.exists_comp_eq_zero_upperTimes
 #print axioms RelativeFM.SpacesVerified.Duality.isZero_pull_upperTimes_of_isProper
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isZero
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion

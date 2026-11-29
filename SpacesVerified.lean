@@ -18,6 +18,7 @@ import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.Sigma
+import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.LocallySmall
 import SpacesVerified.LP26
 import SpacesVerified.LP26Inputs
