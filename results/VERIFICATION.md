@@ -42,7 +42,7 @@ compiles.  Only the orchestrator re-records a baseline (`--update`), for additio
 |---|---|---|---|
 | `scripts/check_statements.sh` | `StatementCheck.lean` | `results/statement-baseline.txt` | 15 |
 | `scripts/check_statements.sh --spaces` | `StatementCheckSpaces.lean` | `results/statement-baseline-spaces.txt` | 9 |
-| `scripts/check_statements.sh --verified` | `StatementCheckVerified.lean` | `results/statement-baseline-verified.txt` | 311 |
+| `scripts/check_statements.sh --verified` | `StatementCheckVerified.lean` | `results/statement-baseline-verified.txt` | 319 |
 
 ## CI
 
