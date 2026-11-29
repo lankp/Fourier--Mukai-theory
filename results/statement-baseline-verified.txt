@@ -2703,6 +2703,97 @@ RelativeFM.SpacesVerified.torIndependentCompRight : ∀ (B : AlgebraicGeometry.B
           (∃ p, RelativeFM.Spaces.Statements.IsClosedPt p) ∧
             RelativeFM.Spaces.Dbqc (RelativeFM.Spaces.Supported.representedSpace T₀) 0 ∧
               RelativeFM.Spaces.IsPseudoCoherent (RelativeFM.Spaces.Supported.representedSpace T₀) 0
+RelativeFM.SpacesVerified.pullTensorAssoc : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Mates.PullTensorAssocInput B S hS
+@RelativeFM.SpacesVerified.pullMonoidal_unconditional : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {X X' : AlgebraicGeometry.AlgebraicSpaces B S hS} → (g : X' ⟶ X) → (RelativeFM.Spaces.pull g).Monoidal
+@RelativeFM.SpacesVerified.pullQcMonoidal_unconditional : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {X X' : AlgebraicGeometry.AlgebraicSpaces B S hS} → (g : X' ⟶ X) → (RelativeFM.Spaces.pullQc ⋯ g).Monoidal
+@RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X X' : AlgebraicGeometry.AlgebraicSpaces B S hS} (g : X' ⟶ X)
+  (K L : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+  (CategoryTheory.Functor.OplaxMonoidal.δ (RelativeFM.Spaces.pullQc ⋯ g) K L).hom =
+    (AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g).hom.app (K.obj, L.obj)
+@RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X Y : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : X ⟶ Y),
+  ((RelativeFM.Spaces.Mates.dqcRestriction hZ ⋯ ⋯).pull f).IsTriangulated
+@RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X Y : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : X ⟶ Y),
+  ((RelativeFM.Spaces.Mates.dqcRestriction hZ ⋯ ⋯).push f).IsTriangulated
+@RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X Y : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : X ⟶ Y),
+  ((RelativeFM.Spaces.Mates.dqcRestriction hZ ⋯ ⋯).adj f).CommShift ℤ
+@RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X Y Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z),
+  CategoryTheory.NatTrans.CommShift ((RelativeFM.Spaces.Mates.dqcRestriction hZ ⋯ ⋯).pullComp f g).hom ℤ
+@RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
+  CategoryTheory.NatTrans.CommShift ((RelativeFM.Spaces.Mates.dqcRestriction hZ ⋯ ⋯).pullId X).hom ℤ
+@RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X Y Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z),
+  CategoryTheory.NatTrans.CommShift ((RelativeFM.Spaces.Mates.dqc hZ ⋯ ⋯).pushComp f g).hom ℤ
+@RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
+  CategoryTheory.NatTrans.CommShift ((RelativeFM.Spaces.Mates.dqc hZ ⋯ ⋯).pushId X).hom ℤ
+@RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {C : RelativeFM.FMCube (AlgebraicGeometry.AlgebraicSpaces B S hS)}
+  (hC : RelativeFM.Spaces.BaseChange.PushQcqs C) {K : RelativeFM.Spaces.D B S hS C.Y₁₂}
+  (hK : RelativeFM.Spaces.Dqc C.Y₁₂ K),
+  (CategoryTheory.mateEquiv (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₁ ⋯ ⋯)
+        (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₂ ⋯ ⋯))
+      (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ hC hK) =
+    RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ hC hK
+@RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {C : RelativeFM.FMCube (AlgebraicGeometry.AlgebraicSpaces B S hS)}
+  (hC : RelativeFM.Spaces.BaseChange.PushQcqs C) {K : RelativeFM.Spaces.D B S hS C.Y₁₂}
+  (hK : RelativeFM.Spaces.Dqc C.Y₁₂ K),
+  RelativeFM.CounitSquare (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₁ ⋯ ⋯)
+    (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₂ ⋯ ⋯) (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ hC hK)
+    (RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ hC hK)
+@RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {C : RelativeFM.FMCube (AlgebraicGeometry.AlgebraicSpaces B S hS)}
+  (hC : RelativeFM.Spaces.BaseChange.PushQcqs C) {K : RelativeFM.Spaces.D B S hS C.Y₁₂}
+  (hK : RelativeFM.Spaces.Dqc C.Y₁₂ K),
+  RelativeFM.UnitSquare (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₁ ⋯ ⋯)
+    (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₂ ⋯ ⋯) (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ hC hK)
+    (RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ hC hK)
+@RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {C : RelativeFM.FMCube (AlgebraicGeometry.AlgebraicSpaces B S hS)}
+  (hC : RelativeFM.Spaces.BaseChange.PushQcqs C) {K : RelativeFM.Spaces.D B S hS C.Y₁₂}
+  (hK : RelativeFM.Spaces.Dqc C.Y₁₂ K),
+  AlgebraicGeometry.Space.IsFlat B S hS C.f'₁.hom →
+    AlgebraicGeometry.Space.IsFlat B S hS C.f'₂.hom →
+      AlgebraicGeometry.Space.IsQuasiCompact B S hS C.t'.hom →
+        AlgebraicGeometry.Space.IsQuasiSeparated B S hS C.t'.hom →
+          CategoryTheory.IsIso (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ hC hK) ∧
+            CategoryTheory.IsIso (RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ hC hK) ∧
+              (CategoryTheory.mateEquiv (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₁ ⋯ ⋯)
+                    (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯ C.t₂ ⋯ ⋯))
+                  (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ hC hK) =
+                RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ hC hK
+@RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
+  CategoryTheory.IsIso (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ ⋯ ⋯) ∧
+    CategoryTheory.IsIso (RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ ⋯ ⋯) ∧
+      (CategoryTheory.mateEquiv
+            (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯
+              (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X.obj).t₁ ⋯ ⋯)
+            (RelativeFM.Spaces.BaseChange.adjQc ⋯ ⋯
+              (RelativeFM.FMCube.constFMCube (AlgebraicGeometry.AlgebraicSpaces B S hS) X.obj).t₂ ⋯ ⋯))
+          (RelativeFM.Spaces.BaseChange.alphaQc ⋯ ⋯ ⋯ ⋯ ⋯) =
+        RelativeFM.Spaces.BaseChange.betaQc ⋯ ⋯ ⋯ ⋯ ⋯
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3231,3 +3322,41 @@ RelativeFM.SpacesVerified.torIndependentCompRight : ∀ (B : AlgebraicGeometry.B
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.pullTensorAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.pullMonoidal_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.pullQcMonoidal_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

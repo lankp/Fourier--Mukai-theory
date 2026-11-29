@@ -342,6 +342,22 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
 #check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
 #check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
+#check @RelativeFM.SpacesVerified.pullTensorAssoc
+#check @RelativeFM.SpacesVerified.pullMonoidal_unconditional
+#check @RelativeFM.SpacesVerified.pullQcMonoidal_unconditional
+#check @RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -670,3 +686,19 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
 #print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
 #print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
+#print axioms RelativeFM.SpacesVerified.pullTensorAssoc
+#print axioms RelativeFM.SpacesVerified.pullMonoidal_unconditional
+#print axioms RelativeFM.SpacesVerified.pullQcMonoidal_unconditional
+#print axioms RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
