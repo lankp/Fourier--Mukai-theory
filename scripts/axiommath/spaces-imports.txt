@@ -120,3 +120,18 @@ StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
 # modules beyond the list above (total closure 4 773), free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
 StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange
+# GL26 Lemmas 2.8, 2.9 (independence of the representative) and 2.19 (wave13/gl26-prelim-points):
+# decent spaces (03I8); the lower-shriek extension to `Spec ℤ` preserves algebraic spaces (03I4 (3))
+# and reflects properties of representable morphisms; the structure morphism to `Spec ℤ`; Stacks
+# 03WM (1) ⟺ (2) and 01SO for quasi-affine morphisms; a quasi-compact diagonal is quasi-affine
+# (02X3); `holdsOnEveryEtaleChart_yoneda_map` (flatness of a morphism of field spectra).  Together
+# 1 module beyond the list above (`QuasiCompactDiagonalQuasiAffine`; total closure 4 755), free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Decent
+StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.ChangeOfBaseScheme
+StacksFrontier.CategoryTheory.Sites.Localization.RelocalizeRepresentable
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartSmallerBase
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineRepresentable
+StacksFrontier.AlgebraicGeometry.Morphisms.Affine.QuasiAffineStability
+StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
+StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation

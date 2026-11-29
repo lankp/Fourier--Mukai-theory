@@ -65,6 +65,10 @@ import Spaces.Properness.Inputs
 import Spaces.Properness.Lemma57
 import Spaces.Properness.NonVacuity
 import Spaces.Properness.Proposition62
+import Spaces.Points.NonVacuity
+import Spaces.Points.QuasiAffine
+import Spaces.Points.Residual
+import Spaces.Points.Support
 import Spaces.QuasiPerfect.Bounded
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53
