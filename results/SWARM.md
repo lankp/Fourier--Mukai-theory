@@ -34,7 +34,7 @@ A task is ready when
 2. it lives in new files, so that no two workers in a wave edit the same file;
 3. its statement can be checked against the manuscript by reading it.
 
-Up to eight workers run at once (ORCHESTRATOR.md).  Each worker is a full session, so
+At most four sessions work at once, the verifier included (ORCHESTRATOR.md).  Each worker is a full session, so
 cost grows linearly with the wave, and shared files (`FourierMukai.lean`,
 `Audit.lean`) are the only expected conflicts.
 
