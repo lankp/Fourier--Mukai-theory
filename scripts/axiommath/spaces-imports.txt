@@ -162,3 +162,7 @@ StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
 # (total closure 4 870), free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Perfect.TorIndependence
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
+# GL26 Lemma 2.13, monoidal (wave14/gl26-mates-spaces): an associative cotensorator with
+# `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
+# `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
