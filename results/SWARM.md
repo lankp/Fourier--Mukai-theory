@@ -117,9 +117,11 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 |---|---|---|
 | `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: clean-up, 5.6, 5.13, 5.14; continues as `wave14/gl26-section5-ballard`: 5.10, 5.11 merged 29 Nov, with Neeman 1996 Thm 5.1 from Mathlib; then `wave14/gl26-points-nakayama`) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
 | `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
-| `wave14/gl26-mates-spaces` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 10.2 over spaces; Lemma 2.13 (Δ and monoidal parts) | `Spaces/Mates/`, `Spaces/BaseChange/` |
+| `wave14/gl26-mates-spaces` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 29 Nov: Lemma 10.2 on D_qc, Lemma 2.13 Δ and monoidal parts) | Lemma 10.2 over spaces; Lemma 2.13 (Δ and monoidal parts) | `Spaces/Mates/`, `Spaces/BaseChange/` |
 | `wave14/gl26-points-nakayama` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: derived Nakayama for f.g. cohomology; bridge briefs for 2.9, 3.9 to the verifier) | Lemma 2.9 (support equality; derived Nakayama for coherent cohomology), Lemma 3.9 and Prop 3.12's closed-point variants | `Spaces/Points/`, `Spaces/Perfectness/` |
-| `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Lemma 7.20 (1)⇒(3) (maintainer: as a separate task, now) | `Spaces/Mates/` |
+| `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: Tor from charts, both pastings of θ, the cube step; targets for Prop 1.4 and the affine step) | Lemma 7.20 (1)⇒(3) | `Spaces/Mates/` |
+| `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Prop 5.12; Prop 5.16 as far as possible without 5.15 | `Spaces/QuasiPerfectRest/` |
+| `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
