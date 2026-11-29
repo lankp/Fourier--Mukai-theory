@@ -305,6 +305,22 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_23_times_affine
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
+#check @RelativeFM.SpacesVerified.tag08IR
+#check @RelativeFM.SpacesVerified.torIndependentOfFlat
+#check @RelativeFM.SpacesVerified.torIndependentSymm
+#check @RelativeFM.SpacesVerified.torIndependentCompRight
+#check @RelativeFM.SpacesVerified.lemma_7_20_three_imp_one_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_19_unconditional
+#check @RelativeFM.SpacesVerified.isIso_theta_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_20_one_iff_two_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_20_three_imp_two_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_21_one_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_21_two_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_21_unconditional
+#check @RelativeFM.SpacesVerified.nonempty_sp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_19_id_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_20_id_unconditional
+#check @RelativeFM.SpacesVerified.lemma_7_21_id_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -596,3 +612,19 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_times_affine
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
+#print axioms RelativeFM.SpacesVerified.tag08IR
+#print axioms RelativeFM.SpacesVerified.torIndependentOfFlat
+#print axioms RelativeFM.SpacesVerified.torIndependentSymm
+#print axioms RelativeFM.SpacesVerified.torIndependentCompRight
+#print axioms RelativeFM.SpacesVerified.lemma_7_20_three_imp_one_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_19_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_theta_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_20_one_iff_two_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_20_three_imp_two_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_21_one_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_21_two_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_21_unconditional
+#print axioms RelativeFM.SpacesVerified.nonempty_sp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_19_id_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_20_id_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_7_21_id_unconditional
