@@ -73,7 +73,7 @@ to you.
    heavily used), do not launch; schedule the launch (`send_later`) for just
    after the next reset.**  Run at most **four** working sessions at a time, the persistent verifier included (maintainer, 29 November 2026: back to the earlier size after seven workers reached the five-hour limit at 00:43 UTC on 29 November).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most four sessions
    working; a new task goes first to a finished (warm) worker, and a new session is started
-   only when no warm worker fits; Opus for every task (Fable only if the maintainer asks); on
+   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs when the weekly limit is near its end and would otherwise go unused (maintainer, 29 November 2026); on
    `allowed_warning` start no new task and ask the running ones to finish their current piece, commit
    and wait, then resume them after the reset; launch a new task only when status is `allowed` and a
    slot of the four is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,

@@ -108,8 +108,14 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 | `wave13/gl26-properness-perfect` (`session_0111iGd9Fed7EZQjnMFBqHum`, Opus; merged 29 Nov, archived: 5.7, 6.1, 6.2 ⇒ from inputs; 6.5, 6.7 to SpacesVerified) | Lemma 5.7, Lemmas 6.1, 6.5, 6.7, Proposition 6.2 (`prop:stacky_all_coincide`) | `Spaces/Properness/` |
 | `wave13/gl26-dbcoh-preservation` (`session_0111iGd5xi542ZWPBUkqyNzB`, Fable; merged 29 Nov, archived: 6.8, 6.10, 6.12, 6.13 from inputs, 6.8 ⇐ from Thm 1.3) | Proposition 6.8 (`prop:preservation_of_dbcoh`), Lemmas 6.10, 6.12; if time, 6.13–6.16, Corollary 6.18 | `Spaces/Dbcoh/` |
 | `wave13/gl26-appendix-a` (`session_0111iGd7cYvTtXgqYgLbqgiT`, Opus, added 21:47; merged 29 Nov, archived: A.1 proved; A.2, A.3, A.8 (via A.9) from inputs; A.7 for factorizations) | Lemmas A.1, A.2, A.3, A.7, A.8 | `Spaces/AppendixA/` |
-| `wave13/gl26-prelim-points` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, added 21:47) | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
+| `wave13/gl26-prelim-points` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, added 21:47); merged 29 Nov: 2.8, 2.19 as stated, 2.9 independence; then reused for wave 14 clean-up | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
 | `wave13/gl26-mates-geometry` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, added 21:47) | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
+
+## Wave 14 (from 29 Nov, one task per free slot; briefs in `results/swarm/wave14/`)
+
+| task | results | files |
+|---|---|---|
+| `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
