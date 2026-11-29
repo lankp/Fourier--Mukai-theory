@@ -16,6 +16,7 @@ import SpacesVerified.Duality.Chi
 import SpacesVerified.Duality.Kill
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
+import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.LocallySmall
 import SpacesVerified.LP26

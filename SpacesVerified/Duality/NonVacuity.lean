@@ -1,6 +1,8 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.BaseChange
+import SpacesVerified.Duality.ProperRestriction
+import Spaces.LP26.NonVacuity
 import SpacesVerified.Statements
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
@@ -17,6 +19,9 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
 * `lemma_2_24_nonVacuity`: `f = 𝟙_X` is a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with the
   trivial compactification `𝟙 = 𝟙 ∘ 𝟙`, and `E = G = 0` (the zero object is perfect); the
   conclusions of `lemma_2_24_perfect` hold;
+* `upperTimesBaseChange_open_nonVacuity`: the square of identities of `h_S`, with `g = 𝟙` proper
+  between Noetherian spaces, `v = 𝟙` a quasi-compact open immersion and `E = 0 ∈ D^+_qc`, satisfies
+  every hypothesis of `isIso_upperTimesBaseChange_app_of_isOpenImmersion`;
 * `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `lemma_2_23_times_affine` holds.
@@ -91,7 +96,46 @@ theorem lemma_2_23_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
   exact ⟨sq, hf.isQcqsHom, hN.1, hN.2.1, hv, hp, hN, hE,
     lemma_2_23_times_affine (𝟙 (baseObj B S hS)) sq hp hf.isQcqsHom hN hN.1 hN.2.1 hv _ hE⟩
 
+/-- **Non-vacuity of the `D^+` open-immersion case of Lemma 2.23** (`lem:neeman188`, second part,
+case (2)), unconditionally: over an affine, locally Noetherian base `S`, the square of identities
+of `h_S` satisfies every hypothesis of `isIso_upperTimesBaseChange_app_of_isOpenImmersion` with
+`E = 0`. -/
+theorem upperTimesBaseChange_open_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (𝟙 (baseSpace B S hS)))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hYqc : IsQuasiCompactSpace B S hS (baseSpace B S hS).1)
+      (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom),
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧ IsNoetherian B S hS hZ (baseSpace B S hS).1 ∧
+        IsOpenImmersion B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        IsQuasiCompact B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+        IsIso ((upperTimesBaseChange sq hg hYqc hYqs hv).app (zeroQc _)) := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  have sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+      (𝟙 (baseSpace B S hS)) := IsPullback.of_id_fst
+  have hf := isNoethSepFpHom_id hZ (isQuasiCompactOfIsIso B S hS) hN
+  have hv : IsFlat B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom :=
+    isFlatId B S hS (baseSpace B S hS).2
+  have hp : IsProperHom (𝟙 (baseSpace B S hS)) :=
+    isProperHom_id B S hS (tag06LT B S hS) (isQuasiCompactOfIsIso B S hS)
+      (universallyClosedOfIsIso B S hS) _
+  have hoi : IsOpenImmersion B S hS
+      (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom :=
+    LP26.isOpenImmersion_id (baseSpace B S hS)
+  have hqc : IsQuasiCompact B S hS
+      (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom :=
+    hf.isQcqsHom.qc
+  have hE : DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
+    ⟨DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _), (zeroQc _).property⟩
+  exact ⟨sq, hf.isQcqsHom, hN.1, hN.2.1, hv, hp, hN, hoi, hqc, hE,
+    isIso_upperTimesBaseChange_app_of_isOpenImmersion hZ sq hf.isQcqsHom hp hN hN hoi hqc hN.1
+      hN.2.1 hv _ hE⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity

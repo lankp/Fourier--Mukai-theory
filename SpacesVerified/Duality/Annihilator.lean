@@ -66,7 +66,8 @@ theorem exists_annihilator {P E : D B S hS X} (hP : IsPseudoCoherent X P) (hE : 
   let c : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2 :=
     ⟨structureObj X, Dqc_structureObj X⟩
   let Rq : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2 := ⟨R, hRqc⟩
-  have hc : IsCompactObject.{u} c := (isCompactObject_iff_isPerfect X hXqc hXqs c).2 (isPerfect_unit X)
+  have hc : IsCompactObject.{u} c :=
+    (isCompactObject_iff_isPerfect X hXqc hXqs c).2 (isPerfect_unit X)
   let α' : structureObj X ⟶ R := adj.homEquiv _ _ ((tensorLeftUnitor X).hom.app P ≫ α)
   obtain ⟨c', s, hc', hs, hsα⟩ := exists_kill_open hZ v hv hvqc hXqc hXqs hc
     (ObjectProperty.homMk α' : c ⟶ Rq) ((isZero_iff_isZero_obj _).2 hRV)
