@@ -1,0 +1,121 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import Spaces
+import SpacesVerified.BaseChange
+import SpacesVerified.BoxGeneration
+import SpacesVerified.Coherence
+import SpacesVerified.Conservative
+import SpacesVerified.Dbcoh
+import SpacesVerified.Detecting
+import SpacesVerified.Discharge
+import SpacesVerified.Duality
+import SpacesVerified.InternalHom
+import SpacesVerified.LP26Inputs
+import SpacesVerified.PerfectLocality
+import SpacesVerified.Perfectness
+import SpacesVerified.Properness
+import SpacesVerified.QuasiPerfect
+import SpacesVerified.Supported
+
+/-!
+# GL26 §5, the rest, and Proposition 6.8 ⇐, unconditional
+
+Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The results of
+`Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean` use only tagged inputs proved in
+`SpacesVerified` and GL26 Lemma 5.4 (`lemma_5_4_unconditional`,
+`SpacesVerified/BoxGeneration.lean`):
+
+* **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): `lemma_5_13_unconditional`;
+* **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`): `lemma_5_14_unconditional`;
+* **Proposition 5.6** (`prop:preservation_of_perfect`): `proposition_5_6_unconditional`;
+* **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`):
+  `proposition_6_8_mpr_of_theorem_1_3`, **conditional on GL26 Theorem 1.3** (`theorem_1_3Statement`, not proved in the tree), every
+  other premise proved.
+
+The statements are those of `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean`.
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+
+namespace RelativeFM.SpacesVerified
+
+open RelativeFM.Spaces RelativeFM.Spaces.Duality RelativeFM.Spaces.BoxGeneration
+  RelativeFM.Spaces.QuasiPerfectRest
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-- **Lemma 5.13** (`lem:zero_iff_pushforward_zero`), unconditional: for `f : Y ⟶ X` a morphism of
+quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`,
+`E ∈ D_qc(Y)` is zero iff `Rf_*(E ⊗^L P) ≅ 0` (`Spaces.QuasiPerfectRest.lemma_5_13` with its
+inputs proved). -/
+theorem lemma_5_13_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    (P : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) (hP : IsCompactGeneratorQc P)
+    (E : D B S hS Y) (hE : Spaces.Dqc Y E) :
+    IsZero E ↔ IsZero ((push f).obj (tensorObj E (qcObj P))) :=
+  lemma_5_13 (tag06UQ B S hS) (supportTriangulated B S hS) (tag0AED B S hS) (tag0GFD B S hS)
+    (tag09M8 B S hS) (perfectQcoh B S hS) hZ f hf P hP E hE
+
+/-- **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`), unconditional: for `f : Y ⟶ X`
+separated of finite presentation between Noetherian algebraic spaces and a Nagata
+compactification `c : f = p ∘ j`, `f^! = Lj^* ∘ p^×` preserves `D^+_qc`
+(`Spaces.QuasiPerfectRest.lemma_5_14` with its inputs proved). -/
+theorem lemma_5_14_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
+    (c : Compactification f) (E : (Spaces.Dqc X).FullSubcategory) (hE : ∃ a : ℤ, E.obj.IsGE a) :
+    ∃ b : ℤ, ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+      (quasiCompactSource B S hS) c hf.noetherian_target.1
+      hf.noetherian_target.2.1).obj E).obj.IsGE b :=
+  lemma_5_14 (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS) (quasiCompactSource B S hS)
+    (tag08FABound B S hS) (qcohTruncLE B S hS) (flatPullbackExact B S hS) hf c E hE
+
+/-- **Proposition 5.6** (`prop:preservation_of_perfect`), unconditional: for `S'` quasi-compact
+quasi-separated, `f_i : Y_i ⟶ S'` from quasi-compact quasi-separated spaces and
+`E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₂`-quasi-perfect iff `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`
+(`Spaces.QuasiPerfectRest.proposition_5_6` with Lemma 5.4 and its inputs proved). -/
+theorem proposition_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS'qc : IsQuasiCompactSpace B S hS S'.1) (hS'qs : IsAbsolutelyQuasiSeparated B S hS hZ S'.1)
+    (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
+    (hY₂qc : IsQuasiCompactSpace B S hS Y₂.1) (hY₂qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₂.1)
+    (E : D B S hS (pullback f₁ f₂)) (hE : Spaces.Dqc _ E) :
+    IsQuasiPerfect (pullback.snd f₁ f₂) E ↔
+      ∀ A : D B S hS Y₁, Spaces.Perf Y₁ A → Spaces.Perf Y₂ ((transformOver f₁ f₂ E).obj A) :=
+  proposition_5_6 f₁ f₂ hZ (h06 := tag06UQ B S hS) (h08F5 := tag08F5 B S hS)
+    (h08FA := tag08FA B S hS) (h08IN := tag08IN B S hS) (h09JB := tag09JB B S hS)
+    (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS) (hpp := perfectPullback B S hS)
+    (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
+    (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS) (h0AEC := tag0AEC B S hS)
+    (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS) (lemma_5_4_unconditional hZ)
+    hS'qc hS'qs hY₁qc hY₁qs hY₂qc hY₂qs E hE
+
+/-- **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`), **conditional on GL26
+Theorem 1.3** (`h13 : theorem_1_3Statement`, not proved in the tree); every other premise,
+Lemma 5.4 included, proved: for `S'` Noetherian, `f_i : Y_i ⟶ S'` proper and
+`E ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent, if `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` then `E` is
+`p₁`-perfect (`Spaces.Dbcoh.proposition_6_8_mpr`). -/
+theorem proposition_6_8_mpr_of_theorem_1_3 (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h13 : Statements.theorem_1_3Statement B S hS)
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : Statements.IsNoetherianSpace hZ S') (hf₁ : Statements.IsProperHom f₁)
+    (hf₂ : Statements.IsProperHom f₂)
+    {E : D B S hS (pullback f₁ f₂)} (hEq : Spaces.Dqc _ E) (hEpc : IsPseudoCoherent _ E)
+    (h2 : ∀ A : D B S hS Y₁, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ E).obj A)) :
+    Spaces.IsRelativelyPerfect (pullback.fst f₁ f₂) E :=
+  Dbcoh.proposition_6_8_mpr hZ h13 (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS)
+    (stepInputs B S hS) (perfectQcohSupported B S hS) (lemma_5_4_unconditional hZ)
+    (tag08F4 B S hS) (tag08F5 B S hS) (pseudoCoherentPullback B S hS) (tag08IK B S hS)
+    (perfectQcoh B S hS) (tag08HP B S hS) (tag08FU2 B S hS) (tag073B B S hS)
+    (openSubspaceQuasiCompact B S hS) (coherentOfIso B S hS) (tensorIsLE B S hS)
+    (perfectTensorPseudoCoherent B S hS) (properNoetherian B S hS) (tag08I3Perfect B S hS)
+    (perfectPullback B S hS) (perfectTensorGE B S hS) (perfectTensorLE B S hS) (tag06UQ B S hS)
+    (supportTriangulated B S hS) (tag0AEC B S hS) (tag0AED B S hS) (tag09M8 B S hS) f₁ f₂ hS'
+    hf₁ hf₂ hEq hEpc h2
+
+end RelativeFM.SpacesVerified
