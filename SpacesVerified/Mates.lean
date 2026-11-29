@@ -30,7 +30,8 @@ results of `Spaces/Mates/BaseChange.lean` hold with no hypothesis beyond GL26's:
 * **Lemma 7.20** (`lem:characterize_tor-independence`), (3) ⇒ (1), (1) ⇔ (2),
   (3) ⇒ (2): `lemma_7_20_three_imp_one_unconditional`, `lemma_7_20_one_iff_two_unconditional`,
   `lemma_7_20_three_imp_two_unconditional`;
-* **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`): `lemma_7_21_one_unconditional`,
+* **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`; parts `lem:tor-independence_pastes`,
+  `lem:upper_star_upper_cross_pastes_horizontally`): `lemma_7_21_one_unconditional`,
   `lemma_7_21_two_unconditional`, `lemma_7_21_unconditional`.
 
 The statements are those of `Spaces/Mates/BaseChange.lean` (the squares are fibered, as there);
@@ -152,7 +153,7 @@ section Pasting
 variable {X'' X' X Y'' Y' Y : Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'}
   {h : Y' ⟶ Y} {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y}
 
-/-- **Lemma 7.21 (1)** (`lem:tor-independence_and_beta_pasting`), unconditional: if the two
+/-- **Lemma 7.21 (1)** (`lem:tor-independence_pastes`), unconditional: if the two
 squares of a horizontal pasting of algebraic spaces are fibered and Tor independent, so is the
 outer rectangle (`Spaces.Mates.lemma_7_21_one` with its input proved). -/
 theorem lemma_7_21_one_unconditional
