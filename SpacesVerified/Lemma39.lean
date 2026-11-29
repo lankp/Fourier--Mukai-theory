@@ -1,9 +1,11 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import SpacesVerified.PerfectLocality
 import SpacesVerified.PointsSupport
 import StacksFrontier.Algebra.Homology.PseudoCoherentNakayama
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffinePseudoCoherentSections
 import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherent.DerivedPullback
 import StacksFrontier.Homology.PseudoCoherent.Basic
+import StacksFrontier.AlgebraicGeometry.Spaces.FlatDimensionStagePresentation
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresented
 import StacksFrontier.AlgebraicGeometry.Spaces.RelativeDimensionFunction
 import StacksFrontier.AlgebraicGeometry.Spaces.SpectralPoints
@@ -322,5 +324,112 @@ theorem exists_chart_generalization (hZ : B.Contains (⊤_ Scheme.{u}))
   exact (PrimeSpectrum.le_iff_specializes _ _).2 h2
 
 end Specialize
+
+/-! ### Lemma 3.9 -/
+
+section Main
+
+open CochainComplex.DerivedExtensionScalars RelativeFM.SpacesVerified.PointsSupport
+  RelativeFM.Spaces RelativeFM.Spaces.Statements
+
+attribute [local instance] pointTopology
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-- **Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`), unconditional, as stated: let `X` be
+a quasi-compact quasi-separated algebraic space, `p ∈ |X|` a closed point and `E ∈ D^b_qc(X)`
+pseudo-coherent.  Then the following are equivalent:
+1. `Li^*E ∈ D^b_coh(k)` for some representative `i : Spec k ⟶ X` of `p`;
+2. `Lt^*E ∈ D^b_coh(L)` for every representative `t : Spec L ⟶ X` of every generalization `q`
+   of `p` (`p ∈ closure {q}`).
+
+The closedness of `p` is not used by the argument: (2) ⇒ (1) is trivial and (1) ⇒ (2) holds for
+every `p`; closedness matters only in Proposition 3.12.
+
+Proof (GL26's, steps 1–7):
+1. an étale presentation `s : U = Spec R ⟶ X` (AxiomMath's
+   `exists_specFppfOver_surjective_etale_chart`, `X` quasi-compact) and `u ∈ U` over `p`;
+2. `v ∈ U` over `q` with `v` a generalization of `u` (`exists_chart_generalization`, Stacks
+   03JX, 03K2, `X` decent);
+3. by Lemma 3.8, `Lx_u^*E ∈ D^b_coh(κ(u))` at the residue field point `x_u` of `u` (GL26's
+   `s ∘ s_u ∘ i_u`, which is the canonical `Spec κ(u) ⟶ U ⟶ X`), so the fibre
+   `K ⊗ᴸ_R κ(u)` of `K = RΓ(U, s^*E)` is bounded (`isZero_homology_pull_chartRepresentative_iff`);
+4. `K ⊗ᴸ_R R_u = L(s ∘ s_u)^*E` on `Spec 𝒪_{U,u}` is perfect (Stacks 068W:
+   `isPerfect_localization_of_fibre`; `K` is pseudo-coherent and bounded below);
+5. so is `K ⊗ᴸ_R R_v`, the pullback along `σ : Spec 𝒪_{U,v} ⟶ Spec 𝒪_{U,u}`;
+6. so its fibre `K ⊗ᴸ_R κ(v)`, i.e. `Lx_v^*E` at the residue field point of `v`, is perfect,
+   hence bounded (`isBounded_fibre_of_isPerfect_localization`), and `Lx_v^*E ∈ D^b_coh(κ(v))`;
+7. `x_v` represents `q`, so Lemma 3.8 gives (2) for every representative of `q`.
+
+Steps 4–6 are carried out on the rings `R → R_u → R_v → κ(v)` of the chart rather than on the
+spaces `Spec 𝒪_{U,u}`, `Spec 𝒪_{U,v}`, `Spec κ(v)`; they are the same derived base changes. -/
+theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+    (p : Pts X) (_hp : IsClosedPt p) (E : D B S hS X) (hE : Dbqc X E)
+    (hpc : IsPseudoCoherent X E) :
+    (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔
+      ∀ q : Pts X, p ∈ closure ({q} : Set (Pts X)) → ∀ t : Representative X, t.Represents q →
+        DbCoh t.space ((pull t.hom).obj E) := by
+  constructor
+  · intro h1 q hq t ht
+    have hEq : Spaces.Dqc X E := hE.2
+    -- step 1: an étale presentation by an affine scheme, and `u` over `p`
+    obtain ⟨A, _, hA, gA, φ, hφe, hφs⟩ :=
+      exists_specFppfOver_surjective_etale_chart B S hS X hXqc
+    let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk φ.hom, isEtaleChart_of_isEtale B S hS φ.hom hφe⟩
+    have : IsAffine (chartScheme U) := inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+    let T := (SmallEtale.toOver B S hS X.1).obj U
+    obtain ⟨w, hw⟩ := hφs p
+    let zu := pointsEquivScheme B S hS T w
+    have hzu : pointsMap B S hS (yoneda.obj T) U.obj.hom
+        ((pointsEquivScheme B S hS T).symm zu) = p := by
+      rw [Equiv.symm_apply_apply]
+      exact hw
+    -- step 2: `v` over `q`, a generalization of `u`
+    have hsp : q ⤳ pointsMap B S hS (yoneda.obj T) U.obj.hom
+        ((pointsEquivScheme B S hS T).symm zu) := by
+      rw [hzu]
+      exact specializes_iff_mem_closure.2 hq
+    obtain ⟨zv, hzv, hle⟩ := exists_chart_generalization U hZ hXqs zu q hsp
+    -- step 3: Lemma 3.8 at `u`; the fibre of `K` at `u` is bounded
+    have hxu : DbCoh _ ((pull (chartRepresentative U zu).hom).obj E) :=
+      (lemma_3_8_unconditional p E hpc).1 h1 _ (by
+        rw [← hzu]
+        exact chartRepresentative_represents U zu)
+    let K := chartSections U E
+    have hbu : ∃ a : ℤ, ∀ i : ℤ, i < a →
+        IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (chartResidueField U zu)) i).obj
+          ((totalDerivedExtensionScalars.{u, u, u}
+            (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U zu))).functor.obj K)) := by
+      obtain ⟨a, ha⟩ := hxu.1.1.1
+      exact ⟨a, fun i hi => (isZero_homology_pull_chartRepresentative_iff U zu E hEq i).1
+        (ha i hi)⟩
+    -- step 4: `K ⊗ᴸ R_u` is perfect (068W)
+    have hKge : ∃ b : ℤ, ∀ n : ℤ, n < b →
+        IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(chartScheme U, ⊤)) n).obj K) := by
+      obtain ⟨b, hb⟩ := hE.1.1
+      exact ⟨b, fun n hn => isZero_homology_chartSections U E hEq n (hb n hn)⟩
+    have hperf := isPerfect_localization_of_fibre K (isPseudoCoherent_chartSections U E hEq hpc)
+      (chartPrime U zu) hKge hbu
+    -- steps 5 and 6: the fibre of `K` at `v` is bounded
+    have hbv := isBounded_fibre_of_isPerfect_localization K (chartPrime U zu) (chartPrime U zv)
+      hle hperf
+    have hxv : DerivedCategoryB.IsBounded ((pull (chartRepresentative U zv).hom).obj E) :=
+      ⟨⟨hbv.1.choose, fun n hn => (isZero_homology_pull_chartRepresentative_iff U zv E hEq n).2
+          (hbv.1.choose_spec n hn)⟩,
+        ⟨hbv.2.choose, fun n hn => (isZero_homology_pull_chartRepresentative_iff U zv E hEq n).2
+          (hbv.2.choose_spec n hn)⟩⟩
+    have hdv : DbCoh _ ((pull (chartRepresentative U zv).hom).obj E) :=
+      (PerfectLocality.dbCoh_pull_iff_isBounded (tag08F4 B S hS) (pseudoCoherentPullback B S hS)
+        (tag08JL B S hS) _ E hpc).2 hxv
+    -- step 7: Lemma 3.8 at `q`
+    exact (lemma_3_8_unconditional q E hpc).1 ⟨_, by
+      rw [← hzv]
+      exact chartRepresentative_represents U zv, hdv⟩ t ht
+  · intro h
+    obtain ⟨i, hi⟩ := Points.exists_represents p
+    exact ⟨i, hi, h p (subset_closure rfl) i hi⟩
+
+end Main
 
 end RelativeFM.SpacesVerified.Lemma39
