@@ -25,12 +25,12 @@ beyond AxiomMath/Stacks.
 | §5 (Definition 5.3, Lemmas 5.5–5.9, Proposition 5.8) | proved over algebraic spaces |
 | Corollary 1.2 (`cor:weak_approx_spaces`) | proved for qcqs algebraic spaces: weak and standard weak approximability, coherence for Noetherian `X` |
 
-**GL26** is in progress (69 to-dos).
+**GL26** is in progress (68 to-dos).
 
 | GL26 | |
 |---|---|
 | §2.2 notions: `D_qc`, `D^b_coh`, `Perf`, support, `Lf^* ⊣ Rf_*`, `⊗^L`, `R𝓗om`, `f^×`, `f^!`; Definitions 4.1, 5.1; integral transforms | defined over algebraic spaces |
-| Lemmas 2.8, 10.1 (Setup 2.20's hypotheses as used), 2.4, 2.10, 2.11, 2.14, 2.15, 2.16, 2.18, 2.22, 2.25, 2.26, 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8, 4.3, 4.4, 5.4, 5.9, 6.11, 7.12, 7.17, A.4, A.6, A.9; Propositions 4.5, 4.6; Corollary 4.7; Theorem 4.8; 5.3 (1)–(3) (non-vacuity of (3) pending) | proved over algebraic spaces, nothing assumed |
+| Lemmas 2.8, 10.1 (Setup 2.20's hypotheses as used), 2.4, 2.10, 2.11, 2.14, 2.15, 2.16, 2.18, 2.22, 2.25, 2.26, 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8, 4.3, 4.4, 5.4, 5.9, 6.11, 7.12, 7.17, A.4, A.6, A.9; Propositions 4.5, 4.6; Corollary 4.7; Theorem 4.8; 5.3 | proved over algebraic spaces, nothing assumed |
 | Lemmas 2.3, 2.5, A.1 | proved (triangulated categories) |
 | §7, Appendices B, C (Lemmas 7.2–7.11, 10.2, B.2–B.10, C.1) | proved over abstract data or in `Cat`; versions over spaces to do |
 | Proved over algebraic spaces, nothing assumed (wave 13) | Lemmas 5.7, 6.1, 6.10, 6.12, 6.13, A.2, A.3, A.7, A.8 (via A.9); Propositions 6.2 ⇒, 6.8 (1)⇒(2) |
@@ -62,7 +62,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 270 results (unconditional)
+scripts/check_statements.sh --verified   # 272 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
