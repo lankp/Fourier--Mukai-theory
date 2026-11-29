@@ -23,6 +23,7 @@ import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
+import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.MonoidalPull
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.TorCharts
@@ -927,3 +928,23 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.pullMonoidal_δ
 #print axioms RelativeFM.Spaces.Mates.pullQcMonoidal
 #print axioms RelativeFM.Spaces.Mates.pullQcMonoidal_δ_hom
+-- Lank 2026c, Proposition 1.4 (GL26 Lemma 7.20 (1) ⟹ (3)): `Ls^*` essentially dense for `s`
+-- separated étale (wave 14, `Spaces/Mates/SplitUnit.lean`, `ClopenSplit.lean`,
+-- `EssentiallyDense.lean`)
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_counit_app_of_isIso_theta_app
+#print axioms RelativeFM.Spaces.Mates.isIso_map_unitPair
+#print axioms RelativeFM.Spaces.Mates.isIso_map_unitPair'
+#print axioms RelativeFM.Spaces.Mates.exists_section_unit_of_isIso_unitPair
+#print axioms RelativeFM.Spaces.Mates.exists_retract_of_section
+#print axioms RelativeFM.Spaces.Mates.essentiallyDense₀_of_retract
+#print axioms RelativeFM.Spaces.Mates.isZero_of_isEmpty_points
+#print axioms RelativeFM.Spaces.Mates.isZero_of_isZero_pull_pair
+#print axioms RelativeFM.Spaces.Mates.isIso_of_isIso_pull_pair
+#print axioms RelativeFM.Spaces.Mates.isIso_counit_app_of_mono
+#print axioms RelativeFM.Spaces.Mates.isZero_pull_push_of_disjoint
+#print axioms RelativeFM.Spaces.Mates.exists_section_unit_of_clopen_pair
+#print axioms RelativeFM.Spaces.Mates.SepEtale.exists_complement
+#print axioms RelativeFM.Spaces.Mates.SepEtale.exists_retract_pull_push
+#print axioms RelativeFM.Spaces.Mates.essentialDensity
+#print axioms RelativeFM.Spaces.Mates.essentiallyDense₀_pull
+#print axioms RelativeFM.Spaces.Mates.isEtale_isSeparated_id
