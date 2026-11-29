@@ -823,6 +823,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_vert_comp
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_app_congr
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_two_decompositions
+#print axioms RelativeFM.BaseChangeMates.PullPushData.rho_horiz_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_horiz_comp
 -- GL26 Lemma 5.10 and Stacks 08J9 (wave 14, `Spaces/QuasiPerfectRest/Ballard.lean`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIsoApp
