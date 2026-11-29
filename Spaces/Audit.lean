@@ -24,6 +24,7 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -409,6 +410,25 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Conservative.isQuasiAffineHom_of_isIso
 #print axioms RelativeFM.Spaces.Conservative.nonVacuity_lemma_2_18
 #print axioms RelativeFM.Spaces.Conservative.nonVacuity_lemma_3_2
+-- GL26 Lemmas 2.8, 2.9 (independence of the representative), 2.19 (wave 13, `Spaces/Points/`)
+#print axioms RelativeFM.Spaces.Points.pts_fieldSpace_eq
+#print axioms RelativeFM.Spaces.Points.hom_ofHom
+#print axioms RelativeFM.Spaces.Points.range_ptsMap
+#print axioms RelativeFM.Spaces.Points.ptsMap_fieldSpace_surjective
+#print axioms RelativeFM.Spaces.Points.lemma_2_8_of_mem_range
+#print axioms RelativeFM.Spaces.Points.lemma_2_8
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_diagonal_overIntegers
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine
+#print axioms RelativeFM.Spaces.Points.lemma_2_19
+#print axioms RelativeFM.Spaces.Points.hom_eq_siteMap_comp
+#print axioms RelativeFM.Spaces.Points.isFlatHom_siteMap
+#print axioms RelativeFM.Spaces.Points.isSurjective_siteMap
+#print axioms RelativeFM.Spaces.Points.isZero_pull_iff_of_dominates
+#print axioms RelativeFM.Spaces.Points.lemma_2_9_independent
+#print axioms RelativeFM.Spaces.Points.derivedFibreSupport_eq
+#print axioms RelativeFM.Spaces.Points.lemma_2_8_nonVacuity
+#print axioms RelativeFM.Spaces.Points.lemma_2_19_nonVacuity
+#print axioms RelativeFM.Spaces.Points.lemma_2_9_nonVacuity
 -- GL26 §2.4, duality for spaces (wave 10, `Spaces/Duality/`)
 #print axioms RelativeFM.Spaces.Duality.Tag0E55Input
 #print axioms RelativeFM.Spaces.Duality.Tag04NXInput
