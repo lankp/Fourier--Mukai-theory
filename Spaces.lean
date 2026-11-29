@@ -73,6 +73,7 @@ import Spaces.QuasiPerfect.Bounded
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53
 import Spaces.QuasiPerfect.NonVacuity
+import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.QuasiPerfectRest.Preservation
 import Spaces.QuasiPerfectRest.Shriek
