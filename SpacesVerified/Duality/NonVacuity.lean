@@ -1,0 +1,97 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import SpacesVerified.Duality.Sigma
+import SpacesVerified.Duality.BaseChange
+import SpacesVerified.Statements
+import Spaces.Duality.NonVacuity
+import Spaces.InternalHom.NonVacuity
+import StacksFrontier.AlgebraicGeometry.Spaces.RepresentedKernelIdealSquareMapAgreement
+
+/-!
+# Non-vacuity of `SpacesVerified/Duality/`
+
+CLAUDE.md, verification step 5: the hypotheses of `lemma_2_24_chi_noeth`, `lemma_2_24_perfect`
+and `lemma_2_23_times_affine` (GL26 Lemmas 2.24, `lem:neeman189`, and 2.23, `lem:neeman188`) are
+jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base scheme `S` (e.g.
+`Spec k`), with `X` the base space `h_S`:
+
+* `lemma_2_24_nonVacuity`: `f = 𝟙_X` is a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with the
+  trivial compactification `𝟙 = 𝟙 ∘ 𝟙`, and `E = G = 0` (the zero object is perfect); the
+  conclusions of `lemma_2_24_perfect` hold;
+* `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
+  proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
+  `lemma_2_23_times_affine` holds.
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+
+namespace RelativeFM.SpacesVerified.Duality
+
+open RelativeFM.Spaces RelativeFM.Spaces.Duality RelativeFM.Spaces.Statements
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+
+variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+
+/-- **Non-vacuity of Lemma 2.24** (`lem:neeman189`), unconditionally: over an affine, locally
+Noetherian base `S`, `f = 𝟙` on the base space is a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a
+Nagata compactification, `E = 0` is perfect, and `χ(f,0,0)`, `σ(f,0,0)` are isomorphisms. -/
+theorem lemma_2_24_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (hf : IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS)))
+      (c : Compactification (𝟙 (baseSpace B S hS))),
+      Spaces.Perf _ (zeroQc (baseSpace B S hS)).obj ∧
+        IsIso (chi (𝟙 _) hf.isQcqsHom (zeroQc _) (zeroQc _)) ∧
+        IsIso (sigma c hf.noetherian_target.1 hf.noetherian_target.2.1 (zeroQc _) (zeroQc _)) := by
+  obtain ⟨hf, -, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+    (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
+    (affineQuasiSeparated B S hS) hZ
+  have h0 : Spaces.Perf _ (zeroQc (baseSpace B S hS)).obj := Perf_of_isZero (isZero_zero _)
+  exact ⟨hf, c, h0, lemma_2_24_perfect hf c _ _ h0⟩
+
+/-- The base object `S → S` of the big fppf site, whose represented space is the base space. -/
+abbrev baseObj : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
+
+instance [IsAffine S] : IsAffine ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+  inferInstanceAs (IsAffine S)
+
+/-- **Non-vacuity of Lemma 2.23, second part, affine case** (`lem:neeman188`), unconditionally:
+over an affine, locally Noetherian base `S`, the square of identities of `h_S` over
+`v = h(𝟙_S)` satisfies every hypothesis of `lemma_2_23_times_affine` with `E = 0`. -/
+theorem lemma_2_23_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hYqc : IsQuasiCompactSpace B S hS (baseSpace B S hS).1)
+      (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧
+        IsNoetherian B S hS hZ (baseSpace B S hS).1 ∧
+        DerivedCategoryB.IsBoundedBelow (zeroQc (baseSpace B S hS)).obj ∧
+        IsIso ((upperTimesBaseChange sq hg hYqc hYqs hv).app (zeroQc _)) := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  have hid : representedSpaceMap B S hS (𝟙 (baseObj B S hS)) = 𝟙 (baseSpace B S hS) :=
+    representedSpaceMap_id B S hS _
+  have sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+      (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) := by
+    rw [hid]; exact IsPullback.of_id_fst
+  have hf := isNoethSepFpHom_id hZ (isQuasiCompactOfIsIso B S hS) hN
+  have hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom := by
+    rw [hid]; exact isFlatId B S hS (baseSpace B S hS).2
+  have hp : IsProperHom (𝟙 (baseSpace B S hS)) :=
+    isProperHom_id B S hS (tag06LT B S hS) (isQuasiCompactOfIsIso B S hS)
+      (universallyClosedOfIsIso B S hS) _
+  have hE : DerivedCategoryB.IsBoundedBelow (zeroQc (baseSpace B S hS)).obj :=
+    DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _)
+  exact ⟨sq, hf.isQcqsHom, hN.1, hN.2.1, hv, hp, hN, hE,
+    lemma_2_23_times_affine (𝟙 (baseObj B S hS)) sq hp hf.isQcqsHom hN hN.1 hN.2.1 hv _ hE⟩
+
+end RelativeFM.SpacesVerified.Duality
+
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity

@@ -4,6 +4,10 @@ import SpacesVerified.BaseChange
 import SpacesVerified.Coherence
 import SpacesVerified.Detecting
 import SpacesVerified.Discharge
+import SpacesVerified.Duality.BaseChange
+import SpacesVerified.Duality.Chi
+import SpacesVerified.Duality.NonVacuity
+import SpacesVerified.Duality.Sigma
 import SpacesVerified.LocallySmall
 import SpacesVerified.LP26
 import SpacesVerified.LP26Inputs
@@ -17,7 +21,8 @@ import SpacesVerified.Supported
 Discharges every tagged AxiomMath input of the `Spaces` library by the AxiomMath
 theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.lean`,
 `Supported.lean`, `BaseChange.lean`, `LP26Inputs.lean`, `Detecting.lean`;
-consequences in `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`), so that the results over algebraic
+consequences in `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`;
+GL26 Lemmas 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".
 -/
