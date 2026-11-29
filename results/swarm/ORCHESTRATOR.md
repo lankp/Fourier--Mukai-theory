@@ -81,7 +81,11 @@ to you.
    subscription only.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
    (or status `rejected`), start nothing, ask the running workers to commit and pause, and tell the
    maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  The maintainer has extra usage turned off, so a session that reaches the limit
-   stops and waits; after the reset, ask each stopped worker to continue.
+   stops and waits; after the reset, ask each stopped worker to continue.  **Resume after every reset** (maintainer, 29 November 2026): whenever a session
+   stops on the usage limit, the orchestrator schedules itself (`send_later`, at the reset time in
+   the error message plus three minutes) to resume, and at that time, without waiting for the
+   maintainer, asks each stopped worker to continue from its branch and continues its own work.
+   The two-hourly check does the same for any session it finds stopped on the limit.
 5. If the orchestrator session ends, a new orchestrator session continues.  An
    automatic successor is **not** possible: sessions started by a scheduled task,
    and worker sessions, do not get the session-management tools (`get_session`,
