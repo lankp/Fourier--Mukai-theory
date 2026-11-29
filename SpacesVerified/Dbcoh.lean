@@ -5,32 +5,22 @@ import SpacesVerified.LP26Inputs
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Properness
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ProperFlatSingleDegreeRankLocus
-import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ProperSupportDerivedPushforwardCoherent
 import StacksFrontier.AlgebraicGeometry.Spaces.SurfaceTransfer.DominatingNormalizationReduction
 import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.RightTExactnessGeneral
 
 /-!
 # `D^b_coh` and integral transforms over algebraic spaces, unconditional: GL26 §6, second half
 
-Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`).  The seven tagged inputs of
+Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`).  The three tagged inputs of
 `Spaces/Dbcoh/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
-(commit `f56a316`).  Three of them have the same statement as an input of
-`Spaces/Properness/Inputs.lean` and are discharged by the same proof
-(`SpacesVerified/Properness.lean`):
+(commit `f56a316`); the other inputs of `Spaces/Dbcoh/` are those of
+`Spaces/Properness/Inputs.lean`, discharged in `SpacesVerified/Properness.lean`:
 
 | input | Stacks | proved by |
 |---|---|---|
 | `TorIndependentOfIsFlatLeftInput` | 08IP | `Space.torIndependent_of_isFlat_left` |
 | `ProperNoetherianInput` | 04ZK, 03ZM | `Space.isNoetherian_of_isProper` |
-| `Tag08GKInput` | 08GK | `Space.derivedCategoryBBounded_derivedModulePushforward` |
-| `ProperSupportOfIsProperInput` | 0CZD, 07TZ | `properFiniteTypeSupport` (same statement) |
-| `CoherentFiniteTypeInput` | 03DL (8) | `coherentFiniteType` (same statement) |
 | `TensorIsLEInput` | 06YU | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` |
-| `PerfectTensorPseudoCoherentInput` | 09J9 (2) | `perfectTensorPseudoCoherent` (same statement) |
-
-(`Spaces/Dbcoh/Inputs.lean`'s `Tag08GKInput` is spelled with `derivedPushforward`, the one of
-`Spaces/Properness/Inputs.lean` with the total right derived functor; each is discharged by the
-AxiomMath declaration it names.)
 
 Then, with every input proved: **Lemma 6.10** (`lem:tor_independent_cube`), **Lemma 6.12**
 (`lem:pushforward_coherent_support_is_image`), **Lemma 6.13**
@@ -68,29 +58,11 @@ theorem properNoetherian : Dbcoh.ProperNoetherianInput B S hS := by
   intro hZ X Y hX hY hYN f hf
   exact isNoetherian_of_isProper hZ hX hY hYN f hf
 
-/-- **Stacks 08GK**, proved (the `derivedPushforward` spelling). -/
-theorem dbcoh08GK : Dbcoh.Tag08GKInput B S hS := by
-  intro hZ X Y f hf hY E hE hsupp
-  exact derivedCategoryBBounded_derivedModulePushforward B S hS hZ f hf hY E hE hsupp
-
-/-- **Stacks 0CZD, 07TZ**, proved: the statement of `Properness.ProperFiniteTypeSupportInput`. -/
-theorem properSupportOfIsProper : Dbcoh.ProperSupportOfIsProperInput B S hS :=
-  properFiniteTypeSupport B S hS
-
-/-- **Stacks 03DL (8)**, proved: the statement of `Properness.CoherentFiniteTypeInput`. -/
-theorem dbcohCoherentFiniteType : Dbcoh.CoherentFiniteTypeInput B S hS :=
-  coherentFiniteType B S hS
-
 /-- **Stacks 06YU**, proved: `⊗^L` is right `t`-exact in both variables. -/
 theorem tensorIsLE : Dbcoh.TensorIsLEInput B S hS := by
   intro X K L a b hK hL
   exact @Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general _ _ _ _ _ _ _
     (smallEtaleDerivedTensorProduct B S hS X) K L a b hK hL
-
-/-- **Stacks 09J9 (2)**, perfect factor, proved: the statement of
-`Properness.PerfectTensorPseudoCoherentInput`. -/
-theorem dbcohPerfectTensorPseudoCoherent : Dbcoh.PerfectTensorPseudoCoherentInput B S hS :=
-  perfectTensorPseudoCoherent B S hS
 
 variable {B S hS}
 
@@ -125,8 +97,8 @@ theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Alge
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hf : IsProperHom f) {Z : Set (Pts Y)}
     (hZc : IsClosed Z) {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
     DbCohSupported X (ptsMap f '' Z) ((push f).obj E) :=
-  lemma_6_12 (tag08IK B S hS) (dbcoh08GK B S hS) (properSupportOfIsProper B S hS)
-    (dbcohCoherentFiniteType B S hS) (properNoetherian B S hS) hZ f hX hf (tag0AFJ B S hS) hZc hE
+  lemma_6_12 (tag08IK B S hS) (properness08GK B S hS) (properFiniteTypeSupport B S hS)
+    (coherentFiniteType B S hS) (properNoetherian B S hS) hZ f hX hf (tag0AFJ B S hS) hZc hE
 
 /-! ### Lemma 6.13 -/
 
@@ -160,8 +132,8 @@ theorem proposition_6_8_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   proposition_6_8_mp (tag08F4 B S hS) (tag08F5 B S hS) (pseudoCoherentPullback B S hS)
     (tag08IK B S hS) (perfectQcoh B S hS) (tag08HP B S hS) (tag08FU2 B S hS) (tag073B B S hS)
     (openSubspaceQuasiCompact B S hS) (coherentOfIso B S hS) (tensorIsLE B S hS)
-    (dbcohPerfectTensorPseudoCoherent B S hS) (properNoetherian B S hS) (dbcoh08GK B S hS)
-    (properSupportOfIsProper B S hS) (dbcohCoherentFiniteType B S hS) hZ f₁ f₂ hS' hf₁ hf₂ hEq
+    (perfectTensorPseudoCoherent B S hS) (properNoetherian B S hS) (properness08GK B S hS)
+    (properFiniteTypeSupport B S hS) (coherentFiniteType B S hS) hZ f₁ f₂ hS' hf₁ hf₂ hEq
     hEpc hrel A hA
 
 end RelativeFM.SpacesVerified
