@@ -13,8 +13,7 @@ the clopen diagonal `Δ : Y → Y ×_X Y`.  AxiomMath has the topology
 square; (b) exactness of `Δ_*` for a clopen immersion (so `RΔ_*` is degreewise); (c) the resulting
 section of the unit `G → RΔ_*LΔ^*G`; then `i`, `r` with `i ≫ r = 𝟙`.
 
-The maintainer (the author) has been asked whether Prop 1.4 is stated for `D_qc` with `s` separated
-étale between qcqs spaces, and whether its content is "retract of `Ls^*Rs_*F`" or the stronger
-`Ls^*Rs_*F ≅ F ⊕ G`; the orchestrator forwards the answer.  Check the closure first (the chart
+The maintainer (the author): "retract of `Ls^*Rs_*F`" and `Ls^*Rs_*F ≅ F ⊕ G` mean the same
+(`D_qc` is idempotent complete); prove the retract form.  Check the closure first (the chart
 decomposition adds ~98 modules).  Files: `Spaces/Mates/` (new modules), import lines, audits.  Seven
 verification steps; `lake build Spaces`; both statement checks.
