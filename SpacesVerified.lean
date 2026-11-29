@@ -13,6 +13,7 @@ import SpacesVerified.Kernels
 import SpacesVerified.Duality.Annihilator
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.Chi
+import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Kill
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel

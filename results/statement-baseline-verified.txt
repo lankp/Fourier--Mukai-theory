@@ -2062,6 +2062,24 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity : ∀ (B
                 CategoryTheory.IsIso
                   ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg hYqc hYqs hv).app
                     (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS)))
+@RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)} →
+        {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} →
+          {f : Y ⟶ X} →
+            {c₃ c₁ : RelativeFM.Spaces.Duality.Compactification f} →
+              RelativeFM.SpacesVerified.Duality.CompactificationHom c₃ c₁ →
+                (hXN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj) →
+                  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj →
+                    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
+                      (RelativeFM.SpacesVerified.Duality.upperShriek c₃ ⋯ ⋯ ≅
+                        RelativeFM.SpacesVerified.Duality.upperShriek c₁ ⋯ ⋯)
+RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  AlgebraicGeometry.Space.IsNoetherian B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj ∧
+    ∃ c, Nonempty (RelativeFM.SpacesVerified.Duality.CompactificationHom c c)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2480,5 +2498,9 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity : ∀ (B
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

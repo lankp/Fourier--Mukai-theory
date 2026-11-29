@@ -3,6 +3,7 @@ import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.UnboundedRestriction
+import SpacesVerified.Duality.Independence
 import Spaces.LP26.NonVacuity
 import SpacesVerified.Statements
 import Spaces.Duality.NonVacuity
@@ -26,6 +27,8 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
 * `upperTimesBaseChange_isIso_nonVacuity`: the same square satisfies every hypothesis of
   `isIso_upperTimesBaseChange_app_of_isPerfect_pull` (including its perfectness hypothesis) and of
   `isIso_upperTimesBaseChange_app_of_isIso` (`f = 𝟙` is an isomorphism);
+* `compactificationHom_nonVacuity`: a compactification of `𝟙_{h_S}` with the identity morphism
+  of compactifications (the hypothesis of `upperShriekIsoOfHom`);
 * `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `lemma_2_23_times_affine` holds.
@@ -166,9 +169,27 @@ theorem upperTimesBaseChange_isIso_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})
   exact ⟨sq, hg, hYqc, hYqs, hv, hp, hN, hoi, hqc, inferInstance, hperf,
     isIso_upperTimesBaseChange_app_of_isIso hZ sq hg hp hN hN hoi hqc hYqc hYqs hv inferInstance _⟩
 
+/-- **Non-vacuity of `upperShriekIsoOfHom`**, unconditionally: over an affine, locally
+Noetherian base `S`, `𝟙_{h_S}` has a compactification `c` (Noetherian target, quasi-compact and
+quasi-separated source) with a morphism of compactifications `c ⟶ c` (the identity). -/
+theorem compactificationHom_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    IsNoetherian B S hS hZ (baseSpace B S hS).1 ∧
+      ∃ c : Compactification (𝟙 (baseSpace B S hS)), Nonempty (CompactificationHom c c) := by
+  obtain ⟨hf, -, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+    (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
+    (affineQuasiSeparated B S hS) hZ
+  refine ⟨hf.noetherian_target, c, ⟨{
+    q := 𝟙 _
+    isProper_q := isProperHom_id B S hS (tag06LT B S hS) (isQuasiCompactOfIsIso B S hS)
+      (universallyClosedOfIsIso B S hS) _
+    comm_p := Category.id_comp _
+    isPullback := IsPullback.of_id_snd }⟩⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
