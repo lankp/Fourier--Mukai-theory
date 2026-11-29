@@ -753,7 +753,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
--- GL26 Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
+-- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_uniform
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14
@@ -762,3 +762,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13_nonVacuity
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isStableUnderRetracts_pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_mp
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_nonVacuity

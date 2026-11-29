@@ -1,16 +1,23 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.Zero
+import Spaces.QuasiPerfectRest.Preservation
 import Spaces.QuasiPerfect.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
 import Spaces.BoxGeneration.NonVacuity
 
 /-!
-# Non-vacuity of GL26 Lemmas 5.13 and 5.14 over algebraic spaces
+# Non-vacuity of GL26 Proposition 5.6 and Lemmas 5.13, 5.14 over algebraic spaces
 
-CLAUDE.md, verification step 5: the hypotheses of `lemma_5_13` (`Spaces/QuasiPerfectRest/Zero.lean`)
+CLAUDE.md, verification step 5: the hypotheses of `proposition_5_6`
+(`Spaces/QuasiPerfectRest/Preservation.lean`), `lemma_5_13` (`Spaces/QuasiPerfectRest/Zero.lean`)
 and `lemma_5_14` (`Spaces/QuasiPerfectRest/Shriek.lean`) are satisfiable.
+
+* `proposition_5_6_nonVacuity`: on an affine space `h_{T₀}` (quasi-compact and quasi-separated)
+  with `S' = Y₁ = Y₂ = h_{T₀}` and `f₁ = f₂ = 𝟙`, the spaces are quasi-compact and
+  quasi-separated and `0 ∈ D_qc(Y₁ ×_{S'} Y₂)`.  The hypothesis `Lemma54Statement` is GL26
+  Lemma 5.4, proved in `SpacesVerified` (`SpacesVerified.lemma_5_4_unconditional`).
 
 * `lemma_5_13_nonVacuity`: on an affine space `h_{T₀}` (quasi-compact and quasi-separated), `𝟙`
   satisfies the hypotheses of Stacks 0E55 (`QuasiPerfect.isQcqsHom_id`), a compact generator of
@@ -71,5 +78,18 @@ theorem lemma_5_14_nonVacuity (h06LT : Statements.Tag06LTInput B S hS)
       ∃ a : ℤ, (zeroQc (baseSpace B S hS)).obj.IsGE a := by
   obtain ⟨h1, -, h3⟩ := lemma_2_22_hypotheses_satisfiable B S hS h06LT hqc huc hqs hZ
   exact ⟨h1, h3, ⟨0, DerivedCategory.TStructure.t.isGE_of_isZero (isZero_zero _) 0⟩⟩
+
+/-- **Proposition 5.6, non-vacuity**: on an affine space `X = h_{T₀}`, with `S' = Y₁ = Y₂ = X`
+and `f₁ = f₂ = 𝟙`, all spaces are quasi-compact and quasi-separated and `0 ∈ D_qc(X ×_X X)`, so
+all hypotheses of `proposition_5_6` other than `Lemma54Statement` (proved in `SpacesVerified`)
+hold. -/
+theorem proposition_5_6_nonVacuity (hqsA : Supported.AffineQuasiSeparatedInput B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1 ∧
+      IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1 ∧
+      Dqc (pullback (𝟙 (Supported.representedSpace T₀)) (𝟙 (Supported.representedSpace T₀))) 0 :=
+  let h := Supported.nonVacuity_affine_univ hqsA hZ T₀ hT₀
+  ⟨h.1, h.2.1, Dqc_of_isZero (isZero_zero _)⟩
 
 end RelativeFM.Spaces.QuasiPerfectRest
