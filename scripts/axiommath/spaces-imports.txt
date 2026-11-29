@@ -156,3 +156,13 @@ StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrianglesGen
 StacksFrontier.Homology.Tor.DerivedTensorComparisonLeft
 StacksFrontier.Algebra.Homology.PseudoCoherentLocalVanishing
 StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
+# GL26 Lemma 7.20 (1) ⟹ (3), Tor side (wave14/gl26-lemma720-converse): Stacks 0FXV
+# (`AlgebraicGeometry.torIndependent_tfae`) and 08IQ (4) ⟹ (1)
+# (`Space.torIndependent_of_torIndependent_scheme_diagram`).  74 modules beyond the list above
+# (total closure 4 870), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Perfect.TorIndependence
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
+# GL26 Lemma 2.13, monoidal (wave14/gl26-mates-spaces): an associative cotensorator with
+# `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
+# `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
