@@ -149,3 +149,10 @@ StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrianglesGen
 # algebraic spaces (Stacks 08IP, `Space.TorIndependent`), in which the tagged inputs 08IR, "flat ⟹
 # Tor independent" and the pasting of Tor independence are stated.  1 module beyond the list above
 # (total closure 4 755), free of MilnorPatching.Relative.
+# GL26 Lemma 2.9, algebraic part (wave14/gl26-points-nakayama): derived tensor products on a
+# K-flat model (Stacks 064K, 06Y4), Koszul objects (`iteratedSmulCone`), flat derived base change
+# and its cohomology (`flatDerivedHomologyIso`).  18 modules beyond the list above (total closure
+# 4 796), free of MilnorPatching.Relative.
+StacksFrontier.Homology.Tor.DerivedTensorComparisonLeft
+StacksFrontier.Algebra.Homology.PseudoCoherentLocalVanishing
+StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp

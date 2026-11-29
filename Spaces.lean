@@ -71,6 +71,8 @@ import Spaces.Properness.Inputs
 import Spaces.Properness.Lemma57
 import Spaces.Properness.NonVacuity
 import Spaces.Properness.Proposition62
+import Spaces.Points.DerivedFibreTensor
+import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.Points.QuasiAffine
 import Spaces.Points.Residual
