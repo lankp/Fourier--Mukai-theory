@@ -25,9 +25,9 @@ With them and the discharges of 08F4, 08FA (`SpacesVerified/Discharge.lean`), 0D
 (`compIsoAgree`, `SpacesVerified/BaseChange.lean`) and 0E55 (`SpacesVerified/Duality.lean`), the
 results of `Spaces/Mates/BaseChange.lean` hold with no hypothesis beyond GL26's:
 
-* **Lemma 7.19** (`lem:upper_star_lower_star_base_change_for_etale`): `lemma_7_19_unconditional`
+* **Lemma 7.19** (`lem:etale_presen_bc`): `lemma_7_19_unconditional`
   (and the flat case `isIso_theta_of_isFlat_unconditional`);
-* **Lemma 7.20** (`lem:tor-independence_base_change_criterion`), (3) ⇒ (1), (1) ⇔ (2),
+* **Lemma 7.20** (`lem:characterize_tor-independence`), (3) ⇒ (1), (1) ⇔ (2),
   (3) ⇒ (2): `lemma_7_20_three_imp_one_unconditional`, `lemma_7_20_one_iff_two_unconditional`,
   `lemma_7_20_three_imp_two_unconditional`;
 * **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`): `lemma_7_21_one_unconditional`,
@@ -95,7 +95,7 @@ section Square
 
 variable {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
 
-/-- **Lemma 7.20, (3) ⇒ (1)** (`lem:tor-independence_base_change_criterion`), unconditional: for a
+/-- **Lemma 7.20, (3) ⇒ (1)** (`lem:characterize_tor-independence`), unconditional: for a
 fibered Tor independent square of quasi-compact quasi-separated algebraic spaces, the `^*`-`_*`
 base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an
 isomorphism (`Spaces.Mates.lemma_7_20_three_imp_one` with its inputs proved). -/
@@ -105,7 +105,7 @@ theorem lemma_7_20_three_imp_one_unconditional (sq : IsPullback q'.hom p'.hom p.
   lemma_7_20_three_imp_one (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
     (compIsoAgree B S hS) sq hTor
 
-/-- **Lemma 7.19** (`lem:upper_star_lower_star_base_change_for_etale`), unconditional: for a
+/-- **Lemma 7.19** (`lem:etale_presen_bc`), unconditional: for a
 fibered square of quasi-compact quasi-separated algebraic spaces with `q` étale, the `^*`-`_*`
 base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an
 isomorphism (`Spaces.Mates.lemma_7_19` with its inputs proved). -/
@@ -123,7 +123,7 @@ theorem isIso_theta_of_isFlat_unconditional (sq : IsPullback q'.hom p'.hom p.hom
   isIso_theta_of_isFlat (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
     (torIndependentOfFlat B S hS) (torIndependentSymm B S hS) sq hq
 
-/-- **Lemma 7.20, (1) ⇔ (2)** (`lem:tor-independence_base_change_criterion`), unconditional: for a
+/-- **Lemma 7.20, (1) ⇔ (2)** (`lem:characterize_tor-independence`), unconditional: for a
 commutative square of quasi-compact quasi-separated algebraic spaces, `θ_□` is an isomorphism iff
 the `_*`-`^×` base change map `ξ_□ : Rq'_* (p')^× ⟶ p^× Rq_*` is one
 (`Spaces.Mates.lemma_7_20_one_iff_two` with its inputs proved). -/
@@ -134,7 +134,7 @@ theorem lemma_7_20_one_iff_two_unconditional (sq : CommSq p' q' q p) :
         (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) p')) :=
   lemma_7_20_one_iff_two (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sq
 
-/-- **Lemma 7.20, (3) ⇒ (2)** (`lem:tor-independence_base_change_criterion`), unconditional: for a
+/-- **Lemma 7.20, (3) ⇒ (2)** (`lem:characterize_tor-independence`), unconditional: for a
 fibered Tor independent square of quasi-compact quasi-separated algebraic spaces, `ξ_□` is an
 isomorphism (`Spaces.Mates.lemma_7_20_three_imp_two` with its inputs proved). -/
 theorem lemma_7_20_three_imp_two_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
