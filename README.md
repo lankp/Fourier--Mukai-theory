@@ -17,8 +17,8 @@ pinned Lake dependency; everything else is Mathlib or proved here.
 ## Status
 
 **LP26 is complete**: every numbered result is proved over algebraic spaces, nothing assumed
-beyond AxiomMath/Stacks.  The branch `lp26-complete` (commit `3f24e09`) is a frozen snapshot of this state, to cite or
-extract; it is never updated.
+beyond AxiomMath/Stacks.  The tag `lp26-complete` (commit `04630ee`, a release on GitHub) is a frozen snapshot of this
+state, to cite or extract.
 
 | LP26 | |
 |---|---|
