@@ -21,6 +21,8 @@ import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
 import Spaces.Mates.NonVacuity
+import Spaces.Mates.TorCharts
+import Spaces.Mates.ThetaPasting
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -812,6 +814,15 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
 #print axioms RelativeFM.Spaces.Mates.lemma_7_20_id
 #print axioms RelativeFM.Spaces.Mates.lemma_7_21_id
+-- GL26 Lemma 7.20 (1) ⟹ (3), pieces (wave14/gl26-lemma720-converse, `Spaces/Mates/`)
+#print axioms RelativeFM.Spaces.Mates.torIndependent_of_affine
+#print axioms RelativeFM.Spaces.Mates.algebra_torIndependent_of_flat
+#print axioms RelativeFM.Spaces.Mates.torIndep_of_affine_chart_diagram
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_vert_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_vert_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_vert_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_app_congr
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_two_decompositions
 -- GL26 Lemma 5.10 and Stacks 08J9 (wave 14, `Spaces/QuasiPerfectRest/Ballard.lean`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIsoApp
