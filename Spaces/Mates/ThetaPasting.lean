@@ -15,6 +15,9 @@ This file draws the objectwise consequences, for any `PullPushData`:
 * `isIso_theta_vert_comp_app`: `θ_r(E)` and `θ_l(Lg^*E)` invertible ⟹ `θ_rect(E)` invertible;
 * `isIso_theta_left_app_of_vert_comp`: `θ_rect(E)` and `θ_r(E)` invertible ⟹ `θ_l(Lg^*E)`
   invertible;
+* `theta_horiz_comp`, `theta_horiz_comp_app`, `isIso_theta_horiz_comp`: pasting in the
+  `p`-direction (GL26 Remark `rem:hor_pasting_bc2`), `θ_{s ⊞ t} = (Rp'₂_* θ_s) ∘ (θ_t Rp₁_*)`
+  up to the composition isomorphisms of `push`;
 * `isIso_theta_app_congr`: `θ` at an object only depends on the four morphisms of the square up to
   equality;
 * `isIso_theta_left_app_of_two_decompositions`: the cube argument of GL26's proof (the diagram
@@ -98,5 +101,123 @@ theorem isIso_theta_left_app_of_two_decompositions {X'' X₁' X₂' X Y'' Y₁' 
   have h₂ : IsIso ((P.theta (sl₂.vert_comp sr₂)).app E) :=
     (P.isIso_theta_app_congr rfl hh rfl hg (sl₁.vert_comp sr₁) (sl₂.vert_comp sr₂) E).1 h₁
   exact P.isIso_theta_left_app_of_vert_comp sl₂ sr₂ E h₂ hr₂
+
+/-! ### Pasting in the `p`-direction (GL26 Remark `rem:hor_pasting_bc2`) -/
+
+section PushPasting
+
+/-- The composition isomorphism of `push` along a chosen composite `ab = a ≫ b`. -/
+def pushComp' {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z) (w : a ≫ b = ab) :
+    P.push ab ≅ P.push a ⋙ P.push b :=
+  eqToIso (by rw [w]) ≪≫ P.pushComp a b
+
+@[simp]
+lemma pushComp'_rfl {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) :
+    P.pushComp' a b (a ≫ b) rfl = P.pushComp a b := by
+  ext; simp [pushComp']
+
+/-- Associativity of `push` along chosen composites (componentwise). -/
+lemma pushComp'_assoc_app {W X Y Z : S} (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z) (ab : W ⟶ Y)
+    (bc : X ⟶ Z) (abc : W ⟶ Z) (hab : a ≫ b = ab) (hbc : b ≫ c = bc) (h₁ : ab ≫ c = abc)
+    (h₂ : a ≫ bc = abc) (x : P.obj W) :
+    (P.pushComp' ab c abc h₁).hom.app x ≫ (P.push c).map ((P.pushComp' a b ab hab).hom.app x) =
+      (P.pushComp' a bc abc h₂).hom.app x ≫
+        (P.pushComp' b c bc hbc).hom.app ((P.push a).obj x) := by
+  subst hab hbc h₁
+  have := congr_app (P.push_assoc a b c) x
+  simp only [NatTrans.comp_app, whiskerLeft_app, whiskerRight_app, Functor.associator_hom_app,
+    eqToHom_app, Category.comp_id] at this
+  simp only [this, pushComp', Iso.trans_hom, eqToIso.hom, NatTrans.comp_app,
+    eqToHom_app, Category.assoc, eqToHom_refl, Category.id_comp]
+
+variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+
+/-- `ρ_□` through an arbitrary choice of diagonal `d`. -/
+lemma rho_hom_app (sq : CommSq p' q' q p) (d : X' ⟶ Z) (h₁ : q' ≫ p = d) (h₂ : p' ≫ q = d)
+    (x : P.obj X') :
+    (P.rho sq).hom.app x =
+      (P.pushComp' q' p d h₁).inv.app x ≫ (P.pushComp' p' q d h₂).hom.app x := by
+  subst h₁
+  simp [rho, pushComp']
+
+variable {X₁' X₁ Z₁' Z₁ Z₂' Z₂ : S} {p'₁ : X₁' ⟶ Z₁'} {q'₁ : X₁' ⟶ X₁} {q₁ : Z₁' ⟶ Z₁}
+  {p₁ : X₁ ⟶ Z₁} {p'₂ : Z₁' ⟶ Z₂'} {q₂ : Z₂' ⟶ Z₂} {p₂ : Z₁ ⟶ Z₂}
+
+/-- `ρ` of a composite in the `p`-direction is the pasting of the `ρ`s of the two squares. -/
+lemma rho_horiz_comp_app (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q₁ q₂ p₂) (x : P.obj X₁') :
+    (P.rho (s.horiz_comp t)).hom.app x =
+      (P.pushComp p₁ p₂).hom.app ((P.push q'₁).obj x) ≫
+        (P.push p₂).map ((P.rho s).hom.app x) ≫ (P.rho t).hom.app ((P.push p'₁).obj x) ≫
+          (P.push q₂).map ((P.pushComp p'₁ p'₂).inv.app x) := by
+  have hD₁ : (q'₁ ≫ p₁) ≫ p₂ = q'₁ ≫ p₁ ≫ p₂ := Category.assoc _ _ _
+  have hD₂ : p'₁ ≫ q₁ ≫ p₂ = q'₁ ≫ p₁ ≫ p₂ := by
+    rw [← Category.assoc, s.w, Category.assoc]
+  have hD₃ : (p'₁ ≫ p'₂) ≫ q₂ = q'₁ ≫ p₁ ≫ p₂ := by
+    rw [Category.assoc, t.w, hD₂]
+  rw [P.rho_hom_app (s.horiz_comp t) (q'₁ ≫ p₁ ≫ p₂) rfl hD₃,
+    P.rho_hom_app s (q'₁ ≫ p₁) rfl s.w, P.rho_hom_app t (q₁ ≫ p₂) rfl t.w]
+  have A1 := P.pushComp'_assoc_app q'₁ p₁ p₂ (q'₁ ≫ p₁) (p₁ ≫ p₂) (q'₁ ≫ p₁ ≫ p₂) rfl rfl
+    hD₁ rfl x
+  have A2 := P.pushComp'_assoc_app p'₁ q₁ p₂ (q'₁ ≫ p₁) (q₁ ≫ p₂) (q'₁ ≫ p₁ ≫ p₂) s.w rfl
+    hD₁ hD₂ x
+  have A3 := P.pushComp'_assoc_app p'₁ p'₂ q₂ (p'₁ ≫ p'₂) (q₁ ≫ p₂) (q'₁ ≫ p₁ ≫ p₂) rfl t.w
+    hD₃ hD₂ x
+  simp only [pushComp'_rfl] at A1 A2 A3 ⊢
+  have A1' : (P.pushComp p₁ p₂).hom.app ((P.push q'₁).obj x) =
+      (P.pushComp q'₁ (p₁ ≫ p₂)).inv.app x ≫ (P.pushComp' (q'₁ ≫ p₁) p₂ _ hD₁).hom.app x ≫
+        (P.push p₂).map ((P.pushComp q'₁ p₁).hom.app x) := by
+    rw [A1, Iso.inv_hom_id_app_assoc]
+  have A3' : (P.pushComp' p'₁ (q₁ ≫ p₂) _ hD₂).hom.app x ≫
+      (P.pushComp' p'₂ q₂ (q₁ ≫ p₂) t.w).hom.app ((P.push p'₁).obj x) ≫
+        (P.push q₂).map ((P.pushComp p'₁ p'₂).inv.app x) =
+      (P.pushComp' (p'₁ ≫ p'₂) q₂ _ hD₃).hom.app x := by
+    rw [← reassoc_of% A3, ← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id,
+      Category.comp_id]
+  rw [A1']
+  simp only [Category.assoc, Functor.map_comp]
+  rw [← Functor.map_comp_assoc (P.push p₂) ((P.pushComp q'₁ p₁).hom.app x),
+    Iso.hom_inv_id_app, Functor.map_id, Category.id_comp, reassoc_of% A2,
+    Iso.hom_inv_id_app_assoc, A3']
+
+/-- **Pasting of `θ` in the `p`-direction** (GL26 Remark `rem:hor_pasting_bc2`, the vertical
+analogue of Lemma 7.17): for squares `s` (`X₁' ⟶ X₁` over `Z₁' ⟶ Z₁`) and `t` (`Z₁' ⟶ Z₁` over
+`Z₂' ⟶ Z₂`) composed along `p₁ ≫ p₂` and `p'₁ ≫ p'₂`, under `R(p₁ ≫ p₂)_* ≅ Rp₂_* Rp₁_*` and
+`R(p'₁ ≫ p'₂)_* ≅ Rp'₂_* Rp'₁_*` the base change map of the composite is
+`(Rp'₂_* θ_s) ∘ (θ_t Rp₁_*)`.  Proof: description 7.13(1) (left mates of `ρ`), Mathlib's
+`mateEquiv_vcomp`, naturality of mates (`mateEquiv_whisker`) and `rho_horiz_comp_app`. -/
+theorem theta_horiz_comp (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q₁ q₂ p₂) :
+    P.theta (s.horiz_comp t) =
+      whiskerRight (P.pushComp p₁ p₂).hom (P.pull q₂) ≫ (TwoSquare.hComp (P.theta s) (P.theta t)) ≫
+        whiskerLeft (P.pull q'₁) (P.pushComp p'₁ p'₂).inv := by
+  rw [← P.lemma_7_13 (s.horiz_comp t)]
+  unfold thetaLeftMate
+  apply (mateEquiv (P.adj q'₁) (P.adj q₂)).injective
+  rw [Equiv.apply_symm_apply, mateEquiv_whisker, mateEquiv_vcomp, ← P.lemma_7_13 s,
+    ← P.lemma_7_13 t]
+  unfold thetaLeftMate
+  rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  ext x
+  rw [P.rho_horiz_comp_app s t x]
+  simp
+
+/-- `θ` of a composite in the `p`-direction at an object. -/
+theorem theta_horiz_comp_app (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q₁ q₂ p₂)
+    (E : P.obj X₁) :
+    (P.theta (s.horiz_comp t)).app E =
+      (P.pull q₂).map ((P.pushComp p₁ p₂).hom.app E) ≫ (P.theta t).app ((P.push p₁).obj E) ≫
+        (P.push p'₂).map ((P.theta s).app E) ≫
+          (P.pushComp p'₁ p'₂).inv.app ((P.pull q'₁).obj E) := by
+  rw [P.theta_horiz_comp s t]
+  simp
+
+/-- `θ_s` and `θ_t` invertible ⟹ `θ` of the composite in the `p`-direction invertible. -/
+theorem isIso_theta_horiz_comp (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q₁ q₂ p₂)
+    [IsIso (P.theta s)] [IsIso (P.theta t)] : IsIso (P.theta (s.horiz_comp t)) := by
+  have : ∀ E, IsIso ((P.theta (s.horiz_comp t)).app E) := fun E => by
+    rw [P.theta_horiz_comp_app s t E]
+    infer_instance
+  exact NatIso.isIso_of_isIso_app _
+
+end PushPasting
 
 end RelativeFM.BaseChangeMates.PullPushData

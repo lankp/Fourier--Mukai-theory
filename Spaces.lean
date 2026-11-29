@@ -67,6 +67,7 @@ import Spaces.Mates.ThetaPasting
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ShiftLemmas
 import Spaces.Mates.ShiftRestrict
+import Spaces.Mates.TorConverse
 import Spaces.NonVacuity
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs

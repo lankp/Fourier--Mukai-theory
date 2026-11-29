@@ -27,6 +27,7 @@ import Spaces.Mates.MonoidalPull
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ThetaPasting
+import Spaces.Mates.TorConverse
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -827,6 +828,12 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_vert_comp
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_app_congr
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_two_decompositions
+#print axioms RelativeFM.BaseChangeMates.PullPushData.rho_horiz_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_horiz_comp
+#print axioms RelativeFM.Spaces.Mates.EssentialDensityStatement
+#print axioms RelativeFM.Spaces.Mates.AffineLipmanStatement
 -- GL26 Lemma 5.10 and Stacks 08J9 (wave 14, `Spaces/QuasiPerfectRest/Ballard.lean`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIsoApp
