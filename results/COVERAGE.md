@@ -117,7 +117,7 @@ absent.
 | Lem 5.3 | `lem:quasi-perfect_bounded` | C (claims (1)–(3) proved, unconditional; non-vacuity of (3)'s coherence hypothesis not yet shown) | **Over algebraic spaces, unconditional**: `Spaces/QuasiPerfect/Bounded.lean` `lemma_5_3_tensor` (1), `lemma_5_3_bounded` (2; every bounded `P`), `SpacesVerified/QuasiPerfect.lean` (wave 11); claim (3) as stated, `lemma_5_3_pseudoCoherent_unconditional`, `lemma_5_3_dbCoh_unconditional` (wave13/verified; Stacks 0D0S for `smallEtaleDerivedSheafHom`, `SpacesVerified/InternalHomCoherence.lean`).  **Open (step 5)**: an instance of "`f^×𝒪_X` has coherent cohomology" (e.g. `f = 𝟙`: needs `𝟙^× ≅ id` and coherence of `𝒪_Y` on a locally Noetherian space, which AxiomMath has for schemes and stacks only). |
 | Lem 5.4 | `lem:neeman2023cor5_10` | P | **Over algebraic spaces, unconditional**: `SpacesVerified/BoxGeneration.lean` `lemma_5_4_unconditional : Lemma54Statement` (wave 11), the paper's statement; GL26's cover argument (`Spaces/BoxGeneration/Lemma54.lean`) with Lemma 3.2 for the quasi-affine `U → T` (an affine étale cover is quasi-affine, Stacks 082J, in place of Lemma 2.17). |
 | Prop 5.6 | `prop:preservation_of_perfect` | — | a lemma in the arXiv version |
-| Lem 5.7 | `lem:f_perf_implies_perf_preserved` | — | In progress (wave13/gl26-properness-perfect).  Prop 3.12 (3)⇒(1) is now proved unconditionally (`proposition_3_12_3_1_unconditional`, wave12/verified); Lemma 4.3 is proved. |
+| Lem 5.7 | `lem:f_perf_implies_perf_preserved` | C (from tagged AxiomMath inputs; SpacesVerified form to do) | **Over algebraic spaces**: `Spaces/Properness/Lemma57.lean` `lemma_5_7_statement : Lemma57Statement` (the paper's statement) from tagged AxiomMath inputs and `Proposition312_3_1Statement`, which has exactly the type of `SpacesVerified.proposition_3_12_3_1_unconditional` (wave 13).  Unconditional form: wave13/verified. |
 | Lem 5.9 | `lem:neeman23lem5_3` | P | **Over algebraic spaces, unconditional**: `Spaces/QuasiPerfect/Neeman53.lean` `lemma_5_9` (natural in `P`; `X` only quasi-separated), `SpacesVerified/QuasiPerfect.lean` `gl26_lemma_5_9_unconditional` (wave 11). |
 | Lem 5.10 | `lem:Ballard_relative_perf_implies_dual_is_such` | — | |
 | Lem 5.11 | `lem:f-quasi-perfect_via_small_coproducts` | — | |
@@ -132,15 +132,15 @@ absent.
 
 | # | label | status | note |
 |---|---|---|---|
-| Lem 6.1 | `lem:boundedness_via_coaisle` | — | cited in a docstring only |
-| Prop 6.2 | `prop:stacky_all_coincide` | T | half of `theorem_1_3Statement` |
+| Lem 6.1 | `lem:boundedness_via_coaisle` | C (from tagged AxiomMath inputs; SpacesVerified form to do) | **Over algebraic spaces**: `Spaces/Properness/Coaisle.lean` `lemma_6_1` (as stated, every closed `Z` with quasi-compact complement, via the uniform bound of Lemma A.9) and `lemma_6_1_minus` (the `D^-` clause for `Z = |X|`, from 09MB and 0GFH) (wave 13).  `Spaces/Dbcoh/Converse.lean` `Lemma61Statement` is a second rendering for `Z = |X|`, to reconcile. |
+| Prop 6.2 | `prop:stacky_all_coincide` | C (⇒ and boundedness from tagged inputs; ⇐ open) | **Over algebraic spaces**: `Spaces/Properness/Proposition62.lean` `proposition_6_2_mp_of_proposition_3_12`: `f`-perfect ⇒ `f`-quasi-perfect and `D^b_coh`, for `E ∈ D^-_coh` (wave 13); `Proposition62Statement` is the paper's statement.  **Open**: ⇐ (needs Lemmas A.7, 5.10 and Theorem 5.18). |
 | Lem 6.5 | `lem:perfectness_via_coherence` | — | |
 | Lem 6.7 | `lem:perfect_locus_open` | — | |
-| Prop 6.8 | `prop:preservation_of_dbcoh` | T | half of `theorem_1_3Statement` |
-| Lem 6.10 | `lem:fm_cube_locally_finite_tor_dimension` | — | |
+| Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) from tagged inputs; (2)⇒(1) conditional on Theorem 1.3, Lemmas 5.4, 6.1) | **Over algebraic spaces**: `Spaces/Dbcoh/Proposition68.lean` `proposition_6_8_mp` ((1)⇒(2)), `Spaces/Dbcoh/Converse.lean` `proposition_6_8_mpr`, `proposition_6_8` ((2)⇒(1) from `theorem_1_3Statement`, `Lemma54Statement`, `Lemma61Statement`, as in the paper's proof, which uses Theorem 1.3) (wave 13, Fable).  Tensor of pseudo-coherent objects on a Noetherian space (09J9, not in AxiomMath for spaces) proved here (`Dbcoh.isPseudoCoherent_tensorObj`). |
+| Lem 6.10 | `lem:fm_cube_locally_finite_tor_dimension` | C (from a tagged AxiomMath input) | **Over algebraic spaces**: `Spaces/Dbcoh/TorIndependent.lean` `lemma_6_10`: all six faces Tor-independent for flat `f₁`, `f₂` (from `torIndependent_of_isFlat_left`, tagged) (wave 13). |
 | Lem 6.11 | `lem:fm_cube_flat_base_change_natural_isomorphism` | P | **over algebraic spaces, unconditional**: `Spaces/BaseChange/Cube.lean` (wave 7; inputs proved in wave 8). |
-| Lem 6.12 | `lem:pushforward_coherent_support_is_image` | — | |
-| Lem 6.13 | `lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case` | — | |
+| Lem 6.12 | `lem:pushforward_coherent_support_is_image` | C (from tagged AxiomMath inputs) | **Over algebraic spaces**: `Spaces/Dbcoh/Coherent.lean` `lemma_6_12` (proper `f`; flatness not needed) (wave 13). |
+| Lem 6.13 | `lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case` | C (from tagged AxiomMath inputs) | **Over algebraic spaces**: `Spaces/Dbcoh/TrivialFibre.lean` `lemma_6_13` (no boundedness of `K` needed) (wave 13). |
 | Lem 6.14 | `lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine` | — | |
 | Prop 6.15 | `prop:reflecting_bounded_pseudocoherence_perfectness` | — | |
 | Thm 6.16 | `thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine` | — | |
@@ -214,13 +214,13 @@ absent.
 
 | # | label | status | note |
 |---|---|---|---|
-| Lem A.1 | `lem:BNP_weak_version_for_glueing` | H | `Scheme/Inputs.lean` |
-| Lem A.2 | `lem:support_for_pullback` | — | |
-| Lem A.3 | `lem:support_for_pushforward` | — | |
+| Lem A.1 | `lem:BNP_weak_version_for_glueing` | P | **Proved as stated** (abstract recollement, coproduct universe `w`): `Spaces/AppendixA/Gluing.lean` `lemma_A_1`, `lemma_A_1_core` (wave 13).  The hypotheses `Hom(G'[-n], G') = 0`, `m > 0` and "`G_U` generates" are kept but not used (nor by GL26's proof).  Existence of the compactly generated `t`-structures is not part of the statement, as in A.9. |
+| Lem A.2 | `lem:support_for_pullback` | C (from tagged AxiomMath inputs) | **Over algebraic spaces**: `Spaces/AppendixA/Support.lean` `lemma_A_2`, `lemma_A_2_general` (any `f`, any `T`; qcqs hypotheses not needed) (wave 13). |
+| Lem A.3 | `lem:support_for_pushforward` | C (from tagged AxiomMath inputs) | **Over algebraic spaces**: `Spaces/AppendixA/Support.lean` `lemma_A_3`, `lemma_A_3_general` (`f` qcqs, `T` closed) (wave 13). |
 | Lem A.4 | `lem:spacey_recollement` | P | **over algebraic spaces, unconditional**: `Spaces/LP26/Recollement.lean` `lemma_A_4` (wave 8): the open–closed recollement of `D_qc,W(X)`, constructed here. |
 | Lem A.6 | `lem:etale_nbhd_preferred_class_equivalences` | P | **over algebraic spaces, unconditional**: `Spaces/LP26/Recollement.lean` `lemma_A_6`, `lemma_A_6_bounded`, for every closed `W ⊆ Z` (wave 8). |
-| Lem A.7 | `lem:pullback_compact_generator` | — | |
-| Lem A.8 | `lem:etale_nbhd_preferred_class` | H | `Scheme/Inputs.lean` |
+| Lem A.7 | `lem:pullback_compact_generator` | C (for conservative `Rf_*` and factorizations; quasi-affine form to do in SpacesVerified) | **Over algebraic spaces**: `Spaces/AppendixA/Support.lean` `lemma_A_7_of_conservative` (GL26's proof, for `Rf_*` conservative on `D_qc`), `lemma_A_7_of_factorization` (`f = j ≫ p`) (wave 13).  **To do**: every quasi-affine `f`, from `lemma_A_7_of_conservative` and `SpacesVerified.lemma_3_2_unconditional` (wave13/verified). |
+| Lem A.8 | `lem:etale_nbhd_preferred_class` | C (from tagged AxiomMath inputs; not the paper's proof) | **Over algebraic spaces**: `Spaces/AppendixA/Preferred.lean` `lemma_A_8`, statement as in the paper (`PEC` rendered as in `Supported.lemma_A_9_preferred`), proved from Lemma A.9 (`pec_of_qcqs`), which the tree proves without A.8 (supported 0GFI); the PEC hypotheses on `U`, `Y` are unused.  GL26's gluing proof (A.1, A.4, A.6, Lipman 3.9.2) is not formalized (wave 13). |
 | Lem A.9 | `lem:preferred_eq_class` | P | **Over qcqs algebraic spaces, unconditional**: `Spaces/Supported/CompactGeneration.lean` (generation, compacts = perfects, classical generation); preferred class for every closed `T` with quasi-compact complement: `Spaces/Supported/Preferred.lean` `lemma_A_9_preferred` (supported Stacks 0GFI, `Spaces/Supported/Detecting.lean`), unconditional in `SpacesVerified/Detecting.lean` (wave 9).  Difference: the existence of the compactly generated `tG` is not part of the statement. |
 | Def B.1 | `def:cat_with_trans` | D | Mathlib's `HasShift C ℤ` and `Functor.CommShift` stand in |
 | Lem B.2 | `lem:trans_is_2-cat` | P | `Prelim/TransTwoCategory.lean`: `Trans.instBicategory` (strict, `Trans.instStrict`), `Trans.forget : StrictPseudofunctor TransCat Cat`, `lemma_B2_faithful`, `lemma_B2_unique` (the 2-cell data is determined by lying over `Cat`); translations are endofunctors (the paper's autoequivalences form a full sub-bicategory with the same structure) |

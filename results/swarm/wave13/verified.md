@@ -23,3 +23,20 @@ new headline declarations in `StatementCheckVerified.lean`; you may re-record th
 baseline yourself if the drift is additions only.  Seven verification steps.  Push
 `wave13/verified` after each verified piece and report (if a derivation in the manuscript is
 unclear, send the question; the maintainer answers).
+
+### Item 3, wave 13 inputs (appended 29 Nov, after the merge of properness-perfect, dbcoh-preservation, appendix-a)
+
+Discharge, and give the `SpacesVerified` forms of the headline results:
+
+* `Spaces/Properness/Inputs.lean` (5 inputs: 08IK, 08GK, proper support, coherent ⇒ finite type,
+  perfect ⊗ pseudo-coherent): **Lemma 5.7** unconditional (`lemma_5_7_statement` with
+  `proposition_3_12_3_1_unconditional`), **Lemma 6.1** (`lemma_6_1`, `lemma_6_1_minus`),
+  **Proposition 6.2** ⇒ (`proposition_6_2_mp_of_proposition_3_12`).
+* `Spaces/Dbcoh/Inputs.lean` (7 inputs; four overlap with Properness's: use one discharge for
+  both): **Lemmas 6.10, 6.12, 6.13**, **Proposition 6.8 (1) ⇒ (2)** (`proposition_6_8_mp`).
+* **Lemma A.7** for every quasi-affine `f`: `AppendixA.lemma_A_7_of_conservative` with
+  `lemma_3_2_unconditional`.  A.2, A.3, A.8 use only inputs already discharged: their
+  `SpacesVerified` forms.
+
+Then item 2's step 5 (an instance of "`f^×𝒪_X` has coherent cohomology"), then item 4 (Lemma 3.6,
+by the route of your 22:42 message: go ahead).

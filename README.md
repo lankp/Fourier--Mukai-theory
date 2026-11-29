@@ -11,7 +11,7 @@ A Lean 4 formalization of two papers:
 [AxiomMath formalization of the Stacks Project](https://github.com/AxiomMath/Stacks), a
 pinned Lake dependency; everything else is Mathlib or proved here.
 
-306 Lean modules, about 76 000 lines, no `sorry`.  Every result depends only on the axioms
+352 Lean modules, about 85 000 lines, no `sorry`.  Every result depends only on the axioms
 `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Status
@@ -25,15 +25,16 @@ beyond AxiomMath/Stacks.
 | §5 (Definition 5.3, Lemmas 5.5–5.9, Proposition 5.8) | proved over algebraic spaces |
 | Corollary 1.2 (`cor:weak_approx_spaces`) | proved for qcqs algebraic spaces: weak and standard weak approximability, coherence for Noetherian `X` |
 
-**GL26** is in progress (80 to-dos).
+**GL26** is in progress (79 to-dos).
 
 | GL26 | |
 |---|---|
 | §2.2 notions: `D_qc`, `D^b_coh`, `Perf`, support, `Lf^* ⊣ Rf_*`, `⊗^L`, `R𝓗om`, `f^×`, `f^!`; Definitions 4.1, 5.1; integral transforms | defined over algebraic spaces |
 | Lemmas 10.1 (Setup 2.20's hypotheses as used), 2.4, 2.10, 2.11, 2.14, 2.15, 2.16, 2.18, 2.22, 2.25, 2.26, 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8, 4.3, 4.4, 5.4, 5.9, 6.11, 7.12, 7.17, A.4, A.6, A.9; Propositions 4.5, 4.6; Corollary 4.7; Theorem 4.8; 5.3 (1)–(3) (non-vacuity of (3) pending) | proved over algebraic spaces, nothing assumed |
-| Lemmas 2.3, 2.5 | proved (triangulated categories) |
+| Lemmas 2.3, 2.5, A.1 | proved (triangulated categories) |
 | §7, Appendices B, C (Lemmas 7.2–7.11, 10.2, B.2–B.10, C.1) | proved over abstract data or in `Cat`; versions over spaces to do |
-| In progress | Lemmas 2.21, 2.23, 2.24; Lemma 5.7 and §6; Appendix A; §2.2 points; §7 over spaces |
+| From tagged inputs (unconditional forms in progress) | Lemmas 5.7, 6.1, 6.10, 6.12, 6.13, A.2, A.3, A.7 (factorizations), A.8; Propositions 6.2 ⇒, 6.8 (⇐ from Theorem 1.3, as in the paper) |
+| In progress | Lemmas 2.21, 2.23, 2.24; §2.2 points; §7 over spaces |
 | Proposition 3.12 | (1)–(4) and the (4)-variants equivalent, (1)⇒(5)⇒(6) proved; (5)⇒(1), (6)⇒(1) (Lemma 3.6) open |
 | Open | Lemmas 3.6, 3.9; the main theorems 1.2, 1.3, 1.6, 1.7 (1.2, 1.3, 1.6 already stated over spaces) |
 
@@ -80,7 +81,7 @@ lake build SpacesVerified   # unconditional forms (~14 700 AxiomMath modules, ~1
 | path | contents |
 |---|---|
 | `WeakApprox/` | LP26 §§2–4 and Theorem 1.1 |
-| `Spaces/` | algebraic spaces on AxiomMath's definitions: LP26 (`LP26/`); GL26 statements (`Statements/`), §2 (`Conservative/`, `InternalHom/`, `Duality/`, `Kernels/`), §5 (`QuasiPerfect/`, `BoxGeneration/`), Appendix A (`Supported/`), base change |
+| `Spaces/` | algebraic spaces on AxiomMath's definitions: LP26 (`LP26/`); GL26 statements (`Statements/`), §2 (`Conservative/`, `InternalHom/`, `Duality/`, `Kernels/`), §3 (`Perfectness/`, `PerfectLocality/`), §4 (`RelPerfect/`), §5 (`QuasiPerfect/`, `BoxGeneration/`), §6 (`Properness/`, `Dbcoh/`), Appendix A (`Supported/`, `AppendixA/`), base change |
 | `SpacesVerified/` | the `Spaces` results with every AxiomMath input discharged |
 | `FourierMukai/` | categorical results (`Prelim/`) and the older affine and interface layers |
 | `manuscripts/` | the current manuscripts (TeX and PDF) |
