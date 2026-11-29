@@ -261,6 +261,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.proposition_3_12_1_iff_4_unconditional
 #check @RelativeFM.SpacesVerified.proposition_3_12_3_1_unconditional
 #check @RelativeFM.SpacesVerified.lemma_3_4_unconditional
+#check @RelativeFM.SpacesVerified.exists_single_retract_of_not_isZero_homology_of_field
+#check @RelativeFM.SpacesVerified.isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom
+#check @RelativeFM.SpacesVerified.exists_subsingleton_hom_pull_shift_unitD
+#check @RelativeFM.SpacesVerified.lemma_3_6_unconditional
+#check @RelativeFM.SpacesVerified.proposition_3_12_6_1_unconditional
+#check @RelativeFM.SpacesVerified.proposition_3_12_5_1_unconditional
 #check @RelativeFM.SpacesVerified.perfectEtaleCovering
 #check @RelativeFM.SpacesVerified.pseudoCoherentPullback
 #check @RelativeFM.SpacesVerified.tag0DL1
@@ -546,6 +552,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.proposition_3_12_1_iff_4_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_3_12_3_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_3_4_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_single_retract_of_not_isZero_homology_of_field
+#print axioms RelativeFM.SpacesVerified.isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom
+#print axioms RelativeFM.SpacesVerified.exists_subsingleton_hom_pull_shift_unitD
+#print axioms RelativeFM.SpacesVerified.lemma_3_6_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_3_12_6_1_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_3_12_5_1_unconditional
 #print axioms RelativeFM.SpacesVerified.perfectEtaleCovering
 #print axioms RelativeFM.SpacesVerified.pseudoCoherentPullback
 #print axioms RelativeFM.SpacesVerified.tag0DL1

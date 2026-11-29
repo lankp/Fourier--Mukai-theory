@@ -16,12 +16,15 @@ import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.Chi
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.Sigma
+import SpacesVerified.Lemma36
+import SpacesVerified.Lemma36Point
 import SpacesVerified.LocallySmall
 import SpacesVerified.LP26
 import SpacesVerified.LP26Inputs
 import SpacesVerified.PerfectFibres
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Perfectness
+import SpacesVerified.PointHom
 import SpacesVerified.Properness
 import SpacesVerified.PullbackHom
 import SpacesVerified.QuasiPerfect
@@ -44,6 +47,7 @@ consequences in `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.
 GL26 Lemmas 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the results over algebraic
 `RelPerfect.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`, `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`), so that the results over algebraic
 `RelPerfect.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`, `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`, `QuasiPerfectNonVacuity.lean`), so that the results over algebraic
+`RelPerfect.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`, `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`, `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`), so that the results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".
 -/
