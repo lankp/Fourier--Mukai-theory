@@ -6,7 +6,8 @@ import FourierMukai.Prelim.BaseChangeMates
 
 Guisado Villalgordo–Lank (GL26), §7.2, proof of **Lemma 7.20**
 (`lem:characterize_tor-independence`), (1) ⟹ (3): the reduction to affine schemes uses
-Lemma 7.17 (`lem:base_change_mates_pasting`, `PullPushData.lemma_7_17_theta`) to compare the base change maps `θ` of the squares of a cube.
+Lemma 7.17 (`lem:base_change_mates_pasting`, `PullPushData.lemma_7_17_theta`) to compare the
+base change maps `θ` of the squares of a cube.
 This file draws the objectwise consequences, for any `PullPushData`:
 
 * `theta_vert_comp_app`: Lemma 7.17 (1) at an object,
