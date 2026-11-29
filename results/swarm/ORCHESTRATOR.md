@@ -28,7 +28,8 @@ manuscript's); independence of the Nagata compactification follows Neeman's argu
 needs one reports the question, and the orchestrator passes it on.  `f^!` is needed on all of `D_qc` (29 November 2026): follow only what is
 needed from Neeman, *An improvement on the base-change theorem and the functor f^!*
 (arXiv:1406.7599), on the small étale site of algebraic spaces (the same proofs work; nothing about
-the lisse-étale site).  Lemmas 7.19 and 7.20 require the square fibered (29 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
+the lisse-étale site).  Lemmas 7.19 and 7.20 require the square fibered (29 November 2026).  Lemma 3.9 follows GL26's own argument (the 068W/08HG step and the
+localization at `𝒪_{U,u}`), not a variant (29 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
 algebraic spaces only, and proved here; docstrings may say the argument follows Neeman.
 
 **Pre-approved session tools** (maintainer, 28 November 2026): `.claude/settings.json` allows

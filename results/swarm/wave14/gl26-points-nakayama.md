@@ -20,3 +20,7 @@ only; anything outside the `Spaces` closure goes to `SpacesVerified`).  In order
 Reuse `Spaces/Points/`, `Spaces/Perfectness/`, `Spaces/PerfectLocality/`.  Files: `Spaces/Points/`
 (new modules), `Spaces/Perfectness/` (new modules only), import lines, audits.  Check the closure
 first.  Seven verification steps; `lake build Spaces`; both statement checks.
+
+**Maintainer (29 Nov):** Lemma 3.9 follows GL26's argument as written (068W/08HG, localization at
+`𝒪_{U,u}`, then `σ` to `𝒪_{U,v}`), not the 0BYP variant.  The chart bridges for 2.9 and 3.9 are
+done in `SpacesVerified` by the persistent verifier, from briefs this task writes.
