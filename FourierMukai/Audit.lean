@@ -56,6 +56,14 @@ open RelativeFM
 #print axioms RelativeFM.Adjunction.existsUnique_twist_eq
 #print axioms RelativeFM.representablyFullyFaithful_iff
 #print axioms RelativeFM.lemmaDef_7_10
+-- GL26 Definition 7.7 and Lemma 7.8, the double categories of adjunctions and the mate
+-- isomorphism (`Prelim/MatesDouble.lean`):
+#print axioms RelativeFM.lAdj
+#print axioms RelativeFM.rAdj
+#print axioms RelativeFM.lemma_7_8
+#print axioms RelativeFM.lemma_7_8_hComp
+#print axioms RelativeFM.lemma_7_8_vComp
+#print axioms RelativeFM.lemma_7_8_cat
 -- GL26 §7.2, Lemmas 7.12, 7.13, 7.15, 7.17 (`Prelim/BaseChangeMates.lean`):
 #print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_12
 #print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_13
