@@ -25,7 +25,7 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Lem 5.14 | `lem:upper_shriek_preserves_Dplusqc` | C (unconditional for each compactification; independence of the compactification open) | **Over algebraic spaces, unconditional**: `lemma_5_14_unconditional` (`SpacesVerified/QuasiPerfectRest.lean`), from `Spaces/QuasiPerfectRest/Shriek.lean`, for ` |
 | Prop 6.2 | `prop:stacky_all_coincide` | C (⇒ and boundedness proved, unconditional; ⇐ open) | **Over algebraic spaces**: `proposition_6_2_mp_unconditional` (`SpacesVerified/Properness.lean`): `f`-perfect ⇒ `f`-quasi-perfect and `D^b_coh`, for `E ∈ D^-_co |
 | Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) proved, unconditional; (2)⇒(1) conditional on Theorem 1.3 only) | **Over algebraic spaces**: `proposition_6_8_mp_unconditional` ((1)⇒(2)), `proposition_6_8_mpr_of_theorem_1_3` ((2)⇒(1) from `theorem_1_3Statement`, as in the pa |
-| Lem 7.20 | `lem:characterize_tor-independence` | C ((1)⇔(2), (3)⇒(1), (3)⇒(2) proved, unconditional; (1)⇒(3) open) | **Over algebraic spaces, unconditional**, for fibered squares as intended (maintainer, 29 Nov): `lemma_7_20_one_iff_two_unconditional`, `lemma_7_20_three_imp_on |
+| Lem 7.20 | `lem:characterize_tor-independence` | C ((1)⇔(2), (3)⇒(1), (3)⇒(2) proved, unconditional; (1)⇒(3) in progress) | **Over algebraic spaces, unconditional**, for fibered squares as intended (maintainer, 29 Nov): `lemma_7_20_one_iff_two_unconditional`, `lemma_7_20_three_imp_on |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Rmk 2.7 | `rem:rel_perfect_is_free` | H | `TransformPreservationForcesRelativePerfect` |
 | Lem 9.1 | `lem:base_change_relative_formula` | H | field of `DerivedMorphismData` |
