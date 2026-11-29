@@ -50,3 +50,8 @@ The container restarts often (twice on 26–27 November): files and uploads surv
 `vm.max_map_count` and running builds do not.  Restore them, and restart the AxiomMath build
 (`scripts/axiommath/build.sh`; Lake skips what is built).  `swapon /home/user/.swapfile` (8 GB) and `sysctl -w vm.max_map_count=262144` before
 `lake build SpacesVerified`.
+
+**Frozen ref** (29 Nov): branch `lp26-complete` at `3f24e09` marks LP26 complete; never push to it.
+A tag could not be pushed from these sessions (HTTP 403 on `refs/tags`); the maintainer may turn it
+into a tag (`git tag -a lp26-complete 3f24e09`).  The maintainer will split the repository once both
+papers are finished.

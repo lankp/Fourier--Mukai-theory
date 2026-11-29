@@ -203,3 +203,6 @@ time of writing (27 November 2026, 04:30 UTC): waves 1–7 are merged and archiv
 `SpacesVerified` build and the discharge of every tagged input of waves 7–8); its local
 tasks `lp26-section5` and `lp26-lemma-5-9` are merged; `lp26-recollement` and
 `lp26-corollary-1-2` follow.  The container restarts often: CLAUDE.md, "Robust long work".
+
+**Frozen refs**: `lp26-complete` (branch, `3f24e09`) marks LP26 complete; never push to it.  The
+maintainer will split LP26 and GL26 into separate repositories once both are finished.
