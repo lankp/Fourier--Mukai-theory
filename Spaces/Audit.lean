@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Affine.WeakApprox
+import Spaces.AppendixA.NonVacuity
 import Spaces.AxiomMathInputs
 import Spaces.NonVacuity
 import Spaces.Statements
@@ -641,3 +642,21 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_id_unitD
 #print axioms RelativeFM.Spaces.RelPerfect.id_properties
 #print axioms RelativeFM.Spaces.RelPerfect.nonVacuity_section_4
+-- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
+#print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_1
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_zero
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_affine
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_2_general
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_2
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_3_general
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_3
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_3_nonVacuity
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_conservative
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_factorization
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_nonVacuity
+#print axioms RelativeFM.Spaces.AppendixA.PEC
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
+#print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
