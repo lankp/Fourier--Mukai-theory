@@ -7,6 +7,7 @@ import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Domination
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Rho
+import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.RelPerfect
 import Spaces.LP26.NonVacuity
 import SpacesVerified.Statements
@@ -39,6 +40,10 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   `isIso_upperTimesBaseChange_app_of_isEtale` (`v = h(𝟙_S)` étale and quasi-affine);
 * `lemma_2_21_dplus_nonVacuity`: a datum `RhoData (𝟙 h_S) (𝟙 h_S)` (trivial compactifications),
   with `ρ` invertible at `0 ∈ D^+_qc`;
+* `lemma_2_23_shriek_nonVacuity`: the trivial compactification of `𝟙_{h_S}` with the squares of
+  identities over `v = h(𝟙_S)` (étale, quasi-affine) and `v = 𝟙` (a quasi-compact open immersion)
+  satisfies every hypothesis of `lemma_2_23_shriek_etale` and `lemma_2_23_shriek_open` with
+  `E = 0`;
 * `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `lemma_2_23_times_affine` holds.
@@ -272,6 +277,33 @@ theorem lemma_2_21_dplus_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffin
     ⟨DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _), (zeroQc _).property⟩
   exact ⟨D, hN, hE, lemma_2_21_dplus D hN hN _ hE⟩
 
+/-- **Non-vacuity of the `f^!` form of Lemma 2.23, case (2)** (`lem:neeman188`), unconditionally:
+over an affine, locally Noetherian base `S`, `f = 𝟙_{h_S}` with its trivial compactification and
+the squares of identities over `v = h(𝟙_S)` (étale, quasi-affine) and over `v = 𝟙` (a quasi-compact
+open immersion) satisfy every hypothesis of `lemma_2_23_shriek_etale` and of
+`lemma_2_23_shriek_open` with `E = 0`. -/
+theorem lemma_2_23_shriek_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (c : Compactification (𝟙 (baseSpace B S hS))) (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
+      (∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+          (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
+        (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
+        IsEtale B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom ∧
+          Statements.IsQuasiAffineHom (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) ∧
+          DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+          IsIso ((shriekBaseChange sq c hN hN hv).app (zeroQc _))) ∧
+      (∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+          (𝟙 (baseSpace B S hS)))
+        (hv : IsFlat B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom),
+        IsOpenImmersion B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+          IsQuasiCompact B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+          IsIso ((shriekBaseChange sq c hN hN hv).app (zeroQc _))) := by
+  obtain ⟨sq, -, hN, hv, hp, hét, hqa, hE, -⟩ := upperTimesBaseChange_etale_nonVacuity B S hS hZ
+  obtain ⟨sq', -, -, -, hv', -, -, hoi, hqc, hE', -⟩ := upperTimesBaseChange_open_nonVacuity B S hS hZ
+  let c := Compactification.ofProper (𝟙 (baseSpace B S hS)) hp
+  exact ⟨c, hN, ⟨sq, hv, hét, hqa, hE, lemma_2_23_shriek_etale sq c hN hN hv hét hqa _ hE⟩,
+    ⟨sq', hv', hoi, hqc, lemma_2_23_shriek_open sq' c hN hN hv' hoi hqc _ hE'⟩⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
@@ -282,3 +314,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity

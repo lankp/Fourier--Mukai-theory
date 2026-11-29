@@ -21,6 +21,7 @@ import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.Rho
+import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.LocallySmall

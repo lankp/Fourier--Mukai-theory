@@ -288,6 +288,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.rho
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.shriekBaseChange
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -562,3 +566,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.rho
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.shriekBaseChange
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
