@@ -53,11 +53,13 @@ import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Mates.BaseChange
 import Spaces.Mates.BetaPasting
+import Spaces.Mates.Delta
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.Qcqs
 import Spaces.Mates.Restrict
+import Spaces.Mates.ShiftLemmas
 import Spaces.NonVacuity
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs

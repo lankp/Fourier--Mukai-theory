@@ -21,6 +21,7 @@ import Spaces.RelPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
+import Spaces.Mates.Delta
 import Spaces.Mates.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
@@ -821,3 +822,21 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc_of_isFlat
 #print axioms RelativeFM.Spaces.BaseChange.pushQcqs_constFMCube
 #print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc_id
+-- GL26 Lemma 2.13, `Δ`: `d_{f,g}`, `c_{f,g}` commute with the shifts (wave 14,
+-- `Spaces/Mates/ShiftLemmas.lean`, `Spaces/Mates/Delta.lean`)
+#print axioms RelativeFM.Spaces.Mates.commShift_of_whiskerLeft_essSurj
+#print axioms RelativeFM.Spaces.Mates.commShift_of_isLeftDerivedFunctor
+#print axioms RelativeFM.Spaces.Mates.commShift_compCounit_aux
+#print axioms RelativeFM.Spaces.Mates.commShift_conjugateEquiv
+#print axioms RelativeFM.Spaces.Mates.commShift_mapHomotopyCategory
+#print axioms RelativeFM.Spaces.Mates.commShift_mapHomotopyCategoryId
+#print axioms RelativeFM.Spaces.Mates.commShift_mapHomotopyCategoryCompIso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_compComparison
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_compTwoIso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_compIso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_canon_iso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_canon_idIso
+#print axioms RelativeFM.Spaces.Mates.delta_pullComp
+#print axioms RelativeFM.Spaces.Mates.delta_pullId
+#print axioms RelativeFM.Spaces.Mates.delta_pushComp
+#print axioms RelativeFM.Spaces.Mates.delta_pushId
