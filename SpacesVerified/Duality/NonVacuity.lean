@@ -5,6 +5,8 @@ import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Domination
+import SpacesVerified.Duality.FlatBaseChange
+import SpacesVerified.RelPerfect
 import Spaces.LP26.NonVacuity
 import SpacesVerified.Statements
 import Spaces.Duality.NonVacuity
@@ -32,6 +34,8 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   of compactifications (the hypothesis of `upperShriekIsoOfHom`);
 * `upperShriek_independence_nonVacuity`: the hypotheses of `nonempty_upperShriek_iso` and
   `exists_dominating_compactification` (a compactification of `𝟙_{h_S}`, `h_S` Noetherian);
+* `upperTimesBaseChange_etale_nonVacuity`: the hypotheses of
+  `isIso_upperTimesBaseChange_app_of_isEtale` (`v = h(𝟙_S)` étale and quasi-affine);
 * `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `lemma_2_23_times_affine` holds.
@@ -203,6 +207,44 @@ theorem upperShriek_independence_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) 
     (affineQuasiSeparated B S hS) hZ
   exact ⟨hf.noetherian_target, hf.isQcqsHom.qc, hc⟩
 
+/-- **Non-vacuity of the étale case of Lemma 2.23** (`lem:neeman188`, second part, case (2)),
+unconditionally: over an affine, locally Noetherian base `S`, the square of identities of `h_S`
+over `v = h(𝟙_S)` (étale and quasi-affine, `isQuasiAffineHom_of_isEtale_of_isAffine`) satisfies
+every hypothesis of `isIso_upperTimesBaseChange_app_of_isEtale` with `E = 0`. -/
+theorem upperTimesBaseChange_etale_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧
+        IsEtale B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom ∧
+        Statements.IsQuasiAffineHom (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) ∧
+        DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+        IsIso ((upperTimesBaseChange sq hg hN.1 hN.2.1 hv).app (zeroQc _)) := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  have hid : representedSpaceMap B S hS (𝟙 (baseObj B S hS)) = 𝟙 (baseSpace B S hS) :=
+    representedSpaceMap_id B S hS _
+  have sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+      (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) := by
+    rw [hid]; exact IsPullback.of_id_fst
+  have hf := isNoethSepFpHom_id hZ (isQuasiCompactOfIsIso B S hS) hN
+  have hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom := by
+    rw [hid]; exact isFlatId B S hS (baseSpace B S hS).2
+  have hét : IsEtale B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom := by
+    rw [hid]
+    exact isEtale_of_isOpenImmersion B S hS (LP26.isOpenImmersion_id (baseSpace B S hS))
+  have hqa : Statements.IsQuasiAffineHom (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) :=
+    isQuasiAffineHom_of_isEtale_of_isAffine hZ hN.2.1 (baseObj B S hS) _ inferInstance hét
+  have hp : IsProperHom (𝟙 (baseSpace B S hS)) :=
+    isProperHom_id B S hS (tag06LT B S hS) (isQuasiCompactOfIsIso B S hS)
+      (universallyClosedOfIsIso B S hS) _
+  have hE : DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
+    ⟨DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _), (zeroQc _).property⟩
+  exact ⟨sq, hf.isQcqsHom, hN, hv, hp, hét, hqa, hE,
+    isIso_upperTimesBaseChange_app_of_isEtale hZ sq hf.isQcqsHom hp hN hN hN hét hqa hv _ hE⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
@@ -211,3 +253,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
