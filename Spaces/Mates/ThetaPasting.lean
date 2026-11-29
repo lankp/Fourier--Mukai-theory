@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import FourierMukai.Prelim.BaseChangeMates
+import FourierMukai.Prelim.Thickness
 
 /-!
 # Invertibility of the `^*`-`_*` base change map under horizontal pasting, objectwise
@@ -171,12 +172,12 @@ lemma rho_horiz_comp_app (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q�
       (P.pushComp' p'₂ q₂ (q₁ ≫ p₂) t.w).hom.app ((P.push p'₁).obj x) ≫
         (P.push q₂).map ((P.pushComp p'₁ p'₂).inv.app x) =
       (P.pushComp' (p'₁ ≫ p'₂) q₂ _ hD₃).hom.app x := by
-    rw [← reassoc_of% A3, ← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id,
+    rw [← reassoc_of% A3, ← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
       Category.comp_id]
   rw [A1']
   simp only [Category.assoc, Functor.map_comp]
   rw [← Functor.map_comp_assoc (P.push p₂) ((P.pushComp q'₁ p₁).hom.app x),
-    Iso.hom_inv_id_app, Functor.map_id, Category.id_comp, reassoc_of% A2,
+    Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp, reassoc_of% A2,
     Iso.hom_inv_id_app_assoc, A3']
 
 /-- **Pasting of `θ` in the `p`-direction** (GL26 Remark `rem:hor_pasting_bc2`, the vertical
@@ -219,5 +220,21 @@ theorem isIso_theta_horiz_comp (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'
   exact NatIso.isIso_of_isIso_app _
 
 end PushPasting
+
+/-! ### Detecting invertibility on retracts of a family of objects -/
+
+/-- **GL26 Lemma 2.3 (3)**, in the form used in the proof of Lemma 7.20: a natural transformation
+`η` between functors out of `P.obj X` is invertible if it is invertible at every `Lk^*E`, `E` in
+`P.obj Y`, and every object is a retract of some `Lk^*E` (Lank 2026c, Prop 1.4, for `k` separated
+étale). -/
+theorem isIso_of_isIso_app_pull_of_retract {X Y : S} (k : X ⟶ Y) {D : Type*} [Category D]
+    {F G : P.obj X ⥤ D} (η : F ⟶ G) (hη : ∀ E : P.obj Y, IsIso (η.app ((P.pull k).obj E)))
+    (hr : ∀ F' : P.obj X, ∃ E : P.obj Y, Nonempty (Retract F' ((P.pull k).obj E))) :
+    IsIso η := by
+  have : ∀ F', IsIso (η.app F') := fun F' => by
+    obtain ⟨E, ⟨r⟩⟩ := hr F'
+    have := hη E
+    exact RelativeFM.isIso_app_of_retract η r
+  exact NatIso.isIso_of_isIso_app _
 
 end RelativeFM.BaseChangeMates.PullPushData

@@ -829,7 +829,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp_app
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_horiz_comp
 #print axioms RelativeFM.Spaces.Mates.EssentialDensityStatement
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_of_isIso_app_pull_of_retract
+#print axioms RelativeFM.Spaces.Mates.thetaIsoAtStructure_of_isIso
 #print axioms RelativeFM.Spaces.Mates.AffineLipmanStatement
+#print axioms RelativeFM.Spaces.Mates.ChartsStatement
+#print axioms RelativeFM.Spaces.Mates.chartData_id
+#print axioms RelativeFM.Spaces.Mates.chartData_id_affine
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_one_imp_three_of
 -- GL26 Lemma 5.10 and Stacks 08J9 (wave 14, `Spaces/QuasiPerfectRest/Ballard.lean`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIsoApp
