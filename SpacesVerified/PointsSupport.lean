@@ -1,15 +1,62 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces
+import SpacesVerified.Coherence
+import SpacesVerified.Conservative
+import SpacesVerified.Discharge
+import SpacesVerified.LP26Inputs
+import SpacesVerified.QuasiPerfect
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineChartAtPoint
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineChartDerivedSectionsHomology
 import StacksFrontier.AlgebraicGeometry.Spaces.ChartDerivedSectionsComparison
 import StacksFrontier.AlgebraicGeometry.Spaces.ChartRestrictionSections
+import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStalkLocalProperties
+import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
+import StacksFrontier.AlgebraicGeometry.Spaces.FiniteTypeChartSections
 import StacksFrontier.AlgebraicGeometry.Spaces.PrimeResidueFieldSite
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentDerivedPullback
 import StacksFrontier.AlgebraicGeometry.Spaces.SupportGeometricStalkCriterion
 
 /-!
-# GL26 Lemma 2.9 over algebraic spaces (work in progress)
+# GL26 Lemma 2.9 over algebraic spaces, unconditional
+
+Guisado Villalgordo–Lank (GL26), §2.2, **Lemma 2.9**
+(`lem:support_is_cohomological_for_finite_type_cohomology`): for a Noetherian algebraic space `X`
+and `E ∈ D_qc(X)` with coherent cohomology sheaves, `Supp(E)` is the set of points `p ∈ |X|` with
+`Li^*E ≇ 0` for a representative `i : Spec k ⟶ X` of `p` (independently of the representative).
+
+* `lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS`: the statement as written
+  in GL26 (`Spaces/Points/Support.lean`);
+* `lemma_2_9_independent_unconditional`, `derivedFibreSupport_eq_unconditional`: the
+  independence of the representative (`Spaces.Points.lemma_2_9_independent`) with its inputs
+  proved;
+* `lemma_2_9_nonVacuity`: `𝒪_X[0]` satisfies the hypotheses on every Noetherian `X`.
+
+## Proof (GL26's, on an affine étale chart)
+
+Fix `p ∈ |X|` and an affine étale chart `u : U = Spec R ⟶ X` with a point `z` over `p`, of prime
+`𝔮 ⊆ R` (AxiomMath's `exists_affine_etale_chart_at_point`).  `R` is Noetherian (`X` is étale
+locally Noetherian, Stacks 03E6).  Let `K = RΓ(U, u^*E) ∈ D(R)`.
+
+1. `Hⁱ(K) ≅ Γ(U, Hⁱ(E))` (`sectionsHomologyIso`; AxiomMath's `chartDerivedSectionsComparison`
+   and `chartDerivedSectionsHomologyIso`), a finite `R`-module (`fgHomology_chartSections`:
+   coherent ⇒ finite type, and AxiomMath's `module_finite_sections_of_isFiniteTypeOnSite`).
+2. `p ∈ Supp Hⁱ(E)` iff `𝔮 ∈ Supp_R Γ(U, Hⁱ(E))` (`mem_supportOfSheaf_iff_mem_support_sections`:
+   AxiomMath's `supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent` and
+   `mem_support_sections_iff_mem_supp_top`).
+3. The residue field point `x : Spec κ(𝔮) ⟶ U ⟶ X` (`chartRepresentative`) represents `p`, and
+   `Lx^*E ≅ 0` iff `K ⊗ᴸ_R κ(𝔮) ≅ 0` (`isZero_pull_chartRepresentative_iff`: Stacks 0D6D,
+   `u^*E ≅ Φ(K)` by the affine equivalence `D_qc(U) ≃ D(R)`, and the affine base change
+   `Lj^*Φ(K) ≅ Φ(K ⊗ᴸ_R Γ(Spec κ(𝔮)))`, AxiomMath's `representedAffineDerivedBaseChangeIso`).
+4. The derived Nakayama lemma for complexes with finitely generated cohomology, no boundedness
+   (`Spaces.Points.DerivedNakayama.isZero_extendScalars_residueField_iff`, after
+   Iyengar–Lipman–Neeman, Lemma A.1, as in GL26): `K ⊗ᴸ_R κ(𝔮) ≅ 0` iff every `Hⁱ(K)` vanishes
+   at `𝔮`.
+
+So `p ∈ Supp(E)` iff `Lx^*E ≇ 0`, and the independence of the representative concludes.
+
+GL26 cites Stacks 071Q and 07TY for the passage to the small étale site of the chart; here it is
+the comparison of supports and sections above.  The statement is GL26's; the module uses only
+AxiomMath theorems and results proved in `Spaces`/`SpacesVerified`.
 -/
 
 noncomputable section
@@ -262,5 +309,183 @@ theorem isZero_pull_chartRepresentative_iff (E : Spaces.D B S hS X) (hE : Spaces
     (isZero_totalDerivedExtensionScalars_comp_ringEquiv _ _ _)
 
 end Fibre
+
+/-! ### Lemma 2.9 -/
+
+section Lemma29
+
+open CochainComplex.DerivedExtensionScalars RelativeFM.Spaces.Points.DerivedNakayama
+
+variable {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1) [IsAffine (chartScheme U)]
+
+/-- `Hⁱ(RΓ(U, u^*E)) ≅ Γ(U, Hⁱ(E))` as `Γ(U, 𝒪)`-modules. -/
+def chartSectionsHomologyEquiv (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E) (i : ℤ) :
+    ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(chartScheme U, ⊤)) i).obj
+      (chartSections U E) : Type u) ≃ₗ[Γ(chartScheme U, ⊤)]
+      (((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E).val.obj
+        (op U) : Type u) :=
+  (sectionsHomologyIso X U ‹IsAffine (chartScheme U)› E hE i).toLinearEquiv
+
+/-- **Finitely generated cohomology on a Noetherian affine chart.**  If every `Hⁱ(E)` is coherent
+and `Γ(U, 𝒪)` is Noetherian, every `Hⁱ(RΓ(U, u^*E))` is a finite `Γ(U, 𝒪)`-module. -/
+theorem fgHomology_chartSections (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E)
+    (hcoh : ∀ j : ℤ,
+      Spaces.coh X ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) j).obj E)) :
+    FGHomology (chartSections U E) := by
+  intro i
+  obtain ⟨hq, hc⟩ := hcoh i
+  have hft := isFiniteTypeOnSite_of_isCoherentOnSite B S hS X
+    ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E)
+  have hfin := module_finite_sections_of_isFiniteTypeOnSite
+    ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E) hq hft U
+    ‹IsAffine (chartScheme U)›
+  have : Module.Finite Γ(chartScheme U, ⊤)
+      (((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E).val.obj
+        (op U)) := hfin
+  exact Module.Finite.equiv (chartSectionsHomologyEquiv U E hE i).symm
+
+/-- Every point `p ∈ |X|` lies under a point `z` of an affine étale chart `U` (AxiomMath's
+`exists_affine_etale_chart_at_point`). -/
+theorem exists_chart_at (X : AlgebraicSpaces B S hS) (p : Spaces.Statements.Pts X) :
+    ∃ (U : SmallEtale B S hS X.1) (_ : IsAffine (chartScheme U)) (z : chartScheme U),
+      pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) U.obj.hom
+        ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm z) = p := by
+  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.1 X.2 p
+  let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk b, hb⟩
+  refine ⟨U, hWaff, pointsEquivScheme B S hS W w, ?_⟩
+  change pointsMap B S hS (yoneda.obj W) b
+    ((pointsEquivScheme B S hS W).symm (pointsEquivScheme B S hS W w)) = p
+  rw [Equiv.symm_apply_apply]
+  exact hw
+
+/-- The residue field point of `z` represents the image of `z` in `|X|`. -/
+theorem chartRepresentative_represents (z : chartScheme U) :
+    (chartRepresentative U z).Represents
+      (pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) U.obj.hom
+        ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm z)) := by
+  have h : (chartResiduePoint U z).class B S hS _ =
+      (pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm z :=
+    (Equiv.eq_symm_apply _).2 (pointsEquivScheme_class_chartResiduePoint U z)
+  change ((chartResiduePoint U z).map B S hS _ U.obj.hom).class B S hS X.1 = _
+  rw [← h, pointsMap_class]
+  rfl
+
+/-- **The prime of a support point.**  `𝔮 ∈ Supp_R(M)` iff some element of `M` is killed by no
+element outside `𝔮`. -/
+theorem mem_support_iff_exists_forall_notMem {R M : Type u} [CommRing R] [AddCommGroup M]
+    [Module R M] (q : PrimeSpectrum R) :
+    q ∈ Module.support R M ↔ ∃ m : M, ∀ s : R, s ∉ q.asIdeal → s • m ≠ 0 := by
+  rw [Module.mem_support_iff_exists_annihilator]
+  refine exists_congr fun m => ⟨fun h s hs hsm => hs (h ?_), fun h r hr => ?_⟩
+  · rwa [Submodule.mem_annihilator_span_singleton]
+  · by_contra hq
+    exact h r hq ((Submodule.mem_annihilator_span_singleton _ _).1 hr)
+
+end Lemma29
+
+section Main
+
+open CochainComplex.DerivedExtensionScalars RelativeFM.Spaces.Points.DerivedNakayama
+
+/-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), unconditional, as
+stated: for a Noetherian algebraic space `X` and `E ∈ D_qc(X)` with coherent cohomology sheaves,
+`Supp(E)` is the set of points `p ∈ |X|` with `Li^*E ≇ 0` for a representative `i` of `p` (and,
+by `Points.lemma_2_9_independent`, for every representative).
+
+Proof (GL26's, on an affine étale chart): at `p`, an affine étale chart `u : U = Spec R ⟶ X`
+through `p` at the prime `𝔮` (`exists_chart_at`); `R` is Noetherian, and
+`K = RΓ(U, u^*E) ∈ D(R)` has `Hⁱ(K) = Γ(U, Hⁱ(E))` finitely generated
+(`fgHomology_chartSections`).  Then `p ∈ Supp(E)` iff `𝔮 ∈ Supp_R Hⁱ(K)` for some `i`
+(`mem_supportOfSheaf_iff_mem_support_sections`); at the residue field point `x` of `𝔮`,
+`Lx^*E ≅ 0` iff `K ⊗ᴸ_R κ(𝔮) ≅ 0` (`isZero_pull_chartRepresentative_iff`); and the derived
+Nakayama lemma for complexes with finitely generated cohomology
+(`Points.DerivedNakayama.isZero_extendScalars_residueField_iff`, after Iyengar–Lipman–Neeman,
+Lemma A.1, as in GL26) says `K ⊗ᴸ_R κ(𝔮) ≅ 0` iff every `Hⁱ(K)` vanishes at `𝔮`. -/
+theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
+  intro hZ X hN E hE hcoh
+  ext p
+  obtain ⟨U, hU, z, hz⟩ := exists_chart_at X p
+  have hLN : IsLocallyNoetherian (chartScheme U) :=
+    (exists_atlas_iff_forall_etale B S hS X.1 (fun Y : Scheme.{u} => IsLocallyNoetherian Y)
+      X.2).1 hN.2.2 _ U.obj.hom U.property
+  have : IsNoetherianRing Γ(chartScheme U, ⊤) :=
+    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+  have hfg := fgHomology_chartSections U E hE hcoh
+  have hfib : ¬ IsZero ((Spaces.pull (chartRepresentative U z).hom).obj E) ↔
+      ∃ i : ℤ, (chartScheme U).isoSpec.hom z ∈ Module.support Γ(chartScheme U, ⊤)
+        ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(chartScheme U, ⊤)) i).obj
+          (chartSections U E)) := by
+    rw [isZero_pull_chartRepresentative_iff U z E hE,
+      isZero_extendScalars_residueField_iff (R := Γ(chartScheme U, ⊤)) (chartPrime U z) hfg]
+    simp only [not_forall, not_exists, not_and]
+    exact exists_congr fun i => (mem_support_iff_exists_forall_notMem _).symm
+  have hsupp : p ∈ Spaces.supp X E ↔
+      ∃ i : ℤ, (chartScheme U).isoSpec.hom z ∈ Module.support Γ(chartScheme U, ⊤)
+        ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(chartScheme U, ⊤)) i).obj
+          (chartSections U E)) := by
+    simp only [Spaces.supp, Set.mem_iUnion]
+    refine exists_congr fun i => ?_
+    rw [← hz]
+    exact (mem_supportOfSheaf_iff_mem_support_sections X U hU
+      ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E) (hE i)
+        z).trans (by rw [(chartSectionsHomologyEquiv U E hE i).support_eq])
+  have hrep := chartRepresentative_represents U z
+  rw [hz] at hrep
+  rw [Spaces.Points.derivedFibreSupport_eq (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
+    (supportEmpty B S hS) (tag08F4 B S hS) E hE]
+  constructor
+  · intro hp x hx hzero
+    exact hfib.2 (hsupp.1 hp) ((Spaces.Points.lemma_2_9_independent (flatPullbackExact B S hS)
+      (flatPullbackSupport B S hS) (supportEmpty B S hS) (tag08F4 B S hS) E hE
+      (hx.trans hrep.symm)).1 hzero)
+  · intro h
+    exact hsupp.2 (hfib.1 (h _ hrep))
+
+/-- **Lemma 2.9, independence of the representative** (`Spaces.Points.lemma_2_9_independent`),
+unconditional: its inputs (flat pullback exact, flat pullback and supports, empty support) are
+proved in `SpacesVerified`. -/
+theorem lemma_2_9_independent_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS X)
+    (hE : Spaces.Dqc X E) {x y : Spaces.Statements.Representative X} (hxy : x.point = y.point) :
+    IsZero ((Spaces.pull x.hom).obj E) ↔ IsZero ((Spaces.pull y.hom).obj E) :=
+  Spaces.Points.lemma_2_9_independent (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
+    (supportEmpty B S hS) (tag08F4 B S hS) E hE hxy
+
+/-- `Spaces.Points.derivedFibreSupport_eq`, unconditional. -/
+theorem derivedFibreSupport_eq_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS X)
+    (hE : Spaces.Dqc X E) :
+    Spaces.Points.derivedFibreSupport X E =
+      {p | ∀ x : Spaces.Statements.Representative X, x.Represents p →
+        ¬ IsZero ((Spaces.pull x.hom).obj E)} :=
+  Spaces.Points.derivedFibreSupport_eq (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
+    (supportEmpty B S hS) (tag08F4 B S hS) E hE
+
+/-- **Non-vacuity of Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`): on
+every Noetherian algebraic space `X`, the structure sheaf `𝒪_X[0]` satisfies the hypotheses of
+`lemma_2_9_unconditional`: it lies in `D_qc(X)`, and its cohomology sheaves (`𝒪_X` in degree `0`,
+`0` elsewhere) are coherent (Stacks 07UB, AxiomMath's `isCoherent_structureSheaf`).  A Noetherian
+algebraic space exists: the base space of an affine Noetherian `S`
+(`nonVacuity_lemma_3_7_unconditional`). -/
+theorem lemma_2_9_nonVacuity {hZ : B.Contains (⊤_ Scheme.{u})} (X : AlgebraicSpaces B S hS)
+    (hN : Spaces.Statements.IsNoetherianSpace hZ X) :
+    Spaces.Dqc X (Spaces.QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X).obj ∧
+      ∀ j : ℤ, Spaces.coh X ((DerivedCategory.homologyFunctor
+        (Space.Modules.{u, u} B S hS X.1 X.2) j).obj
+          (Spaces.QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X).obj) := by
+  have : Fact (HasEtaleLocalProperty B S hS X.1 (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+    ⟨hN.2.2⟩
+  let O := Spaces.QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X
+  refine ⟨O.property, fun n => ⟨O.property n, ?_⟩⟩
+  by_cases hn : n = 0
+  · subst hn
+    have hU := (isCoherent_structureSheaf B S hS X.1 X.2).toIsCoherentOnSite
+    exact coherentOfIso B S hS X
+      ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _).symm hU
+  · rcases lt_or_gt_of_ne hn with h | h
+    · exact coherentOfIsZero B S hS X (DerivedCategory.isZero_of_isGE _ 0 n h
+        (hX := DerivedCategory.instIsGEObjSingleFunctor _ _))
+    · exact coherentOfIsZero B S hS X (DerivedCategory.isZero_of_isLE _ 0 n h
+        (hX := DerivedCategory.instIsLEObjSingleFunctor _ _))
+
+end Main
 
 end RelativeFM.SpacesVerified.PointsSupport
