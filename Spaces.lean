@@ -77,6 +77,7 @@ import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.QuasiPerfectRest.Preservation
 import Spaces.QuasiPerfectRest.Shriek
+import Spaces.QuasiPerfectRest.SmallCoproducts
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.Inputs

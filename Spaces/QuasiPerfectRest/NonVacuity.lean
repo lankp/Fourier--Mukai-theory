@@ -3,13 +3,14 @@ import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.QuasiPerfectRest.Preservation
 import Spaces.QuasiPerfectRest.Ballard
+import Spaces.QuasiPerfectRest.SmallCoproducts
 import Spaces.QuasiPerfect.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
 import Spaces.BoxGeneration.NonVacuity
 
 /-!
-# Non-vacuity of GL26 Proposition 5.6 and Lemmas 5.10, 5.13, 5.14 over algebraic spaces
+# Non-vacuity of GL26 Proposition 5.6 and Lemmas 5.10, 5.11, 5.13, 5.14 over algebraic spaces
 
 CLAUDE.md, verification step 5: the hypotheses of `proposition_5_6`
 (`Spaces/QuasiPerfectRest/Preservation.lean`), `lemma_5_13` (`Spaces/QuasiPerfectRest/Zero.lean`)
@@ -18,6 +19,9 @@ and `lemma_5_14` (`Spaces/QuasiPerfectRest/Shriek.lean`) are satisfiable.
 * `lemma_5_10_nonVacuity`: on an affine space `h_{T₀}`, with `f = 𝟙`, `E = 0` (which is
   `𝟙`-quasi-perfect and pseudo-coherent) and `P = 0` (perfect), all hypotheses of `lemma_5_10`
   hold.
+* `lemma_5_11_nonVacuity`: on an affine space `h_{T₀}`, with `f = 𝟙`, a coherator of `h_{T₀}`
+  exists (Stacks 0CR4, `InternalHom.coheratorAdj`) and `0 ∈ D_qc`; so all hypotheses of
+  `lemma_5_11` hold.
 * `proposition_5_6_nonVacuity`: on an affine space `h_{T₀}` (quasi-compact and quasi-separated)
   with `S' = Y₁ = Y₂ = h_{T₀}` and `f₁ = f₂ = 𝟙`, the spaces are quasi-compact and
   quasi-separated and `0 ∈ D_qc(Y₁ ×_{S'} Y₂)`.  The hypothesis `Lemma54Statement` is GL26
@@ -111,5 +115,22 @@ theorem lemma_5_10_nonVacuity (hqsA : Supported.AffineQuasiSeparatedInput B S hS
   exact ⟨hqc, hqs, QuasiPerfect.isQcqsHom_id hZ hqcI hqc hqs,
     isQuasiPerfect_of_isZero _ (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero _),
     Perf_of_isZero (isZero_zero _)⟩
+
+/-- **Lemma 5.11, non-vacuity**: on an affine space `X = h_{T₀}`, with `f = 𝟙`, a coherator
+`adjY : i ⊣ Q` of `X` exists and `0 ∈ D_qc(X)`, so all hypotheses of `lemma_5_11` hold. -/
+theorem lemma_5_11_nonVacuity (hqsA : Supported.AffineQuasiSeparatedInput B S hS)
+    (hqcI : Statements.IsQuasiCompactOfIsIsoInput B S hS) (h0CR4 : Tag0CR4Input B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    ∃ (_ : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
+      (_ : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
+      IsQcqsHom hZ (𝟙 (Supported.representedSpace T₀)) ∧
+      (∃ Q : D B S hS (Supported.representedSpace T₀) ⥤
+          (Dqc (Supported.representedSpace T₀)).FullSubcategory,
+        Nonempty ((Dqc (Supported.representedSpace T₀)).ι ⊣ Q)) ∧
+      Dqc (Supported.representedSpace T₀) 0 := by
+  obtain ⟨hqc, hqs, -, -⟩ := Supported.nonVacuity_affine_univ hqsA hZ T₀ hT₀
+  exact ⟨hqc, hqs, QuasiPerfect.isQcqsHom_id hZ hqcI hqc hqs,
+    ⟨_, ⟨coheratorAdj h0CR4 hZ _ hqc hqs⟩⟩, Dqc_of_isZero (isZero_zero _)⟩
 
 end RelativeFM.Spaces.QuasiPerfectRest

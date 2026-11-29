@@ -774,3 +774,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.exists_isGE_of_perf
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_10
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_10_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorQcHomAdj
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isCompactAb_iff_perf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
