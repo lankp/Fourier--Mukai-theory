@@ -58,6 +58,7 @@ import Spaces.Mates.Qcqs
 import Spaces.Mates.Restrict
 import Spaces.Mates.ThetaPasting
 import Spaces.Mates.TorCharts
+import Spaces.Mates.TorConverse
 import Spaces.NonVacuity
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs
