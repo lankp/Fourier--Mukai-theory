@@ -23,6 +23,7 @@ import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
+import Spaces.Mates.MonoidalPull
 import Spaces.Mates.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
@@ -861,3 +862,23 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pushComp
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pushId
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_fields
+-- GL26 Lemma 2.13, monoidal: `D(𝒪_X)`, `D_qc(X)` symmetric monoidal, `Lf^*` monoidal (wave 14,
+-- `Spaces/Mates/Monoidal.lean`, `MonoidalRestrict.lean`, `MonoidalPull.lean`)
+#print axioms RelativeFM.Spaces.Mates.PullTensorAssocInput
+#print axioms RelativeFM.Spaces.Mates.monoidalD
+#print axioms RelativeFM.Spaces.Mates.curriedTensor_monoidalD
+#print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalD
+#print axioms RelativeFM.Spaces.Mates.symmetricD
+#print axioms RelativeFM.Spaces.Mates.Dqc_isMonoidal
+#print axioms RelativeFM.Spaces.Mates.monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.symmetricDqc
+#print axioms RelativeFM.Spaces.Mates.tensorObj_monoidalDqc_eq_tensorQc
+#print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
+#print axioms RelativeFM.Spaces.Mates.liftMonoidal
+#print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom
+#print axioms RelativeFM.Spaces.Mates.pullOplaxMonoidal
+#print axioms RelativeFM.Spaces.Mates.pullMonoidal
+#print axioms RelativeFM.Spaces.Mates.pullMonoidal_δ
+#print axioms RelativeFM.Spaces.Mates.pullQcMonoidal
+#print axioms RelativeFM.Spaces.Mates.pullQcMonoidal_δ_hom

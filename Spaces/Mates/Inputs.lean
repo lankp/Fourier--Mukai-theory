@@ -1,9 +1,11 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.BaseChange.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
+import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedTensor
+import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AssociativityGeneral
 
 /-!
-# Tagged AxiomMath inputs of GL26 §7.2 over algebraic spaces: Tor independence
+# Tagged AxiomMath inputs of `Spaces/Mates/`: Tor independence (GL26 §7.2); associativity of 07A4
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §7.2
 (`sec:base_change_morphisms`), Lemmas 7.19, 7.20, 7.21.  Conventions of
@@ -21,9 +23,13 @@ previous import closure of `Spaces`; added to `scripts/axiommath/spaces-imports.
 | `Tag08IRInput` | 08IR | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` | `Spaces/SmallEtaleDerivedTorIndependentBaseChange.lean` |
 | `TorIndependentOfFlatInput` | (a flat morphism is Tor independent of every morphism; cf. 08IP) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
 | `TorIndependentSymmInput` | (08IP is symmetric) | `AlgebraicGeometry.Space.TorIndependent.symm` | `Spaces/TorIndependenceComp.lean` |
+| `PullTensorAssocInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the associators of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity` | `Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean` |
 | `TorIndependentCompRightInput` | (Tor independence along a horizontal composition; cf. 08IQ) | `AlgebraicGeometry.Space.torIndependent_comp_right_of_isPullback` | `Spaces/TorIndependenceComp.lean` |
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
+
+`PullTensorAssocInput` (wave 14) is used by GL26 Lemma 2.13, monoidal part
+(`Spaces/Mates/MonoidalPull.lean`).
 
 The import closures of the four AxiomMath modules are outside the closure of `Spaces`: the first
 adds 4 377 modules and contains `MilnorPatching.Relative`; `TorIndependenceComp` adds 1 049
@@ -95,5 +101,34 @@ def TorIndependentCompRightInput : Prop :=
     (_hfh : TorIndependent X.2 Y'.2 Y.2 f.hom h.hom)
     (_hf'h' : TorIndependent X'.2 Y''.2 Y'.2 f'.hom h'.hom),
     TorIndependent X.2 Y''.2 Y.2 f.hom (h'.hom ≫ h.hom)
+
+/-- **Stacks 07A4 is compatible with the associators of `⊗^L`** (Stacks 0FPT), for a morphism
+`g : X' ⟶ X` of algebraic spaces: the two isomorphisms
+`Lg^*((A ⊗^L A') ⊗^L A'') ≅ Lg^*A ⊗^L (Lg^*A' ⊗^L Lg^*A'')` agree.  AxiomMath:
+`AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity`
+(`Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean`), verbatim, with AxiomMath's abbreviation
+`smallEtaleDerivedTensorAssociator X A A' A''` (defined in that file) written out by its body
+`(smallEtaleDerivedTensorProduct B S hS X).associatorGeneral A A' A''`.  The import closure of
+that module is outside the closure of `Spaces` (7 113 modules more, with
+`MilnorPatching.Relative`). -/
+def PullTensorAssocInput : Prop :=
+  ∀ {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
+    (A A' A'' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))),
+    (smallEtaleDerivedModulePullback B S hS g).map
+          ((smallEtaleDerivedTensorProduct B S hS X).associatorGeneral A A' A'').hom ≫
+        (smallEtaleDerivedPullbackTensorIso g).hom.app
+          (A, ((smallEtaleDerivedTensor B S hS X).obj A').obj A'') ≫
+        ((smallEtaleDerivedTensor B S hS X').obj
+          ((smallEtaleDerivedModulePullback B S hS g).obj A)).map
+            ((smallEtaleDerivedPullbackTensorIso g).hom.app (A', A'')) =
+      (smallEtaleDerivedPullbackTensorIso g).hom.app
+          (((smallEtaleDerivedTensor B S hS X).obj A).obj A', A'') ≫
+        ((smallEtaleDerivedTensor B S hS X').map
+          ((smallEtaleDerivedPullbackTensorIso g).hom.app (A, A'))).app
+            ((smallEtaleDerivedModulePullback B S hS g).obj A'') ≫
+        ((smallEtaleDerivedTensorProduct B S hS X').associatorGeneral
+          ((smallEtaleDerivedModulePullback B S hS g).obj A)
+          ((smallEtaleDerivedModulePullback B S hS g).obj A')
+          ((smallEtaleDerivedModulePullback B S hS g).obj A'')).hom
 
 end RelativeFM.Spaces.Mates

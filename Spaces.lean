@@ -57,6 +57,9 @@ import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
+import Spaces.Mates.Monoidal
+import Spaces.Mates.MonoidalPull
+import Spaces.Mates.MonoidalRestrict
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.Qcqs
 import Spaces.Mates.Restrict

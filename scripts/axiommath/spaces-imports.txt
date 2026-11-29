@@ -149,3 +149,7 @@ StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrianglesGen
 # algebraic spaces (Stacks 08IP, `Space.TorIndependent`), in which the tagged inputs 08IR, "flat ⟹
 # Tor independent" and the pasting of Tor independence are stated.  1 module beyond the list above
 # (total closure 4 755), free of MilnorPatching.Relative.
+# GL26 Lemma 2.13, monoidal (wave14/gl26-mates-spaces): an associative cotensorator with
+# `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
+# `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity

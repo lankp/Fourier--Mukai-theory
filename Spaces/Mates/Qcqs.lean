@@ -57,14 +57,13 @@ the content is that the conjugate composition law is coherent (`PullPseudofuncto
 * **`Δ`** is proved in `Spaces/Mates/Delta.lean` (on `D(𝒪)`: `d_{f,g}`, `c_{f,g}` and the unit
   isomorphisms commute with the shifts; with `delta_pull`, `delta_push`, `delta_adj` below) and
   `Spaces/Mates/DeltaQc.lean` (on `D_qc`, with Stacks 06UQ), not in this file.
-* **Monoidal.**  AxiomMath has the bifunctor `⊗^L` on `D(𝒪_X)` (Stacks 06YU), with
-  `Lf^*(E ⊗^L F) ≅ Lf^*E ⊗^L Lf^*F` (Stacks 07A4, `BaseChange.pullTensor`) and `D_qc` closed
-  under `⊗^L` (Stacks 08F5), but no symmetric monoidal category structure on `D(𝒪_X)`
-  (associativity, unit and symmetry constraints with their coherence) for algebraic spaces, and
-  its compatibilities of 07A4 with these constraints are outside the import closure of `Spaces`.
-  So "closed `Δ`-category `D_qc(X)`" and the monoidal part of the lemma (item (3) of the proof,
-  with Stacks 0FPK–0FPN, and Stacks 0B6C in item (5)) cannot be stated yet.  This part of
-  Lemma 2.13 is open.
+* **Monoidal.**  `Spaces/Mates/Monoidal.lean`: `D(𝒪_X)` and `D_qc(X)` are symmetric monoidal
+  categories with product `⊗^L` and unit `𝒪_X` (Stacks 0FPT, 08F5);
+  `Spaces/Mates/MonoidalPull.lean`: `Lf^*` is a monoidal functor on `D(𝒪)` and on `D_qc`
+  (Stacks 07A4, with one tagged input).  Open: "closed" (the internal Hom of `D_qc`), `Lf^*`
+  symmetric monoidal, `d_{f,g}` monoidal, and the monoidal structure of `Rf_*` (item (3) of the
+  proof with Stacks 0FPK–0FPN, and Stacks 0B6C in item (5)); AxiomMath's statements for these
+  are outside the import closure of `Spaces`.
 
 So this file proves the part of Lemma 2.13 that GL26 §7 uses (footnote `fn:lipman_is_formal`:
 Lemmas 7.12, 7.13, 7.17, 7.21 are formal consequences of it): an adjoint pair of pseudofunctors
@@ -145,8 +144,8 @@ abstract setting of GL26 §7.2.
 
 This renders the pseudofunctor and adjunction part of Lipman (3.6.10); the table in the module
 docstring gives the correspondence field by field.  The `Δ` part is in `Spaces/Mates/DeltaQc.lean`.
-**Not rendered**: the monoidal structure (AxiomMath has no symmetric monoidal category structure
-on `D(𝒪_X)`); see the module docstring.  Inputs: Stacks 08F4, 08FA (1). -/
+The monoidal part is in `Spaces/Mates/Monoidal.lean` and `Spaces/Mates/MonoidalPull.lean`, in
+part; see the module docstring.  Inputs: Stacks 08F4, 08FA (1). -/
 abbrev lemma_2_13 : PullPushData (Sp B S hS hZ) := (dqc hZ h08F4 h08FA).toPullPushData
 
 section Fields
