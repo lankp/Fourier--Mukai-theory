@@ -109,3 +109,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
 # (`isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated`).  Already in the closure of the list
 # above (adds 0 modules).
 StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
+
+# wave13/gl26-properness-perfect: HasProperSupport (08GK input), IsCoherent (08IK input)
+StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules

@@ -49,6 +49,11 @@ import Spaces.PerfectLocality.Etale
 import Spaces.PerfectLocality.Inputs
 import Spaces.PerfectLocality.NonVacuity
 import Spaces.PerfectLocality.Representatives
+import Spaces.Properness.Coaisle
+import Spaces.Properness.Inputs
+import Spaces.Properness.Lemma57
+import Spaces.Properness.NonVacuity
+import Spaces.Properness.Proposition62
 import Spaces.QuasiPerfect.Bounded
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53

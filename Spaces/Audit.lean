@@ -16,6 +16,7 @@ import Spaces.QuasiPerfect.NonVacuity
 import Spaces.RelPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
+import Spaces.Properness.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -641,3 +642,30 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_id_unitD
 #print axioms RelativeFM.Spaces.RelPerfect.id_properties
 #print axioms RelativeFM.Spaces.RelPerfect.nonVacuity_section_4
+#print axioms RelativeFM.Spaces.Properness.Tag08IKInput
+#print axioms RelativeFM.Spaces.Properness.Tag08GKInput
+#print axioms RelativeFM.Spaces.Properness.ProperFiniteTypeSupportInput
+#print axioms RelativeFM.Spaces.Properness.CoherentFiniteTypeInput
+#print axioms RelativeFM.Spaces.Properness.PerfectTensorPseudoCoherentInput
+#print axioms RelativeFM.Spaces.Properness.isPseudoCoherent_of_iso
+#print axioms RelativeFM.Spaces.Properness.DbCohC
+#print axioms RelativeFM.Spaces.Properness.derivedCategoryBBounded_isCoherent_iff
+#print axioms RelativeFM.Spaces.Properness.dbCoh_push_of_isProper
+#print axioms RelativeFM.Spaces.Properness.Proposition312_3_1Statement
+#print axioms RelativeFM.Spaces.Properness.Lemma57Statement
+#print axioms RelativeFM.Spaces.Properness.lemma_5_7_core
+#print axioms RelativeFM.Spaces.Properness.lemma_5_7_of_proposition_3_12
+#print axioms RelativeFM.Spaces.Properness.lemma_5_7_statement
+#print axioms RelativeFM.Spaces.Properness.highHomVanishing
+#print axioms RelativeFM.Spaces.Properness.triangEnvelope_le_highHomVanishing
+#print axioms RelativeFM.Spaces.Properness.homShift_eq_zero_of_isGE
+#print axioms RelativeFM.Spaces.Properness.lemma_6_1
+#print axioms RelativeFM.Spaces.Properness.homShiftNeg_eq_zero_of_isLE
+#print axioms RelativeFM.Spaces.Properness.lemma_6_1_minus
+#print axioms RelativeFM.Spaces.Properness.dqc_of_dminusCoh
+#print axioms RelativeFM.Spaces.Properness.isPseudoCoherent_of_dminusCoh
+#print axioms RelativeFM.Spaces.Properness.Proposition62Statement
+#print axioms RelativeFM.Spaces.Properness.proposition_6_2_mp_of_proposition_3_12
+#print axioms RelativeFM.Spaces.Properness.lemma_5_7_nonVacuity
+#print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity
+#print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity_affine
