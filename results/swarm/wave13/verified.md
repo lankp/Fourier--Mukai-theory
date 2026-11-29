@@ -61,3 +61,8 @@ Discharge `Spaces/Mates/Inputs.lean`: `Tag08IRInput` (`isIso_smallEtaleDerivedBa
 (`TorIndependent.symm`), `TorIndependentCompRightInput` (`torIndependent_comp_right_of_isPullback`);
 `SpacesVerified` forms of `Mates.lemma_7_19`, `lemma_7_20_*`, `lemma_7_21*`.  If time: Lemma 7.20
 (1)⇒(3) (the converse of 08IR, via `TorIndependenceSchemeConverse`, outside the `Spaces` closure).
+
+### Item 7 (appended 29 Nov, after wave14/gl26-section5-ballard)
+
+`SpacesVerified` forms of `QuasiPerfectRest.lemma_5_10` and `lemma_5_11` (no new tagged input;
+existing inputs only, all already discharged).

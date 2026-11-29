@@ -37,8 +37,8 @@ state, to cite or extract.
 | Proved over algebraic spaces, nothing assumed (wave 13) | Lemmas 5.7, 6.1, 6.10, 6.12, 6.13, A.2, A.3, A.7, A.8 (via A.9); Propositions 6.2 ⇒, 6.8 (1)⇒(2) |
 | From one tagged input / conditional | Lemma 2.19 (input discharged generically); Proposition 6.8 (2)⇒(1) from Theorem 1.3, as in the paper |
 | Lemma 2.24 | both perfect clauses proved, unconditional (`χ`, `σ`); the finite tor-dimension clause open |
-| From tagged inputs | Lemmas 5.13, 5.14 (each compactification), 7.19, 7.21, 7.20 but (1)⇒(3); 2.13 in part; Proposition 5.6 (with Lemma 5.4) |
-| In progress | Lemmas 2.21, 2.23 (Neeman's base change, for spaces); 5.10, 5.11; 10.2 over spaces; 2.13 |
+| From tagged inputs | Lemmas 5.10, 5.11, 5.13, 5.14 (each compactification), 7.19, 7.21, 7.20 but (1)⇒(3); 2.13 in part; Proposition 5.6 (with Lemma 5.4) |
+| In progress | Lemmas 2.21, 2.23 (Neeman's base change, for spaces); 10.2 over spaces; 2.13; 2.9, 3.9 |
 | Proposition 3.12 | (1)–(6) equivalent, nothing assumed; the closed-point variants ⇒ (1) open (they need Lemma 3.9) |
 | Open | Lemmas 2.9 (support equality), 3.9; the main theorems 1.2, 1.3, 1.6, 1.7 (1.2, 1.3, 1.6 already stated over spaces) |
 
