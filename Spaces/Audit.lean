@@ -29,6 +29,7 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
@@ -435,6 +436,16 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Points.lemma_2_8_nonVacuity
 #print axioms RelativeFM.Spaces.Points.lemma_2_19_nonVacuity
 #print axioms RelativeFM.Spaces.Points.lemma_2_9_nonVacuity
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_homology_extendScalars_iff
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_iff_forall_isZero_homology
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.fgHomology_obj₃
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_of_isZero_tensor_iteratedSmulCone
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.devissage_pow
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.devissage_bounded
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.iteratedSmulCone_bounds
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_of_isZero_extendScalars_residueField
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_extendScalars_residueField_iff
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.not_isZero_extendScalars_single_self
 -- GL26 §2.4, duality for spaces (wave 10, `Spaces/Duality/`)
 #print axioms RelativeFM.Spaces.Duality.Tag0E55Input
 #print axioms RelativeFM.Spaces.Duality.Tag04NXInput
