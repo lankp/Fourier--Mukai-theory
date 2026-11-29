@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Resolve append-only merge conflicts by keeping both sides (ours first, then the lines of
 theirs not already present).  For the files swarm branches only append to: `Spaces.lean`, the
-`Audit.lean` files, root import files.  Do not use it on anything else.
+`Audit.lean` files, root import files.  Do not use it on anything else.  `SpacesVerified.lean` has a module docstring that both sides edit: for it, take the
+verifier's side (`git checkout origin/wave13/verified -- SpacesVerified.lean`) when its imports
+contain the other side's.
 
     python3 scripts/swarm/keep_both.py <file>...
 """
