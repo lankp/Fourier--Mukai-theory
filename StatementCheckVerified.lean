@@ -333,6 +333,15 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
 #check @RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
 #check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma39.isPerfect_localization_of_fibre
+#check @RelativeFM.SpacesVerified.Lemma39.isBounded_fibre_of_isPerfect_localization
+#check @RelativeFM.SpacesVerified.Lemma39.isZero_homology_pull_chartRepresentative_iff
+#check @RelativeFM.SpacesVerified.Lemma39.exists_chart_generalization
+#check @RelativeFM.SpacesVerified.Lemma39.exists_isClosedPt_mem_closure
+#check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -652,3 +661,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
 #print axioms RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
 #print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma39.isPerfect_localization_of_fibre
+#print axioms RelativeFM.SpacesVerified.Lemma39.isBounded_fibre_of_isPerfect_localization
+#print axioms RelativeFM.SpacesVerified.Lemma39.isZero_homology_pull_chartRepresentative_iff
+#print axioms RelativeFM.SpacesVerified.Lemma39.exists_chart_generalization
+#print axioms RelativeFM.SpacesVerified.Lemma39.exists_isClosedPt_mem_closure
+#print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
