@@ -115,7 +115,7 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 
 | task | results | files |
 |---|---|---|
-| `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
+| `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: clean-up, 5.6, 5.13, 5.14; continues as `wave14/gl26-section5-ballard`: 5.10, 5.11) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
 | `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).

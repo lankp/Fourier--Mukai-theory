@@ -46,3 +46,10 @@ by the route of your 22:42 message: go ahead).
 `wave11/gl26-shriek-calculus` (merged) added 13 pins to `StatementCheckVerified.lean` without
 re-recording `results/statement-baseline-verified.txt` (its drift was additions only).  Re-record
 it on your build (additions only) with your next push.
+
+### Item 5 (appended 29 Nov, after wave14/gl26-section5-rest part 1–2)
+
+`SpacesVerified` forms of `QuasiPerfectRest.lemma_5_13`, `lemma_5_14`, and `proposition_5_6` with
+`lemma_5_4_unconditional`; of `Dbcoh.proposition_6_8_mpr` with `lemma_5_4_unconditional` (its
+remaining premise is Theorem 1.3).  No new tagged input (wave 14 removed four duplicates from
+`Spaces/Dbcoh/Inputs.lean`: check `SpacesVerified/Dbcoh.lean` still builds after merging).

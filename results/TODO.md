@@ -21,8 +21,11 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Lem 2.23 | `lem:neeman188` | C (second part, case (2), affine bases only) | **Over algebraic spaces**: `SpacesVerified/Duality/BaseChange.lean` `upperTimesBaseChange` (the map `Lu^*g^× → f^×Lv^*`, flat `v`, 0E5D) and `lemma_2_23_times_a |
 | Lem 2.24 | `lem:neeman189` | C (both perfect clauses proved, unconditional; finite tor-dimension clause open) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Chi.lean`, `Sigma.lean` (wave11/gl26-shriek-calculus): `chi` (AxiomMath's 0E5P map for the tre |
 | Prop 3.12 | `prop:perfectness` | C ((1)–(4) and the (4)-variants equivalent, (1)⇒(5)⇒(6) proved; (5)⇒(1), (6)⇒(1) open) | **Over algebraic spaces, unconditional**: `Spaces/Perfectness/Proposition.lean` (wave 12) and `SpacesVerified/Perfectness.lean` (wave12/verified): (4)⇒(1) `prop |
+| Prop 5.6 | `prop:preservation_of_perfect` | C ((1)⇒(2) from tagged inputs; (2)⇒(1) from Lemma 5.4, proved in SpacesVerified) | **Over algebraic spaces**: `Spaces/QuasiPerfectRest/Preservation.lean` `proposition_5_6` (the paper's iff, from `Lemma54Statement`, which `lemma_5_4_uncondition |
+| Lem 5.13 | `lem:zero_iff_pushforward_zero` | C (from tagged AxiomMath inputs) | **Over algebraic spaces, as stated**: `Spaces/QuasiPerfectRest/Zero.lean` `lemma_5_13` (wave14/gl26-section5-rest); GL26's "`P^∨` is a compact generator" replac |
+| Lem 5.14 | `lem:upper_shriek_preserves_Dplusqc` | C (from tagged AxiomMath inputs; for each compactification) | **Over algebraic spaces**: `Spaces/QuasiPerfectRest/Shriek.lean` `lemma_5_14`, `lemma_5_14_uniform`, for `f^! = Lj^*p^×` and every Nagata compactification (0E56 |
 | Prop 6.2 | `prop:stacky_all_coincide` | C (⇒ and boundedness proved, unconditional; ⇐ open) | **Over algebraic spaces**: `proposition_6_2_mp_unconditional` (`SpacesVerified/Properness.lean`): `f`-perfect ⇒ `f`-quasi-perfect and `D^b_coh`, for `E ∈ D^-_co |
-| Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) proved, unconditional; (2)⇒(1) conditional on Theorem 1.3, Lemmas 5.4, 6.1) | **Over algebraic spaces**: `proposition_6_8_mp_unconditional` ((1)⇒(2), `SpacesVerified/Dbcoh.lean`); `Spaces/Dbcoh/Converse.lean` `proposition_6_8_mpr` ((2)⇒(1 |
+| Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) proved, unconditional; (2)⇒(1) conditional on Theorem 1.3 and Lemma 5.4) | **Over algebraic spaces**: `proposition_6_8_mp_unconditional` ((1)⇒(2), `SpacesVerified/Dbcoh.lean`); `Spaces/Dbcoh/Converse.lean` `proposition_6_8_mpr` ((2)⇒(1 |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Rmk 2.7 | `rem:rel_perfect_is_free` | H | `TransformPreservationForcesRelativePerfect` |
 | Lem 9.1 | `lem:base_change_relative_formula` | H | field of `DerivedMorphismData` |
@@ -46,12 +49,9 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces (wave14/gl26-shriek-locality). Needs `f^!` on all of `D_qc`, independent of the compactification: Neeman's improvement of base cha |
 | Lem 3.6 | `lem:61` | — | Not yet: it is Prop 3.12 (6)⇒(1). wave12/verified found no route in the tree or AxiomMath: each needs two of internal-Hom base change along `Ri_*` (or étale-loc |
 | Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — | Not yet (wave 12 found no route inside AxiomMath: the paper's route needs derived fibres at non-closed points of a localization; Betti semicontinuity (0D1Y) nee |
-| Prop 5.6 | `prop:preservation_of_perfect` | — | a lemma in the arXiv version |
 | Lem 5.10 | `lem:Ballard_relative_perf_implies_dual_is_such` | — |  |
 | Lem 5.11 | `lem:f-quasi-perfect_via_small_coproducts` | — |  |
 | Prop 5.12 | `prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor` | — |  |
-| Lem 5.13 | `lem:zero_iff_pushforward_zero` | — |  |
-| Lem 5.14 | `lem:upper_shriek_preserves_Dplusqc` | — |  |
 | Lem 5.15 | `lem:upper_shriek_coherent_cohomology` | — |  |
 | Prop 5.16 | `prop:ballard_quasi_perfect_involution` | — |  |
 | Thm 5.18 | `thm:adjoint_dqc_for_f-quasi-perfect` | — |  |
