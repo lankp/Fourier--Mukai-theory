@@ -204,6 +204,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isPseudoCoherent_smallEtaleDerivedSheafHom
 #check @RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_3_dbCoh_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_13_unconditional
+#check @RelativeFM.SpacesVerified.lemma_5_14_unconditional
+#check @RelativeFM.SpacesVerified.proposition_5_6_unconditional
+#check @RelativeFM.SpacesVerified.proposition_6_8_mpr_of_theorem_1_3
 #check @RelativeFM.SpacesVerified.upperTimes_id_structureSheaf_coh
 #check @RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_nonVacuity
 #check @RelativeFM.SpacesVerified.properness08IK
@@ -491,6 +495,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isPseudoCoherent_smallEtaleDerivedSheafHom
 #print axioms RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_3_dbCoh_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_13_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_5_14_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_5_6_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_6_8_mpr_of_theorem_1_3
 #print axioms RelativeFM.SpacesVerified.upperTimes_id_structureSheaf_coh
 #print axioms RelativeFM.SpacesVerified.lemma_5_3_pseudoCoherent_nonVacuity
 #print axioms RelativeFM.SpacesVerified.properness08IK
