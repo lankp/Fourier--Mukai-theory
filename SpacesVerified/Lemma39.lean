@@ -1,10 +1,13 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import SpacesVerified.PerfectLocality
+import SpacesVerified.Perfectness
+import SpacesVerified.Supported
 import SpacesVerified.PointsSupport
 import StacksFrontier.Algebra.Homology.PseudoCoherentNakayama
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffinePseudoCoherentSections
 import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherent.DerivedPullback
 import StacksFrontier.Homology.PseudoCoherent.Basic
+import StacksFrontier.AlgebraicGeometry.Spaces.Decent.Sober
 import StacksFrontier.AlgebraicGeometry.Spaces.FlatDimensionStagePresentation
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresented
 import StacksFrontier.AlgebraicGeometry.Spaces.RelativeDimensionFunction
@@ -14,7 +17,26 @@ import StacksFrontier.Homology.Perfect.Local
 import StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
 
 /-!
-# GL26 Lemma 3.9 over algebraic spaces (work in progress)
+# GL26 Lemma 3.9 over algebraic spaces, and the closed-point variants of Proposition 3.12
+
+Guisado Villalgordo–Lank (GL26), §3:
+
+* **Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`): for `X` quasi-compact
+  quasi-separated, `p ∈ |X|` closed and `E ∈ D^b_qc(X)` pseudo-coherent, `Li^*E ∈ D^b_coh(k)` for
+  some representative `i` of `p` iff `Lt^*E ∈ D^b_coh(L)` for every representative `t` of every
+  generalization of `p` (`lemma_3_9_unconditional`, by GL26's own argument, steps 1–7 in its
+  docstring; the closedness of `p` is not used);
+* **Proposition 3.12** (`prop:perfectness`), the closed-point variants ⇒ (1)
+  (`prop:perfectness4_some_closed`, `prop:perfectness4_any_closed` ⇒ `prop:perfectness1`):
+  `proposition_3_12_4someclosed_1_unconditional`, `proposition_3_12_4closed_1_unconditional`,
+  through GL26 Remark 3.11 (`rmk:topological_fact_for_stacks`, `exists_isClosedPt_mem_closure`);
+* non-vacuity: `lemma_3_9_nonVacuity`.
+
+The algebra of steps 4–6 (Stacks 068W at a prime, base change of perfect complexes) is in the
+section `Algebra`; the comparison of derived fibres with the derived sections of an affine chart
+is `PointsSupport.isZero_pull_chartRepresentative_iff`, read degree by degree
+(`isZero_homology_pull_chartRepresentative_iff`).  Every input is an AxiomMath theorem or proved
+in `Spaces`/`SpacesVerified`.
 -/
 
 noncomputable section
@@ -330,7 +352,7 @@ end Specialize
 section Main
 
 open CochainComplex.DerivedExtensionScalars RelativeFM.SpacesVerified.PointsSupport
-  RelativeFM.Spaces RelativeFM.Spaces.Statements
+  RelativeFM.Spaces RelativeFM.Spaces.Statements ZeroObject
 
 attribute [local instance] pointTopology
 
@@ -429,6 +451,81 @@ theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
   · intro h
     obtain ⟨i, hi⟩ := Points.exists_represents p
     exact ⟨i, hi, h p (subset_closure rfl) i hi⟩
+
+/-- `|X|` is compact for `X` quasi-compact: it is the image of `|U|` for an affine étale
+presentation `U ⟶ X` (AxiomMath's `exists_specFppfOver_surjective_etale_chart`,
+`continuous_pointsMap`). -/
+theorem compactSpace_pts {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1) :
+    CompactSpace (Pts X) := by
+  obtain ⟨A, _, hA, gA, φ, -, hφs⟩ := exists_specFppfOver_surjective_etale_chart B S hS X hXqc
+  let T := specFppfOver B S hS hA gA
+  have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) :=
+    inferInstanceAs (CompactSpace (Spec (CommRingCat.of A)))
+  have : CompactSpace (points B S hS (yoneda.obj T)) :=
+    (schemePointsHomeomorph B S hS T).symm.compactSpace
+  exact hφs.compactSpace (continuous_pointsMap B S hS φ.hom)
+
+/-- **GL26 Remark 3.11** (`rmk:topological_fact_for_stacks`): on a quasi-compact quasi-separated
+`X`, every point is a generalization of a closed point (Stacks 03I7, 03K3, 005E: AxiomMath's
+`isDecentSpace_of_isAbsolutelyQuasiSeparated`, `t0Space_points_of_isDecentSpace`, and Mathlib's
+`IsClosed.exists_closed_singleton`). -/
+theorem exists_isClosedPt_mem_closure (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+    (q : Pts X) : ∃ p : Pts X, IsClosedPt p ∧ p ∈ closure ({q} : Set (Pts X)) := by
+  have := compactSpace_pts hXqc
+  have : T0Space (Pts X) := t0Space_points_of_isDecentSpace B S hS X.2
+    (isDecentSpace_of_isAbsolutelyQuasiSeparated B S hS X.1 X.2 hXqs)
+  obtain ⟨p, hp, hcl⟩ := isClosed_closure.exists_closed_singleton
+    (⟨q, subset_closure rfl⟩ : (closure ({q} : Set (Pts X))).Nonempty)
+  exact ⟨p, hcl, hp⟩
+
+/-- **Proposition 3.12, closed-point variant ⇒ (1)** (`prop:perfectness4_some_closed` ⇒
+`prop:perfectness1`), unconditional: for `X` quasi-compact quasi-separated and `E ∈ D^b_qc(X)`
+pseudo-coherent, if every closed point has a representative `i` with `Li^*E ∈ D^b_qc(Spec k)`,
+then `E` is perfect.  Every point `q` is a generalization of a closed point `p`
+(`exists_isClosedPt_mem_closure`), so Lemma 3.9 at `p` bounds the derived fibres at `q`, and
+(4) ⇒ (1) concludes (`proposition_3_12_4_1_unconditional`). -/
+theorem proposition_3_12_4someclosed_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
+    (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedSomeClosed X E) : Spaces.Perf X E := by
+  refine proposition_3_12_4_1_unconditional hXqc hE hpc fun x => ?_
+  obtain ⟨p, hp, hpq⟩ := exists_isClosedPt_mem_closure hZ hXqc hXqs x.point
+  obtain ⟨i, hi, hib⟩ := h p hp
+  have hic : DbCoh i.space ((pull i.hom).obj E) := ⟨hib, pseudoCoherentPullback B S hS i.hom E hpc⟩
+  exact ((lemma_3_9_unconditional hZ hXqc hXqs p hp E hE hpc).1 ⟨i, hi, hic⟩ x.point hpq x
+    rfl).1
+
+/-- **Proposition 3.12, the other closed-point variant ⇒ (1)** (`prop:perfectness4_any_closed` ⇒
+`prop:perfectness1`), unconditional: if every representative of every closed point has a bounded
+derived fibre, `E` is perfect (via `proposition_3_12_4closed_4someclosed`). -/
+theorem proposition_3_12_4closed_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
+    (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedClosed X E) : Spaces.Perf X E :=
+  proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc
+    (Perfectness.proposition_3_12_4closed_4someclosed h)
+
+/-- **Non-vacuity of Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`) and of the closed-point
+variants of Proposition 3.12: a represented affine space `X = h_{T₀}` with a point `z` is
+quasi-compact and quasi-separated, has a closed point `p` (a specialization of `z`,
+`exists_isClosedPt_mem_closure`), and `E = 0` is in `D^b_qc(X)` and pseudo-coherent.  So all
+hypotheses of `lemma_3_9_unconditional`, `proposition_3_12_4someclosed_1_unconditional` and
+`proposition_3_12_4closed_1_unconditional` hold (e.g. for `T₀ = Spec k`, a field in the site). -/
+theorem lemma_3_9_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
+    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (z : (BigFppfOver.toScheme B S hS).obj T₀) :
+    IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1 ∧
+      IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1 ∧
+      (∃ p : Pts (Supported.representedSpace T₀), IsClosedPt p) ∧
+      Dbqc (Supported.representedSpace T₀) (0 : D B S hS (Supported.representedSpace T₀)) ∧
+      IsPseudoCoherent (Supported.representedSpace T₀)
+        (0 : D B S hS (Supported.representedSpace T₀)) := by
+  obtain ⟨hqc, hqs, -, -⟩ :=
+    Supported.nonVacuity_affine_univ (affineQuasiSeparatedYoneda B S hS) hZ T₀ hT₀
+  obtain ⟨p, hp, -⟩ := exists_isClosedPt_mem_closure hZ hqc hqs
+    ((pointsEquivScheme B S hS T₀).symm z)
+  exact ⟨hqc, hqs, ⟨p, hp⟩, Dbqc_of_isZero (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero _)⟩
 
 end Main
 
