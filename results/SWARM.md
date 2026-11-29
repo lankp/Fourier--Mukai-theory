@@ -119,6 +119,7 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 | `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
 | `wave14/gl26-mates-spaces` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 10.2 over spaces; Lemma 2.13 (Δ and monoidal parts) | `Spaces/Mates/`, `Spaces/BaseChange/` |
 | `wave14/gl26-points-nakayama` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: derived Nakayama for f.g. cohomology; bridge briefs for 2.9, 3.9 to the verifier) | Lemma 2.9 (support equality; derived Nakayama for coherent cohomology), Lemma 3.9 and Prop 3.12's closed-point variants | `Spaces/Points/`, `Spaces/Perfectness/` |
+| `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Lemma 7.20 (1)⇒(3) (maintainer: as a separate task, now) | `Spaces/Mates/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
