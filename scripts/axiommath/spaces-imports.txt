@@ -109,3 +109,8 @@ StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
 # (`isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated`).  Already in the closure of the list
 # above (adds 0 modules).
 StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
+# GL26 §7.2, Lemmas 7.19–7.21 (wave13/gl26-mates-geometry): the definition of Tor independence of
+# algebraic spaces (Stacks 08IP, `Space.TorIndependent`), in which the tagged inputs 08IR, "flat ⟹
+# Tor independent" and the pasting of Tor independence are stated.  1 module beyond the list above
+# (total closure 4 755), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence

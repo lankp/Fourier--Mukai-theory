@@ -16,6 +16,7 @@ import Spaces.QuasiPerfect.NonVacuity
 import Spaces.RelPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
+import Spaces.Mates.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -641,3 +642,35 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.RelPerfect.isRelativelyPerfect_id_unitD
 #print axioms RelativeFM.Spaces.RelPerfect.id_properties
 #print axioms RelativeFM.Spaces.RelPerfect.nonVacuity_section_4
+-- GL26 Lemma 2.13 and Lemmas 7.19, 7.20, 7.21 over algebraic spaces (wave 13, `Spaces/Mates/`)
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_vert_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_21_beta
+#print axioms RelativeFM.BaseChangeMates.lemma_7_21_beta_const
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.restrict
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_app_hom
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.isIso_theta_iff
+#print axioms RelativeFM.Spaces.Mates.Tag08IRInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentOfFlatInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentSymmInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentCompRightInput
+#print axioms RelativeFM.Spaces.Mates.isQcqsHom
+#print axioms RelativeFM.Spaces.Mates.dqc
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_pullComp_app
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_conj_comp
+#print axioms RelativeFM.Spaces.Mates.upperTimesAdj
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_app_of_torIndep
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_app_of_isFlat
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_of_forall_app
+#print axioms RelativeFM.Spaces.Mates.lemma_7_19
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_of_isFlat
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_one_iff_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_one
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_one
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21
+#print axioms RelativeFM.Spaces.Mates.nonempty_sp
+#print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_id
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_id
