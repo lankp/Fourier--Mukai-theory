@@ -16,7 +16,7 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 
 | # | label | status | where / note |
 |---|---|---|---|
-| Lem 2.9 | `lem:support_is_cohomological_for_finite_type_cohomology` | C (independence of the representative proved; the support equality open) | **Over algebraic spaces**: `Spaces/Points/Support.lean` `lemma_2_9_independent` (every `E ∈ D_qc`, no Noetherian or coherence hypothesis), `derivedFibreSupport_ |
+| Lem 2.9 | `lem:support_is_cohomological_for_finite_type_cohomology` | C (independence of the representative proved; the algebraic ingredient proved; the chart bridge open) | **Over algebraic spaces**: `Spaces/Points/Support.lean` `lemma_2_9_independent` (every `E ∈ D_qc`), `derivedFibreSupport_eq` (wave 13); the algebraic ingredient |
 | Lem 2.13 | `lem:spacey_Lipman_Hashimoto` | C (pseudofunctor, adjunction and conjugacy proved; Δ-compatibility of the 0D6D/0D6E isomorphisms and the monoidal part open) | **Over qcqs algebraic spaces, in part**: `Spaces/Mates/Qcqs.lean` `lemma_2_13 : PullPushData (Sp hZ)` (`D_qc`, `Lf^*` with 0D6D, `Rf_*` with 0D6E, `Lf^* ⊣ Rf_*` |
 | Lem 2.19 | `lem:quasi_affine_diagonal` | C (from one tagged input, discharged in SpacesVerified) | **Over algebraic spaces, as stated** (absolute quasi-separatedness, the Stacks convention): `Spaces/Points/QuasiAffine.lean` `lemma_2_19` (wave 13), GL26's proo |
 | Lem 2.23 | `lem:neeman188` | C (second part, case (2), affine bases only) | **Over algebraic spaces**: `SpacesVerified/Duality/BaseChange.lean` `upperTimesBaseChange` (the map `Lu^*g^× → f^×Lv^*`, flat `v`, 0E5D) and `lemma_2_23_times_a |
@@ -48,7 +48,7 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Question 1.1 | `question:main` | – |  |
 | Cor 1.4 | `cor:preservation` | — |  |
 | Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces (wave14/gl26-shriek-locality). Needs `f^!` on all of `D_qc`, independent of the compactification: Neeman's improvement of base cha |
-| Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — | Not yet (wave 12 found no route inside AxiomMath: the paper's route needs derived fibres at non-closed points of a localization; Betti semicontinuity (0D1Y) nee |
+| Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — | Not yet over algebraic spaces. GL26's own argument (maintainer, 29 Nov) is laid out step by step, with the AxiomMath declarations, in `results/swarm/wave14/gl26 |
 | Prop 5.12 | `prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor` | — |  |
 | Lem 5.15 | `lem:upper_shriek_coherent_cohomology` | — |  |
 | Prop 5.16 | `prop:ballard_quasi_perfect_involution` | — |  |
