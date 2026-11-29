@@ -4,6 +4,7 @@ import Spaces.BoxGeneration.NonVacuity
 import Spaces.InternalHom.Pullback
 import Spaces.Perfectness.Proposition
 import Spaces.Statements.Main
+import Spaces.Properness.Coaisle
 
 /-!
 # GL26 Proposition 6.8, (2) ⇒ (1), from Theorem 1.3 and Lemmas 5.4 and 6.1
@@ -17,20 +18,21 @@ proper and `E ∈ D_qc(Y₁ ×_S Y₂)` pseudo-coherent, if `Φ_E(D^b_coh(Y₁))
 
 ## What is proved
 
-`proposition_6_8_mpr` is GL26's proof, **conditional on three results of the paper that are not
-in the tree this branch starts from**, each taken as a hypothesis in the form of its statement:
+`proposition_6_8_mpr` is GL26's proof, **conditional on two results of the paper**, each taken as
+a hypothesis in the form of its statement:
 
 * `h13 : Statements.theorem_1_3Statement` — Theorem 1.3 (`thm:stacky_all_coincide`), used for
   (2) ⇒ (1): `p₁`-perfectness may be tested on `A ∈ D^b_coh(Y₁)`;
-* `h61 : Lemma61Statement` — Lemma 6.1 (`lem:boundedness_via_coaisle`) for `Z = |X|`, used on
-  `Y₂` ((1) ⇒ (2)) and on `Y₁ ×_S Y₂` ((2) ⇒ (1));
 * `h54 : BoxGeneration.Lemma54Statement` — Lemma 5.4 (`lem:neeman2023cor5_10`): the box product
   of compact generators is a compact generator.
 
-Theorem 1.3 and Lemma 6.1 are tasks of `wave13/gl26-properness-perfect`; Lemma 5.4 as stated is
-proved in `SpacesVerified`.  `proposition_6_8` assembles `Proposition68Statement` from
-`proposition_6_8_mp` and `proposition_6_8_mpr`.  **These two are not the paper's result until the
-three hypotheses are discharged**; (1) ⇒ (2) (`proposition_6_8_mp`) is unconditional.
+Lemma 5.4 as stated is proved in `SpacesVerified`.  Lemma 6.1 (`lem:boundedness_via_coaisle`) for
+`Z = |X|`, used on `Y₂` and on `Y₁ ×_S Y₂`, is no longer a hypothesis (wave 14): its statement
+`Lemma61Statement` is proved from `Properness.lemma_6_1` (`lemma61Statement_of_lemma_6_1`), and
+`proposition_6_8_mpr` takes the tagged inputs of that lemma instead.  `proposition_6_8` assembles
+`Proposition68Statement` from `proposition_6_8_mp` and `proposition_6_8_mpr`.  **These two are not
+the paper's result until the two hypotheses are discharged**; (1) ⇒ (2) (`proposition_6_8_mp`) is
+unconditional.
 
 ## The proof (GL26)
 
@@ -71,8 +73,7 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 /-- **Lemma 6.1** (`lem:boundedness_via_coaisle`) for `Z = |X|`, the statement of the paper: for a
 quasi-compact quasi-separated algebraic space `X`, a compact generator `G` of `D_qc(X)` and
 `E ∈ D_qc(X)`, `E ∈ D^+_qc(X)` iff there is `i ≥ 0` such that `Hom(G[t], E) = 0` for all `t ≥ i`.
-**Not proved here** (a task of `wave13/gl26-properness-perfect`); a hypothesis of
-`proposition_6_8_mpr`. -/
+Proved, from `Properness.lemma_6_1`, by `lemma61Statement_of_lemma_6_1`. -/
 def Lemma61Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS),
     IsQuasiCompactSpace B S hS X.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →
@@ -82,6 +83,64 @@ def Lemma61Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) 
         ∃ i : ℤ, 0 ≤ i ∧ ∀ t : ℤ, i ≤ t → ∀ g : (qcObj G)⟦t⟧ ⟶ E, g = 0)
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-! ### Lemma 6.1 for `Z = |X|`, from `Properness.lemma_6_1` -/
+
+section Lemma61
+
+attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
+  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
+
+open RelativeFM.Spaces.Supported RelativeWeakApprox
+
+/-- Maps out of a shift, read through the inclusion `ιZ : D_{qc,T}(X) ⥤ D(𝒪_X)`: every map
+`H[n] ⟶ Y` in `D_{qc,T}(X)` is zero iff every map `(ιZ H)[n] ⟶ ιZ Y` in `D(𝒪_X)` is zero. -/
+theorem forall_shift_hom_eq_zero_iff (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
+    (T : Set (points B S hS X.1))
+    [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
+    (H Y : DqcZ X T) (n : ℤ) :
+    (∀ f : H⟦n⟧ ⟶ Y, f = 0) ↔ ∀ g : ((ιZ X T).obj H)⟦n⟧ ⟶ (ιZ X T).obj Y, g = 0 := by
+  let ι := ιZ X T
+  have hι := fullyFaithfulιZ X T
+  constructor
+  · intro h g
+    have h1 := congrArg ι.map (h (hι.preimage ((ι.commShiftIso n).hom.app H ≫ g)))
+    rw [hι.map_preimage, Functor.map_zero] at h1
+    rw [← cancel_epi ((ι.commShiftIso n).hom.app H), h1, comp_zero]
+  · intro h f
+    apply ι.map_injective
+    rw [Functor.map_zero, ← cancel_epi ((ι.commShiftIso n).inv.app H), comp_zero]
+    exact h _
+
+/-- **`Lemma61Statement` holds**: it is `Properness.lemma_6_1` (GL26 Lemma 6.1,
+`lem:boundedness_via_coaisle`, proved for every closed `Z` with quasi-compact complement) at
+`Z = |X|`, read through the equivalence `D_{qc,|X|}(X) ≃ D_qc(X)`.  Inputs: those of
+`Properness.lemma_6_1` and `Supported.SupportTriangulatedInput`. -/
+theorem lemma61Statement_of_lemma_6_1 (h08F3 : Tag08F3Input B S hS)
+    (hsum : SupportedDirectSumsInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+    (I : StepInputs B S hS) (hPQ : Supported.PerfectQcohInput B S hS)
+    (hsuppT : SupportTriangulatedInput B S hS) : Lemma61Statement B S hS := by
+  intro hZ X hXqc hXqs G hG E hE
+  have := isTriangulated_qcohDerived I.h06 X
+  have := isTriangulated_support hsuppT X Set.univ
+  let G' : DqcZ X Set.univ := ⟨G, fun _ => Set.subset_univ _⟩
+  let E' : DqcZ X Set.univ := ⟨⟨E, hE⟩, fun _ => Set.subset_univ _⟩
+  have hGc : IsCompactObject.{u} G' :=
+    (isCompactObject_iff_isCompactObject_obj (qcSupportedOn X Set.univ).ι G').2 hG.1
+  have hGg : IsPaperGenerator G' := by
+    intro F hF
+    have h0 : IsZero ((ιZ X Set.univ).obj F) :=
+      hG.2 _ F.obj.property fun n g => (forall_shift_hom_eq_zero_iff X Set.univ G' F n).1 (hF n) g
+    exact IsZero.of_full_of_faithful_of_isZero (ιZ X Set.univ) F h0
+  have key := Properness.lemma_6_1 X Set.univ h08F3 hsum h0GFD I hPQ hXqc hZ hXqs isClosed_univ
+    (by rw [Set.compl_univ]; exact isCompact_empty) G' hGc hGg E'
+  have hge : (∃ a : ℤ, E.IsGE a) ↔ ∃ a : ℤ, (stdT X Set.univ).IsGE E' a :=
+    exists_congr fun a => (stdT_isGE_iff X Set.univ E' a).symm
+  rw [hge, key]
+  exact exists_congr fun i => and_congr Iff.rfl (forall_congr' fun t =>
+    imp_congr Iff.rfl (forall_shift_hom_eq_zero_iff X Set.univ G' E' t))
+
+end Lemma61
 
 /-! ### The dual of a perfect object and derived pullback -/
 
@@ -144,11 +203,14 @@ end Box
 /-! ### Proposition 6.8, (2) ⇒ (1) -/
 
 /-- **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`), **GL26's proof, conditional on
-Theorem 1.3, Lemma 5.4 and Lemma 6.1** (hypotheses `h13`, `h54`, `h61`; module docstring).  Let
+Theorem 1.3 and Lemma 5.4** (hypotheses `h13`, `h54`; module docstring); Lemma 6.1 is
+`lemma61Statement_of_lemma_6_1`.  Let
 `S'` be a Noetherian algebraic space, `f_i : Y_i ⟶ S'` proper and `E ∈ D_qc(Y₁ ×_{S'} Y₂)`
 pseudo-coherent.  If `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`, then `E` is `p₁`-perfect. -/
 theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h13 : theorem_1_3Statement B S hS) (h61 : Lemma61Statement B S hS)
+    (h13 : theorem_1_3Statement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
+    (hsum : Supported.SupportedDirectSumsInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
+    (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
     (h54 : Lemma54Statement (S := S) (hS := hS) hZ)
     (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
     (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
@@ -156,7 +218,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
     (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
     (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
-    (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
+    (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (hpp : LP26.PerfectPullbackInput B S hS)
     (hGEt : Perfectness.PerfectTensorGEInput B S hS)
     (hLEt : Perfectness.PerfectTensorLEInput B S hS)
@@ -168,6 +230,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
     {E : D B S hS (pullback f₁ f₂)} (hEq : Dqc _ E) (hEpc : IsPseudoCoherent _ E)
     (h2 : ∀ A : D B S hS Y₁, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ E).obj A)) :
     IsRelativelyPerfect (pullback.fst f₁ f₂) E := by
+  have h61 := lemma61Statement_of_lemma_6_1 h08F3 hsum h0GFD I hPQs hsuppT
   have hY₁ : IsNoetherianSpace hZ Y₁ := isNoetherianSpace_of_isProperHom hN hZ f₁ hS' hf₁
   have hY₂ : IsNoetherianSpace hZ Y₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hP : IsNoetherianSpace hZ (pullback f₁ f₂) :=
@@ -212,10 +275,12 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
   exact ⟨(RelPerfect.dbqc_iff _).2 ⟨hMq, a, b, ha, (DerivedCategory.isLE_iff M b).2 hb⟩, hMpc⟩
 
 /-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), the statement of the paper,
-**conditional on Theorem 1.3, Lemma 5.4 and Lemma 6.1** for the implication (2) ⇒ (1)
+**conditional on Theorem 1.3 and Lemma 5.4** for the implication (2) ⇒ (1)
 (`proposition_6_8_mpr`); (1) ⇒ (2) is `proposition_6_8_mp`. -/
 theorem proposition_6_8
-    (h13 : theorem_1_3Statement B S hS) (h61 : Lemma61Statement B S hS)
+    (h13 : theorem_1_3Statement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
+    (hsum : Supported.SupportedDirectSumsInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
+    (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
     (h54 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Lemma54Statement (S := S) (hS := hS) hZ)
     (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
     (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
@@ -223,9 +288,9 @@ theorem proposition_6_8
     (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
     (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
     (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
-    (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
-    (h08GK : Tag08GKInput B S hS) (hps : ProperSupportOfIsProperInput B S hS)
-    (hft : CoherentFiniteTypeInput B S hS)
+    (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
+    (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
+    (hft : Properness.CoherentFiniteTypeInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (hpp : LP26.PerfectPullbackInput B S hS)
     (hGEt : Perfectness.PerfectTensorGEInput B S hS)
     (hLEt : Perfectness.PerfectTensorLEInput B S hS)
@@ -235,7 +300,7 @@ theorem proposition_6_8
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hf₂ E hEq hEpc
   exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs hiso
       hle hpt hN h08GK hps hft hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel,
-    proposition_6_8_mpr hZ h13 h61 (h54 hZ) h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs
+    proposition_6_8_mpr hZ h13 h08F3 hsum h0GFD I hPQs (h54 hZ) h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs
       hiso hle hpt hN h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED h09M8 f₁ f₂ hS' hf₁ hf₂ hEq
       hEpc⟩
 

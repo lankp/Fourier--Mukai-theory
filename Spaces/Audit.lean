@@ -695,11 +695,7 @@ open RelativeFM.Spaces
 -- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
 #print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
 #print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
-#print axioms RelativeFM.Spaces.Dbcoh.Tag08GKInput
-#print axioms RelativeFM.Spaces.Dbcoh.ProperSupportOfIsProperInput
-#print axioms RelativeFM.Spaces.Dbcoh.CoherentFiniteTypeInput
 #print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
-#print axioms RelativeFM.Spaces.Dbcoh.PerfectTensorPseudoCoherentInput
 #print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_fst
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_snd
@@ -723,6 +719,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isZero_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_13
 #print axioms RelativeFM.Spaces.Dbcoh.Lemma61Statement
+#print axioms RelativeFM.Spaces.Dbcoh.forall_shift_hom_eq_zero_iff
+#print axioms RelativeFM.Spaces.Dbcoh.lemma61Statement_of_lemma_6_1
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomUnitIsoDual
 #print axioms RelativeFM.Spaces.Dbcoh.dualPullIso
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomPullIso
