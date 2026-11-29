@@ -40,3 +40,9 @@ Discharge, and give the `SpacesVerified` forms of the headline results:
 
 Then item 2's step 5 (an instance of "`f^×𝒪_X` has coherent cohomology"), then item 4 (Lemma 3.6,
 by the route of your 22:42 message: go ahead).
+
+### Item 0 (appended 29 Nov): re-record the `--verified` baseline
+
+`wave11/gl26-shriek-calculus` (merged) added 13 pins to `StatementCheckVerified.lean` without
+re-recording `results/statement-baseline-verified.txt` (its drift was additions only).  Re-record
+it on your build (additions only) with your next push.

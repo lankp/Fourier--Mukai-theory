@@ -72,9 +72,9 @@ Launched 28 November 2026, 00:52 UTC (maintainer's exception: `wave9/verified` s
 | `wave10/gl26-upper-shriek` (`session_0111iGd9NyeYUSKeFg71vUEW`; archived; merged: 2.22 for every compactification; 2.21, 2.23, 2.24 not attempted (AxiomMath results outside the `Spaces` closure): wave 11 `gl26-shriek-calculus`; 2 new inputs; verified: `lake build Spaces`, default build, audit 356 clean, both statement checks, non-vacuity (identity, trivial compactification)) | Lemmas 2.21–2.24 (`lem:neeman186`–`189`) | `Spaces/Duality/` |
 | `wave10/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`; merged `ad5082e`; kept as the persistent verifier) | the `SpacesVerified` forms of wave 10 and the general case of Lemma 3.2 (`results/swarm/archive/wave10/verified.md`) | `SpacesVerified/` |
 
-## Wave 11: GL26 §2 (rest) and §5 over algebraic spaces (launched 04:52 UTC 28 Nov)
+## Wave 11: GL26 §2 (rest) and §5 over algebraic spaces (launched 04:52 UTC 28 Nov) (closed 29 Nov)
 
-Uses wave 10's conservativity, `RHom` and `f^×`.  Cloud workers, all Opus, high, at most four at a time (with the two `verified` builds): quasi-perfect and kernels first, then box generation, pullback-hom, shriek-calculus as slots free; briefs in `results/swarm/wave11/` (preamble `00-preamble.md`):
+Uses wave 10's conservativity, `RHom` and `f^×`.  Cloud workers, all Opus, high, at most four at a time (with the two `verified` builds): quasi-perfect and kernels first, then box generation, pullback-hom, shriek-calculus as slots free; briefs now in `results/swarm/archive/wave11/`:
 
 | task | results | files |
 |---|---|---|
@@ -82,7 +82,7 @@ Uses wave 10's conservativity, `RHom` and `f^×`.  Cloud workers, all Opus, high
 | `wave11/gl26-box-generation` (`session_0111iGd5Y21q4AtiRceLY3ie`; merged `edce58a`, archived: 5.4 conditional on Lemma 3.2 for the projection, unconditional for `f₁` affine; 1 new input (08GE); verified: `lake build Spaces`, default build, audit 449 clean, both statement checks, non-vacuity (affine)) | Lemma 5.4 (`lem:neeman2023cor5_10`) | `Spaces/BoxGeneration/` |
 | `wave11/gl26-kernels` (`session_0111iGd9YUfCZro4cSJK24uD`; archived; merged `b228f65`: 2.25, 2.26; no new inputs, 3 modules added to the import list; verified: `lake build Spaces`, default build, audit 424 clean, both statement checks, non-vacuity (identity, zero kernels)) | Lemmas 2.25 (`lem:funct_on_kernel`), 2.26 (`lem:convolution`) | `Spaces/Kernels/` |
 | `wave11/gl26-pullback-hom` (`session_0111iGd8uUwHJAsLduyiRCZt`; merged `81a3d9b`, archived: 2.10 natural in `K`, `M`, `L`; 2.16 (2) stopped (inputs outside the `Spaces` closure), moved to `wave11/verified`; no new input; verified: `lake build Spaces`, default build, audit 458 clean, both statement checks, non-vacuity (zero object)) | Lemma 2.16 (2) (`lem:gortz_wedhorn_internal_hom2`): `ρ_f` invertible for `E` pseudo-coherent, `G ∈ D^+_qc`, `f` of finite Tor dimension, over spaces (from AxiomMath's ringed-space 0GM7 and affine case by étale descent); and Lemma 2.10's naturality in `K`, `M` | `Spaces/InternalHom/` |
-| `wave11/gl26-shriek-calculus` (`session_0111iGd9ceBjn6Kwy76sLfgW`, launched 12:40 UTC) | Lemmas 2.21 (`lem:neeman186`), 2.23 (`lem:neeman188`), 2.24 (`lem:neeman189`), in `SpacesVerified` with the full build (their AxiomMath inputs lie outside the `Spaces` closure) | `SpacesVerified/Duality/` |
+| `wave11/gl26-shriek-calculus` (`session_0111iGd9ceBjn6Kwy76sLfgW`, launched 12:40 UTC; merged 29 Nov: χ, σ, 2.24 perfect clauses, 0E5D map, 2.23 case (2) affine; reused for `wave14/gl26-shriek-locality`) | Lemmas 2.21 (`lem:neeman186`), 2.23 (`lem:neeman188`), 2.24 (`lem:neeman189`), in `SpacesVerified` with the full build (their AxiomMath inputs lie outside the `Spaces` closure) | `SpacesVerified/Duality/` |
 | `wave11/verified` (persistent verifier `session_0111iGd9FCbVBJSawK1bbwZN`, 18:06–18:41 UTC on the shared build; merged `9b6b719`: wave 11 inputs discharged; Lemmas 2.16 (2), 5.4 as stated, 2.25, 2.26, 5.9, 5.3 (1)–(2) unconditional; 193 pins) | the `SpacesVerified` forms of wave 11; Lemma 2.16 (2); Lemma 5.4 in general (after `wave10/verified`) | `SpacesVerified/` |
 
 ## Wave 12: GL26 §§3–4 over algebraic spaces (closed 28 Nov: tasks and `wave12/verified` merged; briefs in `results/swarm/archive/wave12/`)
@@ -116,6 +116,7 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 | task | results | files |
 |---|---|---|
 | `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
+| `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 

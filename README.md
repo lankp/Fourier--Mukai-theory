@@ -34,7 +34,8 @@ beyond AxiomMath/Stacks.
 | Lemmas 2.3, 2.5, A.1 | proved (triangulated categories) |
 | §7, Appendices B, C (Lemmas 7.2–7.11, 10.2, B.2–B.10, C.1) | proved over abstract data or in `Cat`; versions over spaces to do |
 | From tagged inputs (unconditional forms in progress) | Lemmas 2.19, 5.7, 6.1, 6.10, 6.12, 6.13, A.2, A.3, A.7 (factorizations), A.8; Propositions 6.2 ⇒, 6.8 (⇐ from Theorem 1.3, as in the paper) |
-| In progress | Lemmas 2.21, 2.23, 2.24; §7 over spaces |
+| Lemma 2.24 | both perfect clauses proved, unconditional (`χ`, `σ`); the finite tor-dimension clause open |
+| In progress | Lemmas 2.21, 2.23 (open locality of `p^×`); §5 rest; §7 over spaces |
 | Proposition 3.12 | (1)–(4) and the (4)-variants equivalent, (1)⇒(5)⇒(6) proved; (5)⇒(1), (6)⇒(1) (Lemma 3.6) open |
 | Open | Lemmas 2.9 (support equality), 3.6, 3.9; the main theorems 1.2, 1.3, 1.6, 1.7 (1.2, 1.3, 1.6 already stated over spaces) |
 

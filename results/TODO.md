@@ -18,6 +18,8 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 |---|---|---|---|
 | Lem 2.9 | `lem:support_is_cohomological_for_finite_type_cohomology` | C (independence of the representative proved; the support equality open) | **Over algebraic spaces**: `Spaces/Points/Support.lean` `lemma_2_9_independent` (every `E ∈ D_qc`, no Noetherian or coherence hypothesis), `derivedFibreSupport_ |
 | Lem 2.19 | `lem:quasi_affine_diagonal` | C (from one tagged input, discharged in SpacesVerified) | **Over algebraic spaces, as stated** (absolute quasi-separatedness, the Stacks convention): `Spaces/Points/QuasiAffine.lean` `lemma_2_19` (wave 13), GL26's proo |
+| Lem 2.23 | `lem:neeman188` | C (second part, case (2), affine bases only) | **Over algebraic spaces**: `SpacesVerified/Duality/BaseChange.lean` `upperTimesBaseChange` (the map `Lu^*g^× → f^×Lv^*`, flat `v`, 0E5D) and `lemma_2_23_times_a |
+| Lem 2.24 | `lem:neeman189` | C (both perfect clauses proved, unconditional; finite tor-dimension clause open) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Chi.lean`, `Sigma.lean` (wave11/gl26-shriek-calculus): `chi` (AxiomMath's 0E5P map for the tre |
 | Prop 3.12 | `prop:perfectness` | C ((1)–(4) and the (4)-variants equivalent, (1)⇒(5)⇒(6) proved; (5)⇒(1), (6)⇒(1) open) | **Over algebraic spaces, unconditional**: `Spaces/Perfectness/Proposition.lean` (wave 12) and `SpacesVerified/Perfectness.lean` (wave12/verified): (4)⇒(1) `prop |
 | Lem 5.3 | `lem:quasi-perfect_bounded` | C (claims (1)–(3) proved, unconditional; non-vacuity of (3)'s coherence hypothesis not yet shown) | **Over algebraic spaces, unconditional**: `Spaces/QuasiPerfect/Bounded.lean` `lemma_5_3_tensor` (1), `lemma_5_3_bounded` (2; every bounded `P`), `SpacesVerified |
 | Lem 5.7 | `lem:f_perf_implies_perf_preserved` | C (from tagged AxiomMath inputs; SpacesVerified form to do) | **Over algebraic spaces**: `Spaces/Properness/Lemma57.lean` `lemma_5_7_statement : Lemma57Statement` (the paper's statement) from tagged AxiomMath inputs and `P |
@@ -51,9 +53,7 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Question 1.1 | `question:main` | – |  |
 | Cor 1.4 | `cor:preservation` | — |  |
 | Lem 2.13 | `lem:spacey_Lipman_Hashimoto` | — |  |
-| Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces (wave 10 did 2.22 only). Needs Neeman's `ρ(f,g)`, `σ`, `χ` and the base change map for `f^!`, independence of the compactification |
-| Lem 2.23 | `lem:neeman188` | — | Not yet over algebraic spaces (wave 10 did 2.22 only). Needs Neeman's `ρ(f,g)`, `σ`, `χ` and the base change map for `f^!`, independence of the compactification |
-| Lem 2.24 | `lem:neeman189` | — | Not yet over algebraic spaces (wave 10 did 2.22 only). Needs Neeman's `ρ(f,g)`, `σ`, `χ` and the base change map for `f^!`, independence of the compactification |
+| Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces. Needs independence of the compactification (Neeman 2023, Construction 9.4), which needs open locality of `p^×` for proper `p` bet |
 | Lem 3.6 | `lem:61` | — | Not yet: it is Prop 3.12 (6)⇒(1). wave12/verified found no route in the tree or AxiomMath: each needs two of internal-Hom base change along `Ri_*` (or étale-loc |
 | Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — | Not yet (wave 12 found no route inside AxiomMath: the paper's route needs derived fibres at non-closed points of a localization; Betti semicontinuity (0D1Y) nee |
 | Prop 5.6 | `prop:preservation_of_perfect` | — | a lemma in the arXiv version |
