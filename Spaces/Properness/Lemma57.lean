@@ -16,8 +16,10 @@ is `f`-perfect then `E` is `f`-quasi-perfect.
   (`prop:perfectness`), taken as the hypothesis `Proposition312_3_1Statement` (the paper's
   implication, for a quasi-compact quasi-separated `X` and a pseudo-coherent `E ∈ D^b_qc(X)`).
   That implication is open in `Spaces` (`Spaces/Perfectness/Proposition.lean`, "What is not
-  proved here"); the persistent verifier proves it in `SpacesVerified` (wave 12), and then Lemma
-  5.7 is unconditional (modulo the tagged inputs, discharged there).
+  proved here"); it is proved unconditionally in `SpacesVerified`
+  (`SpacesVerified.proposition_3_12_3_1_unconditional`, whose statement this `Prop` is), so the
+  `SpacesVerified` form of Lemma 5.7 is `lemma_5_7_statement` applied to it and to the discharged
+  inputs.
 * `Lemma57Statement`: the paper's statement, as a `Prop`; `lemma_5_7_statement` derives it from
   `Proposition312_3_1Statement` and the tagged inputs.
 * The tools: pseudo-coherence is invariant under isomorphism (`isPseudoCoherent_of_iso`); on a
@@ -146,11 +148,14 @@ end Pushforward
 statement: for a quasi-compact quasi-separated algebraic space `X` and a pseudo-coherent
 `E ∈ D^b_qc(X)` with `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` for every representative
 `i : Spec k ⟶ X` of every point (`TensorPointBounded`), `E` is perfect.  **Not proved** in
-`Spaces` (`Spaces/Perfectness/Proposition.lean`); it is the hypothesis of Lemma 5.7 here. -/
+`Spaces` (`Spaces/Perfectness/Proposition.lean`); it is the hypothesis of Lemma 5.7 here.  Its
+binders are those of `RelativeFM.SpacesVerified.proposition_3_12_3_1_unconditional`
+(`SpacesVerified/Perfectness.lean`, unconditional), which therefore discharges it verbatim:
+`@SpacesVerified.proposition_3_12_3_1_unconditional B S hS`. -/
 def Proposition312_3_1Statement : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS),
+  ∀ {X : AlgebraicSpaces B S hS} {E : D B S hS X} (hZ : B.Contains (⊤_ Scheme.{u})),
     IsQuasiCompactSpace B S hS X.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →
-    ∀ E : D B S hS X, Dbqc X E → IsPseudoCoherent X E → TensorPointBounded X E → Perf X E
+    Dbqc X E → IsPseudoCoherent X E → TensorPointBounded X E → Perf X E
 
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`), the paper's statement: for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and a pseudo-coherent `E ∈ D_qc(Y)`, if `E`
@@ -219,7 +224,7 @@ theorem lemma_5_7_of_proposition_3_12 (hZ : B.Contains (⊤_ Scheme.{u}))
   refine ⟨hE.1, fun P hP => ?_⟩
   obtain ⟨⟨hb, hpcM⟩, ht⟩ := lemma_5_7_core h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hZ f hX hY hf hpc hE hP
-  exact h312 hZ X hX.1 hX.2.1 _ hb hpcM ht
+  exact h312 hZ hX.1 hX.2.1 hb hpcM ht
 
 include h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt in
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`), the paper's statement
