@@ -7,6 +7,7 @@ import Spaces.AppendixA.Support
 import Spaces.Audit
 import Spaces.AxiomMathInputs
 import Spaces.BaseChange.Cube
+import Spaces.BaseChange.Lemma102
 import Spaces.Basic
 import Spaces.BoxGeneration.Inputs
 import Spaces.BoxGeneration.Lemma54
@@ -53,6 +54,7 @@ import Spaces.LP26.StandardWA
 import Spaces.Mates.BaseChange
 import Spaces.Mates.BetaPasting
 import Spaces.Mates.Inputs
+import Spaces.Mates.MateRestrict
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.Qcqs
 import Spaces.Mates.Restrict

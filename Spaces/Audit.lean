@@ -7,6 +7,7 @@ import Spaces.Statements
 import Spaces.Supported.CompactGeneration
 import Spaces.Supported.Preferred
 import Spaces.BaseChange.Cube
+import Spaces.BaseChange.Lemma102
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
@@ -801,3 +802,22 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
 #print axioms RelativeFM.Spaces.Mates.lemma_7_20_id
 #print axioms RelativeFM.Spaces.Mates.lemma_7_21_id
+-- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
+-- `Spaces/BaseChange/Lemma102.lean`)
+#print axioms RelativeFM.Spaces.Mates.resAdj
+#print axioms RelativeFM.Spaces.Mates.isIso_resTwoCell_iff
+#print axioms RelativeFM.Spaces.Mates.mateEquiv_resTwoCell
+#print axioms RelativeFM.Spaces.Mates.mateEquiv_resTwoCell_top
+#print axioms RelativeFM.Spaces.BaseChange.PhiQc
+#print axioms RelativeFM.Spaces.BaseChange.PhiTQc
+#print axioms RelativeFM.Spaces.BaseChange.alphaQc
+#print axioms RelativeFM.Spaces.BaseChange.betaQc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc
+#print axioms RelativeFM.Spaces.BaseChange.isIso_alphaQc
+#print axioms RelativeFM.Spaces.BaseChange.isIso_betaQc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_iso_qc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_counitSquare_qc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_unitSquare_qc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc_of_isFlat
+#print axioms RelativeFM.Spaces.BaseChange.pushQcqs_constFMCube
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc_id
