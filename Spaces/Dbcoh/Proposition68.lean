@@ -26,11 +26,10 @@ projections.  For a pseudo-coherent `E ∈ D_qc(Y₁ ×_S Y₂)` the following a
 * `dbCoh_tensorObj_pull`: the first step, for any proper `f₂`.
 
 **(2) ⇒ (1)** is in `Spaces/Dbcoh/Converse.lean` (`proposition_6_8_mpr`), GL26's proof,
-**conditional** on Theorem 1.3 (`thm:stacky_all_coincide`), Lemma 6.1
-(`lem:boundedness_via_coaisle`) and Lemma 5.4 (`lem:neeman2023cor5_10`), taken there as
-hypotheses in the form of their statements; Theorem 1.3 and Lemma 6.1 are tasks of
-`wave13/gl26-properness-perfect` and are not in the tree this branch starts from.  So of
-Proposition 6.8 only (1) ⇒ (2) is proved from AxiomMath inputs alone.
+**conditional** on Theorem 1.3 (`thm:stacky_all_coincide`) and Lemma 5.4
+(`lem:neeman2023cor5_10`), taken there as hypotheses in the form of their statements (Lemma 6.1,
+`lem:boundedness_via_coaisle`, is proved: `Properness.lemma_6_1`).  So of Proposition 6.8 only
+(1) ⇒ (2) is proved from AxiomMath inputs alone.
 
 ## Inputs of `proposition_6_8_mp`
 
@@ -76,7 +75,7 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
-  (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
+  (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (hY₁ : IsNoetherianSpace hZ Y₁) (hf₂ : IsProperHom f₂)
 
@@ -106,9 +105,9 @@ theorem proposition_6_8_mp (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B
     (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
     (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
     (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
-    (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
-    (h08GK : Tag08GKInput B S hS) (hps : ProperSupportOfIsProperInput B S hS)
-    (hft : CoherentFiniteTypeInput B S hS)
+    (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
+    (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
+    (hft : Properness.CoherentFiniteTypeInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {E : D B S hS (pullback f₁ f₂)} (hEq : Dqc _ E)

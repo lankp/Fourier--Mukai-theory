@@ -29,6 +29,7 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Points.NonVacuity
+import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -695,11 +696,7 @@ open RelativeFM.Spaces
 -- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
 #print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
 #print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
-#print axioms RelativeFM.Spaces.Dbcoh.Tag08GKInput
-#print axioms RelativeFM.Spaces.Dbcoh.ProperSupportOfIsProperInput
-#print axioms RelativeFM.Spaces.Dbcoh.CoherentFiniteTypeInput
 #print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
-#print axioms RelativeFM.Spaces.Dbcoh.PerfectTensorPseudoCoherentInput
 #print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_fst
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_snd
@@ -723,6 +720,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isZero_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_13
 #print axioms RelativeFM.Spaces.Dbcoh.Lemma61Statement
+#print axioms RelativeFM.Spaces.Dbcoh.forall_shift_hom_eq_zero_iff
+#print axioms RelativeFM.Spaces.Dbcoh.lemma61Statement_of_lemma_6_1
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomUnitIsoDual
 #print axioms RelativeFM.Spaces.Dbcoh.dualPullIso
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomPullIso
@@ -754,3 +753,18 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
+-- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_uniform
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorKernel
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorKernelZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isStableUnderRetracts_pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_mp
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_nonVacuity

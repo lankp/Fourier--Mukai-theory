@@ -3,6 +3,7 @@ import Spaces.Statements.Notions
 import Spaces.LP26.Inputs
 import Spaces.PerfectLocality.Inputs
 import Spaces.QuasiPerfect.Inputs
+import Spaces.Properness.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
 import StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
 import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
@@ -19,16 +20,15 @@ tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CLAUDE
 |---|---|---|---|
 | `TorIndependentOfIsFlatLeftInput` | 08IP (flat case) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
 | `ProperNoetherianInput` | 04ZK, 03ZM | `AlgebraicGeometry.Space.isNoetherian_of_isProper` | `Spaces/SurfaceTransfer/DominatingNormalizationReduction.lean` |
-| `Tag08GKInput` | 08GK | `AlgebraicGeometry.Space.derivedCategoryBBounded_derivedModulePushforward` | `Spaces/Perfect/ProperSupportDerivedPushforwardCoherent.lean` |
-| `ProperSupportOfIsProperInput` | 0CZD, 07TZ | `AlgebraicGeometry.Space.hasProperSupport_toSheaf_of_isProper` | `Spaces/Properness/ProperMorphismSupport.lean` |
-| `CoherentFiniteTypeInput` | 03DL (8) | `AlgebraicGeometry.Space.isFiniteTypeOnSite_of_isCoherentOnSite` | `Spaces/CoherentStalkLocalProperties.lean` |
 | `TensorIsLEInput` | 06YU (right `t`-exactness of `⊗^L`) | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` | `CategoryTheory/Sites/Cohomology/DerivedTensor/RightTExactnessGeneral.lean` † |
-| `PerfectTensorPseudoCoherentInput` | 09J9 (2), one factor perfect | `AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect` | `Spaces/Perfect/SmallEtalePerfectTensorPseudoCoherent.lean` |
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, or to `StacksFrontier/` when marked †,
 AxiomMath commit `f56a316`.)
 
-The other inputs used by `Spaces/Dbcoh/` are already in the tree: `Tag06UQInput`, `Tag08F4Input`,
+The other inputs used by `Spaces/Dbcoh/` are already in the tree: `Properness.Tag08GKInput`
+(Stacks 08GK), `Properness.ProperFiniteTypeSupportInput` (0CZD), `Properness.CoherentFiniteTypeInput`
+and `Properness.PerfectTensorPseudoCoherentInput` (09J9 (2)) (`Spaces/Properness/Inputs.lean`;
+wave 14 removed the copies that wave 13 had made here); `Tag06UQInput`, `Tag08F4Input`,
 `Tag08F5Input` (`Spaces/AxiomMathInputs.lean`); `LP26.Tag08IKInput`, `LP26.Tag08HPInput`,
 `LP26.Tag08FU2Input`, `LP26.Tag073BInput`, `LP26.Tag0AFJInput`, `LP26.Tag09M8Input`,
 `LP26.PerfectQcohInput`, `LP26.PerfectPullbackInput`, `LP26.CoherentOfIsoInput`,
@@ -53,23 +53,12 @@ already in the closure.
 
 ## Spelling
 
-* AxiomMath's abbreviation `derivedModulePushforward B S hS f`
-  (`Spaces/QuasicoherentDerivedDirectImage.lean`, outside the import list) is written out by its
-  body, as in `Spaces.Tag08FAInput`; it is also the body of `Spaces.push f`.
-* `ProperSupportOfIsProperInput` and `CoherentFiniteTypeInput` are AxiomMath's statements at
-  `Space.Modules.{u, u}` (AxiomMath's first one is stated for `Modules.{u, m}`).
 * `TensorIsLEInput` is AxiomMath's theorem about an arbitrary ringed site `X` and an arbitrary
   derived tensor product `T` on it, **instantiated** at the small étale ringed site
   `smallEtaleRingedSite B S hS X.1 X.2` of an algebraic space and AxiomMath's
   `smallEtaleDerivedTensorProduct B S hS X`, whose `tensor` is `Spaces.tensor X` by definition
   (as `Spaces/Functors.lean` uses it).  The discharge is
   `fun X K L a b => isLE_tensor_general (smallEtaleDerivedTensorProduct B S hS X) K L a b`.
-* `PerfectTensorPseudoCoherentInput`: AxiomMath's abbreviations `spaceDerivedCategory B S hS Z`,
-  `spaceHasDerivedCategory B S hS Z` and `spaceIsPerfect B S hS Z E`
-  (`Spaces/SpaceDerivedCategory.lean`, `Spaces/SpaceDerivedCategoryPerfect.lean`, outside the
-  import list) are written out by their bodies: the derived category of
-  `Space.Modules.{u, u} B S hS Z.1 Z.2` at `HasDerivedCategory.standard`, and
-  `(smallEtaleRingedSite B S hS Z.1 Z.2).IsPerfect E`.
 -/
 
 noncomputable section
@@ -103,43 +92,6 @@ def ProperNoetherianInput : Prop :=
     (_hY : IsAlgebraicSpace B S hS Y) (_hYN : IsNoetherian B S hS hZ Y) (f : X ⟶ Y)
     (_hf : IsProper B S hS f), IsNoetherian B S hS hZ X
 
-/-- **Stacks 08GK**: for `f : X ⟶ Y` locally of finite type with `Y` Noetherian and
-`E ∈ D^b_Coh(𝒪_X)` such that the support of every `Hⁱ(E)` is proper over `Y`,
-`Rf_*E ∈ D^b_Coh(𝒪_Y)`.  AxiomMath:
-`AlgebraicGeometry.Space.derivedCategoryBBounded_derivedModulePushforward B S hS hZ f hf hY E hE
-hsupp` (`Spaces/Perfect/ProperSupportDerivedPushforwardCoherent.lean`), verbatim, with
-`derivedModulePushforward B S hS f` written out by its body (module docstring). -/
-def Tag08GKInput : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (hf : IsLocallyOfFiniteType B S hS f.hom) (_hY : IsNoetherian B S hS hZ Y.1)
-    (E : DerivedCategory (Space.Modules.{u, u} B S hS X.1 X.2))
-    (_hE : DerivedCategoryB.derivedCategoryBBounded (isCoherent.{u, u} B S hS X.1 X.2) E)
-    (_hsupp : ∀ i : ℤ, HasProperSupport B S hS X.2 Y.2 f.hom hf
-      ((SheafOfModules.toSheaf _).obj
-        ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E))),
-    DerivedCategoryB.derivedCategoryBBounded (isCoherent.{u, u} B S hS Y.1 Y.2)
-      ((Stacks.Cohomology.DerivedPushforward.derivedPushforward
-        (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposHom B S hS f)).obj E)
-
-/-- **A finite type module on the source of a proper morphism has support proper over the
-target** (Stacks 0CZD, with 07TZ for the closedness of the support).  AxiomMath:
-`AlgebraicGeometry.Space.hasProperSupport_toSheaf_of_isProper B S hS hX hY f hf hproper F`
-(`Spaces/Properness/ProperMorphismSupport.lean`), verbatim, at `Space.Modules.{u, u}`. -/
-def ProperSupportOfIsProperInput : Prop :=
-  ∀ {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
-    (_hproper : IsProper B S hS f) (F : Space.Modules.{u, u} B S hS X hX)
-    [SheafOfModules.IsFiniteTypeOnSite F],
-    HasProperSupport B S hS hX hY f hf ((SheafOfModules.toSheaf _).obj F)
-
-/-- **A module coherent on the small étale site is of finite type on that site** (Stacks
-03DL (8)).  AxiomMath: `AlgebraicGeometry.Space.isFiniteTypeOnSite_of_isCoherentOnSite B S hS X M`
-(`Spaces/CoherentStalkLocalProperties.lean`), verbatim. -/
-def CoherentFiniteTypeInput : Prop :=
-  ∀ (X : AlgebraicSpaces B S hS) (M : Space.Modules.{u, u} B S hS X.1 X.2)
-    [SheafOfModules.IsCoherentOnSite M], SheafOfModules.IsFiniteTypeOnSite M
-
 /-- **`⊗^L` is right `t`-exact in both variables** (Stacks 06YU): for `K ∈ D^{≤ a}` and
 `L ∈ D^{≤ b}`, `K ⊗^L L ∈ D^{≤ a + b}`.  AxiomMath:
 `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general T K L a b`
@@ -151,18 +103,5 @@ def TensorIsLEInput : Prop :=
     (K L : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (a b : ℤ) [K.IsLE a] [L.IsLE b],
     (((smallEtaleDerivedTensorProduct B S hS X).tensor.obj K).obj L).IsLE (a + b)
-
-/-- **Stacks 09J9 (2), for a perfect factor, on an algebraic space**: if `E` is perfect and `K`
-pseudo-coherent in `D(𝒪_Z)`, then `E ⊗^L K` is pseudo-coherent.  AxiomMath:
-`AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect E K hE hK`
-(`Spaces/Perfect/SmallEtalePerfectTensorPseudoCoherent.lean`), verbatim, with
-`spaceDerivedCategory`, `spaceHasDerivedCategory`, `spaceIsPerfect` written out (module
-docstring). -/
-def PerfectTensorPseudoCoherentInput : Prop :=
-  ∀ {Z : AlgebraicSpaces B S hS} (E K : DerivedCategory (Space.Modules.{u, u} B S hS Z.1 Z.2))
-    (_hE : (smallEtaleRingedSite B S hS Z.1 Z.2).IsPerfect E)
-    (_hK : (smallEtaleRingedSite B S hS Z.1 Z.2).IsPseudoCoherent K),
-    (smallEtaleRingedSite B S hS Z.1 Z.2).IsPseudoCoherent
-      (((smallEtaleDerivedTensor B S hS Z).obj E).obj K)
 
 end RelativeFM.Spaces.Dbcoh
