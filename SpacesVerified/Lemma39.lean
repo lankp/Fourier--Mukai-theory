@@ -1,6 +1,12 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import SpacesVerified.PointsSupport
 import StacksFrontier.Algebra.Homology.PseudoCoherentNakayama
+import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffinePseudoCoherentSections
+import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherent.DerivedPullback
+import StacksFrontier.Homology.PseudoCoherent.Basic
+import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresented
+import StacksFrontier.AlgebraicGeometry.Spaces.RelativeDimensionFunction
+import StacksFrontier.AlgebraicGeometry.Spaces.SpectralPoints
 import StacksFrontier.Homology.Perfect.BaseChange
 import StacksFrontier.Homology.Perfect.Local
 import StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
@@ -137,6 +143,184 @@ theorem isPerfect_localization_of_fibre (K : DerivedCategory (ModuleCat.{u} R))
       Kq hKq
   exact (hbdd hKqge).2 (hPM.2 (hMF.2 hmax))
 
+/-- `IsBounded` is invariant under isomorphism. -/
+theorem isBounded_of_iso {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
+    {K L : DerivedCategory A} (e : K ≅ L) (h : DerivedCategoryB.IsBounded K) :
+    DerivedCategoryB.IsBounded L :=
+  ⟨⟨h.1.choose, fun n hn => (h.1.choose_spec n hn).of_iso
+      ((DerivedCategory.homologyFunctor A n).mapIso e.symm)⟩,
+    ⟨h.2.choose, fun n hn => (h.2.choose_spec n hn).of_iso
+      ((DerivedCategory.homologyFunctor A n).mapIso e.symm)⟩⟩
+
+/-- **GL26 Lemma 3.9, steps 5 and 6, on rings.**  If `K ⊗ᴸ_R R_𝔲` is perfect and `𝔳 ⊆ 𝔲`, then
+`K ⊗ᴸ_R R_𝔳 = (K ⊗ᴸ_R R_𝔲) ⊗ᴸ_{R_𝔲} R_𝔳` is perfect (step 5, `σ : Spec R_𝔳 ⟶ Spec R_𝔲`), so is
+its fibre `K ⊗ᴸ_R κ(𝔳)` (step 6), and that fibre is bounded. -/
+theorem isBounded_fibre_of_isPerfect_localization (K : DerivedCategory (ModuleCat.{u} R))
+    (pu pv : Ideal R) [pu.IsPrime] [pv.IsPrime] (hle : pv ≤ pu)
+    (hu : StacksDraft.Perfect.IsPerfect ((totalDerivedExtensionScalars.{u, u, u}
+      (algebraMap R (Localization.AtPrime pu))).functor.obj K)) :
+    DerivedCategoryB.IsBounded ((totalDerivedExtensionScalars.{u, u, u}
+      (algebraMap R pv.ResidueField)).functor.obj K) := by
+  let Ru := Localization.AtPrime pu
+  let Rv := Localization.AtPrime pv
+  have hc : pu.primeCompl ≤ pv.primeCompl.comap (RingHom.id R) := fun x hx hxv => hx (hle hxv)
+  let σ : Ru →+* Rv := IsLocalization.map Rv (RingHom.id R) hc
+  have hσ : σ.comp (algebraMap R Ru) = algebraMap R Rv := IsLocalization.map_comp hc
+  let Ku := (totalDerivedExtensionScalars.{u, u, u} (algebraMap R Ru)).functor.obj K
+  -- step 5: `K ⊗ᴸ R_𝔳` is perfect
+  have hv : StacksDraft.Perfect.IsPerfect
+      ((totalDerivedExtensionScalars.{u, u, u} σ).functor.obj Ku) :=
+    StacksDraft.Perfect.isPerfect_derivedExtensionScalars.{u, u, u} σ Ku hu
+  -- step 6: its fibre at `𝔳` is perfect, hence bounded
+  let τ := algebraMap Rv pv.ResidueField
+  have hκ : StacksDraft.Perfect.IsPerfect ((totalDerivedExtensionScalars.{u, u, u} τ).functor.obj
+      ((totalDerivedExtensionScalars.{u, u, u} σ).functor.obj Ku)) :=
+    StacksDraft.Perfect.isPerfect_derivedExtensionScalars.{u, u, u} τ _ hv
+  have hring : τ.comp (σ.comp (algebraMap R Ru)) = algebraMap R pv.ResidueField := by
+    rw [hσ]
+    exact (IsScalarTower.algebraMap_eq R Rv pv.ResidueField).symm
+  let e : (totalDerivedExtensionScalars.{u, u, u} τ).functor.obj
+        ((totalDerivedExtensionScalars.{u, u, u} σ).functor.obj Ku) ≅
+      (totalDerivedExtensionScalars.{u, u, u} (algebraMap R pv.ResidueField)).functor.obj K :=
+    (totalDerivedExtensionScalars.{u, u, u} τ).functor.mapIso
+        ((totalDerivedExtensionScalarsComp.{u, u} (algebraMap R Ru) σ).app K) ≪≫
+      (totalDerivedExtensionScalarsComp.{u, u} (σ.comp (algebraMap R Ru)) τ).app K ≪≫
+      (eqToIso (congrArg (fun φ => (totalDerivedExtensionScalars.{u, u, u} φ).functor)
+        hring)).app K
+  exact isBounded_of_iso e (isBounded_of_isPerfect hκ)
+
 end Algebra
+
+/-! ### The derived fibre at the residue field point, degree by degree -/
+
+section Fibre
+
+open CochainComplex.DerivedExtensionScalars RelativeFM.SpacesVerified.PointsSupport
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1) [IsAffine (chartScheme U)]
+  (z : chartScheme U)
+
+/-- **The cohomology of the derived fibre at the residue field point.**  For `E ∈ D_qc(X)`, an
+affine chart `U` and `z ∈ U` with prime `𝔮`, `Hⁿ(Lx^*E) = 0` at the residue field point
+`x : Spec κ(𝔮) ⟶ U ⟶ X` iff `Hⁿ(RΓ(U, u^*E) ⊗ᴸ_R κ(𝔮)) = 0` (the chain of
+`PointsSupport.isZero_pull_chartRepresentative_iff`, read in degree `n`). -/
+theorem isZero_homology_pull_chartRepresentative_iff (E : Spaces.D B S hS X)
+    (hE : Spaces.Dqc X E) (n : ℤ) :
+    IsZero ((DerivedCategory.homologyFunctor _ n).obj
+        ((Spaces.pull (chartRepresentative U z).hom).obj E)) ↔
+      IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (chartResidueField U z)) n).obj
+        ((totalDerivedExtensionScalars.{u, u, u}
+          (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U z))).functor.obj
+            (chartSections U E))) := by
+  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)) :=
+    ‹IsAffine (chartScheme U)›
+  let r := chartResiduePoint U z
+  have hκ : IsAffine ((BigFppfOver.toScheme B S hS).obj (Opposite.unop (Opposite.op
+      (Over.mk (⟨r.toBase⟩ : B.obj r.contained ⟶ B.obj hS))))) :=
+    inferInstanceAs (IsAffine (Spec (.of (chartResidueField U z))))
+  let j := representedSpaceMap B S hS r.value
+  let ι := representedChartToSpace X U
+  have hι := isEtale_representedChartToSpace X U
+  let F := (etaleModulePullback.{u, u} B S hS ι hι).mapDerivedCategory.obj E
+  let e₁ : (Spaces.pull ι).obj E ≅ F := (smallEtaleDerivedModulePullbackIsoEtale B S hS ι hι).app E
+  have hF : QcohDerived B S hS _ F := (QcohDerived B S hS _).prop_of_iso e₁
+    (derivedQuasicoherent_smallEtaleDerivedModulePullback B S hS ι E hE)
+  have := isIso_representedAffineDerivedAdjunction_counit_app B S hS
+    ((SmallEtale.toOver B S hS X.1).obj U) F hF
+  let e₂ : F ≅ (representedAffineDerivedAssociated B S hS _).obj (chartSections U E) :=
+    (asIso ((representedAffineDerivedAdjunction B S hS _).counit.app F)).symm
+  let e₃ := (representedAffineDerivedBaseChangeIso B S hS r.value).app (chartSections U E)
+  let e : (Spaces.pull (j ≫ ι)).obj E ≅ _ :=
+    ((smallEtaleDerivedPullbackCompIsoOfTwoIso B S hS j ι).app E).symm ≪≫
+      (Spaces.pull j).mapIso (e₁ ≪≫ e₂) ≪≫ e₃
+  let e' : (Spaces.pull (chartRepresentative U z).hom).obj E ≅ (Spaces.pull (j ≫ ι)).obj E :=
+    eqToIso (congrArg (fun f => (Spaces.pull f).obj E) (chartRepresentative_hom U z))
+  let N := (representedAffineDerivedExtension B S hS r.value).functor.obj (chartSections U E)
+  have e₄ := ((representedAffineAssociated B S hS (Opposite.unop (Opposite.op
+      (Over.mk (⟨r.toBase⟩ : B.obj r.contained ⟶ B.obj hS))))).mapDerivedCategoryHomologyIso
+        n).app N
+  refine (((DerivedCategory.homologyFunctor _ n).mapIso (e' ≪≫ e)).isZero_iff).trans
+    ((e₄.isZero_iff).trans ((isZero_representedAffineAssociated_obj_iff B S hS _ _).trans ?_))
+  have hψ : (representedAffineCommRingCatHom B S hS r.value).hom =
+      ((Scheme.ΓSpecIso (.of (chartResidueField U z))).commRingCatIsoToRingEquiv.symm.toRingHom).comp
+        (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U z)) :=
+    congrArg CommRingCat.Hom.hom (chartResidueMap_appTop U z)
+  exact (congrArg (fun φ => IsZero ((DerivedCategory.homologyFunctor _ n).obj
+      ((totalDerivedExtensionScalars.{u, u, u} φ).functor.obj (chartSections U E)))) hψ).to_iff.trans
+    (isZero_homology_comp_ringEquiv _ _ _ n)
+
+/-- `RΓ(U, u^*E)` is pseudo-coherent when `E` is (AxiomMath's
+`isPseudoCoherentFrom_smallEtaleDerivedModulePullback_general`, Stacks 08H4, and
+`isPseudoCoherentFrom_representedAffineDerivedSections_obj`). -/
+theorem isPseudoCoherent_chartSections (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E)
+    (hpc : Spaces.IsPseudoCoherent X E) :
+    StacksDraft.PseudoCoherence.IsPseudoCoherent (chartSections U E) := by
+  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)) :=
+    ‹IsAffine (chartScheme U)›
+  let ι := representedChartToSpace X U
+  have hι := isEtale_representedChartToSpace X U
+  let e₁ : (Spaces.pull ι).obj E ≅ _ := (smallEtaleDerivedModulePullbackIsoEtale B S hS ι hι).app E
+  have hLq := derivedQuasicoherent_smallEtaleDerivedModulePullback B S hS ι E hE
+  have h' : StacksDraft.PseudoCoherence.IsPseudoCoherent
+      ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.1).obj U)).obj
+        ((Spaces.pull ι).obj E)) := by
+    rw [StacksDraft.PseudoCoherence.pseudoCoherent_iff_all]
+    intro m
+    obtain ⟨L, hL, eL⟩ := hpc
+    exact isPseudoCoherentFrom_representedAffineDerivedSections_obj B S hS _ _ hLq m
+      (isPseudoCoherentFrom_smallEtaleDerivedModulePullback_general ι E m ⟨L, hL m, eL⟩)
+  obtain ⟨P, hP, ⟨eP⟩⟩ := h'
+  exact ⟨P, hP, ⟨eP ≪≫ (representedAffineDerivedSections B S hS _).mapIso e₁⟩⟩
+
+/-- `Hⁿ(RΓ(U, u^*E)) = 0` where `Hⁿ(E) = 0`. -/
+theorem isZero_homology_chartSections (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E) (n : ℤ)
+    (h : IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) n).obj E)) :
+    IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(chartScheme U, ⊤)) n).obj
+      (chartSections U E)) :=
+  (sectionsHomologyIso X U ‹IsAffine (chartScheme U)› E hE n).isZero_iff.2
+    ((SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _ (op U)).map_isZero h)
+
+end Fibre
+
+/-! ### Specializations on an étale chart -/
+
+section Specialize
+
+open RelativeFM.SpacesVerified.PointsSupport
+
+attribute [local instance] pointTopology
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1) [IsAffine (chartScheme U)]
+
+/-- **GL26 Lemma 3.9, step 2** (Stacks 03JX, 03K2): on a quasi-separated `X`, if `q ⤳ p` and `z` is
+a point of an affine étale chart `U` over `p`, there is a point `z'` of `U` over `q` whose prime
+is contained in that of `z` (`z'` is a generalization of `z`).  AxiomMath's
+`generalizingMap_pointsMap_of_isDecentSpace` (a quasi-separated space is decent,
+`isDecentSpace_of_isAbsolutelyQuasiSeparated`, Stacks 03I7). -/
+theorem exists_chart_generalization (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (z : chartScheme U)
+    (q : Spaces.Statements.Pts X)
+    (hq : q ⤳ pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) U.obj.hom
+      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm z)) :
+    ∃ z' : chartScheme U,
+      pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) U.obj.hom
+        ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm z') = q ∧
+      chartPrime U z' ≤ chartPrime U z := by
+  let T := (SmallEtale.toOver B S hS X.1).obj U
+  have hdec := isDecentSpace_of_isAbsolutelyQuasiSeparated B S hS X.1 X.2 hXqs
+  have hg := generalizingMap_pointsMap_of_isDecentSpace B S hS X.1 X.2 hdec T U.obj.hom U.property
+  obtain ⟨w', hw', hgw'⟩ := hg hq
+  refine ⟨pointsEquivScheme B S hS T w', by rw [Equiv.symm_apply_apply]; exact hgw', ?_⟩
+  have h1 : pointsEquivScheme B S hS T w' ⤳ z := by
+    have := hw'.map (schemePointsHomeomorph B S hS T).continuous
+    change pointsEquivScheme B S hS T w' ⤳
+      pointsEquivScheme B S hS T ((pointsEquivScheme B S hS T).symm z) at this
+    rwa [Equiv.apply_symm_apply] at this
+  have h2 := h1.map (chartScheme U).isoSpec.hom.continuous
+  exact (PrimeSpectrum.le_iff_specializes _ _).2 h2
+
+end Specialize
 
 end RelativeFM.SpacesVerified.Lemma39
