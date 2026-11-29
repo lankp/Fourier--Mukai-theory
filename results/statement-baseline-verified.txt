@@ -2144,6 +2144,35 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity : ∀ (B
             CategoryTheory.IsIso
               ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg ⋯ ⋯ hv).app
                 (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS)))
+@RelativeFM.SpacesVerified.Duality.rho : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)} →
+        {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} →
+          {f : Z ⟶ Y} →
+            {g : Y ⟶ X} →
+              (D : RelativeFM.SpacesVerified.Duality.RhoData f g) →
+                (hXN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj) →
+                  (hYN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ Y.obj) →
+                    RelativeFM.SpacesVerified.Duality.upperShriek D.comp ⋯ ⋯ ⟶
+                      (RelativeFM.SpacesVerified.Duality.upperShriek D.c₂ ⋯ ⋯).comp
+                        (RelativeFM.SpacesVerified.Duality.upperShriek D.c₁ ⋯ ⋯)
+@RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
+  (D : RelativeFM.SpacesVerified.Duality.RhoData f g) (hXN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+  (hYN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ Y.obj) (E : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+  RelativeFM.Spaces.DplusQc X E.obj → CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.rho D hXN hYN).app E)
+RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  ∃ D,
+    ∃ (hN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj),
+      RelativeFM.Spaces.DplusQc (RelativeFM.Spaces.baseSpace B S hS)
+          (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS)).obj ∧
+        CategoryTheory.IsIso
+          ((RelativeFM.SpacesVerified.Duality.rho D hN hN).app
+            (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS)))
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2579,5 +2608,10 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity : ∀ (B
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

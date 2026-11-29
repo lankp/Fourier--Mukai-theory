@@ -6,6 +6,7 @@ import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Domination
 import SpacesVerified.Duality.FlatBaseChange
+import SpacesVerified.Duality.Rho
 import SpacesVerified.RelPerfect
 import Spaces.LP26.NonVacuity
 import SpacesVerified.Statements
@@ -36,6 +37,8 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   `exists_dominating_compactification` (a compactification of `𝟙_{h_S}`, `h_S` Noetherian);
 * `upperTimesBaseChange_etale_nonVacuity`: the hypotheses of
   `isIso_upperTimesBaseChange_app_of_isEtale` (`v = h(𝟙_S)` étale and quasi-affine);
+* `lemma_2_21_dplus_nonVacuity`: a datum `RhoData (𝟙 h_S) (𝟙 h_S)` (trivial compactifications),
+  with `ρ` invertible at `0 ∈ D^+_qc`;
 * `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `lemma_2_23_times_affine` holds.
@@ -245,6 +248,30 @@ theorem upperTimesBaseChange_etale_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})
   exact ⟨sq, hf.isQcqsHom, hN, hv, hp, hét, hqa, hE,
     isIso_upperTimesBaseChange_app_of_isEtale hZ sq hf.isQcqsHom hp hN hN hN hét hqa hv _ hE⟩
 
+/-- **Non-vacuity of Lemma 2.21, case (4)** (`lem:neeman186`), unconditionally: over an affine,
+locally Noetherian base `S`, `f = g = 𝟙_{h_S}` with the trivial compactifications is a datum for
+`ρ`, `h_S` is Noetherian, and `ρ` is invertible at `0 ∈ D^+_qc`. -/
+theorem lemma_2_21_dplus_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
+      DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+        IsIso ((rho D hN hN).app (zeroQc _)) := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  have hp : IsProperHom (𝟙 (baseSpace B S hS)) :=
+    isProperHom_id B S hS (tag06LT B S hS) (isQuasiCompactOfIsIso B S hS)
+      (universallyClosedOfIsIso B S hS) _
+  let c := Compactification.ofProper (𝟙 (baseSpace B S hS)) hp
+  have hp' : IsProper B S hS (c.p ≫ c.j).hom := by
+    change IsProper B S hS (𝟙 (baseSpace B S hS) ≫ 𝟙 (baseSpace B S hS)).hom
+    rw [Category.id_comp]
+    exact hp
+  let D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) :=
+    ⟨c, c, Compactification.ofProper _ hp'⟩
+  have hE : DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
+    ⟨DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _), (zeroQc _).property⟩
+  exact ⟨D, hN, hE, lemma_2_21_dplus D hN hN _ hE⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
@@ -254,3 +281,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
