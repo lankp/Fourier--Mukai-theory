@@ -199,3 +199,6 @@ time of writing (27 November 2026, 04:30 UTC): waves 1–7 are merged and archiv
 `SpacesVerified` build and the discharge of every tagged input of waves 7–8); its local
 tasks `lp26-section5` and `lp26-lemma-5-9` are merged; `lp26-recollement` and
 `lp26-corollary-1-2` follow.  The container restarts often: CLAUDE.md, "Robust long work".
+  `f^!` is needed on all of `D_qc` (maintainer, 29 November 2026): follow only what is needed from
+  Neeman, *An improvement on the base-change theorem and the functor f^!* (arXiv:1406.7599), on the
+  small étale site of algebraic spaces (the same proofs work; nothing about the lisse-étale site).

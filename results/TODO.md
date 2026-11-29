@@ -53,7 +53,7 @@ list (LP26 first, then GL26).  Status codes as in `COVERAGE.md`.
 | Question 1.1 | `question:main` | – |  |
 | Cor 1.4 | `cor:preservation` | — |  |
 | Lem 2.13 | `lem:spacey_Lipman_Hashimoto` | — |  |
-| Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces. Needs independence of the compactification (Neeman 2023, Construction 9.4), which needs open locality of `p^×` for proper `p` bet |
+| Lem 2.21 | `lem:neeman186` | — | Not yet over algebraic spaces (wave14/gl26-shriek-locality). Needs `f^!` on all of `D_qc`, independent of the compactification: Neeman's improvement of base cha |
 | Lem 3.6 | `lem:61` | — | Not yet: it is Prop 3.12 (6)⇒(1). wave12/verified found no route in the tree or AxiomMath: each needs two of internal-Hom base change along `Ri_*` (or étale-loc |
 | Lem 3.9 | `lem:pullback_is_perfect_iff_closed_pt` | — | Not yet (wave 12 found no route inside AxiomMath: the paper's route needs derived fibres at non-closed points of a localization; Betti semicontinuity (0D1Y) nee |
 | Prop 5.6 | `prop:preservation_of_perfect` | — | a lemma in the arXiv version |
