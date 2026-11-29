@@ -25,7 +25,11 @@
 **Maintainer's answers** (28 November 2026): GL26 Theorem 1.7 has only one known proof (the
 manuscript's); independence of the Nagata compactification follows Neeman's argument (Neeman
 2023, Construction 9.4 and its proof); derivations can be asked of the maintainer: a worker that
-needs one reports the question, and the orchestrator passes it on.
+needs one reports the question, and the orchestrator passes it on.  `f^!` is needed on all of `D_qc` (29 November 2026): follow only what is
+needed from Neeman, *An improvement on the base-change theorem and the functor f^!*
+(arXiv:1406.7599), on the small étale site of algebraic spaces (the same proofs work; nothing about
+the lisse-étale site).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
+algebraic spaces only, and proved here; docstrings may say the argument follows Neeman.
 
 **Pre-approved session tools** (maintainer, 28 November 2026): `.claude/settings.json` allows
 `send_message`, `archive_session`, `update_trigger` and `create_session` of the
@@ -73,7 +77,7 @@ to you.
    heavily used), do not launch; schedule the launch (`send_later`) for just
    after the next reset.**  Run at most **four** working sessions at a time, the persistent verifier included (maintainer, 29 November 2026: back to the earlier size after seven workers reached the five-hour limit at 00:43 UTC on 29 November).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most four sessions
    working; a new task goes first to a finished (warm) worker, and a new session is started
-   only when no warm worker fits; Opus for every task (Fable only if the maintainer asks); on
+   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs when the weekly limit is near its end and would otherwise go unused (maintainer, 29 November 2026); on
    `allowed_warning` start no new task and ask the running ones to finish their current piece, commit
    and wait, then resume them after the reset; launch a new task only when status is `allowed` and a
    slot of the four is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
@@ -199,3 +203,6 @@ time of writing (27 November 2026, 04:30 UTC): waves 1–7 are merged and archiv
 `SpacesVerified` build and the discharge of every tagged input of waves 7–8); its local
 tasks `lp26-section5` and `lp26-lemma-5-9` are merged; `lp26-recollement` and
 `lp26-corollary-1-2` follow.  The container restarts often: CLAUDE.md, "Robust long work".
+
+**Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
+maintainer will split LP26 and GL26 into separate repositories once both are finished.

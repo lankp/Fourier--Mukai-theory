@@ -292,6 +292,19 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.thm_4_8_unconditional
 #check @RelativeFM.SpacesVerified.thm_4_8_of_isAbsolutelySeparated_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_section_4_unconditional
+#check @RelativeFM.SpacesVerified.Duality.tag0E55
+#check @RelativeFM.SpacesVerified.Duality.chi
+#check @RelativeFM.SpacesVerified.Duality.chi_naturality
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_24_chi
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_24_chi_noeth
+#check @RelativeFM.SpacesVerified.Duality.sigma
+#check @RelativeFM.SpacesVerified.Duality.sigma_naturality
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_24_sigma
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_24_perfect
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_times_affine
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -570,3 +583,16 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.thm_4_8_unconditional
 #print axioms RelativeFM.SpacesVerified.thm_4_8_of_isAbsolutelySeparated_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_section_4_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.tag0E55
+#print axioms RelativeFM.SpacesVerified.Duality.chi
+#print axioms RelativeFM.SpacesVerified.Duality.chi_naturality
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_chi
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_chi_noeth
+#print axioms RelativeFM.SpacesVerified.Duality.sigma
+#print axioms RelativeFM.SpacesVerified.Duality.sigma_naturality
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_sigma
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_perfect
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_times_affine
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity

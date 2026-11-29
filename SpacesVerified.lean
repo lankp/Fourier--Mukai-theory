@@ -9,6 +9,10 @@ import SpacesVerified.Dbcoh
 import SpacesVerified.Detecting
 import SpacesVerified.Discharge
 import SpacesVerified.Duality
+import SpacesVerified.Duality.BaseChange
+import SpacesVerified.Duality.Chi
+import SpacesVerified.Duality.NonVacuity
+import SpacesVerified.Duality.Sigma
 import SpacesVerified.InternalHom
 import SpacesVerified.InternalHomCoherence
 import SpacesVerified.Kernels
@@ -37,7 +41,12 @@ Discharges every tagged AxiomMath input of the `Spaces` library by the AxiomMath
 theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.lean`,
 `Supported.lean`, `BaseChange.lean`, `LP26Inputs.lean`, `Detecting.lean`, `Conservative.lean`,
 `Duality.lean`, `InternalHom.lean`, `QuasiPerfect.lean`, `BoxGeneration.lean`, `Perfectness.lean`, `PerfectLocality.lean`,
-`RelPerfect.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`, `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`, `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`, `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`), so that the results over algebraic
+`RelPerfect.lean`; consequences in `PullbackHom.lean`, `LP26.lean`, `StandardWA.lean`,
+`LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`,
+`InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`,
+`QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`; GL26 Lemmas
+2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
+results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".
 -/

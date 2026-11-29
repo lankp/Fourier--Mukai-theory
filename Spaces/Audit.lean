@@ -20,6 +20,7 @@ import Spaces.RelPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
+import Spaces.Mates.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -28,6 +29,8 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.NonVacuity
+import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -413,6 +416,25 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Conservative.isQuasiAffineHom_of_isIso
 #print axioms RelativeFM.Spaces.Conservative.nonVacuity_lemma_2_18
 #print axioms RelativeFM.Spaces.Conservative.nonVacuity_lemma_3_2
+-- GL26 Lemmas 2.8, 2.9 (independence of the representative), 2.19 (wave 13, `Spaces/Points/`)
+#print axioms RelativeFM.Spaces.Points.pts_fieldSpace_eq
+#print axioms RelativeFM.Spaces.Points.hom_ofHom
+#print axioms RelativeFM.Spaces.Points.range_ptsMap
+#print axioms RelativeFM.Spaces.Points.ptsMap_fieldSpace_surjective
+#print axioms RelativeFM.Spaces.Points.lemma_2_8_of_mem_range
+#print axioms RelativeFM.Spaces.Points.lemma_2_8
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_diagonal_overIntegers
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine
+#print axioms RelativeFM.Spaces.Points.lemma_2_19
+#print axioms RelativeFM.Spaces.Points.hom_eq_siteMap_comp
+#print axioms RelativeFM.Spaces.Points.isFlatHom_siteMap
+#print axioms RelativeFM.Spaces.Points.isSurjective_siteMap
+#print axioms RelativeFM.Spaces.Points.isZero_pull_iff_of_dominates
+#print axioms RelativeFM.Spaces.Points.lemma_2_9_independent
+#print axioms RelativeFM.Spaces.Points.derivedFibreSupport_eq
+#print axioms RelativeFM.Spaces.Points.lemma_2_8_nonVacuity
+#print axioms RelativeFM.Spaces.Points.lemma_2_19_nonVacuity
+#print axioms RelativeFM.Spaces.Points.lemma_2_9_nonVacuity
 -- GL26 §2.4, duality for spaces (wave 10, `Spaces/Duality/`)
 #print axioms RelativeFM.Spaces.Duality.Tag0E55Input
 #print axioms RelativeFM.Spaces.Duality.Tag04NXInput
@@ -675,11 +697,7 @@ open RelativeFM.Spaces
 -- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
 #print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
 #print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
-#print axioms RelativeFM.Spaces.Dbcoh.Tag08GKInput
-#print axioms RelativeFM.Spaces.Dbcoh.ProperSupportOfIsProperInput
-#print axioms RelativeFM.Spaces.Dbcoh.CoherentFiniteTypeInput
 #print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
-#print axioms RelativeFM.Spaces.Dbcoh.PerfectTensorPseudoCoherentInput
 #print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_fst
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_snd
@@ -703,6 +721,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isZero_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_13
 #print axioms RelativeFM.Spaces.Dbcoh.Lemma61Statement
+#print axioms RelativeFM.Spaces.Dbcoh.forall_shift_hom_eq_zero_iff
+#print axioms RelativeFM.Spaces.Dbcoh.lemma61Statement_of_lemma_6_1
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomUnitIsoDual
 #print axioms RelativeFM.Spaces.Dbcoh.dualPullIso
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomPullIso
@@ -734,3 +754,50 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
+-- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_uniform
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorKernel
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorKernelZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isStableUnderRetracts_pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_mp
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_nonVacuity
+-- GL26 Lemma 2.13 and Lemmas 7.19, 7.20, 7.21 over algebraic spaces (wave 13, `Spaces/Mates/`)
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_vert_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_21_beta
+#print axioms RelativeFM.BaseChangeMates.lemma_7_21_beta_const
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.restrict
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_app_hom
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.isIso_theta_iff
+#print axioms RelativeFM.Spaces.Mates.Tag08IRInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentOfFlatInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentSymmInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentCompRightInput
+#print axioms RelativeFM.Spaces.Mates.isQcqsHom
+#print axioms RelativeFM.Spaces.Mates.dqc
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_pullComp_app
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_conj_comp
+#print axioms RelativeFM.Spaces.Mates.upperTimesAdj
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_app_of_torIndep
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_app_of_isFlat
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_of_forall_app
+#print axioms RelativeFM.Spaces.Mates.lemma_7_19
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_of_isFlat
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_one_iff_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_one
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_one
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21
+#print axioms RelativeFM.Spaces.Mates.nonempty_sp
+#print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_id
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_id
