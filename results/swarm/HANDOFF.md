@@ -12,7 +12,8 @@ Last updated: 28 November 2026, 21:45 UTC (local SpacesVerified build stopped by
 
 | what | where | how to redo it |
 |---|---|---|
-| hourly scheduled task "FM swarm: hourly wave check" | `trig_018gGiqMfFuTFks4J8LCQvp2`, fires into the orchestrator session | its prompt is the orchestration loop of `ORCHESTRATOR.md`; a successor creates its own (`create_trigger`) and deletes this one |
+| two-hourly scheduled task "FM swarm: two-hourly wave check" | `trig_018gGiqMfFuTFks4J8LCQvp2`, fires into the orchestrator session | its prompt is the orchestration loop of `ORCHESTRATOR.md`; a successor creates its own (`create_trigger`) and deletes this one |
+| one-shot "Resume swarm after usage reset" | `trig_015VQrCS7i3VSuaYce3yxjZg`, 01:13 UTC 29 Nov, into the orchestrator session | resumes the verifier on wave 13 inputs and prepares wave 14; disables itself after firing |
 | `wave9/verified`, `wave10/verified`, wave 11 workers | sessions in `results/SWARM.md`, tags `fm-wave9`, `fm-wave10`, `fm-wave11` | cloud workers push their branches |
 
 ## Outside the repository, in the orchestrator's container
