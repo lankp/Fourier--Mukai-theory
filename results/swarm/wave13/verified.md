@@ -53,3 +53,11 @@ it on your build (additions only) with your next push.
 `lemma_5_4_unconditional`; of `Dbcoh.proposition_6_8_mpr` with `lemma_5_4_unconditional` (its
 remaining premise is Theorem 1.3).  No new tagged input (wave 14 removed four duplicates from
 `Spaces/Dbcoh/Inputs.lean`: check `SpacesVerified/Dbcoh.lean` still builds after merging).
+
+### Item 6 (appended 29 Nov, after wave13/gl26-mates-geometry)
+
+Discharge `Spaces/Mates/Inputs.lean`: `Tag08IRInput` (`isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent`),
+`TorIndependentOfFlatInput` (`torIndependent_of_isFlat_left`), `TorIndependentSymmInput`
+(`TorIndependent.symm`), `TorIndependentCompRightInput` (`torIndependent_comp_right_of_isPullback`);
+`SpacesVerified` forms of `Mates.lemma_7_19`, `lemma_7_20_*`, `lemma_7_21*`.  If time: Lemma 7.20
+(1)⇒(3) (the converse of 08IR, via `TorIndependenceSchemeConverse`, outside the `Spaces` closure).
