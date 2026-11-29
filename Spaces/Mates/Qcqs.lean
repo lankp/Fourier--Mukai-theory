@@ -52,14 +52,11 @@ As in the Stacks Project (0D6E) and in AxiomMath (`smallEtaleDerivedPushforwardC
 the content is that the conjugate composition law is coherent (`PullPseudofunctor.push_assoc`,
 …, `Spaces/BaseChange/OfPull.lean`).
 
-## What is not rendered (open; recorded in the task report)
+## What is not rendered here
 
-* **`Δ`.**  That `D_qc(X)` is a triangulated subcategory of `D(𝒪_X)` is Stacks 06UQ
-  (`Spaces.Tag06UQInput`, `Dqc_isTriangulated`).  On `D(𝒪)`, `Lf^*` and `Rf_*` are triangulated
-  and the adjunction commutes with shifts (`delta_pull`, `delta_push`, `delta_adj` below:
-  AxiomMath instances).  That `d_{f,g}` and `c_{f,g}` are morphisms of `Δ`-functors (part of
-  "`Δ`-pseudofunctor") is not proved here: AxiomMath does not show that its canonical 0D6D
-  isomorphism commutes with the shifts.
+* **`Δ`** is proved in `Spaces/Mates/Delta.lean` (on `D(𝒪)`: `d_{f,g}`, `c_{f,g}` and the unit
+  isomorphisms commute with the shifts; with `delta_pull`, `delta_push`, `delta_adj` below) and
+  `Spaces/Mates/DeltaQc.lean` (on `D_qc`, with Stacks 06UQ), not in this file.
 * **Monoidal.**  AxiomMath has the bifunctor `⊗^L` on `D(𝒪_X)` (Stacks 06YU), with
   `Lf^*(E ⊗^L F) ≅ Lf^*E ⊗^L Lf^*F` (Stacks 07A4, `BaseChange.pullTensor`) and `D_qc` closed
   under `⊗^L` (Stacks 08F5), but no symmetric monoidal category structure on `D(𝒪_X)`
@@ -147,9 +144,9 @@ category `Sp` of quasi-compact quasi-separated algebraic spaces, `X ↦ D_qc(X)`
 abstract setting of GL26 §7.2.
 
 This renders the pseudofunctor and adjunction part of Lipman (3.6.10); the table in the module
-docstring gives the correspondence field by field.  **Not rendered**: the `Δ`-functoriality of
-`d_{f,g}`, `c_{f,g}`, and the whole monoidal structure (AxiomMath has no symmetric monoidal
-category structure on `D(𝒪_X)`); see the module docstring.  Inputs: Stacks 08F4, 08FA (1). -/
+docstring gives the correspondence field by field.  The `Δ` part is in `Spaces/Mates/DeltaQc.lean`.
+**Not rendered**: the monoidal structure (AxiomMath has no symmetric monoidal category structure
+on `D(𝒪_X)`); see the module docstring.  Inputs: Stacks 08F4, 08FA (1). -/
 abbrev lemma_2_13 : PullPushData (Sp B S hS hZ) := (dqc hZ h08F4 h08FA).toPullPushData
 
 section Fields

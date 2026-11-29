@@ -22,6 +22,7 @@ import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
 import Spaces.Mates.Delta
+import Spaces.Mates.DeltaQc
 import Spaces.Mates.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
@@ -840,3 +841,23 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.delta_pullId
 #print axioms RelativeFM.Spaces.Mates.delta_pushComp
 #print axioms RelativeFM.Spaces.Mates.delta_pushId
+-- GL26 Lemma 2.13, `Δ`, on `D_qc` (wave 14, `Spaces/Mates/ShiftRestrict.lean`,
+-- `Spaces/Mates/DeltaQc.lean`)
+#print axioms RelativeFM.Spaces.Mates.commShift_res_to_comp
+#print axioms RelativeFM.Spaces.Mates.commShift_res_to_id
+#print axioms RelativeFM.Spaces.Mates.commShift_res_unit
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pullComp
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pullId
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.adj
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pushComp
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pushId
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pull_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.push_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pull
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_push
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_adj
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pullComp
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pullId
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pushComp
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pushId
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_fields
