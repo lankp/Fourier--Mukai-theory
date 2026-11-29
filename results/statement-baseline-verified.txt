@@ -2290,6 +2290,162 @@ RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity : ∀ (B : AlgebraicGeom
           CategoryTheory.IsIso
             ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg hYqc hYqs hv).app
               (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS)))
+RelativeFM.SpacesVerified.tag08IR : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Mates.Tag08IRInput B S hS
+RelativeFM.SpacesVerified.torIndependentOfFlat : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Mates.TorIndependentOfFlatInput B S hS
+RelativeFM.SpacesVerified.torIndependentSymm : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Mates.TorIndependentSymmInput B S hS
+RelativeFM.SpacesVerified.torIndependentCompRight : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Mates.TorIndependentCompRightInput B S hS
+@RelativeFM.SpacesVerified.lemma_7_20_three_imp_one_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom),
+  RelativeFM.Spaces.Mates.TorIndep p.hom q.hom →
+    CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)
+@RelativeFM.SpacesVerified.lemma_7_19_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom),
+  AlgebraicGeometry.Space.IsEtale B S hS q.hom.hom →
+    CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)
+@RelativeFM.SpacesVerified.isIso_theta_of_isFlat_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom),
+  AlgebraicGeometry.Space.IsFlat B S hS q.hom.hom →
+    CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)
+@RelativeFM.SpacesVerified.lemma_7_20_one_iff_two_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.CommSq p' q' q p),
+  CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta sq) ↔
+    CategoryTheory.IsIso
+      ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).xi sq (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ p)
+        (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ p'))
+@RelativeFM.SpacesVerified.lemma_7_20_three_imp_two_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom),
+  RelativeFM.Spaces.Mates.TorIndep p.hom q.hom →
+    CategoryTheory.IsIso
+      ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).xi ⋯ (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ p)
+        (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ p'))
+@RelativeFM.SpacesVerified.lemma_7_21_one_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X'' X' X Y'' Y' Y : RelativeFM.Spaces.Mates.Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'} {h : Y' ⟶ Y}
+  {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y},
+  CategoryTheory.IsPullback g'.hom f''.hom f'.hom h'.hom →
+    CategoryTheory.IsPullback g.hom f'.hom f.hom h.hom →
+      RelativeFM.Spaces.Mates.TorIndep f'.hom h'.hom →
+        RelativeFM.Spaces.Mates.TorIndep f.hom h.hom →
+          CategoryTheory.IsPullback (CategoryTheory.CategoryStruct.comp g' g).hom f''.hom f.hom
+              (CategoryTheory.CategoryStruct.comp h' h).hom ∧
+            RelativeFM.Spaces.Mates.TorIndep f.hom (CategoryTheory.CategoryStruct.comp h' h).hom
+@RelativeFM.SpacesVerified.lemma_7_21_two_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X'' X' X Y'' Y' Y : RelativeFM.Spaces.Mates.Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'} {h : Y' ⟶ Y}
+  {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y} (sl : CategoryTheory.CommSq f'' g' h' f')
+  (sr : CategoryTheory.CommSq f' g h f)
+  [inst : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta sl)]
+  [inst_1 : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta sr)]
+  [inst_2 : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)],
+  (RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).beta ⋯ (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f)
+      (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f'') =
+    CategoryTheory.CategoryStruct.comp
+      ((RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f).whiskerLeft
+        ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pullComp g' g).hom)
+      (CategoryTheory.CategoryStruct.comp
+        ((RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f).associator ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g)
+            ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g')).inv
+        (CategoryTheory.CategoryStruct.comp
+          (CategoryTheory.Functor.whiskerRight
+            ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).beta sr (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f)
+              (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f'))
+            ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g'))
+          (CategoryTheory.CategoryStruct.comp
+            (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h).associator (RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f')
+                ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g')).hom
+            (CategoryTheory.CategoryStruct.comp
+              (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h).whiskerLeft
+                ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).beta sl (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f')
+                  (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f'')))
+              (CategoryTheory.CategoryStruct.comp
+                (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h).associator
+                    ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h')
+                    (RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f'')).inv
+                (CategoryTheory.Functor.whiskerRight ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pullComp h' h).inv
+                  (RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f'')))))))
+@RelativeFM.SpacesVerified.lemma_7_21_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X'' X' X Y'' Y' Y : RelativeFM.Spaces.Mates.Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'} {h : Y' ⟶ Y}
+  {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y} (sl : CategoryTheory.IsPullback g'.hom f''.hom f'.hom h'.hom)
+  (sr : CategoryTheory.IsPullback g.hom f'.hom f.hom h.hom),
+  RelativeFM.Spaces.Mates.TorIndep f'.hom h'.hom →
+    RelativeFM.Spaces.Mates.TorIndep f.hom h.hom →
+      (CategoryTheory.IsPullback (CategoryTheory.CategoryStruct.comp g' g).hom f''.hom f.hom
+            (CategoryTheory.CategoryStruct.comp h' h).hom ∧
+          RelativeFM.Spaces.Mates.TorIndep f.hom (CategoryTheory.CategoryStruct.comp h' h).hom) ∧
+        ∃ (x : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)) (x_1 :
+          CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)) (x_2 :
+          CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)),
+          (RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).beta ⋯ (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f)
+              (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f'') =
+            CategoryTheory.CategoryStruct.comp
+              ((RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f).whiskerLeft
+                ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pullComp g' g).hom)
+              (CategoryTheory.CategoryStruct.comp
+                ((RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f).associator
+                    ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g)
+                    ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g')).inv
+                (CategoryTheory.CategoryStruct.comp
+                  (CategoryTheory.Functor.whiskerRight
+                    ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).beta ⋯ (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f)
+                      (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f'))
+                    ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g'))
+                  (CategoryTheory.CategoryStruct.comp
+                    (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h).associator
+                        (RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f')
+                        ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull g')).hom
+                    (CategoryTheory.CategoryStruct.comp
+                      (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h).whiskerLeft
+                        ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).beta ⋯
+                          (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f')
+                          (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ f'')))
+                      (CategoryTheory.CategoryStruct.comp
+                        (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h).associator
+                            ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pull h')
+                            (RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f'')).inv
+                        (CategoryTheory.Functor.whiskerRight
+                          ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).pullComp h' h).inv
+                          (RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f'')))))))
+@RelativeFM.SpacesVerified.nonempty_sp_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  Nonempty (RelativeFM.Spaces.Mates.Sp B S hS hZ)
+@RelativeFM.SpacesVerified.lemma_7_19_id_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ), CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)
+@RelativeFM.SpacesVerified.lemma_7_20_id_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
+  RelativeFM.Spaces.Mates.TorIndep (CategoryTheory.CategoryStruct.id X).hom (CategoryTheory.CategoryStruct.id X).hom ∧
+    CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯) ∧
+      CategoryTheory.IsIso
+        ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).xi ⋯
+          (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ (CategoryTheory.CategoryStruct.id X))
+          (RelativeFM.Spaces.Mates.upperTimesAdj ⋯ ⋯ ⋯ (CategoryTheory.CategoryStruct.id X)))
+@RelativeFM.SpacesVerified.lemma_7_21_id_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
+  CategoryTheory.IsPullback
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id X) (CategoryTheory.CategoryStruct.id X)).hom
+      (CategoryTheory.CategoryStruct.id X).hom (CategoryTheory.CategoryStruct.id X).hom
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id X)
+          (CategoryTheory.CategoryStruct.id X)).hom ∧
+    RelativeFM.Spaces.Mates.TorIndep (CategoryTheory.CategoryStruct.id X).hom
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id X) (CategoryTheory.CategoryStruct.id X)).hom
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2741,3 +2897,27 @@ RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity : ∀ (B : AlgebraicGeom
 'RelativeFM.SpacesVerified.Duality.lemma_2_23_times_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.tag08IR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.torIndependentOfFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.torIndependentSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.torIndependentCompRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_20_three_imp_one_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_19_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isIso_theta_of_isFlat_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_20_one_iff_two_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_20_three_imp_two_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_21_one_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_21_two_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_21_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.nonempty_sp_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_19_id_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_20_id_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_7_21_id_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
