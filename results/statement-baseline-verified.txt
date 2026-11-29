@@ -2494,6 +2494,95 @@ RelativeFM.SpacesVerified.torIndependentCompRight : ∀ (B : AlgebraicGeometry.B
           (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.Supported.representedSpace T₀)) ∧
         (∃ Q, Nonempty ((RelativeFM.Spaces.Dqc (RelativeFM.Spaces.Supported.representedSpace T₀)).ι ⊣ Q)) ∧
           RelativeFM.Spaces.Dqc (RelativeFM.Spaces.Supported.representedSpace T₀) 0
+@RelativeFM.SpacesVerified.PointsSupport.mem_supportOfSheaf_iff_mem_support_sections : ∀
+  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
+  (X : AlgebraicGeometry.AlgebraicSpaces B S hS) (U : AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+  (hU : AlgebraicGeometry.Space.IsAffineChart B S hS X.obj U) (M : AlgebraicGeometry.Space.Modules B S hS X.obj ⋯),
+  SheafOfModules.IsQuasicoherentOnSite M →
+    ∀ (z : ↥(AlgebraicGeometry.Space.chartScheme U)),
+      AlgebraicGeometry.Space.pointsMap B S hS
+            (CategoryTheory.yoneda.obj ((AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom
+            ((AlgebraicGeometry.Space.pointsEquivScheme B S hS
+                  ((AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).symm
+              z) ∈
+          AlgebraicGeometry.Space.supportOfSheaf B S hS X.obj
+            ((SheafOfModules.toSheaf
+                  (Stacks.SheafOfModules.Tensor.ringSheaf
+                    (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj ⋯).O)).obj
+              M) ↔
+        (AlgebraicGeometry.Space.chartScheme U).isoSpec.hom z ∈
+          Module.support ↑((AlgebraicGeometry.Space.chartScheme U).presheaf.obj (Opposite.op ⊤))
+            ↑(M.val.obj (Opposite.op U))
+@RelativeFM.SpacesVerified.PointsSupport.sectionsHomologyIso : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      (X : AlgebraicGeometry.AlgebraicSpaces B S hS) →
+        (U : AlgebraicGeometry.Space.SmallEtale B S hS X.obj) →
+          (hU : AlgebraicGeometry.Space.IsAffineChart B S hS X.obj U) →
+            (E : AlgebraicGeometry.Space.spaceDerivedCategory B S hS X) →
+              AlgebraicGeometry.Space.spaceQuasicoherentProp B S hS X E →
+                (i : ℤ) →
+                  (DerivedCategory.homologyFunctor
+                          (ModuleCat
+                            ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+                                      ((AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).presheaf.obj
+                                (Opposite.op ⊤)))
+                          i).obj
+                      ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS
+                            ((AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).obj
+                        ((AlgebraicGeometry.Space.etaleModulePullback B S hS
+                                (AlgebraicGeometry.Space.representedChartToSpace X U) ⋯).mapDerivedCategory.obj
+                          E)) ≅
+                    ((AlgebraicGeometry.Space.spaceDerivedHomology B S hS X i).obj E).val.obj (Opposite.op U)
+@RelativeFM.SpacesVerified.PointsSupport.isZero_pull_chartRepresentative_iff : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (U : AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+  [inst : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Space.chartScheme U)]
+  (z : ↥(AlgebraicGeometry.Space.chartScheme U)) (E : RelativeFM.Spaces.D B S hS X),
+  RelativeFM.Spaces.Dqc X E →
+    (CategoryTheory.Limits.IsZero
+        ((RelativeFM.Spaces.pull (RelativeFM.SpacesVerified.PointsSupport.chartRepresentative U z).hom).obj E) ↔
+      CategoryTheory.Limits.IsZero
+        ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars
+                (algebraMap (↑((AlgebraicGeometry.Space.chartScheme U).presheaf.obj (Opposite.op ⊤)))
+                  (RelativeFM.SpacesVerified.PointsSupport.chartResidueField U z))).functor.obj
+          (RelativeFM.SpacesVerified.PointsSupport.chartSections U E)))
+@RelativeFM.SpacesVerified.PointsSupport.fgHomology_chartSections : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (U : AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+  [inst : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Space.chartScheme U)] (E : RelativeFM.Spaces.D B S hS X),
+  RelativeFM.Spaces.Dqc X E →
+    (∀ (j : ℤ),
+        RelativeFM.Spaces.coh X
+          ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯) j).obj E)) →
+      RelativeFM.Spaces.Points.DerivedNakayama.FGHomology (RelativeFM.SpacesVerified.PointsSupport.chartSections U E)
+@RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}, RelativeFM.Spaces.Points.lemma_2_9Statement B S hS
+@RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (E : RelativeFM.Spaces.D B S hS X),
+  RelativeFM.Spaces.Dqc X E →
+    ∀ {x y : RelativeFM.Spaces.Statements.Representative X},
+      x.point = y.point →
+        (CategoryTheory.Limits.IsZero ((RelativeFM.Spaces.pull x.hom).obj E) ↔
+          CategoryTheory.Limits.IsZero ((RelativeFM.Spaces.pull y.hom).obj E))
+@RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (E : RelativeFM.Spaces.D B S hS X),
+  RelativeFM.Spaces.Dqc X E →
+    RelativeFM.Spaces.Points.derivedFibreSupport X E =
+      {p |
+        ∀ (x : RelativeFM.Spaces.Statements.Representative X),
+          x.Represents p → ¬CategoryTheory.Limits.IsZero ((RelativeFM.Spaces.pull x.hom).obj E)}
+@RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  (X : AlgebraicGeometry.AlgebraicSpaces B S hS),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    RelativeFM.Spaces.Dqc X (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X).obj ∧
+      ∀ (j : ℤ),
+        RelativeFM.Spaces.coh X
+          ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules B S hS X.obj ⋯) j).obj
+            (RelativeFM.Spaces.QuasiPerfect.structureSheafQc ⋯ X).obj)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2975,5 +3064,27 @@ RelativeFM.SpacesVerified.torIndependentCompRight : ∀ (B : AlgebraicGeometry.B
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.lemma_5_11_nonVacuity_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.mem_supportOfSheaf_iff_mem_support_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.sectionsHomologyIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.isZero_pull_chartRepresentative_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.fgHomology_chartSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

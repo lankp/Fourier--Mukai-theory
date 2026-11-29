@@ -325,6 +325,14 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_5_11_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_10_nonVacuity_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_11_nonVacuity_unconditional
+#check @RelativeFM.SpacesVerified.PointsSupport.mem_supportOfSheaf_iff_mem_support_sections
+#check @RelativeFM.SpacesVerified.PointsSupport.sectionsHomologyIso
+#check @RelativeFM.SpacesVerified.PointsSupport.isZero_pull_chartRepresentative_iff
+#check @RelativeFM.SpacesVerified.PointsSupport.fgHomology_chartSections
+#check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_unconditional
+#check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
+#check @RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
+#check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -636,3 +644,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_5_11_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_10_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_11_nonVacuity_unconditional
+#print axioms RelativeFM.SpacesVerified.PointsSupport.mem_supportOfSheaf_iff_mem_support_sections
+#print axioms RelativeFM.SpacesVerified.PointsSupport.sectionsHomologyIso
+#print axioms RelativeFM.SpacesVerified.PointsSupport.isZero_pull_chartRepresentative_iff
+#print axioms RelativeFM.SpacesVerified.PointsSupport.fgHomology_chartSections
+#print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_unconditional
+#print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
+#print axioms RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
+#print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity

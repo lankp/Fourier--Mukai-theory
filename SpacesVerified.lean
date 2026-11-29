@@ -26,6 +26,7 @@ import SpacesVerified.PerfectFibres
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Perfectness
 import SpacesVerified.PointHom
+import SpacesVerified.PointsSupport
 import SpacesVerified.Properness
 import SpacesVerified.PullbackHom
 import SpacesVerified.QuasiPerfect
@@ -47,7 +48,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`,
 `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`,
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
-`QuasiPerfectRest.lean`, `Mates.lean`; GL26 Lemmas
+`QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`; GL26 Lemmas
 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
