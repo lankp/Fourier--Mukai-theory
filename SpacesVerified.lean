@@ -10,9 +10,12 @@ import SpacesVerified.Duality
 import SpacesVerified.InternalHom
 import SpacesVerified.InternalHomCoherence
 import SpacesVerified.Kernels
+import SpacesVerified.Duality.Annihilator
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.Chi
+import SpacesVerified.Duality.Kill
 import SpacesVerified.Duality.NonVacuity
+import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.LocallySmall
 import SpacesVerified.LP26
