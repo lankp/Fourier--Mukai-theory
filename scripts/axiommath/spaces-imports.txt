@@ -135,3 +135,8 @@ StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineRepresentable
 StacksFrontier.AlgebraicGeometry.Morphisms.Affine.QuasiAffineStability
 StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
 StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation
+# GL26 Lemma 5.14 (wave14/gl26-section5-rest): an open immersion is étale, an étale morphism is
+# flat (`isEtale_of_isOpenImmersion`, `isFlat_of_isEtale`).  Already in the closure of the list
+# above (adds 0 modules).
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartBaseChange
+StacksFrontier.AlgebraicGeometry.Spaces.SmoothAtlas
