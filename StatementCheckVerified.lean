@@ -217,11 +217,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.proposition_6_2_mp_unconditional
 #check @RelativeFM.SpacesVerified.torIndependentOfIsFlatLeft
 #check @RelativeFM.SpacesVerified.properNoetherian
-#check @RelativeFM.SpacesVerified.dbcoh08GK
-#check @RelativeFM.SpacesVerified.properSupportOfIsProper
-#check @RelativeFM.SpacesVerified.dbcohCoherentFiniteType
 #check @RelativeFM.SpacesVerified.tensorIsLE
-#check @RelativeFM.SpacesVerified.dbcohPerfectTensorPseudoCoherent
 #check @RelativeFM.SpacesVerified.lemma_6_10_unconditional
 #check @RelativeFM.SpacesVerified.lemma_6_12_unconditional
 #check @RelativeFM.SpacesVerified.lemma_6_13_unconditional
@@ -508,11 +504,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.proposition_6_2_mp_unconditional
 #print axioms RelativeFM.SpacesVerified.torIndependentOfIsFlatLeft
 #print axioms RelativeFM.SpacesVerified.properNoetherian
-#print axioms RelativeFM.SpacesVerified.dbcoh08GK
-#print axioms RelativeFM.SpacesVerified.properSupportOfIsProper
-#print axioms RelativeFM.SpacesVerified.dbcohCoherentFiniteType
 #print axioms RelativeFM.SpacesVerified.tensorIsLE
-#print axioms RelativeFM.SpacesVerified.dbcohPerfectTensorPseudoCoherent
 #print axioms RelativeFM.SpacesVerified.lemma_6_10_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_12_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_13_unconditional
