@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-38 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+37 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -31,7 +31,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §2 Preliminaries | done, except parts of Lemmas 2.13, 2.21, 2.23, 2.24 (in progress) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
-| §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13, 5.14, Propositions 5.6, 5.12, 5.16, Theorem 5.18 (5.18 from AxiomMath inputs, discharged in `SpacesVerified` next).  Open: Lemma 5.15 |
+| §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 (5.18 from AxiomMath inputs, discharged in `SpacesVerified` next) |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
 | §8 Derived reflexivity | done: Definition 8.1; Lemma 8.3 except (2)⇒(1); Lemma 8.5 (waits only for Lemma 5.15).  Open: Lemma 8.3 (2)⇒(1) |
@@ -41,13 +41,16 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §12 Openness of loci | done: Proposition 12.8.  In progress: the rest |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2, 1.6, 1.7 open (stated over algebraic spaces) |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2, 1.6, 1.7 open (1.2 and 1.6 are stated over algebraic spaces) |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Where a Lean
 statement differs from the paper's (for example a hypothesis that turned out not to be needed),
 `COVERAGE.md` says how.
 
 ## Also formalized along the way
+
+The master list of results formalized from the literature beyond GL26.  Nothing is assumed
+except the dependencies: whatever a proof needs that they lack is proved in this repository.
 
 * **LP26**, Pat Lank and Bregje Pauwels, *Gluing weak approximability along recollements*:
   complete, over algebraic spaces (Theorem 1.1, §5, Corollary 1.2).  Snapshot: tag
