@@ -499,6 +499,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_8_3_twoImpOne
 #check @RelativeFM.SpacesVerified.lemma_8_3_full_unconditional
 #check @RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional
+#check @RelativeFM.SpacesVerified.exists_representative_isClosedImmersion
+#check @RelativeFM.SpacesVerified.closedPointFiniteType
+#check @RelativeFM.SpacesVerified.properPushforwardMinusCoh
+#check @RelativeFM.SpacesVerified.isPseudoCoherent_push_of_isProper_unconditional
+#check @RelativeFM.SpacesVerified.remark_2_7_dqc_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -984,3 +989,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_8_3_twoImpOne
 #print axioms RelativeFM.SpacesVerified.lemma_8_3_full_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_representative_isClosedImmersion
+#print axioms RelativeFM.SpacesVerified.closedPointFiniteType
+#print axioms RelativeFM.SpacesVerified.properPushforwardMinusCoh
+#print axioms RelativeFM.SpacesVerified.isPseudoCoherent_push_of_isProper_unconditional
+#print axioms RelativeFM.SpacesVerified.remark_2_7_dqc_unconditional
