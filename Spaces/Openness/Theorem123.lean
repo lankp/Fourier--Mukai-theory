@@ -32,7 +32,7 @@ Let `Φ_K ⊣ Φ_{K'}` be the adjunction of Proposition 9.3 on `D_qc`, `G_i` com
 1. *The cones lie in `D^b_coh`*, which is shown **before** Lemma 2.9 is used: `G_i` is perfect,
    hence in `D^b_coh(Y_i)`; `Φ_K(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` because `K` is relatively perfect over
    `Y₁` (Proposition 6.8, `Dbcoh.proposition_6_8_mp`); `Φ_{K'}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)` is
-   Corollary 9.4 (`h94`); and `D^b_coh` is closed under cones (`Elliptic.dbCoh_obj₃`).
+   Corollary 9.4 (`h94`); and `D^b_coh` is closed under cones (`Dbcoh.dbCoh_obj₃`).
 2. *At a representative `t : Spec k ⟶ S'`* (quasi-affine, Stacks 09TF; not flat in general), with
    the adjunction `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` (`DescentAscent.descentAdj'`, unit `η'`, counit
    `ε'`): `Lt_i^*G_i` is a compact generator of `D_qc(Y_i ×_{S'} Spec k)`
@@ -319,8 +319,8 @@ theorem theorem_12_3_of : theorem_12_3Statement (B := B) (S := S) (hS := hS) := 
     ((h09M8 hZ Y₂ hY₂.1 hY₂.2.1 G₂).1 hG₂.1)
   obtain ⟨C₁, g₁, k₁, hT₁⟩ := distinguished_cocone_triangle (adj.unit.app G₁').hom
   obtain ⟨C₂, g₂, k₂, hT₂⟩ := distinguished_cocone_triangle (adj.counit.app G₂').hom
-  have hC₁ : DbCoh Y₁ C₁ := Elliptic.dbCoh_obj₃ h06 hT₁ hG₁db (hR _ (hDb _ hG₁db))
-  have hC₂ : DbCoh Y₂ C₂ := Elliptic.dbCoh_obj₃ h06 hT₂ (hDb _ (hR _ hG₂db)) hG₂db
+  have hC₁ : DbCoh Y₁ C₁ := Dbcoh.dbCoh_obj₃ h06 hT₁ hG₁db (hR _ (hDb _ hG₁db))
+  have hC₂ : DbCoh Y₂ C₂ := Dbcoh.dbCoh_obj₃ h06 hT₂ (hDb _ (hR _ hG₂db)) hG₂db
   -- the fibres, through `Lt_i^*` of the two triangles
   have key := fun x : Representative S' =>
     fibre_iff_isIso_pull_unit h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT

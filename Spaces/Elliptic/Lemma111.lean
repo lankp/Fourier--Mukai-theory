@@ -4,6 +4,7 @@ import Spaces.Kernels.Diagonal
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.QuasiAffine
 import Spaces.Perfectness.Affine
+import Spaces.Dbcoh.Triangulated
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineHomTfae
 import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ClosedImmersions
 
@@ -63,47 +64,6 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-! ### `D^b_qc` is closed under cones -/
-
-/-- `1 + (b - 1) = b` (stated apart: arithmetic tactics are slow in the context below). -/
-theorem one_add_sub_one (b : ℤ) : 1 + (b - 1) = b := by
-  omega
-
-/-- In a distinguished triangle `T`, `T.obj₃ ∈ D^{≥ m}` if `T.obj₂` and `T.obj₁[1]` are. -/
-theorem isGE_obj₃ {Z : AlgebraicSpaces B S hS} {T : Triangle (D B S hS Z)}
-    (hT : T ∈ distTriang (D B S hS Z)) (m : ℤ)
-    (e₂ : DerivedCategory.TStructure.t.IsGE T.obj₂ m)
-    (e₁ : DerivedCategory.TStructure.t.IsGE (T.obj₁⟦(1 : ℤ)⟧) m) : T.obj₃.IsGE m :=
-  DerivedCategory.TStructure.t.isGE₂ T.rotate (rot_of_distTriang _ hT) m e₂ e₁
-
-/-- In a distinguished triangle `T`, `T.obj₃ ∈ D^{≤ m}` if `T.obj₂` and `T.obj₁[1]` are. -/
-theorem isLE_obj₃ {Z : AlgebraicSpaces B S hS} {T : Triangle (D B S hS Z)}
-    (hT : T ∈ distTriang (D B S hS Z)) (m : ℤ)
-    (e₂ : DerivedCategory.TStructure.t.IsLE T.obj₂ m)
-    (e₁ : DerivedCategory.TStructure.t.IsLE (T.obj₁⟦(1 : ℤ)⟧) m) : T.obj₃.IsLE m :=
-  DerivedCategory.TStructure.t.isLE₂ T.rotate (rot_of_distTriang _ hT) m e₂ e₁
-
-/-- **Two out of three for `D^b_qc`**: in a distinguished triangle of `D(𝒪_Z)`, if the first two
-terms lie in `D^b_qc` then so does the third.  From Stacks 06UQ (`D_qc` is triangulated) and the
-`t`-structure. -/
-theorem dbqc_obj₃ (h06UQ : Tag06UQInput B S hS) {Z : AlgebraicSpaces B S hS}
-    {T : Triangle (D B S hS Z)} (hT : T ∈ distTriang (D B S hS Z)) (h₁ : Dbqc Z T.obj₁)
-    (h₂ : Dbqc Z T.obj₂) : Dbqc Z T.obj₃ := by
-  have := Dqc_isTriangulated h06UQ Z
-  have : (Dqc Z).IsClosedUnderIsomorphisms := Supported.isClosedUnderIsomorphisms_qcohDerived Z
-  obtain ⟨⟨a₁, b₁, ha₁, hb₁⟩, hq₁⟩ := (Perfectness.dbqc_iff _).1 h₁
-  obtain ⟨⟨a₂, b₂, ha₂, hb₂⟩, hq₂⟩ := (Perfectness.dbqc_iff _).1 h₂
-  refine (Perfectness.dbqc_iff _).2 ⟨⟨min (a₁ - 1) a₂, max (b₁ - 1) b₂,
-    isGE_obj₃ hT _ ?_ ?_, isLE_obj₃ hT _ ?_ ?_⟩, (Dqc Z).ext_of_isTriangulatedClosed₃ _ hT hq₁ hq₂⟩
-  · exact DerivedCategory.TStructure.t.isGE_of_ge _ _ a₂ (min_le_right _ _)
-  · have : DerivedCategory.TStructure.t.IsGE (T.obj₁⟦(1 : ℤ)⟧) (a₁ - 1) :=
-      DerivedCategory.TStructure.t.isGE_shift T.obj₁ a₁ 1 (a₁ - 1) (one_add_sub_one a₁)
-    exact DerivedCategory.TStructure.t.isGE_of_ge _ _ (a₁ - 1) (min_le_left _ _)
-  · exact DerivedCategory.TStructure.t.isLE_of_le _ b₂ _ (le_max_right _ _)
-  · have : DerivedCategory.TStructure.t.IsLE (T.obj₁⟦(1 : ℤ)⟧) (b₁ - 1) :=
-      DerivedCategory.TStructure.t.isLE_shift T.obj₁ b₁ 1 (b₁ - 1) (one_add_sub_one b₁)
-    exact DerivedCategory.TStructure.t.isLE_of_le _ (b₁ - 1) _ (le_max_left _ _)
-
 /-! ### The diagonal is affine -/
 
 variable {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
@@ -150,7 +110,7 @@ theorem isRelativelyPerfect_diagCone (hf : IsProperHom f) (r : pullback f f ⟶ 
   have hK : Dbqc _ ((pull r).obj A) := dbqc_pull_of_isFlat h08F4 hex r hr hA
   have hT := ((smallEtaleDerivedTensorProduct B S hS (pullback f f)).exact_left
     ((pull r).obj A)).map_distinguished _ (structureConeTriangle_distinguished Δ)
-  refine dbqc_obj₃ h06UQ hT ?_ ?_
+  refine Dbcoh.dbqc_obj₃ h06UQ hT ?_ ?_
   · exact Perfectness.dbqc_of_iso ((tensorLeftUnitor _).app _).symm hK
   · have hpf : IsIso (projectionFormulaMap Δ (structureObj Y) ((pull r).obj A)) :=
       hIN Δ (isQuasiCompact_diagonal f hf) (isQuasiSeparated_diagonal f) _ (Dqc_structureObj Y)
