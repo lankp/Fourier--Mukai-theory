@@ -230,6 +230,7 @@ theorem transform_isCompactAb (hY₁ : IsNoetherianSpace hZ Y₁) (hY₂ : IsNoe
     (isProperHom_snd hf₁) hKpc h2) A.obj hA
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- instances on the triangulated subcategories `D_qc` of the fibre products
 include h08F3 h09M8 h312 h08F4 h08F5 hPq h08IKp hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
   hGE hGEt hLEt hpp h0E55 in
 /-- **Lemma 10.9, the "in particular" clause** (GL26's precise statement at the end of the proof of
@@ -280,6 +281,7 @@ theorem lemma_10_9_generator [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangula
       hG₁ hG₂c hG₂).out 1 4⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- instances on the triangulated subcategories `D_qc` of the fibre products
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
   hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
