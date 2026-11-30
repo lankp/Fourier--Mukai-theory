@@ -283,6 +283,20 @@ theorem perf_pull_push_tensorObj {Y X X' Y' : AlgebraicSpaces B S hS} {f : Y ⟶
   exact RingedSite.IsPerfect.of_iso _ h₁
     ((push f').mapIso (RelPerfect.pullTensorIso s' K P).symm ≪≫ (@asIso _ _ _ _ _ hbc).symm)
 
+include h08IK h08GK hps hft hpct h08F5 hPq hGEt hLEt in
+/-- For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces, `K ∈ D^b_coh(Y)` and
+`P ∈ Perf(Y)`, `Rf_*(K ⊗^L P) ∈ D^b_coh(X)`: `K ⊗^L P` is bounded (Proposition 3.12, (1) ⇒ (2))
+and pseudo-coherent, and `Rf_*` preserves `D^b_coh` (Stacks 08GK). -/
+theorem dbCoh_push_tensorObj {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
+    {K : D B S hS Y} (hK : DbCoh Y K) {P : D B S hS Y} (hP : Perf Y P) :
+    DbCoh X ((push f).obj (tensorObj K P)) := by
+  have hPf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hP
+  let bK : tensorObj P K ≅ tensorObj K P := ((tensorBraiding Y).app K).app P |>.symm
+  exact Properness.dbCoh_push_of_isProper h08IK h08GK hps hft hZ f hY hX hf
+    ⟨Perfectness.dbqc_of_iso bK (hPf.2 K hK.1),
+      isPseudoCoherent_of_iso bK (hpct (Z := Y) P K hP hK.2)⟩
+
 include h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt
   hF hpp h08H4 in
 /-- **Relative perfectness from the fibres over closed points** (GL26's proof of
@@ -315,12 +329,7 @@ theorem isRelativelyPerfect_of_closedFibres {Y X : AlgebraicSpaces B S hS} (f : 
     (h62 hZ f hX hY hf K (dminusCoh_of_isPseudoCoherent h08IK hZ hY hKq hK.2)).1.2 hq
   refine ⟨hKq, fun P hP => ?_⟩
   -- `M = Rf_*(K ⊗^L P) ∈ D^b_coh(X)`
-  have hPf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hP
-  let bK : tensorObj P K ≅ tensorObj K P := ((tensorBraiding Y).app K).app P |>.symm
-  have hM : DbCoh X ((push f).obj (tensorObj K P)) :=
-    Properness.dbCoh_push_of_isProper h08IK h08GK hps hft hZ f hY hX hf
-      ⟨Perfectness.dbqc_of_iso bK (hPf.2 K hK.1),
-        isPseudoCoherent_of_iso bK (hpct (Z := Y) P K hP hK.2)⟩
+  have hM := dbCoh_push_tensorObj h08IK h08GK hps hft hpct h08F5 hPq hGEt hLEt hZ f hX hY hf hK hP
   refine h312c hZ hX.1 hX.2.1 hM.1 hM.2 fun p hp => ?_
   obtain ⟨X', Y', s, s', f', y, g, sq, hX', hY', hy, hg, hrel⟩ := h p hp
   refine ⟨y, hy, ?_⟩

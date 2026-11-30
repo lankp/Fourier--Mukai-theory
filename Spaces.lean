@@ -71,6 +71,10 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Locus.CompactGenerator
+import Spaces.Locus.NonVacuity
+import Spaces.Locus.OpenSubspace
+import Spaces.Locus.Proposition128
 import Spaces.Mates.BaseChange
 import Spaces.Mates.BetaPasting
 import Spaces.Mates.BraidedPull

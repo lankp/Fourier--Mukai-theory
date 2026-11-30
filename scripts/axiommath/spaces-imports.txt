@@ -185,3 +185,4 @@ StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
 # needed to apply Lemma 5.10 at `P = 𝒪_X`.  19 modules beyond the list above, free of
 # MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect
+StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
