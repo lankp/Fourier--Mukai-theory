@@ -31,10 +31,12 @@ canonical morphism
 * `lemma_9_2_perfect`: **Lemma 9.2 for `E` perfect**, from Lemma 9.1 at `𝒪_S` and GL26
   Lemma 2.16 (1); `lemma_9_2_perfect_of`: the same with Lemma 9.1 replaced by the hypotheses of
   `lemma_9_1_of`.
+* `Lemma92Statement`: **Lemma 9.2 as GL26 states it** (the statement; see below).
 
 ## What is not proved
 
-Lemma 9.2 for `E ∈ D^b_coh` `f`-perfect and `g` quasi-affine.  By `isIso_relativeDualBaseChange_iff`
+Lemma 9.2 for `E ∈ D^b_coh` `f`-perfect and `g` quasi-affine (`Lemma92Statement`).  By
+`isIso_relativeDualBaseChange_iff`
 it is equivalent (given Lemma 9.1) to the invertibility of the pullback–Hom morphism at
 `(E, f^×𝒪_S)`; GL26 Lemma 2.16 gives this only for `E` perfect or `g'` of finite Tor dimension,
 and GL26's proof for `f`-perfect `E` goes through the duality isomorphisms of Stacks 0GG5 and
@@ -170,5 +172,30 @@ theorem lemma_9_2_perfect_of (hXN : IsNoetherian B S hS hZ X.obj.1)
   lemma_9_2_perfect h08F4 h08FA h0E55 sq hθ adjY adjY' h0A8A h08I3 E hE
     (lemma_9_1_of h08F4 h08FA h0E55 h08IR hA hTF hsrc haffqs hex hsupp hempty h06UQ sq hXN hX'N
       hfl hét haff hθ _)
+
+variable (hZ) in
+/-- **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`), as GL26 states it (statement):
+consider a fibered square of Noetherian algebraic spaces `g' : Y' ⟶ Y`, `f' : Y' ⟶ X'`,
+`f : Y ⟶ X`, `g : X' ⟶ X` (GL26's `X' → S'`, `X → S`) with `f` proper and flat.  If `g` is
+quasi-affine and `E ∈ D^b_coh(Y)` is `f`-perfect, the canonical morphism
+`θ_E : L(g')^* 𝐑𝓗om(E, f^!𝒪_S) ⟶ 𝐑𝓗om(L(g')^*E, (f')^!𝒪_{S'})` (`relativeDualBaseChange`) is an
+isomorphism.
+
+Rendering: `f^!` is written `f^×` (`f` proper, Lemma 2.22), as in `relativeDualBaseChange`;
+`𝐑𝓗om` is the internal Hom of `D_qc` for any coherators `adjY`, `adjY'` (Lemma 2.11); the
+statement is quantified over a proof `hθ` that the `^*`-`_*` base change map of the square is
+invertible, through which `β_{f,g}` is defined (it holds since `f` is flat, Stacks 08IR,
+`Mates.Tag08IRInput`), so it is GL26's statement. -/
+def Lemma92Statement : Prop :=
+  ∀ {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y}
+    (sq : IsPullback g'.hom f'.hom f.hom g.hom),
+    IsNoetherian B S hS hZ Y.obj.1 → IsNoetherian B S hS hZ X.obj.1 →
+    IsNoetherian B S hS hZ X'.obj.1 → IsNoetherian B S hS hZ Y'.obj.1 →
+    IsProper B S hS f.hom.hom → IsFlat B S hS f.hom.hom → Statements.IsQuasiAffineHom g.hom →
+    ∀ (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+      {QY : D B S hS Y.obj ⥤ (Dqc Y.obj).FullSubcategory} (adjY : (Dqc Y.obj).ι ⊣ QY)
+      {QY' : D B S hS Y'.obj ⥤ (Dqc Y'.obj).FullSubcategory} (adjY' : (Dqc Y'.obj).ι ⊣ QY')
+      (E : (Dqc Y.obj).FullSubcategory), DbCoh Y.obj E.obj → IsRelativelyPerfect f.hom E.obj →
+        IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' E)
 
 end RelativeFM.Spaces.BaseChangeAdjoints
