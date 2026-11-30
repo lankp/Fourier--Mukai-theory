@@ -3,6 +3,7 @@ import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Kernels.Diagonal
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.QuasiAffine
+import Spaces.Perfectness.Affine
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineHomTfae
 import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ClosedImmersions
 
@@ -90,10 +91,10 @@ theorem dbqc_obj₃ (h06UQ : Tag06UQInput B S hS) {Z : AlgebraicSpaces B S hS}
     (h₂ : Dbqc Z T.obj₂) : Dbqc Z T.obj₃ := by
   have := Dqc_isTriangulated h06UQ Z
   have : (Dqc Z).IsClosedUnderIsomorphisms := Supported.isClosedUnderIsomorphisms_qcohDerived Z
-  obtain ⟨hq₁, a₁, b₁, ha₁, hb₁⟩ := (dbqc_iff _).1 h₁
-  obtain ⟨hq₂, a₂, b₂, ha₂, hb₂⟩ := (dbqc_iff _).1 h₂
-  refine (dbqc_iff _).2 ⟨(Dqc Z).ext_of_isTriangulatedClosed₃ _ hT hq₁ hq₂, min (a₁ - 1) a₂,
-    max (b₁ - 1) b₂, isGE_obj₃ hT _ ?_ ?_, isLE_obj₃ hT _ ?_ ?_⟩
+  obtain ⟨⟨a₁, b₁, ha₁, hb₁⟩, hq₁⟩ := (Perfectness.dbqc_iff _).1 h₁
+  obtain ⟨⟨a₂, b₂, ha₂, hb₂⟩, hq₂⟩ := (Perfectness.dbqc_iff _).1 h₂
+  refine (Perfectness.dbqc_iff _).2 ⟨⟨min (a₁ - 1) a₂, max (b₁ - 1) b₂,
+    isGE_obj₃ hT _ ?_ ?_, isLE_obj₃ hT _ ?_ ?_⟩, (Dqc Z).ext_of_isTriangulatedClosed₃ _ hT hq₁ hq₂⟩
   · exact DerivedCategory.TStructure.t.isGE_of_ge _ _ a₂ (min_le_right _ _)
   · have : DerivedCategory.TStructure.t.IsGE (T.obj₁⟦(1 : ℤ)⟧) (a₁ - 1) :=
       DerivedCategory.TStructure.t.isGE_shift T.obj₁ a₁ 1 (a₁ - 1) (one_add_sub_one a₁)
@@ -161,18 +162,18 @@ theorem isRelativelyPerfect_diagCone (hf : IsProperHom f) (r : pullback f f ⟶ 
   have hT := ((smallEtaleDerivedTensorProduct B S hS (pullback f f)).exact_left
     ((pull r).obj A)).map_distinguished _ (structureConeTriangle_distinguished Δ)
   refine dbqc_obj₃ h06UQ hT ?_ ?_
-  · exact dbqc_of_iso ((tensorLeftUnitor _).app _).symm hK
+  · exact Perfectness.dbqc_of_iso ((tensorLeftUnitor _).app _).symm hK
   · have hpf : IsIso (projectionFormulaMap Δ (structureObj Y) ((pull r).obj A)) :=
       hIN Δ (isQuasiCompact_diagonal f hf) (isQuasiSeparated_diagonal f) _ (Dqc_structureObj Y)
         _ hK.2
     have hA' : Dbqc Y ((pull Δ).obj ((pull r).obj A)) :=
-      dbqc_of_iso ((diagPullIsoOf f r hΔr).app A).symm hA
-    refine dbqc_of_iso ((asIso (projectionFormulaMap Δ (structureObj Y) ((pull r).obj A))) ≪≫
-      (push Δ).mapIso ((tensorLeftUnitor Y).app _)).symm ?_
-    obtain ⟨hq, a, b, ha, hb⟩ := (dbqc_iff _).1 hA'
-    exact (dbqc_iff _).2 ⟨h08FA _ (isQuasiCompact_diagonal f hf) (isQuasiSeparated_diagonal f) _ hq,
-      a, b, isGE_push Δ _ a ha,
-      isLE_push_of_isAffineHom hle Δ (isAffineHom_diagonal f hf) _ hq b hb⟩
+      Perfectness.dbqc_of_iso ((diagPullIsoOf f r hΔr).app A).symm hA
+    refine Perfectness.dbqc_of_iso
+      ((asIso (projectionFormulaMap Δ (structureObj Y) ((pull r).obj A))) ≪≫ (push Δ).mapIso ((tensorLeftUnitor Y).app _)).symm ?_
+    obtain ⟨⟨a, b, ha, hb⟩, hq⟩ := (Perfectness.dbqc_iff _).1 hA'
+    exact (Perfectness.dbqc_iff _).2 ⟨⟨a, b, isGE_push Δ _ a ha,
+      isLE_push_of_isAffineHom hle Δ (isAffineHom_diagonal f hf) _ hq b hb⟩,
+      h08FA _ (isQuasiCompact_diagonal f hf) (isQuasiSeparated_diagonal f) _ hq⟩
 
 include h06UQ h08F4 h08FA hIN hex hle in
 /-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) with only the hypotheses its proof uses
