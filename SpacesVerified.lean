@@ -59,6 +59,7 @@ import SpacesVerified.PullbackHom
 import SpacesVerified.QuasiPerfect
 import SpacesVerified.QuasiPerfectNonVacuity
 import SpacesVerified.QuasiPerfectRest
+import SpacesVerified.Reflexive.Involution
 import SpacesVerified.ReflexiveLocus
 import SpacesVerified.RelPerfect
 import SpacesVerified.Section6
@@ -82,7 +83,8 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
 `Section6Rest.lean`, `ReflexiveLocus.lean`; GL26 Lemmas
-2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
+2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
+GL26 Lemma 8.5 in `Reflexive/Involution.lean`), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".

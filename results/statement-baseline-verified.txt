@@ -4165,6 +4165,35 @@ RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity : ∀ (B : AlgebraicGeom
         RelativeFM.Spaces.Coherence.DplusCoh (RelativeFM.Spaces.baseSpace B S hS)
           ((RelativeFM.SpacesVerified.Duality.upperShriek c ⋯ ⋯).obj
               (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS))).obj
+@RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ f),
+  RelativeFM.Spaces.Statements.IsProperHom f →
+    ∀ (c : RelativeFM.Spaces.Duality.Compactification f) {E : RelativeFM.Spaces.D B S hS Y},
+      RelativeFM.Spaces.IsRelativelyPerfect f E →
+        RelativeFM.Spaces.IsPseudoCoherent Y E →
+          CategoryTheory.IsIso
+              (RelativeFM.Spaces.Reflexive.reflexMap E
+                ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
+                    (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X)).obj) ∧
+            RelativeFM.Spaces.Reflexive.IsDerivedReflexive E
+              ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
+                  (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X)).obj
+@RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsNoetherian S],
+  ∃ (hf :
+    RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ
+      (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)))
+    (_ :
+    RelativeFM.Spaces.Statements.IsProperHom (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS))),
+    ∃ c,
+      RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)) 0 ∧
+        RelativeFM.Spaces.IsPseudoCoherent (RelativeFM.Spaces.baseSpace B S hS) 0 ∧
+          CategoryTheory.IsIso
+            (RelativeFM.Spaces.Reflexive.reflexMap 0
+              ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
+                  (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj (RelativeFM.Spaces.baseSpace B S hS))).obj)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4932,6 +4961,8 @@ RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity : ∀ (B : AlgebraicGeom
 'RelativeFM.SpacesVerified.Section6.lemma32Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -4980,3 +5011,5 @@ RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity : ∀ (B : AlgebraicGeom
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_5_15' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]

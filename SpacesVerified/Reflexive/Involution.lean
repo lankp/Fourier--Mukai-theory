@@ -1,0 +1,102 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import Spaces.Reflexive.Involution
+import SpacesVerified.Duality.RepresentedCoherentNonVacuity
+import SpacesVerified.Dualizable
+import SpacesVerified.Properness
+import SpacesVerified.QuasiPerfect
+
+/-!
+# GL26 Lemma 8.5, unconditional
+
+GL26 **Lemma 8.5** (`lem:involution_for_f_perfect`) with every input proved:
+`lemma_8_5_unconditional`.  It is `Spaces.Reflexive.lemma_8_5` with
+
+* its premises discharged: Lemma 5.15 by `Duality.lemma_5_15`
+  (`SpacesVerified/Duality/Lemma515.lean`), Lemma 5.7 by `gl26_lemma_5_7_unconditional`
+  (`SpacesVerified/Properness.lean`) and Lemma 5.3 (3) by `lemma_5_3_pseudoCoherent_unconditional`
+  (`SpacesVerified/QuasiPerfect.lean`);
+* its tagged inputs (those of Lemma 2.22, Lemma 5.3 (2) and Proposition 5.16) discharged by the
+  AxiomMath theorems recorded in `SpacesVerified`.
+
+The statement is that of `Spaces.Reflexive.lemma_8_5`, with its deviation from GL26: flatness of
+`f` is not assumed (it is not used).  Non-vacuity: `lemma_8_5_nonVacuity` (`f = 𝟙_{h_S}` over an
+affine Noetherian base, `E = 0`).
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+
+namespace RelativeFM.SpacesVerified.Reflexive
+
+open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.Duality
+  RelativeFM.Spaces.Reflexive RelativeFM.SpacesVerified.Duality
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-- **Lemma 8.5** (`lem:involution_for_f_perfect`), unconditional.  Let `f : Y ⟶ X` be a proper
+morphism of Noetherian algebraic spaces, separated of finite presentation (GL26: proper flat;
+flatness is not needed), and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E` is an
+`f`-perfect pseudo-coherent complex on `Y`, then the canonical morphism
+`E ⟶ ℝ𝓗om(ℝ𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism; in fact `E` is derived
+`f^!𝒪_X`-reflexive.  This is `Spaces.Reflexive.lemma_8_5` with its premises (Lemmas 5.15, 5.7 and
+5.3 (3)) and inputs proved. -/
+theorem lemma_8_5_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
+    (hfp : IsProperHom f) (c : Compactification f) {E : D B S hS Y}
+    (hrp : IsRelativelyPerfect f E) (hpc : IsPseudoCoherent Y E) :
+    IsIso (reflexMap E ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+        (quasiCompactSource B S hS) c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
+          (QuasiPerfectRest.structureQcObj X)).obj) ∧
+      IsDerivedReflexive E ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+        (quasiCompactSource B S hS) c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
+          (QuasiPerfectRest.structureQcObj X)).obj :=
+  Spaces.Reflexive.lemma_8_5 (hcoi := coherentOfIso B S hS) (hcoz := coherentOfIsZero B S hS)
+    (hZ := hZ) (h08FA := tag08FA B S hS) (h08F4 := tag08F4 B S hS) (h0E55 := tag0E55 B S hS)
+    (hqcs := quasiCompactSource B S hS) (h08F5 := tag08F5 B S hS)
+    (hO := structureSheafQcoh B S hS) (h0A8A := tag0A8A B S hS) (h0CR4 := tag0CR4 B S hS)
+    (h08FAb := tag08FABound B S hS) (htr := qcohTruncLE B S hS) (hPq := perfectQcoh B S hS)
+    (h09M8 := tag09M8 B S hS) (h09MB := tag09MB B S hS) (hbd := perfectBoundedAbove B S hS)
+    (h0GFH := tag0GFH B S hS) (h0GFI := tag0GFIQuasiPerfect B S hS) (h04NX := tag04NX B S hS)
+    (h073B := tag073B B S hS) (hcounit := openImmersionCounit B S hS)
+    (hres := etaleRestrictionSupport B S hS) (hsuppT := supportTriangulated B S hS)
+    (hEDS := edsOfComplSubset B S hS) (h08GGu := tag08GGUnit B S hS)
+    (hdisj := pullbackDisjoint B S hS) (h0AFJ := tag0AFJ B S hS) (h08IN := tag08IN B S hS)
+    (hassoc := pullTensorAssoc B S hS) (hbraid := pullTensorBraiding B S hS)
+    (hT := tensorHomDiagonalPerfect B S hS) (h06 := tag06UQ B S hS) (h0AEC := tag0AEC B S hS)
+    (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
+    (h57 := gl26_lemma_5_7_unconditional) (h515 := lemma_5_15 hZ)
+    (h53 := fun f hf hXqc _ hE hpc hY hω =>
+      lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω)
+    hf hfp c hrp hpc
+
+open ZeroObject in
+/-- **Non-vacuity of Lemma 8.5**, unconditional: over an affine Noetherian base `S`, `f = 𝟙_{h_S}`
+is a proper 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a Nagata compactification `c`, `E = 0` is
+`f`-perfect and pseudo-coherent, and the conclusion of `lemma_8_5_unconditional` holds. -/
+theorem lemma_8_5_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsNoetherian S] :
+    ∃ (hf : IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS))) (_ : IsProperHom (𝟙 (baseSpace B S hS)))
+      (c : Compactification (𝟙 (baseSpace B S hS))),
+      IsRelativelyPerfect (𝟙 (baseSpace B S hS)) (0 : D B S hS (baseSpace B S hS)) ∧
+      IsPseudoCoherent (baseSpace B S hS) (0 : D B S hS (baseSpace B S hS)) ∧
+      IsIso (reflexMap (0 : D B S hS (baseSpace B S hS))
+        ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+          (quasiCompactSource B S hS) c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
+            (QuasiPerfectRest.structureQcObj (baseSpace B S hS))).obj) := by
+  obtain ⟨hf, hfp, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+    (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
+    (affineQuasiSeparated B S hS) hZ
+  have hrp := isRelativelyPerfect_of_isZero (𝟙 (baseSpace B S hS))
+    (isZero_zero (D B S hS (baseSpace B S hS)))
+  have hpc := IsPseudoCoherent_of_isZero (isZero_zero (D B S hS (baseSpace B S hS)))
+  exact ⟨hf, hfp, c, hrp, hpc, (lemma_8_5_unconditional hf hfp c hrp hpc).1⟩
+
+end RelativeFM.SpacesVerified.Reflexive
+
+#print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
+#print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
