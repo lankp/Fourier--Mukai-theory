@@ -358,6 +358,28 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isIso
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom
+#check @RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_dominating_compactification
+#check @RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso
+#check @RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.rho
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.shriekBaseChange
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_kill
+#check @RelativeFM.SpacesVerified.Duality.exists_kill_open
+#check @RelativeFM.SpacesVerified.Duality.exists_annihilator
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -702,3 +724,25 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isIso
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom
+#print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_dominating_compactification
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.rho
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.shriekBaseChange
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_kill
+#print axioms RelativeFM.SpacesVerified.Duality.exists_kill_open
+#print axioms RelativeFM.SpacesVerified.Duality.exists_annihilator
