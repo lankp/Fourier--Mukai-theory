@@ -30,11 +30,13 @@ import Spaces.Conservative.QuasiAffine
 import Spaces.Dbcoh.Coherent
 import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
+import Spaces.Dbcoh.Corollary618
 import Spaces.Dbcoh.Inputs
 import Spaces.Dbcoh.Lemma614
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Dbcoh.Proposition68
 import Spaces.Dbcoh.Reflecting
+import Spaces.Dbcoh.Theorem15
 import Spaces.Dbcoh.Theorem616
 import Spaces.Dbcoh.TorIndependent
 import Spaces.Dbcoh.TrivialFibre
