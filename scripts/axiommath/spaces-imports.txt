@@ -180,3 +180,8 @@ StacksFrontier.Homology.DerivedCategory.LocallySmall
 StacksFrontier.CategoryTheory.Monoidal.ExactPairingOfTensorHomDiagonal
 StacksFrontier.CategoryTheory.Monoidal.InternalHomStrengthTensorDual
 StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
+# GL26 Theorem 5.18 (`Spaces/QuasiPerfectRest/Theorem518.lean`): the structure sheaf in degree zero
+# is a perfect object of `D(𝒪)` on a ringed site (Stacks 08G5; `isPerfect_derivedStructureSheaf`),
+# needed to apply Lemma 5.10 at `P = 𝒪_X`.  19 modules beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect

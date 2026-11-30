@@ -107,6 +107,19 @@ theorem exists_isGE_of_perf {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactS
       ((smallEtaleDerivedTensorProduct B S hS X).unitIso P).symm)
 
 variable {hZ} in
+include h08FAb htr hGEt in
+/-- **`f^× P ∈ D^+_qc(Y)` for `P` perfect** (Stacks 0E56): `P` is bounded below
+(`exists_isGE_of_perf`) and `f^×` shifts lower bounds by a constant
+(`QuasiPerfect.upperTimes_isGE`), for `f` as in Stacks 0E55 with quasi-compact target. -/
+theorem dplusQc_upperTimes_obj_of_perf {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1) (P : (Dqc X).FullSubcategory)
+    (hP : Perf X P.obj) : DplusQc Y ((upperTimes h08FA h0E55 f hf).obj P).obj := by
+  obtain ⟨N, hN⟩ := upperTimes_isGE h08FA h0E55 h08FAb htr f hf hXqc
+  obtain ⟨a, ha⟩ := exists_isGE_of_perf hGEt hXqc hP
+  exact ⟨⟨a - N, fun i hi => DerivedCategory.isZero_of_isGE _ (a - N) i hi (hX := hN P a ha)⟩,
+    ((upperTimes h08FA h0E55 f hf).obj P).property⟩
+
+variable {hZ} in
 include h08F4 h08F5 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt in
 /-- **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): let `f : Y ⟶ X` be a
 morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X`
@@ -118,11 +131,8 @@ theorem lemma_5_10 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom 
     IsQuasiPerfect f (sheafHomObj E ((upperTimes h08FA h0E55 f hf).obj P).obj) := by
   set L := ((upperTimes h08FA h0E55 f hf).obj P).obj with hLdef
   -- `f^× P ∈ D^+_qc(Y)`
-  obtain ⟨N, hN⟩ := upperTimes_isGE h08FA h0E55 h08FAb htr f hf hXqc
-  obtain ⟨a, ha⟩ := exists_isGE_of_perf hGEt hXqc hP
   have hLplus : DplusQc Y L :=
-    ⟨⟨a - N, fun i hi => DerivedCategory.isZero_of_isGE L (a - N) i hi (hX := hN P a ha)⟩,
-      ((upperTimes h08FA h0E55 f hf).obj P).property⟩
+    dplusQc_upperTimes_obj_of_perf h08FA h0E55 h08FAb htr hGEt f hf hXqc P hP
   refine ⟨sheafHomObj_mem_Dqc_of_isPseudoCoherent h0A8A hpc hLplus, fun Q hQ => ?_⟩
   -- coherators of `X` and `Y`
   let adjX := coheratorAdj h0CR4 hZ X hXqc hf.tgtQs

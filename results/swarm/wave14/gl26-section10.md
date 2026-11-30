@@ -8,7 +8,7 @@ Read `results/swarm/wave14/00-preamble.md` first.  Branch `wave14/gl26-section10
 1. **Lemma 10.9** (`lem:equivalences_induced`), over algebraic spaces (today only an interface
    field in `Scheme/Inputs.lean`); with it **Remark 2.6** (`rmk:equivalences_induced`) if it is the
    same content.
-2. **Proposition 10.12** (`prop:ascending`): Lemma 10.9, Lemma 3.9 (`lem:pullback_compact_generator`,
+2. **Proposition 10.12** (`prop:ascending`): Lemma 10.9, Lemma A.7 (`lem:pullback_compact_generator`,
    proved), Setup 2.20.
 3. **Proposition 10.5** (`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`): Lemmas 6.11,
    10.1, 10.2 (proved), Lemmas 7.4, 7.5 (categorical, proved), Prop 9.3 (`prop_9_3_of`, factorized).

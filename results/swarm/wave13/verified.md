@@ -118,3 +118,16 @@ forms of `prop_6_15_1`, `lemma_6_14`, `thm_6_16_*_of_one`, `thm_6_16_*_one_iff_s
 `SpacesVerified` forms of `proposition_5_16` and `proposition516Statement_holds`
 (`Spaces/QuasiPerfectRest/Proposition516.lean`, `BidualityPush.lean`): GL26 Proposition 5.16
 (`prop:ballard_quasi_perfect_involution`) unconditional; together with item 11 (Prop 5.12).
+
+### Item 15 (appended 30 Nov, after wave14/gl26-prop62-converse)
+
+(a) Prove `ClosedPointResidueStatement` (`Spaces/Properness/Theorem13.lean`): every closed point of a
+Noetherian algebraic space has a representative `i : Spec k ⟶ X` with `Ri_*𝒪` pseudo-coherent
+(Stacks 06QZ, 0H1R, 0H1U: `IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`; then the
+argument of `SpacesVerified/Lemma65.lean` `isPseudoCoherent_push_unit`).  With it: Theorem 1.3
+(`thm:stacky_all_coincide`) unconditional from `theorem_1_3_of`, then Prop 6.8 ⇐ and Cor 1.4.
+(b) Unconditional forms of `theorem_5_18`, `proposition_6_2`, `prop_6_15_2`, `prop_6_15_3`, `thm_6_16`,
+`corollary_1_4_snd` (plug `proposition_6_2`, `h312`, `h312c`, `h44`, `h54`); this extends item 13.
+(c) Remove the abbrev `Dbcoh.TorIndependentOfIsFlatLeftInput` and the duplicate
+`SpacesVerified.torIndependentOfIsFlatLeft` (same statement as `Mates.TorIndependentOfFlatInput`);
+tell the orchestrator which pinned line goes, so that the baseline is re-recorded by the orchestrator.

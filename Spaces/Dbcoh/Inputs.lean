@@ -4,6 +4,7 @@ import Spaces.LP26.Inputs
 import Spaces.PerfectLocality.Inputs
 import Spaces.QuasiPerfect.Inputs
 import Spaces.Properness.Inputs
+import Spaces.Mates.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
 import StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
 import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
@@ -18,7 +19,7 @@ tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CLAUDE
 
 | input | Stacks | AxiomMath declaration | AxiomMath file |
 |---|---|---|---|
-| `TorIndependentOfIsFlatLeftInput` | 08IP (flat case) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
+| `TorIndependentOfIsFlatLeftInput` (an abbreviation of `Mates.TorIndependentOfFlatInput`, `Spaces/Mates/Inputs.lean`) | 08IP (flat case) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
 | `ProperNoetherianInput` | 04ZK, 03ZM | `AlgebraicGeometry.Space.isNoetherian_of_isProper` | `Spaces/SurfaceTransfer/DominatingNormalizationReduction.lean` |
 | `TensorIsLEInput` | 06YU (right `t`-exactness of `⊗^L`) | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` | `CategoryTheory/Sites/Cohomology/DerivedTensor/RightTExactnessGeneral.lean` † |
 
@@ -74,13 +75,13 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-/-- **A flat morphism is Tor independent of every morphism into its target** (Stacks 08IP): if
-`f : X ⟶ Y` is flat, then `X` and `Y'` are Tor independent over `Y` for every `g : Y' ⟶ Y`.
-AxiomMath: `AlgebraicGeometry.Space.torIndependent_of_isFlat_left f g hf`
-(`Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean`), verbatim. -/
-def TorIndependentOfIsFlatLeftInput : Prop :=
-  ∀ {X Y' Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (_hf : IsFlat B S hS f.hom),
-    TorIndependent X.2 Y'.2 Y.2 f.hom g.hom
+/-- **A flat morphism is Tor independent of every morphism into its target** (Stacks 08IP):
+AxiomMath's `AlgebraicGeometry.Space.torIndependent_of_isFlat_left`.  This is the input
+`Mates.TorIndependentOfFlatInput` (`Spaces/Mates/Inputs.lean`), where the statement is written
+out; `Spaces/Dbcoh/` uses that name.  The abbreviation is kept because
+`SpacesVerified.torIndependentOfIsFlatLeft` is pinned under it. -/
+abbrev TorIndependentOfIsFlatLeftInput : Prop :=
+  Mates.TorIndependentOfFlatInput B S hS
 
 /-- **An algebraic space proper over a Noetherian algebraic space is Noetherian** (Stacks 04ZK
 for local Noetherianity; quasi-compact and quasi-separated because the morphism is).  AxiomMath:
