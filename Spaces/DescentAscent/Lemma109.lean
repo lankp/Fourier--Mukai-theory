@@ -23,8 +23,11 @@ In particular these conditions can be tested on a single compact generator.
 
 * `Lemma109Statement`: the statement, with `Φ_K = transformOver f₁ f₂ K` on `D(𝒪_{Y₁})` and the
   restrictions of `Statements/Notions.lean` (`FFOrEquivOn`).
-* `lemma_10_9_fullyFaithful`: **the fully faithful case**, from tagged AxiomMath inputs and
-  `h312` (Proposition 3.12 (3) ⇒ (1), proved in `SpacesVerified`).
+* `lemma_10_9_core`: the fully faithful case, the implication (2) ⇒ (1) for equivalences, and
+  the equivalence case from Corollary 9.4, for `K ∈ D_qc` pseudo-coherent (boundedness of `K` is
+  not used), from tagged AxiomMath inputs and `h312` (Proposition 3.12 (3) ⇒ (1), proved in
+  `SpacesVerified`).
+* `lemma_10_9_fullyFaithful`: **the fully faithful case**, as stated.
 * `lemma_10_9_of_corollary_9_4`: **the statement**, both cases, from Corollary 9.4
   (`BaseChangeAdjoints.Corollary94Statement`, open) for the equivalence case.
 * `lemma_10_9_generator`: **the "in particular" clause** (GL26's precise statement at the end of
@@ -300,18 +303,26 @@ set_option synthInstance.maxHeartbeats 400000 in
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
   hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
-/-- **Lemma 10.9** (`lem:equivalences_induced`) in GL26's setting, for "fully faithful"
-(`equiv = false`) unconditionally (up to the inputs), and for "an equivalence" (`equiv = true`)
-from Corollary 9.4 (`h94`).  (Module docstring.) -/
-theorem lemma_10_9_tfae (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpace hZ Y₁)
+/-- **Lemma 10.9** (`lem:equivalences_induced`), the three parts proved here (module docstring):
+the fully faithful case; (2) ⇒ (1) for equivalences, which needs no Corollary 9.4; and the
+equivalence case from Corollary 9.4.  `K` is only assumed in `D_qc` and pseudo-coherent (GL26:
+`K ∈ D^b_coh`; boundedness is not used). -/
+theorem lemma_10_9_core (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpace hZ Y₁)
     (hY₂ : IsNoetherianSpace hZ Y₂) (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K)
-    (equiv : Bool) (h94 : equiv = true → Corollary94Statement B S hS) :
+    (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K) (h1 : IsRelPerfOverFst f₁ f₂ K)
+    (h2 : IsRelPerfOverSnd f₁ f₂ K) :
     List.TFAE
-      [FFOrEquivOn equiv (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
-        FFOrEquivOn equiv (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
-        FFOrEquivOn equiv (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)] := by
+      [FullyFaithfulOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
+        FullyFaithfulOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
+        FullyFaithfulOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)] ∧
+    (IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) →
+      IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K)) ∧
+    (Corollary94Statement B S hS →
+      List.TFAE
+        [IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
+          IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
+          IsEquivalenceOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)]) := by
   have := Dqc_isTriangulated h06 Y₁
   have := Dqc_isTriangulated h06 Y₂
   have := Dqc_isTriangulated h06 (pullback f₁ f₂)
@@ -320,7 +331,6 @@ theorem lemma_10_9_tfae (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   have hp₁ := isQcqsHom_fst hZ f₁ f₂ hY₁ hW hf₂
   have hp₂ := isQcqsHom_snd hZ f₁ f₂ hY₂ hW hf₁
-  have hKq : Dqc _ K := dbCoh_le_dqc K hK
   let Kq : (Dqc (pullback f₁ f₂)).FullSubcategory := ⟨K, hKq⟩
   let F := pullQc h08F4 (pullback.fst f₁ f₂) ⋙ tensorQcRight h08F5 Kq ⋙
     pushQc h08FA (pullback.snd f₁ f₂) hp₂.qc hp₂.qs
@@ -330,10 +340,10 @@ theorem lemma_10_9_tfae (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
     (pullback.snd f₁ f₂) hp₁.qc hp₁.qs hp₂ (coheratorAdj h0CR4 hZ _ hW.1 hW.2.1) Kq
   have : (Dqc Y₂).IsClosedUnderIsomorphisms := Supported.isClosedUnderIsomorphisms_qcohDerived Y₂
   have hFc := transform_isCompactAb h09M8 h312 h08F4 h08F5 h08IKp hPq hpt h08GK hps hft h08FA
-    h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hY₁ hY₂ hW hf₁ hp₂.qc hp₂.qs Kq hK.2 h2
+    h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hY₁ hY₂ hW hf₁ hp₂.qc hp₂.qs Kq hKpc h2
   have hDb : ∀ A, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ K).obj A) :=
     proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps
-      hft hZ f₁ f₂ hS' hf₁ hf₂ hKq hK.2 h1
+      hft hZ f₁ f₂ hS' hf₁ hf₂ hKq hKpc h1
   obtain ⟨G₁, hG₁c, hG₁⟩ := exists_compactGenerator h06 hsuppT h0AEC h0AED h09M8 hY₁.1 hY₁.2.1
   obtain ⟨G₂, hG₂c, hG₂⟩ := exists_compactGenerator h06 hsuppT h0AEC h0AED h09M8 hY₂.1 hY₂.2.1
   have hc₁ := sumCompactObjects_eq h09M8 hY₁.1 hY₁.2.1
@@ -348,7 +358,14 @@ theorem lemma_10_9_tfae (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
     exact fun A h => perf_le_dbCoh hPq h08F5 hGEt hLEt hO h08G8 hY₂.1 _ h
   have hFQ : ∀ A, Q₁ A → Q₂ (F.obj A) := fun A h => hDb A.obj h
   let e := transformDqcIso h08F4 h08F5 h08FA f₁ f₂ hp₂.qc hp₂.qs Kq
-  cases equiv
+  have e1 : IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ↔ F.IsEquivalence :=
+    (isEquivalenceOn_iff_of_iso e le_rfl le_rfl).trans
+      (isEquivalenceOn_iff_of_forall (fun X => X.property) (fun Y => Y.property))
+  have e2 : IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) ↔
+      IsEquivalenceOn Q₁ Q₂ F :=
+    isEquivalenceOn_iff_of_iso e dbCoh_le_dqc dbCoh_le_dqc
+  refine ⟨?_, fun h => e1.2 (isEquivalence_of_isEquivalenceOn adj hFc hQ₁ hQ₂ (e2.1 h) hG₁c hG₁
+    hG₂c hG₂), fun h94 => ?_⟩
   · have hcat := fullyFaithful_tfae adj hFc Q₁ Q₂ hQ₁ hFQ hG₁c hG₁
     have i1 : FullyFaithfulOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ↔ F.Full ∧ F.Faithful :=
       (fullyFaithfulOn_iff_of_iso e le_rfl).trans
@@ -361,27 +378,19 @@ theorem lemma_10_9_tfae (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
           (sumCompactObjects.{u} (Dqc Y₂).FullSubcategory) F := by
       rw [hc₁, hc₂]
       exact fullyFaithfulOn_iff_of_iso e (perf_le_dqc hPq)
-    simp only [fFOrEquivOn_false]
     tfae_have 1 ↔ 2 := i1.trans ((hcat.out 1 2).trans i2.symm)
     tfae_have 1 ↔ 3 := i1.trans ((hcat.out 1 3).trans i3.symm)
     tfae_finish
   · have hRQ : ∀ A, Q₂ A → Q₁ (R.obj A) := fun A hA =>
-      h94 rfl hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hK.2 h1 h2 F e _ adj A hA
+      h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 F e _ adj A hA
     have hcat := isEquivalence_tfae adj hFc Q₁ Q₂ hQ₁ hQ₂ hFQ hRQ hG₁c hG₁ hG₂c hG₂
-    have i1 : IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ↔ F.IsEquivalence :=
-      (isEquivalenceOn_iff_of_iso e le_rfl le_rfl).trans
-        (isEquivalenceOn_iff_of_forall (fun X => X.property) (fun Y => Y.property))
-    have i2 : IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) ↔
-        IsEquivalenceOn Q₁ Q₂ F :=
-      isEquivalenceOn_iff_of_iso e dbCoh_le_dqc dbCoh_le_dqc
     have i3 : IsEquivalenceOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K) ↔
         IsEquivalenceOn (sumCompactObjects.{u} (Dqc Y₁).FullSubcategory)
           (sumCompactObjects.{u} (Dqc Y₂).FullSubcategory) F := by
       rw [hc₁, hc₂]
       exact isEquivalenceOn_iff_of_iso e (perf_le_dqc hPq) (perf_le_dqc hPq)
-    simp only [fFOrEquivOn_true]
-    tfae_have 1 ↔ 2 := i1.trans ((hcat.out 1 2).trans i2.symm)
-    tfae_have 1 ↔ 3 := i1.trans ((hcat.out 1 3).trans i3.symm)
+    tfae_have 1 ↔ 2 := e1.trans ((hcat.out 1 2).trans e2.symm)
+    tfae_have 1 ↔ 3 := e1.trans ((hcat.out 1 3).trans i3.symm)
     tfae_finish
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
@@ -399,9 +408,9 @@ theorem lemma_10_9_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoet
       [FullyFaithfulOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
         FullyFaithfulOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
         FullyFaithfulOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)] :=
-  lemma_10_9_tfae h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE
-    hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ hK h1 h2 false (fun h => by cases h)
+  (lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4
+    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
+    hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ (dbCoh_le_dqc K hK) hK.2 h1 h2).1
 
 end Main
 
@@ -434,9 +443,12 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h0
 `D^b_coh`).  The fully faithful case is `lemma_10_9_fullyFaithful`. -/
 theorem lemma_10_9_of_corollary_9_4 (h94 : Corollary94Statement B S hS) :
     Lemma109Statement B S hS :=
-  fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ _ hK h1 h2 equiv =>
-    lemma_10_9_tfae h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4
-      h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO
-      hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ hK h1 h2 equiv fun _ => h94
+  fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK h1 h2 equiv => by
+    have h := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5
+      h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN
+      hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ (dbCoh_le_dqc K hK) hK.2 h1 h2
+    cases equiv
+    · exact h.1
+    · exact h.2.2 h94
 
 end RelativeFM.Spaces.DescentAscent
