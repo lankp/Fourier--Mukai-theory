@@ -6,6 +6,7 @@ import Spaces.Openness.Theorem129
 import Spaces.Openness.ConeSupport
 import Spaces.Openness.Partners
 import Spaces.Openness.Remark27
+import Spaces.Openness.Theorem123
 import Spaces.Dbcoh.NonVacuity
 
 /-!
@@ -49,6 +50,14 @@ satisfiable.
   transforms are what the first half of GL26's proof of Theorem 12.3 establishes for the cones of
   the unit and the counit; no instance of them is constructed here.  The premise
   `Points.lemma_2_9Statement` is GL26 Lemma 2.9.
+* **Theorem 12.3** (`theorem_12_3_of`, `fibre_iff_isIso_pull_unit`,
+  `isCompactAb_and_isPaperGenerator`): Setup 2.20 is satisfiable; the zero kernel lies in `D_qc`,
+  is pseudo-coherent, relatively perfect over each `Y_i` (`nonVacuity_lemma_12_2`), quasi-perfect
+  (`isQuasiPerfect_of_isZero`) and in `D^b_coh` (`DbCoh_of_isZero`); compact generators of
+  `D_qc(Y_i)` exist (`BoxGeneration.exists_isCompactGeneratorQc`); a quasi-affine `t` from a
+  Noetherian `T` exists (an identity, or a representative `Spec k ⟶ S'`:
+  `Points.Representative.isQuasiAffineHom_hom`, `Dbcoh.isNoetherianSpace_space`).  The premises
+  are GL26 Lemmas 2.9, 3.2, 4.4, 9.2, Propositions 3.12, 6.2 and Corollary 9.4.
 * **Proposition 10.11 (1)** (`DescentAscent.Proposition1011OneStatement`, a premise): an identity
   morphism is quasi-affine, flat and surjective (`nonVacuity_proposition_10_11_one`), so its
   hypotheses on `t` are satisfiable; the hypotheses on `K` are those of Lemma 12.2.

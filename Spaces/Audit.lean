@@ -941,6 +941,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isZero_pull_fst_iff
 #print axioms RelativeFM.Spaces.Openness.isClosed_image_derivedFibreSupport
 #print axioms RelativeFM.Spaces.Openness.loci_eq_compl_of_cones
+#print axioms RelativeFM.Spaces.Openness.isCompactAb_and_isPaperGenerator
+#print axioms RelativeFM.Spaces.Openness.fibre_iff_isIso_pull_unit
+#print axioms RelativeFM.Spaces.Openness.theorem_12_3_of
 -- Corollary 12.5 (1), Fourier–Mukai partners
 #print axioms RelativeFM.Spaces.Openness.AreFourierMukaiPartners
 #print axioms RelativeFM.Spaces.Openness.areFourierMukaiPartners_baseChange
@@ -1436,8 +1439,14 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Equivalences.isCompactGeneratorQc_map
 #print axioms RelativeFM.Spaces.Equivalences.dminusCoh_iff_isPseudoCoherent
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_dminusCoh_of_isEquivalence
+#print axioms RelativeFM.Spaces.Equivalences.FieldDualStatement
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_perf
+#print axioms RelativeFM.Spaces.Equivalences.perf_of_homologicallyFinite
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_perf_of_dbCoh
+#print axioms RelativeFM.Spaces.Equivalences.remark_2_6
 #print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.genAisle_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.approximable_of_mem
+#print axioms RelativeFM.Spaces.Equivalences.nonVacuity_fieldDual
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_remark_2_6

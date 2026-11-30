@@ -68,7 +68,9 @@ import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.Compact
 import Spaces.Equivalences.Intrinsic
 import Spaces.Equivalences.NonVacuity
+import Spaces.Equivalences.Perfect
 import Spaces.Equivalences.PseudoCoherent
+import Spaces.Equivalences.Remark26
 import Spaces.Functors
 import Spaces.IntegralTransform
 import Spaces.InternalHom.Basic
@@ -130,6 +132,7 @@ import Spaces.Openness.NonVacuity
 import Spaces.Openness.Partners
 import Spaces.Openness.Remark27
 import Spaces.Openness.Restriction
+import Spaces.Openness.Theorem123
 import Spaces.Openness.Theorem129
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs
