@@ -35,7 +35,8 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   zero, hence relatively perfect over both factors (`nonVacuity_prop_6_15`), so the hypotheses of
   the three parts hold for every representative `t` of every point.  The statement hypotheses
   `Properness.Proposition312_3_1Statement`, `Proposition312SomeClosedStatement` are proved in
-  `SpacesVerified`; `Statements.theorem_1_3Statement` is GL26 Theorem 1.3 (open).
+  `SpacesVerified`; `Properness.Proposition62Statement` is GL26 Proposition 6.2, proved in
+  `Spaces/Properness/Converse.lean`.
 * **Lemma 6.14** (`lemma_6_14`) and **Theorem 6.16** (`thm_6_16`): Setup 2.20 is satisfiable with
   a quasi-affine `t` (the identity, `Statements.setup_hypotheses_satisfiable`); the zero kernel
   lies in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
