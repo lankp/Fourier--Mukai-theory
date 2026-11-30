@@ -63,7 +63,8 @@ def compactificationBaseChange : Compactification f' where
   j := compactificationBaseChangeJ sq c
   p := pullback.snd c.p v
   isOpenImmersion_j :=
-    isOpenImmersion_of_isPullback _ _ _ (isPullback_compactificationBaseChangeJ sq c).flip c.isOpenImmersion_j
+    isOpenImmersion_of_isPullback _ _ _ (isPullback_compactificationBaseChangeJ sq c).flip
+      c.isOpenImmersion_j
   isProper_p :=
     (isProper_isStableUnderBaseChange B S hS).of_isPullback (IsPullback.of_hasPullback c.p v)
       c.isProper_p

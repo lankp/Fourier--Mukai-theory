@@ -50,7 +50,8 @@ theorem derivedCategoryBPlus_twistedInverseImage_of_isProper {X Y : Scheme.{u}} 
     (hE : DerivedCategoryB.derivedCategoryBPlus
       (fun M : Y.Modules ↦ _root_.SheafOfModules.IsCoherent M) E.obj) :
     DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules ↦ _root_.SheafOfModules.IsCoherent M)
-      ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj E).obj := by
+      ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
+        E).obj := by
   let f' : FTS.mk f ⟶ FTS.mk (𝟙 Y) :=
     MorphismProperty.Over.homMk f (Category.comp_id f) trivial
   have : IsProper f'.left := ‹IsProper f›
@@ -72,11 +73,12 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 theorem dplusCoh_of_iso {X : AlgebraicSpaces B S hS} {K K' : Spaces.D B S hS X} (e : K ≅ K')
     (h : Spaces.Coherence.DplusCoh X K) : Spaces.Coherence.DplusCoh X K' := by
   refine ⟨⟨h.1.choose, fun n hn => ?_⟩, fun n => ?_⟩
-  · exact (h.1.choose_spec n hn).of_iso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) n).mapIso e).symm
-  · exact ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso
-        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) n).mapIso e) (h.2 n).1,
-      Stacks.SheafOfModules.isCoherentOnSite_of_iso
-        ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) n).mapIso e) (h.2 n).2⟩
+  · exact (h.1.choose_spec n hn).of_iso ((DerivedCategory.homologyFunctor
+      (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) n).mapIso e).symm
+  · let e' := (DerivedCategory.homologyFunctor
+      (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) n).mapIso e
+    exact ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e' (h.2 n).1,
+      Stacks.SheafOfModules.isCoherentOnSite_of_iso e' (h.2 n).2⟩
 
 end SpacesIso
 
@@ -109,26 +111,31 @@ theorem isZero_representedZariskiPullback_iff
     have : IsIso (adj.unit.app N) :=
       isIso_representedZariskiModuleAdjunction_unit_app_representedZariskiModuleAdjunction
         B S hS T N hN
-    have : (representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS T).IsRightAdjoint :=
+    have :
+        (representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS
+          T).IsRightAdjoint :=
       adj.isRightAdjoint
     have h2 := IsZero.of_iso (Functor.map_isZero
       (representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS T) h)
       (asIso (adj.unit.app N))
     exact h2
   · intro h
-    have : (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T).IsLeftAdjoint :=
+    have :
+        (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS T).IsLeftAdjoint :=
       adj.isLeftAdjoint
     exact Functor.map_isZero _ h
 
 /-- `coh X` (quasi-coherent and coherent on the small étale site) is AxiomMath's `IsCoherent`. -/
-theorem coh_iff_isCoherent (X : AlgebraicSpaces B S hS) (M : AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) :
+theorem coh_iff_isCoherent (X : AlgebraicSpaces B S hS)
+    (M : AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) :
     Spaces.coh X M ↔ IsCoherent B S hS X.1 X.2 M :=
   ⟨fun h => { toIsQuasicoherentOnSite := h.1, toIsCoherentOnSite := h.2 },
     fun h => ⟨h.toIsQuasicoherentOnSite, h.toIsCoherentOnSite⟩⟩
 
 /-- **Coherence under `ε^*`**: for `T₀` locally Noetherian, a quasi-coherent `𝒪_{T₀}`-module `N`
 is coherent if and only if `ε^*N` is coherent on `h_T` (`ε^*` is the associated module transported
-to `h_T`; AxiomMath's `isCoherent_representedQuasicoherentSchemeEquivalence_iff`, Stacks 07UA, 01BV). -/
+to `h_T`; AxiomMath's `isCoherent_representedQuasicoherentSchemeEquivalence_iff`, Stacks 07UA,
+01BV). -/
 theorem coh_representedZariskiPullback_iff
     [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (N : ((BigFppfOver.toScheme B S hS).obj T).Modules) (hN : N.IsQuasicoherent) :
@@ -152,9 +159,11 @@ theorem coh_representedZariskiPullback_iff
               h.toIsCoherentOnSite }
 
 /-- `coh X` is closed under isomorphisms. -/
-theorem coh_of_iso {X : AlgebraicSpaces B S hS} {M M' : AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2}
+theorem coh_of_iso {X : AlgebraicSpaces B S hS}
+    {M M' : AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2}
     (e : M ≅ M') (h : Spaces.coh X M) : Spaces.coh X M' :=
-  ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e h.1, Stacks.SheafOfModules.isCoherentOnSite_of_iso e h.2⟩
+  ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e h.1,
+    Stacks.SheafOfModules.isCoherentOnSite_of_iso e h.2⟩
 
 /-- **`D^+_coh` across Stacks 071Q**: for `T₀` locally Noetherian and `M ∈ D_QCoh(𝒪_{T₀})`, the
 image of `M` in `D_qc(h_T)` under the equivalence of Stacks 071Q
@@ -198,7 +207,8 @@ theorem dplusCoh_representedDuality_iff
 maps `D^+_coh(h_T)` into `D^+_coh(h_{T'})`.  It corresponds to the scheme-level `g₀^×` under the
 equivalences of Stacks 071Q (Stacks 0E6E), which preserves `D^+_Coh` (Stacks 0AU1), and `D^+_coh`
 corresponds to `D^+_Coh` (`dplusCoh_representedDuality_iff`). -/
-theorem dplusCoh_representedRightAdjoint (hZ : B.Contains (⊤_ Scheme.{u})) {T' T : BigFppfOver B S hS}
+theorem dplusCoh_representedRightAdjoint (hZ : B.Contains (⊤_ Scheme.{u}))
+    {T' T : BigFppfOver B S hS}
     (g : T' ⟶ T) [IsNoetherian ((BigFppfOver.toScheme B S hS).obj T')]
     [IsNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     [IsProper ((BigFppfOver.toScheme B S hS).map g)]
