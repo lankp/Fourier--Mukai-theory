@@ -3363,6 +3363,76 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity : ∀ (B : A
   {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
   (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
   RelativeFM.Spaces.Mates.TorIndep (CategoryTheory.CategoryStruct.id X).hom (CategoryTheory.CategoryStruct.id X).hom
+@RelativeFM.SpacesVerified.Lemma65.isNoetherianSpace_representedSpace : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  (T₀ : AlgebraicGeometry.BigFppfOver B S hS)
+  [AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)],
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ (RelativeFM.Spaces.Supported.representedSpace T₀)
+@RelativeFM.SpacesVerified.Lemma65.isClosedImmersion_residueRep : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (T₀ : AlgebraicGeometry.BigFppfOver B S hS)
+  (p : ↥((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)),
+  IsClosed {p} →
+    AlgebraicGeometry.Space.IsClosedImmersion B S hS (RelativeFM.SpacesVerified.Lemma65.residueRep T₀ p).hom.hom
+@RelativeFM.SpacesVerified.Lemma65.isPseudoCoherent_push_unit : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S},
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    ∀ (T₀ : AlgebraicGeometry.BigFppfOver B S hS)
+      [AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)]
+      (p : ↥((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)),
+      IsClosed {p} →
+        RelativeFM.Spaces.IsPseudoCoherent (RelativeFM.Spaces.Supported.representedSpace T₀)
+          ((RelativeFM.Spaces.push (RelativeFM.SpacesVerified.Lemma65.residueRep T₀ p).hom).obj
+            (RelativeFM.Spaces.BoxGeneration.unitD (RelativeFM.SpacesVerified.Lemma65.residueRep T₀ p).space))
+@RelativeFM.SpacesVerified.Lemma65.lemma_6_5_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S},
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    ∀ (T₀ : AlgebraicGeometry.BigFppfOver B S hS)
+      [AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)]
+      {E : RelativeFM.Spaces.D B S hS (RelativeFM.Spaces.Supported.representedSpace T₀)},
+      RelativeFM.Spaces.DbCoh (RelativeFM.Spaces.Supported.representedSpace T₀) E →
+        (RelativeFM.Spaces.Perf (RelativeFM.Spaces.Supported.representedSpace T₀) E ↔
+          ∀ (p : ↥((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)),
+            IsClosed {p} →
+              RelativeFM.Spaces.DbCoh (RelativeFM.Spaces.Supported.representedSpace T₀)
+                (RelativeFM.Spaces.tensorObj E
+                  ((RelativeFM.Spaces.push (RelativeFM.SpacesVerified.Lemma65.residueRep T₀ p).hom).obj
+                    (RelativeFM.Spaces.BoxGeneration.unitD (RelativeFM.SpacesVerified.Lemma65.residueRep T₀ p).space))))
+@RelativeFM.SpacesVerified.Lemma65.lemma_6_5_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} [AlgebraicGeometry.IsNoetherian S],
+  ∃ T₀,
+    AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀) ∧
+      RelativeFM.Spaces.DbCoh (RelativeFM.Spaces.Supported.representedSpace T₀) 0
+RelativeFM.SpacesVerified.pullTensorBraiding : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Mates.PullTensorBraidingInput B S hS
+RelativeFM.SpacesVerified.tensorHomDiagonalPerfect : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Mates.TensorHomDiagonalPerfectInput B S hS
+@RelativeFM.SpacesVerified.exactPairingDqc_unconditional : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {X : AlgebraicGeometry.AlgebraicSpaces B S hS} →
+        (E : (RelativeFM.Spaces.Dqc X).FullSubcategory) →
+          (hE : RelativeFM.Spaces.Perf X E.obj) → CategoryTheory.ExactPairing E (RelativeFM.Spaces.Mates.dualQc ⋯ E hE)
+@RelativeFM.SpacesVerified.pullQcBraided_unconditional : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {X X' : AlgebraicGeometry.AlgebraicSpaces B S hS} → (g : X' ⟶ X) → (RelativeFM.Spaces.pullQc ⋯ g).Braided
+@RelativeFM.SpacesVerified.prop_5_12_perfect_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : RelativeFM.Spaces.Duality.IsQcqsHom hZ f)
+  {Q : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS Y) (RelativeFM.Spaces.Dqc Y).FullSubcategory}
+  (adjY : (RelativeFM.Spaces.Dqc Y).ι ⊣ Q) (E : (RelativeFM.Spaces.Dqc Y).FullSubcategory)
+  (G₀ K : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+  RelativeFM.Spaces.Perf X K.obj →
+    CategoryTheory.IsIso (RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQc ⋯ ⋯ ⋯ ⋯ ⋯ ⋯ f ⋯ hf adjY E G₀ K)
+@RelativeFM.SpacesVerified.prop_5_12_perfect_nonVacuity_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  (T₀ : AlgebraicGeometry.BigFppfOver B S hS),
+  AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀) →
+    RelativeFM.Spaces.Duality.IsQcqsHom hZ
+        (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.Supported.representedSpace T₀)) ∧
+      (∃ Q, Nonempty ((RelativeFM.Spaces.Dqc (RelativeFM.Spaces.Supported.representedSpace T₀)).ι ⊣ Q)) ∧
+        RelativeFM.Spaces.Perf (RelativeFM.Spaces.Supported.representedSpace T₀)
+          (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.Supported.representedSpace T₀)).obj
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4021,5 +4091,24 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity : ∀ (B : A
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma65.isNoetherianSpace_representedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma65.isClosedImmersion_residueRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma65.isPseudoCoherent_push_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma65.lemma_6_5_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Lemma65.lemma_6_5_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.pullTensorBraiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.tensorHomDiagonalPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.exactPairingDqc_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.pullQcBraided_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.prop_5_12_perfect_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.prop_5_12_perfect_nonVacuity_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
