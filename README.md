@@ -34,7 +34,8 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13, 5.14, Proposition 5.6.  Open: Propositions 5.12, 5.16, Lemma 5.15, Theorem 5.18 |
 | §6 Properness and base change | done: Lemmas 6.1, 6.10–6.13; one direction each of Propositions 6.2, 6.8.  Open: the rest |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
-| §8 Derived reflexivity, §9 Base change for adjoints | open |
+| §8 Derived reflexivity | in progress |
+| §9 Base change for adjoints | Lemma 9.1 (from two base-change hypotheses), 9.2 (perfect case), 9.3, 9.5, 9.6 (conditional on §5 results); in progress |
 | §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2.  Open: the rest |
 | §11 Elliptic fibrations, §12 Openness of loci | open |
 | Appendix A | **done** |

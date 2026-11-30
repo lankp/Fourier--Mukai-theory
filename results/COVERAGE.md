@@ -178,10 +178,10 @@ absent.
 | Lem 8.5 | `lem:involution_for_f_perfect` | — | |
 | Lem 9.1 | `lem:base_change_relative_formula` | C (from two precisely stated base-change premises) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/UpperTimes.lean` `lemma_9_1_of` (the mate `β` of `θ⁻¹` invertible on all of `D_qc`), `lemma_9_1_of_iso` (transported to `f^!`), from `EtaleChartBaseChange f` (Lemma 2.23, second part, case (1), applied with the base-changed proper morphism of finite Tor dimension, as the maintainer confirmed) and `AffineBaseChange f` (Stacks 0E5I (1)); the cube is taken over an affine chart (wave 14).  **To do in `SpacesVerified`**: 0E5I (1) from AxiomMath, Lemma 2.23 case (1) on all of `D_qc` for étale maps from affines, and the identification of `β` with `upperTimesBaseChange` / AxiomMath's base change map. |
 | Lem 9.2 | `lem:base_change_relative_dualizing_complex` | C (proved for E perfect; the f-perfect case open) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/RelativeDual.lean` `relativeDualBaseChange`, `isIso_relativeDualBaseChange_iff`, `lemma_9_2_perfect_of` (E perfect, via Lemma 2.16 (1)) (wave 14).  **Open**: E ∈ D^b_coh f-perfect, as stated; needs the duality maps of Stacks 0E58/0GG4/0GG5, 0E5L and 0H9A for spaces and the compatibility diagram of the proof. |
-| Prop 9.3 | `prop:right_adjoint_pullback` | — | |
+| Prop 9.3 | `prop:right_adjoint_pullback` | C (factorized: from Lemma 9.2 for the kernel and Prop 5.12 at G = 𝒪) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `transform` (`Φ_K`), `transformAdj` (`Φ_K ⊣ Rp₁_*𝐑𝓗om(K, p₂^×-)`, no premise), `prop_9_3_of` (the paper's adjunction from Lemma 9.2 for `K` and Prop 5.12 (II) at `G = 𝒪`) (wave 14).  Not rendered: the "in particular" clauses (need Lemma 5.15).  Tensor factors in the order of GL26's proofs. |
 | Cor 9.4 | `cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh` | — | |
-| Lem 9.5 | `lem:left_adjoint` | — | |
-| Prop 9.6 | `prop:left_adjoint_pullback` | — | |
+| Lem 9.5 | `lem:left_adjoint` | C (factorized: from the adjunction of Theorem 5.18) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `transformLeftAdjOfIso`, `lemma_9_5_of` (from the adjunction of Thm 5.18 for `(p₁, K)`) (wave 14). |
+| Prop 9.6 | `prop:left_adjoint_pullback` | C (factorized: from Lemma 9.2 and the adjunction of Theorem 5.18) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `prop_9_6_of` (wave 14). |
 
 ### §10 Full faithfulness and equivalences, §11 Elliptic fibrations
 
