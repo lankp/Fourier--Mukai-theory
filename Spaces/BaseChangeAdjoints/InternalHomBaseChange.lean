@@ -2,6 +2,7 @@
 import FourierMukai.Prelim.BaseChangeMates
 import Spaces.QuasiPerfectRest.BidualityPush
 import StacksFrontier.CategoryTheory.Monoidal.Rigid
+import Spaces.BaseChangeAdjoints.MonoidalMate
 
 /-!
 # Internal Homs, monoidal functors and the trace: categorical steps of GL26 Lemma 9.2
@@ -22,6 +23,9 @@ is an object `I` with an evaluation `e : I ⊗ K ⟶ L` such that `g ↦ g ▷ K
 * `bijective_map_evaluation`: a monoidal functor `F` carries an internal Hom from a dualizable `K`
   into `𝟙` to an internal Hom from `F K` into `𝟙`, with evaluation
   `F I ⊗ F K ⟶ F(I ⊗ K) ⟶ F 𝟙 ⟶ 𝟙` (duals are preserved: AxiomMath's `ExactPairing.map`).
+* `pushPairing_eq_μ`: the pairing `G I ⊗ G K ⟶ G (I ⊗ K)` of `BidualityPush.lean` (projection
+  map, then counit) is the tensorator of the lax monoidal structure of the right adjoint `G`
+  (Mathlib's `Adjunction.rightAdjointLaxMonoidal`), i.e. the relative cup product (Stacks 0B6C).
 * `PullPushData.theta_comp_map_beta_comp_counit`: **Stacks 0E5L, categorically**: for a square of
   a `PullPushData` with invertible `θ_□` and right adjoints `p^×`, `(p')^×` of the pushforwards, the
   base change map `β_□ = mate(θ_□⁻¹)` is compatible with the traces (the counits):
@@ -81,6 +85,28 @@ theorem bijective_map_evaluation (F : C ⥤ D) [F.Monoidal] {K I : C} (K' : C) [
       fun y => ⟨y ≫ F.map i.inv, by simp [← Functor.map_comp]⟩⟩
 
 end InternalHom
+
+section CupProduct
+
+variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
+  {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] [BraidedCategory D]
+  {F : C ⥤ D} [F.Braided] {G : D ⥤ C} (adj : F ⊣ G)
+
+/-- **The pairing of `BidualityPush.lean` is the relative cup product**: `pushPairing adj I K`
+(the projection map `G I ⊗ G K ⟶ G (F G I ⊗ K)` followed by `G` of the counit) is the tensorator
+`μ G I K` of the lax monoidal structure `Adjunction.rightAdjointLaxMonoidal` of the right adjoint
+`G` (Stacks 0B6C: both are adjoint to `F(G I ⊗ G K) ≅ F G I ⊗ F G K ⟶ I ⊗ K`). -/
+theorem pushPairing_eq_μ (I K : D) :
+    letI := adj.rightAdjointLaxMonoidal
+    QuasiPerfectRest.pushPairing adj I K = LaxMonoidal.μ G I K := by
+  let := adj.rightAdjointLaxMonoidal
+  apply MonoidalProjectionFormula.ext_of_counit adj
+  rw [map_rightAdjointLaxMonoidal_μ_comp_counit, QuasiPerfectRest.pushPairing, Functor.map_comp,
+    Category.assoc, MonoidalProjectionFormula.counit_naturality',
+    MonoidalProjectionFormula.map_projectionFormulaMap_comp_counit_assoc, whisker_exchange,
+    tensorHom_def]
+
+end CupProduct
 
 /-! ### Stacks 0E5L -/
 

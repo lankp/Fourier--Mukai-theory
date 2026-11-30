@@ -201,3 +201,4 @@ StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation
 StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
 StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+StacksFrontier.CategoryTheory.Monoidal.ConjugateMonoidal
