@@ -30,7 +30,8 @@ Guisado Villalgordo–Lank (GL26), §2.4 (`sec:duality`), subsections `sec:duali
 * **`f^!` depends on the chosen compactification.**  GL26 defines `f^!` by Neeman's
   Construction 9.4: "if `f = p ∘ j` is a Nagata compactification, then `f^! := Lj^* ∘ p^×`".
   Here `upperShriek c` is that functor for the compactification `c`; that it does not depend on
-  `c` up to isomorphism is part of Neeman's theory and is not proved here.  The statements of
+  `c` up to isomorphism is proved in `SpacesVerified/Duality/Domination.lean`
+  (`nonempty_upperShriek_iso`, following Neeman's Construction 9.4).  The statements of
   `Spaces/Duality/` are made for *every* compactification, which is the strongest reading.
   Existence of a compactification is Nagata's theorem for algebraic spaces (Stacks 0F4D,
   AxiomMath's `hasCompactification_of_isSeparated_of_isFiniteType`); it is not needed for the

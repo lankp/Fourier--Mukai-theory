@@ -23,12 +23,12 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-55 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+54 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
 |---|---|
-| §2 Preliminaries | done, except: Lemma 2.21; parts of Lemmas 2.13, 2.23, 2.24 (in progress) |
+| §2 Preliminaries | done, except parts of Lemmas 2.13, 2.21, 2.23, 2.24 (in progress) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13, 5.14, Proposition 5.6.  Open: Propositions 5.12, 5.16, Lemma 5.15, Theorem 5.18 |
@@ -53,8 +53,9 @@ statement differs from the paper's (for example a hypothesis that turned out not
 * **Neeman**: Theorem 5.1 of *The Grothendieck duality theorem via Bousfield's techniques and
   Brown representability* (1996), both directions; from *An improvement on the base-change
   theorem and the functor `f^!`* (arXiv:1406.7599), for algebraic spaces and only what GL26
-  needs: the maps `χ`, `σ` and base change for `f^×` (more in progress: independence of the
-  compactification, `ρ`).
+  needs: the maps `χ`, `σ`; base change for `f^×` along open and étale maps (Stacks 0A9C, 0A9P
+  for spaces; Neeman 5.19/5.20); independence of `f^!` from the compactification
+  (Construction 9.4); `ρ(f,g)` on `D^+`.
 * **Lank 2026c**, Proposition 1.4: for `s` separated étale, `Ls^*` is essentially dense.
 * **Stacks Project results not in AxiomMath for algebraic spaces**: Tag 068W (perfectness from
   the fibres), Tag 08J9 (tensor–hom), the tensor product of pseudo-coherent complexes on a
