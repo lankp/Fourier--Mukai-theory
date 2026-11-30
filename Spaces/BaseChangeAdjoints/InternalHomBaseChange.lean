@@ -207,7 +207,7 @@ Stacks 0E5L: `PullPushData.theta_comp_map_beta_comp_counit`) and `c : u 𝟙 ≅
 internal Hom from `K` to `a 𝟙` (`I = 𝐑𝓗om(K, f^×𝒪)`), `I'` one from `v K` to `a' 𝟙`, and
 `φ : v I ⟶ I'` the morphism adjoint to `v I ⊗ v K ⟶ v(I ⊗ K) ⟶ v a 𝟙 ⟶ a' u 𝟙 ≅ a' 𝟙` (`hφ`;
 GL26's `θ_K`).  If `G K` is dualizable, the projection maps of `K` and `v K` are invertible and
-`θ` is invertible at `I` and `K`, then **`G' φ` is an isomorphism**.
+`θ` is invertible at `I` and `K` (`hθI`, `hθK`), then **`G' φ` is an isomorphism**.
 
 GL26's argument through the diagram `diag:relative_dual_base_change_compatibility`: `u(G I)` and
 `G'(I')` are both internal Homs from `u(G K) ≅ G'(v K)` to `𝟙` (Stacks 0GG5 as
@@ -231,7 +231,9 @@ theorem isIso_map_of_evaluation
     (K' : CX) [ExactPairing (G.obj K) K']
     [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj K Z)]
     [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj K) Z)]
-    [IsIso (θ.app I)] [IsIso (θ.app K)] : IsIso (G'.map φ) := by
+    (hθI : IsIso (θ.app I)) (hθK : IsIso (θ.app K)) : IsIso (G'.map φ) := by
+  have := hθI
+  have := hθK
   let := adj.rightAdjointLaxMonoidal
   let := adj₂.rightAdjointLaxMonoidal
   -- `u (G I)` is an internal Hom from `u (G K)` to `𝟙`
@@ -275,7 +277,8 @@ theorem isIso_map_whiskerRight_of_evaluation
     (P P' : CY) [ExactPairing P P'] (K' : CX) [ExactPairing (G.obj (P ⊗ K)) K']
     [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj (P ⊗ K) Z)]
     [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj (P ⊗ K)) Z)]
-    [IsIso (θ.app (I ⊗ P'))] [IsIso (θ.app (P ⊗ K))] : IsIso (G'.map (φ ▷ v.obj P')) := by
+    (hθI : IsIso (θ.app (I ⊗ P'))) (hθK : IsIso (θ.app (P ⊗ K))) :
+    IsIso (G'.map (φ ▷ v.obj P')) := by
   let := ExactPairing.map v P P'
   have hI'' := bijective_whiskerRight_whiskerLeft_comp
     (QuasiPerfectRest.bijective_twistEvaluation hI' (v.obj P) (v.obj P')) (δ v P K)
@@ -283,6 +286,7 @@ theorem isIso_map_whiskerRight_of_evaluation
     (QuasiPerfectRest.bijective_twistEvaluation hI P P') hI'' (δ v I P' ≫ φ ▷ v.obj P')
     (by simpa only [Category.assoc] using
       twistEvaluation_map v e e' φ (β.app (𝟙_ CX) ≫ a'.map c.hom) (by simpa using hφ) P P') K'
+    hθI hθK
   rw [Functor.map_comp] at key
   exact IsIso.of_isIso_comp_left (G'.map (δ v I P')) _
 

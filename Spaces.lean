@@ -13,6 +13,7 @@ import Spaces.BaseChangeAdjoints.BetaIso
 import Spaces.BaseChangeAdjoints.Corollary94
 import Spaces.BaseChangeAdjoints.Inputs
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
+import Spaces.BaseChangeAdjoints.Lemma92
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.NonVacuity

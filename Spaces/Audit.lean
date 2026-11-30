@@ -55,6 +55,7 @@ import Spaces.BaseChangeAdjoints.Proposition93
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
+import Spaces.BaseChangeAdjoints.Lemma92
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -1288,10 +1289,16 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.twistEvaluation_map
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_evaluation
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_moduleCompIso_hom
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_eqToHom_pull
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mate_comparison
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.theta_eq_mate_moduleCompIso
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.mate_comparison_tensor
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullComp_hom_eq
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_hom
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_qc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_eqToHom_pullQc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_theta_qc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullMonoidal_μ
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.homEquiv_symm_qcHomPullbackMap
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.homEquiv_symm_relativeDualBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.adj_eq_pullQcPushQcAdj
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullPushData.theta_comp_map_beta_comp_counit
 #print axioms RelativeFM.Spaces.Elliptic.structureUnit_baseChange

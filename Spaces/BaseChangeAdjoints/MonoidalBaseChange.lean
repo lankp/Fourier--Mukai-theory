@@ -3,6 +3,7 @@ import Spaces.BaseChangeAdjoints.Inputs
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.Mates.MonoidalPull
 import Spaces.BaseChange.Cube
+import Spaces.Mates.Qcqs
 
 /-!
 # The base change map `θ_□` is monoidal (Stacks 0H9A, cup products)
@@ -16,28 +17,24 @@ of `L(-)^*` is monoidal (GL26 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`, monoida
 
 * `isMonoidal_moduleCompIso_hom`: the compositor `d_{f,g} : Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` of Stacks
   0D6D is a monoidal natural isomorphism, for the monoidal structures `pullMonoidal` (Stacks 07A4);
-* `isMonoidal_mate_comparison`: hence (doctrinal adjunction, `isMonoidal_mateEquiv`) its mate
-  `θ_□` is monoidal for the lax monoidal structures of `Rf_*`, `Rf'_*` as right adjoints
-  (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup product,
-  `pushPairing_eq_μ`);
-* `theta_eq_mate_moduleCompIso`: this mate is `θ_□` of `pullPushData` (GL26 Lemma-Definition 7.13);
-* `mate_comparison_tensor`: the resulting identity of morphisms, componentwise.
-
-Everything is on `D(𝒪)`; `θ_□` of `D_qc` (`lemma_2_13`) is componentwise the same
-(`PullPseudofunctor.Restriction.theta_app_hom`), as are the monoidal structures
-(`pullQcMonoidal`, `liftMonoidal_μ_hom`).
+* `isMonoidal_pullComp_hom`, `isMonoidal_pullComp_qc`: hence so are the composition isomorphisms
+  of `pullPushData` on `D(𝒪)` (`pullComp_hom_eq`) and of `lemma_2_13` on `D_qc`;
+* `isMonoidal_theta_qc`: hence (doctrinal adjunction, `isMonoidal_mateEquiv`) `θ_□` of
+  `lemma_2_13`, the mate of `λ_□`, is monoidal for the lax monoidal structures of `Rf_*`, `Rf'_*`
+  as right adjoints (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup
+  product, `pushPairing_eq_μ`).
 
 ## Inputs
 
 * `PullTensorCompInput` (this directory): Stacks 07A4 is compatible with the compositors of 0D6D;
   AxiomMath's `smallEtaleDerivedPullbackTensorIso_comp`.
 * `Mates.PullTensorAssocInput` (for `pullMonoidal`), `BaseChange.CompIsoAgreeInput` (two
-  spellings of 0D6D).
+  spellings of 0D6D), Stacks 08F4, 08F5, 08FA (for `D_qc`).
 
 ## Non-vacuity
 
-The hypotheses are statements of AxiomMath theorems and a commutative square of algebraic spaces;
-the identity square is one.
+The hypotheses are statements of AxiomMath theorems and a commutative square of `Sp`; the identity
+square is one.
 -/
 
 noncomputable section
@@ -80,84 +77,132 @@ theorem isMonoidal_moduleCompIso_hom {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶
   rw [OplaxMonoidal.comp_δ, pullMonoidal_δ, pullMonoidal_δ, pullMonoidal_δ, Category.assoc]
   exact h
 
-/-- The identification `Lk₁^* = Lk₂^*` along an equality `k₁ = k₂` is monoidal. -/
-theorem isMonoidal_eqToHom_pull {X Y : AlgebraicSpaces B S hS} {k₁ k₂ : X ⟶ Y} (h : k₁ = k₂) :
-    letI := monoidalD X; letI := monoidalD Y
-    letI := pullMonoidal hassoc k₁; letI := pullMonoidal hassoc k₂
-    NatTrans.IsMonoidal (eqToHom (congrArg (fun k => pull k) h)) := by
-  subst h
-  let := monoidalD X; let := monoidalD Y
-  let := pullMonoidal hassoc k₁
-  exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 (pull k₁)))
-
-variable {X' X Z' Z : AlgebraicSpaces B S hS} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'}
-  {q' : X' ⟶ X}
-
-include hcomp in
-/-- **The base change map `θ_□` is monoidal**: for a commutative square `q' ≫ p = p' ≫ q`, the
-mate `Lq^* Rp_* ⟶ Rp'_* L(q')^*` of `λ_□ : Lq^* ⋙ L(p')^* ≅ Lp^* ⋙ L(q')^*` (the composite of
-compositors of Stacks 0D6D, as in `BaseChange.mate_lam_eq`) is a monoidal natural transformation,
-for the monoidal structures `pullMonoidal` of the pullbacks and the lax monoidal structures
-`Adjunction.rightAdjointLaxMonoidal` of `Rp_*`, `Rp'_*` (the relative cup products, Stacks 0B6C).
-Doctrinal adjunction (`isMonoidal_mateEquiv`) applied to `λ_□`, which is monoidal by
-`isMonoidal_moduleCompIso_hom`. -/
-theorem isMonoidal_mate_comparison (w : q' ≫ p = p' ≫ q) :
-    letI := monoidalD X; letI := monoidalD Z; letI := monoidalD X'; letI := monoidalD Z'
-    letI := pullMonoidal hassoc p; letI := pullMonoidal hassoc q
-    letI := pullMonoidal hassoc p'; letI := pullMonoidal hassoc q'
-    letI := (pullPushAdj p).rightAdjointLaxMonoidal
-    letI := (pullPushAdj p').rightAdjointLaxMonoidal
-    NatTrans.IsMonoidal (mateEquiv (pullPushAdj p) (pullPushAdj p') ((moduleCompIso p' q).hom ≫
-      (moduleCompIso q' p ≪≫ eqToIso (congrArg (fun f ↦ pull f) w)).inv)) := by
-  let := monoidalD X; let := monoidalD Z; let := monoidalD X'; let := monoidalD Z'
-  let := pullMonoidal hassoc p; let := pullMonoidal hassoc q
-  let := pullMonoidal hassoc p'; let := pullMonoidal hassoc q'
-  let := pullMonoidal hassoc (q' ≫ p); let := pullMonoidal hassoc (p' ≫ q)
-  have := isMonoidal_moduleCompIso_hom hassoc hcomp p' q
-  have := isMonoidal_moduleCompIso_hom hassoc hcomp q' p
-  have := isMonoidal_eqToHom_pull hassoc w
-  have : NatTrans.IsMonoidal (moduleCompIso q' p ≪≫ eqToIso (congrArg (fun f ↦ pull f) w)).hom :=
-    inferInstanceAs (NatTrans.IsMonoidal ((moduleCompIso q' p).hom ≫ eqToHom _))
-  exact isMonoidal_mateEquiv _ _ _
-
 variable (hA : CompIsoAgreeInput B S hS)
 
 include hA in
-/-- `θ_□` of `pullPushData` (GL26 Lemma-Definition 7.13) is the mate of the comparison of
-`isMonoidal_mate_comparison` (Stacks 0D6D's two spellings agree, `CompIsoAgreeInput`). -/
-theorem theta_eq_mate_moduleCompIso (sq : CommSq p' q' q p) :
-    (pullPushData B S hS).theta sq =
-      mateEquiv (pullPushAdj p) (pullPushAdj p') ((moduleCompIso p' q).hom ≫
-        (moduleCompIso q' p ≪≫ eqToIso (congrArg (fun f ↦ pull f) sq.w.symm)).inv) :=
-  (theta_eq_mate sq).trans (mate_lam_eq hA sq sq.w.symm)
+/-- The composition isomorphism `L(f ≫ g)^* ≅ Lg^* ⋙ Lf^*` of `pullPushData` (AxiomMath's canonical
+0D6D datum) is the inverse of the compositor `BaseChange.moduleCompIso` (the two spellings of 0D6D
+agree, `CompIsoAgreeInput`). -/
+theorem pullComp_hom_eq {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    (BaseChange.pullComp B S hS f g).hom = (moduleCompIso f g).inv := by
+  rw [BaseChange.pullComp, Iso.symm_hom, canon_iso_eq_compIso, ← hA]
+  simp
 
-include hcomp in
-/-- **Stacks 0H9A, the cup product part**: the base change map `θ_□` is compatible with the
-relative cup products: for `A, A' ∈ D(𝒪_X)`,
-`Lq^*(Rp_*A ⊗ Rp_*A') ⟶ Lq^*Rp_*(A ⊗ A') ⟶ Rp'_*L(q')^*(A ⊗ A')` equals
-`Lq^*Rp_*A ⊗ Lq^*Rp_*A' ⟶ Rp'_*L(q')^*A ⊗ Rp'_*L(q')^*A' ⟶ Rp'_*(L(q')^*A ⊗ L(q')^*A')
-⟶ Rp'_*L(q')^*(A ⊗ A')` after `Lq^*(Rp_*A ⊗ Rp_*A') ≅ Lq^*Rp_*A ⊗ Lq^*Rp_*A'`.  The tensor clause
-of `isMonoidal_mate_comparison`. -/
-theorem mate_comparison_tensor (w : q' ≫ p = p' ≫ q) (A A' : D B S hS X) :
-    letI := monoidalD X; letI := monoidalD Z; letI := monoidalD X'; letI := monoidalD Z'
-    letI := pullMonoidal hassoc p; letI := pullMonoidal hassoc q
-    letI := pullMonoidal hassoc p'; letI := pullMonoidal hassoc q'
-    letI := (pullPushAdj p).rightAdjointLaxMonoidal
-    letI := (pullPushAdj p').rightAdjointLaxMonoidal
-    μ (pull q) ((push p).obj A) ((push p).obj A') ≫ (pull q).map (μ (push p) A A') ≫
-        (mateEquiv (pullPushAdj p) (pullPushAdj p') ((moduleCompIso p' q).hom ≫
-          (moduleCompIso q' p ≪≫ eqToIso (congrArg (fun f ↦ pull f) w)).inv)).app (A ⊗ A') =
-      ((mateEquiv (pullPushAdj p) (pullPushAdj p') ((moduleCompIso p' q).hom ≫
-          (moduleCompIso q' p ≪≫ eqToIso (congrArg (fun f ↦ pull f) w)).inv)).app A ⊗ₘ
-        (mateEquiv (pullPushAdj p) (pullPushAdj p') ((moduleCompIso p' q).hom ≫
-          (moduleCompIso q' p ≪≫ eqToIso (congrArg (fun f ↦ pull f) w)).inv)).app A') ≫
-        μ (push p') ((pull q').obj A) ((pull q').obj A') ≫ (push p').map (μ (pull q') A A') := by
-  let := monoidalD X; let := monoidalD Z; let := monoidalD X'; let := monoidalD Z'
-  let := pullMonoidal hassoc p; let := pullMonoidal hassoc q
-  let := pullMonoidal hassoc p'; let := pullMonoidal hassoc q'
-  let := (pullPushAdj p).rightAdjointLaxMonoidal
-  let := (pullPushAdj p').rightAdjointLaxMonoidal
-  have h := (isMonoidal_mate_comparison hassoc hcomp w).tensor A A'
-  simpa only [LaxMonoidal.comp_μ, Category.assoc] using h
+include hcomp hA in
+/-- **GL26 Lemma 2.13, monoidal (`d_{f,g}`), on `D(𝒪)`**: the composition isomorphism
+`L(f ≫ g)^* ≅ Lg^* ⋙ Lf^*` of `pullPushData` is monoidal (`isMonoidal_moduleCompIso_hom`). -/
+theorem isMonoidal_pullComp_hom {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    letI := monoidalD X; letI := monoidalD Y; letI := monoidalD Z
+    letI := pullMonoidal hassoc f; letI := pullMonoidal hassoc g
+    letI := pullMonoidal hassoc (f ≫ g)
+    NatTrans.IsMonoidal (BaseChange.pullComp B S hS f g).hom := by
+  let := monoidalD X; let := monoidalD Y; let := monoidalD Z
+  let := pullMonoidal hassoc f; let := pullMonoidal hassoc g
+  let := pullMonoidal hassoc (f ≫ g)
+  have := isMonoidal_moduleCompIso_hom hassoc hcomp f g
+  rw [pullComp_hom_eq hA]
+  infer_instance
+
+
+variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS) (h08FA : Tag08FAInput B S hS)
+  {hZ : B.Contains (⊤_ Scheme.{u})}
+
+include hcomp hA in
+/-- **GL26 Lemma 2.13, monoidal (`d_{f,g}`), on `D_qc`**: the composition isomorphism
+`L(f ≫ g)^* ≅ Lg^* ⋙ Lf^*` of `lemma_2_13` is monoidal for the monoidal structures
+`pullQcMonoidal`.  Componentwise `isMonoidal_pullComp_hom`. -/
+theorem isMonoidal_pullComp_qc {X Y Z : Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Y.obj h08F5
+    letI := monoidalDqc Z.obj h08F5
+    letI := pullQcMonoidal hassoc h08F4 h08F5 f.hom
+    letI := pullQcMonoidal hassoc h08F4 h08F5 g.hom
+    letI := pullQcMonoidal hassoc h08F4 h08F5 (f ≫ g).hom
+    NatTrans.IsMonoidal (F₁ := pullQc h08F4 (f ≫ g).hom)
+      (F₂ := pullQc h08F4 g.hom ⋙ pullQc h08F4 f.hom)
+      ((lemma_2_13 hZ h08F4 h08FA).pullComp f g).hom := by
+  let := monoidalDqc X.obj h08F5; let := monoidalDqc Y.obj h08F5
+  let := monoidalDqc Z.obj h08F5
+  let := pullQcMonoidal hassoc h08F4 h08F5 f.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 g.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 (f ≫ g).hom
+  have : IsIso (C := (Dqc X.obj).FullSubcategory)
+      (((lemma_2_13 hZ h08F4 h08FA).pullComp f g).hom.app (𝟙_ (Dqc Z.obj).FullSubcategory)) :=
+    Iso.isIso_hom (((lemma_2_13 hZ h08F4 h08FA).pullComp f g).app _)
+  refine @isMonoidal_of_δ _ _ _ _ _ _ (pullQc h08F4 (f ≫ g).hom)
+    (pullQc h08F4 g.hom ⋙ pullQc h08F4 f.hom) _ _ _ this fun A A' => ?_
+  let := monoidalD X.obj; let := monoidalD Y.obj; let := monoidalD Z.obj
+  let := pullMonoidal hassoc f.hom; let := pullMonoidal hassoc g.hom
+  let := pullMonoidal hassoc (f.hom ≫ g.hom)
+  have := isMonoidal_pullComp_hom hassoc hcomp hA f.hom g.hom
+  have hD := NatTrans.IsMonoidal.app_tensor_comp_δ (BaseChange.pullComp B S hS f.hom g.hom).hom
+    A.obj A'.obj
+  apply ObjectProperty.hom_ext
+  exact hD
+
+
+/-- The identification `Lk₁^* = Lk₂^*` of `D_qc` along an equality `k₁ = k₂` is monoidal. -/
+theorem isMonoidal_eqToHom_pullQc {X Y : AlgebraicSpaces B S hS} {k₁ k₂ : X ⟶ Y} (h : k₁ = k₂) :
+    letI := monoidalDqc X h08F5; letI := monoidalDqc Y h08F5
+    letI := pullQcMonoidal hassoc h08F4 h08F5 k₁; letI := pullQcMonoidal hassoc h08F4 h08F5 k₂
+    NatTrans.IsMonoidal (eqToHom (congrArg (fun k => pullQc h08F4 k) h)) := by
+  subst h
+  let := monoidalDqc X h08F5; let := monoidalDqc Y h08F5
+  let := pullQcMonoidal hassoc h08F4 h08F5 k₁
+  exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 (pullQc h08F4 k₁)))
+
+variable {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+
+include hcomp hA in
+/-- **The base change map `θ_□` of `D_qc` is monoidal** (Stacks 0H9A, the cup product part): for a
+commutative square of quasi-compact quasi-separated spaces, `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of
+`lemma_2_13` (GL26 Lemma-Definition 7.13) is a monoidal natural transformation for the monoidal
+structures `pullQcMonoidal` of the pullbacks and the lax monoidal structures
+`Adjunction.rightAdjointLaxMonoidal` of `Rp_*`, `Rp'_*` (the relative cup products,
+`pushPairing_eq_μ`).  Doctrinal adjunction (`isMonoidal_mateEquiv`) for `θ_□ = mate(λ_□)`, with
+`λ_□` monoidal by `isMonoidal_pullComp_qc`.  (Comparing the components of `θ_□` on `D_qc` with
+those on `D(𝒪)` instead makes the kernel unfold `PullPushData.theta`; see
+`Mates.isIso_theta_of_forall_app`.) -/
+theorem isMonoidal_theta_qc (sq : CommSq p' q' q p) :
+    letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Z.obj h08F5
+    letI := monoidalDqc X'.obj h08F5; letI := monoidalDqc Z'.obj h08F5
+    letI := pullQcMonoidal hassoc h08F4 h08F5 p.hom; letI := pullQcMonoidal hassoc h08F4 h08F5 q.hom
+    letI := pullQcMonoidal hassoc h08F4 h08F5 p'.hom
+    letI := pullQcMonoidal hassoc h08F4 h08F5 q'.hom
+    letI := @Adjunction.rightAdjointLaxMonoidal _ _ _ _ _ _ (pullQc h08F4 p.hom)
+      (pushQc h08FA p.hom (isQcqsHom p).qc (isQcqsHom p).qs) ((lemma_2_13 hZ h08F4 h08FA).adj p) _
+    letI := @Adjunction.rightAdjointLaxMonoidal _ _ _ _ _ _ (pullQc h08F4 p'.hom)
+      (pushQc h08FA p'.hom (isQcqsHom p').qc (isQcqsHom p').qs)
+      ((lemma_2_13 hZ h08F4 h08FA).adj p') _
+    NatTrans.IsMonoidal
+      (F₁ := pushQc h08FA p.hom (isQcqsHom p).qc (isQcqsHom p).qs ⋙ pullQc h08F4 q.hom)
+      (F₂ := pullQc h08F4 q'.hom ⋙ pushQc h08FA p'.hom (isQcqsHom p').qc (isQcqsHom p').qs)
+      ((lemma_2_13 hZ h08F4 h08FA).theta sq) := by
+  let := monoidalDqc X.obj h08F5; let := monoidalDqc Z.obj h08F5
+  let := monoidalDqc X'.obj h08F5; let := monoidalDqc Z'.obj h08F5
+  let := pullQcMonoidal hassoc h08F4 h08F5 p.hom; let := pullQcMonoidal hassoc h08F4 h08F5 q.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 p'.hom; let := pullQcMonoidal hassoc h08F4 h08F5 q'.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 (p' ≫ q).hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 (q' ≫ p).hom
+  let adjp : pullQc h08F4 p.hom ⊣ pushQc h08FA p.hom (isQcqsHom p).qc (isQcqsHom p).qs :=
+    (lemma_2_13 hZ h08F4 h08FA).adj p
+  let adjp' : pullQc h08F4 p'.hom ⊣ pushQc h08FA p'.hom (isQcqsHom p').qc (isQcqsHom p').qs :=
+    (lemma_2_13 hZ h08F4 h08FA).adj p'
+  let c₁ : pullQc h08F4 (p' ≫ q).hom ≅ pullQc h08F4 q.hom ⋙ pullQc h08F4 p'.hom :=
+    (lemma_2_13 hZ h08F4 h08FA).pullComp p' q
+  let c₂ : pullQc h08F4 (q' ≫ p).hom ≅ pullQc h08F4 p.hom ⋙ pullQc h08F4 q'.hom :=
+    (lemma_2_13 hZ h08F4 h08FA).pullComp q' p
+  have : NatTrans.IsMonoidal c₁.hom := isMonoidal_pullComp_qc hassoc hcomp hA h08F4 h08F5 h08FA p' q
+  have : NatTrans.IsMonoidal c₂.hom := isMonoidal_pullComp_qc hassoc hcomp hA h08F4 h08F5 h08FA q' p
+  have := isMonoidal_eqToHom_pullQc hassoc h08F4 h08F5 (congrArg (fun k => k.hom) sq.w)
+  have hlam : ((lemma_2_13 hZ h08F4 h08FA).lam sq).hom =
+      c₁.inv ≫ eqToHom (congrArg (fun k => pullQc h08F4 k) (congrArg (fun k => k.hom) sq.w)) ≫
+        c₂.hom := rfl
+  have : NatTrans.IsMonoidal (F₁ := pullQc h08F4 q.hom ⋙ pullQc h08F4 p'.hom)
+      (F₂ := pullQc h08F4 p.hom ⋙ pullQc h08F4 q'.hom)
+      ((lemma_2_13 hZ h08F4 h08FA).lam sq).hom := by
+    rw [hlam]
+    infer_instance
+  exact isMonoidal_mateEquiv (G := pullQc h08F4 q.hom) (H := pullQc h08F4 q'.hom) adjp adjp'
+    ((lemma_2_13 hZ h08F4 h08FA).lam sq).hom
 
 end RelativeFM.Spaces.BaseChangeAdjoints
