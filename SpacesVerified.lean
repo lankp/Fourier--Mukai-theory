@@ -36,6 +36,7 @@ import SpacesVerified.Dualizable
 import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.InternalHom
 import SpacesVerified.InternalHomCoherence
+import SpacesVerified.Involution
 import SpacesVerified.Kernels
 import SpacesVerified.LP26
 import SpacesVerified.LP26Inputs
@@ -81,7 +82,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
-`Section6Rest.lean`, `ReflexiveLocus.lean`; GL26 Lemmas
+`Section6Rest.lean`, `ReflexiveLocus.lean`, `Involution.lean`; GL26 Lemmas
 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.

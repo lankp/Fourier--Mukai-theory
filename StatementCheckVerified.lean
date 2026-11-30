@@ -479,6 +479,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
 #check @RelativeFM.SpacesVerified.Duality.lemma_5_15
 #check @RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
+#check @RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
+#check @RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -944,3 +946,5 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
+#print axioms RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
+#print axioms RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
