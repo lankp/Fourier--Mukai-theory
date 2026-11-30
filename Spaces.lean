@@ -99,6 +99,7 @@ import Spaces.Mates.SplitUnit
 import Spaces.Mates.TorConverse
 import Spaces.NonVacuity
 import Spaces.Openness.Corollary124
+import Spaces.Openness.Corollary125
 import Spaces.Openness.CubeComposition
 import Spaces.Openness.IsoTransport
 import Spaces.Openness.Lemma122

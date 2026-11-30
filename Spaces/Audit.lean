@@ -859,7 +859,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Locus.perfectFibreLocus_of_isZero
 #print axioms RelativeFM.Spaces.Locus.nonVacuity_openSubspace
 -- GL26 §12 (`Spaces/Openness/`): transport along isomorphisms, iterated base change, Lemma 12.2,
--- Corollary 12.4
+-- Corollaries 12.4, 12.5
 #print axioms RelativeFM.Spaces.Openness.fullyFaithfulOn_conj
 #print axioms RelativeFM.Spaces.Openness.isEquivalenceOn_conj
 #print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_conj
@@ -896,6 +896,14 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.fmLocus_baseChangeKernel_subset
 #print axioms RelativeFM.Spaces.Openness.FMLocus_baseChangeKernel_subset
 #print axioms RelativeFM.Spaces.Openness.corollary_12_4_of
+#print axioms RelativeFM.Spaces.Openness.ffLocus
+#print axioms RelativeFM.Spaces.Openness.ffLocus_false
+#print axioms RelativeFM.Spaces.Openness.ffLocus_true
+#print axioms RelativeFM.Spaces.Openness.lemma_10_9_fibre
+#print axioms RelativeFM.Spaces.Openness.fibreTransform_dqc_of_dbCoh
+#print axioms RelativeFM.Spaces.Openness.fibreTransform_dbCoh_of_dqc
+#print axioms RelativeFM.Spaces.Openness.ffLocus_eq_univ_iff
+#print axioms RelativeFM.Spaces.Openness.corollary_12_5
 #print axioms RelativeFM.Spaces.Openness.nonVacuity_lemma_12_2
 #print axioms RelativeFM.Spaces.Openness.nonVacuity_proposition_10_11_one
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)

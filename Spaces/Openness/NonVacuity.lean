@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Openness.Lemma122
 import Spaces.Openness.Corollary124
+import Spaces.Openness.Corollary125
 import Spaces.Dbcoh.NonVacuity
 
 /-!
@@ -17,6 +18,10 @@ satisfiable.
 * **Corollary 12.4** (`corollary_12_4_of`): its hypotheses are those of Lemma 12.2 together with
   a morphism `t : T ⟶ S'` of Noetherian algebraic spaces (an identity); its premise
   `Statements.lemma_12_2Statement` is Lemma 12.2.
+* **Corollary 12.5** (`corollary_12_5`): the same hypotheses; `ffLocus` is `fm`/`FM`
+  (`ffLocus_false`, `ffLocus_true`); a surjective `t` exists (an identity,
+  `nonVacuity_proposition_10_11_one`).  Its premises are Proposition 10.12, Theorem 10.13,
+  Corollary 12.4 and (for equivalences) Corollary 9.4.
 * **Proposition 10.11 (1)** (`DescentAscent.Proposition1011OneStatement`, a premise): an identity
   morphism is quasi-affine, flat and surjective (`nonVacuity_proposition_10_11_one`), so its
   hypotheses on `t` are satisfiable; the hypotheses on `K` are those of Lemma 12.2.
