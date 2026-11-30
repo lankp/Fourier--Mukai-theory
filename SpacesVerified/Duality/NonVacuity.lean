@@ -9,6 +9,7 @@ import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Rho
 import SpacesVerified.Duality.RhoProper
 import SpacesVerified.Duality.RhoComposite
+import SpacesVerified.Duality.EtaleShriek
 import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.RelPerfect
 import Spaces.LP26.NonVacuity
@@ -46,6 +47,9 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   at every `E ∈ D_qc` (`lemma_2_21_proper_g`);
 * `lemma_2_21_proper_comp_nonVacuity`: the same datum, with `g ∘ f = 𝟙 ∘ 𝟙` proper; `ρ` is
   invertible at every `E ∈ D_qc` (`lemma_2_21_proper_comp`);
+* `upperShriek_etale_nonVacuity`: `t = h(𝟙_S)` (étale, quasi-affine) with its trivial
+  compactification and `E = 0` satisfy every hypothesis of `upperShriekIsoPullQcOfIsEtale`
+  (Stacks 0FWI);
 * `lemma_2_23_shriek_nonVacuity`: the trivial compactification of `𝟙_{h_S}` with the squares of
   identities over `v = h(𝟙_S)` (étale, quasi-affine) and `v = 𝟙` (a quasi-compact open immersion)
   satisfies every hypothesis of `lemma_2_23_shriek_etale` and `lemma_2_23_shriek_open` with
@@ -350,6 +354,26 @@ theorem lemma_2_21_proper_comp_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [I
     rw [Category.id_comp]; exact hp
   exact ⟨D, hN, hp', fun E => lemma_2_21_proper_comp D hN hN hp' E⟩
 
+/-- **Non-vacuity of Stacks 0FWI for spaces** (`upperShriekIsoPullQcOfIsEtale`), unconditionally:
+over an affine, locally Noetherian base `S`, `t = h(𝟙_S)` is étale and quasi-affine, has a
+compactification, `h_S` is Noetherian, and `E = 0 ∈ D^+_qc`. -/
+theorem upperShriek_etale_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (c : Compactification (representedSpaceMap B S hS (𝟙 (baseObj B S hS)))),
+      IsEtale B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom ∧
+        Statements.IsQuasiAffineHom (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) ∧
+        DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+        Nonempty ((upperShriek c hN.1 hN.2.1).obj (zeroQc _) ≅
+          (pullQc (representedSpaceMap B S hS (𝟙 (baseObj B S hS)))).obj (zeroQc _)) := by
+  obtain ⟨-, -, hN, -, hp, hét, hqa, hE, -⟩ := upperTimesBaseChange_etale_nonVacuity B S hS hZ
+  have hid : representedSpaceMap B S hS (𝟙 (baseObj B S hS)) = 𝟙 (baseSpace B S hS) :=
+    representedSpaceMap_id B S hS _
+  have hp' : IsProper B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom := by
+    rw [hid]; exact hp
+  let c := Compactification.ofProper _ hp'
+  exact ⟨hN, c, hét, hqa, hE, ⟨upperShriekIsoPullQcOfIsEtale _ hN hN c hét hqa _ hE⟩⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
@@ -363,3 +387,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
