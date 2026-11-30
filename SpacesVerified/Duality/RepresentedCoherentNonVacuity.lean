@@ -3,13 +3,15 @@ import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.RepresentedCoherent
 import SpacesVerified.Coherence
 import Spaces.Coherence.NonVacuity
+import SpacesVerified.Duality.Projective
 
 /-!
 # Non-vacuity of `RepresentedCoherent.lean`
 
 CLAUDE.md, verification step 5, for `dplusCoh_representedRightAdjoint` (a step of GL26 Lemma 5.15,
 `lem:upper_shriek_coherent_cohomology`): over an affine Noetherian base, the identity of the base
-object and `E = 0` satisfy every hypothesis.  (A separate file: the imports of
+object and `E = 0` satisfy every hypothesis; likewise for `exists_compactification_dplusCoh_upperShriek`
+(`Projective.lean`).  (A separate file: the imports of
 `RepresentedCoherent.lean` disturb instance resolution in `NonVacuity.lean`.)
 -/
 
@@ -56,6 +58,32 @@ theorem dplusCoh_representedRightAdjoint_nonVacuity (hZ : B.Contains (⊤_ Schem
     hN.1 hN.2.1 (zeroQc _) h0⟩
 
 
+/-- **Non-vacuity of `exists_compactification_dplusCoh_upperShriek`**, unconditionally: over an
+affine Noetherian base `S`, the identity of the base object (of finite type between affine
+Noetherian schemes) and `E = 0 ∈ D^+_coh` satisfy every hypothesis, and the conclusion holds. -/
+theorem exists_compactification_dplusCoh_upperShriek_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    [IsAffine S] [IsNoetherian S] :
+    ∃ (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)))
+      (_ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)))
+      (_ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS)))),
+      Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+      ∃ c : Compactification (representedSpaceMap B S hS (𝟙 (baseObj B S hS))),
+        Spaces.Coherence.DplusCoh (baseSpace B S hS)
+          ((upperShriek c hN.1 hN.2.1).obj (zeroQc (baseSpace B S hS))).obj := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  haveI hA : IsAffine ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+    inferInstanceAs (IsAffine S)
+  haveI hS₀ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+    inferInstanceAs (IsNoetherian S)
+  haveI hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS))) := by
+    rw [CategoryTheory.Functor.map_id]; infer_instance
+  have h0 : Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
+    Spaces.Coherence.dplusCoh_of_isZero (coherentOfIsZero B S hS) (isZero_zero _)
+  exact ⟨hN, hA, hS₀, hft, h0, exists_compactification_dplusCoh_upperShriek hZ
+    (𝟙 (baseObj B S hS)) hN.1 hN.2.1 (zeroQc _) h0⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity

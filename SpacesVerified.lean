@@ -20,6 +20,7 @@ import SpacesVerified.Duality.Kill
 import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
+import SpacesVerified.Duality.Projective
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.RepresentedCoherent
 import SpacesVerified.Duality.RepresentedCoherentNonVacuity

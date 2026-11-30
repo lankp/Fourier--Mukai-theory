@@ -435,6 +435,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
 #check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
 #check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.coherentPullback
+#check @RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -856,3 +861,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.coherentPullback
+#print axioms RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity

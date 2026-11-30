@@ -3642,6 +3642,55 @@ RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity : 
                     (CategoryTheory.CategoryStruct.id (RelativeFM.SpacesVerified.Duality.baseObj B S hS)))
                   ⋯ ⋯).rightAdjoint.obj
             (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS))).obj
+@RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine : ∀ {V U : AlgebraicGeometry.Scheme}
+  (h : V ⟶ U) [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.LocallyOfFiniteType h],
+  ∃ V' j p,
+    AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsProper p ∧ CategoryTheory.CategoryStruct.comp j p = h
+RelativeFM.SpacesVerified.Duality.coherentPullback : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Coherence.CoherentPullbackInput B S hS
+@RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {TV TU : AlgebraicGeometry.BigFppfOver B S hS} (g : TV ⟶ TU)
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TV)]
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TU)]
+  [AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)],
+  ∃ T gj gp,
+    AlgebraicGeometry.IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map gj) ∧
+      AlgebraicGeometry.IsProper ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map gp) ∧
+        CategoryTheory.CategoryStruct.comp gj gp = g
+@RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {TV TU : AlgebraicGeometry.BigFppfOver B S hS} (g : TV ⟶ TU)
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TV)]
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TU)]
+  [AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj TU)]
+  [AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)]
+  (hUqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (AlgebraicGeometry.Space.representedSpace TU).obj)
+  (hUqs :
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ (AlgebraicGeometry.Space.representedSpace TU).obj)
+  (E : (RelativeFM.Spaces.Dqc (AlgebraicGeometry.Space.representedSpace TU)).FullSubcategory),
+  RelativeFM.Spaces.Coherence.DplusCoh (AlgebraicGeometry.Space.representedSpace TU) E.obj →
+    ∃ c,
+      RelativeFM.Spaces.Coherence.DplusCoh (AlgebraicGeometry.Space.representedSpace TV)
+        ((RelativeFM.SpacesVerified.Duality.upperShriek c hUqc hUqs).obj E).obj
+RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity : ∀
+  (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)) [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsNoetherian S],
+  ∃ (hN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj) (_ :
+    AlgebraicGeometry.IsAffine
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (RelativeFM.SpacesVerified.Duality.baseObj B S hS)))
+    (_ :
+    AlgebraicGeometry.IsNoetherian
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (RelativeFM.SpacesVerified.Duality.baseObj B S hS)))
+    (_ :
+    AlgebraicGeometry.LocallyOfFiniteType
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (CategoryTheory.CategoryStruct.id (RelativeFM.SpacesVerified.Duality.baseObj B S hS)))),
+    RelativeFM.Spaces.Coherence.DplusCoh (RelativeFM.Spaces.baseSpace B S hS)
+        (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS)).obj ∧
+      ∃ c,
+        RelativeFM.Spaces.Coherence.DplusCoh (RelativeFM.Spaces.baseSpace B S hS)
+          ((RelativeFM.SpacesVerified.Duality.upperShriek c ⋯ ⋯).obj
+              (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.baseSpace B S hS))).obj
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4365,5 +4414,18 @@ RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity : 
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.coherentPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
