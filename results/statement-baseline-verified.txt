@@ -2865,6 +2865,36 @@ RelativeFM.SpacesVerified.pullTensorAssoc : ∀ (B : AlgebraicGeometry.BigFppfSi
       (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯).app
         (RelativeFM.Spaces.Mates.structureQc hZ ⋯ ⋯
           { obj := RelativeFM.Spaces.Supported.representedSpace T₀, property := hT }))
+@RelativeFM.SpacesVerified.Lemma67.isBounded_of_perf : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS},
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    ∀ {P : RelativeFM.Spaces.D B S hS X}, RelativeFM.Spaces.Perf X P → DerivedCategoryB.IsBounded P
+@RelativeFM.SpacesVerified.Lemma67.perf_iff_dbqc_of_representative : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S},
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    ∀ {X : AlgebraicGeometry.AlgebraicSpaces B S hS} (x : RelativeFM.Spaces.Statements.Representative X)
+      {F : RelativeFM.Spaces.D B S hS x.space},
+      RelativeFM.Spaces.IsPseudoCoherent x.space F →
+        (RelativeFM.Spaces.Perf x.space F ↔ RelativeFM.Spaces.Dbqc x.space F)
+@RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {X : AlgebraicGeometry.AlgebraicSpaces B S hS},
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    ∀ {E : RelativeFM.Spaces.D B S hS X},
+      RelativeFM.Spaces.DbCoh X E →
+        IsOpen {p | ∃ s, s.Represents p ∧ RelativeFM.Spaces.Perf s.space ((RelativeFM.Spaces.pull s.hom).obj E)}
+@RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S},
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    ∀ {X : AlgebraicGeometry.AlgebraicSpaces B S hS} {E : RelativeFM.Spaces.D B S hS X},
+      RelativeFM.Spaces.IsPseudoCoherent X E →
+        {p | ∃ s, s.Represents p ∧ RelativeFM.Spaces.Perf s.space ((RelativeFM.Spaces.pull s.hom).obj E)} =
+          {p |
+            ∀ (s : RelativeFM.Spaces.Statements.Representative X),
+              s.Represents p → RelativeFM.Spaces.Perf s.space ((RelativeFM.Spaces.pull s.hom).obj E)}
+@RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (X : AlgebraicGeometry.AlgebraicSpaces B S hS),
+  RelativeFM.Spaces.DbCoh X 0
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3444,3 +3474,10 @@ RelativeFM.SpacesVerified.pullTensorAssoc : ∀ (B : AlgebraicGeometry.BigFppfSi
 'RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.Lemma67.isBounded_of_perf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Lemma67.perf_iff_dbqc_of_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]

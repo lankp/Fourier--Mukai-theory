@@ -3,9 +3,33 @@ import SpacesVerified.Lemma39
 import SpacesVerified.LP26Inputs
 import SpacesVerified.Perfectness
 import SpacesVerified.Supported
+import StacksFrontier.AlgebraicGeometry.Spaces.EtaleOpenOnPoints
+import StacksFrontier.Homology.Perfect.MinimalRepresentative.PrincipalNeighbourhood
 
 /-!
-# GL26 Lemma 6.7 over algebraic spaces (work in progress)
+# GL26 Lemma 6.7 over algebraic spaces, unconditional
+
+Guisado Villalgordo–Lank (GL26), **Lemma 6.7** (`lem:perfect_locus_open`): for a Noetherian
+algebraic space `X` and `E ∈ D^b_coh(X)`, the set of points `p ∈ |X|` with `Ls^*E` perfect, `s` a
+representative of `p`, is open (`lemma_6_7_unconditional`; independent of the representative,
+`perfectLocus_eq_forall`; non-vacuity `lemma_6_7_nonVacuity`).
+
+## Proof (GL26's)
+
+* Over a field point, perfect is bounded (`perf_iff_dbqc_of_representative`: perfect objects are
+  bounded on a quasi-compact space, `isBounded_of_perf`; conversely Proposition 3.12, (4) ⟹ (1),
+  on `Spec k`, whose single point is represented by the identity, with Lemma 3.8).
+* At `p`, an affine étale chart `U = Spec R` with `z` over `p`; `K = RΓ(U, u^*E)` is
+  pseudo-coherent and bounded below, and its fibre at `z` is bounded (Lemma 3.8 and the fibre
+  comparison `Lemma39.isZero_homology_pull_chartRepresentative_iff`).  Stacks 0BYP (AxiomMath's
+  `exists_away_bounded_free_complex_representing_of_fibre_vanishing_below`; the content of
+  Letz, Proposition 2.5, which GL26 cites) gives `f ∉ 𝔮_z` with `K_f` perfect, so every fibre over
+  `D(f)` is bounded (`exists_basicOpen_isBounded`).
+* The image of `D(f)` in `|X|` is open (Stacks 03IR, AxiomMath's `isOpenMap_pointsMap_of_isEtale`)
+  and lies in the locus.
+
+GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W; the fibres at residue field
+points used here are equivalent by 068W.  The Noetherianity of `X` is not used.
 -/
 
 noncomputable section
@@ -75,5 +99,143 @@ theorem perf_iff_dbqc_of_representative (hZ : B.Contains (⊤_ Scheme.{u}))
       pseudoCoherentPullback B S hS t.hom F hpc⟩
   exact ((lemma_3_8_unconditional t.point F hpc).1 ⟨t, rfl, ht⟩ y
     (Points.pts_fieldSpace_eq hS x.contained x.toBase y.point)).1
+
+/-! ### The bounded locus on an affine chart is open (Stacks 0BYP) -/
+
+section Chart
+
+open CochainComplex.DerivedExtensionScalars RelativeFM.SpacesVerified.PointsSupport
+
+variable {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1) [IsAffine (chartScheme U)]
+
+/-- **Openness on an affine chart** (Stacks 0BYP, the algebraic content of Letz, Proposition 2.5):
+let `E` be pseudo-coherent, quasi-coherent and bounded below.  If the derived fibre of `E` at the
+residue field point of `z ∈ U` is bounded, there is `f ∈ Γ(U, 𝒪)` not vanishing at `z` such that
+the derived fibre at the residue field point of every `z'` with `f(z') ≠ 0` is bounded.  On rings:
+`K = RΓ(U, u^*E)` is pseudo-coherent and bounded below, AxiomMath's
+`exists_away_bounded_free_complex_representing_of_fibre_vanishing_below` gives `f` with `K_f`
+perfect, and `K ⊗ᴸ κ(z') = K_f ⊗ᴸ κ(z')` is then perfect, hence bounded. -/
+theorem exists_basicOpen_isBounded (E : D B S hS X) (hEq : Spaces.Dqc X E)
+    (hpc : IsPseudoCoherent X E) (hb : DerivedCategoryB.IsBoundedBelow E) (z : chartScheme U)
+    (hz : DerivedCategoryB.IsBounded ((pull (chartRepresentative U z).hom).obj E)) :
+    ∃ f : Γ(chartScheme U, ⊤), f ∉ chartPrime U z ∧ ∀ z' : chartScheme U, f ∉ chartPrime U z' →
+      DerivedCategoryB.IsBounded ((pull (chartRepresentative U z').hom).obj E) := by
+  let K := chartSections U E
+  have hKpc := Lemma39.isPseudoCoherent_chartSections U E hEq hpc
+  obtain ⟨c, hc⟩ := hb
+  have hKge : ∃ c : ℤ, K.IsGE c := ⟨c, (DerivedCategory.isGE_iff K c).2 fun i hi =>
+    Lemma39.isZero_homology_chartSections U E hEq i (hc i hi)⟩
+  obtain ⟨a, ha⟩ := hz.1
+  have hbelow : ∀ i : ℤ, i < a → IsZero ((DerivedCategory.homologyFunctor
+      (ModuleCat.{u} (chartResidueField U z)) i).obj
+        ((totalDerivedExtensionScalars.{u, u, u}
+          (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U z))).functor.obj K)) :=
+    fun i hi => (Lemma39.isZero_homology_pull_chartRepresentative_iff U z E hEq i).1 (ha i hi)
+  obtain ⟨f, hf, hperf, -⟩ :=
+    StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below.{u, u}
+      (chartPrime U z) K hKpc hKge a hbelow
+  refine ⟨f, hf, fun z' hz' => ?_⟩
+  let κ := chartResidueField U z'
+  have hu : IsUnit (algebraMap Γ(chartScheme U, ⊤) κ f) :=
+    isUnit_iff_ne_zero.2 fun h0 => hz' (Ideal.algebraMap_residueField_eq_zero.1 h0)
+  let l : Localization.Away f →+* κ := IsLocalization.Away.lift f hu
+  have hl : l.comp (algebraMap Γ(chartScheme U, ⊤) (Localization.Away f)) =
+      algebraMap Γ(chartScheme U, ⊤) κ := IsLocalization.Away.lift_comp f hu
+  have hperf' := StacksDraft.Perfect.isPerfect_derivedExtensionScalars.{u, u, u} l _ hperf
+  let e : (totalDerivedExtensionScalars.{u, u, u} l).functor.obj
+        ((totalDerivedExtensionScalars.{u, u, u}
+          (algebraMap Γ(chartScheme U, ⊤) (Localization.Away f))).functor.obj K) ≅
+      (totalDerivedExtensionScalars.{u, u, u} (algebraMap Γ(chartScheme U, ⊤) κ)).functor.obj K :=
+    (totalDerivedExtensionScalarsComp.{u, u} _ l).app K ≪≫
+      (eqToIso (congrArg (fun φ => (totalDerivedExtensionScalars.{u, u, u} φ).functor) hl)).app K
+  have hbK := Lemma39.isBounded_of_iso e (Lemma39.isBounded_of_isPerfect hperf')
+  exact ⟨⟨hbK.1.choose, fun n hn =>
+      (Lemma39.isZero_homology_pull_chartRepresentative_iff U z' E hEq n).2
+        (hbK.1.choose_spec n hn)⟩,
+    ⟨hbK.2.choose, fun n hn =>
+      (Lemma39.isZero_homology_pull_chartRepresentative_iff U z' E hEq n).2
+        (hbK.2.choose_spec n hn)⟩⟩
+
+end Chart
+
+/-! ### Lemma 6.7 -/
+
+section Main
+
+open RelativeFM.SpacesVerified.PointsSupport ZeroObject
+
+attribute [local instance] pointTopology
+
+/-- **Lemma 6.7** (`lem:perfect_locus_open`), unconditional, as stated: for a Noetherian algebraic
+space `X` and `E ∈ D^b_coh(X)`, the set of points `p ∈ |X|` such that `Ls^*E` is perfect for a
+representative `s : Spec k ⟶ X` of `p` is open in `|X|` (by `perfectLocus_eq_forall`, "a" may be
+read as "every").
+
+Proof (GL26's): at `p`, an affine étale chart `U` with a point `z` over `p`
+(`PointsSupport.exists_chart_at`); the derived fibre at the residue field point of `z` is perfect
+(Lemma 3.8), and Stacks 0BYP on the chart (Letz, Proposition 2.5; `exists_basicOpen_isBounded`)
+gives an open `D(f) ∋ z` of `U` on which every derived fibre is perfect; its image in `|X|` is
+open (étale morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_isEtale`, Stacks
+03IR).  Over a field, perfect is bounded (`perf_iff_dbqc_of_representative`).  The
+Noetherianity of `X` is not used: `E` pseudo-coherent, quasi-coherent and bounded below suffice. -/
+theorem lemma_6_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (_hN : IsNoetherianSpace hZ X) {E : D B S hS X} (hE : DbCoh X E) :
+    IsOpen {p : Pts X | ∃ s : Representative X, s.Represents p ∧
+      Spaces.Perf s.space ((pull s.hom).obj E)} := by
+  obtain ⟨hEb, hpc⟩ := hE
+  have hEq : Spaces.Dqc X E := hEb.2
+  have hDb : ∀ s : Representative X, Spaces.Perf s.space ((pull s.hom).obj E) ↔
+      DerivedCategoryB.IsBounded ((pull s.hom).obj E) := fun s =>
+    (perf_iff_dbqc_of_representative hZ s (pseudoCoherentPullback B S hS s.hom E hpc)).trans
+      ⟨fun h => h.1, fun h => ⟨h, tag08F4 B S hS s.hom E hEq⟩⟩
+  have hdb := fun s : Representative X => PerfectLocality.dbCoh_pull_iff_isBounded
+    (tag08F4 B S hS) (pseudoCoherentPullback B S hS) (tag08JL B S hS) s E hpc
+  rw [isOpen_iff_forall_mem_open]
+  rintro p ⟨s, hsp, hs⟩
+  obtain ⟨U, hU, z, hz⟩ := exists_chart_at X p
+  let T := (SmallEtale.toOver B S hS X.1).obj U
+  have hxz : DerivedCategoryB.IsBounded ((pull (chartRepresentative U z).hom).obj E) :=
+    (hdb _).1 ((lemma_3_8_unconditional p E hpc).1 ⟨s, hsp, (hdb s).2 ((hDb s).1 hs)⟩ _ (by
+      rw [← hz]
+      exact chartRepresentative_represents U z))
+  obtain ⟨f, hf, hfz⟩ := exists_basicOpen_isBounded U E hEq hpc hEb.1.1 z hxz
+  let V : Set (chartScheme U) := {w | f ∉ chartPrime U w}
+  have hV : IsOpen V := by
+    have := (PrimeSpectrum.isOpen_basicOpen (a := f)).preimage
+      (chartScheme U).isoSpec.hom.continuous
+    exact this
+  refine ⟨pointsMap B S hS (yoneda.obj T) U.obj.hom '' ((pointsEquivScheme B S hS T).symm '' V),
+    ?_, ?_, ?_⟩
+  · rintro _ ⟨_, ⟨z', hz', rfl⟩, rfl⟩
+    exact ⟨chartRepresentative U z', chartRepresentative_represents U z', (hDb _).2 (hfz z' hz')⟩
+  · refine isOpenMap_pointsMap_of_isEtale B S hS U.obj.hom (isAlgebraicSpace_yoneda B S hS T) X.2
+      (isEtale_representedChartToSpace X U) _ ?_
+    exact (schemePointsHomeomorph B S hS T).symm.isOpenMap _ hV
+  · exact ⟨_, ⟨z, hf, rfl⟩, hz⟩
+
+/-- In Lemma 6.7 "for a representative" may be read as "for every representative": for `E`
+pseudo-coherent, `Ls^*E` is perfect for some representative `s` of `p` iff for every one
+(Lemma 3.8 and `perf_iff_dbqc_of_representative`). -/
+theorem perfectLocus_eq_forall (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    {E : D B S hS X} (hpc : IsPseudoCoherent X E) :
+    {p : Pts X | ∃ s : Representative X, s.Represents p ∧
+      Spaces.Perf s.space ((pull s.hom).obj E)} =
+    {p : Pts X | ∀ s : Representative X, s.Represents p →
+      Spaces.Perf s.space ((pull s.hom).obj E)} := by
+  have hD : ∀ s : Representative X, Spaces.Perf s.space ((pull s.hom).obj E) ↔
+      DbCoh s.space ((pull s.hom).obj E) := fun s =>
+    (perf_iff_dbqc_of_representative hZ s (pseudoCoherentPullback B S hS s.hom E hpc)).trans
+      ⟨fun h => ⟨h, pseudoCoherentPullback B S hS s.hom E hpc⟩, fun h => h.1⟩
+  ext p
+  simp only [Set.mem_ofPred_eq, hD]
+  exact lemma_3_8_unconditional p E hpc
+
+/-- **Non-vacuity of Lemma 6.7**: on every Noetherian algebraic space `X`, `E = 0` lies in
+`D^b_coh(X)`; a Noetherian algebraic space exists (the base space of an affine Noetherian `S`,
+`nonVacuity_lemma_3_7_unconditional`). -/
+theorem lemma_6_7_nonVacuity (X : AlgebraicSpaces B S hS) : DbCoh X (0 : D B S hS X) :=
+  ⟨Dbqc_of_isZero (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero _)⟩
+
+end Main
 
 end RelativeFM.SpacesVerified.Lemma67
