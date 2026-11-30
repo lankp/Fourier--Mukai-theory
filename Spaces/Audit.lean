@@ -1119,6 +1119,11 @@ open RelativeFM.Spaces
 
 -- GL26 Corollary 9.4 (statement, `BaseChangeAdjoints/Corollary94.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.Corollary94Statement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.Proposition93KernelStatement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.dbCoh_le_dqc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQcqsHom_fst
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQcqsHom_snd
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQuasiPerfect_of_iso
 
 -- GL26 Lemma 10.9 (`DescentAscent/Generation.lean`, `DescentAscent/Lemma109.lean`)
 #print axioms RelativeFM.Spaces.DescentAscent.fullyFaithfulOn_iff_of_iso

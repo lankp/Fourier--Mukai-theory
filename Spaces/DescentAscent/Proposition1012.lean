@@ -311,9 +311,9 @@ theorem ascent_dqc (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
       IsZero ((pushQcP hFA (setupCube f₁ f₂ t).t₂ hC.qc_t₂ hC.qs_t₂).obj Y) → IsZero Y :=
     fun Y hY => IsZero.of_full_of_faithful_of_isZero (Dqc _).ι Y
       (h32 hZ _ hqa₂ hY₂T.1 hY₂T.2.1 hY₂.2.1 Y.obj Y.property ((Dqc _).ι.map_isZero hY))
-  have hp₁T := isQcqsHom_fst hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hY₁T hWT
+  have hp₁T := BaseChangeAdjoints.isQcqsHom_fst hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hY₁T hWT
     (isProperHom_snd hf₂)
-  have hp₂T := isQcqsHom_snd hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hY₂T hWT
+  have hp₂T := BaseChangeAdjoints.isQcqsHom_snd hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hY₂T hWT
     (isProperHom_snd hf₁)
   let KT : (Dqc (pullback (pullback.snd f₁ t) (pullback.snd f₂ t))).FullSubcategory :=
     ⟨baseChangeKernel f₁ f₂ t K, h4 _ K hKq⟩

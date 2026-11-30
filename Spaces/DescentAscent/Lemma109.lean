@@ -115,16 +115,9 @@ section Subcategories
 
 variable {X : AlgebraicSpaces B S hS}
 
-/-- `D^b_coh(X)` is closed under isomorphisms. -/
-instance isClosedUnderIsomorphisms_dbCoh : (DbCoh X).IsClosedUnderIsomorphisms :=
-  ⟨fun e h => ⟨RelPerfect.dbqc_of_iso e h.1, isPseudoCoherent_of_iso e h.2⟩⟩
-
 /-- `Perf(X)` is closed under isomorphisms. -/
 instance isClosedUnderIsomorphisms_perf : (Perf X).IsClosedUnderIsomorphisms :=
   ⟨fun e h => RingedSite.IsPerfect.of_iso _ h e⟩
-
-/-- `D^b_coh(X) ⊆ D_qc(X)`. -/
-theorem dbCoh_le_dqc : DbCoh X ≤ Dqc X := fun _ h => h.1.2
 
 /-- `Perf(X) ⊆ D_qc(X)` (Stacks 08DQ via `PerfectQcohInput`). -/
 theorem perf_le_dqc (hPq : LP26.PerfectQcohInput B S hS) : Perf X ≤ Dqc X := fun E h => hPq X E h
@@ -235,19 +228,6 @@ theorem transform_isCompactAb (hY₁ : IsNoetherianSpace hZ Y₁) (hY₂ : IsNoe
   exact proposition_5_6_mp f₁ f₂ hpp (lemma_5_7_of_proposition_3_12 h312 h08IKp h08GK hps hft hpt
     h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hZ (pullback.snd f₁ f₂) hY₂ hW
     (isProperHom_snd hf₁) hKpc h2) A.obj hA
-
-/-- The projections of `Y₁ ×_{S'} Y₂` are quasi-compact and quasi-separated morphisms of
-quasi-compact quasi-separated spaces when `f₁`, `f₂` are proper and the spaces Noetherian. -/
-theorem isQcqsHom_fst (hY₁ : IsNoetherianSpace hZ Y₁) (hW : IsNoetherianSpace hZ (pullback f₁ f₂))
-    (hf₂ : IsProperHom f₂) : IsQcqsHom hZ (pullback.fst f₁ f₂) :=
-  ⟨hW.1, hW.2.1, hY₁.2.1, isQuasiCompact_of_isProper (isProperHom_fst hf₂),
-    isQuasiSeparated_of_isProper (isProperHom_fst hf₂)⟩
-
-/-- The second projection, as `isQcqsHom_fst`. -/
-theorem isQcqsHom_snd (hY₂ : IsNoetherianSpace hZ Y₂) (hW : IsNoetherianSpace hZ (pullback f₁ f₂))
-    (hf₁ : IsProperHom f₁) : IsQcqsHom hZ (pullback.snd f₁ f₂) :=
-  ⟨hW.1, hW.2.1, hY₂.2.1, isQuasiCompact_of_isProper (isProperHom_snd hf₁),
-    isQuasiSeparated_of_isProper (isProperHom_snd hf₁)⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
 include h08F3 h09M8 h312 h08F4 h08F5 hPq h08IKp hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
