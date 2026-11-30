@@ -10,6 +10,7 @@ import SpacesVerified.Duality.Rho
 import SpacesVerified.Duality.RhoProper
 import SpacesVerified.Duality.RhoComposite
 import SpacesVerified.Duality.EtaleShriek
+import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.RelPerfect
 import Spaces.LP26.NonVacuity
@@ -50,6 +51,8 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
 * `upperShriek_etale_nonVacuity`: `t = h(𝟙_S)` (étale, quasi-affine) with its trivial
   compactification and `E = 0` satisfy every hypothesis of `upperShriekIsoPullQcOfIsEtale`
   (Stacks 0FWI);
+* `nagata_nonVacuity`: `𝟙_{h_S}` is separated and of finite type over the quasi-compact and
+  quasi-separated `h_S`, the hypotheses of `nonempty_compactification` and `nonempty_rhoData`;
 * `lemma_2_23_shriek_nonVacuity`: the trivial compactification of `𝟙_{h_S}` with the squares of
   identities over `v = h(𝟙_S)` (étale, quasi-affine) and `v = 𝟙` (a quasi-compact open immersion)
   satisfies every hypothesis of `lemma_2_23_shriek_etale` and `lemma_2_23_shriek_open` with
@@ -374,6 +377,26 @@ theorem upperShriek_etale_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffi
   let c := Compactification.ofProper _ hp'
   exact ⟨hN, c, hét, hqa, hE, ⟨upperShriekIsoPullQcOfIsEtale _ hN hN c hét hqa _ hE⟩⟩
 
+/-- **Non-vacuity of Nagata's theorem for spaces** (`nonempty_compactification`,
+`nonempty_rhoData`), unconditionally: over an affine, locally Noetherian base `S`, `𝟙_{h_S}` is
+separated and of finite type and `h_S` is quasi-compact and quasi-separated. -/
+theorem nagata_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    IsQuasiCompactSpace B S hS (baseSpace B S hS).1 ∧
+      IsAbsolutelyQuasiSeparated B S hS hZ (baseSpace B S hS).1 ∧
+      IsSeparated B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+      IsFiniteType B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+      Nonempty (RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))) := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  have hsep : IsSeparated B S hS
+      (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom :=
+    isSeparated_of_isIso B S hS _
+  have hft : IsFiniteType B S hS
+      (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom :=
+    ⟨tag06LT B S hS _ (isEtale_of_isIso B S hS _), isQuasiCompactOfIsIso B S hS _⟩
+  exact ⟨hN.1, hN.2.1, hsep, hft,
+    nonempty_rhoData hZ _ _ hN.1 hN.2.1 hN.1 hN.2.1 hsep hft hsep hft⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
@@ -388,3 +411,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.nagata_nonVacuity

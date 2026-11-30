@@ -4,6 +4,7 @@ import SpacesVerified.AppendixA
 import SpacesVerified.BaseChange
 import SpacesVerified.BoxGeneration
 import SpacesVerified.Coherence
+import SpacesVerified.CoherenceEtaleLocal
 import SpacesVerified.Conservative
 import SpacesVerified.Dbcoh
 import SpacesVerified.Detecting
@@ -17,6 +18,7 @@ import SpacesVerified.Duality.EtaleShriek
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Kill
+import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.ProperRestriction
@@ -53,6 +55,7 @@ import SpacesVerified.QuasiPerfect
 import SpacesVerified.QuasiPerfectNonVacuity
 import SpacesVerified.QuasiPerfectRest
 import SpacesVerified.RelPerfect
+import SpacesVerified.Section6
 import SpacesVerified.StandardWA
 import SpacesVerified.Statements
 import SpacesVerified.Supported
@@ -69,7 +72,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`,
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
-`Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`; GL26 Lemmas
+`Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`; GL26 Lemmas
 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.

@@ -98,6 +98,11 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
   Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
+
+/- `pullPseudofunctor` is a `def` (see its docstring); the proofs of this file read its components
+through instance search, so it is reducible here. -/
+set_option allowUnsafeReducibility true in
+attribute [local reducible] pullPseudofunctor
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Two generic lemmas on mates and pastings -/
@@ -160,11 +165,17 @@ def pullTensor {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
 
 variable (B S hS) in
 /-- **The six-functor data of GL26 Setup 2.20 for algebraic spaces**: `pullPushData` (derived
-categories, `Lf^*`, `Rf_*`, pseudofunctoriality) with `⊗^L` and Stacks 07A4. -/
-abbrev tensorPullPushData : TensorPullPushData (AlgebraicSpaces B S hS) where
+categories, `Lf^*`, `Rf_*`, pseudofunctoriality) with `⊗^L` and Stacks 07A4.
+
+A `def`, not an `abbrev`, for the same reason as `pullPseudofunctor`; files whose proofs read its
+components through instance search make it locally reducible. -/
+def tensorPullPushData : TensorPullPushData (AlgebraicSpaces B S hS) where
   toPullPushData := pullPushData B S hS
   tensor X := tensor X
   pullTensor f := pullTensor f
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] tensorPullPushData
 
 variable (C : FMCube (AlgebraicSpaces B S hS))
 
