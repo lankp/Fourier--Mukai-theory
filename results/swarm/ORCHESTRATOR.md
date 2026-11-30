@@ -83,7 +83,7 @@ to you.
    task"; record measured outcome and cost in the SWARM log to adjust them).  **Before launching, archive** every worker session of the
    completed wave and record it in `SWARM.md` (maintainer, 27 November 2026), **and clean up**: every
    Markdown file updated to the merged tree, superseded files archived, generated files
-   regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
+   regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **Plan** (maintainer, 30 November 2026): Ultra, and the five-hour limit is removed for the time being; until the maintainer says it is back, the five-hour rules in this step (`allowed_warning`, launching only after the five-hour reset) are suspended, and the other rules (the cap on working sessions, no extra usage, resume after a reset of any other limit) still apply.  **If the 5-hour
    usage limit is near (status `allowed_warning`, or the window is already
    heavily used), do not launch; schedule the launch (`send_later`) for just
    after the next reset.**  Run at most **four** working sessions at a time, the persistent verifier included (maintainer, 29 November 2026: back to the earlier size after seven workers reached the five-hour limit at 00:43 UTC on 29 November).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most four sessions

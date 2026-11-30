@@ -141,7 +141,10 @@ Report the outcome of each step; say which were skipped.
 * **Usage.**  At most four sessions work at once, the persistent verifier included; Opus by
   default, Fable for the hardest proofs or when the maintainer says so.  No extra usage: a
   session stopped by a limit waits, and the orchestrator resumes every stopped session after the
-  reset without waiting for the maintainer.
+  reset without waiting for the maintainer.  *Plan* (maintainer, 30 November 2026): Ultra; the
+  five-hour limit is removed for the time being, so the five-hour rules of `ORCHESTRATOR.md`
+  (`allowed_warning`, launches scheduled after the five-hour reset) are suspended until the
+  maintainer says it is back.  The other limits and "no extra usage" still apply.
 * **Handoff.**  Whatever the orchestrator keeps outside the repository is listed in
   `results/swarm/HANDOFF.md`; a new orchestrator reads it first, then `ORCHESTRATOR.md` and
   `results/SWARM.md`.
