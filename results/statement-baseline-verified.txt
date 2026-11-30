@@ -3433,6 +3433,18 @@ RelativeFM.SpacesVerified.tensorHomDiagonalPerfect : ∀ (B : AlgebraicGeometry.
       (∃ Q, Nonempty ((RelativeFM.Spaces.Dqc (RelativeFM.Spaces.Supported.representedSpace T₀)).ι ⊣ Q)) ∧
         RelativeFM.Spaces.Perf (RelativeFM.Spaces.Supported.representedSpace T₀)
           (RelativeFM.Spaces.zeroQc (RelativeFM.Spaces.Supported.representedSpace T₀)).obj
+@RelativeFM.SpacesVerified.proposition_5_12_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : RelativeFM.Spaces.Duality.IsQcqsHom hZ f),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    ∀ {Q : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS Y) (RelativeFM.Spaces.Dqc Y).FullSubcategory}
+      (adjY : (RelativeFM.Spaces.Dqc Y).ι ⊣ Q)
+      {QX : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS X) (RelativeFM.Spaces.Dqc X).FullSubcategory}
+      (adjX : (RelativeFM.Spaces.Dqc X).ι ⊣ QX) (E : (RelativeFM.Spaces.Dqc Y).FullSubcategory),
+      RelativeFM.Spaces.IsQuasiPerfect f E.obj →
+        ∀ (G : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+          CategoryTheory.IsIso
+            (RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQcNatTrans ⋯ ⋯ ⋯ ⋯ ⋯ ⋯ f ⋯ hf adjY E G)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4114,3 +4126,4 @@ RelativeFM.SpacesVerified.tensorHomDiagonalPerfect : ∀ (B : AlgebraicGeometry.
 'RelativeFM.SpacesVerified.prop_5_12_perfect_nonVacuity_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.proposition_5_12_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

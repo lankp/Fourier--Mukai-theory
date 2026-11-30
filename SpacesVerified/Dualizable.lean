@@ -3,6 +3,7 @@ import SpacesVerified.BaseChange
 import SpacesVerified.Duality
 import SpacesVerified.InternalHom
 import SpacesVerified.Lemma102
+import SpacesVerified.QuasiPerfectRest
 import SpacesVerified.Statements
 import SpacesVerified.Supported
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineChartwiseBaseChangeTensorRight
@@ -28,7 +29,10 @@ and the forms of the results that use them with every input proved:
 * `prop_5_12_perfect_unconditional`: GL26 **Proposition 5.12**
   (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`), part (I) of its
   proof, for perfect `B` (deviation as in `QuasiPerfectRest.prop_5_12_perfect`: the
-  `f`-quasi-perfectness of `E` is not used).
+  `f`-quasi-perfectness of `E` is not used);
+* `proposition_5_12_unconditional`: GL26 **Proposition 5.12** as stated
+  (`QuasiPerfectRest.proposition_5_12` with the inputs of `lemma_5_11_unconditional` and the two
+  above proved).
 -/
 
 noncomputable section
@@ -110,5 +114,31 @@ theorem prop_5_12_perfect_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme
         (RelativeFM.Spaces.zeroQc (Supported.representedSpace T₀)).obj :=
   QuasiPerfectRest.prop_5_12_perfect_nonVacuity (affineQuasiSeparatedYoneda B S hS)
     (isQuasiCompactOfIsIso B S hS) (tag0CR4 B S hS) hZ T₀ hT₀
+
+/-- **Proposition 5.12**
+(`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`), unconditional:
+`QuasiPerfectRest.proposition_5_12` with all its inputs proved.  For `f : Y ⟶ X` with the
+hypotheses of Stacks 0E55, `X` quasi-compact, coherators `adjY`, `adjX`, `E ∈ D_qc(Y)`
+`f`-quasi-perfect and `G ∈ D_qc(X)`, the canonical morphism
+`𝐑𝓗om(E, f^×G) ⊗^L Lf^*(-) ⟶ 𝐑𝓗om(E, f^×(G ⊗^L -))` of functors `D_qc(X) ⥤ D_qc(Y)` is an
+isomorphism.  Non-vacuity: with `f = 𝟙` on an affine space and `E = 0`, by
+`lemma_5_10_nonVacuity_unconditional` (`E = 0` is `𝟙`-quasi-perfect) and
+`lemma_5_11_nonVacuity_unconditional` (`IsQcqsHom`, coherators). -/
+theorem proposition_5_12_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
+    (adjY : (Spaces.Dqc Y).ι ⊣ Q) {QX : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory}
+    (adjX : (Spaces.Dqc X).ι ⊣ QX) (E : (Spaces.Dqc Y).FullSubcategory)
+    (hE : Spaces.IsQuasiPerfect f E.obj) (G : (Spaces.Dqc X).FullSubcategory) :
+    IsIso (QuasiPerfectRest.tensorComparisonQcNatTrans (pullTensorAssoc B S hS)
+      (pullTensorBraiding B S hS) (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS)
+      (tag08IN B S hS) f (tag0E55 B S hS) hf adjY E G) :=
+  QuasiPerfectRest.proposition_5_12 (hassoc := pullTensorAssoc B S hS)
+    (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+    (h08FA := tag08FA B S hS) (h08IN := tag08IN B S hS) (h0E55 := tag0E55 B S hS)
+    (hT := tensorHomDiagonalPerfect B S hS) (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS)
+    (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
+    (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (hPq := perfectQcoh B S hS)
+    f hf hXqc adjY adjX E hE G
 
 end RelativeFM.SpacesVerified
