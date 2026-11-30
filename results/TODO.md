@@ -25,9 +25,10 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Prop 6.2 | `prop:stacky_all_coincide` | C (⇒ and boundedness proved, unconditional; ⇐ open) | **Over algebraic spaces**: `proposition_6_2_mp_unconditional` (`SpacesVerified/Properness.lean`): `f`-perfect ⇒ `f`-quasi-perfect and `D^b_coh`, for `E ∈ D^-_co |
 | Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) proved, unconditional; (2)⇒(1) conditional on Theorem 1.3 only) | **Over algebraic spaces**: `proposition_6_8_mp_unconditional` ((1)⇒(2)), `proposition_6_8_mpr_of_theorem_1_3` ((2)⇒(1) from `theorem_1_3Statement`, as in the pa |
 | Lem 7.20 | `lem:characterize_tor-independence` | C ((1)⇔(2), (3)⇒(1), (3)⇒(2) proved, unconditional; (1)⇒(3) needs only the charts) | **Over algebraic spaces, unconditional**, for fibered squares (maintainer, 29 Nov): `lemma_7_20_*_unconditional` (`SpacesVerified/Mates.lean`). **(1)⇒(3)**: `Sp |
+| Lem 9.1 | `lem:base_change_relative_formula` | C (from two precisely stated base-change premises) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/UpperTimes.lean` `lemma_9_1_of` (the mate `β` of `θ⁻¹` invertible on all of `D_qc`), `lemma_9_1_of_iso` (t |
+| Lem 9.2 | `lem:base_change_relative_dualizing_complex` | C (proved for E perfect; the f-perfect case open) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/RelativeDual.lean` `relativeDualBaseChange`, `isIso_relativeDualBaseChange_iff`, `lemma_9_2_perfect_of` (E |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Rmk 2.7 | `rem:rel_perfect_is_free` | H | `TransformPreservationForcesRelativePerfect` |
-| Lem 9.1 | `lem:base_change_relative_formula` | H | field of `DerivedMorphismData` |
 | Lem 10.9 | `lem:equivalences_induced` | H | `Scheme/Inputs.lean` |
 | Prop 12.8 | `prop:relatively_perfect_locus` | H | residue of `GL26Theorem12Reduction.lean` (openness of `CanonicalRelativePerfectLocus`) |
 | Thm 1.2 | `thm:fm_locus` | T | **stated over algebraic spaces**: `Spaces/Statements/Main.lean` `Spaces.Statements.theorem_1_2Statement` (wave 7); earlier: `Scheme/Statements.lean` `theorem_1_ |
@@ -54,7 +55,6 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Def 8.1 | `def:homologically_reflexive` | — |  |
 | Lem 8.3 | `lem:derived_reflexive_by_covers` | — |  |
 | Lem 8.5 | `lem:involution_for_f_perfect` | — |  |
-| Lem 9.2 | `lem:base_change_relative_dualizing_complex` | — |  |
 | Prop 9.3 | `prop:right_adjoint_pullback` | — |  |
 | Cor 9.4 | `cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh` | — |  |
 | Lem 9.5 | `lem:left_adjoint` | — |  |

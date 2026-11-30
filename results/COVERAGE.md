@@ -176,8 +176,8 @@ absent.
 | Def 8.1 | `def:homologically_reflexive` | — | |
 | Lem 8.3 | `lem:derived_reflexive_by_covers` | — | |
 | Lem 8.5 | `lem:involution_for_f_perfect` | — | |
-| Lem 9.1 | `lem:base_change_relative_formula` | H | field of `DerivedMorphismData` |
-| Lem 9.2 | `lem:base_change_relative_dualizing_complex` | — | |
+| Lem 9.1 | `lem:base_change_relative_formula` | C (from two precisely stated base-change premises) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/UpperTimes.lean` `lemma_9_1_of` (the mate `β` of `θ⁻¹` invertible on all of `D_qc`), `lemma_9_1_of_iso` (transported to `f^!`), from `EtaleChartBaseChange f` (Lemma 2.23, second part, case (1), applied with the base-changed proper morphism of finite Tor dimension, as the maintainer confirmed) and `AffineBaseChange f` (Stacks 0E5I (1)); the cube is taken over an affine chart (wave 14).  **To do in `SpacesVerified`**: 0E5I (1) from AxiomMath, Lemma 2.23 case (1) on all of `D_qc` for étale maps from affines, and the identification of `β` with `upperTimesBaseChange` / AxiomMath's base change map. |
+| Lem 9.2 | `lem:base_change_relative_dualizing_complex` | C (proved for E perfect; the f-perfect case open) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/RelativeDual.lean` `relativeDualBaseChange`, `isIso_relativeDualBaseChange_iff`, `lemma_9_2_perfect_of` (E perfect, via Lemma 2.16 (1)) (wave 14).  **Open**: E ∈ D^b_coh f-perfect, as stated; needs the duality maps of Stacks 0E58/0GG4/0GG5, 0E5L and 0H9A for spaces and the compatibility diagram of the proof. |
 | Prop 9.3 | `prop:right_adjoint_pullback` | — | |
 | Cor 9.4 | `cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh` | — | |
 | Lem 9.5 | `lem:left_adjoint` | — | |
