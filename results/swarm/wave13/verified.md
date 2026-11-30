@@ -88,3 +88,12 @@ body); `SpacesVerified` forms of `exactPairingDqc`, `pullQcBraided`, `prop_5_12_
 `SpacesVerified` form of `proposition_5_12` (`Spaces/QuasiPerfectRest/Proposition512.lean`), with the
 inputs of `lemma_5_11_unconditional` and of item 9 discharged: GL26 Proposition 5.12
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`) unconditional.
+
+### Item 10 (appended 30 Nov, after wave14/gl26-section9-start; first sent by message)
+
+Lemma 9.1 (`lem:base_change_relative_formula`) unconditional, in two steps.
+(a) Prove `AffineBaseChange h08F4 h08FA h0E55 f` (`Spaces/BaseChangeAdjoints/UpperTimes.lean`) for `f`
+as in GL26 Lemma 9.1 (proper, finitely presented, flat): identify `upperTimesBeta` with AxiomMath's
+`quasicoherentDerivedRightAdjointBaseChangeMap` and apply Stacks 0E5I (1).  (b) Once the `gl26-lemma515`
+session delivers Lemma 2.23 case (1) on all of `D_qc`, prove `EtaleChartBaseChange` from it and state
+`lemma_9_1_unconditional` from `lemma_9_1_of`.  Step (a) first; report it on its own.
