@@ -23,6 +23,7 @@ import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
 import Spaces.Properness.Converse
+import Spaces.Properness.Theorem13
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.EssentiallyDense
@@ -723,6 +724,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Properness.isRelativelyPerfect_of_isQuasiPerfect
 #print axioms RelativeFM.Spaces.Properness.proposition_6_2_mpr
 #print axioms RelativeFM.Spaces.Properness.proposition_6_2
+#print axioms RelativeFM.Spaces.Properness.ClosedPointResidueStatement
+#print axioms RelativeFM.Spaces.Properness.theorem_1_3_one_iff_three
+#print axioms RelativeFM.Spaces.Properness.theorem_1_3_one_imp_two
+#print axioms RelativeFM.Spaces.Properness.isQuasiPerfect_of_dbCoh_tensor
+#print axioms RelativeFM.Spaces.Properness.theorem_1_3_of
 #print axioms RelativeFM.Spaces.Properness.lemma_5_7_nonVacuity
 #print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity
 #print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity_affine

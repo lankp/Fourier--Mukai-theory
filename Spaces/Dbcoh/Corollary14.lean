@@ -18,8 +18,9 @@ projections.  For `E ∈ D^-_coh(Y₁ ×_S Y₂)` the following are equivalent:
 
 * `Corollary14Statement`: the statement, as in GL26.
 * `corollary_1_4_of_theorem_1_3`: **Corollary 1.4 from Theorem 1.3**
-  (`h13 : Statements.theorem_1_3Statement`, GL26 `thm:stacky_all_coincide`, open), by GL26's
-  proof: "combine Propositions 5.6, 6.2 and 6.8".
+  (`h13 : Statements.theorem_1_3Statement`, GL26 `thm:stacky_all_coincide`; reduced to one open
+  step in `Spaces/Properness/Theorem13.lean`, `Properness.theorem_1_3_of`), by GL26's proof:
+  "combine Propositions 5.6, 6.2 and 6.8".
 * `corollary_1_4_mp`: the implications (1) ⇒ (2), **without Theorem 1.3**.
 * `corollary_1_4_snd`: the `p₂` half ("`p₂`-perfect iff `Φ_E(Perf) ⊆ Perf`"), from
   Proposition 6.2, which is proved (`Properness.proposition_6_2`); Theorem 1.3 is not used.
@@ -42,7 +43,7 @@ So what remains open in Corollary 1.4 is only "`Φ_E(D^b_coh) ⊆ D^b_coh` ⇒ `
 
 ## Hypotheses
 
-`h13` (open); `h54 : BoxGeneration.Lemma54Statement` and
+`h13` (see above); `h54 : BoxGeneration.Lemma54Statement` and
 `h312 : Properness.Proposition312_3_1Statement` (proved in `SpacesVerified`); the AxiomMath
 inputs of `proposition_6_8`, of Lemma 5.7 and of `QuasiPerfectRest.proposition_5_6`.
 
