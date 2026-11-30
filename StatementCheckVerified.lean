@@ -393,6 +393,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
 #check @RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
 #check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.hom_eq_zero_of_supported
+#check @RelativeFM.SpacesVerified.Duality.isZero_upperTimes_of_range_subset
+#check @RelativeFM.SpacesVerified.Duality.isIso_pull_upperTimesBaseChange_app_of_isZero
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -772,3 +777,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
 #print axioms RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
 #print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.hom_eq_zero_of_supported
+#print axioms RelativeFM.SpacesVerified.Duality.isZero_upperTimes_of_range_subset
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_pull_upperTimesBaseChange_app_of_isZero
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity

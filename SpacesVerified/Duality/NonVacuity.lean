@@ -8,6 +8,7 @@ import SpacesVerified.Duality.Domination
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Rho
 import SpacesVerified.Duality.RhoProper
+import SpacesVerified.Duality.RhoComposite
 import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.RelPerfect
 import Spaces.LP26.NonVacuity
@@ -43,6 +44,8 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   with `ρ` invertible at `0 ∈ D^+_qc`;
 * `lemma_2_21_proper_g_nonVacuity`: the same datum, with `g = 𝟙_{h_S}` proper; `ρ` is invertible
   at every `E ∈ D_qc` (`lemma_2_21_proper_g`);
+* `lemma_2_21_proper_comp_nonVacuity`: the same datum, with `g ∘ f = 𝟙 ∘ 𝟙` proper; `ρ` is
+  invertible at every `E ∈ D_qc` (`lemma_2_21_proper_comp`);
 * `lemma_2_23_shriek_nonVacuity`: the trivial compactification of `𝟙_{h_S}` with the squares of
   identities over `v = h(𝟙_S)` (étale, quasi-affine) and `v = 𝟙` (a quasi-compact open immersion)
   satisfies every hypothesis of `lemma_2_23_shriek_etale` and `lemma_2_23_shriek_open` with
@@ -287,7 +290,8 @@ open immersion) satisfy every hypothesis of `lemma_2_23_shriek_etale` and of
 `lemma_2_23_shriek_open` with `E = 0`. -/
 theorem lemma_2_23_shriek_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
-    ∃ (c : Compactification (𝟙 (baseSpace B S hS))) (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
+    ∃ (c : Compactification (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
       (∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
           (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
         (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
@@ -302,7 +306,8 @@ theorem lemma_2_23_shriek_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffi
           IsQuasiCompact B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
           IsIso ((shriekBaseChange sq c hN hN hv).app (zeroQc _))) := by
   obtain ⟨sq, -, hN, hv, hp, hét, hqa, hE, -⟩ := upperTimesBaseChange_etale_nonVacuity B S hS hZ
-  obtain ⟨sq', -, -, -, hv', -, -, hoi, hqc, hE', -⟩ := upperTimesBaseChange_open_nonVacuity B S hS hZ
+  obtain ⟨sq', -, -, -, hv', -, -, hoi, hqc, hE', -⟩ :=
+    upperTimesBaseChange_open_nonVacuity B S hS hZ
   let c := Compactification.ofProper (𝟙 (baseSpace B S hS)) hp
   exact ⟨c, hN, ⟨sq, hv, hét, hqa, hE, lemma_2_23_shriek_etale sq c hN hN hv hét hqa _ hE⟩,
     ⟨sq', hv', hoi, hqc, lemma_2_23_shriek_open sq' c hN hN hv' hoi hqc _ hE'⟩⟩
@@ -329,6 +334,22 @@ theorem lemma_2_21_proper_g_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAf
     ⟨c, c, Compactification.ofProper _ hp'⟩
   exact ⟨D, hN, hp, fun E => lemma_2_21_proper_g D hN hN hp E⟩
 
+/-- **Non-vacuity of Lemma 2.21, case (3)** (`lem:neeman186`), unconditionally: over an affine,
+locally Noetherian base `S`, `f = g = 𝟙_{h_S}` with the trivial compactifications is a datum for
+`ρ` with `g ∘ f` proper and `h_S` Noetherian, and `ρ` is invertible at every `E ∈ D_qc`. -/
+theorem lemma_2_21_proper_comp_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
+      IsProper B S hS (𝟙 (baseSpace B S hS) ≫ 𝟙 (baseSpace B S hS) :
+        baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        ∀ E : (Spaces.Dqc (baseSpace B S hS)).FullSubcategory, IsIso ((rho D hN hN).app E) := by
+  obtain ⟨D, hN, hp, -⟩ := lemma_2_21_proper_g_nonVacuity B S hS hZ
+  have hp' : IsProper B S hS (𝟙 (baseSpace B S hS) ≫ 𝟙 (baseSpace B S hS) :
+      baseSpace B S hS ⟶ baseSpace B S hS).hom := by
+    rw [Category.id_comp]; exact hp
+  exact ⟨D, hN, hp', fun E => lemma_2_21_proper_comp D hN hN hp' E⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
@@ -341,3 +362,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
