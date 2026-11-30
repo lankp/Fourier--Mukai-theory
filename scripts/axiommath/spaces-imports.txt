@@ -201,3 +201,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation
 StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
 StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+# wave14/gl26-section12 (Spaces/Openness/ConeSupport.lean, GL26 Theorem 12.3): the support of a
+# finite type module on an algebraic space is closed (`isClosed_supportOfSheaf_of_isFiniteTypeOnSite`,
+# Stacks 07TZ).  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType
