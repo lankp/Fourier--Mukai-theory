@@ -12,7 +12,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHom
 * `lemma32Statement : Conservative.Lemma32Statement` (GL26 Lemma 3.2), proved:
   `lemma_3_2_unconditional`;
 * **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4): `lemma_8_3_unconditional`
-  ((2) ⟹ (1) is `Reflexive.lemma_8_3_twoImpOneStatement`, open);
+  ((2) ⟹ (1) and all four conditions: `SpacesVerified/Reflexive/Lemma83.lean`);
 * **Proposition 12.8** (`prop:relatively_perfect_locus`): `proposition_12_8_unconditional`.
 
 Statements copied verbatim from `Spaces/Reflexive/Lemma83.lean`, `Spaces/Locus/Proposition128.lean`
