@@ -3,10 +3,12 @@ import SpacesVerified.Affine
 import SpacesVerified.AppendixA
 import SpacesVerified.BaseChange
 import SpacesVerified.BoxGeneration
+import SpacesVerified.BaseChangeAdjoints.Corollary94
 import SpacesVerified.Coherence
 import SpacesVerified.CoherenceEtaleLocal
 import SpacesVerified.Conservative
 import SpacesVerified.Dbcoh
+import SpacesVerified.DescentAscent.Equivalences
 import SpacesVerified.Detecting
 import SpacesVerified.Discharge
 import SpacesVerified.Duality
@@ -60,17 +62,15 @@ import SpacesVerified.PullbackHom
 import SpacesVerified.QuasiPerfect
 import SpacesVerified.QuasiPerfectNonVacuity
 import SpacesVerified.QuasiPerfectRest
+import SpacesVerified.Reflexive.Involution
 import SpacesVerified.ReflexiveLocus
 import SpacesVerified.RelPerfect
 import SpacesVerified.Section6
 import SpacesVerified.Section6Rest
-import SpacesVerified.Section9
-import SpacesVerified.Section10
 import SpacesVerified.StandardWA
 import SpacesVerified.Statements
 import SpacesVerified.Supported
 import SpacesVerified.Theorem13
-import SpacesVerified.Theorem518
 
 /-!
 # Full verification of the algebraic-space layer
@@ -85,9 +85,11 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
-`Section6Rest.lean`, `ReflexiveLocus.lean`, `Involution.lean`, `Theorem518.lean`,
-`Section9.lean`, `Section10.lean`; GL26 Lemmas
-2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
+`Section6Rest.lean`, `ReflexiveLocus.lean`, `Involution.lean`; GL26 Lemmas
+2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
+GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Proposition 9.3 ("in particular") and
+Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
+and 10.12, Theorem 10.13 (1) ⇔ (2) in `DescentAscent/Equivalences.lean`), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".

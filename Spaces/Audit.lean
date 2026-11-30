@@ -14,6 +14,7 @@ import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.Theorem15
 import Spaces.Locus.NonVacuity
+import Spaces.Equivalences.NonVacuity
 import Spaces.Openness.NonVacuity
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
@@ -43,7 +44,10 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.ClosedPoints
 import Spaces.Points.DerivedNakayama
+import Spaces.Elliptic.Coherence
+import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -59,6 +63,7 @@ import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
 import Spaces.DescentAscent.Theorem1013
+import Spaces.DescentAscent.Proposition1011Two
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
@@ -920,7 +925,6 @@ open RelativeFM.Spaces
 -- Remark 2.7, the case of D_qc
 #print axioms RelativeFM.Spaces.Openness.ProperPushforwardMinusCohInput
 #print axioms RelativeFM.Spaces.Openness.isPseudoCoherent_push_of_isProper
-#print axioms RelativeFM.Spaces.Openness.forall_shift_hom_eq_zero_iff_of_fullyFaithful
 #print axioms RelativeFM.Spaces.Openness.remark_2_7_dqc
 -- Theorem 12.9, Theorem 1.2
 #print axioms RelativeFM.Spaces.Statements.remark_2_7Statement
@@ -937,6 +941,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isZero_pull_fst_iff
 #print axioms RelativeFM.Spaces.Openness.isClosed_image_derivedFibreSupport
 #print axioms RelativeFM.Spaces.Openness.loci_eq_compl_of_cones
+#print axioms RelativeFM.Spaces.Openness.isCompactAb_and_isPaperGenerator
+#print axioms RelativeFM.Spaces.Openness.fibre_iff_isIso_pull_unit
+#print axioms RelativeFM.Spaces.Openness.theorem_12_3_of
 -- Corollary 12.5 (1), Fourier–Mukai partners
 #print axioms RelativeFM.Spaces.Openness.AreFourierMukaiPartners
 #print axioms RelativeFM.Spaces.Openness.areFourierMukaiPartners_baseChange
@@ -1318,7 +1325,17 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.phiTQcIso
 #print axioms RelativeFM.Spaces.DescentAscent.swapPhiQcIso
 #print axioms RelativeFM.Spaces.DescentAscent.swapPhiTQcIso
-#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_unit_iff_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_iff_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_unit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_unit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_counit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.descentKernel
+#print axioms RelativeFM.Spaces.DescentAscent.descentAdj
+#print axioms RelativeFM.Spaces.DescentAscent.descentAdj'
+#print axioms RelativeFM.Spaces.DescentAscent.fibreTransformDqcIso
+#print axioms RelativeFM.Spaces.DescentAscent.eq_ff_descent
 #print axioms RelativeFM.Spaces.DescentAscent.Proposition1011OneStatement
 #print axioms RelativeFM.Spaces.DescentAscent.descent_dqc
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_core
@@ -1326,6 +1343,22 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.Tag08FVOneInput
+#print axioms RelativeFM.Spaces.DescentAscent.dbCoh_obj₃
+#print axioms RelativeFM.Spaces.DescentAscent.fullyFaithfulOn_of_isIso_unit_app
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_of_isIso_pull_closedPt
+#print axioms RelativeFM.Spaces.DescentAscent.Proposition1011TwoStatement
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_two_core
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_two_of
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_representative
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_of
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_1_6_of
+
+-- Closed points and field-valued points (`Spaces/Points/ClosedPoints.lean`)
+#print axioms RelativeFM.Spaces.Points.exists_isClosedPt_of_isClosed
+#print axioms RelativeFM.Spaces.Points.ClosedPointFiniteTypeStatement
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_of_isAffineHom
+#print axioms RelativeFM.Spaces.Points.Representative.isQuasiAffineHom_hom
 
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
@@ -1374,3 +1407,56 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_obj₃_iso_single_kernel
+#print axioms RelativeFM.Spaces.Elliptic.isClosedImmersion_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.isProperHom_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_obj₃
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_shift
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagIdeal
+-- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
+#print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf
+#print axioms RelativeFM.Spaces.Equivalences.forall_shift_hom_eq_zero_iff
+#print axioms RelativeFM.Spaces.Equivalences.forall_shift_hom_eq_zero_iff_of_fullyFaithful
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_iff
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_iff
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_homBoundedBelow
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_homologicallyFinite
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_perf_of_isEquivalence
+#print axioms RelativeFM.Spaces.Equivalences.isLeftAdjoint_of_preservesCoproducts
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalence_of_isEquivalenceOn_perf_of_adjunction
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalence_of_isEquivalenceOn_perf
+#print axioms RelativeFM.Spaces.Equivalences.dminusCoh_of_iso
+#print axioms RelativeFM.Spaces.Equivalences.dminusCoh_shift
+#print axioms RelativeFM.Spaces.Equivalences.dbCoh_iff_dminusCoh_and_isGE
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_dminusCoh_iff
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_dbCoh_of_dminusCoh
+#print axioms RelativeFM.Spaces.Equivalences.genAisle
+#print axioms RelativeFM.Spaces.Equivalences.approximable
+#print axioms RelativeFM.Spaces.Equivalences.genAisle_of_isLE
+#print axioms RelativeFM.Spaces.Equivalences.isLE_of_genAisle
+#print axioms RelativeFM.Spaces.Equivalences.approximable_iff_minusC
+#print axioms RelativeFM.Spaces.Equivalences.genCoaisle_map_iff
+#print axioms RelativeFM.Spaces.Equivalences.genAisle_map_iff
+#print axioms RelativeFM.Spaces.Equivalences.approximable_map_iff
+#print axioms RelativeFM.Spaces.Equivalences.approximable_iff_isPseudoCoherent_univ
+#print axioms RelativeFM.Spaces.Equivalences.approximable_iff_isPseudoCoherent
+#print axioms RelativeFM.Spaces.Equivalences.isCompactObject_map_iff
+#print axioms RelativeFM.Spaces.Equivalences.isCompactGeneratorQc_map
+#print axioms RelativeFM.Spaces.Equivalences.dminusCoh_iff_isPseudoCoherent
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_dminusCoh_of_isEquivalence
+#print axioms RelativeFM.Spaces.Equivalences.FieldDualStatement
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_perf
+#print axioms RelativeFM.Spaces.Equivalences.perf_of_homologicallyFinite
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_perf_of_dbCoh
+#print axioms RelativeFM.Spaces.Equivalences.remark_2_6
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_of_isZero
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_isZero
+#print axioms RelativeFM.Spaces.Equivalences.genAisle_of_isZero
+#print axioms RelativeFM.Spaces.Equivalences.approximable_of_mem
+#print axioms RelativeFM.Spaces.Equivalences.nonVacuity_fieldDual
+#print axioms RelativeFM.Spaces.Equivalences.nonVacuity_remark_2_6
