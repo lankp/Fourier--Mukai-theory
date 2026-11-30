@@ -1284,6 +1284,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_whiskerRight_comp_iso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_whiskerRight_whiskerLeft_comp
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_of_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_contraction_comp
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.twistEvaluation_map
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_evaluation
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_moduleCompIso_hom
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_eqToHom_pull
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mate_comparison
