@@ -157,3 +157,11 @@ Discharge `Openness.ProperPushforwardMinusCohInput` (`derivedCategoryBMinus_deri
 `PullTensorCompInput` (`smallEtaleDerivedPullbackTensorIso_comp`) and, when it lands,
 `ClosedPointFiniteTypeStatement` (from the closed-immersion representative of `closedPointResidue`);
 unconditional forms of `remark_2_7_dqc` and of the §12 results whose premises are all proved.
+
+Item 17 (b) is done (`lemma_8_3_full_unconditional`, merged 30 Nov).
+
+### Item 19 (30 Nov)
+
+Discharge `FieldDualStatement` first (it is the single premise of `remark_2_6`), then
+`ClosedPointFiniteTypeStatement`; unconditional forms of the §10 results and of Remarks 2.6 and
+2.7 whose premises are then all proved.

@@ -15,9 +15,6 @@ and `fm(K)` (Definition 12.1) are open in `|S'|`.
 
 ## What is proved
 
-* `isCompactAb_and_isPaperGenerator`: a compact generator of `D_qc(X)`
-  (`BoxGeneration.IsCompactGeneratorQc`) is compact and a generator in the form used by GL26
-  Lemma 2.5 (`DescentAscent.fullyFaithful_tfae`, `isEquivalence_tfae`).
 * `fibre_iff_isIso_pull_unit`: for `t : T ⟶ S'` quasi-affine with `T` Noetherian, the adjunction
   `Φ_K ⊣ Φ_{K'}` over `S'` (`DescentAscent.descentAdj`, unit `η`, counit `ε`) and compact
   generators `G_i` of `D_qc(Y_i)`: `Φ_{L(t')^*K}` is fully faithful on `D_qc` iff `Lt₁^*(η_{G₁})`
@@ -84,22 +81,6 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- A compact generator of `D_qc(X)` (`BoxGeneration.IsCompactGeneratorQc`) is compact
-(`SumUniverse.IsCompactAb`) and a generator in the sense of `IsPaperGenerator`, as an object of
-the triangulated category `D_qc(X)`. -/
-theorem isCompactAb_and_isPaperGenerator {X : AlgebraicSpaces B S hS} [(Dqc X).IsTriangulated]
-    {P : (Dqc X).FullSubcategory} (hP : IsCompactGeneratorQc P) :
-    SumUniverse.IsCompactAb.{u} P ∧ IsPaperGenerator P := by
-  refine ⟨(Stacks.isCompactObject_iff_sumUniverse_isCompactAb P).1 hP.1, fun {K} hK => ?_⟩
-  refine IsZero.of_full_of_faithful_of_isZero (Dqc X).ι K (hP.2 K.obj K.property fun n g => ?_)
-  have h := congrArg (fun φ => φ.hom)
-    (hK n (ObjectProperty.homMk (((Dqc X).ι.commShiftIso n).hom.app P ≫ g)))
-  change ((Dqc X).ι.commShiftIso n).hom.app P ≫ g = 0 at h
-  calc g = ((Dqc X).ι.commShiftIso n).inv.app P ≫
-        (((Dqc X).ι.commShiftIso n).hom.app P ≫ g) := by
-        rw [← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
-    _ = 0 := by rw [h, comp_zero]
-
 section Theorem
 
 variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
@@ -147,7 +128,9 @@ counit of `Φ_K ⊣ Φ_{K'}` on `D_qc` (`DescentAscent.descentAdj`) and `G_i` co
 `D_qc(Y_i)`.  Then `Φ_{L(t')^*K}` is fully faithful on `D_qc` iff `Lt₁^*(η_{G₁})` is invertible,
 and an equivalence on `D_qc` iff `Lt₁^*(η_{G₁})` and `Lt₂^*(ε_{G₂})` are invertible.  GL26
 Lemma 2.5 for the adjunction over `T` and the compact generators `Lt_i^*G_i`, and
-`eq:ff_descent1`, `eq:ff_descent2`. -/
+`eq:ff_descent1`, `eq:ff_descent2`.  The hypotheses `hqp` (`K` quasi-perfect over `Y₂`) and `hKdb`
+(`K ∈ D^b_coh`) follow from the others by Proposition 6.2; they are arguments so that the
+adjunction can be named in the statement. -/
 theorem fibre_iff_isIso_pull_unit (hS' : IsNoetherianSpace hZ S') (hT' : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     (ht : IsQuasiAffineHom t) (hY₁ : IsNoetherianSpace hZ Y₁) (hY₂ : IsNoetherianSpace hZ Y₂)
