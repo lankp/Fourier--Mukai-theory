@@ -3527,6 +3527,45 @@ RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity : ∀ (B : Algebr
                   (RelativeFM.Spaces.zeroQc
                     { obj := CategoryTheory.yoneda.obj (RelativeFM.SpacesVerified.Duality.baseObj B S hS),
                       property := ⋯ }))
+@RelativeFM.SpacesVerified.Duality.nonempty_compactification : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj →
+      AlgebraicGeometry.Space.IsSeparated B S hS f.hom →
+        AlgebraicGeometry.Space.IsFiniteType B S hS f.hom → Nonempty (RelativeFM.Spaces.Duality.Compactification f)
+@RelativeFM.SpacesVerified.Duality.qcqs_compactification_space : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : RelativeFM.Spaces.Duality.Compactification f),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj →
+      AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS c.space.obj ∧
+        AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ c.space.obj
+@RelativeFM.SpacesVerified.Duality.nonempty_rhoData : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Z ⟶ Y) (g : Y ⟶ X),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj →
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
+      AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+        AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj →
+          AlgebraicGeometry.Space.IsSeparated B S hS f.hom →
+            AlgebraicGeometry.Space.IsFiniteType B S hS f.hom →
+              AlgebraicGeometry.Space.IsSeparated B S hS g.hom →
+                AlgebraicGeometry.Space.IsFiniteType B S hS g.hom →
+                  Nonempty (RelativeFM.SpacesVerified.Duality.RhoData f g)
+RelativeFM.SpacesVerified.Duality.nagata_nonVacuity : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (RelativeFM.Spaces.baseSpace B S hS).obj ∧
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj ∧
+      AlgebraicGeometry.Space.IsSeparated B S hS
+          (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)).hom ∧
+        AlgebraicGeometry.Space.IsFiniteType B S hS
+            (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)).hom ∧
+          Nonempty
+            (RelativeFM.SpacesVerified.Duality.RhoData
+              (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS))
+              (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)))
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4223,3 +4262,9 @@ RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity : ∀ (B : Algebr
 'RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.Duality.nonempty_compactification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.qcqs_compactification_space' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.nonempty_rhoData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.nagata_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
