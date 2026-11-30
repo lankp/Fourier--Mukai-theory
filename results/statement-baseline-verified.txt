@@ -3738,6 +3738,269 @@ RelativeFM.SpacesVerified.Section6.proposition312SomeClosed : ∀ (B : Algebraic
                 ∀ (A : RelativeFM.Spaces.D B S hS Y₁),
                   RelativeFM.Spaces.Perf Y₁ A →
                     RelativeFM.Spaces.Perf Y₂ ((RelativeFM.Spaces.transformOver f₁ f₂ E).obj A))
+RelativeFM.SpacesVerified.closedPointResidue : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Properness.ClosedPointResidueStatement B S hS
+RelativeFM.SpacesVerified.proposition_6_2_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Properness.Proposition62Statement
+RelativeFM.SpacesVerified.theorem_1_3_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Statements.theorem_1_3Statement B S hS
+@RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsFlatHom f₁ →
+        RelativeFM.Spaces.Statements.IsProperHom f₂ →
+          RelativeFM.Spaces.Statements.IsFlatHom f₂ →
+            ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+              RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+                ((∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+                      RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                        (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                        (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K)) →
+                    RelativeFM.Spaces.Statements.IsRelPerfOverFst f₁ f₂ K) ∧
+                  ((∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+                      RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                        (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                        (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K)) →
+                    RelativeFM.Spaces.Statements.IsRelPerfOverSnd f₁ f₂ K)
+@RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsFlatHom f₁ →
+        RelativeFM.Spaces.Statements.IsProperHom f₂ →
+          RelativeFM.Spaces.Statements.IsFlatHom f₂ →
+            ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+              RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+                ((∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                      RelativeFM.Spaces.Statements.IsClosedPt p →
+                        ∃ x,
+                          x.Represents p ∧
+                            RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                              (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                              (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K)) →
+                    RelativeFM.Spaces.Statements.IsRelPerfOverFst f₁ f₂ K) ∧
+                  ((∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                      RelativeFM.Spaces.Statements.IsClosedPt p →
+                        ∃ x,
+                          x.Represents p ∧
+                            RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                              (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                              (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K)) →
+                    RelativeFM.Spaces.Statements.IsRelPerfOverSnd f₁ f₂ K)
+@RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsFlatHom f₁ →
+        RelativeFM.Spaces.Statements.IsProperHom f₂ →
+          RelativeFM.Spaces.Statements.IsFlatHom f₂ →
+            ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+              RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+                [RelativeFM.Spaces.Statements.IsRelPerfOverFst f₁ f₂ K,
+                      ∀ (T : AlgebraicGeometry.AlgebraicSpaces B S hS) (t : T ⟶ S'),
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T →
+                          RelativeFM.Spaces.Statements.IsQuasiAffineHom t →
+                            RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ t)
+                              (CategoryTheory.Limits.pullback.snd f₂ t)
+                              (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K),
+                      ∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+                        RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                          (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                          (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                        RelativeFM.Spaces.Statements.IsClosedPt p →
+                          ∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+                            x.Represents p →
+                              RelativeFM.Spaces.Statements.IsRelPerfOverFst
+                                (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                        RelativeFM.Spaces.Statements.IsClosedPt p →
+                          ∃ x,
+                            x.Represents p ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverFst
+                                (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∃ T t,
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T ∧
+                          RelativeFM.Spaces.Statements.IsFlatHom t ∧
+                            AlgebraicGeometry.Space.IsSurjective B S hS t.hom ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ t)
+                                (CategoryTheory.Limits.pullback.snd f₂ t)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K)].TFAE ∧
+                  [RelativeFM.Spaces.Statements.IsRelPerfOverSnd f₁ f₂ K,
+                      ∀ (T : AlgebraicGeometry.AlgebraicSpaces B S hS) (t : T ⟶ S'),
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T →
+                          RelativeFM.Spaces.Statements.IsQuasiAffineHom t →
+                            RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ t)
+                              (CategoryTheory.Limits.pullback.snd f₂ t)
+                              (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K),
+                      ∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+                        RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                          (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                          (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                        RelativeFM.Spaces.Statements.IsClosedPt p →
+                          ∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+                            x.Represents p →
+                              RelativeFM.Spaces.Statements.IsRelPerfOverSnd
+                                (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                        RelativeFM.Spaces.Statements.IsClosedPt p →
+                          ∃ x,
+                            x.Represents p ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverSnd
+                                (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∃ T t,
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T ∧
+                          RelativeFM.Spaces.Statements.IsFlatHom t ∧
+                            AlgebraicGeometry.Space.IsSurjective B S hS t.hom ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ t)
+                                (CategoryTheory.Limits.pullback.snd f₂ t)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K)].TFAE
+@RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsFlatHom f₁ →
+        RelativeFM.Spaces.Statements.IsProperHom f₂ →
+          RelativeFM.Spaces.Statements.IsFlatHom f₂ →
+            ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+              RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+                [RelativeFM.Spaces.Statements.IsRelPerfOverFst f₁ f₂ K,
+                      ∀ (T : AlgebraicGeometry.AlgebraicSpaces B S hS) (t : T ⟶ S'),
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T →
+                          RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ t)
+                            (CategoryTheory.Limits.pullback.snd f₂ t)
+                            (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K),
+                      ∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                        RelativeFM.Spaces.Statements.IsClosedPt p →
+                          ∃ x,
+                            x.Represents p ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverFst
+                                (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∃ T t,
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T ∧
+                          RelativeFM.Spaces.Statements.IsFlatHom t ∧
+                            AlgebraicGeometry.Space.IsSurjective B S hS t.hom ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ t)
+                                (CategoryTheory.Limits.pullback.snd f₂ t)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K)].TFAE ∧
+                  [RelativeFM.Spaces.Statements.IsRelPerfOverSnd f₁ f₂ K,
+                      ∀ (T : AlgebraicGeometry.AlgebraicSpaces B S hS) (t : T ⟶ S'),
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T →
+                          RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ t)
+                            (CategoryTheory.Limits.pullback.snd f₂ t)
+                            (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K),
+                      ∀ (p : RelativeFM.Spaces.Statements.Pts S'),
+                        RelativeFM.Spaces.Statements.IsClosedPt p →
+                          ∃ x,
+                            x.Represents p ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverSnd
+                                (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K),
+                      ∃ T t,
+                        RelativeFM.Spaces.Statements.IsNoetherianSpace hZ T ∧
+                          RelativeFM.Spaces.Statements.IsFlatHom t ∧
+                            AlgebraicGeometry.Space.IsSurjective B S hS t.hom ∧
+                              RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ t)
+                                (CategoryTheory.Limits.pullback.snd f₂ t)
+                                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ t K)].TFAE
+@RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}, RelativeFM.Spaces.Statements.corollary_6_18Statement B S hS
+@RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}, RelativeFM.Spaces.Dbcoh.Corollary14Statement B S hS
+@RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsProperHom f₂ →
+        ∀ {E : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+          RelativeFM.Spaces.Dqc (CategoryTheory.Limits.pullback f₁ f₂) E →
+            RelativeFM.Spaces.IsPseudoCoherent (CategoryTheory.Limits.pullback f₁ f₂) E →
+              (∀ (A : RelativeFM.Spaces.D B S hS Y₁),
+                  RelativeFM.Spaces.DbCoh Y₁ A →
+                    RelativeFM.Spaces.DbCoh Y₂ ((RelativeFM.Spaces.transformOver f₁ f₂ E).obj A)) →
+                RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.Limits.pullback.fst f₁ f₂) E
+RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Reflexive.EtalePullbackSheafHomInput B S hS
+RelativeFM.SpacesVerified.Section6.lemma67Statement : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Locus.Lemma67Statement B S hS
+RelativeFM.SpacesVerified.Section6.lemma32Statement : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Conservative.Lemma32Statement B S hS
+@RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {X : AlgebraicGeometry.AlgebraicSpaces B S hS},
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    ∀ {E A : RelativeFM.Spaces.D B S hS X},
+      RelativeFM.Spaces.DbCoh X E →
+        RelativeFM.Spaces.DbCoh X A →
+          RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent E →
+            RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent (RelativeFM.Spaces.sheafHomObj E A) →
+              [RelativeFM.Spaces.Reflexive.IsDerivedReflexive E A,
+                  ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (s : AlgebraicGeometry.yonedaSpace B S hS U ⟶ X),
+                    AlgebraicGeometry.Space.IsEtale B S hS s.hom →
+                      RelativeFM.Spaces.Reflexive.IsDerivedReflexive ((RelativeFM.Spaces.pull s).obj E)
+                        ((RelativeFM.Spaces.pull s).obj A),
+                  ∃ U s,
+                    AlgebraicGeometry.Space.IsEtale B S hS s.hom ∧
+                      AlgebraicGeometry.Space.IsSurjective B S hS s.hom ∧
+                        RelativeFM.Spaces.Reflexive.IsDerivedReflexive ((RelativeFM.Spaces.pull s).obj E)
+                          ((RelativeFM.Spaces.pull s).obj A)].TFAE
+@RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsFlatHom f₁ →
+        RelativeFM.Spaces.Statements.IsProperHom f₂ →
+          RelativeFM.Spaces.Statements.IsFlatHom f₂ →
+            ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+              RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+                IsOpen (RelativeFM.Spaces.Locus.relPerfLocusFst f₁ f₂ K) ∧
+                  IsOpen (RelativeFM.Spaces.Locus.relPerfLocusSnd f₁ f₂ K)
+@RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15 : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Reflexive.Lemma515Statement hZ ⋯ ⋯ ⋯ ⋯ →
+    ∀ {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X}
+      (hf : RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ f),
+      RelativeFM.Spaces.Statements.IsProperHom f →
+        ∀ (c : RelativeFM.Spaces.Duality.Compactification f) {E : RelativeFM.Spaces.D B S hS Y},
+          RelativeFM.Spaces.IsRelativelyPerfect f E →
+            RelativeFM.Spaces.IsPseudoCoherent Y E →
+              CategoryTheory.IsIso
+                  (RelativeFM.Spaces.Reflexive.reflexMap E
+                    ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
+                        (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X)).obj) ∧
+                RelativeFM.Spaces.Reflexive.IsDerivedReflexive E
+                  ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
+                      (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X)).obj
+RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)) ∧
+    RelativeFM.Spaces.Statements.IsProperHom (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)) ∧
+      Nonempty
+          (RelativeFM.Spaces.Duality.Compactification
+            (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS))) ∧
+        RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS))
+            0 ∧
+          RelativeFM.Spaces.IsPseudoCoherent (RelativeFM.Spaces.baseSpace B S hS) 0
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4425,6 +4688,8 @@ RelativeFM.SpacesVerified.Section6.proposition312SomeClosed : ∀ (B : Algebraic
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.Duality.pullQcIdIso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.selfFibreFstIso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.selfFibreSndIso' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4474,5 +4739,38 @@ RelativeFM.SpacesVerified.Section6.proposition312SomeClosed : ∀ (B : Algebraic
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.closedPointResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.proposition_6_2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.theorem_1_3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Section6.lemma67Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Section6.lemma32Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
