@@ -2,6 +2,7 @@
 import Spaces.Equivalences.Compact
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.PseudoCoherent
+import Spaces.Equivalences.Remark26
 import Spaces.Statements.NonVacuity
 
 /-!
@@ -26,10 +27,17 @@ satisfiable.
   equivalence", "`Φ` commutes with shifts", "`Φ` is exact", "`Φ` preserves coproducts": the
   identity functor of `D_qc(Y)` (`Statements.isEquivalenceOn_id`; Mathlib's instances for `𝟭`).
   So the hypotheses of `isEquivalenceOn_perf_of_isEquivalence`,
-  `isEquivalence_of_isEquivalenceOn_perf`, `isEquivalenceOn_dminusCoh_of_isEquivalence` and
-  `isEquivalenceOn_dbCoh_of_dminusCoh` hold for `Y₁ = Y₂` Noetherian and `Φ = 𝟭`
-  (`nonVacuity_remark_2_6`); Noetherian algebraic spaces exist
+  `isEquivalence_of_isEquivalenceOn_perf`, `isEquivalenceOn_dminusCoh_of_isEquivalence`,
+  `isEquivalenceOn_dbCoh_of_dminusCoh`, `isEquivalenceOn_perf_of_dbCoh` and `remark_2_6` hold for
+  `Y₁ = Y₂` Noetherian and `Φ = 𝟭` (`nonVacuity_remark_2_6`); Noetherian algebraic spaces exist
   (`Statements.setup_hypotheses_satisfiable`).
+* `homologicallyFinite_of_perf`, `perf_of_homologicallyFinite` (`Perfect.lean`): a zero object is
+  perfect, lies in `D^b_coh` and is homologically finite (`homologicallyFinite_of_isZero`).
+* `FieldDualStatement` (a premise): representatives of points exist
+  (`Perfectness.exists_represents`), and for a zero object `N` of `D_qc(Spec k)` the hypothesis
+  "every `N ⟶ 𝒪[n]` is zero" holds, as does the conclusion (`nonVacuity_fieldDual`).  The premises
+  `Dbcoh.Proposition312SomeClosedStatement` and `Properness.ClosedPointResidueStatement` are
+  proved in `SpacesVerified`.
 * The premise `Dbcoh.Lemma61Statement` is GL26 Lemma 6.1 (proved,
   `Dbcoh.lemma61Statement_of_lemma_6_1`).
 -/
@@ -98,5 +106,15 @@ theorem nonVacuity_remark_2_6 (Y : AlgebraicSpaces B S hS) :
       IsEquivalenceOn (fun A : (Dqc Y).FullSubcategory => Perf Y A.obj)
         (fun A : (Dqc Y).FullSubcategory => Perf Y A.obj) (𝟭 _) :=
   ⟨inferInstance, isEquivalenceOn_id _, isEquivalenceOn_id _, isEquivalenceOn_id _⟩
+
+/-- **Non-vacuity of `FieldDualStatement`**: for a zero object `N` of `D(𝒪_{Spec k})`, `N` lies in
+`D_qc`, every morphism `N ⟶ 𝒪[n]` is zero and `H^{-n}(N) = 0`. -/
+theorem nonVacuity_fieldDual {X : AlgebraicSpaces B S hS} (x : Representative X)
+    {N : D B S hS x.space} (hN : IsZero N) (n : ℤ) :
+    Dqc x.space N ∧ (∀ g : N ⟶ (BoxGeneration.unitD x.space)⟦n⟧, g = 0) ∧
+      IsZero ((DerivedCategory.homologyFunctor
+        (Space.Modules.{u, u} B S hS x.space.1 x.space.2) (-n)).obj N) :=
+  ⟨Dqc_of_isZero hN, fun g => hN.eq_of_src g 0,
+    (DerivedCategory.homologyFunctor _ (-n)).map_isZero hN⟩
 
 end RelativeFM.Spaces.Equivalences
