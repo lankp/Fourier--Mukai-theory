@@ -43,7 +43,8 @@ the lisse-étale site).  Lemmas 7.19 and 7.20 require the square fibered (29 Nov
 localization at `𝒪_{U,u}`), not a variant (29 November 2026).  Lank 2026c Prop 1.4: "`F` a retract of `Ls^*Rs_*F`" and "`Ls^*Rs_*F ≅ F ⊕ G`"
 are the same statement (29 November 2026).  Lemma 5.15 has no shorter route: it needs the comparison of the space-level
 `f^! = Lj^*p^×` with AxiomMath's scheme-level upper shriek on affine charts, with Nagata (0F4D),
-0FWI and 07UB for spaces (30 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
+0FWI and 07UB for spaces (30 November 2026).  In the proof of Lemma 9.1, Lemma 2.23 (second part, case (1)) is applied with the
+base-changed proper morphism of finite Tor dimension, not `v` (30 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
 algebraic spaces only, and proved here; docstrings may say the argument follows Neeman.
 
 **Pre-approved session tools** (maintainer, 28 November 2026): `.claude/settings.json` allows

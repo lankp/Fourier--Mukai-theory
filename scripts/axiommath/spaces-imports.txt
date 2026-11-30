@@ -166,6 +166,12 @@ StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
 # `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
 # `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
+# GL26 Proposition 5.12 (wave14/gl26-prop512): AxiomMath's dévissage for natural transformations
+# of triangulated coproduct-preserving functors out of a locally small compactly generated
+# category (Stacks 09SN), and the LocallySmall instances of D_qc.  +115 modules (closure 4 986),
+# free of MilnorPatching.Relative.
+StacksFrontier.Homology.Devissage.CompactGeneratedNatTransLocallySmall
+StacksFrontier.Homology.DerivedCategory.LocallySmall
 # Perfect objects are dualizable; GL26 Prop 5.12 (I) (wave14/perfect-dualizable): the categorical
 # lemmas of Stacks 0FPV (an invertible tensor-Hom diagonal gives a left dual), 0ATN (the strength
 # `K ⊗ H(L) ⟶ H(K ⊗ L)` is invertible for dualizable `K`) and 0A9T (the comparison

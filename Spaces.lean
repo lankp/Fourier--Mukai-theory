@@ -8,6 +8,12 @@ import Spaces.Audit
 import Spaces.AxiomMathInputs
 import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
+import Spaces.BaseChangeAdjoints.BetaCube
+import Spaces.BaseChangeAdjoints.BetaIso
+import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.BaseChangeAdjoints.RelativeDual
+import Spaces.BaseChangeAdjoints.Transform
+import Spaces.BaseChangeAdjoints.UpperTimes
 import Spaces.Basic
 import Spaces.BoxGeneration.Inputs
 import Spaces.BoxGeneration.Lemma54
@@ -101,6 +107,7 @@ import Spaces.QuasiPerfect.NonVacuity
 import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.QuasiPerfectRest.Preservation
+import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfectRest.Shriek
