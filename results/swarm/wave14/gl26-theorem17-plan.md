@@ -23,7 +23,7 @@ Gorenstein curve with `H⁰(𝒪_C) = k̄`, of genus one, with `ω_C ≅ 𝒪_C`
 | A3 | `H⁰(Z, 𝒪_Z) = k` for `Z` proper geometrically integral (`Elliptic.IsGenusOneCurve.isIso_globalSections`, Stacks 0BUG (7)); applied to `Z_K` by A2 | done (scheme level) | — |
 | A4 | `Z` proper (`Elliptic.isProper_of_fibre`, `IsEllipticFibration.exists_fibre`); Gorenstein local rings pass to `Z_K` (`Elliptic.isGorensteinLocalRing_stalk_baseChange`, Stacks 0C03). Open: `f` Gorenstein ⇒ the local rings of the fibre scheme `Z` are Gorenstein (see below) | partly done | 500–800 |
 | A5 | `C` projective (Stacks 0A26; AxiomMath, closure +1 208). Not needed on the twist route | — | — |
-| A6 | `ω_C ≅ 𝒪_C` (Stacks 0FW1; not in AxiomMath; AxiomMath's `Quot/C1764Prereq/GenusOneFibreTrivial.lean` has the case of genus-one fibres of prestable families, Stacks 0E3K, to be checked against our hypotheses): `ω_C` invertible of degree 0 with `h⁰(ω_C) = h¹(𝒪_C) = 1`, and a nonzero section of a degree-0 invertible sheaf on an integral proper curve has no zero | open (literature) | ~400–600 |
+| A6 | `ω_C ≅ 𝒪_C` (Stacks 0FW1; not in AxiomMath; AxiomMath's 0E3K, `Quot/C1764Prereq/GenusOneFibreTrivial.lean`, is for genus-one fibres of prestable, i.e. at-worst-nodal, families and is a private lemma; it does not cover the cuspidal fibres that Reminder 11.2 allows, so it is not used): `ω_C` invertible of degree 0 with `h⁰(ω_C) = h¹(𝒪_C) = 1`, and a nonzero section of a degree-0 invertible sheaf on an integral proper curve has no zero | open (literature) | ~400–600 |
 
 Open step of A4: `f` Gorenstein (AxiomMath's `Space.IsGorenstein`: Gorenstein fibre local rings in
 every étale chart) ⇒ every local ring of the fibre scheme `Z = Y ×_X Spec k` is Gorenstein.  AxiomMath's
