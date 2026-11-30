@@ -12,6 +12,7 @@ import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.BaseChangeAdjoints.BetaIso
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.RelativeDual
+import Spaces.BaseChangeAdjoints.Transform
 import Spaces.BaseChangeAdjoints.UpperTimes
 import Spaces.Basic
 import Spaces.BoxGeneration.Inputs
