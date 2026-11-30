@@ -26,6 +26,9 @@ is an object `I` with an evaluation `e : I ⊗ K ⟶ L` such that `g ↦ g ▷ K
 * `pushPairing_eq_μ`: the pairing `G I ⊗ G K ⟶ G (I ⊗ K)` of `BidualityPush.lean` (projection
   map, then counit) is the tensorator of the lax monoidal structure of the right adjoint `G`
   (Mathlib's `Adjunction.rightAdjointLaxMonoidal`), i.e. the relative cup product (Stacks 0B6C).
+* `isIso_map_of_evaluation`: **the pushed-forward step of Lemma 9.2**: for monoidal adjunctions
+  `F ⊣ G ⊣ a`, `F' ⊣ G' ⊣ a'`, monoidal `u`, `v`, a base change map `θ` compatible with the cup
+  products and a `β` compatible with the traces, `G'(θ_K)` is invertible when `G K` is dualizable.
 * `PullPushData.theta_comp_map_beta_comp_counit`: **Stacks 0E5L, categorically**: for a square of
   a `PullPushData` with invertible `θ_□` and right adjoints `p^×`, `(p')^×` of the pushforwards, the
   base change map `β_□ = mate(θ_□⁻¹)` is compatible with the traces (the counits):
@@ -40,7 +43,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Functor
 
 namespace RelativeFM.Spaces.BaseChangeAdjoints
 
-universe v₁ v₂ u₁ u₂
+universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 section InternalHom
 
@@ -84,6 +87,31 @@ theorem bijective_map_evaluation (F : C ⥤ D) [F.Monoidal] {K I : C} (K' : C) [
     ⟨fun a b hab => by simpa using congrArg (· ≫ F.map i.inv) hab,
       fun y => ⟨y ≫ F.map i.inv, by simp [← Functor.map_comp]⟩⟩
 
+/-- Composing the evaluation of an internal Hom with an isomorphism `L ≅ L'` gives an internal Hom
+into `L'`. -/
+theorem bijective_whiskerRight_comp_iso {K I L L' : C} {e : I ⊗ K ⟶ L}
+    (h : ∀ T : C, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e) (s : L ⟶ L') [IsIso s]
+    (T : C) : Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e ≫ s := by
+  have hf : (fun g : T ⟶ I => g ▷ K ≫ e ≫ s) = (fun w => w ≫ s) ∘ fun g => g ▷ K ≫ e := by
+    funext g
+    simp
+  rw [hf]
+  exact Function.Bijective.comp ⟨fun a b hab => by simpa using congrArg (· ≫ inv s) hab,
+    fun y => ⟨y ≫ inv s, by simp⟩⟩ (h T)
+
+/-- Precomposing the evaluation of an internal Hom from `K` with `I ◁ t` for an isomorphism
+`t : K' ≅ K` gives an internal Hom from `K'`. -/
+theorem bijective_whiskerRight_whiskerLeft_comp {K K' I L : C} {e : I ⊗ K ⟶ L}
+    (h : ∀ T : C, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e) (t : K' ⟶ K) [IsIso t]
+    (T : C) : Function.Bijective fun g : T ⟶ I => g ▷ K' ≫ I ◁ t ≫ e := by
+  have hf : (fun g : T ⟶ I => g ▷ K' ≫ I ◁ t ≫ e) =
+      (fun w => T ◁ t ≫ w) ∘ fun g => g ▷ K ≫ e := by
+    funext g
+    simp [whisker_exchange_assoc]
+  rw [hf]
+  exact Function.Bijective.comp ⟨fun a b hab => by simpa using congrArg (T ◁ inv t ≫ ·) hab,
+    fun y => ⟨T ◁ inv t ≫ y, by simp [← MonoidalCategory.whiskerLeft_comp_assoc]⟩⟩ (h T)
+
 end InternalHom
 
 section CupProduct
@@ -107,6 +135,78 @@ theorem pushPairing_eq_μ (I K : D) :
     tensorHom_def]
 
 end CupProduct
+
+/-! ### The pushed-forward step of Lemma 9.2 -/
+
+section PushedForward
+
+open Functor.LaxMonoidal Functor.OplaxMonoidal
+
+variable {CX : Type u₁} [Category.{v₁} CX] [MonoidalCategory CX] [BraidedCategory CX]
+  {CY : Type u₂} [Category.{v₂} CY] [MonoidalCategory CY] [BraidedCategory CY]
+  {CX' : Type u₃} [Category.{v₃} CX'] [MonoidalCategory CX'] [BraidedCategory CX']
+  {CY' : Type u₄} [Category.{v₄} CY'] [MonoidalCategory CY'] [BraidedCategory CY']
+  {F : CX ⥤ CY} [F.Braided] {G : CY ⥤ CX} (adj : F ⊣ G) {a : CX ⥤ CY} (adj' : G ⊣ a)
+  {F' : CX' ⥤ CY'} [F'.Braided] {G' : CY' ⥤ CX'} (adj₂ : F' ⊣ G') {a' : CX' ⥤ CY'}
+  (adj₂' : G' ⊣ a')
+  {u : CX ⥤ CX'} [u.Monoidal] {v : CY ⥤ CY'} [v.Monoidal]
+  (θ : G ⋙ u ⟶ v ⋙ G') (β : a ⋙ v ⟶ u ⋙ a') (c : u.obj (𝟙_ CX) ≅ 𝟙_ CX')
+
+/-- **The pushed-forward step of Lemma 9.2** (`lem:base_change_relative_dualizing_complex`),
+categorically.  Data: monoidal adjunctions `F ⊣ G ⊣ a` and `F' ⊣ G' ⊣ a'` (for `Lf^* ⊣ Rf_* ⊣ f^×`
+and `L(f')^* ⊣ Rf'_* ⊣ (f')^×`), monoidal functors `u`, `v` (for `Lg^*`, `L(g')^*`), a base
+change map `θ : G ⋙ u ⟶ v ⋙ G'` compatible with the cup products (`htensor`, Stacks 0H9A:
+`mate_comparison_tensor`), a map `β : a ⋙ v ⟶ u ⋙ a'` compatible with the traces at `𝟙` (`htrace`,
+Stacks 0E5L: `PullPushData.theta_comp_map_beta_comp_counit`) and `c : u 𝟙 ≅ 𝟙`.  Let `I` be an
+internal Hom from `K` to `a 𝟙` (`I = 𝐑𝓗om(K, f^×𝒪)`), `I'` one from `v K` to `a' 𝟙`, and
+`φ : v I ⟶ I'` the morphism adjoint to `v I ⊗ v K ⟶ v(I ⊗ K) ⟶ v a 𝟙 ⟶ a' u 𝟙 ≅ a' 𝟙` (`hφ`;
+GL26's `θ_K`).  If `G K` is dualizable, the projection maps of `K` and `v K` are invertible and
+`θ` is invertible at `I` and `K`, then **`G' φ` is an isomorphism**.
+
+GL26's argument through the diagram `diag:relative_dual_base_change_compatibility`: `u(G I)` and
+`G'(I')` are both internal Homs from `u(G K) ≅ G'(v K)` to `𝟙` (Stacks 0GG5 as
+`QuasiPerfectRest.bijective_pushEvaluation`, transported along `u` by `bijective_map_evaluation`),
+and `θ_I ≫ G' φ` commutes with the two evaluations (the cup product, the naturality of `θ`, the
+trace), so it is invertible (`isIso_of_whiskerRight_comp_eq`). -/
+theorem isIso_map_of_evaluation
+    (htensor : ∀ A A' : CY,
+      letI := adj.rightAdjointLaxMonoidal
+      letI := adj₂.rightAdjointLaxMonoidal
+      μ u (G.obj A) (G.obj A') ≫ u.map (μ G A A') ≫ θ.app (A ⊗ A') =
+        (θ.app A ⊗ₘ θ.app A') ≫ μ G' (v.obj A) (v.obj A') ≫ G'.map (μ v A A'))
+    (htrace : θ.app (a.obj (𝟙_ CX)) ≫ G'.map (β.app (𝟙_ CX)) ≫
+      adj₂'.counit.app (u.obj (𝟙_ CX)) = u.map (adj'.counit.app (𝟙_ CX)))
+    {K I : CY} {e : I ⊗ K ⟶ a.obj (𝟙_ CX)}
+    (hI : ∀ T : CY, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e)
+    {I' : CY'} {e' : I' ⊗ v.obj K ⟶ a'.obj (𝟙_ CX')}
+    (hI' : ∀ T : CY', Function.Bijective fun g : T ⟶ I' => g ▷ v.obj K ≫ e')
+    (φ : v.obj I ⟶ I')
+    (hφ : φ ▷ v.obj K ≫ e' = μ v I K ≫ v.map e ≫ β.app (𝟙_ CX) ≫ a'.map c.hom)
+    (K' : CX) [ExactPairing (G.obj K) K']
+    [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj K Z)]
+    [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj K) Z)]
+    [IsIso (θ.app I)] [IsIso (θ.app K)] : IsIso (G'.map φ) := by
+  let := adj.rightAdjointLaxMonoidal
+  let := adj₂.rightAdjointLaxMonoidal
+  -- `u (G I)` is an internal Hom from `u (G K)` to `𝟙`
+  have h₁ := bijective_whiskerRight_comp_iso
+    (bijective_map_evaluation u K' (QuasiPerfectRest.bijective_pushEvaluation adj adj' hI))
+    (inv (η u) ≫ c.hom)
+  -- `G' I'` is an internal Hom from `u (G K)` to `𝟙`, through `θ_K`
+  have h₂ := bijective_whiskerRight_whiskerLeft_comp
+    (QuasiPerfectRest.bijective_pushEvaluation adj₂ adj₂' hI') (θ.app K)
+  have hψ := isIso_of_whiskerRight_comp_eq h₁ h₂ (θ.app I ≫ G'.map φ) ?_
+  · exact IsIso.of_isIso_comp_left (θ.app I) (G'.map φ)
+  simp only [pushPairing_eq_μ, IsIso.hom_inv_id_assoc, Category.assoc]
+  have hn := θ.naturality e
+  simp only [Functor.comp_map] at hn
+  rw [comp_whiskerRight, Category.assoc, ← whisker_exchange_assoc, μ_natural_left_assoc,
+    ← G'.map_comp_assoc, hφ, ← tensorHom_def_assoc, Functor.map_comp, Functor.map_comp,
+    Functor.map_comp, Category.assoc, Category.assoc, Category.assoc, ← reassoc_of% (htensor I K),
+    ← reassoc_of% hn, adj₂'.counit_naturality, reassoc_of% htrace]
+  simp only [Functor.map_comp, Category.assoc]
+
+end PushedForward
 
 /-! ### Stacks 0E5L -/
 
