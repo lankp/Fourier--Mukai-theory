@@ -106,6 +106,7 @@ import Spaces.Openness.Lemma122
 import Spaces.Openness.NonVacuity
 import Spaces.Openness.Proposition1011Statement
 import Spaces.Openness.Restriction
+import Spaces.Openness.Theorem129
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs
 import Spaces.Perfectness.NonVacuity

@@ -80,6 +80,16 @@ theorem isFlatHom_of_iso : IsFlatHom e.hom :=
   have : IsIso e.hom.hom := (inferInstance : IsIso ((ObjectProperty.ι _).map e.hom))
   isFlat_of_isEtale B S hS (isEtale_of_isIso B S hS e.hom.hom)
 
+/-- An isomorphism of algebraic spaces is surjective on points. -/
+theorem isSurjective_of_iso : IsSurjective B S hS e.hom.hom := by
+  change Function.Surjective (pointsMap B S hS X.1 e.hom.hom)
+  intro a
+  refine ⟨pointsMap B S hS Y.1 e.inv.hom a, ?_⟩
+  have h := congrArg (fun m : Y.1 ⟶ Y.1 => pointsMap B S hS Y.1 m a)
+    (congrArg (fun m : Y ⟶ Y => m.hom) e.inv_hom_id)
+  simpa only [ObjectProperty.FullSubcategory.comp_hom, pointsMap_comp, Function.comp_apply,
+    ObjectProperty.FullSubcategory.id_hom, pointsMap_id, id] using h
+
 /-- `Le^*` preserves and reflects `D_qc` (Stacks 08F4). -/
 theorem dqc_pull_iso_iff (h08F4 : Tag08F4Input B S hS) (E : D B S hS Y) :
     Dqc X ((pull e.hom).obj E) ↔ Dqc Y E :=

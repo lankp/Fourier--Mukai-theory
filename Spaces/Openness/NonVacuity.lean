@@ -2,6 +2,7 @@
 import Spaces.Openness.Lemma122
 import Spaces.Openness.Corollary124
 import Spaces.Openness.Corollary125
+import Spaces.Openness.Theorem129
 import Spaces.Dbcoh.NonVacuity
 
 /-!
@@ -22,6 +23,14 @@ satisfiable.
   (`ffLocus_false`, `ffLocus_true`); a surjective `t` exists (an identity,
   `nonVacuity_proposition_10_11_one`).  Its premises are Proposition 10.12, Theorem 10.13,
   Corollary 12.4 and (for equivalences) Corollary 9.4.
+* **Theorem 12.9, Theorem 1.2** (`theorem_12_9`, `theorem_12_9_of`, `theorem_1_2_of`): Setup 2.20
+  is satisfiable and the zero kernel lies in `D^b_coh` and in `D^-_coh`
+  (`Dbcoh.nonVacuity_lemma_6_14`); the open subspace `Locus.openSubspace W hW` is defined for
+  every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premise `Remark27Statement` has the same
+  hypotheses on `f_i` and `K`, and "`Φ_K` induces an equivalence" is satisfiable for a functor
+  (`Statements.isEquivalenceOn_id`); the premises `Statements.lemma_12_2Statement`,
+  `Statements.theorem_12_3Statement`, `Statements.corollary_12_4Statement` are GL26 Lemma 12.2,
+  Theorem 12.3, Corollary 12.4.
 * **Proposition 10.11 (1)** (`DescentAscent.Proposition1011OneStatement`, a premise): an identity
   morphism is quasi-affine, flat and surjective (`nonVacuity_proposition_10_11_one`), so its
   hypotheses on `t` are satisfiable; the hypotheses on `K` are those of Lemma 12.2.
