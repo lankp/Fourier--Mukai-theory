@@ -129,6 +129,7 @@ import Spaces.Openness.ConeSupport
 import Spaces.Openness.Corollary124
 import Spaces.Openness.Corollary125
 import Spaces.Openness.CubeComposition
+import Spaces.Openness.FromLemma92
 import Spaces.Openness.Inputs
 import Spaces.Openness.IsoTransport
 import Spaces.Openness.Lemma122
