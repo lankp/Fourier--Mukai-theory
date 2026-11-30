@@ -14,6 +14,7 @@ import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.Theorem15
 import Spaces.Locus.NonVacuity
+import Spaces.Equivalences.NonVacuity
 import Spaces.Openness.NonVacuity
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
@@ -921,7 +922,6 @@ open RelativeFM.Spaces
 -- Remark 2.7, the case of D_qc
 #print axioms RelativeFM.Spaces.Openness.ProperPushforwardMinusCohInput
 #print axioms RelativeFM.Spaces.Openness.isPseudoCoherent_push_of_isProper
-#print axioms RelativeFM.Spaces.Openness.forall_shift_hom_eq_zero_iff_of_fullyFaithful
 #print axioms RelativeFM.Spaces.Openness.remark_2_7_dqc
 -- Theorem 12.9, Theorem 1.2
 #print axioms RelativeFM.Spaces.Statements.remark_2_7Statement
@@ -1375,3 +1375,27 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4
+
+-- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
+#print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf
+#print axioms RelativeFM.Spaces.Equivalences.forall_shift_hom_eq_zero_iff
+#print axioms RelativeFM.Spaces.Equivalences.forall_shift_hom_eq_zero_iff_of_fullyFaithful
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_iff
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_iff
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_homBoundedBelow
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_homologicallyFinite
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_perf_of_isEquivalence
+#print axioms RelativeFM.Spaces.Equivalences.isLeftAdjoint_of_preservesCoproducts
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalence_of_isEquivalenceOn_perf_of_adjunction
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalence_of_isEquivalenceOn_perf
+#print axioms RelativeFM.Spaces.Equivalences.dminusCoh_of_iso
+#print axioms RelativeFM.Spaces.Equivalences.dminusCoh_shift
+#print axioms RelativeFM.Spaces.Equivalences.dbCoh_iff_dminusCoh_and_isGE
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_dminusCoh_iff
+#print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_dbCoh_of_dminusCoh
+#print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_of_isZero
+#print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_isZero
+#print axioms RelativeFM.Spaces.Equivalences.nonVacuity_remark_2_6

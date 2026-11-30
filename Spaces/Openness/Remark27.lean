@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Openness.Inputs
+import Spaces.Equivalences.Intrinsic
 import Spaces.DescentAscent.Lemma109
 import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
@@ -62,7 +63,7 @@ namespace RelativeFM.Spaces.Openness
 open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.BaseChange
   RelativeFM.Spaces.BaseChangeAdjoints RelativeFM.Spaces.Dbcoh RelativeFM.Spaces.DescentAscent
   RelativeFM.Spaces.Perfectness RelativeFM.Spaces.BoxGeneration RelativeFM.Spaces.Supported
-  RelativeFM.Spaces.QuasiPerfectRest RelativeWeakApprox
+  RelativeFM.Spaces.QuasiPerfectRest RelativeFM.Spaces.Equivalences RelativeWeakApprox
 
 universe u
 
@@ -71,22 +72,6 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
   Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-/-- For a fully faithful functor `L` commuting with shifts: every map `H[n] ⟶ Y` is zero iff
-every map `(L H)[n] ⟶ L Y` is zero. -/
-theorem forall_shift_hom_eq_zero_iff_of_fullyFaithful {C D : Type*} [Category C] [Category D]
-    [Preadditive C] [Preadditive D] [HasShift C ℤ] [HasShift D ℤ] (L : C ⥤ D) [L.CommShift ℤ]
-    [L.Full] [L.Faithful] [L.PreservesZeroMorphisms] (H Y : C) (n : ℤ) :
-    (∀ f : H⟦n⟧ ⟶ Y, f = 0) ↔ ∀ g : (L.obj H)⟦n⟧ ⟶ L.obj Y, g = 0 := by
-  constructor
-  · intro h g
-    have h1 := congrArg L.map (h (L.preimage ((L.commShiftIso n).hom.app H ≫ g)))
-    rw [L.map_preimage, Functor.map_zero] at h1
-    rw [← cancel_epi ((L.commShiftIso n).hom.app H), h1, comp_zero]
-  · intro h f
-    apply L.map_injective
-    rw [Functor.map_zero, ← cancel_epi ((L.commShiftIso n).inv.app H), comp_zero]
-    exact h _
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 

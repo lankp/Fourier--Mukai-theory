@@ -61,6 +61,10 @@ import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
+import Spaces.Equivalences.BoundedBelow
+import Spaces.Equivalences.Compact
+import Spaces.Equivalences.Intrinsic
+import Spaces.Equivalences.NonVacuity
 import Spaces.Functors
 import Spaces.IntegralTransform
 import Spaces.InternalHom.Basic
