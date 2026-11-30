@@ -36,6 +36,7 @@ import SpacesVerified.Lemma36Point
 import SpacesVerified.Lemma39
 import SpacesVerified.Lemma67
 import SpacesVerified.Lemma720Affine
+import SpacesVerified.Lemma720Charts
 import SpacesVerified.LocallySmall
 import SpacesVerified.Mates
 import SpacesVerified.PerfectFibres
@@ -65,7 +66,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`,
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
-`Lemma67.lean`; GL26 Lemmas
+`Lemma720Charts.lean`, `Lemma67.lean`; GL26 Lemmas
 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
