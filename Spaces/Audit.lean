@@ -48,6 +48,7 @@ import Spaces.Points.ClosedPoints
 import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
+import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Lemma111
@@ -1428,6 +1429,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isProper_yoneda_map_iff
 #print axioms RelativeFM.Spaces.Elliptic.isProper_of_fibre
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.exists_fibre
+#print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv
 -- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
 #print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf
