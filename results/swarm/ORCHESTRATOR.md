@@ -86,17 +86,15 @@ to you.
    regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
    usage limit is near (status `allowed_warning`, or the window is already
    heavily used), do not launch; schedule the launch (`send_later`) for just
-   after the next reset.**  Run at most **six** working sessions at a time, the persistent verifier included (maintainer, 30 November 2026: Ultra plan, the five-hour limit removed for now; it was four from 29 November after seven workers reached the five-hour limit).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most six sessions
+   after the next reset.**  Run at most **six** working sessions at a time, the persistent verifier included (maintainer, 30 November 2026: no limit in the five-hour window for now; it was four from 29 November after seven workers reached the five-hour limit).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most six sessions
    working; a new task goes first to a finished (warm) worker, and a new session is started
-   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs when the weekly limit is near its end and would otherwise go unused (maintainer, 29 November 2026); on
+   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs or when the maintainer says so; on
    `allowed_warning` start no new task and ask the running ones to finish their current piece, commit
    and wait, then resume them after the reset; launch a new task only when status is `allowed` and a
    slot of the six is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
-   and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm runs within the
-   subscription only.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
+   and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm uses no extra usage.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
    (or status `rejected`), start nothing, ask the running workers to commit and pause, and tell the
-   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  The maintainer has extra usage turned off, so a session that reaches the limit
-   stops and waits; after the reset, ask each stopped worker to continue.  **Resume after every reset** (maintainer, 29 November 2026): whenever a session
+   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  A session that reaches a limit stops and waits; after the reset, ask each stopped worker to continue.  **Resume after every reset** (maintainer, 29 November 2026): whenever a session
    stops on the usage limit, the orchestrator schedules itself (`send_later`, at the reset time in
    the error message plus three minutes) to resume, and at that time, without waiting for the
    maintainer, asks each stopped worker to continue from its branch and continues its own work.

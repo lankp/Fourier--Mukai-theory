@@ -138,7 +138,7 @@ Report the outcome of each step; say which were skipped.
   (`scripts/todo.py`) and `PROGRESS.md` (`scripts/progress.py`), updates `SWARM.md` and
   `README.md`, pushes, and gives the worker its next direct task or archives it.
   `python3 scripts/check_docs.py` must report no problem.
-* **Usage** (maintainer, 30 November 2026: Ultra plan; the five-hour limit is removed for now).
+* **Usage** (maintainer, 30 November 2026: no limit in the five-hour window for now).
   At most six sessions work at once, the persistent verifier included; Opus by default, Fable
   for the hardest proofs or when the maintainer says so.  No extra usage: a session stopped by
   a limit waits, and the orchestrator resumes every stopped session after the reset without

@@ -128,7 +128,6 @@ A week that slips moves the next one; the orchestrator says so in this section.
 
 ## Wave 14 (from 29 Nov, one task per free slot; briefs in `results/swarm/wave14/`)
 
-**30 Nov:** the weekly usage limit was reached at about 13:16 UTC on 29 Nov; Opus sessions are stopped until Tue 1 Dec 05:00 UTC and are resumed then (ORCHESTRATOR.md, "Resume after every reset").
 
 | task | results | files |
 |---|---|---|
