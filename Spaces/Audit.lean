@@ -1444,6 +1444,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Equivalences.perf_of_homologicallyFinite
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_perf_of_dbCoh
 #print axioms RelativeFM.Spaces.Equivalences.remark_2_6
+#print axioms RelativeFM.Spaces.Equivalences.remark_2_7
 #print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.genAisle_of_isZero
