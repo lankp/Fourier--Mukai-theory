@@ -1,32 +1,37 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import Spaces.DescentAscent.Proposition1011
+import Spaces.DescentAscent.Proposition1011Two
 import Spaces.Statements.NonVacuity
 import Spaces.Conservative.NonVacuity
 
 /-!
-# GL26 Theorem 10.13, items (1) ⇔ (2)
+# GL26 Theorem 10.13 and Theorem 1.6
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §10,
-**Theorem 10.13** (`thm:descent_ascent`).
+**Theorem 10.13** (`thm:descent_ascent`), and its introductory form **Theorem 1.6**
+(`introthm:descent_ascent`).
 
 ## What is proved
 
-* `theorem_10_13_one_iff_two_fullyFaithful`, `theorem_10_13_one_iff_two_of_corollary_9_4`: in
-  Setup 2.20, for `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i`,
-  item (1) (`thm:descent_ascent1`: `Φ_K` fully faithful, resp. an equivalence, on `D^b_coh`) is
-  equivalent to item (2) (`thm:descent_ascent2`: so is `Φ_{L(t')^*K}` for every quasi-affine
-  `t : T ⟶ S'` from a Noetherian `T`), the first and second entries of the list of
-  `Statements.theorem_10_13Statement`.  (1) ⇒ (2) is Proposition 10.12 (as in GL26).  (2) ⇒ (1)
-  is Proposition 10.11 (1) at `t = 𝟙 S'` (quasi-affine, flat and surjective); GL26 passes through
-  item (3) instead.  The equivalence case is conditional on Corollary 9.4 (`h94`).
+* `theorem_10_13_one_iff_two_fullyFaithful`, `theorem_10_13_one_iff_two_of_corollary_9_4`: items
+  (1) ⇔ (2) (`thm:descent_ascent1`, `thm:descent_ascent2`).  (1) ⇒ (2) is Proposition 10.12, as in
+  GL26; (2) ⇒ (1) is Proposition 10.11 (1) at `t = 𝟙 S'` (quasi-affine, flat and surjective).
+* **`theorem_10_13_of`: Theorem 10.13**, as stated (`Statements.theorem_10_13Statement`), and
+  **`theorem_1_6_of`: Theorem 1.6** (`Statements.theorem_1_6Statement`), for "fully faithful" and
+  "an equivalence":
+  * (1) ⇔ (2) as above;
+  * (2) ⇒ (3): a representative `Spec k ⟶ S'` is quasi-affine (Stacks 09TF,
+    `Points.Representative.isQuasiAffineHom_hom`) and `Spec k` is Noetherian;
+  * (3) ⇒ (1): Proposition 10.11 (2) (`proposition_10_11_two_of`);
+  * (3) ⇒ (4): every closed point has a representative of finite type (`hfin`);
+  * (4) ⇒ (3): Lemma 12.2 (`h122`, independence of the representative, on `D_qc`) with Lemma 10.9
+    over `Spec k` (`lemma_10_9_representative`) on both fibres.  GL26 argues directly with
+    Proposition 10.12 and Proposition 10.11 (1) over `Spec k`, which is the proof of Lemma 12.2.
 
-## What is not proved here
+## What is used
 
-Items (3) and (4) (closed points).  They need, beyond Proposition 10.11 (2): that a closed point
-of a Noetherian algebraic space has a representative of finite type, that a proper morphism maps
-closed points to closed points, and that a nonempty closed subset of `|X|` contains a closed point
-(for Proposition 10.11 (2)); Stacks 09TF (for (2) ⇒ (3)); and the transitivity of the base
-changes of the kernel along `Spec ℓ ⟶ Spec k ⟶ S'` (for (4) ⇒ (3)).
+Tagged AxiomMath inputs; the premises `h312`, `h44`, `h62`, `h29`, `h32` (proved in
+`SpacesVerified`), `h92` (Lemma 9.2), `h94` (Corollary 9.4), `h122` (Lemma 12.2) and `hfin`
+(`Points.ClosedPointFiniteTypeStatement`).
 -/
 
 noncomputable section
@@ -75,6 +80,9 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hGEt : Perfectness.PerfectTensorGEInput B S hS) (hLEt : Perfectness.PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
   (h32 : Conservative.Lemma32Statement B S hS) (hfl : IsFlatIdInput B S hS)
+  (hqs : Supported.AffineQuasiSeparatedInput B S hS) (h08FV1 : Tag08FVOneInput B S hS)
+  (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
+  (h122 : lemma_12_2Statement B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
@@ -128,5 +136,64 @@ theorem theorem_10_13_one_iff_two_of_corollary_9_4
       hft hO hLE hGE hGEt hLEt hpp h94 hZ f₁ f₂ (𝟙 S') hS' hS' hf₁ hfl₁ hf₂ hfl₂
       (isQuasiAffineHom_id S') (isFlatHom_id B S hS hfl S') (Conservative.isSurjective_id S') K hKq
       hKpc h1 h2 equiv (h S' (𝟙 S') hS' (isQuasiAffineHom_id S'))⟩
+
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h08FV1 h29
+  hfin h122 in
+/-- **Theorem 10.13** (`thm:descent_ascent`), as stated (`Statements.theorem_10_13Statement`),
+for "fully faithful" and "an equivalence", conditional on Corollary 9.4 (`h94`), Lemma 12.2
+(`h122`) and `hfin` (module docstring). -/
+theorem theorem_10_13_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) :
+    theorem_10_13Statement B S hS :=
+  fun hZ _ _ _ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 equiv => by
+    have hL := fun x : Representative _ => lemma_10_9_representative h06 h08F3 h09M8 hsuppT h0AEC
+      h0AED hPq h0E55 h0CR4 h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb h08IR hTF hTS h08IKp h08H4 h44
+      h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hqs hZ
+      f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x
+    have hfibre : ∀ x : Representative _,
+        FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) ↔
+          FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K) := fun x => by
+      cases equiv
+      · exact ((hL x).1.out 1 2).symm
+      · exact (((hL x).2.2 h94).out 1 2).symm
+    tfae_have 1 ↔ 2 := theorem_10_13_one_iff_two_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC
+      h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA
+      h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso
+      hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hZ f₁ f₂ h94 hS' hf₁ hfl₁ hf₂ hfl₂ hKq
+      hKpc h1 h2 equiv
+    tfae_have 2 → 3 := fun h x _ _ => h x.space x.hom (isNoetherianSpace_space hqs hZ x)
+      (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)
+    tfae_have 3 → 1 := proposition_10_11_two_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4
+      hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp
+      hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft
+      hO hLE hGE hGEt hLEt hpp hqs h08FV1 h29 hfin h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1
+      h2 equiv
+    tfae_have 3 → 4 := fun h p hp => by
+      obtain ⟨x, hx, hxft⟩ := hfin hZ hS' p hp
+      exact ⟨x, hx, h x (by rw [hx]; exact hp) hxft⟩
+    tfae_have 4 → 3 := fun h x hx _ => by
+      obtain ⟨y, hy, hyf⟩ := h x.point hx
+      exact (hfibre x).2 ((h122 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 equiv y x hy).1
+        ((hfibre y).1 hyf))
+    tfae_finish
+
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h08FV1 h29
+  hfin h122 in
+/-- **Theorem 1.6** (`introthm:descent_ascent`), as stated (`Statements.theorem_1_6Statement`):
+Theorem 10.13 without its item (2), for `K ∈ D^b_coh` (`theorem_10_13_of`). -/
+theorem theorem_1_6_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) :
+    theorem_1_6Statement B S hS :=
+  fun hZ _ _ _ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK h1 h2 equiv => by
+    have h := theorem_10_13_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
+      h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
+      h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
+      hLEt hpp h32 hfl hqs h08FV1 h29 hfin h122 h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1
+      h2 equiv
+    tfae_have 1 ↔ 2 := h.out 1 3
+    tfae_have 1 ↔ 3 := h.out 1 4
+    tfae_finish
 
 end RelativeFM.Spaces.DescentAscent

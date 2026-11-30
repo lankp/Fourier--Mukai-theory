@@ -46,7 +46,10 @@ import Spaces.Dbcoh.TrivialFibre
 import Spaces.DescentAscent.Ascent
 import Spaces.DescentAscent.Generation
 import Spaces.DescentAscent.Lemma109
+import Spaces.DescentAscent.Cone
+import Spaces.DescentAscent.Inputs
 import Spaces.DescentAscent.Proposition1011
+import Spaces.DescentAscent.Proposition1011Two
 import Spaces.DescentAscent.Theorem1013
 import Spaces.DescentAscent.Proposition1012
 import Spaces.Duality.Basic
@@ -65,10 +68,14 @@ import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
+import Spaces.Equivalences.Approximable
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.Compact
 import Spaces.Equivalences.Intrinsic
 import Spaces.Equivalences.NonVacuity
+import Spaces.Equivalences.Perfect
+import Spaces.Equivalences.PseudoCoherent
+import Spaces.Equivalences.Remark26
 import Spaces.Functors
 import Spaces.IntegralTransform
 import Spaces.InternalHom.Basic
@@ -130,6 +137,7 @@ import Spaces.Openness.NonVacuity
 import Spaces.Openness.Partners
 import Spaces.Openness.Remark27
 import Spaces.Openness.Restriction
+import Spaces.Openness.Theorem123
 import Spaces.Openness.Theorem129
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs
