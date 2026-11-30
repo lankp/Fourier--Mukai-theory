@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Equivalences.Compact
 import Spaces.Equivalences.BoundedBelow
+import Spaces.Equivalences.PseudoCoherent
 import Spaces.Statements.NonVacuity
 
 /-!
@@ -11,10 +12,21 @@ satisfiable.
 
 * `homBoundedBelow P`, `homologicallyFinite P` (`Intrinsic.lean`): a zero object has both
   properties (`homBoundedBelow_of_isZero`, `homologicallyFinite_of_isZero`).
+* `genAisle G`, `approximable G P` (`Approximable.lean`): a zero object lies in `genAisle G`
+  (`genAisle_of_isZero`) and every object of `P` is approximable by `P` modulo the aisle of `G`
+  (`approximable_of_mem`).  The two hypotheses of `approximable_iff_minusC` on a `t`-structure
+  (`G ∈ t^{≤ b}`, `genCoaisle G ⊆ t^{≥ A}`) hold for the standard `t`-structure of
+  `D_{qc,|X|}(X)` and a compact generator `G`, `X` quasi-compact quasi-separated (the proof of
+  `approximable_iff_isPseudoCoherent_univ`); the functors of `approximable_map_iff` include the
+  identity.
+* A compact generator of `D_qc(X)` exists for `X` quasi-compact quasi-separated
+  (`BoxGeneration.exists_isCompactGeneratorQc`), so the hypotheses of
+  `approximable_iff_isPseudoCoherent` and `isCompactGeneratorQc_map` are satisfiable.
 * "`Φ` restricts to an equivalence `P → Q`" (`Statements.IsEquivalenceOn`), "`Φ` is an
-  equivalence", "`Φ` commutes with shifts", "`Φ` preserves coproducts": the identity functor of
-  `D_qc(Y)` (`Statements.isEquivalenceOn_id`; Mathlib's instances for `𝟭`).  So the hypotheses of
-  `isEquivalenceOn_perf_of_isEquivalence`, `isEquivalence_of_isEquivalenceOn_perf` and
+  equivalence", "`Φ` commutes with shifts", "`Φ` is exact", "`Φ` preserves coproducts": the
+  identity functor of `D_qc(Y)` (`Statements.isEquivalenceOn_id`; Mathlib's instances for `𝟭`).
+  So the hypotheses of `isEquivalenceOn_perf_of_isEquivalence`,
+  `isEquivalence_of_isEquivalenceOn_perf`, `isEquivalenceOn_dminusCoh_of_isEquivalence` and
   `isEquivalenceOn_dbCoh_of_dminusCoh` hold for `Y₁ = Y₂` Noetherian and `Φ = 𝟭`
   (`nonVacuity_remark_2_6`); Noetherian algebraic spaces exist
   (`Statements.setup_hypotheses_satisfiable`).
@@ -50,6 +62,28 @@ theorem homologicallyFinite_of_isZero (P : ObjectProperty C) {E : C} (hE : IsZer
   fun _ _ => ⟨0, fun t _ g => ((shiftFunctor C t).map_isZero hE).eq_of_src g 0⟩
 
 end Categorical
+
+section Triangulated
+
+open CategoryTheory.Pretriangulated
+open scoped ZeroObject
+
+variable {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
+  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+
+omit [HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] in
+/-- A zero object lies in `genAisle G`. -/
+theorem genAisle_of_isZero (G : C) {F : C} (hF : IsZero F) : genAisle G F :=
+  fun _ _ f => hF.eq_of_src f 0
+
+/-- An object of `P` is approximable by `P` modulo the aisle of every `G` (the triangle
+`E → E → 0 → E[1]`). -/
+theorem approximable_of_mem (G : C) {P : ObjectProperty C} {E : C} (hE : P E) :
+    approximable G P E := fun n =>
+  ⟨E, 0, 𝟙 E, 0, 0, contractible_distinguished E, hE,
+    genAisle_of_isZero G ((shiftFunctor C (-n)).map_isZero (isZero_zero C))⟩
+
+end Triangulated
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
