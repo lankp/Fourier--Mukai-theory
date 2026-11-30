@@ -358,6 +358,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology
+#check @RelativeFM.SpacesVerified.Lemma720Affine.pushStructureIso
+#check @RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso
+#check @RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -702,3 +707,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.pushStructureIso
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity
