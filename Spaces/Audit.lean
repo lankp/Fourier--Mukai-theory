@@ -1104,15 +1104,17 @@ open RelativeFM.Spaces
 -- GL26 Proposition 9.3, Lemma 9.5, Proposition 9.6, factorized (`BaseChangeAdjoints/Transform.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transform
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdj
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.tensorQcStructureIso
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.tensorQcMapIso
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.tensorQcRightMapIso
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.qcHomUpperTimesIso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorQcStructureIso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorQcMapIso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorQcRightMapIso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.qcHomUpperTimesIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdjOfIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformLeftAdjOfIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_5_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_5
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma_9_2
 
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput

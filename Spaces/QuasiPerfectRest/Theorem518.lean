@@ -1,7 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Ballard
-import Spaces.BaseChangeAdjoints.Transform
+import Spaces.QuasiPerfectRest.TensorUnit
 import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect
 
 /-!
@@ -21,7 +21,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `tensorQcRight K₀ ⋙ pushQc f ⊣ pullQc f ⋙ tensorQc E`, `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`
   (`(qcHom adjY E).obj (dualizingQc f)`, the internal Hom of `D_qc(Y)` for a coherator `adjY`).
   This is the shape of the premise `adj518` of `Spaces/BaseChangeAdjoints/Transform.lean`
-  (`lemma_9_5_of`, `prop_9_6_of`), which it discharges (`structureQcObj X` and
+  (`lemma_9_5_of`, `prop_9_6_of`), which it discharges there (`structureQcObj X` and
   `BaseChangeAdjoints.structureQc X` are the same object by definition).
 * `rhomUpperDualIso`: `𝐑𝓗om(K₀, f^×(-)) ≅ E ⊗^L Lf^*(-)`.
 * `isQuasiPerfect_qcHom_dualizing`: `𝐑𝓗om(E, f^×𝒪_X)` is `f`-quasi-perfect (Lemma 5.10,
@@ -68,7 +68,6 @@ namespace RelativeFM.Spaces.QuasiPerfectRest
 
 open RelativeFM.Spaces RelativeFM.Spaces.Duality RelativeFM.Spaces.QuasiPerfect
   RelativeFM.Spaces.BoxGeneration RelativeFM.Spaces.Supported
-  RelativeFM.Spaces.BaseChangeAdjoints
 
 universe u
 
