@@ -144,7 +144,8 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
 | `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 9.1 from two premises, 9.2 for perfect E, 9.3, 9.5, 9.6 factorized) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
 | `wave14/gl26-lemma515-p1p2` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 5.15 plan piece P1 (07UB) merged (029cdae); P2 (a) moved to `wave14/gl26-lemma515` (outside the `Spaces` closure) | `Spaces/Coherence/` |
-| `wave14/gl26-section6-rest` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Prop 6.15, Thm 6.16, Lemma 6.14 (factorized on Cor 1.4) | `Spaces/Dbcoh/` |
+| `wave14/gl26-section6-rest` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Lemma 6.14 (as stated), Prop 6.15, Thm 6.16, Cor 1.4 (from Thm 1.3) | `Spaces/Dbcoh/` |
+| `wave14/gl26-prop62-converse` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | refactor of duplicate inputs; Thm 5.18 factorized on Prop 5.16; Prop 6.2 ⇐, Thm 1.3 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
 
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).

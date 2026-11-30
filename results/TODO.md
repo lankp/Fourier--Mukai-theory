@@ -16,6 +16,7 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 
 | # | label | status | where / note |
 |---|---|---|---|
+| Cor 1.4 | `cor:preservation` | C ((1)⇒(2) from tagged inputs; the equivalence conditional on Theorem 1.3) | **Over algebraic spaces**: `Spaces/Dbcoh/Corollary14.lean` `Corollary14Statement` (as stated), `corollary_1_4_mp` ((1)⇒(2), both parts), `corollary_1_4_of_theor |
 | Lem 2.13 | `lem:spacey_Lipman_Hashimoto` | C (pseudofunctor, adjunction, conjugacy, Δ, `Lf^*` symmetric monoidal proved; `d_{f,g}` monoidal, `Rf_*` monoidal structure, "closed" open) | **Over qcqs algebraic spaces**: `Spaces/Mates/Qcqs.lean` `lemma_2_13`; Δ: `Delta.lean`, `DeltaQc.lean`; monoidal: `Monoidal.lean`, `MonoidalPull.lean`, `Braided |
 | Lem 2.19 | `lem:quasi_affine_diagonal` | C (from one tagged input, discharged in SpacesVerified) | **Over algebraic spaces, as stated** (absolute quasi-separatedness, the Stacks convention): `Spaces/Points/QuasiAffine.lean` `lemma_2_19` (wave 13), GL26's proo |
 | Lem 2.21 | `lem:neeman186` | C (cases (2), (3), (4) proved, unconditional, for a given composite compactification; case (1) and the existence of the compactification open) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Rho.lean` `rho`, `lemma_2_21_dplus` (case (4)); `RhoProper.lean` `lemma_2_21_proper_g` (case ( |
@@ -25,6 +26,9 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Prop 5.16 | `prop:ballard_quasi_perfect_involution` | C (factorized: from Prop516PushStatement, which is in progress) | **Over algebraic spaces**: `Spaces/QuasiPerfectRest/Proposition516.lean` `bidualNu` (ν as in GL26's proof: tensor/hom, switch, tensor/hom), `Proposition516State |
 | Prop 6.2 | `prop:stacky_all_coincide` | C (⇒ and boundedness proved, unconditional; ⇐ open) | **Over algebraic spaces**: `proposition_6_2_mp_unconditional` (`SpacesVerified/Properness.lean`): `f`-perfect ⇒ `f`-quasi-perfect and `D^b_coh`, for `E ∈ D^-_co |
 | Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) proved, unconditional; (2)⇒(1) conditional on Theorem 1.3 only) | **Over algebraic spaces**: `proposition_6_8_mp_unconditional` ((1)⇒(2)), `proposition_6_8_mpr_of_theorem_1_3` ((2)⇒(1) from `theorem_1_3Statement`, as in the pa |
+| Lem 6.14 | `lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine` | C (as stated; from tagged inputs and Lemma 4.4, Prop 3.12, proved in SpacesVerified) | **Over algebraic spaces, as stated**: `lemma_6_14` (`Spaces/Dbcoh/Lemma614.lean`, wave14/gl26-section6-rest). Proof without Corollary 1.4: GL26 Prop 4.5 for a t |
+| Prop 6.15 | `prop:reflecting_bounded_pseudocoherence_perfectness` | C ((1) from tagged inputs only; (2), (3) conditional on Theorem 1.3 (3)⇒(1) = Prop 6.2 ⇐) | **Over algebraic spaces**: `Spaces/Dbcoh/Reflecting.lean` `prop_6_15_1` (Prop 4.6 on the cartesian face; holds for any `K ∈ D_qc` without Setup 2.20's hypothese |
+| Thm 6.16 | `thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine` | C (all six conditions; (5)⇒(1) conditional on Theorem 1.3 (3)⇒(1), the rest from tagged inputs) | **Over algebraic spaces**: `Spaces/Dbcoh/Theorem616.lean` `thm_6_16` (`List.TFAE` of the six conditions, from `h13` only for (5)⇒(1)); without Thm 1.3: `thm_6_1 |
 | Lem 9.1 | `lem:base_change_relative_formula` | C (from two precisely stated base-change premises) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/UpperTimes.lean` `lemma_9_1_of` (the mate `β` of `θ⁻¹` invertible on all of `D_qc`), `lemma_9_1_of_iso` (t |
 | Lem 9.2 | `lem:base_change_relative_dualizing_complex` | C (proved for E perfect; the f-perfect case open) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/RelativeDual.lean` `relativeDualBaseChange`, `isIso_relativeDualBaseChange_iff`, `lemma_9_2_perfect_of` (E |
 | Prop 9.3 | `prop:right_adjoint_pullback` | C (factorized: from Lemma 9.2 for the kernel and Prop 5.12 at G = 𝒪) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `transform` (`Φ_K`), `transformAdj` (`Φ_K ⊣ Rp₁_*𝐑𝓗om(K, p₂^×-)`, no premise), `prop_9_3_o |
@@ -47,12 +51,8 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Cor 12.4 | `cor:deform` | T | **stated over algebraic spaces**: `Spaces/Statements/Main.lean` `Spaces.Statements.corollary_12_4Statement` (wave 7); earlier: `corollary_12_4Statement` |
 | Thm 12.9 | `thm:fm_locus_weak_approx` | T | **stated over algebraic spaces**: `Spaces/Statements/Main.lean` `Spaces.Statements.theorem_12_9Statement` (wave 7); earlier: = Thm 1.2 |
 | Question 1.1 | `question:main` | – |  |
-| Cor 1.4 | `cor:preservation` | — |  |
 | Lem 5.15 | `lem:upper_shriek_coherent_cohomology` | — |  |
 | Thm 5.18 | `thm:adjoint_dqc_for_f-quasi-perfect` | — |  |
-| Lem 6.14 | `lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine` | — |  |
-| Prop 6.15 | `prop:reflecting_bounded_pseudocoherence_perfectness` | — |  |
-| Thm 6.16 | `thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine` | — |  |
 | Def 8.1 | `def:homologically_reflexive` | — |  |
 | Lem 8.3 | `lem:derived_reflexive_by_covers` | — |  |
 | Lem 8.5 | `lem:involution_for_f_perfect` | — |  |

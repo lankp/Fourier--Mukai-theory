@@ -1,6 +1,8 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Dbcoh.Proposition68
 import Spaces.Dbcoh.TrivialFibre
+import Spaces.Dbcoh.Reflecting
+import Spaces.Dbcoh.Theorem616
 import Spaces.Statements.NonVacuity
 
 /-!
@@ -26,6 +28,24 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   (`supp_eq_empty_of_isZero`, from `LP26.SupportEmptyInput`), so every point `p` of the base and
   every representative of it satisfy the hypothesis.  `nonVacuity_lemma_6_13`.  (Points of
   `|S'|` have representatives: `Statements.Representative.exists_represents`.)
+
+* **Proposition 6.15** (`prop_6_15_1`, `prop_6_15_2`, `prop_6_15_3`): Setup 2.20 is satisfiable
+  (`Statements.setup_hypotheses_satisfiable`); an identity is faithfully flat
+  (`nonVacuity_faithfullyFlat`); for the zero kernel `K ∈ D^b_coh` and every `t`, `L(t')^*K` is
+  zero, hence relatively perfect over both factors (`nonVacuity_prop_6_15`), so the hypotheses of
+  the three parts hold for every representative `t` of every point.  The statement hypotheses
+  `Properness.Proposition312_3_1Statement`, `Proposition312SomeClosedStatement` are proved in
+  `SpacesVerified`; `Statements.theorem_1_3Statement` is GL26 Theorem 1.3 (open).
+* **Lemma 6.14** (`lemma_6_14`) and **Theorem 6.16** (`thm_6_16`): Setup 2.20 is satisfiable with
+  a quasi-affine `t` (the identity, `Statements.setup_hypotheses_satisfiable`); the zero kernel
+  lies in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
+  (`nonVacuity_lemma_6_14`), and all six conditions of Theorem 6.16 hold for it
+  (`nonVacuity_prop_6_15`, `nonVacuity_faithfullyFlat`; every point has a representative, and a
+  morphism from a field to a quasi-separated space is quasi-affine, `isQuasiAffineHom_hom`).
+  The statement hypothesis `RelPerfect.Lemma44Statement` is proved in `SpacesVerified`.
+* **Corollary 1.4** (`Corollary14Statement`, `Spaces/Dbcoh/Corollary14.lean`): the base space is
+  Noetherian and its identity proper (`nonVacuity_proposition_6_8`), and the zero kernel lies in
+  `D^-_coh` (`nonVacuity_lemma_6_14`).
 
 The inputs `Statements.Tag06LTInput`, `IsQuasiCompactOfIsIsoInput`,
 `UniversallyClosedOfIsIsoInput`, `IsFlatIdInput`, `AffineQuasiSeparatedInput`
@@ -118,5 +138,34 @@ theorem nonVacuity_lemma_6_13 (hempty : LP26.SupportEmptyInput B S hS)
     x.point ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K := by
   rw [supp_eq_empty_of_isZero hempty hK, Set.image_empty]
   exact Set.notMem_empty _
+
+/-- **A faithfully flat morphism exists**: the identity of an algebraic space is flat
+(`Statements.IsFlatIdInput`) and surjective on points. -/
+theorem nonVacuity_faithfullyFlat (hfl : IsFlatIdInput B S hS) (X : AlgebraicSpaces B S hS) :
+    IsFlatHom (𝟙 X) ∧ IsSurjective B S hS (𝟙 X : X ⟶ X).hom := by
+  refine ⟨isFlatHom_id B S hS hfl X, ?_⟩
+  change Function.Surjective (pointsMap B S hS X.1 (𝟙 X.1))
+  rw [pointsMap_id]
+  exact Function.surjective_id
+
+/-- **Non-vacuity of Proposition 6.15**: for a zero kernel `K` and every `t : T ⟶ S'`,
+`K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` and `L(t')^*K` is zero, hence relatively perfect over
+`Y₁ ×_{S'} T` and over `Y₂ ×_{S'} T`: the hypotheses of parts (1), (2), (3) hold. -/
+theorem nonVacuity_prop_6_15 {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
+    (f₂ : Y₂ ⟶ S') (t : T ⟶ S') {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) :
+    DbCoh _ K ∧
+      IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) ∧
+      IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) :=
+  have hz : IsZero (baseChangeKernel f₁ f₂ t K) := isZero_pull_obj _ hK
+  ⟨DbCoh_of_isZero hK, isRelativelyPerfect_of_isZero _ hz, isRelativelyPerfect_of_isZero _ hz⟩
+
+/-- **Non-vacuity of Lemma 6.14 and of Theorem 6.16**: a zero kernel lies in
+`D^-_coh(Y₁ ×_{S'} Y₂)` and in `D^b_coh(Y₁ ×_{S'} Y₂)` and is relatively perfect over `Y₁` and over
+`Y₂`. -/
+theorem nonVacuity_lemma_6_14 {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) :
+    DminusCoh _ K ∧ DbCoh _ K ∧ IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K :=
+  ⟨DminusCoh_of_isZero hK, DbCoh_of_isZero hK, isRelativelyPerfect_of_isZero _ hK,
+    isRelativelyPerfect_of_isZero _ hK⟩
 
 end RelativeFM.Spaces.Dbcoh

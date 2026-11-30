@@ -11,6 +11,7 @@ import Spaces.BaseChange.Lemma102
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
+import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
@@ -761,6 +762,38 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_12
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_13
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_proposition_6_8_preserves
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_1_fst
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_1_snd
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_1
+#print axioms RelativeFM.Spaces.Dbcoh.Proposition312SomeClosedStatement
+#print axioms RelativeFM.Spaces.Dbcoh.exists_representative_over
+#print axioms RelativeFM.Spaces.Dbcoh.isNoetherianSpace_space
+#print axioms RelativeFM.Spaces.Dbcoh.dbqc_of_perf
+#print axioms RelativeFM.Spaces.Dbcoh.perf_pull_push_tensorObj
+#print axioms RelativeFM.Spaces.Dbcoh.isRelativelyPerfect_of_closedFibres
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3_fst
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3_snd
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_2
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_faithfullyFlat
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_prop_6_15
+#print axioms RelativeFM.Spaces.Dbcoh.isRelativelyPerfect_pull_of_torIndependent
+#print axioms RelativeFM.Spaces.Dbcoh.prop_4_5_of_torIndependent
+#print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverFst_baseChangeKernel
+#print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverSnd_baseChangeKernel
+#print axioms RelativeFM.Spaces.Dbcoh.lemma_6_14
+#print axioms RelativeFM.Spaces.Dbcoh.isQuasiAffineHom_hom
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_of_one
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_of_one
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_one_iff_six
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_one_iff_six
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_14
+#print axioms RelativeFM.Spaces.Dbcoh.Corollary14Statement
+#print axioms RelativeFM.Spaces.Dbcoh.corollary_1_4_mp
+#print axioms RelativeFM.Spaces.Dbcoh.corollary_1_4_of_theorem_1_3
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core

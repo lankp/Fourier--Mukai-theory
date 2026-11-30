@@ -105,3 +105,10 @@ Discharge `Spaces/Coherence/Inputs.lean`'s `CoherentPullbackInput`
 (`isCoherent_of_isCoherent_etaleModulePullback_chartToSpace`); `SpacesVerified` forms of
 `dplusCoh_pull_of_isFlat`, `dplusCoh_of_pull_chart` and their `D^b_coh` versions (Stacks 07UB, piece P1
 of Lemma 5.15).  The `gl26-lemma515` session may do this itself if P5 needs it first.
+
+### Item 13 (appended 30 Nov, after wave14/gl26-section6-rest)
+
+Discharge `Proposition312SomeClosedStatement` (by `Lemma39.proposition_3_12_4someclosed_1_unconditional`),
+`Lemma44Statement` and `Proposition312_3_1Statement` in the §6 results of `Spaces/Dbcoh/`; unconditional
+forms of `prop_6_15_1`, `lemma_6_14`, `thm_6_16_*_of_one`, `thm_6_16_*_one_iff_six`, `corollary_1_4_mp`
+(GL26 Lemma 6.14, Prop 6.15 (1), Thm 6.16 (1)⇒(5) and (1)⇔(6), Cor 1.4 (1)⇒(2)).
