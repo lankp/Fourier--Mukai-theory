@@ -442,6 +442,21 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.thm_6_16_fst_one_iff_six_unconditional
 #check @RelativeFM.SpacesVerified.Section6.thm_6_16_snd_one_iff_six_unconditional
 #check @RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional
+#check @RelativeFM.SpacesVerified.closedPointResidue
+#check @RelativeFM.SpacesVerified.proposition_6_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_3_unconditional
+#check @RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
+#check @RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
+#check @RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
+#check @RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
+#check @RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
+#check @RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
+#check @RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#check @RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
+#check @RelativeFM.SpacesVerified.Section6.lemma67Statement
+#check @RelativeFM.SpacesVerified.Section6.lemma32Statement
+#check @RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional
+#check @RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -870,3 +885,18 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_fst_one_iff_six_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_snd_one_iff_six_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional
+#print axioms RelativeFM.SpacesVerified.closedPointResidue
+#print axioms RelativeFM.SpacesVerified.proposition_6_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_3_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
+#print axioms RelativeFM.SpacesVerified.Section6.lemma67Statement
+#print axioms RelativeFM.SpacesVerified.Section6.lemma32Statement
+#print axioms RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
