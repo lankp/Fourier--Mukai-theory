@@ -3186,6 +3186,77 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity : ∀ (B : Alge
           (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)).hom ∧
         ∀ (E : (RelativeFM.Spaces.Dqc (RelativeFM.Spaces.baseSpace B S hS)).FullSubcategory),
           CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.rho D hN hN).app E)
+@RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology : ∀ {R A C : Type u_1} [inst : CommRing R]
+  [inst_1 : CommRing A] [inst_2 : CommRing C] (a : R →+* A) (c : R →+* C),
+  (∀ (i : ℕ),
+      0 < i →
+        CategoryTheory.Limits.IsZero
+          ((DerivedCategory.homologyFunctor (ModuleCat C) (-↑i)).obj
+            ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars c).functor.obj
+              ((DerivedCategory.singleFunctor (ModuleCat R) 0).obj ((ModuleCat.restrictScalars a).obj ↧A))))) →
+    Algebra.TorIndependent R A C
+@RelativeFM.SpacesVerified.Lemma720Affine.pushStructureIso : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {U₀ W₀ : AlgebraicGeometry.BigFppfOver B S hS} →
+        [inst : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W₀)] →
+          [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀)] →
+            (uw : U₀ ⟶ W₀) →
+              (AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS W₀).obj
+                  (RelativeFM.SpacesVerified.Lemma720Affine.pushedRing uw) ≅
+                (AlgebraicGeometry.Space.smallEtaleDerivedModulePushforward B S hS
+                      (AlgebraicGeometry.Space.representedSpaceMap B S hS uw)).obj
+                  ((DerivedCategory.singleFunctor
+                        (SheafOfModules
+                          (AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+                            { obj := CategoryTheory.yoneda.obj U₀, property := ⋯ }))
+                        0).obj
+                    (AlgebraicGeometry.Space.structureModule { obj := CategoryTheory.yoneda.obj U₀, property := ⋯ }))
+@RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {U₀ V₀ W₀ : AlgebraicGeometry.BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W₀)]
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀)]
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V₀)] (uw : U₀ ⟶ W₀) (vw : V₀ ⟶ W₀)
+  {X' : AlgebraicGeometry.AlgebraicSpaces B S hS} (p' : X' ⟶ RelativeFM.Spaces.Supported.representedSpace V₀)
+  (q' : X' ⟶ RelativeFM.Spaces.Supported.representedSpace U₀)
+  (e :
+    (RelativeFM.Spaces.pull (AlgebraicGeometry.Space.representedSpaceMap B S hS vw)).obj
+        ((RelativeFM.Spaces.push (AlgebraicGeometry.Space.representedSpaceMap B S hS uw)).obj
+          ((DerivedCategory.singleFunctor
+                (SheafOfModules
+                  (AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+                    { obj := CategoryTheory.yoneda.obj U₀, property := ⋯ }))
+                0).obj
+            (AlgebraicGeometry.Space.structureModule { obj := CategoryTheory.yoneda.obj U₀, property := ⋯ }))) ≅
+      (RelativeFM.Spaces.push p').obj
+        ((RelativeFM.Spaces.pull q').obj
+          (RelativeFM.Spaces.Kernels.structureObj (RelativeFM.Spaces.Supported.representedSpace U₀))))
+  (i : ℕ),
+  0 < i →
+    CategoryTheory.Limits.IsZero
+      ((DerivedCategory.homologyFunctor
+            (ModuleCat ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V₀).presheaf.obj (Opposite.op ⊤)))
+            (-↑i)).obj
+        ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars
+                (CommRingCat.Hom.hom (AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS vw))).functor.obj
+          (RelativeFM.SpacesVerified.Lemma720Affine.pushedRing uw)))
+@RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Mates.AffineLipmanStatement hZ ⋯ ⋯
+@RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  (T₀ : AlgebraicGeometry.BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)],
+  ∃ (hT : RelativeFM.Spaces.Mates.IsQcqs hZ (RelativeFM.Spaces.Supported.representedSpace T₀)) (sq :
+    CategoryTheory.IsPullback
+      (CategoryTheory.CategoryStruct.id { obj := RelativeFM.Spaces.Supported.representedSpace T₀, property := hT }).hom
+      (CategoryTheory.CategoryStruct.id { obj := RelativeFM.Spaces.Supported.representedSpace T₀, property := hT }).hom
+      (CategoryTheory.ObjectProperty.homMk (CategoryTheory.yoneda.map (CategoryTheory.CategoryStruct.id T₀)))
+      (CategoryTheory.ObjectProperty.homMk (CategoryTheory.yoneda.map (CategoryTheory.CategoryStruct.id T₀)))),
+    CategoryTheory.IsIso
+      (((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯).app
+        (RelativeFM.Spaces.Mates.structureQc hZ ⋯ ⋯
+          { obj := RelativeFM.Spaces.Supported.representedSpace T₀, property := hT }))
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3803,5 +3874,16 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity : ∀ (B : Alge
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity' depends on axioms: [propext,
+'RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Affine.pushStructureIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

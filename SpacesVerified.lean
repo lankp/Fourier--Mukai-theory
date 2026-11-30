@@ -27,13 +27,14 @@ import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.InternalHom
 import SpacesVerified.InternalHomCoherence
 import SpacesVerified.Kernels
+import SpacesVerified.LP26
+import SpacesVerified.LP26Inputs
+import SpacesVerified.Lemma102
 import SpacesVerified.Lemma36
 import SpacesVerified.Lemma36Point
 import SpacesVerified.Lemma39
-import SpacesVerified.Lemma102
+import SpacesVerified.Lemma720Affine
 import SpacesVerified.LocallySmall
-import SpacesVerified.LP26
-import SpacesVerified.LP26Inputs
 import SpacesVerified.Mates
 import SpacesVerified.PerfectFibres
 import SpacesVerified.PerfectLocality
@@ -61,7 +62,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`,
 `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`,
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
-`QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`; GL26 Lemmas
+`QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`; GL26 Lemmas
 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
