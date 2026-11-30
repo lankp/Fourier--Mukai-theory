@@ -44,6 +44,7 @@ import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
+import Spaces.DescentAscent.Lemma109
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
@@ -1094,6 +1095,30 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_5_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of
+
+-- GL26 Corollary 9.4 (statement, `BaseChangeAdjoints/Corollary94.lean`)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.Corollary94Statement
+
+-- GL26 Lemma 10.9 (`DescentAscent/Generation.lean`, `DescentAscent/Lemma109.lean`)
+#print axioms RelativeFM.Spaces.DescentAscent.fullyFaithfulOn_iff_of_iso
+#print axioms RelativeFM.Spaces.DescentAscent.isEquivalenceOn_iff_of_iso
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_of_bijective_postcomp
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_unit_app_of_fullyFaithfulOn
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_unit_of_generator
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_counit_of_generator
+#print axioms RelativeFM.Spaces.DescentAscent.preservesCoproducts_of_compact
+#print axioms RelativeFM.Spaces.DescentAscent.fullyFaithful_tfae
+#print axioms RelativeFM.Spaces.DescentAscent.isEquivalence_tfae
+#print axioms RelativeFM.Spaces.DescentAscent.Lemma109Statement
+#print axioms RelativeFM.Spaces.DescentAscent.perf_le_dbCoh
+#print axioms RelativeFM.Spaces.DescentAscent.sumCompactObjects_eq
+#print axioms RelativeFM.Spaces.DescentAscent.exists_compactGenerator
+#print axioms RelativeFM.Spaces.DescentAscent.transformDqcIso
+#print axioms RelativeFM.Spaces.DescentAscent.transform_isCompactAb
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_generator
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_tfae
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_fullyFaithful
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_of_corollary_9_4
 
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
