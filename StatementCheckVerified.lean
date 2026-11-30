@@ -422,6 +422,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.selfFibreSndIso
 #check @RelativeFM.SpacesVerified.Duality.upperShriekIsoPullQcOfIsEtale
 #check @RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.nonempty_compactification
+#check @RelativeFM.SpacesVerified.Duality.qcqs_compactification_space
+#check @RelativeFM.SpacesVerified.Duality.nonempty_rhoData
+#check @RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -830,3 +834,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.selfFibreSndIso
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriekIsoPullQcOfIsEtale
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_compactification
+#print axioms RelativeFM.SpacesVerified.Duality.qcqs_compactification_space
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData
+#print axioms RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
