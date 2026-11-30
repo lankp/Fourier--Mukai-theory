@@ -333,6 +333,31 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
 #check @RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
 #check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma39.isPerfect_localization_of_fibre
+#check @RelativeFM.SpacesVerified.Lemma39.isBounded_fibre_of_isPerfect_localization
+#check @RelativeFM.SpacesVerified.Lemma39.isZero_homology_pull_chartRepresentative_iff
+#check @RelativeFM.SpacesVerified.Lemma39.exists_chart_generalization
+#check @RelativeFM.SpacesVerified.Lemma39.exists_isClosedPt_mem_closure
+#check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
+#check @RelativeFM.SpacesVerified.pullTensorAssoc
+#check @RelativeFM.SpacesVerified.pullMonoidal_unconditional
+#check @RelativeFM.SpacesVerified.pullQcMonoidal_unconditional
+#check @RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
@@ -674,6 +699,31 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
 #print axioms RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
 #print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma39.isPerfect_localization_of_fibre
+#print axioms RelativeFM.SpacesVerified.Lemma39.isBounded_fibre_of_isPerfect_localization
+#print axioms RelativeFM.SpacesVerified.Lemma39.isZero_homology_pull_chartRepresentative_iff
+#print axioms RelativeFM.SpacesVerified.Lemma39.exists_chart_generalization
+#print axioms RelativeFM.SpacesVerified.Lemma39.exists_isClosedPt_mem_closure
+#print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
+#print axioms RelativeFM.SpacesVerified.pullTensorAssoc
+#print axioms RelativeFM.SpacesVerified.pullMonoidal_unconditional
+#print axioms RelativeFM.SpacesVerified.pullQcMonoidal_unconditional
+#print axioms RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
