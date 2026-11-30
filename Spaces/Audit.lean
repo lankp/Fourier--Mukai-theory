@@ -747,7 +747,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity
 #print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity_affine
 -- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
-#print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
 #print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
 #print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
 #print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare

@@ -102,7 +102,7 @@ theorem lemma_6_14_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (hIN := tag08IN B S hS) (hZ := hZ) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
-    (htor := torIndependentOfIsFlatLeft B S hS) (hsymm := torIndependentSymm B S hS)
+    (htor := torIndependentOfFlat B S hS) (hsymm := torIndependentSymm B S hS)
     (hN := properNoetherian B S hS) (h312 := proposition312_3_1 B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h08IK := tag08IK B S hS)
     (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS) (h08HP := tag08HP B S hS)
@@ -136,7 +136,7 @@ theorem thm_6_16_fst_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (h08IN := tag08IN B S hS) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
-    (htor := torIndependentOfIsFlatLeft B S hS) (hsymm := torIndependentSymm B S hS)
+    (htor := torIndependentOfFlat B S hS) (hsymm := torIndependentSymm B S hS)
     (hN := properNoetherian B S hS) (hcomp := quasiAffineComp B (⊤_ Scheme.{u}) hZ)
     (hqs := affineQuasiSeparatedYoneda B S hS) f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
 
@@ -154,7 +154,7 @@ theorem thm_6_16_snd_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (h08IN := tag08IN B S hS) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
-    (htor := torIndependentOfIsFlatLeft B S hS) (hsymm := torIndependentSymm B S hS)
+    (htor := torIndependentOfFlat B S hS) (hsymm := torIndependentSymm B S hS)
     (hN := properNoetherian B S hS) (hcomp := quasiAffineComp B (⊤_ Scheme.{u}) hZ)
     (hqs := affineQuasiSeparatedYoneda B S hS) f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
 
@@ -174,7 +174,7 @@ theorem thm_6_16_fst_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (h08IN := tag08IN B S hS) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
-    (htor := torIndependentOfIsFlatLeft B S hS) (hsymm := torIndependentSymm B S hS)
+    (htor := torIndependentOfFlat B S hS) (hsymm := torIndependentSymm B S hS)
     (hN := properNoetherian B S hS) f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
 
 /-- **Theorem 6.16, (1) ⟺ (6), over `Y₂`**, unconditional (`Dbcoh.thm_6_16_snd_one_iff_six` with
@@ -193,7 +193,7 @@ theorem thm_6_16_snd_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (h08IN := tag08IN B S hS) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
-    (htor := torIndependentOfIsFlatLeft B S hS) (hsymm := torIndependentSymm B S hS)
+    (htor := torIndependentOfFlat B S hS) (hsymm := torIndependentSymm B S hS)
     (hN := properNoetherian B S hS) f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
 
 end Theorem616

@@ -219,7 +219,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_6_1_unconditional
 #check @RelativeFM.SpacesVerified.lemma_6_1_minus_unconditional
 #check @RelativeFM.SpacesVerified.proposition_6_2_mp_unconditional
-#check @RelativeFM.SpacesVerified.torIndependentOfIsFlatLeft
 #check @RelativeFM.SpacesVerified.properNoetherian
 #check @RelativeFM.SpacesVerified.tensorIsLE
 #check @RelativeFM.SpacesVerified.lemma_6_10_unconditional
@@ -686,7 +685,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_6_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_1_minus_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_6_2_mp_unconditional
-#print axioms RelativeFM.SpacesVerified.torIndependentOfIsFlatLeft
 #print axioms RelativeFM.SpacesVerified.properNoetherian
 #print axioms RelativeFM.SpacesVerified.tensorIsLE
 #print axioms RelativeFM.SpacesVerified.lemma_6_10_unconditional
