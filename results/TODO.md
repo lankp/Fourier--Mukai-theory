@@ -35,7 +35,9 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Prop 9.3 | `prop:right_adjoint_pullback` | C (factorized: from Lemma 9.2 for the kernel and Prop 5.12 at G = 𝒪) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `transform` (`Φ_K`), `transformAdj` (`Φ_K ⊣ Rp₁_*𝐑𝓗om(K, p₂^×-)`, no premise), `prop_9_3_o |
 | Lem 9.5 | `lem:left_adjoint` | C (from tagged AxiomMath inputs; hypothesis in the quasi-perfect form) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `lemma_9_5`: `Φ_{K'} ⊣ Φ_K` on `D_qc`, `K' = 𝐑𝓗om(K, p₁^×𝒪_{Y₁})`, for `p₁` qcqs, `Y₁` qua |
 | Prop 9.6 | `prop:left_adjoint_pullback` | C (factorized: from Lemma 9.2 alone) | **Over algebraic spaces**: `Spaces/BaseChangeAdjoints/Transform.lean` `prop_9_6_of_lemma_9_2` (from `h92` = Lemma 9.2, with Theorem 5.18 plugged in), `prop_9_6_ |
-| Lem 10.9 | `lem:equivalences_induced` | C (fully faithful case from tagged inputs and Prop 3.12; equivalence case conditional on Corollary 9.4) | **Over algebraic spaces**: `Spaces/DescentAscent/Lemma109.lean` `Lemma109Statement` (as stated), `lemma_10_9_fullyFaithful`, `lemma_10_9_of_corollary_9_4`, `lem |
+| Prop 10.5 | `prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms` | C (for every pair of adjunctions; GL26's are those of Prop 9.3, factorized there) | **Over algebraic spaces**: `Spaces/DescentAscent/Proposition1012.lean` `proposition_10_5`: for a cube with flat `f'_i`, `t'` qcqs and `K, K' ∈ D_qc`, and every  |
+| Lem 10.9 | `lem:equivalences_induced` | C (fully faithful case from tagged inputs and Prop 3.12; equivalence case conditional on Corollary 9.4) | **Over algebraic spaces**: `Spaces/DescentAscent/Lemma109.lean` `Lemma109Statement` (as stated), `lemma_10_9_core` (needs only `K ∈ D_qc` pseudo-coherent; (2)⇒( |
+| Prop 10.12 | `prop:ascending` | C (fully faithful case from tagged inputs and results proved in SpacesVerified; equivalence case conditional on Corollary 9.4) | **Over algebraic spaces**: `Spaces/DescentAscent/Proposition1012.lean` `Proposition1012Statement` (as stated), `proposition_10_12_fullyFaithful` (premises Prop  |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Rmk 2.7 | `rem:rel_perfect_is_free` | H | `TransformPreservationForcesRelativePerfect` |
 | Prop 12.8 | `prop:relatively_perfect_locus` | H | residue of `GL26Theorem12Reduction.lean` (openness of `CanonicalRelativePerfectLocus`) |
@@ -56,9 +58,7 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Def 8.1 | `def:homologically_reflexive` | — |  |
 | Lem 8.3 | `lem:derived_reflexive_by_covers` | — |  |
 | Lem 8.5 | `lem:involution_for_f_perfect` | — |  |
-| Prop 10.5 | `prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms` | — | cited in a docstring only |
 | Prop 10.11 | `prop:descent` | — |  |
-| Prop 10.12 | `prop:ascending` | — |  |
 | Lem 11.1 | `lem:ideal_sheaf_relatively_perfect` | — | used as a hypothesis shape in `theorem_1_7Statement` |
 | Cor 12.5 | `cor:FM_partners_detects_surjectivity` | — |  |
 | Def C.3 | `cmp:def:induced` | — |  |

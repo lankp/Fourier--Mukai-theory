@@ -36,7 +36,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
 | §8 Derived reflexivity | in progress |
 | §9 Base change for adjoints | Lemma 9.1 (from two base-change hypotheses), 9.2 (perfect case), 9.3, 9.5, 9.6 (conditional on §5 results); in progress |
-| §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2; Lemma 10.9 (fully faithful case; equivalence case from Corollary 9.4).  Open: the rest |
+| §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2, Proposition 10.5; Lemma 10.9 and Proposition 10.12 (fully faithful case; equivalence case from Corollary 9.4).  Open: Corollary 9.4, Proposition 10.11, Theorem 10.13 |
 | §11 Elliptic fibrations, §12 Openness of loci | open |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |

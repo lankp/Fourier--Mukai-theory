@@ -38,8 +38,10 @@ import Spaces.Dbcoh.Reflecting
 import Spaces.Dbcoh.Theorem616
 import Spaces.Dbcoh.TorIndependent
 import Spaces.Dbcoh.TrivialFibre
+import Spaces.DescentAscent.Ascent
 import Spaces.DescentAscent.Generation
 import Spaces.DescentAscent.Lemma109
+import Spaces.DescentAscent.Proposition1012
 import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity
