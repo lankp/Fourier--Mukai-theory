@@ -135,8 +135,14 @@ def pullComp {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 /-- **The pullback pseudofunctor of algebraic spaces**: `D(𝒪_X)`, `Lf^*`, `Rf_*`,
 `Lf^* ⊣ Rf_*` (Stacks 07A6), and AxiomMath's canonical composition and unit isomorphisms of
-`L(-)^*` (Stacks 0D6D) with their coherences. -/
-abbrev pullPseudofunctor : PullPseudofunctor (AlgebraicSpaces B S hS) where
+`L(-)^*` (Stacks 0D6D) with their coherences.
+
+A `def`, not an `abbrev`: when it was reducible, statements about its components were
+elaborated with its projections reduced, and the kernel, comparing them with instances of generic
+lemmas at it (e.g. `PullPseudofunctor.Restriction.theta_app_hom`), unfolded the whole structure
+literal and did not terminate.  Its fields are the lemmas `pullPseudofunctor_obj`,
+`pullPseudofunctor_pull`, ... below. -/
+def pullPseudofunctor : PullPseudofunctor (AlgebraicSpaces B S hS) where
   obj X := D B S hS X
   pull f := pull f
   push f := push f
@@ -175,6 +181,24 @@ abbrev pullPseudofunctor : PullPseudofunctor (AlgebraicSpaces B S hS) where
       eqToHom_app, Category.comp_id]
     rw [← h]
     simp
+
+lemma pullPseudofunctor_obj (X : AlgebraicSpaces B S hS) :
+    (pullPseudofunctor B S hS).obj X = D B S hS X := rfl
+
+@[simp] lemma pullPseudofunctor_pull {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
+    (pullPseudofunctor B S hS).pull f = pull f := rfl
+
+@[simp] lemma pullPseudofunctor_push {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
+    (pullPseudofunctor B S hS).push f = push f := rfl
+
+@[simp] lemma pullPseudofunctor_adj {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
+    (pullPseudofunctor B S hS).adj f = pullPushAdj f := rfl
+
+@[simp] lemma pullPseudofunctor_pullId (X : AlgebraicSpaces B S hS) :
+    (pullPseudofunctor B S hS).pullId X = (canon B S hS).idIso X := rfl
+
+@[simp] lemma pullPseudofunctor_pullComp {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (g : Y ⟶ Z) : (pullPseudofunctor B S hS).pullComp f g = pullComp B S hS f g := rfl
 
 /-- **The `PullPushData` of algebraic spaces** (GL26 §7.2 for `D(𝒪_X)`, `Lf^*`, `Rf_*`): built
 from `pullPseudofunctor` by `PullPseudofunctor.toPullPushData`, so `R(-)_*`'s structure

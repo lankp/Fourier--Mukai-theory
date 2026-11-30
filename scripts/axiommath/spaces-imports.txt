@@ -185,10 +185,15 @@ StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
 # needed to apply Lemma 5.10 at `P = 𝒪_X`.  19 modules beyond the list above, free of
 # MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect
+StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
+# GL26 Lemma 8.5 (wave14/gl26-section8): `𝒪_X` is coherent on a Noetherian algebraic space
+# (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
 # GL26 §11 (wave14/gl26-section11): Gorenstein morphisms of algebraic spaces (Stacks 0E14), the
 # genus of a curve over a field (Stacks 0BY7), and Stacks 0CTQ (Tor independence after a flat base
 # change, used directly for Proposition 11.4).  76 modules beyond the list above (total closure
-# 5 087), free of MilnorPatching.Relative.
+# 5 090), free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
 StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange

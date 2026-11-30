@@ -66,6 +66,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeomet
 
 namespace RelativeFM.Spaces.Mates
 
+/- `pullPseudofunctor` is a `def` (see its docstring); the proofs of this file read its components
+through instance search, so it is reducible here. -/
+set_option allowUnsafeReducibility true in
+attribute [local reducible] RelativeFM.Spaces.BaseChange.pullPseudofunctor
+
 open RelativeFM.Spaces.BaseChange
 
 universe u

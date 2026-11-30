@@ -17,6 +17,7 @@ import SpacesVerified.Duality.EtaleShriek
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Kill
+import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.ProperRestriction

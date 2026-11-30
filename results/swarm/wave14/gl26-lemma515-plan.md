@@ -47,14 +47,23 @@ Proof: the diagonal `Δ : V ⟶ V ×_{Y'} V` is open and closed; `𝟙 = pr₂ �
 
 **P4 (0AU1 on charts, via 0E6E) `h^!` preserves `D^+_coh` for `h : V ⟶ U` between affine
 Noetherian schemes, with the projective compactification `h = p ∘ j` of P2 (a).**
-`p^×` on the represented spaces is the scheme-level right adjoint `a_0` (Stacks 0E6E,
-`Space.representedRightAdjointIso`, under the equivalence of Stacks 071Q); `a_0` preserves
-`D^+_Coh` for `p` proper (`plusCoh_rightAdjointStd_obj`, `LowerShriekAdjunction`; Stacks
-0AU1/0AU3); transfer of "bounded below with coherent homology" across 071Q (as in
-`C1764Prereq.RepresentedRightAdjointHomology`, which does it for `a(𝒪)`); then `Lj^*` (P1).
-Modules to build: `RepresentedRightAdjointDuality` (25 unbuilt), `LowerShriekAdjunction`
-(~570 unbuilt), `RepresentedRightAdjointHomology` (108 unbuilt).  Size 600–1,000 lines.
-**The 071Q transfer lemma can go to another session once the modules are built.**
+Core: for `g : T' ⟶ T` with `g₀` proper between Noetherian schemes, `p = representedSpaceMap g`,
+`p^×` preserves `D^+_coh` (`DplusCoh`).  Four links, each with an AxiomMath anchor:
+- (A) `D^+_coh` across 071Q (`representedDualityQuasicoherentDerivedEquivalence`, locally small
+  model): homology is `ε^*` of homology (`C1764Prereq.representedDualityHomologyIso`); `ε^*` is the
+  associated module (`representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction`),
+  the first half of `representedQuasicoherentSchemeEquivalence`; coherence corresponds
+  (`isCoherent_representedQuasicoherentSchemeEquivalence_iff`); `coh X` is AxiomMath's
+  `IsCoherent` (a class extending the two site conditions).
+- (B) our `upperTimes p` is AxiomMath's `quasicoherentDerivedRightAdjoint` (used interchangeably in
+  `ProperRestriction.lean`), the space side of 0E6E (`Space.representedRightAdjointIso`).
+- (C) the scheme side of 0E6E, `(qcqsRestrictedDerivedPushforward g₀).rightAdjoint`, is by definition
+  `twistedInverseImage g₀`, which preserves `derivedCategoryBPlus IsCoherent` for `g₀` proper
+  (`derivedCategoryBPlus_upperShriek` with `properCompactification` and `upperShriekProperIso`,
+  as in the proof of `plusCoh_rightAdjointStd_obj`).
+- (D) assembly; then `f^! = Lj^*p^×` for a compactification by a projective scheme (P2 (a)) and
+  `Lj^*` (P1).
+All modules built.  Size 600–1,000 lines.
 
 **P5 Assembly.**  `s : U ⟶ X` étale surjective, `U` affine (quasi-affine by
 `isQuasiAffineHom_of_isEtale_of_isAffine`); `Y' = Y ×_X U`; `t : V ⟶ Y'` étale surjective, `V`
@@ -63,16 +72,14 @@ affine.  Then `Lt^*Ls'^*f^!E ≅ Lt^*f'^!Ls^*E` (2.23) `≅ t^!f'^!Ls^*E` (P3, `
 `s' ∘ t` (P1).  Independence of the compactification moves between the compactifications.
 Size 300–500 lines.
 
-**N (separately) Nagata, 0F4D.**  Not needed for 5.15 as stated above; needed for the existence
-of `f^!` for every `f` and of `RhoData` in general (brief item 3).  AxiomMath
-`Spaces.NagataCompactification.Nagata` (1,903 unbuilt modules): building now, in this container.
+**N Nagata, 0F4D: done** (`Nagata.lean`: `nonempty_compactification`, `nonempty_rhoData`).  It
+gives the compactifications of `t` in P5, so P2 (b), (c) are not needed.
 
-## Order and parallel work
+## Status (30 Nov)
 
-1. Build (running): Nagata, `RepresentedRightAdjointDuality`, `UpperShriekCoherent`,
-   `LowerShriekAdjunction`, `UpperShriekEtale`, `RepresentedRightAdjointHomology`.
-2. Here, while it builds: P3 (with the datum as a hypothesis first), then P2 (b), (c).
-3. Another session, in parallel: P1, and P2 (a).
-4. After the build: P4, then P5.
+Done: P1 (other session, `Spaces/Coherence/`), P3 (`EtaleShriek.lean`), N (`Nagata.lean`), the
+AxiomMath build.  Here, in order: P2 (a) (`Projective.lean`), P4, P5 ending in
+`Reflexive.Lemma515Statement` (`lemma_5_15`); then Lemma 2.23 case (1) on `D_qc` for étale maps
+from affines (Lemma 9.1).
 
 Total 2,200–3,700 lines.

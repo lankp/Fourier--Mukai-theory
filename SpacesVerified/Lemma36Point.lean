@@ -55,7 +55,7 @@ theorem exists_subsingleton_hom_pull_shift_unitD (hZ : B.Contains (⊤_ Scheme.{
     (Or.inl ⟨hKpc, ⟨⟨0, fun i hi => DerivedCategory.isZero_of_isGE _ 0 i hi
       (hX := DerivedCategory.instIsGEObjSingleFunctor _ _)⟩, hOq⟩⟩)
   let eP := (derivedModulePushforwardSheafHomIso x.hom E).app O
-  have hpM : Dbqc X ((push x.hom).obj M) := RelPerfect.dbqc_of_iso eP.symm hG
+  have hpM : Dbqc X ((push x.hom).obj M) := Perfectness.dbqc_of_iso eP.symm hG
   have hMb : Dbqc x.space M :=
     Perfectness.dbqc_of_dbqc_push (affinePushforwardConservative B S hS)
       (affinePushforwardLE B S hS) (pushforwardGE B S hS) x.hom

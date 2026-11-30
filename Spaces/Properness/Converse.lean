@@ -107,7 +107,7 @@ theorem isRelativelyPerfect_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f 
     (hEpc : IsPseudoCoherent Y E) {b : ℤ} (hEb : E.IsLE b) (hE : IsQuasiPerfect f E) :
     IsRelativelyPerfect f E := by
   refine ⟨hE.1, fun A hA => ?_⟩
-  obtain ⟨hAq, a, b', hAa, hAb⟩ := (RelPerfect.dbqc_iff A).1 hA
+  obtain ⟨⟨a, b', hAa, hAb⟩, hAq⟩ := (Perfectness.dbqc_iff A).1 hA
   have h06 := I.h06
   have := Dqc_isTriangulated h06 Y
   -- the objects of `D_qc`
@@ -121,7 +121,7 @@ theorem isRelativelyPerfect_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f 
   let adj := theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq
     h09JB hGEt hpt hT h06 h08F3 h09M8 hsuppT h0AEC I.h0AED h0GFD f hf hXqc adjY E' hE hEpc
   have hMq : Dqc Y (tensorObj E ((pull f).obj A)) := h08F5 Y E _ hE.1 (h08F4 f A hAq)
-  refine (RelPerfect.dbqc_iff _).2 ⟨hMq, ?_⟩
+  refine (Perfectness.dbqc_iff _).2 ⟨?_, hMq⟩
   -- bounded above
   have hpl : ((pull f).obj A).IsLE b' := isLE_smallEtaleDerivedModulePullback_obj f A b' hAb
   have hMb : (tensorObj E ((pull f).obj A)).IsLE (b + b') := hle Y E ((pull f).obj A) b b'

@@ -103,7 +103,7 @@ variable {X : AlgebraicSpaces B S hS}
 
 /-- `D^b_coh(X)` is closed under isomorphisms. -/
 instance isClosedUnderIsomorphisms_dbCoh : (DbCoh X).IsClosedUnderIsomorphisms :=
-  ⟨fun e h => ⟨RelPerfect.dbqc_of_iso e h.1, isPseudoCoherent_of_iso e h.2⟩⟩
+  ⟨fun e h => ⟨Perfectness.dbqc_of_iso e h.1, isPseudoCoherent_of_iso e h.2⟩⟩
 
 /-- `D^b_coh(X) ⊆ D_qc(X)`. -/
 theorem dbCoh_le_dqc : DbCoh X ≤ Dqc X := fun _ h => h.1.2
@@ -147,9 +147,11 @@ def Proposition93KernelStatement (h08FA : Tag08FAInput B S hS) (h0E55 : Tag0E55I
         {Q : D B S hS (pullback f₁ f₂) ⥤ (Dqc (pullback f₁ f₂)).FullSubcategory}
         (adjZ : (Dqc (pullback f₁ f₂)).ι ⊣ Q),
         Dbqc _ ((qcHom adjZ K).obj
-            ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp).obj (structureQc Y₂))).obj ∧
+            ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp).obj
+              (QuasiPerfectRest.structureQcObj Y₂))).obj ∧
           IsPseudoCoherent _ ((qcHom adjZ K).obj
-            ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp).obj (structureQc Y₂))).obj
+            ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp).obj
+              (QuasiPerfectRest.structureQcObj Y₂))).obj
 
 /-! ### Corollary 9.4 -/
 
@@ -205,13 +207,14 @@ theorem corollary_9_4_of (h93 : Proposition93KernelStatement h08FA h0E55) :
   have h512 := proposition_5_12 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4)
     (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55) (h08IN := h08IN) (hT := hT) (h0A8A := h0A8A)
     (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
-    (h0AED := h0AED) (hPq := hPq) (pullback.snd f₁ f₂) hp₂ hY₂.1 adjZ adjY₂ Kq hqp (structureQc Y₂)
+    (h0AED := h0AED) (hPq := hPq) (pullback.snd f₁ f₂) hp₂ hY₂.1 adjZ adjY₂ Kq hqp
+    (QuasiPerfectRest.structureQcObj Y₂)
   have h512' : ∀ A, IsIso (tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN
-      (pullback.snd f₁ f₂) h0E55 hp₂ adjZ Kq (structureQc Y₂) A) := fun A =>
+      (pullback.snd f₁ f₂) h0E55 hp₂ adjZ Kq (QuasiPerfectRest.structureQcObj Y₂) A) := fun A =>
     NatIso.isIso_app_of_isIso (tensorComparisonQcNatTrans hassoc hbraid h08F4 h08F5 h08FA h08IN
-      (pullback.snd f₁ f₂) h0E55 hp₂ adjZ Kq (structureQc Y₂)) A
+      (pullback.snd f₁ f₂) h0E55 hp₂ adjZ Kq (QuasiPerfectRest.structureQcObj Y₂)) A
   let K' := (qcHom adjZ Kq).obj ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp₂).obj
-    (structureQc Y₂))
+    (QuasiPerfectRest.structureQcObj Y₂))
   let adj₀ := transformAdjOfIso hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 (pullback.fst f₁ f₂)
     (pullback.snd f₁ f₂) (hp₂ := hp₂) adjZ Kq hp₁.qc hp₁.qs
     h512' K' (Iso.refl _)
@@ -226,7 +229,7 @@ theorem corollary_9_4_of (h93 : Proposition93KernelStatement h08FA h0E55) :
   have hB := lemma_5_10 (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55)
     (h08IN := h08IN) (h0CR4 := h0CR4) (h0A8A := h0A8A) (h08FAb := h08FAb) (htr := htr) (hPq := hPq)
     (h09JB := h09JB) (hGEt := hGEt) (hpt := hpt) (pullback.snd f₁ f₂) hp₂ hY₂.1 hqp hKpc
-    (structureQc Y₂) (perf_structureObj Y₂)
+    (QuasiPerfectRest.structureQcObj Y₂) (perf_structureObj Y₂)
   have hK'qp : IsQuasiPerfect (pullback.snd f₁ f₂) K'.obj :=
     isQuasiPerfect_of_iso
       (@asIso _ _ _ _ (adjZ.counit.app _) (isIso_counit_app_of_mem adjZ hB.1)).symm hB
