@@ -41,7 +41,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §12 Openness of loci | done: Proposition 12.8.  In progress: the rest |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
-| Main theorems 1.2, 1.3, 1.6, 1.7 | open (1.2, 1.3, 1.6 are stated over algebraic spaces) |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2, 1.6, 1.7 open (stated over algebraic spaces) |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Where a Lean
 statement differs from the paper's (for example a hypothesis that turned out not to be needed),
