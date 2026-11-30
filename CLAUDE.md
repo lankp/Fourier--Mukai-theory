@@ -34,8 +34,8 @@ is recorded as such.
    README list "Also formalized along the way".
 3. **Ask.**  If a step of the manuscript is unclear, a statement looks wrong, or two readings
    are possible, send the precise question to the orchestrator, who asks the maintainer (an
-   author).  Do not guess and do not silently change a statement.  Record each answer in
-   `ORCHESTRATOR.md`, "Maintainer's answers".
+   author).  Do not guess and do not silently change a statement.  An answer is applied in the
+   brief of the task and in the docstrings it affects; no separate record is kept.
 4. **Decide effectively and efficiently.**  Check first whether the needed AxiomMath results
    are in the `Spaces` closure; route work to the session that already has the right build;
    prefer the shortest correct route; report a dead end quickly instead of working around it.
