@@ -1,5 +1,16 @@
 # Orchestrator handoff
 
+**Project** (maintainer, 30 November 2026): the goal is GL26, formalized over algebraic spaces from
+Mathlib and AxiomMath's Stacks Project only; LP26 is complete (tag `lp26-complete`).  Working
+principles are in `CLAUDE.md`: waves of direct tasks (named results, named files); literature
+steps are proved for spaces and added to the README list "Also formalized along the way";
+questions go to the maintainer and answers are recorded below; decide quickly and route work to
+the session that has the right build; keep code and architecture clean.
+**Continuous orchestration** (maintainer, 30 November 2026): the swarm runs without pause until a
+usage limit stops it; after a reset, resume every session at once.
+The repository will become open source with a site modelled on stacks.math.columbia.edu and
+stacks.axiommath.ai (maintainer, 30 November 2026): keep labels, docstrings and `COVERAGE.md` exact.
+
 
 **Builds and workers** (maintainer, 28 November 2026: quality, accuracy and speed first).
 * *Full build kept, not rebuilt.*  Only sessions that already hold the complete AxiomMath build do
@@ -30,7 +41,9 @@ needed from Neeman, *An improvement on the base-change theorem and the functor f
 (arXiv:1406.7599), on the small étale site of algebraic spaces (the same proofs work; nothing about
 the lisse-étale site).  Lemmas 7.19 and 7.20 require the square fibered (29 November 2026).  Lemma 3.9 follows GL26's own argument (the 068W/08HG step and the
 localization at `𝒪_{U,u}`), not a variant (29 November 2026).  Lank 2026c Prop 1.4: "`F` a retract of `Ls^*Rs_*F`" and "`Ls^*Rs_*F ≅ F ⊕ G`"
-are the same statement (29 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
+are the same statement (29 November 2026).  Lemma 5.15 has no shorter route: it needs the comparison of the space-level
+`f^! = Lj^*p^×` with AxiomMath's scheme-level upper shriek on affine charts, with Nagata (0F4D),
+0FWI and 07UB for spaces (30 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
 algebraic spaces only, and proved here; docstrings may say the argument follows Neeman.
 
 **Pre-approved session tools** (maintainer, 28 November 2026): `.claude/settings.json` allows
@@ -77,17 +90,15 @@ to you.
    regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
    usage limit is near (status `allowed_warning`, or the window is already
    heavily used), do not launch; schedule the launch (`send_later`) for just
-   after the next reset.**  Run at most **four** working sessions at a time, the persistent verifier included (maintainer, 29 November 2026: back to the earlier size after seven workers reached the five-hour limit at 00:43 UTC on 29 November).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most four sessions
+   after the next reset.**  Run at most **six** working sessions at a time, the persistent verifier included (maintainer, 30 November 2026: no limit in the five-hour window for now; it was four from 29 November after seven workers reached the five-hour limit).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most six sessions
    working; a new task goes first to a finished (warm) worker, and a new session is started
-   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs when the weekly limit is near its end and would otherwise go unused (maintainer, 29 November 2026); on
+   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs or when the maintainer says so; on
    `allowed_warning` start no new task and ask the running ones to finish their current piece, commit
    and wait, then resume them after the reset; launch a new task only when status is `allowed` and a
-   slot of the four is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
-   and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm runs within the
-   subscription only.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
+   slot of the six is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
+   and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm uses no extra usage.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
    (or status `rejected`), start nothing, ask the running workers to commit and pause, and tell the
-   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  The maintainer has extra usage turned off, so a session that reaches the limit
-   stops and waits; after the reset, ask each stopped worker to continue.  **Resume after every reset** (maintainer, 29 November 2026): whenever a session
+   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  A session that reaches a limit stops and waits; after the reset, ask each stopped worker to continue.  **Resume after every reset** (maintainer, 29 November 2026): whenever a session
    stops on the usage limit, the orchestrator schedules itself (`send_later`, at the reset time in
    the error message plus three minutes) to resume, and at that time, without waiting for the
    maintainer, asks each stopped worker to continue from its branch and continues its own work.

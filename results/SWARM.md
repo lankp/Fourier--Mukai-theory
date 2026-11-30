@@ -111,17 +111,38 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 | `wave13/gl26-prelim-points` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, added 21:47); merged 29 Nov: 2.8, 2.19 as stated, 2.9 independence; then reused for wave 14 clean-up | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
 | `wave13/gl26-mates-geometry` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, added 21:47); merged 29 Nov: 7.7, 7.8 (strict 2-category), 7.19, 7.21, 7.20 but (1)⇒(3), 2.13 in part; reused for `wave14/gl26-mates-spaces` | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
 
+## Timeline (maintainer, 30 November 2026: GL26 done before the end of December 2026)
+
+About four weeks, at most four sessions at a time.  Order by dependency (each line needs the
+ones above it):
+
+1. **1–7 Dec.**  Finish §2 (Lemmas 2.21, 2.23, 2.24 via Neeman for spaces), §5 (5.12, 5.15,
+   5.16, 5.18), Lemma 7.20 (1)⇒(3), Lemmas 6.5, 6.7.
+2. **8–14 Dec.**  Proposition 6.2 ⇐, Theorem 1.3, the rest of §6 (6.14–6.16, 6.18),
+   Corollary 1.4; §8.
+3. **15–21 Dec.**  §9 (base change for adjoints), §10 (10.5, 10.9, 10.11–10.13), Theorem 1.6.
+4. **22–31 Dec.**  §12 (12.2–12.9, Theorem 1.2), §11 (Theorem 1.7, Gorenstein morphisms and
+   fibre genus), the remaining remarks, final clean-up and the publication pass.
+
+A week that slips moves the next one; the orchestrator says so in this section.
+
 ## Wave 14 (from 29 Nov, one task per free slot; briefs in `results/swarm/wave14/`)
+
 
 | task | results | files |
 |---|---|---|
 | `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: clean-up, 5.6, 5.13, 5.14; continues as `wave14/gl26-section5-ballard`: 5.10, 5.11 merged 29 Nov, with Neeman 1996 Thm 5.1 from Mathlib; then `wave14/gl26-points-nakayama`) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
-| `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
+| `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build; merged 30 Nov: 0A9C, 0A9P(2), independence of the compactification, 2.21 case (4), 2.23 case (2)) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
 | `wave14/gl26-mates-spaces` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 29 Nov: Lemma 10.2 on D_qc, Lemma 2.13 Δ and monoidal parts) | Lemma 10.2 over spaces; Lemma 2.13 (Δ and monoidal parts) | `Spaces/Mates/`, `Spaces/BaseChange/` |
 | `wave14/gl26-points-nakayama` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: derived Nakayama for f.g. cohomology; bridge briefs for 2.9, 3.9 to the verifier) | Lemma 2.9 (support equality; derived Nakayama for coherent cohomology), Lemma 3.9 and Prop 3.12's closed-point variants | `Spaces/Points/`, `Spaces/Perfectness/` |
 | `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: Tor from charts, both pastings of θ, the cube step; targets for Prop 1.4 and the affine step) | Lemma 7.20 (1)⇒(3) | `Spaces/Mates/` |
 | `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Prop 5.12; Prop 5.16 as far as possible without 5.15 | `Spaces/QuasiPerfectRest/` |
-| `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
+| `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged: Prop 1.4 proved, `Mates.essentialDensity`) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
+| `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 0FPV, `Lf^*` braided, Prop 5.12 (I)) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
+| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15; Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
+| `wave14/gl26-section8` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus) | Def 8.1, Lemmas 8.3, 8.5 (factorized) | `Spaces/Reflexive/` |
+| `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
+| `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
