@@ -10,6 +10,7 @@ import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
 import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.BaseChangeAdjoints.BetaIso
+import Spaces.BaseChangeAdjoints.Corollary94
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.BaseChangeAdjoints.Transform
@@ -37,6 +38,8 @@ import Spaces.Dbcoh.Reflecting
 import Spaces.Dbcoh.Theorem616
 import Spaces.Dbcoh.TorIndependent
 import Spaces.Dbcoh.TrivialFibre
+import Spaces.DescentAscent.Generation
+import Spaces.DescentAscent.Lemma109
 import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity
