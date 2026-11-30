@@ -144,6 +144,8 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
 | `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
 
+**Next free slot:** pieces P1 (07UB: coherence is étale-local, for pseudo-coherent complexes on spaces) and P2 (a) (projective compactification of finite-type maps between affine Noetherian schemes, as spaces) of `results/swarm/wave14/gl26-lemma515-plan.md`, in parallel with the lemma515 session.
+
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
 Then: Theorem 1.3 (from Propositions 6.2 and 6.8), §§9–10, §12, §11.
