@@ -145,7 +145,8 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 9.1 from two premises, 9.2 for perfect E, 9.3, 9.5, 9.6 factorized) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
 | `wave14/gl26-lemma515-p1p2` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 5.15 plan piece P1 (07UB) merged (029cdae); P2 (a) moved to `wave14/gl26-lemma515` (outside the `Spaces` closure) | `Spaces/Coherence/` |
 | `wave14/gl26-section6-rest` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Lemma 6.14 (as stated), Prop 6.15, Thm 6.16, Cor 1.4 (from Thm 1.3) | `Spaces/Dbcoh/` |
-| `wave14/gl26-prop62-converse` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | refactor of duplicate inputs; Thm 5.18 factorized on Prop 5.16; Prop 6.2 ⇐, Thm 1.3 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
+| `wave14/gl26-prop62-converse` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Thm 5.18, Prop 6.2 (both directions), Thm 1.3 up to `ClosedPointResidueStatement`; §6 results freed of Thm 1.3 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
+| `wave14/gl26-rel-perfect-locus` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | cleanup; Lemma 9.5, Prop 9.6 with Thm 5.18; Cor 6.18; Prop 12.8 | `Spaces/QuasiPerfectRest/`, `Spaces/BaseChangeAdjoints/`, `Spaces/Locus/` |
 | `wave14/gl26-section10` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Lemma 10.9, Props 10.12, 10.5, Cor 9.4, Prop 10.11, Thm 10.13 (factorized where open) | `Spaces/BaseChangeAdjoints/`, `Spaces/DescentAscent/` |
 
 

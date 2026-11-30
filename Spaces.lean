@@ -100,10 +100,12 @@ import Spaces.PerfectLocality.Inputs
 import Spaces.PerfectLocality.NonVacuity
 import Spaces.PerfectLocality.Representatives
 import Spaces.Properness.Coaisle
+import Spaces.Properness.Converse
 import Spaces.Properness.Inputs
 import Spaces.Properness.Lemma57
 import Spaces.Properness.NonVacuity
 import Spaces.Properness.Proposition62
+import Spaces.Properness.Theorem13
 import Spaces.Points.DerivedFibreTensor
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
@@ -125,6 +127,7 @@ import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.SmallCoproducts
 import Spaces.QuasiPerfectRest.TensorComparison
+import Spaces.QuasiPerfectRest.Theorem518
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.Inputs

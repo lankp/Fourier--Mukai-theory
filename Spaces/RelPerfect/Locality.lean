@@ -184,20 +184,22 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (hF : BaseChange.FlatBaseChangeInput B S hS)
   (hIN : BaseChange.Tag08INInput B S hS)
 
-include h08F4 h08F5 h08FA h08FAb hF hIN in
-/-- **Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`), **with the conclusion of
-Lemma 4.4 for `s'` as hypothesis**: let `f : Y ⟶ X` and `s : U ⟶ X` be morphisms of algebraic
-spaces, `s` flat, quasi-compact and quasi-separated, `X` quasi-compact, and `s' : W ⟶ Y`,
-`f' : W ⟶ U` the fibered square.  If `R(s')_*` reflects boundedness on `D_qc(W)` and `E` is
-`f`-perfect, then `L(s')^*E` is `f'`-perfect.
+include h08F4 h08F5 h08FA h08FAb hIN in
+/-- **The argument of Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`), **with
+the base change isomorphism as hypothesis**: let `s' : W ⟶ Y`, `f' : W ⟶ U` be the fibered square
+of `f : Y ⟶ X` and `s : U ⟶ X`, with `s` quasi-compact and quasi-separated and `X` quasi-compact.
+Suppose `Lf^*Rs_*A ≅ R(s')_*L(f')^*A` for every `A ∈ D_qc(U)` (`hbc`) and that `R(s')_*` reflects
+boundedness on `D_qc(W)`.  If `E` is `f`-perfect, then `L(s')^*E` is `f'`-perfect.
 
-GL26 assumes `s` quasi-affine (and `Y`, `X`, `U` quasi-compact quasi-separated) and obtains the
-hypothesis on `s'` from Lemma 4.4, `s'` being quasi-affine by base change; Lemma 4.4 is proved
-here only for a morphism given with a factorization (`prop_4_5_of_factorization`). -/
-theorem prop_4_5_of_pushReflectsBounded {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+GL26's proof of Proposition 4.5; `hbc` holds for `s` flat (`prop_4_5_of_pushReflectsBounded`) and,
+more generally, for `s`, `f` Tor independent (Stacks 08IR;
+`Dbcoh.isRelativelyPerfect_pull_of_torIndependent`). -/
+theorem isRelativelyPerfect_pull_of_baseChangeIso {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (s : U ⟶ X) {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s)
     (hsqc : IsQuasiCompact B S hS s.hom) (hsqs : IsQuasiSeparated B S hS s.hom)
-    (hXqc : IsQuasiCompactSpace B S hS X.1) (hsfl : IsFlatHom s)
+    (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hbc : ∀ A : D B S hS U, Dqc U A →
+      Nonempty ((pull f).obj ((push s).obj A) ≅ (push s').obj ((pull f').obj A)))
     (hrefl : PushReflectsBounded s') {E : D B S hS Y} (hE : IsRelativelyPerfect f E) :
     IsRelativelyPerfect f' ((pull s').obj E) := by
   have hE' : Dqc W ((pull s').obj E) := h08F4 s' E hE.1
@@ -208,10 +210,10 @@ theorem prop_4_5_of_pushReflectsBounded {Y X U W : AlgebraicSpaces B S hS} (f : 
   have hG : Dqc W ((pull f').obj A) := h08F4 f' A hA.2
   -- `E ⊗^L Lf^* Rs_* A ∈ D^b_qc(Y)` (Lemma 4.3)
   have h₁ := hE.2 _ (lemma_4_3 h08FA h08FAb s hsqc hsqs hXqc hA)
-  -- flat base change: `Lf^* Rs_* A ≅ R(s')_* L(f')^* A`
-  have hbc := hF sq.flip hsqc hsqs hsfl A hA.2
+  -- base change: `Lf^* Rs_* A ≅ R(s')_* L(f')^* A`
+  obtain ⟨ebc⟩ := hbc A hA.2
   have h₂ : Dbqc Y (tensorObj E ((push s').obj ((pull f').obj A))) :=
-    dbqc_of_iso (((tensor Y).obj E).mapIso (@asIso _ _ _ _ _ hbc)) h₁
+    dbqc_of_iso (((tensor Y).obj E).mapIso ebc) h₁
   -- the symmetry of `⊗^L` and the projection formula
   have h₃ : Dbqc Y (tensorObj ((push s').obj ((pull f').obj A)) E) :=
     dbqc_of_iso (((tensorBraiding Y).app E).app _) h₂
@@ -221,6 +223,27 @@ theorem prop_4_5_of_pushReflectsBounded {Y X U W : AlgebraicSpaces B S hS} (f : 
   -- `R(s')_*` reflects boundedness
   have h₅ := hrefl _ (h08F5 W _ _ hG hE') h₄
   exact dbqc_of_iso (((tensorBraiding W).app ((pull f').obj A)).app ((pull s').obj E)) h₅
+
+include h08F4 h08F5 h08FA h08FAb hF hIN in
+/-- **Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`), **with the conclusion of
+Lemma 4.4 for `s'` as hypothesis**: let `f : Y ⟶ X` and `s : U ⟶ X` be morphisms of algebraic
+spaces, `s` flat, quasi-compact and quasi-separated, `X` quasi-compact, and `s' : W ⟶ Y`,
+`f' : W ⟶ U` the fibered square.  If `R(s')_*` reflects boundedness on `D_qc(W)` and `E` is
+`f`-perfect, then `L(s')^*E` is `f'`-perfect.
+
+GL26 assumes `s` quasi-affine (and `Y`, `X`, `U` quasi-compact quasi-separated) and obtains the
+hypothesis on `s'` from Lemma 4.4, `s'` being quasi-affine by base change; Lemma 4.4 is proved
+here only for a morphism given with a factorization (`prop_4_5_of_factorization`).  The flat case
+of `isRelativelyPerfect_pull_of_baseChangeIso` (flat base change,
+`BaseChange.FlatBaseChangeInput`). -/
+theorem prop_4_5_of_pushReflectsBounded {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (s : U ⟶ X) {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s)
+    (hsqc : IsQuasiCompact B S hS s.hom) (hsqs : IsQuasiSeparated B S hS s.hom)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (hsfl : IsFlatHom s)
+    (hrefl : PushReflectsBounded s') {E : D B S hS Y} (hE : IsRelativelyPerfect f E) :
+    IsRelativelyPerfect f' ((pull s').obj E) :=
+  isRelativelyPerfect_pull_of_baseChangeIso h08F4 h08F5 h08FA h08FAb hIN f s sq hsqc hsqs hXqc
+    (fun A hA => ⟨@asIso _ _ _ _ _ (hF sq.flip hsqc hsqs hsfl A hA)⟩) hrefl hE
 
 variable (h06UQ : Tag06UQInput B S hS) (htr : QuasiPerfect.QcohTruncLEInput B S hS)
   (hle : AffinePushIsLEInput B S hS)
