@@ -139,16 +139,16 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Props 5.12, 5.16 merged (from tagged inputs); closed 30 Nov | `Spaces/QuasiPerfectRest/` |
 | `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged: Prop 1.4 proved, `Mates.essentialDensity`) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
 | `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 0FPV, `Lf^*` braided, Prop 5.12 (I)) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
-| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15: P3 (0FWI) merged 30 Nov; P2 (a), (b), P4, P5 next (P2 (a) moved here: needs the full build); Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
+| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15 PROVED and merged 30 Nov (`lemma_5_15`); next: wiring into Lemma 8.5 and Cor 9.4, Lemma 2.23 case (1) on `D_qc`; Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
 | `wave14/gl26-section8` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus; merged 30 Nov) | Def 8.1, Lemma 8.3 except (2)⇒(1), Lemma 8.5 (on Lemma 5.15) | `Spaces/Reflexive/` |
-| `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
+| `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus; first part merged 30 Nov) | Prop 11.4, Lemma 11.1, Thm 1.7 stated; next: the ideal-sheaf identification, plan for Thm 1.7 | `Spaces/Elliptic/` |
 | `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 9.1 from two premises, 9.2 for perfect E, 9.3, 9.5, 9.6 factorized) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
 | `wave14/gl26-lemma515-p1p2` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 5.15 plan piece P1 (07UB) merged (029cdae); P2 (a) moved to `wave14/gl26-lemma515` (outside the `Spaces` closure) | `Spaces/Coherence/` |
 | `wave14/gl26-section6-rest` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Lemma 6.14 (as stated), Prop 6.15, Thm 6.16, Cor 1.4 (from Thm 1.3) | `Spaces/Dbcoh/` |
 | `wave14/gl26-prop62-converse` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Thm 5.18, Prop 6.2 (both directions), Thm 1.3 up to `ClosedPointResidueStatement`; §6 results freed of Thm 1.3 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
 | `wave14/gl26-rel-perfect-locus` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | cleanup; Lemma 9.5, Prop 9.6 with Thm 5.18; Cor 6.18, Thm 1.5; Prop 12.8 | `Spaces/QuasiPerfectRest/`, `Spaces/BaseChangeAdjoints/`, `Spaces/Dbcoh/`, `Spaces/Locus/` |
 | `wave14/gl26-section10` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Lemma 10.9, Props 10.12, 10.5, Cor 9.4, Prop 10.11, Thm 10.13 (factorized where open) | `Spaces/BaseChangeAdjoints/`, `Spaces/DescentAscent/` |
-| `wave14/gl26-lemma92` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus, warm) | Lemma 9.2 for relatively perfect `E` (on Lemma 9.1's premises), Prop 9.3 in full, Prop 9.6 | `Spaces/BaseChangeAdjoints/` |
+| `wave14/gl26-lemma92` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus, warm) | Prop 9.3 in full and Prop 9.6 from `Lemma92Statement` (to re-push on the single def); then Lemma 9.2 for relatively perfect `E` by mate calculus in `Spaces` | `Spaces/BaseChangeAdjoints/` |
 | `wave14/gl26-section12` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 12.2, Thm 12.3, Thm 12.9, Thm 1.2, Cor 12.4, 12.5 | `Spaces/Openness/`, `Spaces/Locus/` |
 
 

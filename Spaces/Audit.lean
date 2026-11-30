@@ -43,13 +43,19 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
+import Spaces.Elliptic.Lemma111
+import Spaces.Elliptic.NonVacuity
+import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.Statement
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.BaseChangeAdjoints.Proposition93
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
+import Spaces.DescentAscent.Theorem1013
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
@@ -1229,6 +1235,19 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_core
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.phiQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.phiTQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.swapPhiQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.swapPhiTQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.Proposition1011OneStatement
+#print axioms RelativeFM.Spaces.DescentAscent.descent_dqc
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_core
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_fullyFaithful
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
+
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
 #print axioms RelativeFM.Spaces.Coherence.CoherentEtaleChartInput
@@ -1243,3 +1262,30 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Coherence.dbCohH_of_isZero
 #print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_isZero
 #print axioms RelativeFM.Spaces.Coherence.hasEtaleLocalProperty_baseSpace
+
+-- GL26 §9: Lemma 9.2 statement, Propositions 9.3, 9.6 from it (wave14/gl26-lemma92)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isNoethSepFpHom_of_isProperHom
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition93KernelStatement_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.corollary_9_4_of_lemma_5_15
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_nonVacuity
+#print axioms RelativeFM.Spaces.Elliptic.structureUnit_baseChange
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_pull_structureCone_iso
+#print axioms RelativeFM.Spaces.Elliptic.diagIdealTriangle_distinguished
+#print axioms RelativeFM.Spaces.Elliptic.isPullback_diagonal_cubeMap
+#print axioms RelativeFM.Spaces.Elliptic.torIndependent_diagonal_cubeMap
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_cone_of
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_of
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4
+#print axioms RelativeFM.Spaces.Elliptic.dbqc_obj₃
+#print axioms RelativeFM.Spaces.Elliptic.isAffineHom_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.dqc_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_of
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1
+#print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration
+#print axioms RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement
+#print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
+#print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
+#print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4

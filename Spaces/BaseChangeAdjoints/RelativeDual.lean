@@ -171,4 +171,28 @@ theorem lemma_9_2_perfect_of (hXN : IsNoetherian B S hS hZ X.obj.1)
     (lemma_9_1_of h08F4 h08FA h0E55 h08IR hA hTF hsrc haffqs hex hsupp hempty h06UQ sq hXN hX'N
       hfl hét haff hθ _)
 
+/-- **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`), the statement: for a fibered
+square `g' : Y' ⟶ Y`, `f' : Y' ⟶ X'` of `f : Y ⟶ X` and `g : X' ⟶ X` of Noetherian algebraic
+spaces with `f` proper and flat and `g` quasi-affine, and `E ∈ D^b_coh(Y)` `f`-perfect, the
+canonical morphism `θ_E : L(g')^* 𝐑𝓗om(E, f^!𝒪_X) ⟶ 𝐑𝓗om(L(g')^*E, (f')^!𝒪_{X'})`
+(`relativeDualBaseChange`) is an isomorphism.  The spaces are named as in this file (GL26:
+`X ⟶ S`, `S' ⟶ S`); `f^! = f^×` (Lemma 2.22); the morphism is defined for every invertible `θ_□`
+(flat base change, which holds here since `f` is flat) and every pair of coherators, and the
+statement quantifies over them.  Proved for `E` perfect (`lemma_9_2_perfect_of`); open in
+general (module docstring).  A premise of GL26 Proposition 10.11
+(`DescentAscent.proposition_10_11_one_fullyFaithful`). -/
+def Lemma92Statement (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
+    (h0E55 : Duality.Tag0E55Input B S hS) : Prop :=
+  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X}
+    {f' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom),
+    Statements.IsNoetherianSpace hZ X.obj → Statements.IsNoetherianSpace hZ Y.obj →
+    Statements.IsNoetherianSpace hZ X'.obj → Statements.IsNoetherianSpace hZ Y'.obj →
+    Statements.IsProperHom f.hom → Statements.IsFlatHom f.hom →
+    Statements.IsQuasiAffineHom g.hom →
+    ∀ (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+      {QY : D B S hS Y.obj ⥤ (Dqc Y.obj).FullSubcategory} (adjY : (Dqc Y.obj).ι ⊣ QY)
+      {QY' : D B S hS Y'.obj ⥤ (Dqc Y'.obj).FullSubcategory} (adjY' : (Dqc Y'.obj).ι ⊣ QY')
+      (E : (Dqc Y.obj).FullSubcategory), DbCoh Y.obj E.obj → IsRelativelyPerfect f.hom E.obj →
+      IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' E)
+
 end RelativeFM.Spaces.BaseChangeAdjoints
