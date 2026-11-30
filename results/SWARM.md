@@ -136,12 +136,19 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-mates-spaces` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 29 Nov: Lemma 10.2 on D_qc, Lemma 2.13 Δ and monoidal parts) | Lemma 10.2 over spaces; Lemma 2.13 (Δ and monoidal parts) | `Spaces/Mates/`, `Spaces/BaseChange/` |
 | `wave14/gl26-points-nakayama` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: derived Nakayama for f.g. cohomology; bridge briefs for 2.9, 3.9 to the verifier) | Lemma 2.9 (support equality; derived Nakayama for coherent cohomology), Lemma 3.9 and Prop 3.12's closed-point variants | `Spaces/Points/`, `Spaces/Perfectness/` |
 | `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: Tor from charts, both pastings of θ, the cube step; targets for Prop 1.4 and the affine step) | Lemma 7.20 (1)⇒(3) | `Spaces/Mates/` |
-| `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Prop 5.12; Prop 5.16 as far as possible without 5.15 | `Spaces/QuasiPerfectRest/` |
+| `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Props 5.12, 5.16 merged (from tagged inputs); closed 30 Nov | `Spaces/QuasiPerfectRest/` |
 | `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged: Prop 1.4 proved, `Mates.essentialDensity`) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
-| `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
-| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15; Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
+| `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 0FPV, `Lf^*` braided, Prop 5.12 (I)) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
+| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15: P3 (0FWI) merged 30 Nov; P2 (a), (b), P4, P5 next (P2 (a) moved here: needs the full build); Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
 | `wave14/gl26-section8` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus) | Def 8.1, Lemmas 8.3, 8.5 (factorized) | `Spaces/Reflexive/` |
 | `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
+| `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 9.1 from two premises, 9.2 for perfect E, 9.3, 9.5, 9.6 factorized) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
+| `wave14/gl26-lemma515-p1p2` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 5.15 plan piece P1 (07UB) merged (029cdae); P2 (a) moved to `wave14/gl26-lemma515` (outside the `Spaces` closure) | `Spaces/Coherence/` |
+| `wave14/gl26-section6-rest` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Lemma 6.14 (as stated), Prop 6.15, Thm 6.16, Cor 1.4 (from Thm 1.3) | `Spaces/Dbcoh/` |
+| `wave14/gl26-prop62-converse` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | Thm 5.18, Prop 6.2 (both directions), Thm 1.3 up to `ClosedPointResidueStatement`; §6 results freed of Thm 1.3 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
+| `wave14/gl26-rel-perfect-locus` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | cleanup; Lemma 9.5, Prop 9.6 with Thm 5.18; Cor 6.18; Prop 12.8 | `Spaces/QuasiPerfectRest/`, `Spaces/BaseChangeAdjoints/`, `Spaces/Locus/` |
+| `wave14/gl26-section10` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Lemma 10.9, Props 10.12, 10.5, Cor 9.4, Prop 10.11, Thm 10.13 (factorized where open) | `Spaces/BaseChangeAdjoints/`, `Spaces/DescentAscent/` |
+
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 

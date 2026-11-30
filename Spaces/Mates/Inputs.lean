@@ -3,9 +3,11 @@ import Spaces.BaseChange.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedTensor
 import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AssociativityGeneral
+import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedSheafHom
+import StacksFrontier.CategoryTheory.Adjunction.PullbackInternalHomPushforward
 
 /-!
-# Tagged AxiomMath inputs of `Spaces/Mates/`: Tor independence (GL26 §7.2); associativity of 07A4
+# Tagged AxiomMath inputs of `Spaces/Mates/`: Tor independence (GL26 §7.2); coherence of 07A4; 0E4Q
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §7.2
 (`sec:base_change_morphisms`), Lemmas 7.19, 7.20, 7.21.  Conventions of
@@ -25,11 +27,20 @@ previous import closure of `Spaces`; added to `scripts/axiommath/spaces-imports.
 | `TorIndependentSymmInput` | (08IP is symmetric) | `AlgebraicGeometry.Space.TorIndependent.symm` | `Spaces/TorIndependenceComp.lean` |
 | `PullTensorAssocInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the associators of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity` | `Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean` |
 | `TorIndependentCompRightInput` | (Tor independence along a horizontal composition; cf. 08IQ) | `AlgebraicGeometry.Space.torIndependent_comp_right_of_isPullback` | `Spaces/TorIndependenceComp.lean` |
+| `PullTensorBraidingInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the commutativity constraints of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding` | `Spaces/AffineChartwiseBaseChangeTensorRight.lean` |
+| `TensorHomDiagonalPerfectInput` | 0E4Q (1) (`P ⊗^L R𝓗om(M, K) ⟶ R𝓗om(M, P ⊗^L K)` is invertible for `M` perfect) | `AlgebraicGeometry.Space.isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect` | `Spaces/Perfect/SmallEtaleDerivedDualExactPairing.lean` |
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
 `PullTensorAssocInput` (wave 14) is used by GL26 Lemma 2.13, monoidal part
-(`Spaces/Mates/MonoidalPull.lean`).
+(`Spaces/Mates/MonoidalPull.lean`); `PullTensorBraidingInput` by its symmetric part
+(`Spaces/Mates/BraidedPull.lean`); `TensorHomDiagonalPerfectInput` by the dualizability of perfect
+objects (`Spaces/Mates/Dualizable.lean`, Stacks 0FPV).  The import closures of the modules of the
+last two are outside the closure of `Spaces` (8 297 and 7 080 modules more, with
+`MilnorPatching.Relative`); the definitions they are stated with are in the closure
+(`CategoryTheory.PullbackInternalHom.leftTensorHomDiagonal`, one module more, Mathlib imports
+only), except AxiomMath's `DerivedTensorProduct.braiding`, written out by its body
+(`derivedTensorBraiding`).
 
 The import closures of the four AxiomMath modules are outside the closure of `Spaces`: the first
 adds 4 377 modules and contains `MilnorPatching.Relative`; `TorIndependenceComp` adds 1 049
@@ -130,5 +141,57 @@ def PullTensorAssocInput : Prop :=
           ((smallEtaleDerivedModulePullback B S hS g).obj A)
           ((smallEtaleDerivedModulePullback B S hS g).obj A')
           ((smallEtaleDerivedModulePullback B S hS g).obj A'')).hom
+
+/-- **The commutativity constraint `K ⊗^L L ≅ L ⊗^L K`** on `D(𝒪_X)`: the body of AxiomMath's
+`Stacks.SheafOfModules.DerivedTensorProduct.braiding` at `smallEtaleDerivedTensorProduct B S hS X`
+(`StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/Braiding.lean`, whose import
+closure is outside that of `Spaces`): the braiding of the symmetric monoidal structure of
+Stacks 0FPT, conjugated by the comparison `monoidalTensorIso` of its tensor product with `⊗^L`. -/
+abbrev derivedTensorBraiding (X : AlgebraicSpaces B S hS)
+    (K L : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
+    ((smallEtaleDerivedTensor B S hS X).obj K).obj L ≅
+      ((smallEtaleDerivedTensor B S hS X).obj L).obj K :=
+  (((smallEtaleDerivedTensorProduct B S hS X).monoidalTensorIso.app K).app L).symm ≪≫
+    @BraidedCategory.braiding _ _
+      (Stacks.SheafOfModules.DerivedMonoidalGeneral.derivedMonoidal
+        (smallEtaleRingedSite B S hS X.1 X.2).O)
+      (Stacks.SheafOfModules.DerivedMonoidalGeneral.derivedSymmetric
+        (smallEtaleRingedSite B S hS X.1 X.2).O).toBraidedCategory K L ≪≫
+    ((smallEtaleDerivedTensorProduct B S hS X).monoidalTensorIso.app L).app K
+
+/-- **Stacks 07A4 is compatible with the commutativity constraints of `⊗^L`** (Stacks 0FPT), for
+a morphism `g : X' ⟶ X` of algebraic spaces: the two isomorphisms
+`Lg^*(A ⊗^L A') ≅ Lg^*A' ⊗^L Lg^*A` agree.  AxiomMath:
+`AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding`
+(`Spaces/AffineChartwiseBaseChangeTensorRight.lean`), verbatim, with
+`(smallEtaleDerivedTensorProduct B S hS X).braiding A A'` written out by its body
+(`derivedTensorBraiding`). -/
+def PullTensorBraidingInput : Prop :=
+  ∀ {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
+    (A A' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))),
+    (smallEtaleDerivedModulePullback B S hS g).map (derivedTensorBraiding B S hS X A A').hom ≫
+        (smallEtaleDerivedPullbackTensorIso g).hom.app (A', A) =
+      (smallEtaleDerivedPullbackTensorIso g).hom.app (A, A') ≫
+        (derivedTensorBraiding B S hS X'
+          ((smallEtaleDerivedModulePullback B S hS g).obj A)
+          ((smallEtaleDerivedModulePullback B S hS g).obj A')).hom
+
+/-- **Stacks 0E4Q (1)** for algebraic spaces: for `M ∈ D(𝒪_X)` perfect and any `P`, `K`, the
+tensor–Hom diagonal `P ⊗^L R𝓗om(M, K) ⟶ R𝓗om(M, P ⊗^L K)` (the adjoint, for
+`- ⊗^L M ⊣ R𝓗om(M, -)`, of the associator followed by `P ⊗^L -` of the evaluation) is an
+isomorphism.  AxiomMath:
+`AlgebraicGeometry.Space.isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect`
+(`Spaces/Perfect/SmallEtaleDerivedDualExactPairing.lean`), verbatim, with AxiomMath's
+abbreviation `smallEtaleDerivedTensorAssociator X` written out by its body as in
+`PullTensorAssocInput`. -/
+def TensorHomDiagonalPerfectInput : Prop :=
+  ∀ (X : AlgebraicSpaces B S hS)
+    (P M K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
+    (_hM : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.1 X.2) M),
+    IsIso (CategoryTheory.PullbackInternalHom.leftTensorHomDiagonal
+      (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedSheafHom B S hS X)
+      (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
+      (fun A A' A'' => (smallEtaleDerivedTensorProduct B S hS X).associatorGeneral A A' A'')
+      P M K)
 
 end RelativeFM.Spaces.Mates

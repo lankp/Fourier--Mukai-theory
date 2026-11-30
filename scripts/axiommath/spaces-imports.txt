@@ -166,10 +166,29 @@ StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
 # `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
 # `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
+# GL26 Proposition 5.12 (wave14/gl26-prop512): AxiomMath's dévissage for natural transformations
+# of triangulated coproduct-preserving functors out of a locally small compactly generated
+# category (Stacks 09SN), and the LocallySmall instances of D_qc.  +115 modules (closure 4 986),
+# free of MilnorPatching.Relative.
+StacksFrontier.Homology.Devissage.CompactGeneratedNatTransLocallySmall
+StacksFrontier.Homology.DerivedCategory.LocallySmall
+# Perfect objects are dualizable; GL26 Prop 5.12 (I) (wave14/perfect-dualizable): the categorical
+# lemmas of Stacks 0FPV (an invertible tensor-Hom diagonal gives a left dual), 0ATN (the strength
+# `K ⊗ H(L) ⟶ H(K ⊗ L)` is invertible for dualizable `K`) and 0A9T (the comparison
+# `F K ⊗ a L ⟶ a (K ⊗ L)` is invertible for dualizable `K`).  Mathlib imports only; 6 modules
+# beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.ExactPairingOfTensorHomDiagonal
+StacksFrontier.CategoryTheory.Monoidal.InternalHomStrengthTensorDual
+StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
+# GL26 Theorem 5.18 (`Spaces/QuasiPerfectRest/Theorem518.lean`): the structure sheaf in degree zero
+# is a perfect object of `D(𝒪)` on a ringed site (Stacks 08G5; `isPerfect_derivedStructureSheaf`),
+# needed to apply Lemma 5.10 at `P = 𝒪_X`.  19 modules beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect
 # GL26 §11 (wave14/gl26-section11): Gorenstein morphisms of algebraic spaces (Stacks 0E14), the
 # genus of a curve over a field (Stacks 0BY7), and Stacks 0CTQ (Tor independence after a flat base
 # change, used directly for Proposition 11.4).  76 modules beyond the list above (total closure
-# 4 947), free of MilnorPatching.Relative.
+# 5 087), free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
 StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange

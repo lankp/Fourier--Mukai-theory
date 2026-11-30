@@ -35,8 +35,10 @@ computed with these compactifications.
   Stacks 0E56, and the base change map is invertible on `D^+_qc` for the open immersion `j₂`,
   `isIso_upperTimesBaseChange_app_of_isOpenImmersion`).
 
-Not proved here: cases (1)–(3), and the existence of the datum for arbitrary `f`, `g` (Nagata
-for the intermediate morphism, Stacks 0F4D, whose AxiomMath module is outside the build).
+Case (2) (`g` proper) is `lemma_2_21_proper_g` (`RhoProper.lean`), case (3) (`g ∘ f` proper)
+`lemma_2_21_proper_comp` (`RhoComposite.lean`).  Not proved: case (1), and the existence of the
+datum for arbitrary `f`, `g` (Nagata for the intermediate morphism, Stacks 0F4D, whose AxiomMath
+module is outside the build).
 
 Nothing is assumed: every input is an AxiomMath theorem.
 -/
