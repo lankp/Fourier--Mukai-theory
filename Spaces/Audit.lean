@@ -43,6 +43,10 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
+import Spaces.Elliptic.Lemma111
+import Spaces.Elliptic.NonVacuity
+import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.Statement
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
@@ -1266,3 +1270,22 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_nonVacuity
+#print axioms RelativeFM.Spaces.Elliptic.structureUnit_baseChange
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_pull_structureCone_iso
+#print axioms RelativeFM.Spaces.Elliptic.diagIdealTriangle_distinguished
+#print axioms RelativeFM.Spaces.Elliptic.isPullback_diagonal_cubeMap
+#print axioms RelativeFM.Spaces.Elliptic.torIndependent_diagonal_cubeMap
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_cone_of
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_of
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4
+#print axioms RelativeFM.Spaces.Elliptic.dbqc_obj₃
+#print axioms RelativeFM.Spaces.Elliptic.isAffineHom_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.dqc_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_of
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1
+#print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration
+#print axioms RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement
+#print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
+#print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
+#print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4

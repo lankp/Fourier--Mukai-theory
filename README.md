@@ -35,13 +35,13 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
 | §8 Derived reflexivity | done: Definition 8.1; Lemma 8.3 except (2)⇒(1); Lemma 8.5 (waits only for Lemma 5.15).  Open: Lemma 8.3 (2)⇒(1) |
-| §9 Base change for adjoints | Lemma 9.1 (from two base-change hypotheses), 9.2 (perfect case), 9.3, 9.5, 9.6 (conditional on §5 results); in progress |
+| §9 Base change for adjoints | done: Lemma 9.5; Lemma 9.2 for perfect complexes; Propositions 9.3, 9.6 and Corollary 9.4 from Lemma 9.2.  Open: Lemma 9.1 (two base-change steps), Lemma 9.2 for relatively perfect complexes |
 | §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2, Proposition 10.5; Lemma 10.9, Propositions 10.11 (1), 10.12 and Theorem 10.13 (1)⇔(2), the fully faithful cases from Lemma 9.2, the equivalence cases also from Lemma 5.15.  Open: Proposition 10.11 (2), Theorem 10.13 (3), (4) |
-| §11 Elliptic fibrations | in progress |
+| §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (from AxiomMath inputs); Theorem 1.7 is stated.  Open: Theorem 1.7 |
 | §12 Openness of loci | done: Proposition 12.8.  In progress: the rest |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2, 1.6, 1.7 open (1.2 and 1.6 are stated over algebraic spaces) |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2, 1.6, 1.7 open (all stated over algebraic spaces) |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Where a Lean
 statement differs from the paper's (for example a hypothesis that turned out not to be needed),
