@@ -97,3 +97,11 @@ as in GL26 Lemma 9.1 (proper, finitely presented, flat): identify `upperTimesBet
 `quasicoherentDerivedRightAdjointBaseChangeMap` and apply Stacks 0E5I (1).  (b) Once the `gl26-lemma515`
 session delivers Lemma 2.23 case (1) on all of `D_qc`, prove `EtaleChartBaseChange` from it and state
 `lemma_9_1_unconditional` from `lemma_9_1_of`.  Step (a) first; report it on its own.
+
+### Item 12 (appended 30 Nov, after wave14/gl26-lemma515-p1p2)
+
+Discharge `Spaces/Coherence/Inputs.lean`'s `CoherentPullbackInput`
+(`isCoherent_modulePullback_of_hasEtaleLocalProperty`) and `CoherentEtaleChartInput`
+(`isCoherent_of_isCoherent_etaleModulePullback_chartToSpace`); `SpacesVerified` forms of
+`dplusCoh_pull_of_isFlat`, `dplusCoh_of_pull_chart` and their `D^b_coh` versions (Stacks 07UB, piece P1
+of Lemma 5.15).  The `gl26-lemma515` session may do this itself if P5 needs it first.
