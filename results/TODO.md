@@ -23,7 +23,7 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Lem 2.24 | `lem:neeman189` | C (both perfect clauses proved, unconditional; finite tor-dimension clause open) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Chi.lean`, `Sigma.lean` (wave11/gl26-shriek-calculus): `chi` (AxiomMath's 0E5P map for the tre |
 | Prop 6.2 | `prop:stacky_all_coincide` | C (⇒ and boundedness proved, unconditional; ⇐ open) | **Over algebraic spaces**: `proposition_6_2_mp_unconditional` (`SpacesVerified/Properness.lean`): `f`-perfect ⇒ `f`-quasi-perfect and `D^b_coh`, for `E ∈ D^-_co |
 | Prop 6.8 | `prop:preservation_of_dbcoh` | C ((1)⇒(2) proved, unconditional; (2)⇒(1) conditional on Theorem 1.3 only) | **Over algebraic spaces**: `proposition_6_8_mp_unconditional` ((1)⇒(2)), `proposition_6_8_mpr_of_theorem_1_3` ((2)⇒(1) from `theorem_1_3Statement`, as in the pa |
-| Lem 7.20 | `lem:characterize_tor-independence` | C ((1)⇔(2), (3)⇒(1), (3)⇒(2) proved, unconditional; (1)⇒(3) from two open targets) | **Over algebraic spaces, unconditional**, for fibered squares (maintainer, 29 Nov): `lemma_7_20_*_unconditional` (`SpacesVerified/Mates.lean`). **(1)⇒(3)**: `Sp |
+| Lem 7.20 | `lem:characterize_tor-independence` | C ((1)⇔(2), (3)⇒(1), (3)⇒(2) proved, unconditional; (1)⇒(3) needs only the charts) | **Over algebraic spaces, unconditional**, for fibered squares (maintainer, 29 Nov): `lemma_7_20_*_unconditional` (`SpacesVerified/Mates.lean`). **(1)⇒(3)**: `Sp |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Rmk 2.7 | `rem:rel_perfect_is_free` | H | `TransformPreservationForcesRelativePerfect` |
 | Lem 9.1 | `lem:base_change_relative_formula` | H | field of `DerivedMorphismData` |
