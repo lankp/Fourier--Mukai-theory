@@ -82,3 +82,9 @@ Discharge `Spaces/Mates/Inputs.lean`'s `PullTensorBraidingInput`
 (`smallEtaleDerivedPullbackTensorIso_braiding`, `DerivedTensorProduct.braiding` written by its body) and
 `TensorHomDiagonalPerfectInput` (`isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect`, associator by its
 body); `SpacesVerified` forms of `exactPairingDqc`, `pullQcBraided`, `prop_5_12_perfect`.
+
+### Item 11 (appended 30 Nov, after wave14/gl26-prop512)
+
+`SpacesVerified` form of `proposition_5_12` (`Spaces/QuasiPerfectRest/Proposition512.lean`), with the
+inputs of `lemma_5_11_unconditional` and of item 9 discharged: GL26 Proposition 5.12
+(`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`) unconditional.

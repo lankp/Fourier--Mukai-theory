@@ -42,6 +42,7 @@ import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
+import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
@@ -853,6 +854,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorQcHomAdj
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isCompactAb_iff_perf
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11
+-- GL26 Proposition 5.12, part (II) (wave14/gl26-prop512)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.rhomUpper_isTriangulated
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_generator
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_12
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
 -- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
 -- `Spaces/BaseChange/Lemma102.lean`)
