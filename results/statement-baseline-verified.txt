@@ -4081,6 +4081,8 @@ RelativeFM.SpacesVerified.tensorHomDiagonalPerfect : ∀ (B : AlgebraicGeometry.
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
