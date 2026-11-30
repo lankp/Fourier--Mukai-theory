@@ -150,3 +150,10 @@ Prop 1.3.3, to be proved here for algebraic spaces): the route is in the docstri
 `Spaces/Reflexive/Lemma83.lean` (formal part by adjunction; then "a split-mono endomorphism of a
 pseudo-coherent object on a quasi-compact space is an isomorphism", through fibres at residue fields).
 Lowest priority of the list: nothing else depends on it.
+
+### Item 18 (appended 30 Nov, after wave14/gl26-section12 and gl26-lemma92)
+
+Discharge `Openness.ProperPushforwardMinusCohInput` (`derivedCategoryBMinus_derivedModulePushforward`),
+`PullTensorCompInput` (`smallEtaleDerivedPullbackTensorIso_comp`) and, when it lands,
+`ClosedPointFiniteTypeStatement` (from the closed-immersion representative of `closedPointResidue`);
+unconditional forms of `remark_2_7_dqc` and of the §12 results whose premises are all proved.
