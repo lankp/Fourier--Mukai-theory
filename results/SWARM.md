@@ -141,7 +141,7 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
 | `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15; Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
 | `wave14/gl26-section8` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus) | Def 8.1, Lemmas 8.3, 8.5 (factorized) | `Spaces/Reflexive/` |
-| `wave14/gl26-section11` (new session, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
+| `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 
