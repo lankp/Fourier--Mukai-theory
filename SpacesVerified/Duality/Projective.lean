@@ -44,7 +44,8 @@ theorem exists_isOpenImmersion_isProper_of_isAffine {V U : Scheme.{u}} (h : V �
       inferInstance
   have hq := Stacks.SectionRatioNoAmple.isHQuasiProjective_of_isAmple_base_of_isQuasiAffineHom
     Stacks.VeryAmplePowersUniformDegree.immersionTwistGapUniform h _ hamp
-  obtain ⟨V', j, p, hj, hp, hfac⟩ := exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective hq
+  obtain ⟨V', j, p, hj, hp, hfac⟩ :=
+    exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective hq
   exact ⟨V', j, p, hj, isProper_of_isProjectiveMorphism p hp, hfac⟩
 
 section Site
@@ -65,7 +66,8 @@ object `T̄` and morphisms `g_j : T_V ⟶ T̄`, `g_p : T̄ ⟶ T_U` with `g_j �
 immersion and `g_p₀` proper (`exists_isOpenImmersion_isProper_of_isAffine`; `T̄₀` lies in the site
 because it is of finite type over `T_U₀`, Stacks 04T7). -/
 theorem exists_siteCompactification_of_isAffine {TV TU : BigFppfOver B S hS} (g : TV ⟶ TU)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)] [IsAffine ((BigFppfOver.toScheme B S hS).obj TU)]
+    [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)]
+    [IsAffine ((BigFppfOver.toScheme B S hS).obj TU)]
     [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)] :
     ∃ (T : BigFppfOver B S hS) (gj : TV ⟶ T) (gp : T ⟶ TU),
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map gj) ∧
@@ -96,7 +98,8 @@ compactification `h_g = h_{g_p} ∘ h_{g_j}` of `exists_siteCompactification_of_
 `Spaces.Coherence.dplusCoh_pull_of_isFlat`). -/
 theorem exists_compactification_dplusCoh_upperShriek (hZ : B.Contains (⊤_ Scheme.{u}))
     {TV TU : BigFppfOver B S hS} (g : TV ⟶ TU)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)] [IsAffine ((BigFppfOver.toScheme B S hS).obj TU)]
+    [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)]
+    [IsAffine ((BigFppfOver.toScheme B S hS).obj TU)]
     [IsNoetherian ((BigFppfOver.toScheme B S hS).obj TU)]
     [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)]
     (hUqc : IsQuasiCompactSpace B S hS (representedSpace TU).1)
@@ -114,7 +117,8 @@ theorem exists_compactification_dplusCoh_upperShriek (hZ : B.Contains (⊤_ Sche
   haveI : IsNoetherian ((BigFppfOver.toScheme B S hS).obj T) := {}
   haveI : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj TV) :=
     LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
-  have hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T) := isQuasiCompactSpace_yoneda_obj B S hS inferInstance
+  have hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T) :=
+    isQuasiCompactSpace_yoneda_obj B S hS inferInstance
   have hTqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T) :=
     (isAbsolutelyQuasiSeparated_yoneda_iff_quasiSeparatedSpace B S hS hZ T).2 inferInstance
   let c : Compactification (representedSpaceMap B S hS g) :=
@@ -123,7 +127,8 @@ theorem exists_compactification_dplusCoh_upperShriek (hZ : B.Contains (⊤_ Sche
       p := representedSpaceMap B S hS gp
       isOpenImmersion_j := isOpenImmersion_yoneda_map B S hS gj hj
       isProper_p := isProper_yoneda_map B S hS gp hp
-      fac := ObjectProperty.hom_ext _ ((yoneda.map_comp gj gp).symm.trans (congrArg yoneda.map hfac)) }
+      fac := ObjectProperty.hom_ext _
+        ((yoneda.map_comp gj gp).symm.trans (congrArg yoneda.map hfac)) }
   have h1 := dplusCoh_representedRightAdjoint hZ gp hTqc hTqs hUqc hUqs E hE
   have hVLN : HasEtaleLocalProperty B S hS (representedSpace TV).1
       (fun W : Scheme.{u} => IsLocallyNoetherian W) :=
