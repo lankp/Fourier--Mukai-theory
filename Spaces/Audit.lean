@@ -926,6 +926,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isZero_pull_fst_iff
 #print axioms RelativeFM.Spaces.Openness.isClosed_image_derivedFibreSupport
 #print axioms RelativeFM.Spaces.Openness.loci_eq_compl_of_cones
+-- Corollary 12.5 (1), Fourier–Mukai partners
+#print axioms RelativeFM.Spaces.Openness.AreFourierMukaiPartners
+#print axioms RelativeFM.Spaces.Openness.areFourierMukaiPartners_baseChange
 #print axioms RelativeFM.Spaces.Openness.nonVacuity_lemma_12_2
 #print axioms RelativeFM.Spaces.Openness.nonVacuity_proposition_10_11_one
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)

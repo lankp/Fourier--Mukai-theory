@@ -30,7 +30,8 @@ over each `Y_i`.
   (`lem:equivalences_induced`) for the fibre of `Φ_K` at a representative.
 
 The "in particular" clause of part 1 (Fourier–Mukai partners) rests on Remark 2.7
-(`rem:rel_perfect_is_free`) and is not stated here.
+(`rem:rel_perfect_is_free`); it is `areFourierMukaiPartners_baseChange`
+(`Spaces/Openness/Partners.lean`).
 
 ## Proof (GL26's)
 
@@ -179,9 +180,9 @@ theorem fibreTransform_dqc_of_dbCoh (hS' : IsNoetherianSpace hZ S') (hf₁ : IsP
     (h : FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K)) :
     FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K) := by
   have hL := lemma_10_9_fibre h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4
-    h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt
-    hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x
+    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
+    hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1
+    h2 x
   cases equiv
   · exact (hL.1.out 1 2).2 h
   · exact hL.2.1 h
@@ -199,9 +200,9 @@ theorem fibreTransform_dbCoh_of_dqc (hS' : IsNoetherianSpace hZ S') (hf₁ : IsP
     (h : FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) :
     FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) := by
   have hL := lemma_10_9_fibre h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4
-    h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt
-    hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x
+    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
+    hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1
+    h2 x
   cases equiv
   · exact (hL.1.out 1 2).1 h
   · exact ((hL.2.2 (h94 rfl)).out 1 2).1 h
@@ -225,19 +226,18 @@ theorem ffLocus_eq_univ_iff (h1012 : Proposition1012Statement B S hS)
   refine ⟨fun h => Set.eq_univ_of_forall fun p => ?_, fun h => ?_⟩
   · obtain ⟨x, hx⟩ : ∃ x : Representative S', x.Represents p := Quot.exists_rep p
     exact ⟨x, hx, fibreTransform_dqc_of_dbCoh h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8
-      h312 h4 h5 h08H4 h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt
-    hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x
-      equiv (h1012 hZ f₁ f₂ x.hom hS' (isNoetherianSpace_space hqs hZ x) hf₁ hfl₁ hf₂ hfl₂
+      h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA
+      h08FAb hIN hO hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁
+      hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x equiv
+      (h1012 hZ f₁ f₂ x.hom hS' (isNoetherianSpace_space hqs hZ x) hf₁ hfl₁ hf₂ hfl₂
         (isQuasiAffineHom_hom hZ hcomp hS'.2.1 x) K hKq hKpc h1 h2 equiv h)⟩
   · refine ((h1013 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 equiv).out 4 1).1
       fun p _ => ?_
     obtain ⟨x, hx, hxK⟩ : p ∈ ffLocus f₁ f₂ equiv K := h ▸ Set.mem_univ p
     exact ⟨x, hx, fibreTransform_dbCoh_of_dqc h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8
-      h312 h4 h5 h08H4 h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt
-    hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x
-      equiv h94 hxK⟩
+      h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA
+      h08FAb hIN hO hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁
+      hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x equiv h94 hxK⟩
 
 end Fibre
 
@@ -290,8 +290,8 @@ morphism of Noetherian algebraic spaces, `f_i : Y_i ⟶ S'` proper flat), let
    then so is `Φ_K`.
 
 From Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4 (`h124`) and, for "an
-equivalence", Corollary 9.4 (`h94`).  The "in particular" clause of part 1 is not stated (module
-docstring). -/
+equivalence", Corollary 9.4 (`h94`).  The "in particular" clause of part 1 is
+`areFourierMukaiPartners_baseChange` (`Spaces/Openness/Partners.lean`). -/
 theorem corollary_12_5 (h1012 : Proposition1012Statement B S hS)
     (h1013 : theorem_10_13Statement B S hS) (h124 : corollary_12_4Statement B S hS)
     (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
@@ -312,19 +312,16 @@ theorem corollary_12_5 (h1012 : Proposition1012Statement B S hS)
   have hKt₂ := corollary_6_18_snd h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hS := ffLocus_eq_univ_iff h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5
-    h08H4 h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt
-    hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ h1012 h1013 hS' hf₁ hfl₁ hf₂ hfl₂ hKq
-    hKpc h1 h2
-    equiv h94
+    h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
+    hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ h1012 h1013 hS' hf₁ hfl₁
+    hf₂ hfl₂ hKq hKpc h1 h2 equiv h94
   have hTT := ffLocus_eq_univ_iff h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5
-    h08H4 h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt
-    hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp (pullback.snd f₁ t) (pullback.snd f₂ t)
-    h1012 h1013 hT
-    (isProperHom_snd hf₁) (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ t) hfl₁)
-    (isProperHom_snd hf₂) (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ t) hfl₂)
-    hKtq hKtpc hKt₁ hKt₂ equiv h94
+    h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
+    hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp (pullback.snd f₁ t)
+    (pullback.snd f₂ t) h1012 h1013 hT (isProperHom_snd hf₁)
+    (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ t) hfl₁) (isProperHom_snd hf₂)
+    (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ t) hfl₂) hKtq hKtpc hKt₁ hKt₂
+    equiv h94
   -- Corollary 12.4
   have h124' : ptsMap t ⁻¹' ffLocus f₁ f₂ equiv K =
       ffLocus (pullback.snd f₁ t) (pullback.snd f₂ t) equiv (baseChangeKernel f₁ f₂ t K) := by

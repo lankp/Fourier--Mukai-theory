@@ -4,6 +4,7 @@ import Spaces.Openness.Corollary124
 import Spaces.Openness.Corollary125
 import Spaces.Openness.Theorem129
 import Spaces.Openness.ConeSupport
+import Spaces.Openness.Partners
 import Spaces.Dbcoh.NonVacuity
 
 /-!
@@ -32,6 +33,10 @@ satisfiable.
   (`Statements.isEquivalenceOn_id`); the premises `Statements.lemma_12_2Statement`,
   `Statements.theorem_12_3Statement`, `Statements.corollary_12_4Statement` are GL26 Lemma 12.2,
   Theorem 12.3, Corollary 12.4.
+* **Fourier–Mukai partners** (`AreFourierMukaiPartners`, `areFourierMukaiPartners_baseChange`):
+  the definition asks for a kernel in `D^b_coh` (the zero kernel is one) inducing an equivalence
+  on `D_qc` (`Statements.isEquivalenceOn_id` for the notion); the hypotheses of the base change
+  statement are those of Corollary 12.5.  No pair of partners is constructed here.
 * **Theorem 12.3, the supports** (`loci_eq_compl_of_cones`, `isZero_pull_fst_iff`,
   `isClosed_supp_of_dbCoh`): zero objects lie in `D^b_coh(Y_i)` (`DbCoh_of_isZero`) and are
   pseudo-coherent objects of `D_qc`; `FullyFaithfulOn`, `IsEquivalenceOn` are satisfiable
