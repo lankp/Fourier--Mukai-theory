@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Openness.Corollary124
 import Spaces.DescentAscent.Proposition1012
+import Spaces.DescentAscent.Proposition1011Two
 import Spaces.Dbcoh.Corollary618
 import Spaces.Dbcoh.Theorem616
 
@@ -36,8 +37,8 @@ The "in particular" clause of part 1 (Fourier–Mukai partners) rests on Remark 
 ## Proof (GL26's)
 
 `Φ_K` fully faithful on `D^b_coh` ⇒ `fm(K) = |S|`: Proposition 10.12 (`prop:ascending`) for a
-representative `s : Spec k ⟶ S` (quasi-affine, Lemma 2.19 in place of Stacks 09TF) and Lemma 10.9
-over `Spec k`.  Conversely Lemma 10.9 over `Spec k` and Theorem 10.13 (`thm:descent_ascent`),
+representative `s : Spec k ⟶ S` (quasi-affine, Stacks 09TF) and Lemma 10.9 over `Spec k`
+(`DescentAscent.lemma_10_9_representative`).  Conversely Lemma 10.9 over `Spec k` and Theorem 10.13 (`thm:descent_ascent`),
 (4) ⇒ (1).  The same for `L(t')^*K` over `T`, which is pseudo-coherent and relatively perfect
 over each `Y_i ×_S T` (Corollary 6.18); and `t⁻¹(fm(K)) = fm(L(t')^*K)` (Corollary 12.4).
 
@@ -124,54 +125,13 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
-  h08IR hTF hTS h073B2 hsrc h44 hqs hcomp in
-/-- **Lemma 10.9 for the fibre at a representative** (`lem:equivalences_induced`): in Setup 2.20
-let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`, and
-`x : Spec k ⟶ S'` a representative.  The fibre kernel `L(x')^*K` satisfies the hypotheses of
-Lemma 10.9 over `Spec k` (Theorem 6.16, (1) ⇒ (2), `x` being quasi-affine), so: the fully
-faithful conditions on `D_qc`, `D^b_coh`, `Perf` are equivalent; an equivalence on `D^b_coh` is
-one on `D_qc`; and, from Corollary 9.4, the three equivalence conditions are equivalent. -/
-theorem lemma_10_9_fibre (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
-    (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
-    {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
-    (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) (x : Representative S') :
-    List.TFAE
-      [FullyFaithfulOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K),
-        FullyFaithfulOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K),
-        FullyFaithfulOn (Perf _) (Perf _) (fibreTransform f₁ f₂ x.hom K)] ∧
-    (IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) →
-      IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) ∧
-    (BaseChangeAdjoints.Corollary94Statement B S hS →
-      List.TFAE
-        [IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K),
-          IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K),
-          IsEquivalenceOn (Perf _) (Perf _) (fibreTransform f₁ f₂ x.hom K)]) := by
-  have hx := isNoetherianSpace_space hqs hZ x
-  have hxqa := isQuasiAffineHom_hom hZ hcomp hS'.2.1 x
-  exact lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
-    h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
-    hLE hGE hGEt hLEt hpp hZ (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom) hx
-    (isNoetherianSpace_of_isProperHom hN hZ _ hx (isProperHom_snd hf₁))
-    (isNoetherianSpace_of_isProperHom hN hZ _ hx (isProperHom_snd hf₂)) (isProperHom_snd hf₁)
-    (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ x.hom) hfl₁)
-    (isProperHom_snd hf₂)
-    (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ x.hom) hfl₂)
-    (h4 (cubeMap f₁ f₂ x.hom) K hKq) (h08H4 (cubeMap f₁ f₂ x.hom) K hKpc)
-    (isRelPerfOverFst_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ)
-      hTF hTS hN f₁ f₂ x.hom hS' hx hf₁ hf₂ hfl₂ hxqa h1)
-    (isRelPerfOverSnd_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ)
-      hTF hTS hN f₁ f₂ x.hom hS' hx hf₁ hfl₁ hf₂ hxqa h2)
-
-include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
-  h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
-  h08IR hTF hTS h073B2 hsrc h44 hqs hcomp in
+  h08IR hTF hTS h073B2 hsrc h44 hqs in
 /-- The fibre of `Φ_K` at a representative: fully faithful (an equivalence) on `D^b_coh` implies
-so on `D_qc` (`lemma_10_9_fibre`). -/
+so on `D_qc` (`DescentAscent.lemma_10_9_representative`). -/
 theorem fibreTransform_dqc_of_dbCoh (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
@@ -179,19 +139,20 @@ theorem fibreTransform_dqc_of_dbCoh (hS' : IsNoetherianSpace hZ S') (hf₁ : IsP
     (equiv : Bool)
     (h : FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K)) :
     FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K) := by
-  have hL := lemma_10_9_fibre h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4
-    h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
-    hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1
-    h2 x
+  have hL := lemma_10_9_representative h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 h4 h5 hFA
+    hIN hN h073B h073B2 hsrc h08FAb h08IR hTF hTS h08IKp h08H4 h44 h312 h08IK h08HP hqcs
+    hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hqs hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc
+    h1 h2 x
   cases equiv
   · exact (hL.1.out 1 2).2 h
   · exact hL.2.1 h
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
-  h08IR hTF hTS h073B2 hsrc h44 hqs hcomp in
+  h08IR hTF hTS h073B2 hsrc h44 hqs in
 /-- The fibre of `Φ_K` at a representative: fully faithful (an equivalence) on `D_qc` implies so
-on `D^b_coh` (`lemma_10_9_fibre`; Corollary 9.4, `h94`, for "an equivalence"). -/
+on `D^b_coh` (`DescentAscent.lemma_10_9_representative`; Corollary 9.4, `h94`, for "an
+equivalence"). -/
 theorem fibreTransform_dbCoh_of_dqc (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
@@ -199,17 +160,17 @@ theorem fibreTransform_dbCoh_of_dqc (hS' : IsNoetherianSpace hZ S') (hf₁ : IsP
     (equiv : Bool) (h94 : equiv = true → BaseChangeAdjoints.Corollary94Statement B S hS)
     (h : FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) :
     FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) := by
-  have hL := lemma_10_9_fibre h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4
-    h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
-    hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1
-    h2 x
+  have hL := lemma_10_9_representative h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 h4 h5 hFA
+    hIN hN h073B h073B2 hsrc h08FAb h08IR hTF hTS h08IKp h08H4 h44 h312 h08IK h08HP hqcs
+    hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hqs hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc
+    h1 h2 x
   cases equiv
   · exact (hL.1.out 1 2).1 h
   · exact ((hL.2.2 (h94 rfl)).out 1 2).1 h
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
-  h08IR hTF hTS h073B2 hsrc h44 hqs hcomp in
+  h08IR hTF hTS h073B2 hsrc h44 hqs in
 /-- **`Φ_K` is fully faithful (an equivalence) on `D^b_coh` iff `fm(K) = |S'|`
 (resp. `FM(K) = |S'|`)** (the first step of GL26's proof of Corollary 12.5): in Setup 2.20, for
 `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i`.  "⇒" is
@@ -227,16 +188,16 @@ theorem ffLocus_eq_univ_iff (h1012 : Proposition1012Statement B S hS)
   · obtain ⟨x, hx⟩ : ∃ x : Representative S', x.Represents p := Quot.exists_rep p
     exact ⟨x, hx, fibreTransform_dqc_of_dbCoh h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
       h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA
-      h08FAb hIN hO hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁
+      h08FAb hIN hO hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ f₁ f₂ hS' hf₁
       hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x equiv
       (h1012 hZ f₁ f₂ x.hom hS' (isNoetherianSpace_space hqs hZ x) hf₁ hfl₁ hf₂ hfl₂
-        (isQuasiAffineHom_hom hZ hcomp hS'.2.1 x) K hKq hKpc h1 h2 equiv h)⟩
+        (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x) K hKq hKpc h1 h2 equiv h)⟩
   · refine ((h1013 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 equiv).out 4 1).1
       fun p _ => ?_
     obtain ⟨x, hx, hxK⟩ : p ∈ ffLocus f₁ f₂ equiv K := h ▸ Set.mem_univ p
     exact ⟨x, hx, fibreTransform_dbCoh_of_dqc h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
       h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA
-      h08FAb hIN hO hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ hS' hf₁
+      h08FAb hIN hO hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ f₁ f₂ hS' hf₁
       hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x equiv h94 hxK⟩
 
 end Fibre
@@ -313,11 +274,11 @@ theorem corollary_12_5 (h1012 : Proposition1012Statement B S hS)
     hN hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hS := ffLocus_eq_univ_iff h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
-    hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp f₁ f₂ h1012 h1013 hS' hf₁ hfl₁
+    hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ f₁ f₂ h1012 h1013 hS' hf₁ hfl₁
     hf₂ hfl₂ hKq hKpc h1 h2 equiv h94
   have hTT := ffLocus_eq_univ_iff h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
-    hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ hcomp (pullback.snd f₁ t)
+    hLE hGE hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hZ (pullback.snd f₁ t)
     (pullback.snd f₂ t) h1012 h1013 hT (isProperHom_snd hf₁)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ t) hfl₁) (isProperHom_snd hf₂)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ t) hfl₂) hKtq hKtpc hKt₁ hKt₂

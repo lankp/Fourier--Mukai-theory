@@ -139,6 +139,22 @@ theorem sumCompactObjects_eq (h09M8 : LP26.Tag09M8Input B S hS) {hZ : B.Contains
   funext A
   exact propext (isCompactAb_iff_perf h09M8 hXqc hXqs A)
 
+/-- A compact generator of `D_qc(X)` (`BoxGeneration.IsCompactGeneratorQc`) is compact
+(`SumUniverse.IsCompactAb`) and a generator in the sense of `IsPaperGenerator` (GL26 §2.1), as an
+object of the triangulated category `D_qc(X)`. -/
+theorem isCompactAb_and_isPaperGenerator [(Dqc X).IsTriangulated]
+    {P : (Dqc X).FullSubcategory} (hP : IsCompactGeneratorQc P) :
+    SumUniverse.IsCompactAb.{u} P ∧ IsPaperGenerator P := by
+  refine ⟨(Stacks.isCompactObject_iff_sumUniverse_isCompactAb P).1 hP.1, fun {K} hK => ?_⟩
+  refine IsZero.of_full_of_faithful_of_isZero (Dqc X).ι K (hP.2 K.obj K.property fun n g => ?_)
+  have h := congrArg (fun φ => φ.hom)
+    (hK n (ObjectProperty.homMk (((Dqc X).ι.commShiftIso n).hom.app P ≫ g)))
+  change ((Dqc X).ι.commShiftIso n).hom.app P ≫ g = 0 at h
+  calc g = ((Dqc X).ι.commShiftIso n).inv.app P ≫
+        (((Dqc X).ι.commShiftIso n).hom.app P ≫ g) := by
+        rw [← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
+    _ = 0 := by rw [h, comp_zero]
+
 /-- **`D_qc(X)` has a compact generator** (Stacks 09IY), in the paper's sense
 (`IsPaperGenerator`, GL26 §2.1). -/
 theorem exists_compactGenerator [(Dqc X).IsTriangulated] (h06 : Tag06UQInput B S hS)
@@ -148,16 +164,7 @@ theorem exists_compactGenerator [(Dqc X).IsTriangulated] (h06 : Tag06UQInput B S
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     ∃ G : (Dqc X).FullSubcategory, SumUniverse.IsCompactAb.{u} G ∧ IsPaperGenerator G := by
   obtain ⟨P, hP⟩ := exists_isCompactGeneratorQc h06 hsuppT h0AEC h0AED h09M8 X hXqc hZ hXqs
-  let P' : (Dqc X).FullSubcategory := P
-  refine ⟨P', (Stacks.isCompactObject_iff_sumUniverse_isCompactAb P').1 hP.1, fun {K} hK => ?_⟩
-  refine IsZero.of_full_of_faithful_of_isZero (Dqc X).ι K (hP.2 K.obj K.property fun n g => ?_)
-  have h := congrArg (fun φ => φ.hom)
-    (hK n (ObjectProperty.homMk (((Dqc X).ι.commShiftIso n).hom.app P' ≫ g)))
-  change ((Dqc X).ι.commShiftIso n).hom.app P' ≫ g = 0 at h
-  calc g = ((Dqc X).ι.commShiftIso n).inv.app P' ≫
-        (((Dqc X).ι.commShiftIso n).hom.app P' ≫ g) := by
-        rw [← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
-    _ = 0 := by rw [h, comp_zero]
+  exact ⟨P, isCompactAb_and_isPaperGenerator hP⟩
 
 end Subcategories
 

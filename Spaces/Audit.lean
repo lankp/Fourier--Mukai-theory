@@ -919,7 +919,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.ffLocus
 #print axioms RelativeFM.Spaces.Openness.ffLocus_false
 #print axioms RelativeFM.Spaces.Openness.ffLocus_true
-#print axioms RelativeFM.Spaces.Openness.lemma_10_9_fibre
 #print axioms RelativeFM.Spaces.Openness.fibreTransform_dqc_of_dbCoh
 #print axioms RelativeFM.Spaces.Openness.fibreTransform_dbCoh_of_dqc
 #print axioms RelativeFM.Spaces.Openness.ffLocus_eq_univ_iff
@@ -943,9 +942,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isZero_pull_fst_iff
 #print axioms RelativeFM.Spaces.Openness.isClosed_image_derivedFibreSupport
 #print axioms RelativeFM.Spaces.Openness.loci_eq_compl_of_cones
-#print axioms RelativeFM.Spaces.Openness.isCompactAb_and_isPaperGenerator
 #print axioms RelativeFM.Spaces.Openness.fibre_iff_isIso_pull_unit
 #print axioms RelativeFM.Spaces.Openness.theorem_12_3_of
+#print axioms RelativeFM.Spaces.Openness.lemma_12_2_of_lemma_9_2
+#print axioms RelativeFM.Spaces.Openness.theorem_12_9_of_lemma_9_2
+#print axioms RelativeFM.Spaces.Openness.theorem_1_2_of_lemma_9_2
 -- Corollary 12.5 (1), Fourier–Mukai partners
 #print axioms RelativeFM.Spaces.Openness.AreFourierMukaiPartners
 #print axioms RelativeFM.Spaces.Openness.areFourierMukaiPartners_baseChange
@@ -1298,6 +1299,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.Lemma109Statement
 #print axioms RelativeFM.Spaces.DescentAscent.perf_le_dbCoh
 #print axioms RelativeFM.Spaces.DescentAscent.sumCompactObjects_eq
+#print axioms RelativeFM.Spaces.DescentAscent.isCompactAb_and_isPaperGenerator
 #print axioms RelativeFM.Spaces.DescentAscent.exists_compactGenerator
 #print axioms RelativeFM.Spaces.DescentAscent.transformDqcIso
 #print axioms RelativeFM.Spaces.DescentAscent.transform_isCompactAb

@@ -3,6 +3,7 @@ import Spaces.Openness.CubeComposition
 import Spaces.DescentAscent.Proposition1011
 import Spaces.Dbcoh.Theorem616
 import Spaces.Points.Residual
+import Spaces.Points.ClosedPoints
 import Spaces.Statements.Main
 import StacksFrontier.AlgebraicGeometry.Spaces.FlatFieldCover
 import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation
@@ -28,7 +29,7 @@ over each `Y_i`.  The condition that `Φ_K` is fully faithful (resp. an equivale
 * `fFOrEquivOn_fibreTransform_of_point_eq`: the implication for two representatives.
 * `exists_common_representative`: two representatives of one point are dominated by a third
   (Stacks 03BT); `isQuasiAffineHom_fieldMap`, `isFlatHom_fieldMap`, `isSurjective_fieldMap`: a
-  morphism `Spec ℓ ⟶ Spec k` of field spectra is quasi-affine (Lemma 2.19) and faithfully flat.
+  morphism `Spec ℓ ⟶ Spec k` of field spectra is quasi-affine (Stacks 09TF) and faithfully flat.
 
 ## Proof (GL26's)
 
@@ -55,8 +56,7 @@ stated for both cases this is the same argument as for full faithfulness, Lemma 
 `DescentAscent.Proposition1011OneStatement` (Proposition 10.11 (1));
 `BaseChangeAdjoints.Corollary94Statement` (equivalences only); `h312`, `h44`, `h32` (GL26
 Proposition 3.12, Lemma 4.4, Lemma 3.2, proved in `SpacesVerified`); the tagged AxiomMath inputs
-of `Spaces/DescentAscent/Proposition1012.lean`, `Conservative.QuasiAffineCompInput` and
-`Supported.AffineQuasiSeparatedInput`.
+of `Spaces/DescentAscent/Proposition1012.lean` and `Supported.AffineQuasiSeparatedInput`.
 
 ## Non-vacuity
 
@@ -112,13 +112,16 @@ theorem exists_common_representative (x y : Representative X) (h : x.point = y.p
 
 variable (hZ : B.Contains (⊤_ Scheme.{u}))
 
-/-- A morphism `Spec ℓ ⟶ Spec k` of field spectra is quasi-affine (GL26 Lemma 2.19,
-`lem:quasi_affine_diagonal`). -/
-theorem isQuasiAffineHom_fieldMap (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
-    (hqs : Supported.AffineQuasiSeparatedInput B S hS) {x r : Representative X}
-    (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1) : IsQuasiAffineHom (fieldMap a) :=
-  Points.lemma_2_19 hZ hcomp (isNoetherianSpace_space hqs hZ x).2.1 (r.siteObject B S hS X.1)
-    (inferInstanceAs (Scheme.IsQuasiAffine (Spec (.of r.carrier)))) (fieldMap a)
+include hZ in
+/-- A morphism `Spec ℓ ⟶ Spec k` of field spectra is quasi-affine: it is a representative of a
+point of the quasi-separated space `Spec k`, hence affine (Stacks 09TF,
+`Points.Representative.isQuasiAffineHom_hom`). -/
+theorem isQuasiAffineHom_fieldMap (hqs : Supported.AffineQuasiSeparatedInput B S hS)
+    {x r : Representative X} (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1) :
+    IsQuasiAffineHom (fieldMap a) := by
+  have h := Points.Representative.isQuasiAffineHom_hom (isNoetherianSpace_space hqs hZ x).2.1
+    (Points.ofHom (hk := r.contained) (σ := r.toBase) (fieldMap a))
+  rwa [Points.hom_ofHom] at h
 
 /-- A morphism `Spec ℓ ⟶ Spec k` of field spectra is flat (every module over a field is
 flat). -/
@@ -168,12 +171,11 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (h1011 : Proposition1011OneStatement B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA
-  h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hcomp in
+  h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 in
 /-- **Lemma 12.2, one implication** (`lem:independence_for_rep_with_ff_or_eq`): in Setup 2.20
 let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`, and let
 `x`, `y` be representatives of one point of `|S'|`.  If the fibre transform at `x` is fully
@@ -191,8 +193,8 @@ theorem fFOrEquivOn_fibreTransform_of_point_eq (hS' : IsNoetherianSpace hZ S')
   have hx := isNoetherianSpace_space hqs hZ x
   have hy := isNoetherianSpace_space hqs hZ y
   have hr := isNoetherianSpace_space hqs hZ r
-  have hyqa := isQuasiAffineHom_hom hZ hcomp hS'.2.1 y
-  have hbqa := isQuasiAffineHom_fieldMap hZ hcomp hqs b
+  have hyqa := Points.Representative.isQuasiAffineHom_hom hS'.2.1 y
+  have hbqa := isQuasiAffineHom_fieldMap hZ hqs b
   -- the families over `Spec k` (at `x`) and `Spec k'` (at `y`)
   have hflx₁ : IsFlatHom (pullback.snd f₁ x.hom) :=
     Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ x.hom) hfl₁
@@ -208,7 +210,7 @@ theorem fFOrEquivOn_fibreTransform_of_point_eq (hS' : IsNoetherianSpace hZ S')
         (baseChangeKernel f₁ f₂ x.hom K)) := by
     have hasc := ascent_dqc h06 h0E55 h0CR4 h4 h5 h073B hN hFA hIN hF hA h08IR hTF hTS h073B2 h32
       hZ (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom) (fieldMap a) hx hr (isProperHom_snd hf₁)
-      hflx₁ (isProperHom_snd hf₂) hflx₂ (isQuasiAffineHom_fieldMap hZ hcomp hqs a)
+      hflx₁ (isProperHom_snd hf₂) hflx₂ (isQuasiAffineHom_fieldMap hZ hqs a)
       (h4 (cubeMap f₁ f₂ x.hom) K hKq)
     cases equiv
     · exact hasc.1 h
@@ -273,7 +275,7 @@ theorem fFOrEquivOn_fibreTransform_of_point_eq (hS' : IsNoetherianSpace hZ S')
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA
-  h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hcomp in
+  h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 in
 /-- **Lemma 12.2, fully faithful case** (`lem:independence_for_rep_with_ff_or_eq`): in Setup 2.20
 let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`.  For two
 representatives `x`, `y` of one point of `|S'|`, the fibre transform at `x` is fully faithful on
@@ -287,11 +289,11 @@ theorem lemma_12_2_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProp
       FullyFaithfulOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ y.hom K) :=
   ⟨fFOrEquivOn_fibreTransform_of_point_eq h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
       h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA
-      h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hZ hcomp
+      h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hZ
       f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 false (fun h => absurd h (by decide)) x y hxy,
     fFOrEquivOn_fibreTransform_of_point_eq h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
       h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA
-      h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hZ hcomp
+      h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hZ
       f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 false (fun h => absurd h (by decide)) y x
       hxy.symm⟩
 
@@ -326,11 +328,10 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h32 : Conservative.Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
-  (hcomp : ∀ hZ, Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA
-  h08IR hTF hTS h073B2 hsrc h32 h44 hqs hcomp in
+  h08IR hTF hTS h073B2 hsrc h32 h44 hqs in
 /-- **Lemma 12.2** (`lem:independence_for_rep_with_ff_or_eq`), as stated in
 `Spaces/Statements/Main.lean`, from Proposition 10.11 (1) (`h1011`) and Corollary 9.4 (`h94`, used
 only for "an equivalence"): in Setup 2.20, for `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and
@@ -342,11 +343,11 @@ theorem lemma_12_2_of (h1011 : Proposition1011OneStatement B S hS)
     ⟨fFOrEquivOn_fibreTransform_of_point_eq h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
         h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA
         h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hZ
-        (hcomp hZ) f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 equiv (fun _ => h94) x y hxy,
+        f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 equiv (fun _ => h94) x y hxy,
       fFOrEquivOn_fibreTransform_of_point_eq h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
         h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA
         h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hqs h1011 hZ
-        (hcomp hZ) f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 equiv (fun _ => h94) y x hxy.symm⟩
+        f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 equiv (fun _ => h94) y x hxy.symm⟩
 
 end Statement
 
