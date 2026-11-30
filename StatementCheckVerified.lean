@@ -453,6 +453,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.lemma32Statement
 #check @RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional
 #check @RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
+#check @RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
+#check @RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -892,3 +894,5 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.lemma32Statement
 #print axioms RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
+#print axioms RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
