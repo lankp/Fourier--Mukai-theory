@@ -6,6 +6,8 @@ principles are in `CLAUDE.md`: waves of direct tasks (named results, named files
 steps are proved for spaces and added to the README list "Also formalized along the way";
 questions go to the maintainer and answers are recorded below; decide quickly and route work to
 the session that has the right build; keep code and architecture clean.
+**Continuous orchestration** (maintainer, 30 November 2026): the swarm runs without pause until a
+usage limit stops it; after a reset, resume every session at once.
 The repository will become open source with a site modelled on stacks.math.columbia.edu and
 stacks.axiommath.ai (maintainer, 30 November 2026): keep labels, docstrings and `COVERAGE.md` exact.
 
