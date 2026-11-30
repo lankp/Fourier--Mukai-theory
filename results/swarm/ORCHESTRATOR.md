@@ -86,12 +86,12 @@ to you.
    regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
    usage limit is near (status `allowed_warning`, or the window is already
    heavily used), do not launch; schedule the launch (`send_later`) for just
-   after the next reset.**  Run at most **four** working sessions at a time, the persistent verifier included (maintainer, 29 November 2026: back to the earlier size after seven workers reached the five-hour limit at 00:43 UTC on 29 November).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most four sessions
+   after the next reset.**  Run at most **six** working sessions at a time, the persistent verifier included (maintainer, 30 November 2026: Ultra plan, the five-hour limit removed for now; it was four from 29 November after seven workers reached the five-hour limit).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most six sessions
    working; a new task goes first to a finished (warm) worker, and a new session is started
    only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs when the weekly limit is near its end and would otherwise go unused (maintainer, 29 November 2026); on
    `allowed_warning` start no new task and ask the running ones to finish their current piece, commit
    and wait, then resume them after the reset; launch a new task only when status is `allowed` and a
-   slot of the four is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
+   slot of the six is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
    and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm runs within the
    subscription only.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
    (or status `rejected`), start nothing, ask the running workers to commit and pause, and tell the
