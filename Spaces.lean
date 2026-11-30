@@ -8,6 +8,10 @@ import Spaces.Audit
 import Spaces.AxiomMathInputs
 import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
+import Spaces.BaseChangeAdjoints.BetaCube
+import Spaces.BaseChangeAdjoints.BetaIso
+import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.BaseChangeAdjoints.UpperTimes
 import Spaces.Basic
 import Spaces.BoxGeneration.Inputs
 import Spaces.BoxGeneration.Lemma54

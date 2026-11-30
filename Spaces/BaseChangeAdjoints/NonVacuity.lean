@@ -1,0 +1,90 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import Spaces.BaseChangeAdjoints.UpperTimes
+import Spaces.BaseChangeAdjoints.BetaIso
+import Spaces.Duality.NonVacuity
+
+/-!
+# Non-vacuity of GL26 Lemma 9.1 over algebraic spaces
+
+CLAUDE.md, verification step 5, for `lemma_9_1_of` (`Spaces/BaseChangeAdjoints/UpperTimes.lean`;
+GL26 Lemma 9.1, `lem:base_change_relative_formula`).
+
+* `etaleChartBaseChange_of_isIso`, `affineBaseChange_of_isIso`: the two premises of `lemma_9_1_of`
+  (GL26 Lemma 2.23 (1) and Stacks 0E5I (1), in the forms used) hold when `f` is an isomorphism:
+  every base change of `f` is an isomorphism, and the `^*`-`^×` base change map of a square of
+  isomorphisms is invertible (`PullPushData.isIso_beta_of_isIso`).
+* `lemma_9_1_nonVacuity`: over an affine, locally Noetherian base scheme `S` (e.g. `Spec k`), the
+  base space is a Noetherian object of `Sp`, its identity is flat and satisfies both premises,
+  and the identity square is fibered; so all hypotheses of `lemma_9_1_of` hold.
+
+The premises are not vacuous in general either: for `f` proper, flat and of finite presentation
+they are GL26 Lemma 2.23 (1) and Stacks 0E5I (1) (module docstring of `UpperTimes.lean`).  The
+inputs used are AxiomMath theorems, tagged in the files that define them.
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+  RelativeFM.BaseChangeMates
+
+namespace RelativeFM.Spaces.BaseChangeAdjoints
+
+open RelativeFM.Spaces.Mates RelativeFM.Spaces.Statements
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
+  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ Scheme.{u})}
+
+/-- A base change of an isomorphism of `Sp` is an isomorphism. -/
+theorem isIso_of_isPullback_of_isIso {Y X T YT : Sp B S hS hZ} {f : Y ⟶ X} {t : T ⟶ X}
+    {t' : YT ⟶ Y} {fT : YT ⟶ T} (sq : IsPullback t'.hom fT.hom f.hom t.hom) [IsIso f] :
+    IsIso fT := by
+  have : IsIso f.hom := (ObjectProperty.ι (IsQcqs hZ)).map_isIso f
+  have : IsIso ((ObjectProperty.ι (IsQcqs hZ)).map fT) := sq.isIso_snd_of_isIso
+  exact (ObjectProperty.fullyFaithfulι (IsQcqs hZ)).isIso_of_isIso_map fT
+
+variable (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
+  (h0E55 : Duality.Tag0E55Input B S hS)
+
+/-- The premise `EtaleChartBaseChange` of `lemma_9_1_of` holds for an isomorphism. -/
+theorem etaleChartBaseChange_of_isIso {Y X : Sp B S hS hZ} (f : Y ⟶ X) [IsIso f] :
+    EtaleChartBaseChange h08F4 h08FA h0E55 f := by
+  intro T YT U YU t t' fT v v' fU sqT _ _ _ sq hθ E
+  have := isIso_of_isPullback_of_isIso sqT
+  have := isIso_of_isPullback_of_isIso sq
+  have := (lemma_2_13 hZ h08F4 h08FA).isIso_beta_of_isIso (commSq_of_isPullback sq)
+    (upperTimesAdj h08F4 h08FA h0E55 fT) (upperTimesAdj h08F4 h08FA h0E55 fU)
+  exact @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ this E
+
+/-- The premise `AffineBaseChange` of `lemma_9_1_of` holds for an isomorphism. -/
+theorem affineBaseChange_of_isIso {Y X : Sp B S hS hZ} (f : Y ⟶ X) [IsIso f] :
+    AffineBaseChange h08F4 h08FA h0E55 f := by
+  intro U YU W YW s s' fU c c' fW sqU _ _ sq hθ E
+  have := isIso_of_isPullback_of_isIso sqU
+  have := isIso_of_isPullback_of_isIso sq
+  have := (lemma_2_13 hZ h08F4 h08FA).isIso_beta_of_isIso (commSq_of_isPullback sq)
+    (upperTimesAdj h08F4 h08FA h0E55 fU) (upperTimesAdj h08F4 h08FA h0E55 fW)
+  exact @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ this E
+
+/-- **Lemma 9.1, non-vacuity**: over an affine, locally Noetherian base scheme `S`, the base space
+`X` is a Noetherian object of `Sp`, `f = 𝟙 X` is flat and satisfies `EtaleChartBaseChange` and
+`AffineBaseChange`, and the identity square is fibered; so all hypotheses of `lemma_9_1_of`
+hold. -/
+theorem lemma_9_1_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsLocallyNoetherian S] :
+    ∃ (X : Sp B S hS hZ), IsNoetherian B S hS hZ X.obj.1 ∧ IsFlat B S hS (𝟙 X : X ⟶ X).hom.hom ∧
+      EtaleChartBaseChange h08F4 h08FA h0E55 (𝟙 X) ∧ AffineBaseChange h08F4 h08FA h0E55 (𝟙 X) ∧
+      IsPullback (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom := by
+  have hN := isNoetherianSpace_baseSpace B S hS hqs hZ
+  refine ⟨⟨baseSpace B S hS, hN.1, hN.2.1⟩, hN,
+    isFlat_of_isEtale B S hS (isEtale_of_isIso B S hS _),
+    etaleChartBaseChange_of_isIso h08F4 h08FA h0E55 _,
+    affineBaseChange_of_isIso h08F4 h08FA h0E55 _, IsPullback.id_horiz _⟩
+
+end RelativeFM.Spaces.BaseChangeAdjoints
