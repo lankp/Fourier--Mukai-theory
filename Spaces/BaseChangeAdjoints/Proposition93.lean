@@ -23,6 +23,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `thm:stacky_all_coincide`), which is a hypothesis here, as in `prop_9_6_of_lemma_9_2`.
 * `prop_9_6_of_lemma92Statement`: **Proposition 9.6** (`prop:left_adjoint_pullback`) from
   Lemma 9.2 (`Lemma92Statement`): `prop_9_6_of_lemma_9_2` with `θ_K` invertible by Lemma 9.2.
+* `corollary_9_4_of_lemma_5_15`: **Corollary 9.4**
+  (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`) from Lemma 5.15 (and
+  Lemma 5.3 (3)): `corollary_9_4_of` with `proposition93KernelStatement_of`.
 * `proposition93KernelStatement_of`: the clause at `t = 1`, `Proposition93KernelStatement`
 (`Corollary94.lean`), from
 * **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`, `Reflexive.Lemma515Statement`, open), and
@@ -129,6 +132,46 @@ theorem proposition93KernelStatement_of
     (isIso_counit_app_of_mem adjZ hDb.2)
   exact ⟨Perfectness.dbqc_of_iso ε.symm hDb, isPseudoCoherent_of_iso ε.symm hDpc⟩
 
+section Corollary94
+
+variable (hassoc : Mates.PullTensorAssocInput B S hS) (hbraid : Mates.PullTensorBraidingInput B S hS)
+  (h08IN : BaseChange.Tag08INInput B S hS) (hT : Mates.TensorHomDiagonalPerfectInput B S hS)
+  (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
+  (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
+  (h0CR4 : Tag0CR4Input B S hS) (h09JB : QuasiPerfect.Tag09JBInput B S hS)
+  (hGEt : Perfectness.PerfectTensorGEInput B S hS)
+  (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
+  (h08IK : LP26.Tag08IKInput B S hS) (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (hosqc : LP26.OpenSubspaceQuasiCompactInput B S hS) (hle : TensorIsLEInput B S hS)
+  (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
+  (hft : Properness.CoherentFiniteTypeInput B S hS)
+
+include hassoc hbraid h08IN hT h06 h08F3 h0AEC h0AED h0CR4 h09JB hGEt hpt h08IK h08H4 h08HP h08FU
+  hosqc hle h08GK hps hft h08F4 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8
+  h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
+/-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`) from
+**Lemma 5.15** (`h515`, open) and Lemma 5.3, claim (3) (`h53`, proved in `SpacesVerified`):
+`corollary_9_4_of` with the "in particular" clause of Proposition 9.3 given by
+`proposition93KernelStatement_of`. -/
+theorem corollary_9_4_of_lemma_5_15
+    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
+    (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
+      Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO) :
+    Corollary94Statement B S hS :=
+  corollary_9_4_of (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4) (h08F5 := h08F5)
+    (h08FA := h08FA) (h08IN := h08IN) (h0E55 := h0E55) (hT := hT) (h0A8A := h0A8A) (h06 := h06)
+    (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC) (h0AED := h0AED)
+    (hPq := hPq) (h0CR4 := h0CR4) (h08FAb := h08FAb) (htr := htr) (h09JB := h09JB) (hGEt := hGEt)
+    (hpt := hpt) (h08IK := h08IK) (h08IKp := h08IKp) (h08H4 := h08H4) (h08HP := h08HP)
+    (h08FU := h08FU) (h073B := h073B) (hqcs := hosqc) (hiso := hcoi) (hle := hle) (h08GK := h08GK)
+    (hps := hps) (hft := hft) (hN := hN) (h62 := h62)
+    (proposition93KernelStatement_of h08FA h08F4 h0E55 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A
+      h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj
+      h0AFJ h515 h53)
+
+end Corollary94
+
 /-! ### Propositions 9.3 and 9.6 from Lemma 9.2 -/
 
 section Cube
@@ -162,10 +205,10 @@ quasi-affine, `K ∈ D^b_coh(Y)` `f`-perfect (relatively perfect over `Y₂`) an
 
 on `D_qc`.  GL26 derives the quasi-perfectness of `L(t')^*K` from `K` pseudo-coherent and
 relatively perfect over `Y₂` (Theorem 6.16 and Proposition 6.2); here it is a hypothesis. -/
-def prop_9_3_of_lemma_9_2 (h92 : Lemma92Statement hZ h08F4 h08FA h0E55)
-    (hYN : IsNoetherian B S hS hZ Y.obj.1) (hXN : IsNoetherian B S hS hZ X.obj.1)
-    (hX'N : IsNoetherian B S hS hZ X'.obj.1) (hY'N : IsNoetherian B S hS hZ Y'.obj.1)
-    (hfp : IsProper B S hS f.hom.hom) (hfl : IsFlat B S hS f.hom.hom)
+def prop_9_3_of_lemma_9_2 (h92 : Lemma92Statement h08F4 h08FA h0E55)
+    (hXN : IsNoetherianSpace hZ X.obj) (hYN : IsNoetherianSpace hZ Y.obj)
+    (hX'N : IsNoetherianSpace hZ X'.obj) (hY'N : IsNoetherianSpace hZ Y'.obj)
+    (hfp : IsProperHom f.hom) (hfl : IsFlatHom f.hom)
     (hg : Statements.IsQuasiAffineHom g.hom) (hK : DbCoh Y.obj K.obj)
     (hKrp : IsRelativelyPerfect f.hom K.obj)
     (hK' : IsQuasiPerfect f'.hom ((pullQc h08F4 g'.hom).obj K).obj) :
@@ -177,7 +220,7 @@ def prop_9_3_of_lemma_9_2 (h92 : Lemma92Statement hZ h08F4 h08FA h0E55)
         pushQc h08FA q.hom (Mates.isQcqsHom q).qc (Mates.isQcqsHom q).qs :=
   let adjX' := coheratorAdj h0CR4 hZ X'.obj X'.property.1 X'.property.2
   prop_9_3_of hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 sq hθ adjY adjY' q K
-    (h92 sq hYN hXN hX'N hY'N hfp hfl hg hθ adjY adjY' K hK hKrp)
+    (h92 hZ sq hXN hYN hX'N hY'N hfp hfl hg hθ adjY adjY' K hK hKrp)
     (fun A => by
       haveI := QuasiPerfectRest.proposition_5_12 (hassoc := hassoc) (hbraid := hbraid)
         (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55) (h08IN := h08IN)
@@ -199,10 +242,10 @@ spaces be Noetherian, `f` proper and flat, `g` quasi-affine, `K ∈ D^b_coh(Y)` 
 conditions from `K` pseudo-coherent and relatively perfect over `Y₁` (Stacks 08H4,
 `Dbcoh.isRelPerfOverFst_baseChangeKernel`, Lemma 5.7); here they are hypotheses, as in
 `prop_9_6_of_lemma_9_2`. -/
-def prop_9_6_of_lemma92Statement (h92 : Lemma92Statement hZ h08F4 h08FA h0E55)
-    (hYN : IsNoetherian B S hS hZ Y.obj.1) (hXN : IsNoetherian B S hS hZ X.obj.1)
-    (hX'N : IsNoetherian B S hS hZ X'.obj.1) (hY'N : IsNoetherian B S hS hZ Y'.obj.1)
-    (hfp : IsProper B S hS f.hom.hom) (hfl : IsFlat B S hS f.hom.hom)
+def prop_9_6_of_lemma92Statement (h92 : Lemma92Statement h08F4 h08FA h0E55)
+    (hXN : IsNoetherianSpace hZ X.obj) (hYN : IsNoetherianSpace hZ Y.obj)
+    (hX'N : IsNoetherianSpace hZ X'.obj) (hY'N : IsNoetherianSpace hZ Y'.obj)
+    (hfp : IsProperHom f.hom) (hfl : IsFlatHom f.hom)
     (hg : Statements.IsQuasiAffineHom g.hom) (hK : DbCoh Y.obj K.obj)
     (hKrp : IsRelativelyPerfect f.hom K.obj)
     (hK' : IsQuasiPerfect f'.hom ((pullQc h08F4 g'.hom).obj K).obj)
@@ -218,7 +261,7 @@ def prop_9_6_of_lemma92Statement (h92 : Lemma92Statement hZ h08F4 h08FA h0E55)
     (h08FAb := h08FAb) (htr := htr) (hPq := hPq) (h09JB := h09JB) (hGEt := hGEt) (hpt := hpt)
     (hT := hT) (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
     (h0AED := h0AED) (h0GFD := h0GFD) sq hθ adjY adjY' q K
-    (h92 sq hYN hXN hX'N hY'N hfp hfl hg hθ adjY adjY' K hK hKrp) hK' hKpc'
+    (h92 hZ sq hXN hYN hX'N hY'N hfp hfl hg hθ adjY adjY' K hK hKrp) hK' hKpc'
 
 end Cube
 

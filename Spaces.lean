@@ -44,6 +44,8 @@ import Spaces.Dbcoh.TrivialFibre
 import Spaces.DescentAscent.Ascent
 import Spaces.DescentAscent.Generation
 import Spaces.DescentAscent.Lemma109
+import Spaces.DescentAscent.Proposition1011
+import Spaces.DescentAscent.Theorem1013
 import Spaces.DescentAscent.Proposition1012
 import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
