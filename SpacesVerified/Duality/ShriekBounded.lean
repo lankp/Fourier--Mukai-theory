@@ -34,7 +34,8 @@ theorem dplusQc_upperShriek {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Co
     (hXN : IsNoetherian B S hS hZ X.1) (E : (Spaces.Dqc X).FullSubcategory)
     (hE : DplusQc X E.obj) : DplusQc Y ((upperShriek c hXN.1 hXN.2.1).obj E).obj := by
   have hN := isNoetherian_of_isProper' hZ c.p hXN c.isProper_p
-  have hb : DerivedCategoryB.IsBoundedBelow ((upperTimes c.p (pQcqs hZ c hXN.1 hXN.2.1)).obj E).obj :=
+  have hb : DerivedCategoryB.IsBoundedBelow
+      ((upperTimes c.p (pQcqs hZ c hXN.1 hXN.2.1)).obj E).obj :=
     (quasicoherentDerivedRightAdjoint_boundedBelow hZ c.p hN.1 hN.2.1 hXN.2.1 hXN.1).1 E hE.1
   exact ⟨isBoundedBelow_smallEtaleDerivedModulePullback_of_isEtale c.j
     (isEtale_of_isOpenImmersion B S hS c.isOpenImmersion_j) _ hb,
