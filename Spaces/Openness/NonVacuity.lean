@@ -3,6 +3,7 @@ import Spaces.Openness.Lemma122
 import Spaces.Openness.Corollary124
 import Spaces.Openness.Corollary125
 import Spaces.Openness.Theorem129
+import Spaces.Openness.ConeSupport
 import Spaces.Dbcoh.NonVacuity
 
 /-!
@@ -31,6 +32,13 @@ satisfiable.
   (`Statements.isEquivalenceOn_id`); the premises `Statements.lemma_12_2Statement`,
   `Statements.theorem_12_3Statement`, `Statements.corollary_12_4Statement` are GL26 Lemma 12.2,
   Theorem 12.3, Corollary 12.4.
+* **Theorem 12.3, the supports** (`loci_eq_compl_of_cones`, `isZero_pull_fst_iff`,
+  `isClosed_supp_of_dbCoh`): zero objects lie in `D^b_coh(Y_i)` (`DbCoh_of_isZero`) and are
+  pseudo-coherent objects of `D_qc`; `FullyFaithfulOn`, `IsEquivalenceOn` are satisfiable
+  (`Statements.isEquivalenceOn_id`).  The two hypotheses of `loci_eq_compl_of_cones` on the fibre
+  transforms are what the first half of GL26's proof of Theorem 12.3 establishes for the cones of
+  the unit and the counit; no instance of them is constructed here.  The premise
+  `Points.lemma_2_9Statement` is GL26 Lemma 2.9.
 * **Proposition 10.11 (1)** (`DescentAscent.Proposition1011OneStatement`, a premise): an identity
   morphism is quasi-affine, flat and surjective (`nonVacuity_proposition_10_11_one`), so its
   hypotheses on `t` are satisfiable; the hypotheses on `K` are those of Lemma 12.2.

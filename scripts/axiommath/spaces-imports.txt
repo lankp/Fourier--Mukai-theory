@@ -190,3 +190,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
 # (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
 # MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
+# wave14/gl26-section12 (Spaces/Openness/ConeSupport.lean, GL26 Theorem 12.3): the support of a
+# finite type module on an algebraic space is closed (`isClosed_supportOfSheaf_of_isFiniteTypeOnSite`,
+# Stacks 07TZ).  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType
