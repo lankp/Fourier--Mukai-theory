@@ -53,6 +53,14 @@ import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity
 import Spaces.Duality.ProperShriek
+import Spaces.Elliptic.DiagonalIdeal
+import Spaces.Elliptic.Fibration
+import Spaces.Elliptic.Inputs
+import Spaces.Elliptic.Lemma111
+import Spaces.Elliptic.NonVacuity
+import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.Statement
+import Spaces.Elliptic.StructureCone
 import Spaces.Functors
 import Spaces.IntegralTransform
 import Spaces.InternalHom.Basic
