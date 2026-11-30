@@ -13,6 +13,7 @@ import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.Theorem15
+import Spaces.Locus.NonVacuity
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
@@ -821,6 +822,39 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.theorem_1_5_fst
 #print axioms RelativeFM.Spaces.Dbcoh.theorem_1_5_snd
 #print axioms RelativeFM.Spaces.Dbcoh.theorem_1_5
+-- GL26 Proposition 12.8 (`Spaces/Locus/`), with its helpers in §5 and §6
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isQuasiPerfect_of_compactGenerator
+#print axioms RelativeFM.Spaces.Dbcoh.dbCoh_push_tensorObj
+#print axioms RelativeFM.Spaces.Locus.openSubspace
+#print axioms RelativeFM.Spaces.Locus.openSubspaceι
+#print axioms RelativeFM.Spaces.Locus.isOpenImmersion_openSubspaceι
+#print axioms RelativeFM.Spaces.Locus.isFlatHom_openSubspaceι
+#print axioms RelativeFM.Spaces.Locus.range_ptsMap_openSubspaceι
+#print axioms RelativeFM.Spaces.Locus.range_le_openSubspaceOfPoints
+#print axioms RelativeFM.Spaces.Locus.openSubspaceLift
+#print axioms RelativeFM.Spaces.Locus.openSubspaceLift_ι
+#print axioms RelativeFM.Spaces.Locus.isQuasiCompactSpace_openSubspace
+#print axioms RelativeFM.Spaces.Locus.isAbsolutelyQuasiSeparated_openSubspace
+#print axioms RelativeFM.Spaces.Locus.isCompactGeneratorQc_pull
+#print axioms RelativeFM.Spaces.Locus.relPerfLocusFst
+#print axioms RelativeFM.Spaces.Locus.relPerfLocusSnd
+#print axioms RelativeFM.Spaces.Locus.Lemma67Statement
+#print axioms RelativeFM.Spaces.Locus.perfectFibreLocus
+#print axioms RelativeFM.Spaces.Locus.ptsMap_ptsMap_fst
+#print axioms RelativeFM.Spaces.Locus.mem_perfectFibreLocus_of_isRelativelyPerfect
+#print axioms RelativeFM.Spaces.Locus.isRelativelyPerfect_of_forall_mem_perfectFibreLocus
+#print axioms RelativeFM.Spaces.Locus.isRelativelyPerfect_baseChange_iff
+#print axioms RelativeFM.Spaces.Locus.isRelPerfOverFst_baseChangeKernel_iff
+#print axioms RelativeFM.Spaces.Locus.isRelPerfOverSnd_baseChangeKernel_iff
+#print axioms RelativeFM.Spaces.Locus.locus_eq_compl
+#print axioms RelativeFM.Spaces.Locus.isOpen_relPerfLocusFst
+#print axioms RelativeFM.Spaces.Locus.isOpen_relPerfLocusSnd
+#print axioms RelativeFM.Spaces.Locus.relPerfLocusFst_eq_forall
+#print axioms RelativeFM.Spaces.Locus.relPerfLocusSnd_eq_forall
+#print axioms RelativeFM.Spaces.Locus.proposition_12_8
+#print axioms RelativeFM.Spaces.Locus.nonVacuity_proposition_12_8
+#print axioms RelativeFM.Spaces.Locus.perfectFibreLocus_of_isZero
+#print axioms RelativeFM.Spaces.Locus.nonVacuity_openSubspace
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core
