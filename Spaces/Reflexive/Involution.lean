@@ -17,7 +17,7 @@ an `f`-perfect pseudo-coherent complex on `Y`, there is a canonical isomorphism
 ## What is proved
 
 `lemma_8_5`: the lemma, **given** the statement of **Lemma 5.15**
-(`lem:upper_shriek_coherent_cohomology`, `lemma_5_15Statement`: `f^!` preserves `D^+_coh` for `f`
+(`lem:upper_shriek_coherent_cohomology`, `Lemma515Statement`: `f^!` preserves `D^+_coh` for `f`
 separated of finite presentation between Noetherian spaces; in progress, wave 14), and of two
 results of the tree proved in `SpacesVerified` but not in `Spaces`, stated with the binders of
 their unconditional versions, which therefore discharge them verbatim:
@@ -90,7 +90,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 morphism of finite presentation `f : Y ⟶ X` of Noetherian algebraic spaces,
 `f^!(D^+_coh(X)) ⊆ D^+_coh(Y)`, for `f^! = Lj^* ∘ p^×` defined by any Nagata compactification
 `c : f = p ∘ j`.  In progress (wave 14, `wave14/gl26-lemma515`); a premise of `lemma_8_5`. -/
-def lemma_5_15Statement : Prop :=
+def Lemma515Statement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (c : Compactification f) (E : (Dqc X).FullSubcategory), DplusCoh X E.obj →
       DplusCoh Y ((upperShriek h08FA h08F4 h0E55 hqcs c hf.noetherian_target.1
@@ -184,7 +184,7 @@ is an `f`-perfect pseudo-coherent complex on `Y`, then the canonical morphism
 Premises: Lemma 5.15 (in progress), Lemma 5.7 and Lemma 5.3 (3) (proved in `SpacesVerified`);
 see the module docstring. -/
 theorem lemma_8_5 (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS))
-    (h515 : lemma_5_15Statement hZ h08FA h08F4 h0E55 hqcs)
+    (h515 : Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
     (h53 : lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : IsProperHom f) (c : Compactification f) {E : D B S hS Y}
