@@ -133,4 +133,16 @@ theorem lemma_3_2_of_factorization (h08FA : Tag08FAInput B S hS)
   have h₂ : IsZero ((push j).obj E) := haff p hp _ hqc h₁
   exact isZero_of_fullyFaithful (LP26.pushFullyFaithful hcounit j hj) h₂
 
+/-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`), the statement: for a quasi-affine morphism
+`f : Y ⟶ X` with `Y` quasi-compact and quasi-separated and `X` quasi-separated, `Rf_*` is
+conservative on `D_qc(Y)`: `Rf_*E ≅ 0` implies `E ≅ 0`.  Stated as
+`SpacesVerified.lemma_3_2_unconditional` proves it (Stacks 081X and 086S are available there; see
+"What is missing"); GL26 assumes `X` quasi-compact as well, which is not needed.  A premise of
+GL26 Proposition 10.12 in `Spaces` (`DescentAscent.proposition_10_12_fullyFaithful`). -/
+def Lemma32Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
+    Statements.IsQuasiAffineHom f → IsQuasiCompactSpace B S hS Y.1 →
+    IsAbsolutelyQuasiSeparated B S hS hZ Y.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →
+    ∀ E : D B S hS Y, Dqc Y E → IsZero ((push f).obj E) → IsZero E
+
 end RelativeFM.Spaces.Conservative
