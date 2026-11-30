@@ -25,7 +25,13 @@
 **Maintainer's answers** (28 November 2026): GL26 Theorem 1.7 has only one known proof (the
 manuscript's); independence of the Nagata compactification follows Neeman's argument (Neeman
 2023, Construction 9.4 and its proof); derivations can be asked of the maintainer: a worker that
-needs one reports the question, and the orchestrator passes it on.
+needs one reports the question, and the orchestrator passes it on.  `f^!` is needed on all of `D_qc` (29 November 2026): follow only what is
+needed from Neeman, *An improvement on the base-change theorem and the functor f^!*
+(arXiv:1406.7599), on the small étale site of algebraic spaces (the same proofs work; nothing about
+the lisse-étale site).  Lemmas 7.19 and 7.20 require the square fibered (29 November 2026).  Lemma 3.9 follows GL26's own argument (the 068W/08HG step and the
+localization at `𝒪_{U,u}`), not a variant (29 November 2026).  Lank 2026c Prop 1.4: "`F` a retract of `Ls^*Rs_*F`" and "`Ls^*Rs_*F ≅ F ⊕ G`"
+are the same statement (29 November 2026).  Nothing from Neeman's paper is assumed: only what GL26 needs is formalized, for
+algebraic spaces only, and proved here; docstrings may say the argument follows Neeman.
 
 **Pre-approved session tools** (maintainer, 28 November 2026): `.claude/settings.json` allows
 `send_message`, `archive_session`, `update_trigger` and `create_session` of the
@@ -199,3 +205,6 @@ time of writing (27 November 2026, 04:30 UTC): waves 1–7 are merged and archiv
 `SpacesVerified` build and the discharge of every tagged input of waves 7–8); its local
 tasks `lp26-section5` and `lp26-lemma-5-9` are merged; `lp26-recollement` and
 `lp26-corollary-1-2` follow.  The container restarts often: CLAUDE.md, "Robust long work".
+
+**Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
+maintainer will split LP26 and GL26 into separate repositories once both are finished.

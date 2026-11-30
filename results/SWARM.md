@@ -109,14 +109,19 @@ Briefs in `results/swarm/wave13/` (preamble `00-preamble.md`):
 | `wave13/gl26-dbcoh-preservation` (`session_0111iGd5xi542ZWPBUkqyNzB`, Fable; merged 29 Nov, archived: 6.8, 6.10, 6.12, 6.13 from inputs, 6.8 ⇐ from Thm 1.3) | Proposition 6.8 (`prop:preservation_of_dbcoh`), Lemmas 6.10, 6.12; if time, 6.13–6.16, Corollary 6.18 | `Spaces/Dbcoh/` |
 | `wave13/gl26-appendix-a` (`session_0111iGd7cYvTtXgqYgLbqgiT`, Opus, added 21:47; merged 29 Nov, archived: A.1 proved; A.2, A.3, A.8 (via A.9) from inputs; A.7 for factorizations) | Lemmas A.1, A.2, A.3, A.7, A.8 | `Spaces/AppendixA/` |
 | `wave13/gl26-prelim-points` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, added 21:47); merged 29 Nov: 2.8, 2.19 as stated, 2.9 independence; then reused for wave 14 clean-up | Lemmas 2.8, 2.9, 2.19 | `Spaces/Points/` |
-| `wave13/gl26-mates-geometry` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, added 21:47) | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
+| `wave13/gl26-mates-geometry` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, added 21:47); merged 29 Nov: 7.7, 7.8 (strict 2-category), 7.19, 7.21, 7.20 but (1)⇒(3), 2.13 in part; reused for `wave14/gl26-mates-spaces` | Definition 7.7, Lemmas 7.8, 2.13, 7.19–7.21; if time, Lemma 10.1's hypothesis | `Spaces/Mates/`, a new `MatesDouble` module in `FourierMukai/Prelim/` |
 
 ## Wave 14 (from 29 Nov, one task per free slot; briefs in `results/swarm/wave14/`)
 
 | task | results | files |
 |---|---|---|
-| `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
+| `wave14/gl26-section5-rest` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: clean-up, 5.6, 5.13, 5.14; continues as `wave14/gl26-section5-ballard`: 5.10, 5.11 merged 29 Nov, with Neeman 1996 Thm 5.1 from Mathlib; then `wave14/gl26-points-nakayama`) | clean-up of the duplicated §6 inputs and Lemma 6.1 renderings; Lemmas 5.10, 5.11, 5.13–5.15, Props 5.6, 5.12, 5.16, Thm 5.18 | `Spaces/QuasiPerfectRest/`, `Spaces/Properness/`, `Spaces/Dbcoh/` |
 | `wave14/gl26-shriek-locality` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | open locality of `p^×` for proper `p`; independence of the compactification; Lemmas 2.21, 2.23, 2.24 in full | `SpacesVerified/Duality/` |
+| `wave14/gl26-mates-spaces` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 29 Nov: Lemma 10.2 on D_qc, Lemma 2.13 Δ and monoidal parts) | Lemma 10.2 over spaces; Lemma 2.13 (Δ and monoidal parts) | `Spaces/Mates/`, `Spaces/BaseChange/` |
+| `wave14/gl26-points-nakayama` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: derived Nakayama for f.g. cohomology; bridge briefs for 2.9, 3.9 to the verifier) | Lemma 2.9 (support equality; derived Nakayama for coherent cohomology), Lemma 3.9 and Prop 3.12's closed-point variants | `Spaces/Points/`, `Spaces/Perfectness/` |
+| `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: Tor from charts, both pastings of θ, the cube step; targets for Prop 1.4 and the affine step) | Lemma 7.20 (1)⇒(3) | `Spaces/Mates/` |
+| `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Prop 5.12; Prop 5.16 as far as possible without 5.15 | `Spaces/QuasiPerfectRest/` |
+| `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 

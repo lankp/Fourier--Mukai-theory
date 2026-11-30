@@ -7,6 +7,7 @@ import Spaces.Statements
 import Spaces.Supported.CompactGeneration
 import Spaces.Supported.Preferred
 import Spaces.BaseChange.Cube
+import Spaces.BaseChange.Lemma102
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
@@ -20,6 +21,13 @@ import Spaces.RelPerfect.NonVacuity
 import Spaces.Kernels.NonVacuity
 import Spaces.Perfectness.NonVacuity
 import Spaces.Properness.NonVacuity
+import Spaces.Mates.Delta
+import Spaces.Mates.DeltaQc
+import Spaces.Mates.MonoidalPull
+import Spaces.Mates.NonVacuity
+import Spaces.Mates.TorCharts
+import Spaces.Mates.ThetaPasting
+import Spaces.Mates.TorConverse
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -28,7 +36,9 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
+import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -433,6 +443,16 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Points.lemma_2_8_nonVacuity
 #print axioms RelativeFM.Spaces.Points.lemma_2_19_nonVacuity
 #print axioms RelativeFM.Spaces.Points.lemma_2_9_nonVacuity
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_homology_extendScalars_iff
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_iff_forall_isZero_homology
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.fgHomology_obj₃
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_of_isZero_tensor_iteratedSmulCone
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.devissage_pow
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.devissage_bounded
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.iteratedSmulCone_bounds
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_of_isZero_extendScalars_residueField
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.isZero_extendScalars_residueField_iff
+#print axioms RelativeFM.Spaces.Points.DerivedNakayama.not_isZero_extendScalars_single_self
 -- GL26 §2.4, duality for spaces (wave 10, `Spaces/Duality/`)
 #print axioms RelativeFM.Spaces.Duality.Tag0E55Input
 #print axioms RelativeFM.Spaces.Duality.Tag04NXInput
@@ -695,11 +715,7 @@ open RelativeFM.Spaces
 -- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
 #print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
 #print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
-#print axioms RelativeFM.Spaces.Dbcoh.Tag08GKInput
-#print axioms RelativeFM.Spaces.Dbcoh.ProperSupportOfIsProperInput
-#print axioms RelativeFM.Spaces.Dbcoh.CoherentFiniteTypeInput
 #print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
-#print axioms RelativeFM.Spaces.Dbcoh.PerfectTensorPseudoCoherentInput
 #print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_fst
 #print axioms RelativeFM.Spaces.Dbcoh.cubeMap_snd
@@ -723,6 +739,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isZero_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_13
 #print axioms RelativeFM.Spaces.Dbcoh.Lemma61Statement
+#print axioms RelativeFM.Spaces.Dbcoh.forall_shift_hom_eq_zero_iff
+#print axioms RelativeFM.Spaces.Dbcoh.lemma61Statement_of_lemma_6_1
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomUnitIsoDual
 #print axioms RelativeFM.Spaces.Dbcoh.dualPullIso
 #print axioms RelativeFM.Spaces.Dbcoh.sheafHomPullIso
@@ -754,3 +772,152 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
+-- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_uniform
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorKernel
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorKernelZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_13_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isStableUnderRetracts_pushTensorPerfZ
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_mp
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_6_nonVacuity
+-- GL26 Lemma 2.13 and Lemmas 7.19, 7.20, 7.21 over algebraic spaces (wave 13, `Spaces/Mates/`)
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_vert_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_21_beta
+#print axioms RelativeFM.BaseChangeMates.lemma_7_21_beta_const
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.restrict
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_app_hom
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.isIso_theta_iff
+#print axioms RelativeFM.Spaces.Mates.Tag08IRInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentOfFlatInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentSymmInput
+#print axioms RelativeFM.Spaces.Mates.TorIndependentCompRightInput
+#print axioms RelativeFM.Spaces.Mates.isQcqsHom
+#print axioms RelativeFM.Spaces.Mates.dqc
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_pullComp_app
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_conj_comp
+#print axioms RelativeFM.Spaces.Mates.upperTimesAdj
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_app_of_torIndep
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_app_of_isFlat
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_of_forall_app
+#print axioms RelativeFM.Spaces.Mates.lemma_7_19
+#print axioms RelativeFM.Spaces.Mates.isIso_theta_of_isFlat
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_one_iff_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_one
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_one
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_two
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21
+#print axioms RelativeFM.Spaces.Mates.nonempty_sp
+#print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
+#print axioms RelativeFM.Spaces.Mates.lemma_7_20_id
+#print axioms RelativeFM.Spaces.Mates.lemma_7_21_id
+-- GL26 Lemma 7.20 (1) ⟹ (3), pieces (wave14/gl26-lemma720-converse, `Spaces/Mates/`)
+#print axioms RelativeFM.Spaces.Mates.torIndependent_of_affine
+#print axioms RelativeFM.Spaces.Mates.algebra_torIndependent_of_flat
+#print axioms RelativeFM.Spaces.Mates.torIndep_of_affine_chart_diagram
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_vert_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_vert_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_vert_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_app_congr
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_left_app_of_two_decompositions
+#print axioms RelativeFM.BaseChangeMates.PullPushData.rho_horiz_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.theta_horiz_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_horiz_comp
+#print axioms RelativeFM.Spaces.Mates.EssentialDensityStatement
+#print axioms RelativeFM.Spaces.Mates.AffineLipmanStatement
+-- GL26 Lemma 5.10 and Stacks 08J9 (wave 14, `Spaces/QuasiPerfectRest/Ballard.lean`)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.sheafHomTensorIsoApp
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.exists_isGE_of_perf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_10
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_10_nonVacuity
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorQcHomAdj
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isCompactAb_iff_perf
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
+-- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
+-- `Spaces/BaseChange/Lemma102.lean`)
+#print axioms RelativeFM.Spaces.Mates.resAdj
+#print axioms RelativeFM.Spaces.Mates.isIso_resTwoCell_iff
+#print axioms RelativeFM.Spaces.Mates.mateEquiv_resTwoCell
+#print axioms RelativeFM.Spaces.Mates.mateEquiv_resTwoCell_top
+#print axioms RelativeFM.Spaces.BaseChange.PhiQc
+#print axioms RelativeFM.Spaces.BaseChange.PhiTQc
+#print axioms RelativeFM.Spaces.BaseChange.alphaQc
+#print axioms RelativeFM.Spaces.BaseChange.betaQc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc
+#print axioms RelativeFM.Spaces.BaseChange.isIso_alphaQc
+#print axioms RelativeFM.Spaces.BaseChange.isIso_betaQc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_iso_qc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_counitSquare_qc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_unitSquare_qc
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc_of_isFlat
+#print axioms RelativeFM.Spaces.BaseChange.pushQcqs_constFMCube
+#print axioms RelativeFM.Spaces.BaseChange.lemma_10_2_qc_id
+-- GL26 Lemma 2.13, `Δ`: `d_{f,g}`, `c_{f,g}` commute with the shifts (wave 14,
+-- `Spaces/Mates/ShiftLemmas.lean`, `Spaces/Mates/Delta.lean`)
+#print axioms RelativeFM.Spaces.Mates.commShift_of_whiskerLeft_essSurj
+#print axioms RelativeFM.Spaces.Mates.commShift_of_isLeftDerivedFunctor
+#print axioms RelativeFM.Spaces.Mates.commShift_compCounit_aux
+#print axioms RelativeFM.Spaces.Mates.commShift_conjugateEquiv
+#print axioms RelativeFM.Spaces.Mates.commShift_mapHomotopyCategory
+#print axioms RelativeFM.Spaces.Mates.commShift_mapHomotopyCategoryId
+#print axioms RelativeFM.Spaces.Mates.commShift_mapHomotopyCategoryCompIso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_compComparison
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_compTwoIso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_compIso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_canon_iso
+#print axioms RelativeFM.Spaces.Mates.Delta.commShift_canon_idIso
+#print axioms RelativeFM.Spaces.Mates.delta_pullComp
+#print axioms RelativeFM.Spaces.Mates.delta_pullId
+#print axioms RelativeFM.Spaces.Mates.delta_pushComp
+#print axioms RelativeFM.Spaces.Mates.delta_pushId
+-- GL26 Lemma 2.13, `Δ`, on `D_qc` (wave 14, `Spaces/Mates/ShiftRestrict.lean`,
+-- `Spaces/Mates/DeltaQc.lean`)
+#print axioms RelativeFM.Spaces.Mates.commShift_res_to_comp
+#print axioms RelativeFM.Spaces.Mates.commShift_res_to_id
+#print axioms RelativeFM.Spaces.Mates.commShift_res_unit
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pullComp
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pullId
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.adj
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pushComp
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pushId
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.pull_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.DeltaRes.push_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pull
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_push
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_adj
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pullComp
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pullId
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pushComp
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_pushId
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_delta_fields
+-- GL26 Lemma 2.13, monoidal: `D(𝒪_X)`, `D_qc(X)` symmetric monoidal, `Lf^*` monoidal (wave 14,
+-- `Spaces/Mates/Monoidal.lean`, `MonoidalRestrict.lean`, `MonoidalPull.lean`)
+#print axioms RelativeFM.Spaces.Mates.PullTensorAssocInput
+#print axioms RelativeFM.Spaces.Mates.monoidalD
+#print axioms RelativeFM.Spaces.Mates.curriedTensor_monoidalD
+#print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalD
+#print axioms RelativeFM.Spaces.Mates.symmetricD
+#print axioms RelativeFM.Spaces.Mates.Dqc_isMonoidal
+#print axioms RelativeFM.Spaces.Mates.monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.symmetricDqc
+#print axioms RelativeFM.Spaces.Mates.tensorObj_monoidalDqc_eq_tensorQc
+#print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
+#print axioms RelativeFM.Spaces.Mates.liftMonoidal
+#print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom
+#print axioms RelativeFM.Spaces.Mates.pullOplaxMonoidal
+#print axioms RelativeFM.Spaces.Mates.pullMonoidal
+#print axioms RelativeFM.Spaces.Mates.pullMonoidal_δ
+#print axioms RelativeFM.Spaces.Mates.pullQcMonoidal
+#print axioms RelativeFM.Spaces.Mates.pullQcMonoidal_δ_hom

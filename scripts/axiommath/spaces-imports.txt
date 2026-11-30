@@ -135,3 +135,34 @@ StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineRepresentable
 StacksFrontier.AlgebraicGeometry.Morphisms.Affine.QuasiAffineStability
 StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
 StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation
+# GL26 Lemma 5.14 (wave14/gl26-section5-rest): an open immersion is étale, an étale morphism is
+# flat (`isEtale_of_isOpenImmersion`, `isFlat_of_isEtale`).  Already in the closure of the list
+# above (adds 0 modules).
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartBaseChange
+StacksFrontier.AlgebraicGeometry.Spaces.SmoothAtlas
+# GL26 Proposition 5.6 (wave14/gl26-section5-rest): perfect objects of `D(𝒪_X)` are stable under
+# shifts and extensions (`isPerfect_shift_general`, `isPerfect_obj₂_of_distinguished_general`,
+# Stacks 08G9).  4 modules beyond the list above (total closure 4 778), free of
+# MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrianglesGeneral
+# GL26 §7.2, Lemmas 7.19–7.21 (wave13/gl26-mates-geometry): the definition of Tor independence of
+# algebraic spaces (Stacks 08IP, `Space.TorIndependent`), in which the tagged inputs 08IR, "flat ⟹
+# Tor independent" and the pasting of Tor independence are stated.  1 module beyond the list above
+# (total closure 4 755), free of MilnorPatching.Relative.
+# GL26 Lemma 2.9, algebraic part (wave14/gl26-points-nakayama): derived tensor products on a
+# K-flat model (Stacks 064K, 06Y4), Koszul objects (`iteratedSmulCone`), flat derived base change
+# and its cohomology (`flatDerivedHomologyIso`).  18 modules beyond the list above (total closure
+# 4 796), free of MilnorPatching.Relative.
+StacksFrontier.Homology.Tor.DerivedTensorComparisonLeft
+StacksFrontier.Algebra.Homology.PseudoCoherentLocalVanishing
+StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
+# GL26 Lemma 7.20 (1) ⟹ (3), Tor side (wave14/gl26-lemma720-converse): Stacks 0FXV
+# (`AlgebraicGeometry.torIndependent_tfae`) and 08IQ (4) ⟹ (1)
+# (`Space.torIndependent_of_torIndependent_scheme_diagram`).  74 modules beyond the list above
+# (total closure 4 870), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Perfect.TorIndependence
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
+# GL26 Lemma 2.13, monoidal (wave14/gl26-mates-spaces): an associative cotensorator with
+# `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
+# `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity

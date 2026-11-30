@@ -40,6 +40,15 @@ open RelativeFM
 #print axioms RelativeFM.lemma_2_4
 #print axioms RelativeFM.singlyCompactlyGenerated_iff
 #print axioms RelativeFM.lemma_2_5_of_tag09SN
+-- Neeman 1996, Theorem 5.1 (both directions), `Prelim/Neeman51.lean` (used by GL26 Lemma 5.11):
+#print axioms RelativeFM.ObjectProperty.isIso_of_postcomp_bijective_of_detectsZero
+#print axioms RelativeFM.sumUniverse_isCompactAb_shift
+#print axioms RelativeFM.Adjunction.bijective_postcomp_sigmaComparison
+#print axioms RelativeFM.Adjunction.preservesColimitsOfShape_of_detects
+#print axioms RelativeFM.Adjunction.left_adjoint_additive_of_pretriangulated
+#print axioms RelativeFM.Adjunction.preservesColimitsOfShape_of_isCompactAb
+#print axioms RelativeFM.Adjunction.preservesColimitsOfShape_iff
+#print axioms RelativeFM.Adjunction.preservesColimitsOfShape_iff_of_singlyCompactlyGenerated
 #print axioms RelativeFM.Trinatural.id
 #print axioms RelativeFM.Trinatural.comp
 #print axioms RelativeFM.isIso_app_of_retract
@@ -56,6 +65,14 @@ open RelativeFM
 #print axioms RelativeFM.Adjunction.existsUnique_twist_eq
 #print axioms RelativeFM.representablyFullyFaithful_iff
 #print axioms RelativeFM.lemmaDef_7_10
+-- GL26 Definition 7.7 and Lemma 7.8, the double categories of adjunctions and the mate
+-- isomorphism (`Prelim/MatesDouble.lean`):
+#print axioms RelativeFM.lAdj
+#print axioms RelativeFM.rAdj
+#print axioms RelativeFM.lemma_7_8
+#print axioms RelativeFM.lemma_7_8_hComp
+#print axioms RelativeFM.lemma_7_8_vComp
+#print axioms RelativeFM.lemma_7_8_cat
 -- GL26 §7.2, Lemmas 7.12, 7.13, 7.15, 7.17 (`Prelim/BaseChangeMates.lean`):
 #print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_12
 #print axioms RelativeFM.BaseChangeMates.PullPushData.lemma_7_13

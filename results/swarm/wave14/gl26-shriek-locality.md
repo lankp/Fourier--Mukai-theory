@@ -20,3 +20,9 @@ orchestrator forwards it and you switch.  Statements: `manuscripts/GL26/main.tex
 2.20–2.24).  Files: `SpacesVerified/Duality/` (new modules), `SpacesVerified.lean`,
 `StatementCheckVerified.lean`; you may re-record the `--verified` baseline for additions only.
 Seven verification steps.  Push `wave14/gl26-shriek-locality` after each verified piece.
+
+**Maintainer's answer (29 Nov):** `f^!` is needed on all of `D_qc`.  Follow only what is needed
+from Neeman, *An improvement on the base-change theorem and the functor f^!* (arXiv:1406.7599), on
+the small étale site of algebraic spaces; nothing about the lisse-étale site.  Nothing from Neeman's paper is assumed
+(no result of it as a hypothesis or input): formalize, for algebraic spaces only, what GL26 needs,
+and prove it here; docstrings may say the argument follows Neeman (with the result number).

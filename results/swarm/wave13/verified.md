@@ -46,3 +46,32 @@ by the route of your 22:42 message: go ahead).
 `wave11/gl26-shriek-calculus` (merged) added 13 pins to `StatementCheckVerified.lean` without
 re-recording `results/statement-baseline-verified.txt` (its drift was additions only).  Re-record
 it on your build (additions only) with your next push.
+
+### Item 5 (appended 29 Nov, after wave14/gl26-section5-rest part 1–2)
+
+`SpacesVerified` forms of `QuasiPerfectRest.lemma_5_13`, `lemma_5_14`, and `proposition_5_6` with
+`lemma_5_4_unconditional`; of `Dbcoh.proposition_6_8_mpr` with `lemma_5_4_unconditional` (its
+remaining premise is Theorem 1.3).  No new tagged input (wave 14 removed four duplicates from
+`Spaces/Dbcoh/Inputs.lean`: check `SpacesVerified/Dbcoh.lean` still builds after merging).
+
+### Item 6 (appended 29 Nov, after wave13/gl26-mates-geometry)
+
+Discharge `Spaces/Mates/Inputs.lean`: `Tag08IRInput` (`isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent`),
+`TorIndependentOfFlatInput` (`torIndependent_of_isFlat_left`), `TorIndependentSymmInput`
+(`TorIndependent.symm`), `TorIndependentCompRightInput` (`torIndependent_comp_right_of_isPullback`);
+`SpacesVerified` forms of `Mates.lemma_7_19`, `lemma_7_20_*`, `lemma_7_21*`.  If time: Lemma 7.20
+(1)⇒(3) (the converse of 08IR, via `TorIndependenceSchemeConverse`, outside the `Spaces` closure).
+
+### Item 7 (appended 29 Nov, after wave14/gl26-section5-ballard)
+
+`SpacesVerified` forms of `QuasiPerfectRest.lemma_5_10` and `lemma_5_11` (no new tagged input;
+existing inputs only, all already discharged).
+
+### Item 8 (appended 29 Nov, after wave14/gl26-mates-spaces and gl26-lemma720-converse)
+
+* Discharge `Spaces/Mates/Inputs.lean`'s new `PullTensorAssocInput`
+  (`AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity`; written with the body of
+  `smallEtaleDerivedTensorAssociator`, so an `exact`/defeq step may be needed), and give the
+  `SpacesVerified` forms of `lemma_10_2_qc` and its corollaries (`Spaces/BaseChange/Lemma102.lean`,
+  with Lemmas 6.11, 10.1 unconditional) and of `lemma_2_13_delta_*`.
+* `AffineLipmanStatement`: `results/swarm/wave14/gl26-lemma720-affine-lipman.md`.

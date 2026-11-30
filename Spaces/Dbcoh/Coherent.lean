@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Dbcoh.Inputs
+import Spaces.Properness.Lemma57
 import Spaces.Kernels.Basic
 import Spaces.LP26.Lemma59
 import Spaces.LP26.Recollement
@@ -49,8 +50,8 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
 `LP26.Tag08IKInput`, `LP26.Tag08HPInput`, `LP26.Tag08FU2Input`, `LP26.Tag073BInput`,
 `LP26.OpenSubspaceQuasiCompactInput`, `LP26.PerfectQcohInput`, `LP26.CoherentOfIsoInput`,
 `LP26.Tag0AFJInput`, `Tag08F5Input`, and the inputs of `Spaces/Dbcoh/Inputs.lean`
-(`TensorIsLEInput`, `PerfectTensorPseudoCoherentInput`, `Tag08GKInput`,
-`ProperSupportOfIsProperInput`, `CoherentFiniteTypeInput`, `ProperNoetherianInput`).  Stability of
+(`TensorIsLEInput`, `Properness.PerfectTensorPseudoCoherentInput`, `Properness.Tag08GKInput`,
+`Properness.ProperFiniteTypeSupportInput`, `Properness.CoherentFiniteTypeInput`, `ProperNoetherianInput`).  Stability of
 properness under base change (Stacks 04WP) and "universally closed ⇒ closed" are AxiomMath's
 `isProper_isStableUnderBaseChange` and `isClosedMap_pointsMap_of_pullback_fst_id`, in the import
 closure.
@@ -139,7 +140,7 @@ theorem isPseudoCoherent_tensorObj (h08F5 : Tag08F5Input B S hS)
     (hPq : LP26.PerfectQcohInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
     (h08FU : LP26.Tag08FU2Input B S hS) (h073B : LP26.Tag073BInput B S hS)
     (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
-    (hle : TensorIsLEInput B S hS) (hpt : PerfectTensorPseudoCoherentInput B S hS)
+    (hle : TensorIsLEInput B S hS) (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
     {F E : D B S hS X} (hFq : Dqc X F) (hF : IsPseudoCoherent X F) (hEq : Dqc X E)
     (hE : IsPseudoCoherent X E) : IsPseudoCoherent X (tensorObj F E) := by
   obtain ⟨⟨a, ha⟩, -⟩ := (h08IK X.1 X.2 hZ hX E hEq).1 hE
@@ -200,8 +201,12 @@ end Noetherian
 
 section Push
 
-variable (h08IK : LP26.Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
-  (hps : ProperSupportOfIsProperInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
+attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
+attribute [local instance] isGrothendieckAbelian_modules
+attribute [local instance 5000] modulePushforward_additive
+
+variable (h08IK : LP26.Tag08IKInput B S hS) (h08GK : Properness.Tag08GKInput B S hS)
+  (hps : Properness.ProperFiniteTypeSupportInput B S hS) (hft : Properness.CoherentFiniteTypeInput B S hS)
   (hN : ProperNoetherianInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
   {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
   (hf : IsProperHom f)
@@ -214,13 +219,16 @@ theorem dbCoh_push_of_isProper {E : D B S hS Y} (hE : DbCoh Y E) :
     DbCoh X ((push f).obj E) := by
   have hY : IsNoetherianSpace hZ Y := isNoetherianSpace_of_isProperHom hN hZ f hX hf
   have hc := (dbCoh_iff_of_isNoetherian h08IK hZ hY E).1 hE
-  refine (dbCoh_iff_of_isNoetherian h08IK hZ hX _).2
-    (h08GK hZ f hf.2.1.1 hX E hc fun i => ?_)
-  have : SheafOfModules.IsCoherentOnSite
-      ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) i).obj E) :=
-    (hc.2 i).toIsCoherentOnSite
-  have := hft Y ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) i).obj E)
-  exact hps Y.2 X.2 f.hom hf.2.1.1 hf _
+  have := isGrothendieckAbelian_modules B S hS Y.1 Y.2
+  have hR := h08GK hZ f hf.2.1.1 hX E hc fun i => by
+    have : SheafOfModules.IsCoherentOnSite
+        ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) i).obj E) :=
+      (hc.2 i).toIsCoherentOnSite
+    have := hft Y ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) i).obj E)
+    exact hps Y.2 X.2 f.hom hf.2.1.1 hf _
+  have hD := (dbCoh_iff_of_isNoetherian h08IK hZ hX _).2 hR
+  have e := ((smallEtaleDerivedModulePushforwardIso B S hS f).app E).symm
+  exact ⟨RelPerfect.dbqc_of_iso e hD.1, Properness.isPseudoCoherent_of_iso e hD.2⟩
 
 /-- **`D^b_{coh,Z}(X)`** (GL26 §2.2): the objects of `D^b_coh(X)` supported on `Z ⊆ |X|`. -/
 def DbCohSupported (X : AlgebraicSpaces B S hS) (Z : Set (Pts X)) :
