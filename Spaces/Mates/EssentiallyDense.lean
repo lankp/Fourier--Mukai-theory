@@ -25,9 +25,13 @@ some `E ∈ D_qc(X)`.  This proves `EssentialDensityStatement` of `Spaces/Mates/
 * `essentiallyDense₀_pull`: `Ls^* : D_qc(X) ⥤ D_qc(Y)` is essentially dense in the sense of
   GL26 §2.1 (`RelativeFM.EssentiallyDense₀`), the hypothesis of GL26 Lemma 2.3 (3).
 
-The form "`F` is a retract of `Ls^*Rs_*F`" is the one GL26 uses.  (Whether Lank 2026c states
-Proposition 1.4 in this form or as `Ls^*Rs_*F ≅ F ⊕ G` has been asked of the maintainer; in a
-triangulated category the two are equivalent.)
+* `SepEtale.exists_iso_biprod_pull_push`: the direct summand form, `Ls^* Rs_* F ≅ F ⊕ G'` with
+  `G' ∈ D_qc(Y)` (on `D(𝒪)`).
+
+The maintainer (the author of Lank 2026c) confirmed on 29 November 2026 that the retract form is
+the statement wanted, for `s` separated étale between quasi-compact quasi-separated spaces on
+`D_qc`; the two forms are equivalent since `D_qc` is idempotent complete.  The summand form is
+proved here directly (it is what the proof gives), without idempotent completeness.
 
 ## Proof
 
@@ -44,7 +48,9 @@ Let `W = Y ×_X Y` with projections `p₁, p₂` and diagonal `Δ`.
    `G ∈ D_qc(W)`.
 3. *Base change*: `Ls^* Rs_* F ≅ Rp₂_* Lp₁^* F` (flat base change, Stacks 08IR), and
    `Rp₂_* RΔ_* LΔ^* Lp₁^* F ≅ F` (`diagIso`: `Δ ≫ p₁ = 𝟙 = Δ ≫ p₂`).  With `G = Lp₁^*F`, the
-   section of step 2 exhibits `F` as a retract of `Ls^* Rs_* F` (`exists_retract_of_section`).
+   section of step 2 exhibits `F` as a retract of `Ls^* Rs_* F` (`exists_retract_of_section`),
+   and the decomposition `G ≅ RΔ_*LΔ^*G ⊕ Rj_*Lj^*G` gives the summand form
+   (`nonempty_iso_biprod_of_isIso`), with `G' = Rp₂_* Rj_* Lj^* Lp₁^* F`.
 
 No sheaf-level computation is used: AxiomMath's Stacks 0HAP (`counitSplitEpiOfSeparatedEtale`,
 the underived statement for modules) is not needed.
@@ -193,6 +199,40 @@ theorem exists_retract_pull_push (het : IsEtale B S hS s.hom)
       exact hy ⟨x, h⟩)
     ((pull (p₁ s)).obj F) hG
   exact exists_retract_of_section hθ (diagIso s F) τ _ hτ
+
+include h08IR hA hTF hTS hempty h08F4 h08FA h06UQ hex hsupp in
+/-- **Lank 2026c, Proposition 1.4**, direct summand form: for `s : Y ⟶ X` étale, separated,
+quasi-compact and quasi-separated and `F ∈ D_qc(Y)`, `Ls^* Rs_* F ≅ F ⊕ G'` for some
+`G' ∈ D_qc(Y)`. -/
+theorem exists_iso_biprod_pull_push (het : IsEtale B S hS s.hom)
+    (hsep : IsSeparated B S hS s.hom) (hqc : IsQuasiCompact B S hS s.hom)
+    (hqs : IsQuasiSeparated B S hS s.hom) (F : D B S hS Y) (hF : Dqc Y F) :
+    ∃ G' : D B S hS Y, Dqc Y G' ∧ Nonempty ((push s ⋙ pull s).obj F ≅ F ⊞ G') := by
+  obtain ⟨V, j, hjm, hjfl, hjqc, hjqs, hj⟩ := exists_complement s het hsep
+  have hsq := AlgebraicSpaces.isPullback_fiberProduct B S hS s s
+  have hθ := isIso_theta_app_of_isFlat h08IR hA hTF hTS hsq hqc hqs
+    (isFlat_of_isEtale B S hS het) F hF
+  have hG : Dqc (sq s) ((pull (p₁ s)).obj F) := h08F4 (p₁ s) F hF
+  have hiso := isIso_unitPair_of_clopen_pair h08IR hA hTF hTS (diag s) j hempty
+    h08F4 h08FA h06UQ hex hsupp (isFlat_diag s het) (isQuasiCompact_diag s hsep)
+    (isQuasiSeparated_diag s) hjfl hjqc hjqs
+    (fun x => by
+      by_cases hx : x ∈ Set.range (pointsMap B S hS Y.1 (diag s).hom)
+      · exact Or.inl hx
+      · exact Or.inr (hj ▸ hx))
+    (fun x y h => by
+      have hy : pointsMap B S hS V.1 j.hom y ∈
+          (Set.range (pointsMap B S hS Y.1 (diag s).hom))ᶜ := hj ▸ ⟨y, rfl⟩
+      exact hy ⟨x, h⟩)
+    ((pull (p₁ s)).obj F) hG
+  have := delta_push (p₂ s)
+  refine ⟨(push (p₂ s)).obj ((push j).obj ((pull j).obj ((pull (p₁ s)).obj F))),
+    h08FA (p₂ s) (Kernels.isQuasiCompact_of_isPullback' hsq hqc)
+      (Kernels.isQuasiSeparated_of_isPullback' hsq hqs) _
+      (h08FA j hjqc hjqs _ (h08F4 j _ hG)), ?_⟩
+  exact nonempty_iso_biprod_of_isIso hθ
+    (asIso (unitPair (pullPushAdj (diag s)) (pullPushAdj j) ((pull (p₁ s)).obj F)))
+    (diagIso s F)
 
 end SepEtale
 

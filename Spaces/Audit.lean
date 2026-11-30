@@ -942,9 +942,12 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.isIso_of_isIso_pull_pair
 #print axioms RelativeFM.Spaces.Mates.isIso_counit_app_of_mono
 #print axioms RelativeFM.Spaces.Mates.isZero_pull_push_of_disjoint
+#print axioms RelativeFM.Spaces.Mates.isIso_unitPair_of_clopen_pair
 #print axioms RelativeFM.Spaces.Mates.exists_section_unit_of_clopen_pair
+#print axioms RelativeFM.Spaces.Mates.nonempty_iso_biprod_of_isIso
 #print axioms RelativeFM.Spaces.Mates.SepEtale.exists_complement
 #print axioms RelativeFM.Spaces.Mates.SepEtale.exists_retract_pull_push
+#print axioms RelativeFM.Spaces.Mates.SepEtale.exists_iso_biprod_pull_push
 #print axioms RelativeFM.Spaces.Mates.essentialDensity
 #print axioms RelativeFM.Spaces.Mates.essentiallyDense₀_pull
 #print axioms RelativeFM.Spaces.Mates.isEtale_isSeparated_id
