@@ -40,7 +40,7 @@ is the paper's with the unused hypotheses of Setup 2.20 dropped.
 
 ## Input
 
-`TorIndependentOfIsFlatLeftInput` (a flat morphism is Tor independent of every morphism into its
+`Mates.TorIndependentOfFlatInput` (a flat morphism is Tor independent of every morphism into its
 target; AxiomMath's `torIndependent_of_isFlat_left`, where Stacks 08IP is applied to the flat
 étale local ring maps).  GL26 cites Stacks 08IQ and Görtz–Wedhorn to reduce to schemes; with
 AxiomMath's definition of Tor independence on étale local rings no reduction is needed.
@@ -138,8 +138,8 @@ this order:
 6. the face over `Y₂`: `t'`, `g₁'` over `f₁' = pullback.snd f₁ f₂` and `t₂`.
 
 GL26 states the lemma in Setup 2.20 (Noetherian spaces, `f_i` proper and flat); only flatness
-of `f₁`, `f₂` is used, as in the paper's proof.  Input: `TorIndependentOfIsFlatLeftInput`. -/
-theorem lemma_6_10 (htor : TorIndependentOfIsFlatLeftInput B S hS) (hf₁ : IsFlatHom f₁)
+of `f₁`, `f₂` is used, as in the paper's proof.  Input: `Mates.TorIndependentOfFlatInput`. -/
+theorem lemma_6_10 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (t : T ⟶ S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧
       IsTorIndependentSquare (pullback.fst (pullback.snd f₁ t) (pullback.snd f₂ t))

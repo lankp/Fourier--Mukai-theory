@@ -79,7 +79,7 @@ theorem dbCohSupported_of_isZero {X : AlgebraicSpaces B S hS} {E : D B S hS X} (
 
 /-- **Non-vacuity of Lemma 6.10**: the six faces of the cube of identities of any algebraic
 space are tor-independent squares (identities are flat). -/
-theorem nonVacuity_lemma_6_10 (htor : TorIndependentOfIsFlatLeftInput B S hS)
+theorem nonVacuity_lemma_6_10 (htor : Mates.TorIndependentOfFlatInput B S hS)
     (hfl : IsFlatIdInput B S hS) (X : AlgebraicSpaces B S hS) :
     IsTorIndependentSquare (pullback.fst (𝟙 X) (𝟙 X)) (pullback.snd (𝟙 X) (𝟙 X)) (𝟙 X) (𝟙 X) ∧
       IsTorIndependentSquare (cubeMap (𝟙 X) (𝟙 X) (𝟙 X))
