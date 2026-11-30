@@ -53,6 +53,8 @@ import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity
 import Spaces.Duality.ProperShriek
+import Spaces.Elliptic.Coherence
+import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs

@@ -44,6 +44,8 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
+import Spaces.Elliptic.Coherence
+import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -1375,3 +1377,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_obj₃_iso_single_kernel
+#print axioms RelativeFM.Spaces.Elliptic.isClosedImmersion_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.isProperHom_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_obj₃
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_shift
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagIdeal
