@@ -63,10 +63,9 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
   (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (h92 : BaseChangeAdjoints.Lemma92Statement h4 hFA h0E55)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
   (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IK : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
-  (h08FU : LP26.Tag08FU2Input B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
+  (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
@@ -80,8 +79,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
-  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312
-  h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl in
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl in
 /-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2), fully faithful case**: in Setup 2.20,
 for `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i`, `Φ_K` is
 fully faithful on `D^b_coh` iff `Φ_{L(t')^*K}` is, for every quasi-affine `t : T ⟶ S'` from a
@@ -94,19 +93,19 @@ theorem theorem_10_13_one_iff_two_fullyFaithful (hS' : IsNoetherianSpace hZ S')
       ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T →
         IsQuasiAffineHom t → FullyFaithfulOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) :=
   ⟨fun h _ t hT ht => proposition_10_12_fullyFaithful h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55
-      h0CR4 h08G8 h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK
+      h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK
       hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 hZ f₁
       f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ ht hKq hKpc h1 h2 h,
     fun h => proposition_10_11_one_fullyFaithful h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55
       h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex
-      hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps
+      hsupp hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps
       hft hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ (𝟙 S') hS' hS' hf₁ hfl₁ hf₂ hfl₂
       (isQuasiAffineHom_id S') (isFlatHom_id B S hS hfl S') (Conservative.isSurjective_id S') hKq
       hKpc h1 h2 (h S' (𝟙 S') hS' (isQuasiAffineHom_id S'))⟩
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
-  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312
-  h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl in
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl in
 /-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, for "fully faithful"
 (`equiv = false`) and "an equivalence" (`equiv = true`), **conditional on Corollary 9.4**
 (`h94`, used only for equivalences): the first two entries of the list of
@@ -120,12 +119,12 @@ theorem theorem_10_13_one_iff_two_of_corollary_9_4
       ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T →
         IsQuasiAffineHom t → FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) :=
   ⟨fun h _ t hT ht => proposition_10_12_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55
-      h0CR4 h08G8 h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK
+      h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK
       hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 h94 hZ
       f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ ht K hKq hKpc h1 h2 equiv h,
     fun h => proposition_10_11_one_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55
       h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex
-      hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps
+      hsupp hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps
       hft hO hLE hGE hGEt hLEt hpp h94 hZ f₁ f₂ (𝟙 S') hS' hS' hf₁ hfl₁ hf₂ hfl₂
       (isQuasiAffineHom_id S') (isFlatHom_id B S hS hfl S') (Conservative.isSurjective_id S') K hKq
       hKpc h1 h2 equiv (h S' (𝟙 S') hS' (isQuasiAffineHom_id S'))⟩

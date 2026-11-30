@@ -172,7 +172,7 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
@@ -182,7 +182,7 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
 set_option maxHeartbeats 800000 in
 set_option maxRecDepth 8000 in
 include hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 hT h0A8A h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq
-  h0CR4 h08FAb htr h09JB hGEt hpt h08IK h08IKp h08H4 h08HP h08FU h073B hqcs hiso hle h08GK hps hft
+  h0CR4 h08FAb htr h09JB hGEt hpt h08IK h08IKp h08H4 h08HP h073B hqcs hiso hle h08GK hps hft
   hN h62 in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`),
 **from the "in particular" clause of Proposition 9.3** (`h93`, which rests on the open Lemma 5.15),
@@ -238,7 +238,7 @@ theorem corollary_9_4_of (h93 : Proposition93KernelStatement h08FA h0E55) :
     (h62 hZ _ hY₂ hW (isProperHom_snd hf₁) _
       (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K'.property hK'pc)).1.2 hK'qp
   have hT' : DbCoh _ (tensorObj K'.obj ((pull (pullback.snd f₁ f₂)).obj A.obj)) :=
-    ⟨hK'rel.2 A.obj hA.1, isPseudoCoherent_tensorObj h08IK hZ hW h08F5 hPq h08HP h08FU h073B hqcs
+    ⟨hK'rel.2 A.obj hA.1, isPseudoCoherent_tensorObj h08IK hZ hW h08F5 hPq h08HP h073B hqcs
       hiso hle hpt K'.property hK'pc (h08F4 _ A.obj hA.1.2) (h08H4 _ A.obj hA.2)⟩
   exact dbCoh_push_of_isProper h08IK h08GK hps hft hN hZ (pullback.fst f₁ f₂) hY₁
     (isProperHom_fst hf₂) hT'

@@ -127,9 +127,9 @@ theorem perf_le_dqc (hPq : LP26.PerfectQcohInput B S hS) : Perf X ≤ Dqc X := f
 theorem perf_le_dbCoh (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input B S hS)
     (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
     (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
-    (h08G8 : LP26.PerfectPseudoCoherentInput B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1) :
+    (hXqc : IsQuasiCompactSpace B S hS X.1) :
     Perf X ≤ DbCoh X := fun _ h =>
-  ⟨dbqc_of_perf hPq h08F5 hGEt hLEt hO hXqc h, h08G8 X h⟩
+  ⟨dbqc_of_perf hPq h08F5 hGEt hLEt hO hXqc h, LP26.perfectPseudoCoherent X h⟩
 
 /-- **The compact objects of `D_qc(X)` are the perfect ones** (Stacks 09M8), as properties of
 `D_qc(X)`. -/
@@ -188,13 +188,13 @@ section Main
 variable (h06 : Tag06UQInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : SupportTriangulatedInput B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0E55 : Tag0E55Input B S hS)
-  (h0CR4 : Tag0CR4Input B S hS) (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
+  (h0CR4 : Tag0CR4Input B S hS)
   (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
   (hPq : LP26.PerfectQcohInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -280,8 +280,8 @@ theorem lemma_10_9_generator [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangula
       hG₁ hG₂c hG₂).out 1 4⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
-include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
-  hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h08IK h08IKp
+  hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
 /-- **Lemma 10.9** (`lem:equivalences_induced`), the three parts proved here (module docstring):
 the fully faithful case; (2) ⇒ (1) for equivalences, which needs no Corollary 9.4; and the
@@ -322,7 +322,7 @@ theorem lemma_10_9_core (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
   have hFc := transform_isCompactAb h09M8 h312 h08F4 h08F5 h08IKp hPq hpt h08GK hps hft h08FA
     h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hY₁ hY₂ hW hf₁ hp₂.qc hp₂.qs Kq hKpc h2
   have hDb : ∀ A, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ K).obj A) :=
-    proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps
+    proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps
       hft hZ f₁ f₂ hS' hf₁ hf₂ hKq hKpc h1
   obtain ⟨G₁, hG₁c, hG₁⟩ := exists_compactGenerator h06 hsuppT h0AEC h0AED h09M8 hY₁.1 hY₁.2.1
   obtain ⟨G₂, hG₂c, hG₂⟩ := exists_compactGenerator h06 hsuppT h0AEC h0AED h09M8 hY₂.1 hY₂.2.1
@@ -332,10 +332,10 @@ theorem lemma_10_9_core (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
   let Q₂ : ObjectProperty (Dqc Y₂).FullSubcategory := fun A => DbCoh Y₂ A.obj
   have hQ₁ : sumCompactObjects.{u} (Dqc Y₁).FullSubcategory ≤ Q₁ := by
     rw [hc₁]
-    exact fun A h => perf_le_dbCoh hPq h08F5 hGEt hLEt hO h08G8 hY₁.1 _ h
+    exact fun A h => perf_le_dbCoh hPq h08F5 hGEt hLEt hO hY₁.1 _ h
   have hQ₂ : sumCompactObjects.{u} (Dqc Y₂).FullSubcategory ≤ Q₂ := by
     rw [hc₂]
-    exact fun A h => perf_le_dbCoh hPq h08F5 hGEt hLEt hO h08G8 hY₂.1 _ h
+    exact fun A h => perf_le_dbCoh hPq h08F5 hGEt hLEt hO hY₂.1 _ h
   have hFQ : ∀ A, Q₁ A → Q₂ (F.obj A) := fun A h => hDb A.obj h
   let e := transformDqcIso h08F4 h08F5 h08FA f₁ f₂ hp₂.qc hp₂.qs Kq
   have e1 : IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ↔ F.IsEquivalence :=
@@ -373,8 +373,8 @@ theorem lemma_10_9_core (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
     tfae_have 1 ↔ 3 := e1.trans ((hcat.out 1 3).trans i3.symm)
     tfae_finish
 
-include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
-  hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h08IK h08IKp
+  hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
 /-- **Lemma 10.9** (`lem:equivalences_induced`), **fully faithful case**: in the setting of
 `Lemma109Statement`, `Φ_K` is fully faithful on `D_qc` iff it restricts to a fully faithful functor
@@ -388,8 +388,8 @@ theorem lemma_10_9_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoet
       [FullyFaithfulOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
         FullyFaithfulOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
         FullyFaithfulOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)] :=
-  (lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4
-    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
+  (lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4
+    h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
     hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ (dbCoh_le_dqc K hK) hK.2 h1 h2).1
 
 end Main
@@ -397,13 +397,13 @@ end Main
 variable (h06 : Tag06UQInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : SupportTriangulatedInput B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0E55 : Tag0E55Input B S hS)
-  (h0CR4 : Tag0CR4Input B S hS) (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
+  (h0CR4 : Tag0CR4Input B S hS)
   (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
   (hPq : LP26.PerfectQcohInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -415,8 +415,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
 
-include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
-  hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h08IK h08IKp
+  hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
 /-- **Lemma 10.9** (`lem:equivalences_induced`), as stated, **conditional on Corollary 9.4**
 (`h94`, used only for "an equivalence": the right adjoint of `Φ_K` maps `D^b_coh` into
@@ -424,8 +424,8 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h0
 theorem lemma_10_9_of_corollary_9_4 (h94 : Corollary94Statement B S hS) :
     Lemma109Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK h1 h2 equiv => by
-    have h := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5
-      h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN
+    have h := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5
+      h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN
       hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ (dbCoh_le_dqc K hK) hK.2 h1 h2
     cases equiv
     · exact h.1

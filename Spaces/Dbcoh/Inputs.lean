@@ -31,7 +31,7 @@ The other inputs used by `Spaces/Dbcoh/` are already in the tree: `Properness.Ta
 and `Properness.PerfectTensorPseudoCoherentInput` (09J9 (2)) (`Spaces/Properness/Inputs.lean`;
 wave 14 removed the copies that wave 13 had made here); `Tag06UQInput`, `Tag08F4Input`,
 `Tag08F5Input` (`Spaces/AxiomMathInputs.lean`); `LP26.Tag08IKInput`, `LP26.Tag08HPInput`,
-`LP26.Tag08FU2Input`, `LP26.Tag073BInput`, `LP26.Tag0AFJInput`, `LP26.Tag09M8Input`,
+`LP26.Tag073BInput`, `LP26.Tag0AFJInput`, `LP26.Tag09M8Input`,
 `LP26.PerfectQcohInput`, `LP26.PerfectPullbackInput`, `LP26.CoherentOfIsoInput`,
 `LP26.OpenSubspaceQuasiCompactInput`, `LP26.PullbackDisjointInput`, `LP26.SupportEmptyInput`
 (`Spaces/LP26/Inputs.lean`); `PerfectLocality.PseudoCoherentPullbackInput`
