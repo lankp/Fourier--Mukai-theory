@@ -11,6 +11,7 @@ import Spaces.BaseChange.Lemma102
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
+import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
@@ -41,8 +42,10 @@ import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.QuasiPerfectRest.Proposition512
+import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
@@ -759,6 +762,38 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_12
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_13
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_proposition_6_8_preserves
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_1_fst
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_1_snd
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_1
+#print axioms RelativeFM.Spaces.Dbcoh.Proposition312SomeClosedStatement
+#print axioms RelativeFM.Spaces.Dbcoh.exists_representative_over
+#print axioms RelativeFM.Spaces.Dbcoh.isNoetherianSpace_space
+#print axioms RelativeFM.Spaces.Dbcoh.dbqc_of_perf
+#print axioms RelativeFM.Spaces.Dbcoh.perf_pull_push_tensorObj
+#print axioms RelativeFM.Spaces.Dbcoh.isRelativelyPerfect_of_closedFibres
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3_fst
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3_snd
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3
+#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_2
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_faithfullyFlat
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_prop_6_15
+#print axioms RelativeFM.Spaces.Dbcoh.isRelativelyPerfect_pull_of_torIndependent
+#print axioms RelativeFM.Spaces.Dbcoh.prop_4_5_of_torIndependent
+#print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverFst_baseChangeKernel
+#print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverSnd_baseChangeKernel
+#print axioms RelativeFM.Spaces.Dbcoh.lemma_6_14
+#print axioms RelativeFM.Spaces.Dbcoh.isQuasiAffineHom_hom
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_of_one
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_of_one
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_one_iff_six
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_one_iff_six
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd
+#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16
+#print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_14
+#print axioms RelativeFM.Spaces.Dbcoh.Corollary14Statement
+#print axioms RelativeFM.Spaces.Dbcoh.corollary_1_4_mp
+#print axioms RelativeFM.Spaces.Dbcoh.corollary_1_4_of_theorem_1_3
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core
@@ -858,6 +893,24 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.rhomUpper_isTriangulated
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_generator
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_12
+-- GL26 Proposition 5.16, the reduction (wave14/gl26-prop512)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bidualNu
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_of_isIso_pushTensor
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.Prop516PushStatement
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16_of
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.Proposition516Statement
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_of
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_whiskerLeft_comp_of_tensorHomBijective
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_twistEvaluation
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.whiskerLeft_tensorLeftHomEquiv_twistEvaluation
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_pushEvaluation
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_map_whiskerLeft_of_biduality
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.braidQc_hom_app
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bidualNu_whiskerRight_counit
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop516PushStatement
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_holds
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16_zero
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
 -- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
 -- `Spaces/BaseChange/Lemma102.lean`)
@@ -1041,3 +1094,18 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_5_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of
+
+-- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
+#print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
+#print axioms RelativeFM.Spaces.Coherence.CoherentEtaleChartInput
+#print axioms RelativeFM.Spaces.Coherence.isZero_homology_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.coh_homology_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.dplusCoh_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.dbCohH_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.isZero_homology_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.coh_homology_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.dbCohH_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.dbCohH_of_isZero
+#print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_isZero
+#print axioms RelativeFM.Spaces.Coherence.hasEtaleLocalProperty_baseSpace

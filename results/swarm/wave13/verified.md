@@ -88,3 +88,33 @@ body); `SpacesVerified` forms of `exactPairingDqc`, `pullQcBraided`, `prop_5_12_
 `SpacesVerified` form of `proposition_5_12` (`Spaces/QuasiPerfectRest/Proposition512.lean`), with the
 inputs of `lemma_5_11_unconditional` and of item 9 discharged: GL26 Proposition 5.12
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`) unconditional.
+
+### Item 10 (appended 30 Nov, after wave14/gl26-section9-start; first sent by message)
+
+Lemma 9.1 (`lem:base_change_relative_formula`) unconditional, in two steps.
+(a) Prove `AffineBaseChange h08F4 h08FA h0E55 f` (`Spaces/BaseChangeAdjoints/UpperTimes.lean`) for `f`
+as in GL26 Lemma 9.1 (proper, finitely presented, flat): identify `upperTimesBeta` with AxiomMath's
+`quasicoherentDerivedRightAdjointBaseChangeMap` and apply Stacks 0E5I (1).  (b) Once the `gl26-lemma515`
+session delivers Lemma 2.23 case (1) on all of `D_qc`, prove `EtaleChartBaseChange` from it and state
+`lemma_9_1_unconditional` from `lemma_9_1_of`.  Step (a) first; report it on its own.
+
+### Item 12 (appended 30 Nov, after wave14/gl26-lemma515-p1p2)
+
+Discharge `Spaces/Coherence/Inputs.lean`'s `CoherentPullbackInput`
+(`isCoherent_modulePullback_of_hasEtaleLocalProperty`) and `CoherentEtaleChartInput`
+(`isCoherent_of_isCoherent_etaleModulePullback_chartToSpace`); `SpacesVerified` forms of
+`dplusCoh_pull_of_isFlat`, `dplusCoh_of_pull_chart` and their `D^b_coh` versions (Stacks 07UB, piece P1
+of Lemma 5.15).  The `gl26-lemma515` session may do this itself if P5 needs it first.
+
+### Item 13 (appended 30 Nov, after wave14/gl26-section6-rest)
+
+Discharge `Proposition312SomeClosedStatement` (by `Lemma39.proposition_3_12_4someclosed_1_unconditional`),
+`Lemma44Statement` and `Proposition312_3_1Statement` in the §6 results of `Spaces/Dbcoh/`; unconditional
+forms of `prop_6_15_1`, `lemma_6_14`, `thm_6_16_*_of_one`, `thm_6_16_*_one_iff_six`, `corollary_1_4_mp`
+(GL26 Lemma 6.14, Prop 6.15 (1), Thm 6.16 (1)⇒(5) and (1)⇔(6), Cor 1.4 (1)⇒(2)).
+
+### Item 14 (appended 30 Nov, after wave14/gl26-prop512 closed)
+
+`SpacesVerified` forms of `proposition_5_16` and `proposition516Statement_holds`
+(`Spaces/QuasiPerfectRest/Proposition516.lean`, `BidualityPush.lean`): GL26 Proposition 5.16
+(`prop:ballard_quasi_perfect_involution`) unconditional; together with item 11 (Prop 5.12).
