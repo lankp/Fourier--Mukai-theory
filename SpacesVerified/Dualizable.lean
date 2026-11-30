@@ -32,7 +32,11 @@ and the forms of the results that use them with every input proved:
   `f`-quasi-perfectness of `E` is not used);
 * `proposition_5_12_unconditional`: GL26 **Proposition 5.12** as stated
   (`QuasiPerfectRest.proposition_5_12` with the inputs of `lemma_5_11_unconditional` and the two
-  above proved).
+  above proved);
+* `proposition_5_16_unconditional`, `proposition516Statement_holds_unconditional`: GL26
+  **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), in the tree's general form and in
+  GL26's (`QuasiPerfectRest.proposition_5_16`, `proposition516Statement_holds` with all inputs
+  proved); non-vacuity `proposition_5_16_zero_unconditional`.
 -/
 
 noncomputable section
@@ -140,5 +144,51 @@ theorem proposition_5_12_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (hPq := perfectQcoh B S hS)
     f hf hXqc adjY adjX E hE G
+
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), unconditional:
+`QuasiPerfectRest.proposition_5_16` with all its inputs proved.  For `f : Y ⟶ X` with the
+hypotheses of Stacks 0E55, a coherator `adjY` and `E ∈ D_qc(Y)` `f`-quasi-perfect, the
+biduality map `E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an isomorphism (GL26's further hypotheses,
+`f` proper, the spaces Noetherian and `E` pseudo-coherent, are not used; GL26's form is
+`proposition516Statement_holds_unconditional`). -/
+theorem proposition_5_16_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ Q)
+    (E : (Spaces.Dqc Y).FullSubcategory) (hE : Spaces.IsQuasiPerfect f E.obj) :
+    IsIso (QuasiPerfectRest.bidualNu (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f hf
+      adjY E) :=
+  QuasiPerfectRest.proposition_5_16 (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS)
+    (h0E55 := tag0E55 B S hS) (h08F4 := tag08F4 B S hS) (h08IN := tag08IN B S hS)
+    (hassoc := pullTensorAssoc B S hS) (hbraid := pullTensorBraiding B S hS)
+    (hT := tensorHomDiagonalPerfect B S hS) (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS)
+    (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
+    (h0GFD := tag0GFD B S hS) (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS) f hf adjY E hE
+
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) in GL26's form
+(`QuasiPerfectRest.Proposition516Statement`: `f` proper, `X`, `Y` Noetherian, `E` `f`-quasi-perfect
+and pseudo-coherent), unconditional. -/
+theorem proposition516Statement_holds_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
+    QuasiPerfectRest.Proposition516Statement (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS)
+      hZ :=
+  QuasiPerfectRest.proposition516Statement_holds (h08F5 := tag08F5 B S hS)
+    (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08F4 := tag08F4 B S hS)
+    (h08IN := tag08IN B S hS) (hassoc := pullTensorAssoc B S hS)
+    (hbraid := pullTensorBraiding B S hS) (hT := tensorHomDiagonalPerfect B S hS)
+    (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS) (hsuppT := supportTriangulated B S hS)
+    (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
+    (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS) hZ
+
+open ZeroObject in
+/-- **Non-vacuity of Proposition 5.16**, unconditional: `proposition_5_16_unconditional` applies to
+`E = 0` (`QuasiPerfectRest.proposition_5_16_zero`); with `lemma_5_11_nonVacuity_unconditional`
+(`f = 𝟙` on an affine space satisfies `IsQcqsHom` and has a coherator) all its hypotheses are met.
+For GL26's form, `setup_hypotheses_satisfiable_unconditional` gives a Noetherian base space with
+`𝟙` proper. -/
+theorem proposition_5_16_zero_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ Q) :
+    IsIso (QuasiPerfectRest.bidualNu (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f hf
+      adjY ⟨0, Dqc_of_isZero (isZero_zero _)⟩) :=
+  proposition_5_16_unconditional f hf adjY _ (isQuasiPerfect_of_isZero f (isZero_zero _))
 
 end RelativeFM.SpacesVerified

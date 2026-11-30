@@ -3445,6 +3445,22 @@ RelativeFM.SpacesVerified.tensorHomDiagonalPerfect : ∀ (B : AlgebraicGeometry.
         ∀ (G : (RelativeFM.Spaces.Dqc X).FullSubcategory),
           CategoryTheory.IsIso
             (RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQcNatTrans ⋯ ⋯ ⋯ ⋯ ⋯ ⋯ f ⋯ hf adjY E G)
+@RelativeFM.SpacesVerified.proposition_5_16_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : RelativeFM.Spaces.Duality.IsQcqsHom hZ f)
+  {Q : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS Y) (RelativeFM.Spaces.Dqc Y).FullSubcategory}
+  (adjY : (RelativeFM.Spaces.Dqc Y).ι ⊣ Q) (E : (RelativeFM.Spaces.Dqc Y).FullSubcategory),
+  RelativeFM.Spaces.IsQuasiPerfect f E.obj →
+    CategoryTheory.IsIso (RelativeFM.Spaces.QuasiPerfectRest.bidualNu ⋯ ⋯ ⋯ f hf adjY E)
+@RelativeFM.SpacesVerified.proposition516Statement_holds_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.QuasiPerfectRest.Proposition516Statement ⋯ ⋯ ⋯ hZ
+@RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : RelativeFM.Spaces.Duality.IsQcqsHom hZ f)
+  {Q : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS Y) (RelativeFM.Spaces.Dqc Y).FullSubcategory}
+  (adjY : (RelativeFM.Spaces.Dqc Y).ι ⊣ Q),
+  CategoryTheory.IsIso (RelativeFM.Spaces.QuasiPerfectRest.bidualNu ⋯ ⋯ ⋯ f hf adjY { obj := 0, property := ⋯ })
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4127,3 +4143,10 @@ RelativeFM.SpacesVerified.tensorHomDiagonalPerfect : ∀ (B : AlgebraicGeometry.
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.proposition_5_12_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.proposition_5_16_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.proposition516Statement_holds_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -18,12 +18,13 @@ algebraic space, `w = u` while the Hom universe is `u + 1`).
 
 ## What is proved
 
-* `isIso_of_bijective_postcomp`: a morphism `f` such that postcomposition with `f` is bijective on
-  morphisms out of every compact object is an isomorphism (Stacks 09SJ, the criterion of
-  AxiomMath's `IsWeakTriangulatedGenerator.isIso_of_bijective_comp_shiftClosure`, whose module
-  is outside the `Spaces` closure; the proof is the tree's
-  `ObjectProperty.isIso_of_localizingGenerator_postcomp_bijective` with zero detection by the
-  compact generator in place of localizing generation).
+* `isIso_of_bijective_postcomp_of_detects`: a morphism `f` such that postcomposition with `f` is
+  bijective on morphisms out of every object of a shift-stable class detecting zero is an
+  isomorphism (Stacks 09SJ, the criterion of AxiomMath's
+  `IsWeakTriangulatedGenerator.isIso_of_bijective_comp_shiftClosure`, whose module is outside
+  the `Spaces` closure; the proof is the tree's
+  `ObjectProperty.isIso_of_localizingGenerator_postcomp_bijective` with zero detection in place of
+  localizing generation); `isIso_of_bijective_postcomp`: the case of the compact objects.
 * `isIso_unit_app_of_fullyFaithfulOn`: if `F` restricts to a fully faithful functor on compact
   objects, the unit of `F ⊣ R` is invertible at every compact object.
 * `isIso_unit_of_generator`, `isIso_counit_of_generator`: the unit (counit) is invertible as soon
@@ -37,6 +38,7 @@ algebraic space, `w = u` while the Hom universe is `u + 1`).
   (an equivalence); `F` restricts to a fully faithful functor (an equivalence) `Q → Q'`; `F`
   restricts to a fully faithful functor (an equivalence) on compact objects; the unit is
   invertible at `G₁` (and the counit at `G₂`) — GL26's "in particular" clause.
+  `isEquivalence_of_isEquivalenceOn`: (2) ⇒ (1) for equivalences without `R(Q') ⊆ Q`.
 
 ## Difference from GL26's proof
 
@@ -242,20 +244,20 @@ theorem isZero_of_forall_compact {G : C} (hGc : SumUniverse.IsCompactAb.{w} G)
     (hY : ∀ A : C, SumUniverse.IsCompactAb.{w} A → ∀ a : A ⟶ Y, a = 0) : IsZero Y :=
   hG fun n g => hY _ (sumUniverse_isCompactAb_shift hGc n) g
 
-/-- **A morphism is invertible if it induces bijections on morphisms out of compact objects**,
-in a pretriangulated category with a compact generator (Stacks 09SJ).  This is the criterion of
+/-- **A morphism is invertible if it induces bijections on morphisms out of a class detecting
+zero** (Stacks 09SJ): for `P` stable under the shift such that an object receiving only zero
+morphisms from objects of `P` is zero, a morphism `f` such that postcomposition with `f` is
+bijective on morphisms out of every object of `P` is an isomorphism.  This is the criterion of
 AxiomMath's `IsWeakTriangulatedGenerator.isIso_of_bijective_comp_shiftClosure` (outside the
 `Spaces` closure); the proof is the one of the tree's
 `ObjectProperty.isIso_of_localizingGenerator_postcomp_bijective`. -/
-theorem isIso_of_bijective_postcomp {G : C} (hGc : SumUniverse.IsCompactAb.{w} G)
-    (hG : IsPaperGenerator G) {X Y : C} (f : X ⟶ Y)
-    (hf : ∀ A : C, SumUniverse.IsCompactAb.{w} A →
-      Function.Bijective (fun a : A ⟶ X => a ≫ f)) : IsIso f := by
+theorem isIso_of_bijective_postcomp_of_detects (P : ObjectProperty C) [P.IsStableUnderShift ℤ]
+    (hP : ∀ Y : C, (∀ A : C, P A → ∀ a : A ⟶ Y, a = 0) → IsZero Y) {X Y : C} (f : X ⟶ Y)
+    (hf : ∀ A : C, P A → Function.Bijective (fun a : A ⟶ X => a ≫ f)) : IsIso f := by
   obtain ⟨Z, g, h, hT⟩ := distinguished_cocone_triangle f
   apply (Triangle.isZero₃_iff_isIso₁ _ hT).1
-  refine isZero_of_forall_compact hGc hG fun A hA a => ?_
-  have hf₁ := ObjectProperty.bijective_postcomp_shift (P := sumCompactObjects.{w} C) f hf A hA
-    (1 : ℤ)
+  refine hP _ fun A hA a => ?_
+  have hf₁ := ObjectProperty.bijective_postcomp_shift (P := P) f hf A hA (1 : ℤ)
   have ha : a ≫ h = 0 := by
     apply hf₁.1
     have hz : h ≫ f⟦1⟧' = 0 := comp_distTriang_mor_zero₃₁ (Triangle.mk f g h) hT
@@ -266,6 +268,16 @@ theorem isIso_of_bijective_postcomp {G : C} (hGc : SumUniverse.IsCompactAb.{w} G
   have hz : f ≫ g = 0 := comp_distTriang_mor_zero₁₂ (Triangle.mk f g h) hT
   change (c ≫ f) ≫ g = 0
   rw [Category.assoc, hz, comp_zero]
+
+/-- **A morphism is invertible if it induces bijections on morphisms out of compact objects**,
+in a pretriangulated category with a compact generator: `isIso_of_bijective_postcomp_of_detects`
+for the compact objects (`isZero_of_forall_compact`). -/
+theorem isIso_of_bijective_postcomp {G : C} (hGc : SumUniverse.IsCompactAb.{w} G)
+    (hG : IsPaperGenerator G) {X Y : C} (f : X ⟶ Y)
+    (hf : ∀ A : C, SumUniverse.IsCompactAb.{w} A →
+      Function.Bijective (fun a : A ⟶ X => a ≫ f)) : IsIso f :=
+  isIso_of_bijective_postcomp_of_detects (sumCompactObjects.{w} C)
+    (fun _ hY => isZero_of_forall_compact hGc hG hY) f hf
 
 omit [HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] in
 /-- The paper's generation by `G`, in the form of the hypothesis of AxiomMath's dévissage. -/
@@ -473,6 +485,22 @@ theorem isEquivalence_tfae
     have := isIso_counit_of_generator adj hG₂c hG₂ hε
     exact adj.toEquivalence.isEquivalence_functor
   tfae_finish
+
+include adj in
+/-- **Lemma 10.9, (2) ⇒ (1) for equivalences, without `R(Q') ⊆ Q`**: if `F` preserves compact
+objects and induces an equivalence `Q → Q'` with `Q`, `Q'` containing the compact objects, then
+`F` is an equivalence (the implications (2) ⇒ (4) ⇒ (1) of `isEquivalence_tfae`, which do not
+use `R(Q') ⊆ Q`). -/
+theorem isEquivalence_of_isEquivalenceOn
+    (hFc : ∀ A : C, SumUniverse.IsCompactAb.{w} A → SumUniverse.IsCompactAb.{w} (F.obj A))
+    {Q : ObjectProperty C} {Q' : ObjectProperty D} (hQ : sumCompactObjects.{w} C ≤ Q)
+    (hQ' : sumCompactObjects.{w} D ≤ Q') (hF : IsEquivalenceOn Q Q' F) {G₁ : C}
+    (hG₁c : SumUniverse.IsCompactAb.{w} G₁) (hG₁ : IsPaperGenerator G₁) {G₂ : D}
+    (hG₂c : SumUniverse.IsCompactAb.{w} G₂) (hG₂ : IsPaperGenerator G₂) : F.IsEquivalence := by
+  obtain ⟨hu, hc⟩ := isIso_unit_counit_of_isEquivalenceOn adj hFc hQ hF hG₁c hG₁
+  have := preservesCoproducts_of_compact adj hG₁c hG₁ hFc
+  have := isIso_counit_of_generator adj hG₂c hG₂ (hc G₂ (hQ' _ hG₂c))
+  exact adj.toEquivalence.isEquivalence_functor
 
 end Adjunction
 
