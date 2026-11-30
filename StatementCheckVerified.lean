@@ -504,6 +504,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_8_3_twoImpOne
 #check @RelativeFM.SpacesVerified.lemma_8_3_full_unconditional
 #check @RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional
+#check @RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -994,3 +997,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_8_3_twoImpOne
 #print axioms RelativeFM.SpacesVerified.lemma_8_3_full_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity
