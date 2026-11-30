@@ -388,6 +388,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso
 #check @RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional
 #check @RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma67.isBounded_of_perf
+#check @RelativeFM.SpacesVerified.Lemma67.perf_iff_dbqc_of_representative
+#check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
+#check @RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
+#check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -762,3 +767,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso
 #print axioms RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional
 #print axioms RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma67.isBounded_of_perf
+#print axioms RelativeFM.SpacesVerified.Lemma67.perf_iff_dbqc_of_representative
+#print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
+#print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
