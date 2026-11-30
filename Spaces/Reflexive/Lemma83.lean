@@ -64,7 +64,7 @@ AmplitudeFieldPoints.lean`) have `MilnorPatching.Relative` in their import closu
 
 ## Assumptions
 
-Tagged AxiomMath inputs: `PullTensorBraidingInput`, `EtalePullbackSheafHomInput`
+Tagged AxiomMath inputs: `Mates.PullTensorBraidingInput`, `EtalePullbackSheafHomInput`
 (`Spaces/Reflexive/Inputs.lean`); `PerfectLocality.PseudoCoherentPullbackInput`;
 `Conservative.FlatPullbackExactInput`, `Conservative.FlatPullbackSupportInput`,
 `LP26.SupportEmptyInput`, `Spaces.Tag06UQInput` (Lemma 2.14); `Spaces.Tag0A8AInput`.
@@ -111,7 +111,7 @@ theorem IsBoundedPseudoCoherent.pull {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X
     IsBoundedPseudoCoherent ((pull f).obj E) :=
   ⟨isBounded_pull_of_isFlat hex f hf h.1, hpc f E h.2⟩
 
-variable (hbr : PullTensorBraidingInput B S hS) (het : EtalePullbackSheafHomInput B S hS)
+variable (hbr : Mates.PullTensorBraidingInput B S hS) (het : EtalePullbackSheafHomInput B S hS)
 
 include hex hpc hbr het in
 /-- **Lemma 8.3, (1) ⇒ (3)**: derived reflexivity is preserved by pullback along an étale
@@ -152,7 +152,7 @@ end Pull
 /-! ### Lemma 8.3 -/
 
 variable (hZ : B.Contains (⊤_ Scheme.{u}))
-  (hbr : PullTensorBraidingInput B S hS) (het : EtalePullbackSheafHomInput B S hS)
+  (hbr : Mates.PullTensorBraidingInput B S hS) (het : EtalePullbackSheafHomInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hpc : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)

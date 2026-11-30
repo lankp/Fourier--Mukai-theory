@@ -294,7 +294,12 @@ def OpenSubspaceQuasiCompactInput : Prop :=
 `D_QCoh(𝒪_F)` is pseudo-coherent iff it is bounded above with coherent cohomology sheaves
 (`E ∈ D^-_Coh(𝒪_F)`).  AxiomMath:
 `AlgebraicGeometry.Space.isPseudoCoherent_iff_of_isNoetherian B S hS F hF hZ hFN E hE`
-(`Spaces/PseudoCoherent/CoherentCohomologyEquivalence.lean`), verbatim. -/
+(`Spaces/PseudoCoherent/CoherentCohomologyEquivalence.lean`), verbatim.
+
+Not the same AxiomMath theorem as `Properness.Tag08IKInput`
+(`isPseudoCoherent_iff_isCoherent_homology`, `Spaces/Properness/Inputs.lean`), which states
+Stacks 08IK with `Space.IsCoherent` and an explicit vanishing bound; the difference is spelled out
+in its docstring. -/
 def Tag08IKInput : Prop :=
   ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hZ : B.Contains (⊤_ Scheme.{u})) (_hFN : IsNoetherian B S hS hZ F)

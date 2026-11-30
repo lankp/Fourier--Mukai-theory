@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Reflexive.Basic
+import Spaces.QuasiPerfectRest.Proposition516
 
 /-!
 # The canonical morphism for the internal Hom of `D_qc`, and Lemma 2.11
@@ -13,7 +14,9 @@ for the canonical morphisms themselves:
 * `qcReflexMap adj E A : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, A), A)` in `D_qc(X)`: the canonical morphism of GL26
   (proof of Proposition 5.16) for `𝐑𝓗om = Q ∘ R𝓗om(i -, i -)` (`Spaces.qcHom`, Lemma 2.11) and the
   adjunction `- ⊗^L E ⊣ 𝐑𝓗om(E, -)` of `D_qc(X)` (`Spaces.tensorQcRightQcHomAdj`): the transpose
-  of the symmetry followed by the evaluation, as `reflexMap` on `D(X)`;
+  of the symmetry (`QuasiPerfectRest.braidQc`) followed by the evaluation, as `reflexMap` on
+  `D(X)`.  At `A = f^×𝒪_X` it is the morphism `ν` of Proposition 5.16,
+  `QuasiPerfectRest.bidualNu` (`bidualNu_eq_qcReflexMap`, by definition);
 * `qcReflexMap_comp`: if `R𝓗om(E, A)` and `R𝓗om(R𝓗om(E, A), A)` have quasi-coherent cohomology,
   then `i(qcReflexMap) ≫ ψ = reflexMap E A` for the isomorphism
   `ψ : i𝐑𝓗om(𝐑𝓗om(E, A), A) ≅ R𝓗om(R𝓗om(E, A), A)` built from the counit of `i ⊣ Q` (Lemma 2.11);
@@ -26,7 +29,8 @@ step is not needed.
 
 ## Assumptions
 
-`Spaces.Tag08F5Input` (Stacks 08F5), through `tensorQcRight`.
+`Spaces.Tag08F5Input` (Stacks 08F5), through `tensorQcRight`; for `bidualNu_eq_qcReflexMap`, the
+inputs through which `f^×` is defined (`Tag08FAInput`, `Duality.Tag0E55Input`).
 -/
 
 noncomputable section
@@ -46,11 +50,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable (h08F5 : Tag08F5Input B S hS) {X : AlgebraicSpaces B S hS}
   {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q)
 
-/-- The symmetry `E ⊗^L F ≅ F ⊗^L E` of `⊗^L` on `D_qc(X)`. -/
-def braidQc (E F : (Dqc X).FullSubcategory) :
-    (tensorQcRight h08F5 F).obj E ⟶ (tensorQcRight h08F5 E).obj F :=
-  ObjectProperty.homMk (braid E.obj F.obj).hom
-
 /-- **The canonical morphism `E ⟶ 𝐑𝓗om(𝐑𝓗om(E, A), A)` of `D_qc(X)`** (GL26, proof of
 Proposition 5.16): the transpose under `- ⊗^L 𝐑𝓗om(E, A) ⊣ 𝐑𝓗om(𝐑𝓗om(E, A), -)` of the symmetry
 followed by the evaluation (the counit of `- ⊗^L E ⊣ 𝐑𝓗om(E, -)`), for the internal Hom
@@ -58,13 +57,26 @@ followed by the evaluation (the counit of `- ⊗^L E ⊣ 𝐑𝓗om(E, -)`), for
 def qcReflexMap (E A : (Dqc X).FullSubcategory) :
     E ⟶ (qcHom adj ((qcHom adj E).obj A)).obj A :=
   (tensorQcRightQcHomAdj h08F5 adj ((qcHom adj E).obj A)).homEquiv E A
-    (braidQc h08F5 E ((qcHom adj E).obj A) ≫ (tensorQcRightQcHomAdj h08F5 adj E).counit.app A)
+    ((QuasiPerfectRest.braidQc h08F5 E).hom.app _ ≫
+      (tensorQcRightQcHomAdj h08F5 adj E).counit.app A)
+
+-- Unfolding `dualizingQc` and `upperTimes` needs a deeper recursion.
+set_option maxRecDepth 10000 in
+/-- The morphism `ν` of Proposition 5.16 (`QuasiPerfectRest.bidualNu`) is the canonical morphism of
+`D_qc(Y)` at `A = f^×𝒪_X`. -/
+theorem bidualNu_eq_qcReflexMap (h08FA : Tag08FAInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)
+    {hZ : B.Contains (⊤_ Scheme.{u})} {X' : AlgebraicSpaces B S hS} (f : X ⟶ X')
+    (hf : Duality.IsQcqsHom hZ f) (E : (Dqc X).FullSubcategory) :
+    QuasiPerfectRest.bidualNu h08F5 h08FA h0E55 f hf adj E =
+      qcReflexMap h08F5 adj E (QuasiPerfectRest.dualizingQc h08FA h0E55 f hf) :=
+  rfl
 
 /-- The transpose of `qcReflexMap`. -/
 theorem homEquiv_symm_qcReflexMap (E A : (Dqc X).FullSubcategory) :
     ((tensorQcRightQcHomAdj h08F5 adj ((qcHom adj E).obj A)).homEquiv E A).symm
         (qcReflexMap h08F5 adj E A) =
-      braidQc h08F5 E ((qcHom adj E).obj A) ≫ (tensorQcRightQcHomAdj h08F5 adj E).counit.app A :=
+      (QuasiPerfectRest.braidQc h08F5 E).hom.app _ ≫
+        (tensorQcRightQcHomAdj h08F5 adj E).counit.app A :=
   Equiv.symm_apply_apply _ _
 
 -- The comparison isomorphisms of `tensorQcRightQcHomAdj` are identities only up to unfolding the
@@ -121,10 +133,10 @@ theorem qcReflexMap_comp (E A : (Dqc X).FullSubcategory)
   rw [homEquiv_symm_reflexMap]
   rw [show (doubleDualQcIso adj E A hD hDD).hom =
       adj.counit.app (sheafHomObj ((Dqc X).ι.obj ((qcHom adj E).obj A)) A.obj) ≫
-      ((sheafHom X).map (inv (adj.counit.app (sheafHomObj E.obj A.obj))).op).app A.obj from rfl,
-    ]
+      ((sheafHom X).map (inv (adj.counit.app (sheafHomObj E.obj A.obj))).op).app A.obj from rfl]
   erw [← Category.assoc, homEquiv_symm_comp_sheafHom_map, ← ι_map_homEquiv_symm h08F5]
-  rw [homEquiv_symm_qcReflexMap, Functor.map_comp, ι_map_counit_tensorQcRightQcHomAdj]
+  rw [homEquiv_symm_qcReflexMap]
+  erw [Functor.map_comp, ι_map_counit_tensorQcRightQcHomAdj]
   change _ ≫ (braid E.obj _).hom ≫ _ = _
   erw [map_comp_braid_hom_assoc]
   congr 1

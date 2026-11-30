@@ -10,7 +10,7 @@ Direct task, week 1 of the December timeline (`results/SWARM.md`): the coherence
 2. Then **Proposition 5.12 (I)**: for `B` perfect, the canonical
    `φ_B : R𝓗om(E, f^×G) ⊗ Lf^*B → R𝓗om(E, f^×(G ⊗ B))` is invertible, as a categorical
    consequence of 1 for the strong monoidal `Lf^*` (`pullQcMonoidal`) and the projection map
-   (08IN).  The `gl26-prop512` task (stopped by the weekly limit until Tue 1 Dec) does part (II),
+   (08IN).  The `gl26-prop512` task does part (II),
    the reduction from perfect `B` to all `B`; coordinate through the orchestrator, do not edit its
    files.
 

@@ -29,7 +29,7 @@ comparison `μ` of Stacks 07A4 followed by the pullback of the evaluation (Axiom
 `smallEtaleTensorHomEquiv_smallEtaleDerivedPullbackSheafHomMap`); the dinaturality of 08J8 in the
 internal-Hom variable, the naturality of `μ` (`Mates.pullTensorIso_naturality_left`) and of the
 symmetry reduce the claim to the compatibility of `μ` with the symmetries, the tagged input
-`PullTensorBraidingInput` (AxiomMath's `smallEtaleDerivedPullbackTensorIso_braiding`).
+`Mates.PullTensorBraidingInput` (AxiomMath's `smallEtaleDerivedPullbackTensorIso_braiding`).
 
 ## Consequence
 
@@ -38,8 +38,8 @@ For `f` étale, `ρ_f` is invertible (`EtalePullbackSheafHomInput`, Stacks 08JB 
 
 ## Assumptions
 
-`PullTensorBraidingInput`; for the consequence, `EtalePullbackSheafHomInput`
-(`Spaces/Reflexive/Inputs.lean`).
+`Mates.PullTensorBraidingInput` (`Spaces/Mates/Inputs.lean`); for the consequence,
+`EtalePullbackSheafHomInput` (`Spaces/Reflexive/Inputs.lean`).
 -/
 
 noncomputable section
@@ -108,7 +108,13 @@ theorem transpose_pull_map_comp (f : Y ⟶ X) {M K L : D B S hS X}
   rw [← Category.assoc, h2, Category.assoc, ← Functor.map_comp]
   congr 2
 
-variable (hbr : PullTensorBraidingInput B S hS)
+/-- AxiomMath's commutativity constraint (`Mates.derivedTensorBraiding`, the body of
+`DerivedTensorProduct.braiding`) is the symmetry `braid`. -/
+theorem derivedTensorBraiding_hom (K L : D B S hS X) :
+    (Mates.derivedTensorBraiding B S hS X K L).hom = (braid K L).hom :=
+  rfl
+
+variable (hbr : Mates.PullTensorBraidingInput B S hS)
 
 include hbr in
 /-- **The canonical morphism commutes with derived pullback** (module docstring): for

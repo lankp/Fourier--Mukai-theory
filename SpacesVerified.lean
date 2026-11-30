@@ -13,6 +13,7 @@ import SpacesVerified.Duality.Annihilator
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.Chi
 import SpacesVerified.Duality.Domination
+import SpacesVerified.Duality.EtaleShriek
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Kill
@@ -20,19 +21,26 @@ import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.Rho
+import SpacesVerified.Duality.RhoComposite
+import SpacesVerified.Duality.RhoProper
 import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.Duality.Sigma
+import SpacesVerified.Dualizable
 import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.InternalHom
 import SpacesVerified.InternalHomCoherence
 import SpacesVerified.Kernels
+import SpacesVerified.LP26
+import SpacesVerified.LP26Inputs
+import SpacesVerified.Lemma102
 import SpacesVerified.Lemma36
 import SpacesVerified.Lemma36Point
 import SpacesVerified.Lemma39
-import SpacesVerified.Lemma102
+import SpacesVerified.Lemma65
+import SpacesVerified.Lemma67
+import SpacesVerified.Lemma720Affine
+import SpacesVerified.Lemma720Charts
 import SpacesVerified.LocallySmall
-import SpacesVerified.LP26
-import SpacesVerified.LP26Inputs
 import SpacesVerified.Mates
 import SpacesVerified.PerfectFibres
 import SpacesVerified.PerfectLocality
@@ -60,7 +68,8 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `LocallySmall.lean`, `Coherence.lean`, `Kernels.lean`, `PerfectFibres.lean`,
 `InternalHomCoherence.lean`, `Properness.lean`, `Dbcoh.lean`, `AppendixA.lean`,
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
-`QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`; GL26 Lemmas
+`QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
+`Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`; GL26 Lemmas
 2.23 and 2.24 in `Duality/`, which imports the AxiomMath duality modules directly), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
