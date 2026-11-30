@@ -14,6 +14,7 @@ import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.Theorem15
 import Spaces.Locus.NonVacuity
+import Spaces.Openness.NonVacuity
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
@@ -43,10 +44,17 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
+import Spaces.Elliptic.Lemma111
+import Spaces.Elliptic.NonVacuity
+import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.Statement
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.InternalHomBaseChange
+import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -838,6 +846,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Locus.openSubspaceLift_ι
 #print axioms RelativeFM.Spaces.Locus.isQuasiCompactSpace_openSubspace
 #print axioms RelativeFM.Spaces.Locus.isAbsolutelyQuasiSeparated_openSubspace
+#print axioms RelativeFM.Spaces.Locus.isNoetherianSpace_openSubspace
+#print axioms RelativeFM.Spaces.Locus.isOpenEmbedding_ptsMap_openSubspaceι
 #print axioms RelativeFM.Spaces.Locus.isCompactGeneratorQc_pull
 #print axioms RelativeFM.Spaces.Locus.relPerfLocusFst
 #print axioms RelativeFM.Spaces.Locus.relPerfLocusSnd
@@ -858,6 +868,81 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Locus.nonVacuity_proposition_12_8
 #print axioms RelativeFM.Spaces.Locus.perfectFibreLocus_of_isZero
 #print axioms RelativeFM.Spaces.Locus.nonVacuity_openSubspace
+-- GL26 §12 (`Spaces/Openness/`): transport along isomorphisms, iterated base change, Lemma 12.2,
+-- Corollaries 12.4, 12.5
+#print axioms RelativeFM.Spaces.Openness.fullyFaithfulOn_conj
+#print axioms RelativeFM.Spaces.Openness.isEquivalenceOn_conj
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_conj
+#print axioms RelativeFM.Spaces.Openness.pullEquivalence
+#print axioms RelativeFM.Spaces.Openness.pushIsoPull
+#print axioms RelativeFM.Spaces.Openness.pullInvPullIso
+#print axioms RelativeFM.Spaces.Openness.pullPullInvIso
+#print axioms RelativeFM.Spaces.Openness.isFlatHom_of_iso
+#print axioms RelativeFM.Spaces.Openness.isSurjective_of_iso
+#print axioms RelativeFM.Spaces.Openness.dqc_pull_iso_iff
+#print axioms RelativeFM.Spaces.Openness.dbCoh_pull_iso
+#print axioms RelativeFM.Spaces.Openness.pullTensorFlipIso
+#print axioms RelativeFM.Spaces.Openness.spanTransformIso
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_spanTransform_of_iso
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_spanTransform_iff
+#print axioms RelativeFM.Spaces.Openness.cubeIso
+#print axioms RelativeFM.Spaces.Openness.cubeIso_hom_fst
+#print axioms RelativeFM.Spaces.Openness.cubeIso_hom_snd
+#print axioms RelativeFM.Spaces.Openness.cubeMap_comp
+#print axioms RelativeFM.Spaces.Openness.baseChangeKernelCompIso
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_fibreTransform_comp_iff
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_dqc_fibreTransform_comp_iff
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_dbCoh_fibreTransform_comp_iff
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_fibreTransform_congr
+#print axioms RelativeFM.Spaces.Openness.isRelPerfOver_baseChangeKernel_congr
+#print axioms RelativeFM.Spaces.Openness.isRelativelyPerfect_pull_of_isoSquare
+#print axioms RelativeFM.Spaces.Openness.isRelPerfOverFst_baseChangeKernel_comp
+#print axioms RelativeFM.Spaces.Openness.isRelPerfOverSnd_baseChangeKernel_comp
+#print axioms RelativeFM.Spaces.Openness.exists_common_representative
+#print axioms RelativeFM.Spaces.Openness.isQuasiAffineHom_fieldMap
+#print axioms RelativeFM.Spaces.Openness.isFlatHom_fieldMap
+#print axioms RelativeFM.Spaces.Openness.isSurjective_fieldMap
+#print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_fibreTransform_of_point_eq
+#print axioms RelativeFM.Spaces.Openness.lemma_12_2_fullyFaithful
+#print axioms RelativeFM.Spaces.Openness.lemma_12_2_of
+#print axioms RelativeFM.Spaces.Openness.point_ofHom_comp
+#print axioms RelativeFM.Spaces.Openness.mem_locus_baseChangeKernel_iff
+#print axioms RelativeFM.Spaces.Openness.fmLocus_baseChangeKernel_subset
+#print axioms RelativeFM.Spaces.Openness.FMLocus_baseChangeKernel_subset
+#print axioms RelativeFM.Spaces.Openness.corollary_12_4_of
+#print axioms RelativeFM.Spaces.Openness.ffLocus
+#print axioms RelativeFM.Spaces.Openness.ffLocus_false
+#print axioms RelativeFM.Spaces.Openness.ffLocus_true
+#print axioms RelativeFM.Spaces.Openness.lemma_10_9_fibre
+#print axioms RelativeFM.Spaces.Openness.fibreTransform_dqc_of_dbCoh
+#print axioms RelativeFM.Spaces.Openness.fibreTransform_dbCoh_of_dqc
+#print axioms RelativeFM.Spaces.Openness.ffLocus_eq_univ_iff
+#print axioms RelativeFM.Spaces.Openness.corollary_12_5
+-- Remark 2.7, the case of D_qc
+#print axioms RelativeFM.Spaces.Openness.ProperPushforwardMinusCohInput
+#print axioms RelativeFM.Spaces.Openness.isPseudoCoherent_push_of_isProper
+#print axioms RelativeFM.Spaces.Openness.forall_shift_hom_eq_zero_iff_of_fullyFaithful
+#print axioms RelativeFM.Spaces.Openness.remark_2_7_dqc
+-- Theorem 12.9, Theorem 1.2
+#print axioms RelativeFM.Spaces.Statements.remark_2_7Statement
+#print axioms RelativeFM.Spaces.Openness.exists_representative_openSubspace
+#print axioms RelativeFM.Spaces.Openness.isRelPerf_fibre_of_isEquivalenceOn
+#print axioms RelativeFM.Spaces.Openness.isFlatHom_cubeMap
+#print axioms RelativeFM.Spaces.Openness.exists_isOpen_isRelPerf_baseChangeKernel
+#print axioms RelativeFM.Spaces.Openness.theorem_12_9
+#print axioms RelativeFM.Spaces.Openness.theorem_12_9_of
+#print axioms RelativeFM.Spaces.Openness.theorem_1_2_of
+-- Theorem 12.3: the loci as complements of images of supports
+#print axioms RelativeFM.Spaces.Openness.isZero_of_supp_eq_empty
+#print axioms RelativeFM.Spaces.Openness.isClosed_supp_of_dbCoh
+#print axioms RelativeFM.Spaces.Openness.isZero_pull_fst_iff
+#print axioms RelativeFM.Spaces.Openness.isClosed_image_derivedFibreSupport
+#print axioms RelativeFM.Spaces.Openness.loci_eq_compl_of_cones
+-- Corollary 12.5 (1), Fourier–Mukai partners
+#print axioms RelativeFM.Spaces.Openness.AreFourierMukaiPartners
+#print axioms RelativeFM.Spaces.Openness.areFourierMukaiPartners_baseChange
+#print axioms RelativeFM.Spaces.Openness.nonVacuity_lemma_12_2
+#print axioms RelativeFM.Spaces.Openness.nonVacuity_proposition_10_11_one
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core
@@ -1267,3 +1352,36 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Coherence.dbCohH_of_isZero
 #print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_isZero
 #print axioms RelativeFM.Spaces.Coherence.hasEtaleLocalProperty_baseSpace
+
+-- GL26 §9: Lemma 9.2 statement, Propositions 9.3, 9.6 from it (wave14/gl26-lemma92)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isNoethSepFpHom_of_isProperHom
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition93KernelStatement_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.corollary_9_4_of_lemma_5_15
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_nonVacuity
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_of_whiskerRight_comp_eq
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_μ_comp_counit
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_ε_comp_counit
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mateEquiv
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullPushData.theta_comp_map_beta_comp_counit
+#print axioms RelativeFM.Spaces.Elliptic.structureUnit_baseChange
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_pull_structureCone_iso
+#print axioms RelativeFM.Spaces.Elliptic.diagIdealTriangle_distinguished
+#print axioms RelativeFM.Spaces.Elliptic.isPullback_diagonal_cubeMap
+#print axioms RelativeFM.Spaces.Elliptic.torIndependent_diagonal_cubeMap
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_cone_of
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_of
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4
+#print axioms RelativeFM.Spaces.Elliptic.dbqc_obj₃
+#print axioms RelativeFM.Spaces.Elliptic.isAffineHom_diagonal
+#print axioms RelativeFM.Spaces.Elliptic.dqc_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_of
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1
+#print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration
+#print axioms RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement
+#print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
+#print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
+#print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4

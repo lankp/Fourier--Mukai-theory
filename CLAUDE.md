@@ -13,7 +13,8 @@ manuscript in `manuscripts/GL26/`, newer than the arXiv posting).
 **Dependencies: only Mathlib and AxiomMath's Stacks Project** (`results/STACKS_POLICY.md`).
 Everything else GL26 needs is proved here.  Results formalized along the way (LP26, which is
 complete; parts of Neeman's work; Lank 2026c Prop 1.4; Stacks tags missing from AxiomMath; ...)
-are listed in `README.md`, "Also formalized along the way".
+are listed in `README.md`, "Also formalized along the way" (the master list of items
+formalized from the literature beyond GL26).
 
 `results/COVERAGE.md` lists every numbered result with its status; `results/TODO.md` (generated)
 lists what is left.  Start there.  The abstract interfaces and affine models of the older layers
@@ -28,14 +29,16 @@ is recorded as such.
 1. **Waves target direct tasks.**  Each task is a named list of GL26 results (number and TeX
    label) with the files it may touch.  No exploratory or open-ended tasks; a task that finds its
    target blocked reports the precise obstacle at once and takes the next result.
-2. **Steps pulled from the literature are proved, not assumed.**  When GL26 cites a result
-   outside Mathlib and AxiomMath (Neeman, Lipman, ILN, Letz, Lank, ...), formalize what GL26
-   needs of it, for algebraic spaces only, citing the source in the docstring.  Add it to the
-   README list "Also formalized along the way".
+2. **Nothing is assumed except the dependencies.**  Whatever a proof needs that Mathlib and
+   AxiomMath lack is formalized here, whatever its source: a step GL26 leaves to the reader, a
+   Stacks tag missing from AxiomMath, a result of another paper (Neeman, Lipman, ILN, Letz,
+   Lank, ...).  Formalize what GL26 needs of it, for algebraic spaces only, citing the source in
+   the docstring.  Every item pulled from the literature beyond GL26 is recorded in the master
+   list of such items, `README.md`, "Also formalized along the way".
 3. **Ask.**  If a step of the manuscript is unclear, a statement looks wrong, or two readings
    are possible, send the precise question to the orchestrator, who asks the maintainer (an
-   author).  Do not guess and do not silently change a statement.  Record each answer in
-   `ORCHESTRATOR.md`, "Maintainer's answers".
+   author).  Do not guess and do not silently change a statement.  An answer is applied in the
+   brief of the task and in the docstrings it affects; no separate record is kept.
 4. **Decide effectively and efficiently.**  Check first whether the needed AxiomMath results
    are in the `Spaces` closure; route work to the session that already has the right build;
    prefer the shortest correct route; report a dead end quickly instead of working around it.
@@ -76,9 +79,11 @@ scripts/check_statements.sh             # pinned statements (also --spaces, --ve
 * `SpacesVerified` discharges the inputs and holds what can only be proved with the full
   AxiomMath build (~14 700 modules, ~12 h, 16 GB + 16 GB swap).  Only sessions that keep that
   build run it (the persistent verifier; a task whose brief says so).
-* After a container restart (`uptime`): `swapon /home/user/.swapfile; sysctl -w
-  vm.max_map_count=262144`, else imports fail with "failed to read file ...olean".  One heavy
-  build at a time per container.
+* After a container restart (`uptime`) the build needs swap and `vm.max_map_count=262144`, else
+  imports fail with "failed to read file ...olean".  A session-start hook in
+  `.claude/settings.json` restores both; if a build still fails that way, run `swapon
+  /home/user/.swapfile; sysctl -w vm.max_map_count=262144` by hand.  One heavy build at a time
+  per container.
 * Do not override `autoImplicit`, `relaxedAutoImplicit`, `maxSynthPendingDepth` in a file.
 
 ## Hard rules

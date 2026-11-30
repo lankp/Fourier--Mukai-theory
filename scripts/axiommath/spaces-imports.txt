@@ -190,3 +190,18 @@ StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
 # (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
 # MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
+# GL26 Proposition 9.3 (wave14/gl26-lemma92): a proper morphism into a Noetherian space is of
+# finite presentation (Stacks 06G4, `isFinitePresentation_of_isFiniteType`).  2 modules beyond the
+# list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation
+# GL26 §11 (wave14/gl26-section11): Gorenstein morphisms of algebraic spaces (Stacks 0E14), the
+# genus of a curve over a field (Stacks 0BY7), and Stacks 0CTQ (Tor independence after a flat base
+# change, used directly for Proposition 11.4).  76 modules beyond the list above (total closure
+# 5 090), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
+StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
+StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+# wave14/gl26-section12 (Spaces/Openness/ConeSupport.lean, GL26 Theorem 12.3): the support of a
+# finite type module on an algebraic space is closed (`isClosed_supportOfSheaf_of_isFiniteTypeOnSite`,
+# Stacks 07TZ).  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType

@@ -82,8 +82,9 @@ Branch + final commit hash (or "nothing pushed"), what was done, every open poin
   after the reset.
 * §6 over spaces is in `Spaces/Properness/`, `Spaces/Dbcoh/`; Appendix A in `Spaces/AppendixA/`,
   `Spaces/Supported/`; points in `Spaces/Points/`.  Reuse them, do not redefine.
-* Principles (CLAUDE.md, 30 November 2026): your task is a direct list of results; a step GL26
-  takes from the literature is proved here for algebraic spaces (cite the source in the docstring;
-  tell the orchestrator, who adds it to the README list); ask the orchestrator when a step or a
+* Principles (CLAUDE.md, 30 November 2026): your task is a direct list of results; nothing is
+  assumed except Mathlib and AxiomMath: anything a proof needs that they lack is proved here, for
+  algebraic spaces (cite the source in the docstring; if it comes from the literature beyond GL26,
+  tell the orchestrator, who records it in the master list in the README); ask the orchestrator when a step or a
   statement is unclear; report a blocked target at once; keep the code clean (reuse, no
   duplicated inputs, no dead code).

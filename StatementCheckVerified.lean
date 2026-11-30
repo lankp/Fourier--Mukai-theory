@@ -426,6 +426,59 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.qcqs_compactification_space
 #check @RelativeFM.SpacesVerified.Duality.nonempty_rhoData
 #check @RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
+#check @RelativeFM.SpacesVerified.coherentPullback
+#check @RelativeFM.SpacesVerified.coherentEtaleChart
+#check @RelativeFM.SpacesVerified.dplusCoh_pull_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.dbCohH_pull_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.dplusCoh_of_pull_chart_unconditional
+#check @RelativeFM.SpacesVerified.dbCohH_of_pull_chart_unconditional
+#check @RelativeFM.SpacesVerified.coherence_etaleLocal_nonVacuity
+#check @RelativeFM.SpacesVerified.Section6.proposition312_3_1
+#check @RelativeFM.SpacesVerified.Section6.proposition312SomeClosed
+#check @RelativeFM.SpacesVerified.Section6.prop_6_15_1_unconditional
+#check @RelativeFM.SpacesVerified.Section6.lemma_6_14_unconditional
+#check @RelativeFM.SpacesVerified.Section6.thm_6_16_fst_of_one_unconditional
+#check @RelativeFM.SpacesVerified.Section6.thm_6_16_snd_of_one_unconditional
+#check @RelativeFM.SpacesVerified.Section6.thm_6_16_fst_one_iff_six_unconditional
+#check @RelativeFM.SpacesVerified.Section6.thm_6_16_snd_one_iff_six_unconditional
+#check @RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional
+#check @RelativeFM.SpacesVerified.closedPointResidue
+#check @RelativeFM.SpacesVerified.proposition_6_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_3_unconditional
+#check @RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
+#check @RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
+#check @RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
+#check @RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
+#check @RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
+#check @RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
+#check @RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#check @RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
+#check @RelativeFM.SpacesVerified.Section6.lemma67Statement
+#check @RelativeFM.SpacesVerified.Section6.lemma32Statement
+#check @RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional
+#check @RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
+#check @RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
+#check @RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
+#check @RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
+#check @RelativeFM.SpacesVerified.Duality.coh_representedZariskiPullback_iff
+#check @RelativeFM.SpacesVerified.Duality.coh_of_iso
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_of_iso
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.coherentPullback
+#check @RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.dplusQc_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.coherentEtaleChart
+#check @RelativeFM.SpacesVerified.Duality.exists_affine_surjective_chart
+#check @RelativeFM.SpacesVerified.Duality.exists_noetherian_chart
+#check @RelativeFM.SpacesVerified.Duality.nonempty_compactification_p_comp_j
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.lemma_5_15
+#check @RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -838,3 +891,56 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.qcqs_compactification_space
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData
 #print axioms RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
+#print axioms RelativeFM.SpacesVerified.coherentPullback
+#print axioms RelativeFM.SpacesVerified.coherentEtaleChart
+#print axioms RelativeFM.SpacesVerified.dplusCoh_pull_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.dbCohH_pull_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.dplusCoh_of_pull_chart_unconditional
+#print axioms RelativeFM.SpacesVerified.dbCohH_of_pull_chart_unconditional
+#print axioms RelativeFM.SpacesVerified.coherence_etaleLocal_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Section6.proposition312_3_1
+#print axioms RelativeFM.SpacesVerified.Section6.proposition312SomeClosed
+#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.lemma_6_14_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_fst_of_one_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_snd_of_one_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_fst_one_iff_six_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_snd_one_iff_six_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional
+#print axioms RelativeFM.SpacesVerified.closedPointResidue
+#print axioms RelativeFM.SpacesVerified.proposition_6_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_3_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
+#print axioms RelativeFM.SpacesVerified.Section6.lemma67Statement
+#print axioms RelativeFM.SpacesVerified.Section6.lemma32Statement
+#print axioms RelativeFM.SpacesVerified.Section6.lemma_8_3_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
+#print axioms RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
+#print axioms RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
+#print axioms RelativeFM.SpacesVerified.Duality.coh_representedZariskiPullback_iff
+#print axioms RelativeFM.SpacesVerified.Duality.coh_of_iso
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_of_iso
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.coherentPullback
+#print axioms RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.dplusQc_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.coherentEtaleChart
+#print axioms RelativeFM.SpacesVerified.Duality.exists_affine_surjective_chart
+#print axioms RelativeFM.SpacesVerified.Duality.exists_noetherian_chart
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_compactification_p_comp_j
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
