@@ -1,5 +1,14 @@
 # Orchestrator handoff
 
+**Project** (maintainer, 30 November 2026): the goal is GL26, formalized over algebraic spaces from
+Mathlib and AxiomMath's Stacks Project only; LP26 is complete (tag `lp26-complete`).  Working
+principles are in `CLAUDE.md`: waves of direct tasks (named results, named files); literature
+steps are proved for spaces and added to the README list "Also formalized along the way";
+questions go to the maintainer and answers are recorded below; decide quickly and route work to
+the session that has the right build; keep code and architecture clean.
+The repository will become open source with a site modelled on stacks.math.columbia.edu and
+stacks.axiommath.ai (maintainer, 30 November 2026): keep labels, docstrings and `COVERAGE.md` exact.
+
 
 **Builds and workers** (maintainer, 28 November 2026: quality, accuracy and speed first).
 * *Full build kept, not rebuilt.*  Only sessions that already hold the complete AxiomMath build do

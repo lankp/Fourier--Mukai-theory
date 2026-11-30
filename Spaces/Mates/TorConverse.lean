@@ -30,8 +30,8 @@ them:
   footnote on Stacks 03KR and Lemma 2.3 (3)): for `s : Y ⟶ X` separated and étale, every
   `F ∈ D_qc(Y)` is a retract of `Ls^*E` for some `E ∈ D_qc(X)` (namely `E = Rs_*F`: the diagonal
   of `s` is open and closed, AxiomMath's `exists_diagonalComplement_decomposition`, and
-  `Ls^*Rs_*F ≅ Rpr₁_* Lpr₂^*F` by flat base change).  In neither AxiomMath nor the tree; to be
-  proved.
+  `Ls^*Rs_*F ≅ Rpr₁_* Lpr₂^*F` by flat base change).  Proved:
+  `Mates.essentialDensity` (`Spaces/Mates/EssentiallyDense.lean`).
 * `AffineLipmanStatement`: **the affine case** (Lipman, Lemma 3.10.3.1): for affine `U₀ → W₀ ← V₀`
   in the site and the fibered square of the represented spaces, `θ` invertible at `𝒪_{U₀}`
   implies `Tor_i^{Γ(W₀)}(Γ(U₀), Γ(V₀)) = 0` for `i > 0`.  Its proof needs AxiomMath's affine
