@@ -72,14 +72,15 @@ abbrev diagKernel : D B S hS (pullback f f) :=
 
 /-! ### The diagonal is quasi-compact and quasi-separated -/
 
-/-- The diagonal `Δ : Y ⟶ Y ×_{S'} Y` of a separated morphism is quasi-compact: up to the
-identification of `Y ×_{S'} Y` with the presheaf fibre product (Stacks 02X2), it is the presheaf
-diagonal, a closed immersion, hence quasi-compact (Stacks 04CG). -/
-theorem isQuasiCompact_diagonal (hf : IsProperHom f) :
-    IsQuasiCompact B S hS (pullback.diagonal f).hom := by
+/-- **The diagonal of `AlgebraicSpaces` is the presheaf diagonal** up to the identification of
+`Y ×_{S'} Y` with the presheaf fibre product (Stacks 02X2): the square with `𝟙`, the diagonal of
+`f` in `AlgebraicSpaces B S hS`, the diagonal of the underlying morphism of presheaves `f.hom` and
+the comparison isomorphism is cartesian.  Used to transport properties of the presheaf diagonal
+(a closed immersion for `f` separated) to `pullback.diagonal f`. -/
+theorem isPullback_diagonal_hom :
+    IsPullback (𝟙 Y.obj) (pullback.diagonal f).hom (pullback.diagonal f.hom)
+      (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f f)).isoPullback.hom := by
   have hP := AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f f)
-  have hd : IsQuasiCompact B S hS (pullback.diagonal f.hom) :=
-    isQuasiCompact_of_isClosedImmersion' B S hS hf.1
   have hw : (pullback.diagonal f).hom ≫ hP.isoPullback.hom = pullback.diagonal f.hom := by
     apply pullback.hom_ext
     · rw [Category.assoc, IsPullback.isoPullback_hom_fst, pullback.diagonal_fst,
@@ -88,10 +89,15 @@ theorem isQuasiCompact_diagonal (hf : IsProperHom f) :
     · rw [Category.assoc, IsPullback.isoPullback_hom_snd, pullback.diagonal_snd,
         ← ObjectProperty.FullSubcategory.comp_hom, pullback.diagonal_snd]
       rfl
-  have sq : IsPullback (𝟙 Y.obj) (pullback.diagonal f).hom (pullback.diagonal f.hom)
-      hP.isoPullback.hom :=
-    IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, hw]⟩
-  exact IsQuasiCompact.of_isPullback B S hS sq hd
+  exact IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, hw]⟩
+
+/-- The diagonal `Δ : Y ⟶ Y ×_{S'} Y` of a separated morphism is quasi-compact: up to the
+identification of `Y ×_{S'} Y` with the presheaf fibre product (`isPullback_diagonal_hom`), it is
+the presheaf diagonal, a closed immersion, hence quasi-compact (Stacks 04CG). -/
+theorem isQuasiCompact_diagonal (hf : IsProperHom f) :
+    IsQuasiCompact B S hS (pullback.diagonal f).hom :=
+  IsQuasiCompact.of_isPullback B S hS (isPullback_diagonal_hom f)
+    (isQuasiCompact_of_isClosedImmersion' B S hS hf.1)
 
 /-- The diagonal is quasi-separated: it is a monomorphism (`Δ ≫ p₁ = 𝟙`), and monomorphisms are
 quasi-separated (AxiomMath's `isQuasiSeparated_of_mono`). -/

@@ -109,24 +109,13 @@ theorem dbqc_obj₃ (h06UQ : Tag06UQInput B S hS) {Z : AlgebraicSpaces B S hS}
 variable {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 
 /-- The diagonal `Δ_f : Y ⟶ Y ×_X Y` of a separated (e.g. proper) morphism is **affine**: up to
-the identification of `Y ×_X Y` with the presheaf fibre product (Stacks 02X2) it is the presheaf
-diagonal, a closed immersion, hence affine (Stacks 07U2, AxiomMath's
+the identification of `Y ×_X Y` with the presheaf fibre product (`Kernels.isPullback_diagonal_hom`)
+it is the presheaf diagonal, a closed immersion, hence affine (Stacks 07U2, AxiomMath's
 `isAffineHom_of_isClosedImmersion`; base change, Stacks 03WI). -/
 theorem isAffineHom_diagonal (hf : IsProperHom f) :
-    IsAffineHom B S hS (pullback.diagonal f).hom := by
-  have hP := AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f f)
-  have hw : (pullback.diagonal f).hom ≫ hP.isoPullback.hom = pullback.diagonal f.hom := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, IsPullback.isoPullback_hom_fst, pullback.diagonal_fst,
-        ← ObjectProperty.FullSubcategory.comp_hom, pullback.diagonal_fst]
-      rfl
-    · rw [Category.assoc, IsPullback.isoPullback_hom_snd, pullback.diagonal_snd,
-        ← ObjectProperty.FullSubcategory.comp_hom, pullback.diagonal_snd]
-      rfl
-  have sq : IsPullback (𝟙 Y.obj) (pullback.diagonal f).hom (pullback.diagonal f.hom)
-      hP.isoPullback.hom :=
-    IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, hw]⟩
-  exact IsAffineHom.of_isPullback sq (isAffineHom_of_isClosedImmersion B S hS _ hf.1)
+    IsAffineHom B S hS (pullback.diagonal f).hom :=
+  IsAffineHom.of_isPullback (isPullback_diagonal_hom f)
+    (isAffineHom_of_isClosedImmersion B S hS _ hf.1)
 
 /-! ### Lemma 11.1 -/
 
@@ -169,7 +158,8 @@ theorem isRelativelyPerfect_diagCone (hf : IsProperHom f) (r : pullback f f ⟶ 
     have hA' : Dbqc Y ((pull Δ).obj ((pull r).obj A)) :=
       Perfectness.dbqc_of_iso ((diagPullIsoOf f r hΔr).app A).symm hA
     refine Perfectness.dbqc_of_iso
-      ((asIso (projectionFormulaMap Δ (structureObj Y) ((pull r).obj A))) ≪≫ (push Δ).mapIso ((tensorLeftUnitor Y).app _)).symm ?_
+      ((asIso (projectionFormulaMap Δ (structureObj Y) ((pull r).obj A))) ≪≫
+        (push Δ).mapIso ((tensorLeftUnitor Y).app _)).symm ?_
     obtain ⟨⟨a, b, ha, hb⟩, hq⟩ := (Perfectness.dbqc_iff _).1 hA'
     exact (Perfectness.dbqc_iff _).2 ⟨⟨a, b, isGE_push Δ _ a ha,
       isLE_push_of_isAffineHom hle Δ (isAffineHom_diagonal f hf) _ hq b hb⟩,
