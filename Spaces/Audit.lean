@@ -43,6 +43,7 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.ClosedPoints
 import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
@@ -1337,6 +1338,12 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
+
+-- Closed points and field-valued points (`Spaces/Points/ClosedPoints.lean`)
+#print axioms RelativeFM.Spaces.Points.exists_isClosedPt_of_isClosed
+#print axioms RelativeFM.Spaces.Points.ClosedPointFiniteTypeStatement
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_of_isAffineHom
+#print axioms RelativeFM.Spaces.Points.Representative.isQuasiAffineHom_hom
 
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
