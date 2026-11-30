@@ -63,6 +63,7 @@ import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
 import Spaces.DescentAscent.Theorem1013
+import Spaces.DescentAscent.Proposition1011Two
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
@@ -1343,6 +1344,16 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.Tag08FVOneInput
+#print axioms RelativeFM.Spaces.DescentAscent.dbCoh_obj₃
+#print axioms RelativeFM.Spaces.DescentAscent.fullyFaithfulOn_of_isIso_unit_app
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_of_isIso_pull_closedPt
+#print axioms RelativeFM.Spaces.DescentAscent.Proposition1011TwoStatement
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_two_core
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_two_of
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_representative
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_of
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_1_6_of
 
 -- Closed points and field-valued points (`Spaces/Points/ClosedPoints.lean`)
 #print axioms RelativeFM.Spaces.Points.exists_isClosedPt_of_isClosed
