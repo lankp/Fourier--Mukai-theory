@@ -138,10 +138,11 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-lemma720-converse` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm; merged 29 Nov: Tor from charts, both pastings of θ, the cube step; targets for Prop 1.4 and the affine step) | Lemma 7.20 (1)⇒(3) | `Spaces/Mates/` |
 | `wave14/gl26-prop512` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Prop 5.12; Prop 5.16 as far as possible without 5.15 | `Spaces/QuasiPerfectRest/` |
 | `wave14/lank26c-prop14` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged: Prop 1.4 proved, `Mates.essentialDensity`) | Lank 2026c Prop 1.4 (for Lemma 7.20 (1)⇒(3)) | `Spaces/Mates/` |
-| `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
+| `wave14/perfect-dualizable` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm; merged 30 Nov: 0FPV, `Lf^*` braided, Prop 5.12 (I)) | perfect ⇒ dualizable in `D_qc`; Prop 5.12 (I) | `Spaces/Mates/`, `Spaces/QuasiPerfectRest/` |
 | `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, Opus, warm full build) | Lemma 5.15; Lemma 2.21 (1)–(3) and the finite-tor-dim clauses | `SpacesVerified/Duality/` |
 | `wave14/gl26-section8` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus) | Def 8.1, Lemmas 8.3, 8.5 (factorized) | `Spaces/Reflexive/` |
 | `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`, Opus) | Prop 11.4; definitions for Thm 1.7 (elliptic fibrations, Gorenstein, fibre genus) and its statement over spaces; Lemma 11.1 (factorized) | `Spaces/Elliptic/` |
+| `wave14/gl26-section9-start` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemmas 9.1, 9.2; Props 9.3, 9.6, Lemma 9.5 (factorized) | `Spaces/BaseChangeAdjoints/` |
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
 

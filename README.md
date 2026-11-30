@@ -59,7 +59,8 @@ statement differs from the paper's (for example a hypothesis that turned out not
 * **Lank 2026c**, Proposition 1.4: for `s` separated étale, `Ls^*` is essentially dense.
 * **Stacks Project results not in AxiomMath for algebraic spaces**: Tag 068W (perfectness from
   the fibres), Tag 08J9 (tensor–hom), the tensor product of pseudo-coherent complexes on a
-  Noetherian space (09J9).
+  Noetherian space (09J9), 0FPV in the derived tensor structure (perfect complexes are
+  dualizable), 0A9C and 0A9P (base change for `f^×` across open immersions).
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.
