@@ -190,3 +190,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
 # (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
 # MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
+# GL26 Proposition 9.3 (wave14/gl26-lemma92): a proper morphism into a Noetherian space is of
+# finite presentation (Stacks 06G4, `isFinitePresentation_of_isFiniteType`).  2 modules beyond the
+# list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation

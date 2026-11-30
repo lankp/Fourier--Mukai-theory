@@ -22,6 +22,12 @@ GL26 Lemma 9.1, `lem:base_change_relative_formula`) and `lemma_9_2_perfect_of`
   and the identity square is fibered; so all hypotheses of `lemma_9_1_of` hold.
 * `lemma_9_2_perfect_nonVacuity`: moreover a coherator of the base space exists (Stacks 0CR4)
   and `0 ∈ D_qc` is perfect; so all hypotheses of `lemma_9_2_perfect_of` hold.
+* `lemma_9_2_nonVacuity`: the hypotheses of `Lemma92Statement` and of `prop_9_3_of_lemma_9_2`,
+  `prop_9_6_of_lemma92Statement` (`Proposition93.lean`) on the identity square of the base space:
+  Noetherian, `𝟙` proper, flat and quasi-affine, a coherator, and `E = 0` in `D^b_coh`,
+  relatively perfect, quasi-perfect and pseudo-coherent.  (The invertibility `hθ` of the
+  `^*`-`_*` base change map holds for every square with a flat side, Stacks 08IR,
+  `Mates.Tag08IRInput`.)
 
 The premises are not vacuous in general either: for `f` proper, flat and of finite presentation
 they are GL26 Lemma 2.23 (1) and Stacks 0E5I (1) (module docstring of `UpperTimes.lean`).  The
@@ -106,5 +112,28 @@ theorem lemma_9_2_perfect_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
   have hN := isNoetherianSpace_baseSpace B S hS hqs hZ
   exact ⟨⟨baseSpace B S hS, hN.1, hN.2.1⟩, hN, ⟨_, ⟨coheratorAdj h0CR4 hZ _ hN.1 hN.2.1⟩⟩,
     Perf_of_isZero (Limits.isZero_zero _)⟩
+
+/-- **Lemma 9.2 and Propositions 9.3, 9.6 (from Lemma 9.2), non-vacuity**: over an affine,
+locally Noetherian base scheme `S`, the identity of the base space is proper, flat and
+quasi-affine between Noetherian objects of `Sp`, the base space has a coherator, and `E = 0` is
+in `D^b_coh`, relatively perfect, quasi-perfect and pseudo-coherent. -/
+theorem lemma_9_2_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
+    (h06LT : Tag06LTInput B S hS) (hqc : IsQuasiCompactOfIsIsoInput B S hS)
+    (huc : UniversallyClosedOfIsIsoInput B S hS) (h0CR4 : Tag0CR4Input B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsLocallyNoetherian S] :
+    ∃ (X : Sp B S hS hZ), IsNoetherian B S hS hZ X.obj.1 ∧
+      IsProper B S hS (𝟙 X : X ⟶ X).hom.hom ∧ IsFlat B S hS (𝟙 X : X ⟶ X).hom.hom ∧
+      IsQuasiAffineHom (𝟙 X : X ⟶ X).hom ∧
+      (∃ Q : D B S hS X.obj ⥤ (Dqc X.obj).FullSubcategory, Nonempty ((Dqc X.obj).ι ⊣ Q)) ∧
+      DbCoh X.obj (zeroQc X.obj).obj ∧ IsRelativelyPerfect (𝟙 X : X ⟶ X).hom (zeroQc X.obj).obj ∧
+      IsQuasiPerfect (𝟙 X : X ⟶ X).hom (zeroQc X.obj).obj ∧
+      IsPseudoCoherent X.obj (zeroQc X.obj).obj := by
+  have hN := isNoetherianSpace_baseSpace B S hS hqs hZ
+  exact ⟨⟨baseSpace B S hS, hN.1, hN.2.1⟩, hN, isProperHom_id B S hS h06LT hqc huc _,
+    isFlat_of_isEtale B S hS (isEtale_of_isIso B S hS _), isQuasiAffineHom_id _,
+    ⟨_, ⟨coheratorAdj h0CR4 hZ _ hN.1 hN.2.1⟩⟩, DbCoh_of_isZero (Limits.isZero_zero _),
+    isRelativelyPerfect_of_isZero _ (Limits.isZero_zero _),
+    isQuasiPerfect_of_isZero _ (Limits.isZero_zero _),
+    IsPseudoCoherent_of_isZero (Limits.isZero_zero _)⟩
 
 end RelativeFM.Spaces.BaseChangeAdjoints

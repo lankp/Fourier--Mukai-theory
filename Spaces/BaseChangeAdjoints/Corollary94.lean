@@ -31,7 +31,8 @@ each `Y_i`, and let `Φ_{K'}` be the right adjoint of `Φ_K` on `D_qc` (Proposit
 * `Proposition93KernelStatement`: the "in particular" clause of **Proposition 9.3**
   (`prop:right_adjoint_pullback`) at `t = 1`: `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and
   pseudo-coherent.  GL26 derives it from Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,
-  open here) and `lem:quasi-perfect_bounded`; it is a premise.
+  open here) and `lem:quasi-perfect_bounded`; it is a premise here, and is derived from
+  `Reflexive.Lemma515Statement` in `Proposition93.lean` (`proposition93KernelStatement_of`).
 * **`corollary_9_4_of`: Corollary 9.4**, from `Proposition93KernelStatement` (open: it rests on
   Lemma 5.15) and Proposition 6.2 (`Properness.Proposition62Statement`, premise `h62`, proved:
   `Properness.proposition_6_2`), by GL26's proof:
