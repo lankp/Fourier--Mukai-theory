@@ -139,6 +139,13 @@ import Spaces.QuasiPerfectRest.TensorComparison
 import Spaces.QuasiPerfectRest.TensorUnit
 import Spaces.QuasiPerfectRest.Theorem518
 import Spaces.QuasiPerfectRest.Zero
+import Spaces.Reflexive.Basic
+import Spaces.Reflexive.Inputs
+import Spaces.Reflexive.Involution
+import Spaces.Reflexive.Lemma83
+import Spaces.Reflexive.NonVacuity
+import Spaces.Reflexive.Pullback
+import Spaces.Reflexive.QcBridge
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.Inputs
 import Spaces.RelPerfect.Locality

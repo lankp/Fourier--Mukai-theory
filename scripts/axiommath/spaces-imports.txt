@@ -186,3 +186,7 @@ StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
 # MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerfect
 StacksFrontier.AlgebraicGeometry.Spaces.NoetherianPoints
+# GL26 Lemma 8.5 (wave14/gl26-section8): `𝒪_X` is coherent on a Noetherian algebraic space
+# (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf

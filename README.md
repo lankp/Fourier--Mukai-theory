@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-49 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+48 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -34,10 +34,11 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13, 5.14, Propositions 5.6, 5.12, 5.16, Theorem 5.18 (5.18 from AxiomMath inputs, discharged in `SpacesVerified` next).  Open: Lemma 5.15 |
 | §6 Properness and base change | done: Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.15, Theorem 6.16, Corollary 6.18 and Theorem 1.5 (6.2, 6.14–6.18 from AxiomMath inputs, discharged in `SpacesVerified` next); Proposition 6.8 (1)⇒(2).  Open: Proposition 6.8 ⇐ (needs Theorem 1.3, which is proved up to one step on residue fields of closed points) |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
-| §8 Derived reflexivity | in progress |
+| §8 Derived reflexivity | done: Definition 8.1; Lemma 8.3 except (2)⇒(1); Lemma 8.5 (waits only for Lemma 5.15).  Open: Lemma 8.3 (2)⇒(1) |
 | §9 Base change for adjoints | Lemma 9.1 (from two base-change hypotheses), 9.2 (perfect case), 9.3, 9.5, 9.6 (conditional on §5 results); in progress |
 | §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2, Proposition 10.5; Lemma 10.9 and Proposition 10.12 (fully faithful case; the equivalence case and Corollary 9.4 wait only for Lemma 5.15).  Open: Proposition 10.11, Theorem 10.13 |
-| §11 Elliptic fibrations, §12 Openness of loci | open |
+| §11 Elliptic fibrations | in progress |
+| §12 Openness of loci | done: Proposition 12.8 (from AxiomMath inputs, discharged in `SpacesVerified` next).  Open: the rest |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
 | Main theorems 1.2, 1.3, 1.6, 1.7 | open (1.2, 1.3, 1.6 are stated over algebraic spaces) |

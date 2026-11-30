@@ -45,6 +45,7 @@ import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
+import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
@@ -1086,6 +1087,27 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.essentiallyDense₀_pull
 #print axioms RelativeFM.Spaces.Mates.isEtale_isSeparated_id
 
+-- GL26 §8, derived reflexivity (wave14/gl26-section8)
+#print axioms RelativeFM.Spaces.Reflexive.reflexMap_comp_doubleDualIsoOfIso
+#print axioms RelativeFM.Spaces.Reflexive.isDerivedReflexive_iff_of_iso
+#print axioms RelativeFM.Spaces.Reflexive.IsDerivedReflexive.nonempty_iso
+#print axioms RelativeFM.Spaces.Reflexive.derivedTensorBraiding_hom
+#print axioms RelativeFM.Spaces.Reflexive.transpose_sheafHomPullbackMap
+#print axioms RelativeFM.Spaces.Reflexive.pull_map_reflexMap_comp
+#print axioms RelativeFM.Spaces.Reflexive.isIso_pull_map_reflexMap_iff
+#print axioms RelativeFM.Spaces.Reflexive.IsDerivedReflexive.pull
+#print axioms RelativeFM.Spaces.Reflexive.isDerivedReflexive_of_pull
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_3
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_3_of_twoImpOne
+#print axioms RelativeFM.Spaces.Reflexive.bidualNu_eq_qcReflexMap
+#print axioms RelativeFM.Spaces.Reflexive.qcReflexMap_comp
+#print axioms RelativeFM.Spaces.Reflexive.isIso_qcReflexMap_iff
+#print axioms RelativeFM.Spaces.Reflexive.dplusCoh_of_iso
+#print axioms RelativeFM.Spaces.Reflexive.structureQcObj_mem_dplusCoh
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_5
+#print axioms RelativeFM.Spaces.Reflexive.isDerivedReflexive_zero
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_3_hypotheses_satisfiable
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_5_hypotheses_satisfiable
 -- Perfect objects are dualizable (Stacks 0FPV); `Lf^*` symmetric monoidal (GL26 Lemma 2.13);
 -- GL26 Proposition 5.12 for perfect `B` (wave 14, `wave14/perfect-dualizable`)
 #print axioms RelativeFM.Spaces.Mates.derivedTensorBraiding
@@ -1119,7 +1141,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect_iso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect_nonVacuity
-
 -- GL26 Lemma 9.1 (wave 14, `wave14/gl26-section9-start`, `Spaces/BaseChangeAdjoints/`)
 #print axioms RelativeFM.BaseChangeMates.PullPushData.beta_vert_comp_app
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_beta_vert_comp_app
@@ -1143,7 +1164,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.etaleChartBaseChange_of_isIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.affineBaseChange_of_isIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_nonVacuity
-
 -- GL26 Lemma 9.2, reduction and perfect case (`Spaces/BaseChangeAdjoints/RelativeDual.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullStructureQcIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.betaStructure
@@ -1153,7 +1173,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_nonVacuity
-
 -- GL26 Proposition 9.3, Lemma 9.5, Proposition 9.6, factorized (`BaseChangeAdjoints/Transform.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transform
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdj
@@ -1164,7 +1183,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma_9_2
-
 -- GL26 Corollary 9.4 (statement, `BaseChangeAdjoints/Corollary94.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.Corollary94Statement
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.Proposition93KernelStatement
@@ -1195,7 +1213,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_of_corollary_9_4
 #print axioms RelativeFM.Spaces.DescentAscent.isIso_of_bijective_postcomp_of_detects
 #print axioms RelativeFM.Spaces.DescentAscent.isEquivalence_of_isEquivalenceOn
-
 -- GL26 Propositions 10.5 and 10.12 (`DescentAscent/Ascent.lean`, `DescentAscent/Proposition1012.lean`)
 #print axioms RelativeFM.Spaces.DescentAscent.app_comp_map_eq
 #print axioms RelativeFM.Spaces.DescentAscent.bijective_map_of_mates
@@ -1212,7 +1229,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_core
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_of_corollary_9_4
-
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
 #print axioms RelativeFM.Spaces.Coherence.CoherentEtaleChartInput
