@@ -11,6 +11,7 @@ import Spaces.BaseChange.Lemma102
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
+import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Duality.NonVacuity
 import Spaces.InternalHom.NonVacuity
@@ -789,6 +790,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_14
+#print axioms RelativeFM.Spaces.Dbcoh.Corollary14Statement
+#print axioms RelativeFM.Spaces.Dbcoh.corollary_1_4_mp
+#print axioms RelativeFM.Spaces.Dbcoh.corollary_1_4_of_theorem_1_3
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core

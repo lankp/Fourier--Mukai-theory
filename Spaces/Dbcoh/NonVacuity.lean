@@ -43,6 +43,9 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   (`nonVacuity_prop_6_15`, `nonVacuity_faithfullyFlat`; every point has a representative, and a
   morphism from a field to a quasi-separated space is quasi-affine, `isQuasiAffineHom_hom`).
   The statement hypothesis `RelPerfect.Lemma44Statement` is proved in `SpacesVerified`.
+* **Corollary 1.4** (`Corollary14Statement`, `Spaces/Dbcoh/Corollary14.lean`): the base space is
+  Noetherian and its identity proper (`nonVacuity_proposition_6_8`), and the zero kernel lies in
+  `D^-_coh` (`nonVacuity_lemma_6_14`).
 
 The inputs `Statements.Tag06LTInput`, `IsQuasiCompactOfIsIsoInput`,
 `UniversallyClosedOfIsIsoInput`, `IsFlatIdInput`, `AffineQuasiSeparatedInput`
