@@ -48,6 +48,7 @@ import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -1266,3 +1267,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_nonVacuity
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_of_whiskerRight_comp_eq
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullPushData.theta_comp_map_beta_comp_counit
