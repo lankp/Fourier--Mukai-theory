@@ -10,9 +10,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 `results/STACKS_POLICY.md`): each input is a `Prop` whose statement is the AxiomMath statement
 verbatim, discharged in `SpacesVerified` by the AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `PullUnitCompInput` | 0D6D at `𝒪[0]` | `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_unit_comp` | `Spaces/SmallEtaleDerivedPullbackUnitComp.lean` |
+* `PullUnitCompInput` (Stacks 0D6D at `𝒪[0]`): AxiomMath's
+  `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_unit_comp`, in
+  `Spaces/SmallEtaleDerivedPullbackUnitComp.lean`.
 
 (path relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
