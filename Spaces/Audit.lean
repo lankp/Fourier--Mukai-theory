@@ -1057,6 +1057,7 @@ open RelativeFM.Spaces
 -- GL26 Lemma 2.13, monoidal: `D(𝒪_X)`, `D_qc(X)` symmetric monoidal, `Lf^*` monoidal (wave 14,
 -- `Spaces/Mates/Monoidal.lean`, `MonoidalRestrict.lean`, `MonoidalPull.lean`)
 #print axioms RelativeFM.Spaces.Mates.PullTensorAssocInput
+#print axioms RelativeFM.Spaces.Mates.PullTensorCompInput
 #print axioms RelativeFM.Spaces.Mates.monoidalD
 #print axioms RelativeFM.Spaces.Mates.curriedTensor_monoidalD
 #print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalD
@@ -1281,7 +1282,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mateEquiv
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.app_unit_comp_η_of_δ
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_of_δ
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullTensorCompInput
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pushPairing_eq_μ
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_whiskerRight_comp_iso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_whiskerRight_whiskerLeft_comp

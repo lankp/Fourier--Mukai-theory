@@ -27,13 +27,15 @@ previous import closure of `Spaces`; added to `scripts/axiommath/spaces-imports.
 | `TorIndependentSymmInput` | (08IP is symmetric) | `AlgebraicGeometry.Space.TorIndependent.symm` | `Spaces/TorIndependenceComp.lean` |
 | `PullTensorAssocInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the associators of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity` | `Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean` |
 | `TorIndependentCompRightInput` | (Tor independence along a horizontal composition; cf. 08IQ) | `AlgebraicGeometry.Space.torIndependent_comp_right_of_isPullback` | `Spaces/TorIndependenceComp.lean` |
+| `PullTensorCompInput` | 07A4 with 0D6D (the isomorphism of 07A4 is compatible with the composition isomorphisms of `L(-)^*`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp` | `Spaces/SmallEtaleDerivedPullbackTensorComp.lean` |
 | `PullTensorBraidingInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the commutativity constraints of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding` | `Spaces/AffineChartwiseBaseChangeTensorRight.lean` |
 | `TensorHomDiagonalPerfectInput` | 0E4Q (1) (`P ⊗^L R𝓗om(M, K) ⟶ R𝓗om(M, P ⊗^L K)` is invertible for `M` perfect) | `AlgebraicGeometry.Space.isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect` | `Spaces/Perfect/SmallEtaleDerivedDualExactPairing.lean` |
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
 `PullTensorAssocInput` (wave 14) is used by GL26 Lemma 2.13, monoidal part
-(`Spaces/Mates/MonoidalPull.lean`); `PullTensorBraidingInput` by its symmetric part
+(`Spaces/Mates/MonoidalPull.lean`); `PullTensorCompInput` by the monoidality of the composition
+isomorphisms `d_{f,g}` (`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`); `PullTensorBraidingInput` by its symmetric part
 (`Spaces/Mates/BraidedPull.lean`); `TensorHomDiagonalPerfectInput` by the dualizability of perfect
 objects (`Spaces/Mates/Dualizable.lean`, Stacks 0FPV).  The import closures of the modules of the
 last two are outside the closure of `Spaces` (8 297 and 7 080 modules more, with
@@ -193,5 +195,31 @@ def TensorHomDiagonalPerfectInput : Prop :=
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
       (fun A A' A'' => (smallEtaleDerivedTensorProduct B S hS X).associatorGeneral A A' A'')
       P M K)
+
+/-- **Stacks 07A4 is compatible with composition** (with the composition isomorphisms of Stacks
+0D6D), for morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of algebraic spaces: the compositor
+`c : Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` carries the isomorphism of 07A4 for `f ≫ g` to `Lf^*` of the one
+for `g`, followed by the one for `f` and `c` in each tensor factor.  In the language of
+`Spaces/Mates/MonoidalPull.lean`: `c` is compatible with the comparison morphisms `δ` of the
+monoidal functors `Lg^* ⋙ Lf^*` and `L(f ≫ g)^*` (`BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`).  AxiomMath:
+`AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp`
+(`Spaces/SmallEtaleDerivedPullbackTensorComp.lean`), verbatim, with
+`smallEtaleDerivedModulePullbackCompIso B S hS f g` written out by its body
+`BaseChange.moduleCompIso f g` (as in `Spaces/BaseChange/Inputs.lean`, where the body is checked to
+agree by `rfl`).  The import closure of that module contains `MilnorPatching.Relative` (through
+`AlgebraicGeometry.Descent.ModuleBaseChange`). -/
+def PullTensorCompInput : Prop :=
+  ∀ {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z),
+    Functor.whiskerLeft (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Z))
+          (BaseChange.moduleCompIso f g).hom ≫
+        (smallEtaleDerivedPullbackTensorIso (f ≫ g)).hom =
+      Functor.whiskerRight (smallEtaleDerivedPullbackTensorIso g).hom
+          (smallEtaleDerivedModulePullback B S hS f) ≫
+        Functor.whiskerLeft ((smallEtaleDerivedModulePullback B S hS g).prod
+            (smallEtaleDerivedModulePullback B S hS g))
+          (smallEtaleDerivedPullbackTensorIso f).hom ≫
+        Functor.whiskerRight
+          (NatTrans.prod (BaseChange.moduleCompIso f g).hom (BaseChange.moduleCompIso f g).hom)
+          (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
 
 end RelativeFM.Spaces.Mates
