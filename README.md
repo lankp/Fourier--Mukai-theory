@@ -67,6 +67,9 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   Noetherian space (09J9), 0FPV in the derived tensor structure (perfect complexes are
   dualizable), 0A9C and 0A9P (base change for `f^×` across open immersions), 0FWI (`t^! ≅ Lt^*` for `t` étale), 07UB for
   complexes (`D^+_coh` and `D^b_coh` are preserved by flat pullback and descend along étale charts).
+* **Doctrinal adjunction** (Kelly), the 2-cell half: the mate of a monoidal natural
+  transformation between strong monoidal composites is monoidal for the lax structures of the
+  right adjoints (`Spaces/BaseChangeAdjoints/MonoidalMate.lean`).
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.

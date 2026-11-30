@@ -19,14 +19,14 @@ assumed and no theorem is used.
 
 ## Dictionary
 
-| GL26 | here | AxiomMath / Mathlib |
-|---|---|---|
-| `f` Gorenstein (Stacks 0E14) | `IsGorensteinHom f` | `Space.IsGorenstein B S hS f.hom` |
-| the fibre `Y ×_X Spec k` is a `k`-scheme with property `P` | `FibreIsScheme P f x` | Mathlib's `yoneda`, AxiomMath's `BigFppfOver` |
-| `Z` geometrically integral over `k` (Stacks 020H) | `GeometricallyIntegral π` | Mathlib's `AlgebraicGeometry.GeometricallyIntegral` |
-| `dim Z = 1` (Stacks 0055) | `topologicalKrullDim Z = 1` | Mathlib's `topologicalKrullDim` |
-| genus of `Z` over `k` (Stacks 0BY7) | `genus π` | AxiomMath's `AlgebraicGeometry.genus` |
-| elliptic `X`-fibration | `IsEllipticFibration hZ f` | |
+* `f` Gorenstein (Stacks 0E14): `IsGorensteinHom f`, AxiomMath's `Space.IsGorenstein B S hS f.hom`;
+* the fibre `Y ×_X Spec k` is a `k`-scheme with property `P`: `FibreIsScheme P f x`, through
+  Mathlib's `yoneda` and AxiomMath's `BigFppfOver`;
+* `Z` geometrically integral over `k` (Stacks 020H): `GeometricallyIntegral π`, Mathlib's
+  `AlgebraicGeometry.GeometricallyIntegral`;
+* `dim Z = 1` (Stacks 0055): `topologicalKrullDim Z = 1`, Mathlib's `topologicalKrullDim`;
+* the genus of `Z` over `k` (Stacks 0BY7): `genus π`, AxiomMath's `AlgebraicGeometry.genus`;
+* elliptic `X`-fibration: `IsEllipticFibration hZ f`.
 
 ## Conventions and differences from GL26
 
