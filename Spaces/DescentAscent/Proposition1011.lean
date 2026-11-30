@@ -163,7 +163,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
-  (h08IKp : Properness.Tag08IKInput B S hS) (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
+  (h08IKp : Properness.Tag08IKInput B S hS)
+  (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
   (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (h92 : BaseChangeAdjoints.Lemma92Statement h4 hFA h0E55)
@@ -174,7 +175,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
-  (hft : Properness.CoherentFiniteTypeInput B S hS) (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
+  (hft : Properness.CoherentFiniteTypeInput B S hS)
+  (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
   (hLE : Perfectness.AffinePushforwardLEInput B S hS) (hGE : Perfectness.PushforwardGEInput B S hS)
   (hGEt : Perfectness.PerfectTensorGEInput B S hS) (hLEt : Perfectness.PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
@@ -260,7 +262,8 @@ theorem descent_dqc (hS' : IsNoetherianSpace hZ S') (hT' : IsNoetherianSpace hZ 
   let adjZT := coheratorAdj h0CR4 hZ _ hWT.1 hWT.2.1
   let adjY₂ := coheratorAdj h0CR4 hZ Y₂ hY₂.1 hY₂.2.1
   let adjY₂T := coheratorAdj h0CR4 hZ (pullback f₂ t) hY₂T.1 hY₂T.2.1
-  let K' := (qcHom adjZ Kq).obj ((upperTimes hFA h0E55 fsp).obj (BaseChangeAdjoints.structureQc Y₂))
+  let K' := (qcHom adjZ Kq).obj
+    ((upperTimes hFA h0E55 fsp).obj (QuasiPerfectRest.structureQcObj Y₂))
   -- `K`, `L(t')^*K` are quasi-perfect over `Y₂`, `Y₂ ×_{S'} T` (Proposition 6.2)
   have hKm : DminusCoh _ K := Properness.dminusCoh_of_isPseudoCoherent h08IKp hZ hW hKq hKpc
   have hqp : IsQuasiPerfect (pullback.snd f₁ f₂) K :=
@@ -278,11 +281,11 @@ theorem descent_dqc (hS' : IsNoetherianSpace hZ S') (hT' : IsNoetherianSpace hZ 
     (h08F5 := h5) (h08FA := hFA) (h0E55 := h0E55) (h08IN := hIN) (hT := hT) (h0A8A := h0A8A)
     (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
     (h0AED := h0AED) (hPq := hPq) fsp.hom (isQcqsHom fsp) hY₂.1 adjZ adjY₂ Kq hqp
-    (BaseChangeAdjoints.structureQc Y₂)
+    (QuasiPerfectRest.structureQcObj Y₂)
   have h512' : ∀ A, IsIso (tensorComparisonQc hassoc hbraid h4 h5 hFA hIN fsp.hom h0E55
-      (isQcqsHom fsp) adjZ Kq (BaseChangeAdjoints.structureQc Y₂) A) := fun A =>
+      (isQcqsHom fsp) adjZ Kq (QuasiPerfectRest.structureQcObj Y₂) A) := fun A =>
     NatIso.isIso_app_of_isIso (tensorComparisonQcNatTrans hassoc hbraid h4 h5 hFA hIN fsp.hom
-      h0E55 (isQcqsHom fsp) adjZ Kq (BaseChangeAdjoints.structureQc Y₂)) A
+      h0E55 (isQcqsHom fsp) adjZ Kq (QuasiPerfectRest.structureQcObj Y₂)) A
   let adj₀ := BaseChangeAdjoints.transformAdjOfIso hassoc hbraid h4 h5 hFA hIN h0E55
     (pullback.fst f₁ f₂) fsp.hom (hp₂ := isQcqsHom fsp) adjZ Kq hC'.qc_f'₁ hC'.qs_f'₁ h512' K'
     (Iso.refl _)
@@ -298,13 +301,13 @@ theorem descent_dqc (hS' : IsNoetherianSpace hZ S') (hT' : IsNoetherianSpace hZ 
     (h08F5 := h5) (h08FA := hFA) (h0E55 := h0E55) (h08IN := hIN) (hT := hT) (h0A8A := h0A8A)
     (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
     (h0AED := h0AED) (hPq := hPq) f'sp.hom (isQcqsHom f'sp) hY₂T.1 adjZT adjY₂T
-    ((pullQc h4 g'sp.hom).obj Kq) hqpT (BaseChangeAdjoints.structureQc X'sp.obj)
+    ((pullQc h4 g'sp.hom).obj Kq) hqpT (QuasiPerfectRest.structureQcObj X'sp.obj)
   have h512T' : ∀ A, IsIso (tensorComparisonQc hassoc hbraid h4 h5 hFA hIN f'sp.hom h0E55
       (isQcqsHom f'sp) adjZT ((pullQc h4 g'sp.hom).obj Kq)
-      (BaseChangeAdjoints.structureQc X'sp.obj) A) := fun A =>
+      (QuasiPerfectRest.structureQcObj X'sp.obj) A) := fun A =>
     NatIso.isIso_app_of_isIso (tensorComparisonQcNatTrans hassoc hbraid h4 h5 hFA hIN f'sp.hom
       h0E55 (isQcqsHom f'sp) adjZT ((pullQc h4 g'sp.hom).obj Kq)
-      (BaseChangeAdjoints.structureQc X'sp.obj)) A
+      (QuasiPerfectRest.structureQcObj X'sp.obj)) A
   let adj'₀ := BaseChangeAdjoints.prop_9_3_of hassoc hbraid h4 h5 hFA hIN h0E55 sq hθ adjZ adjZT
     qsp Kq h92' h512T'
   let adj' : PhiTQc h4 h5 hFA hC hKq ⊣ PhiTQc h4 h5 hFA hC' K'.property :=
@@ -443,10 +446,10 @@ theorem proposition_10_11_one_fullyFaithful (hS' : IsNoetherianSpace hZ S')
     (hKpc : IsPseudoCoherent _ K) (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K)
     (h : FullyFaithfulOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K)) :
     FullyFaithfulOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) :=
-  (proposition_10_11_one_core h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA
-      hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92
-      h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ t hS' hT' hf₁ hfl₁ hf₂ hfl₂ ht htfl hts hKq hKpc h1
-      h2).1 h
+  (proposition_10_11_one_core h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
+      h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
+      h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
+      hLEt hpp hZ f₁ f₂ t hS' hT' hf₁ hfl₁ hf₂ hfl₂ ht htfl hts hKq hKpc h1 h2).1 h
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312
@@ -457,10 +460,10 @@ Corollary 9.4** (used only for "an equivalence"); the fully faithful case is
 theorem proposition_10_11_one_of_corollary_9_4
     (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) : Proposition1011OneStatement B S hS :=
   fun hZ _ _ _ _ f₁ f₂ t hS' hT' hf₁ hfl₁ hf₂ hfl₂ ht htfl hts _ hKq hKpc h1 h2 equiv h => by
-    have hc := proposition_10_11_one_core h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA
-      hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92
-      h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ t hS' hT' hf₁ hfl₁ hf₂ hfl₂ ht htfl hts
-      hKq hKpc h1 h2
+    have hc := proposition_10_11_one_core h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc
+      hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty
+      h08IKp h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE
+      hGEt hLEt hpp hZ f₁ f₂ t hS' hT' hf₁ hfl₁ hf₂ hfl₂ ht htfl hts hKq hKpc h1 h2
     cases equiv
     · exact hc.1 h
     · exact hc.2 h94 h

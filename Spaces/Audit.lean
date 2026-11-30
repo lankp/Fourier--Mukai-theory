@@ -1239,6 +1239,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_core
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
 
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
