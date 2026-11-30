@@ -3699,6 +3699,12 @@ RelativeFM.SpacesVerified.Section6.proposition312SomeClosed : ∀ (B : Algebraic
                 ∀ (A : RelativeFM.Spaces.D B S hS Y₁),
                   RelativeFM.Spaces.Perf Y₁ A →
                     RelativeFM.Spaces.Perf Y₂ ((RelativeFM.Spaces.transformOver f₁ f₂ E).obj A))
+RelativeFM.SpacesVerified.closedPointResidue : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Properness.ClosedPointResidueStatement B S hS
+RelativeFM.SpacesVerified.proposition_6_2_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Properness.Proposition62Statement
+RelativeFM.SpacesVerified.theorem_1_3_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Statements.theorem_1_3Statement B S hS
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4433,3 +4439,6 @@ RelativeFM.SpacesVerified.Section6.proposition312SomeClosed : ∀ (B : Algebraic
 'RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.closedPointResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.proposition_6_2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.theorem_1_3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
