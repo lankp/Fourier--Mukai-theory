@@ -31,9 +31,10 @@ the inverse of `Lj^*(A ⊗ B) ≅ Lj^*A ⊗ Lj^*B` (Stacks 07A4, AxiomMath's
 
 ## Differences from GL26, and what is open
 
-* `f^!` and `σ` are those of the chosen compactification `c`; independence of the
-  compactification is not proved (as for `Spaces.Duality.upperShriek`).  The statements hold for
-  every compactification.
+* `f^!` and `σ` are those of the chosen compactification `c`; the statements hold for every
+  compactification.  `f^!` itself does not depend on `c` up to isomorphism
+  (`SpacesVerified/Duality/Domination.lean`, `nonempty_upperShriek_iso`); the compatibility of
+  `σ` with those isomorphisms is not proved.
 * **Open: the clause "if `f` is of finite tor-dimension, `σ(f,E,G)` is an isomorphism"** (for
   all `E`).  It needs that `Lj^*χ(p,E,G)` is invertible when `p` is of finite tor-dimension on
   the open `j(Y)` only (Neeman 2023, Theorem 1.8.9; for schemes Lipman, Theorem 4.9.4), i.e. a

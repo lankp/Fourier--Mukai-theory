@@ -333,6 +333,71 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
 #check @RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
 #check @RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma39.isPerfect_localization_of_fibre
+#check @RelativeFM.SpacesVerified.Lemma39.isBounded_fibre_of_isPerfect_localization
+#check @RelativeFM.SpacesVerified.Lemma39.isZero_homology_pull_chartRepresentative_iff
+#check @RelativeFM.SpacesVerified.Lemma39.exists_chart_generalization
+#check @RelativeFM.SpacesVerified.Lemma39.exists_isClosedPt_mem_closure
+#check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
+#check @RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
+#check @RelativeFM.SpacesVerified.pullTensorAssoc
+#check @RelativeFM.SpacesVerified.pullMonoidal_unconditional
+#check @RelativeFM.SpacesVerified.pullQcMonoidal_unconditional
+#check @RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
+#check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isIso
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom
+#check @RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_dominating_compactification
+#check @RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso
+#check @RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.rho
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.shriekBaseChange
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_kill
+#check @RelativeFM.SpacesVerified.Duality.exists_kill_open
+#check @RelativeFM.SpacesVerified.Duality.exists_annihilator
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology
+#check @RelativeFM.SpacesVerified.Lemma720Affine.pushStructureIso
+#check @RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso
+#check @RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma67.isBounded_of_perf
+#check @RelativeFM.SpacesVerified.Lemma67.perf_iff_dbqc_of_representative
+#check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
+#check @RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
+#check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.hom_eq_zero_of_supported
+#check @RelativeFM.SpacesVerified.Duality.isZero_upperTimes_of_range_subset
+#check @RelativeFM.SpacesVerified.Duality.isIso_pull_upperTimesBaseChange_app_of_isZero
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -652,3 +717,68 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_independent_unconditional
 #print axioms RelativeFM.SpacesVerified.PointsSupport.derivedFibreSupport_eq_unconditional
 #print axioms RelativeFM.SpacesVerified.PointsSupport.lemma_2_9_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma39.isPerfect_localization_of_fibre
+#print axioms RelativeFM.SpacesVerified.Lemma39.isBounded_fibre_of_isPerfect_localization
+#print axioms RelativeFM.SpacesVerified.Lemma39.isZero_homology_pull_chartRepresentative_iff
+#print axioms RelativeFM.SpacesVerified.Lemma39.exists_chart_generalization
+#print axioms RelativeFM.SpacesVerified.Lemma39.exists_isClosedPt_mem_closure
+#print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4closed_1_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma39.lemma_3_9_nonVacuity
+#print axioms RelativeFM.SpacesVerified.pullTensorAssoc
+#print axioms RelativeFM.SpacesVerified.pullMonoidal_unconditional
+#print axioms RelativeFM.SpacesVerified.pullQcMonoidal_unconditional
+#print axioms RelativeFM.SpacesVerified.pullQcMonoidal_unconditional_δ_hom
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pull_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_push_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_adj_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullComp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isIso
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriekIsoOfHom
+#print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_dominating_compactification
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_upperShriek_iso
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.rho
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.shriekBaseChange
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_kill
+#print axioms RelativeFM.SpacesVerified.Duality.exists_kill_open
+#print axioms RelativeFM.SpacesVerified.Duality.exists_annihilator
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.pushStructureIso
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.isZero_homology_of_iso
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Affine.affineLipman_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma67.isBounded_of_perf
+#print axioms RelativeFM.SpacesVerified.Lemma67.perf_iff_dbqc_of_representative
+#print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
+#print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.hom_eq_zero_of_supported
+#print axioms RelativeFM.SpacesVerified.Duality.isZero_upperTimes_of_range_subset
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_pull_upperTimesBaseChange_app_of_isZero
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity

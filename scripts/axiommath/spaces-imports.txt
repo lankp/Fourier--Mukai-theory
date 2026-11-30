@@ -172,3 +172,11 @@ StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
 # free of MilnorPatching.Relative.
 StacksFrontier.Homology.Devissage.CompactGeneratedNatTransLocallySmall
 StacksFrontier.Homology.DerivedCategory.LocallySmall
+# Perfect objects are dualizable; GL26 Prop 5.12 (I) (wave14/perfect-dualizable): the categorical
+# lemmas of Stacks 0FPV (an invertible tensor-Hom diagonal gives a left dual), 0ATN (the strength
+# `K ⊗ H(L) ⟶ H(K ⊗ L)` is invertible for dualizable `K`) and 0A9T (the comparison
+# `F K ⊗ a L ⟶ a (K ⊗ L)` is invertible for dualizable `K`).  Mathlib imports only; 6 modules
+# beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Monoidal.ExactPairingOfTensorHomDiagonal
+StacksFrontier.CategoryTheory.Monoidal.InternalHomStrengthTensorDual
+StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
