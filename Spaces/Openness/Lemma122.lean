@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Openness.CubeComposition
-import Spaces.Openness.Proposition1011Statement
+import Spaces.DescentAscent.Proposition1011
 import Spaces.Dbcoh.Theorem616
 import Spaces.Points.Residual
 import Spaces.Statements.Main

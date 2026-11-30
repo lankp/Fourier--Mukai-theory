@@ -197,6 +197,25 @@ def corollary_12_4Statement : Prop :=
         ptsMap t ⁻¹' FMLocus f₁ f₂ K =
           FMLocus (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)
 
+/-- **Remark 2.7** (`rem:rel_perfect_is_free`).  Let `f_i : Y_i ⟶ S'` be proper morphisms of
+Noetherian algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` induces an equivalence on
+any of `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect over each `Y_i`.
+
+GL26 deduces it from Corollary 1.4 (`cor:preservation`) and Remark 2.6
+(`rmk:equivalences_induced`).  A premise of Theorem 12.9 (`Openness.theorem_12_9`), which uses
+the case of `D_qc` for the fibres over fields.  No gap. -/
+def remark_2_7Statement : Prop :=
+  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
+    (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+    IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
+    IsProperHom f₁ → IsProperHom f₂ →
+    ∀ K : D B S hS (pullback f₁ f₂), DminusCoh _ K →
+      (IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ∨
+        IsEquivalenceOn (DminusCoh Y₁) (DminusCoh Y₂) (transformOver f₁ f₂ K) ∨
+        IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) ∨
+        IsEquivalenceOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)) →
+      IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K
+
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`).  Let `f_i : Y_i ⟶ S'` be proper flat
 morphisms of Noetherian algebraic spaces and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)` (no relative
 perfectness).  Then (1) `FM(E)` is open in `|S'|`; (2) `FM(E)` commutes with arbitrary

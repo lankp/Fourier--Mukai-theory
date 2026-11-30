@@ -32,7 +32,7 @@ argument ("In particular"); the use of Remark 2.7 is implicit there.
 ## Premises
 
 Those of `corollary_12_5` (Proposition 10.12, Theorem 10.13, Corollary 12.4, Corollary 9.4) and
-`Remark27Statement`.
+`remark_2_7Statement`.
 
 ## Non-vacuity
 
@@ -112,7 +112,7 @@ Fourier–Mukai `T`-partners; the kernel is `L(t')^*K`.
 
 From Remark 2.7 (`hrem`), Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4
 (`h124`) and Corollary 9.4 (`h94`); module docstring. -/
-theorem areFourierMukaiPartners_baseChange (hrem : Remark27Statement B S hS)
+theorem areFourierMukaiPartners_baseChange (hrem : remark_2_7Statement B S hS)
     (h1012 : Proposition1012Statement B S hS) (h1013 : theorem_10_13Statement B S hS)
     (h124 : corollary_12_4Statement B S hS)
     (h94 : BaseChangeAdjoints.Corollary94Statement B S hS)

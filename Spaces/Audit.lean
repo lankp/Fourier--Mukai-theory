@@ -891,7 +891,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isRelativelyPerfect_pull_of_isoSquare
 #print axioms RelativeFM.Spaces.Openness.isRelPerfOverFst_baseChangeKernel_comp
 #print axioms RelativeFM.Spaces.Openness.isRelPerfOverSnd_baseChangeKernel_comp
-#print axioms RelativeFM.Spaces.DescentAscent.Proposition1011OneStatement
 #print axioms RelativeFM.Spaces.Openness.exists_common_representative
 #print axioms RelativeFM.Spaces.Openness.isQuasiAffineHom_fieldMap
 #print axioms RelativeFM.Spaces.Openness.isFlatHom_fieldMap
@@ -913,7 +912,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.ffLocus_eq_univ_iff
 #print axioms RelativeFM.Spaces.Openness.corollary_12_5
 -- Theorem 12.9, Theorem 1.2
-#print axioms RelativeFM.Spaces.Openness.Remark27Statement
+#print axioms RelativeFM.Spaces.Statements.remark_2_7Statement
 #print axioms RelativeFM.Spaces.Openness.exists_representative_openSubspace
 #print axioms RelativeFM.Spaces.Openness.isRelPerf_fibre_of_isEquivalenceOn
 #print axioms RelativeFM.Spaces.Openness.isFlatHom_cubeMap

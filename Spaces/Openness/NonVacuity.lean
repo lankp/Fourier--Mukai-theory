@@ -28,7 +28,7 @@ satisfiable.
 * **Theorem 12.9, Theorem 1.2** (`theorem_12_9`, `theorem_12_9_of`, `theorem_1_2_of`): Setup 2.20
   is satisfiable and the zero kernel lies in `D^b_coh` and in `D^-_coh`
   (`Dbcoh.nonVacuity_lemma_6_14`); the open subspace `Locus.openSubspace W hW` is defined for
-  every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premise `Remark27Statement` has the same
+  every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premise `Statements.remark_2_7Statement` has the same
   hypotheses on `f_i` and `K`, and "`Φ_K` induces an equivalence" is satisfiable for a functor
   (`Statements.isEquivalenceOn_id`); the premises `Statements.lemma_12_2Statement`,
   `Statements.theorem_12_3Statement`, `Statements.corollary_12_4Statement` are GL26 Lemma 12.2,

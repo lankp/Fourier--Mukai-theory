@@ -108,7 +108,6 @@ import Spaces.Openness.IsoTransport
 import Spaces.Openness.Lemma122
 import Spaces.Openness.NonVacuity
 import Spaces.Openness.Partners
-import Spaces.Openness.Proposition1011Statement
 import Spaces.Openness.Restriction
 import Spaces.Openness.Theorem129
 import Spaces.Perfectness.Affine

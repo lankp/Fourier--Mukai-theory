@@ -18,7 +18,6 @@ each `Y_i`.
 
 ## What is proved
 
-* `Remark27Statement`: the statement of GL26 Remark 2.7 (`rem:rel_perfect_is_free`), a premise.
 * `isRelPerf_fibre_of_isEquivalenceOn`: at a point of `FM(E)` the fibre kernel is relatively
   perfect over both factors (Remark 2.7 on the fibre).
 * `exists_isOpen_isRelPerf_baseChangeKernel`: there is an open `U ⊆ |S|` containing `FM(E)` such
@@ -78,25 +77,6 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Remark 2.7** (`rem:rel_perfect_is_free`): let `f_i : Y_i ⟶ S'` be proper morphisms of
-Noetherian algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` induces an equivalence on
-any of `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect over each `Y_i`.
-
-A premise of Theorem 12.9 (`theorem_12_9`), which uses the case of `D_qc` for the fibres over
-fields.  GL26 deduces it from Corollary 1.4 (`cor:preservation`) and Remark 2.6
-(`rmk:equivalences_induced`). -/
-def Remark27Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
-    (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
-    IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
-    IsProperHom f₁ → IsProperHom f₂ →
-    ∀ K : D B S hS (pullback f₁ f₂), DminusCoh _ K →
-      (IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ∨
-        IsEquivalenceOn (DminusCoh Y₁) (DminusCoh Y₂) (transformOver f₁ f₂ K) ∨
-        IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) ∨
-        IsEquivalenceOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)) →
-      IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K
-
 /-- A representative `x : Spec k ⟶ X` of a point of an open subset `W ⊆ |X|` factors through
 the open subspace with point set `W` (Stacks 03BZ). -/
 theorem exists_representative_openSubspace {X : AlgebraicSpaces B S hS} (W : Set (Pts X))
@@ -143,7 +123,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS)
-  (hrem : Remark27Statement B S hS) (h122 : lemma_12_2Statement B S hS)
+  (hrem : remark_2_7Statement B S hS) (h122 : lemma_12_2Statement B S hS)
   (h123 : theorem_12_3Statement B S hS)
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
@@ -359,7 +339,7 @@ proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
 `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in `|S'|` and commutes with arbitrary Noetherian base
 change.  The other premises are those of Proposition 12.8 (`Locus.proposition_12_8`) and of
 Theorem 6.16 (`Dbcoh.thm_6_16`). -/
-theorem theorem_12_9_of (hrem : Remark27Statement B S hS) (h122 : lemma_12_2Statement B S hS)
+theorem theorem_12_9_of (hrem : remark_2_7Statement B S hS) (h122 : lemma_12_2Statement B S hS)
     (h123 : theorem_12_3Statement B S hS) : theorem_12_9Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' _ _ hf₁ hfl₁ hf₂ hfl₂ _ hE =>
     have h := theorem_12_9 h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5
