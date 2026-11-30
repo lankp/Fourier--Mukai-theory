@@ -220,7 +220,11 @@ If `θ` is invertible at `𝒪_U`, then `Tor_i^{Γ(W₀)}(Γ(U₀), Γ(V₀)) = 
 (`isZero_homology_of_iso`, `torIndependent_of_isZero_homology`). -/
 theorem affineLipman_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     AffineLipmanStatement hZ (tag08F4 B S hS) (tag08FA B S hS) := by
-  intro U₀ V₀ W₀ _ _ _ uw vw hU hV hW X' p' q' sq hθ
+  intro U₀ V₀ W₀ _ _ _ uw vw hU hV hW pu qv hpu hqv X' p' q' sq hθ
+  obtain rfl : pu = ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map uw)) :=
+    ObjectProperty.hom_ext _ (ObjectProperty.hom_ext _ hpu)
+  obtain rfl : qv = ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map vw)) :=
+    ObjectProperty.hom_ext _ (ObjectProperty.hom_ext _ hqv)
   have e := eqToIso (theta_source_eq hZ uw vw hU hV hW).symm ≪≫
     (ObjectProperty.ι _).mapIso (@asIso _ _ _ _ _ hθ) ≪≫ eqToIso (theta_target_eq hZ hU hV p' q')
   have h := torIndependent_of_isZero_homology (representedAffineCommRingCatHom B S hS uw).hom

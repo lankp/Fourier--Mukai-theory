@@ -40,6 +40,8 @@ import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
+import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.BaseChangeAdjoints.Transform
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
@@ -999,3 +1001,51 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect_iso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect_nonVacuity
+
+-- GL26 Lemma 9.1 (wave 14, `wave14/gl26-section9-start`, `Spaces/BaseChangeAdjoints/`)
+#print axioms RelativeFM.BaseChangeMates.PullPushData.beta_vert_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_beta_vert_comp_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_map_beta_app_of_vert_comp
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_beta_app_congr
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_beta_app_of_cube
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_beta_app_of_vert_comp_of_reflects
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.upperTimesBeta
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.EtaleChartBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.AffineBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQcqs_pullback
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullbackSp
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullbackSp.isPullback
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_of_isIso_pull_map
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_of_iso
+#print axioms RelativeFM.BaseChangeMates.PullPushData.pushEquivalence
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isEquivalence_push
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_beta_of_isIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_of_isPullback_of_isIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.etaleChartBaseChange_of_isIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.affineBaseChange_of_isIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_nonVacuity
+
+-- GL26 Lemma 9.2, reduction and perfect case (`Spaces/BaseChangeAdjoints/RelativeDual.lean`)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.structureQc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullStructureQcIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.betaStructure
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.relativeDualBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_betaStructure
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_iff
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_nonVacuity
+
+-- GL26 Proposition 9.3, Lemma 9.5, Proposition 9.6, factorized (`BaseChangeAdjoints/Transform.lean`)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.transform
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdj
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.tensorQcStructureIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.tensorQcMapIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.tensorQcRightMapIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.qcHomUpperTimesIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdjOfIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformLeftAdjOfIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_5_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of
