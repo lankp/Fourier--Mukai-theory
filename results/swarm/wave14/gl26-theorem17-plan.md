@@ -212,3 +212,17 @@ stated in that linear structure, not only as finrank statements.  Only the dimen
   - Either the representative is taken with `K = k̄` (A1: `Spec k̄` must be an object of the site);
   - or the scheme-level statement over `k` is deduced from the one over `k̄`. That direction is not formal for essential surjectivity and needs a descent argument along `k̄ / k`, to be avoided.
   - A1 decides.
+
+## A1 and the tensor square for 071Q
+
+**A1, `Spec k̄` in the site.**
+- No hypothesis on `B` is needed.
+- `B.Contains X` is `X.size < B.cutoff`, the cutoff being an uncountable strong limit cardinal.
+- AxiomMath's `BigFppfSite.contains_spec_algebraicClosure (B) (hK : B.Contains (Spec (.of K))) : B.Contains (Spec (.of (AlgebraicClosure K)))` (`Spaces/PrimeResidueFieldSite`, in the `Spaces` closure, +1 module) gives `Spec k̄` from the `Spec k` of any representative.
+- The representative over `k̄` is the composite `Spec k̄ ⟶ Spec k ⟶ X`. It represents the same point, because points are classes of field-valued points under field extension. The lemma to write is that a field extension of a representative represents the same point: ~30 lines.
+
+**Tensor square for 071Q.**
+- The 071Q equivalence for a represented space, `Space.representedDualityQuasicoherentDerivedEquivalence T` (`Spaces/RepresentedQuasicoherentDerivedSquare`), is the model comparison `Stacks.Duality.quasiCoherentDerivedCategoryModelEquiv` composed with `representedZariskiQuasicoherentDerivedEquivalence`. The latter is built from the derived pullback `Lε^*` along `ε = representedSchemeRepresentedZariskiRingedToposHom`, the morphism of ringed topoi `(h_T)_ét ⟶ T_Zar`.
+- Derived pullback along any morphism of ringed topoi commutes with the derived tensor product. This is AxiomMath's `derivedPullbackTensorIso` (`CategoryTheory/Sites/Cohomology/DerivedPullback/DerivedPullbackTensorOfToposHom`, natural in both variables, in the `Spaces` closure, 0 new modules).
+- So the tensor square for 071Q is that isomorphism at `f = ε`, transported across the model comparison `StacksDraft.DerivedModel.schemeModulesComparison`. The transport is the step to check: the model comparison must be compatible with the two derived tensor products. The 08GH squares (`representedDerivedPullbackSquareIso` and its pushforward companion) are stated with the same model comparison, so the tensor square would be stated the same way.
+- Everything in `Spaces/RepresentedQuasicoherentDerivedSquare` has `MilnorPatching.Relative` in its closure (+3 345 modules), so the 071Q package would enter as tagged inputs.
