@@ -917,6 +917,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.fibreTransform_dbCoh_of_dqc
 #print axioms RelativeFM.Spaces.Openness.ffLocus_eq_univ_iff
 #print axioms RelativeFM.Spaces.Openness.corollary_12_5
+-- Remark 2.7, the case of D_qc
+#print axioms RelativeFM.Spaces.Openness.ProperPushforwardMinusCohInput
+#print axioms RelativeFM.Spaces.Openness.isPseudoCoherent_push_of_isProper
+#print axioms RelativeFM.Spaces.Openness.forall_shift_hom_eq_zero_iff_of_fullyFaithful
+#print axioms RelativeFM.Spaces.Openness.remark_2_7_dqc
 -- Theorem 12.9, Theorem 1.2
 #print axioms RelativeFM.Spaces.Statements.remark_2_7Statement
 #print axioms RelativeFM.Spaces.Openness.exists_representative_openSubspace
