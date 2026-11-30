@@ -184,9 +184,9 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
 set_option maxHeartbeats 1600000 in
+-- the two adjunctions of Proposition 9.3 on the cube of Setup 2.20 are large terms
 set_option maxRecDepth 8000 in
 set_option synthInstance.maxHeartbeats 400000 in
--- the two adjunctions of Proposition 9.3 on the cube of Setup 2.20 are large terms
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 in
 /-- **Descent of full faithfulness on `D_qc`** (GL26, proof of Proposition 10.11 (1)): in Setup 2.20
