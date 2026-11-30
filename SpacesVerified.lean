@@ -3,10 +3,12 @@ import SpacesVerified.Affine
 import SpacesVerified.AppendixA
 import SpacesVerified.BaseChange
 import SpacesVerified.BoxGeneration
+import SpacesVerified.BaseChangeAdjoints.Corollary94
 import SpacesVerified.Coherence
 import SpacesVerified.CoherenceEtaleLocal
 import SpacesVerified.Conservative
 import SpacesVerified.Dbcoh
+import SpacesVerified.DescentAscent.Equivalences
 import SpacesVerified.Detecting
 import SpacesVerified.Discharge
 import SpacesVerified.Duality
@@ -84,7 +86,9 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
 `Section6Rest.lean`, `ReflexiveLocus.lean`; GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
-GL26 Lemma 8.5 in `Reflexive/Involution.lean`), so that the
+GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Proposition 9.3 ("in particular") and
+Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
+and 10.12, Theorem 10.13 (1) ⇔ (2) in `DescentAscent/Equivalences.lean`), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.
 Building it compiles AxiomMath theorem modules beyond `Spaces`' definitions; see README, "Building".
