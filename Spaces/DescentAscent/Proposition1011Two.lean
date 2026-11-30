@@ -17,8 +17,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * `isIso_of_isIso_pull_closedPt`: for `f : Y ⟶ S'` proper, `S'` Noetherian, a morphism
   `φ : E ⟶ F` of `D^b_coh(Y)` is invertible as soon as `Lt^*φ` is, for every finite-type
   representative `x : Spec k ⟶ S'` of a closed point and `t : Y ×_{S'} Spec k ⟶ Y`.  Its cone `C`
-  lies in `D^b_coh(Y)` (`Dbcoh.dbCoh_obj₃`), so `f(Supp C)` is closed (Stacks 07TZ, `|f|` closed); if it
-  were nonempty it would contain a closed point `[x]` (`Points.exists_isClosedPt_of_isClosed`),
+  lies in `D^b_coh(Y)` (`Dbcoh.dbCoh_obj₃`), so `f(Supp C)` is closed (Stacks 07TZ, `|f|`
+  closed); if it were nonempty it would contain a closed point `[x]`
+  (`Points.exists_isClosedPt_of_isClosed`),
   with `x` of finite type (`ClosedPointFiniteTypeStatement`), and `Lt^*C ≅ 0` would put `[x]`
   outside `f(Supp C)` (`Openness.isZero_pull_fst_iff`, Lemma 2.9).  So `Supp C = ∅` and `C ≅ 0`.
 * **`Proposition1011TwoStatement`, `proposition_10_11_two_of`: Proposition 10.11 (2)**, both
@@ -101,8 +102,7 @@ section ClosedFibres
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-variable (h06 : Tag06UQInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
-  (h29 : Points.lemma_2_9Statement B S hS)
+variable (h06 : Tag06UQInput B S hS) (h29 : Points.lemma_2_9Statement B S hS)
   (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
   (h08IKp : Properness.Tag08IKInput B S hS) (hft : Properness.CoherentFiniteTypeInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS) (hex : Conservative.FlatPullbackExactInput B S hS)
@@ -111,7 +111,7 @@ variable (h06 : Tag06UQInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y : AlgebraicSpaces B S hS} (f : Y ⟶ S')
 
-include h06 h08FU h29 hfin h08IKp hft hempty hex hsupp h4 h08H4 hN hqs in
+include h06 h29 hfin h08IKp hft hempty hex hsupp h4 h08H4 hN hqs in
 /-- **Closed fibres detect isomorphisms of `D^b_coh`**: for `f : Y ⟶ S'` proper with `S'`
 Noetherian, a morphism `φ` of `D^b_coh(Y)` is invertible if `Lt^*φ` is, for
 `t : Y ×_{S'} Spec k ⟶ Y` and every finite-type representative `x : Spec k ⟶ S'` of a closed point
@@ -359,7 +359,7 @@ theorem proposition_10_11_two_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPr
       FullyFaithfulOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K)) →
       ∀ A, Q₁ A → IsIso (adj.unit.app A) := fun H A hA => by
     have : IsIso (adj.unit.app A).hom :=
-      isIso_of_isIso_pull_closedPt h06 h08FU h29 hfin h08IKp hft hempty hex hsupp h4 h08H4
+      isIso_of_isIso_pull_closedPt h06 h29 hfin h08IKp hft hempty hex hsupp h4 h08H4
         hN hqs hZ f₁ hS' hf₁ (adj.unit.app A).hom hA (hR _ (hDb A.obj hA))
         fun x hx hxft => (hfib x).1 (H x hx hxft) A
     have : IsIso ((Dqc Y₁).ι.map (adj.unit.app A)) := this
@@ -376,7 +376,7 @@ theorem proposition_10_11_two_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPr
     BaseChangeAdjoints.dbCoh_le_dqc).2
     (isEquivalenceOn_of_fullyFaithfulOn hffQ fun B hB => ⟨_, hR B hB, ⟨?_⟩⟩)
   have : IsIso (adj.counit.app B).hom :=
-    isIso_of_isIso_pull_closedPt h06 h08FU h29 hfin h08IKp hft hempty hex hsupp h4 h08H4
+    isIso_of_isIso_pull_closedPt h06 h29 hfin h08IKp hft hempty hex hsupp h4 h08H4
       hN hqs hZ f₂ hS' hf₂ (adj.counit.app B).hom (hDb _ (hR B hB)) hB
       fun x hx hxft => (hfib x).2 (H x hx hxft) B
   have : IsIso ((Dqc Y₂).ι.map (adj.counit.app B)) := this
