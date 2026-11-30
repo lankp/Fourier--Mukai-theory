@@ -2,9 +2,10 @@
 
 **Project** (maintainer, 30 November 2026): the goal is GL26, formalized over algebraic spaces from
 Mathlib and AxiomMath's Stacks Project only; LP26 is complete (tag `lp26-complete`).  Working
-principles are in `CLAUDE.md`: waves of direct tasks (named results, named files); literature
-steps are proved for spaces and added to the README list "Also formalized along the way";
-questions go to the maintainer and answers are recorded below; decide quickly and route work to
+principles are in `CLAUDE.md`: waves of direct tasks (named results, named files); nothing is
+assumed except the dependencies, anything lacking is formalized here, and items pulled from the
+literature beyond GL26 are recorded in the master list (README, "Also formalized along the way");
+questions go to the maintainer and answers are applied in briefs and docstrings; decide quickly and route work to
 the session that has the right build; keep code and architecture clean.
 **Continuous orchestration** (maintainer, 30 November 2026): the swarm runs without pause until a
 usage limit stops it; after a reset, resume every session at once.

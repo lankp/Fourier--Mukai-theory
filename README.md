@@ -49,6 +49,9 @@ statement differs from the paper's (for example a hypothesis that turned out not
 
 ## Also formalized along the way
 
+The master list of results formalized from the literature beyond GL26.  Nothing is assumed
+except the dependencies: whatever a proof needs that they lack is proved in this repository.
+
 * **LP26**, Pat Lank and Bregje Pauwels, *Gluing weak approximability along recollements*:
   complete, over algebraic spaces (Theorem 1.1, §5, Corollary 1.2).  Snapshot: tag
   `lp26-complete`.
