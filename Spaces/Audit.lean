@@ -39,6 +39,7 @@ import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
+import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -843,6 +844,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.pushTensorQcHomAdj
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isCompactAb_iff_perf
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11
+-- GL26 Proposition 5.12, reduction to perfect B (wave14/gl26-prop512)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop512Psi
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop512Phi
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.rhomUpper_isTriangulated
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_prop512Phi_of_generator
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.Prop512PerfectStatement
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_12_of
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
 -- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
 -- `Spaces/BaseChange/Lemma102.lean`)
