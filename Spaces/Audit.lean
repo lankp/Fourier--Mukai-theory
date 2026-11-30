@@ -53,6 +53,7 @@ import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -1362,3 +1363,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.isEllipticFibration_id_of_isEmpty
 #print axioms RelativeFM.Spaces.Elliptic.nonVacuity_proposition_11_4
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_of_whiskerRight_comp_eq
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullPushData.theta_comp_map_beta_comp_counit

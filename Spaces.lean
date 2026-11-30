@@ -11,6 +11,7 @@ import Spaces.BaseChange.Lemma102
 import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.BaseChangeAdjoints.BetaIso
 import Spaces.BaseChangeAdjoints.Corollary94
+import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
 import Spaces.BaseChangeAdjoints.RelativeDual
