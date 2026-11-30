@@ -37,9 +37,12 @@ than one monoidal structure with isomorphic tensor products).
 
 ## What is not rendered
 
-* "closed": the internal Hom of `D_qc(X)` (`R𝓗om` followed by the coherator) is not constructed.
+* "closed": the internal Hom of `D_qc(X)` (`R𝓗om` followed by the coherator) is not constructed
+  as a closed structure.  Perfect objects are dualizable (Stacks 0FPV):
+  `Spaces/Mates/Dualizable.lean`.
 * The monoidal structure of the pseudofunctors (`Lf^*` monoidal, `d_{f,g}` monoidal, the
-  projection formula for `Rf_*`): `Spaces/Mates/MonoidalPull.lean` for `Lf^*`; the rest needs
+  projection formula for `Rf_*`): `Spaces/Mates/MonoidalPull.lean` for `Lf^*` monoidal and
+  `Spaces/Mates/BraidedPull.lean` for `Lf^*` symmetric monoidal; the rest needs
   AxiomMath modules outside the import closure of `Spaces` (see the report of
   `wave14/gl26-mates-spaces`).
 

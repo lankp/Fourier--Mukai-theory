@@ -53,9 +53,11 @@ import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Mates.BaseChange
 import Spaces.Mates.BetaPasting
+import Spaces.Mates.BraidedPull
 import Spaces.Mates.ClopenSplit
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
+import Spaces.Mates.Dualizable
 import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
@@ -99,8 +101,11 @@ import Spaces.QuasiPerfect.NonVacuity
 import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.QuasiPerfectRest.Preservation
+import Spaces.QuasiPerfectRest.Prop512NonVacuity
+import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.SmallCoproducts
+import Spaces.QuasiPerfectRest.TensorComparison
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.Inputs
