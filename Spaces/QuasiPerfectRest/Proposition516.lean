@@ -181,6 +181,32 @@ theorem proposition_5_16_of (hpush : Prop516PushStatement h08F5 h08FA h0E55 hZ)
     (hpush f hf adjY E hE P ((isCompactAb_iff_perf h09M8 hf.srcQc hf.srcQs P).1
       ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb (P : (Dqc Y).FullSubcategory)).1 hP.1)))
 
+variable (hZ : B.Contains (⊤_ Scheme.{u})) in
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), as GL26 states it (statement):
+let `f : Y ⟶ X` be a proper morphism of Noetherian algebraic spaces and `E ∈ D_qc(Y)`
+`f`-quasi-perfect and pseudo-coherent.  Then the canonical morphism
+`ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of `D_qc(Y)` for any
+coherator `adjY`) is an isomorphism.  `hf : IsQcqsHom hZ f` is the argument through which
+`f^×` is defined (Stacks 0E55); it follows from GL26's hypotheses. -/
+def Proposition516Statement : Prop :=
+  ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    (_hfp : Statements.IsProperHom f) (_hY : Statements.IsNoetherianSpace hZ Y)
+    (_hX : Statements.IsNoetherianSpace hZ X) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
+    (adjY : (Dqc Y).ι ⊣ Q) (E : (Dqc Y).FullSubcategory) (_hE : IsQuasiPerfect f E.obj)
+    (_hEpc : IsPseudoCoherent Y E.obj),
+    IsIso (bidualNu h08F5 h08FA h0E55 f hf adjY E)
+
+variable {hZ : B.Contains (⊤_ Scheme.{u})} in
+include h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) in GL26's form
+(`Proposition516Statement`), **conditional on `Prop516PushStatement`**: the specialization of
+`proposition_5_16_of`, which does not use properness, Noetherianity or pseudo-coherence. -/
+theorem proposition516Statement_of (hpush : Prop516PushStatement h08F5 h08FA h0E55 hZ) :
+    Proposition516Statement h08F5 h08FA h0E55 hZ :=
+  fun f hf _ _ _ _ adjY E hE _ =>
+    proposition_5_16_of h08F5 h08FA h0E55 h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq hpush f hf adjY E
+      hE
+
 end Main
 
 end RelativeFM.Spaces.QuasiPerfectRest

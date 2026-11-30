@@ -862,6 +862,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_of_isIso_pushTensor
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.Prop516PushStatement
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16_of
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.Proposition516Statement
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_of
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
 -- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
 -- `Spaces/BaseChange/Lemma102.lean`)
