@@ -201,3 +201,14 @@ StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation
 StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Defs
 StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.Basic
 StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+# wave14/gl26-section12 (Spaces/Openness/ConeSupport.lean, GL26 Theorem 12.3): the support of a
+# finite type module on an algebraic space is closed (`isClosed_supportOfSheaf_of_isFiniteTypeOnSite`,
+# Stacks 07TZ).  1 module beyond the list above, free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType
+# wave14/gl26-section11 (Spaces/Elliptic/Coherence.lean, proof of GL26 Theorem 1.7): pseudo-coherent
+# objects are closed under shifts and cones (`RingedSite.isPseudoCoherentObject_shift`,
+# `RingedSite.isPseudoCoherent_of_distinguished_general`, Stacks 08FV) and perfect objects are
+# pseudo-coherent (`RingedSite.isPseudoCoherent_of_isPerfect_general`, Stacks 08G8).  20 modules
+# beyond the list above (total closure 5 113), free of MilnorPatching.Relative.
+StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.TriangulatedSubcategory
+StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.PseudoCoherenceAndTorAmplitudeGeneral

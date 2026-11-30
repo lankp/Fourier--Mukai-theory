@@ -46,8 +46,9 @@ fibre at some representative of each point of `|X|` is a geometrically integral 
 scheme of genus one).  Then `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`, where
 `𝓘_{Δ_f}` is the ideal sheaf of the diagonal `Δ_f : Y ⟶ Y ×_X Y`.
 
-Supersedes `RelativeFM.Noetherian.theorem_1_7Statement` of `FourierMukai/Scheme/Statements.lean`.  Gap: the
-rendering of `𝓘_{Δ_f}` as `C_f[-1]` (module docstring). -/
+Supersedes `RelativeFM.Noetherian.theorem_1_7Statement` of `FourierMukai/Scheme/Statements.lean`.
+`𝓘_{Δ_f}` is rendered as `C_f[-1]` (module docstring; the identification with the ideal sheaf
+is an open item, `Spaces/Elliptic/DiagonalIdeal.lean`). -/
 def theorem_1_7SpacesStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X),

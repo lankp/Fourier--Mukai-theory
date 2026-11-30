@@ -197,6 +197,51 @@ def corollary_12_4Statement : Prop :=
         ptsMap t ⁻¹' FMLocus f₁ f₂ K =
           FMLocus (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)
 
+/-- **Remark 2.6** (`rmk:equivalences_induced`).  For `i = 1, 2` let `Y_i` be Noetherian
+algebraic spaces and `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` an exact functor that preserves coproducts.  The
+following are equivalent: (1) `Φ` is an equivalence; (2) `Φ` restricts to an equivalence on
+`D^-_coh`; (3) `Φ` restricts to an equivalence on `D^b_coh`; (4) `Φ` restricts to an equivalence
+on `Perf`.
+
+`Φ` is a functor between the full subcategories `D_qc(Y_i)` of `D(𝒪_{Y_i})`, exact for their
+triangulated structures (Stacks 06UQ; the instances are hypotheses), and "preserves coproducts"
+is for `Type u`-indexed ones.  GL26 quotes Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, and
+Neeman 1996, Theorem 5.1.  No gap. -/
+def remark_2_6Statement : Prop :=
+  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y₁ Y₂ : AlgebraicSpaces B S hS},
+    IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
+    ∀ [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangulated]
+      (Φ : (Dqc Y₁).FullSubcategory ⥤ (Dqc Y₂).FullSubcategory) [Φ.CommShift ℤ]
+      [Φ.IsTriangulated],
+      (∀ I : Type u, PreservesColimitsOfShape (Discrete I) Φ) →
+      List.TFAE
+        [Φ.IsEquivalence,
+          IsEquivalenceOn (fun A : (Dqc Y₁).FullSubcategory => DminusCoh Y₁ A.obj)
+            (fun A : (Dqc Y₂).FullSubcategory => DminusCoh Y₂ A.obj) Φ,
+          IsEquivalenceOn (fun A : (Dqc Y₁).FullSubcategory => DbCoh Y₁ A.obj)
+            (fun A : (Dqc Y₂).FullSubcategory => DbCoh Y₂ A.obj) Φ,
+          IsEquivalenceOn (fun A : (Dqc Y₁).FullSubcategory => Perf Y₁ A.obj)
+            (fun A : (Dqc Y₂).FullSubcategory => Perf Y₂ A.obj) Φ]
+
+/-- **Remark 2.7** (`rem:rel_perfect_is_free`).  Let `f_i : Y_i ⟶ S'` be proper morphisms of
+Noetherian algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` induces an equivalence on
+any of `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect over each `Y_i`.
+
+GL26 deduces it from Corollary 1.4 (`cor:preservation`) and Remark 2.6
+(`rmk:equivalences_induced`).  A premise of Theorem 12.9 (`Openness.theorem_12_9`), which uses
+the case of `D_qc` for the fibres over fields.  No gap. -/
+def remark_2_7Statement : Prop :=
+  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
+    (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+    IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
+    IsProperHom f₁ → IsProperHom f₂ →
+    ∀ K : D B S hS (pullback f₁ f₂), DminusCoh _ K →
+      (IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K) ∨
+        IsEquivalenceOn (DminusCoh Y₁) (DminusCoh Y₂) (transformOver f₁ f₂ K) ∨
+        IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) ∨
+        IsEquivalenceOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)) →
+      IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K
+
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`).  Let `f_i : Y_i ⟶ S'` be proper flat
 morphisms of Noetherian algebraic spaces and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)` (no relative
 perfectness).  Then (1) `FM(E)` is open in `|S'|`; (2) `FM(E)` commutes with arbitrary
