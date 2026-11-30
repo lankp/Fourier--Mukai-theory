@@ -76,6 +76,7 @@ import Spaces.Equivalences.NonVacuity
 import Spaces.Equivalences.Perfect
 import Spaces.Equivalences.PseudoCoherent
 import Spaces.Equivalences.Remark26
+import Spaces.Equivalences.Remark27
 import Spaces.Functors
 import Spaces.IntegralTransform
 import Spaces.InternalHom.Basic

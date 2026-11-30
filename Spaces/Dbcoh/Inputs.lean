@@ -19,7 +19,6 @@ tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CLAUDE
 
 | input | Stacks | AxiomMath declaration | AxiomMath file |
 |---|---|---|---|
-| `TorIndependentOfIsFlatLeftInput` (an abbreviation of `Mates.TorIndependentOfFlatInput`, `Spaces/Mates/Inputs.lean`) | 08IP (flat case) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
 | `ProperNoetherianInput` | 04ZK, 03ZM | `AlgebraicGeometry.Space.isNoetherian_of_isProper` | `Spaces/SurfaceTransfer/DominatingNormalizationReduction.lean` |
 | `TensorIsLEInput` | 06YU (right `t`-exactness of `⊗^L`) | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` | `CategoryTheory/Sites/Cohomology/DerivedTensor/RightTExactnessGeneral.lean` † |
 
@@ -27,7 +26,8 @@ tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CLAUDE
 AxiomMath commit `f56a316`.)
 
 The other inputs used by `Spaces/Dbcoh/` are already in the tree: `Properness.Tag08GKInput`
-(Stacks 08GK), `Properness.ProperFiniteTypeSupportInput` (0CZD), `Properness.CoherentFiniteTypeInput`
+(Stacks 08GK), `Mates.TorIndependentOfFlatInput` (08IP, flat case; `Spaces/Mates/Inputs.lean`),
+`Properness.ProperFiniteTypeSupportInput` (0CZD), `Properness.CoherentFiniteTypeInput`
 and `Properness.PerfectTensorPseudoCoherentInput` (09J9 (2)) (`Spaces/Properness/Inputs.lean`;
 wave 14 removed the copies that wave 13 had made here); `Tag06UQInput`, `Tag08F4Input`,
 `Tag08F5Input` (`Spaces/AxiomMathInputs.lean`); `LP26.Tag08IKInput`, `LP26.Tag08HPInput`,
@@ -74,14 +74,6 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SheafOfModules.instAbelian
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-
-/-- **A flat morphism is Tor independent of every morphism into its target** (Stacks 08IP):
-AxiomMath's `AlgebraicGeometry.Space.torIndependent_of_isFlat_left`.  This is the input
-`Mates.TorIndependentOfFlatInput` (`Spaces/Mates/Inputs.lean`), where the statement is written
-out; `Spaces/Dbcoh/` uses that name.  The abbreviation is kept because
-`SpacesVerified.torIndependentOfIsFlatLeft` is pinned under it. -/
-abbrev TorIndependentOfIsFlatLeftInput : Prop :=
-  Mates.TorIndependentOfFlatInput B S hS
 
 /-- **An algebraic space proper over a Noetherian algebraic space is Noetherian** (Stacks 04ZK
 for local Noetherianity; quasi-compact and quasi-separated because the morphism is).  AxiomMath:

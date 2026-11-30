@@ -34,7 +34,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Two out of three for `D^b_coh`**: in a distinguished triangle of `D(𝒪_X)`, if the first two
 vertices lie in `D^b_coh(X)` then so does the third.  From `Elliptic.dbqc_obj₃` and Stacks 08FV (1)
-in every degree (`h08FV1`), with Stacks 08FU (2) (`h08FU`). -/
+in every degree (`h08FV1`), with Stacks 08FU (2) (`LP26.tag08FU2`). -/
 theorem dbCoh_obj₃ (h06 : Tag06UQInput B S hS)
     (h08FV1 : Tag08FVOneInput B S hS) {X : AlgebraicSpaces B S hS} {T : Triangle (D B S hS X)}
     (hT : T ∈ distTriang (D B S hS X)) (h₁ : DbCoh X T.obj₁) (h₂ : DbCoh X T.obj₂) :

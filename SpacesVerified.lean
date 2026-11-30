@@ -24,6 +24,7 @@ import SpacesVerified.Duality.Lemma515
 import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
+import SpacesVerified.Duality.PerfectBaseChange
 import SpacesVerified.Duality.Projective
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.RepresentedCoherent
@@ -67,10 +68,13 @@ import SpacesVerified.ReflexiveLocus
 import SpacesVerified.RelPerfect
 import SpacesVerified.Section6
 import SpacesVerified.Section6Rest
+import SpacesVerified.Section9
+import SpacesVerified.Section10
 import SpacesVerified.StandardWA
 import SpacesVerified.Statements
 import SpacesVerified.Supported
 import SpacesVerified.Theorem13
+import SpacesVerified.Theorem518
 
 /-!
 # Full verification of the algebraic-space layer
@@ -85,7 +89,8 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
-`Section6Rest.lean`, `ReflexiveLocus.lean`, `Involution.lean`; GL26 Lemmas
+`Section6Rest.lean`, `ReflexiveLocus.lean`, `Involution.lean`, `Theorem518.lean`,
+`Section9.lean`, `Section10.lean`; GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
 GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Proposition 9.3 ("in particular") and
 Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
