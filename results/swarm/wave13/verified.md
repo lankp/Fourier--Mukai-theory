@@ -112,3 +112,9 @@ Discharge `Proposition312SomeClosedStatement` (by `Lemma39.proposition_3_12_4som
 `Lemma44Statement` and `Proposition312_3_1Statement` in the §6 results of `Spaces/Dbcoh/`; unconditional
 forms of `prop_6_15_1`, `lemma_6_14`, `thm_6_16_*_of_one`, `thm_6_16_*_one_iff_six`, `corollary_1_4_mp`
 (GL26 Lemma 6.14, Prop 6.15 (1), Thm 6.16 (1)⇒(5) and (1)⇔(6), Cor 1.4 (1)⇒(2)).
+
+### Item 14 (appended 30 Nov, after wave14/gl26-prop512 closed)
+
+`SpacesVerified` forms of `proposition_5_16` and `proposition516Statement_holds`
+(`Spaces/QuasiPerfectRest/Proposition516.lean`, `BidualityPush.lean`): GL26 Proposition 5.16
+(`prop:ballard_quasi_perfect_involution`) unconditional; together with item 11 (Prop 5.12).
