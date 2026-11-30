@@ -206,6 +206,47 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4 h08IK h08IKp hPq
+  h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
+  h08IR hTF hTS h073B2 hsrc h44 hqs in
+/-- **Lemma 10.9 for the fibre at a representative** (`lem:equivalences_induced`): in Setup 2.20
+with `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i`, and
+`x : Spec k ⟶ S'` a representative, the fibre kernel `L(x')^*K` satisfies the hypotheses of
+Lemma 10.9 over `Spec k`: it is pseudo-coherent (Stacks 08H4) and relatively perfect over both
+factors (`isRelPerfOver*_baseChangeKernel`, `x` being quasi-affine by Stacks 09TF,
+`Points.Representative.isQuasiAffineHom_hom`).  Only `D_qc` and pseudo-coherence are used on the
+fibre (no boundedness of `L(x')^*K`). -/
+theorem lemma_10_9_representative (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+    (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
+    (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) (x : Representative S') :
+    List.TFAE
+      [FullyFaithfulOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K),
+        FullyFaithfulOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K),
+        FullyFaithfulOn (Perf _) (Perf _) (fibreTransform f₁ f₂ x.hom K)] ∧
+    (IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) →
+      IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) ∧
+    (BaseChangeAdjoints.Corollary94Statement B S hS →
+      List.TFAE
+        [IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K),
+          IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K),
+          IsEquivalenceOn (Perf _) (Perf _) (fibreTransform f₁ f₂ x.hom K)]) := by
+  have hT' := isNoetherianSpace_space hqs hZ x
+  have hxqa := Points.Representative.isQuasiAffineHom_hom hS'.2.1 x
+  exact lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4
+    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
+    hGEt hLEt hpp hZ (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom) hT'
+    (isNoetherianSpace_of_isProperHom hN hZ _ hT' (isProperHom_snd hf₁))
+    (isNoetherianSpace_of_isProperHom hN hZ _ hT' (isProperHom_snd hf₂)) (isProperHom_snd hf₁)
+    (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ x.hom) hfl₁)
+    (isProperHom_snd hf₂)
+    (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ x.hom) hfl₂)
+    (h4 (cubeMap f₁ f₂ x.hom) K hKq) (h08H4 (cubeMap f₁ f₂ x.hom) K hKpc)
+    (isRelPerfOverFst_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ)
+      hTF hTS hN f₁ f₂ x.hom hS' hT' hf₁ hf₂ hfl₂ hxqa h1)
+    (isRelPerfOverSnd_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ)
+      hTF hTS hN f₁ f₂ x.hom hS' hT' hf₁ hfl₁ hf₂ hxqa h2)
+
 set_option maxHeartbeats 1600000 in
 -- the adjunctions of Proposition 9.3 and their (co)units are large terms
 set_option maxRecDepth 8000 in
@@ -275,12 +316,6 @@ theorem proposition_10_11_two_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPr
       (isProperHom_snd (isProperHom_snd hf₁))
     have : (Dqc (pullback f₂ x.hom)).IsClosedUnderIsomorphisms :=
       Supported.isClosedUnderIsomorphisms_qcohDerived _
-    have hfl₁T : IsFlatHom (pullback.snd f₁ x.hom) :=
-      Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ x.hom) hfl₁
-    have hfl₂T : IsFlatHom (pullback.snd f₂ x.hom) :=
-      Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ x.hom) hfl₂
-    have h1T := isRelPerfOverFst_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc
-      (h44 hZ) hTF hTS hN f₁ f₂ x.hom hS' hT' hf₁ hf₂ hfl₂ hxqa h1
     have h2T := isRelPerfOverSnd_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc
       (h44 hZ) hTF hTS hN f₁ f₂ x.hom hS' hT' hf₁ hfl₁ hf₂ hxqa h2
     have hKTm : DminusCoh _ (baseChangeKernel f₁ f₂ x.hom K) :=
@@ -289,11 +324,10 @@ theorem proposition_10_11_two_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPr
         (baseChangeKernel f₁ f₂ x.hom K) :=
       (h62 hZ _ hY₂T hWT (isProperHom_snd (isProperHom_snd hf₁)) _ hKTm).1.1 h2T
     -- Lemma 10.9 over `Spec k` (on `D_qc` only: no boundedness of `L(x')^*K` is used)
-    have hTl := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5
-      h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
-      hLE hGE hGEt hLEt hpp hZ (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom) hT' hY₁T hY₂T
-      (isProperHom_snd hf₁) hfl₁T (isProperHom_snd hf₂) hfl₂T (h4 _ K hKq) (h08H4 _ K hKpc) h1T
-      h2T
+    have hTl := lemma_10_9_representative h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 h4 h5
+      hFA hIN hN h073B h073B2 hsrc h08FAb h08IR hTF hTS h08IKp h08H4 h44 h08G8 h312 h08IK h08HP
+      h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hqs hZ f₁ f₂ hS' hf₁ hfl₁ hf₂
+      hfl₂ hKq hKpc h1 h2 x
     have hdesc := eq_ff_descent h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid
       hT h0A8A h4 h5 hFA hIN h073B h073B2 hF hA h08IR hTF hTS h92 hZ f₁ f₂ x.hom hY₁ hY₂ hW hY₁T
       hY₂T hWT hf₁ hfl₁ hf₂ hfl₂ hxqa Kq hqp hKdb h2 hqpT

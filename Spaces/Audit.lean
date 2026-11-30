@@ -1346,6 +1346,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.Proposition1011TwoStatement
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_two_core
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_two_of
+#print axioms RelativeFM.Spaces.DescentAscent.lemma_10_9_representative
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_of
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_1_6_of
 
 -- Closed points and field-valued points (`Spaces/Points/ClosedPoints.lean`)
 #print axioms RelativeFM.Spaces.Points.exists_isClosedPt_of_isClosed
