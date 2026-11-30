@@ -5,6 +5,7 @@ import Spaces.Openness.Corollary125
 import Spaces.Openness.Theorem129
 import Spaces.Openness.ConeSupport
 import Spaces.Openness.Partners
+import Spaces.Openness.Remark27
 import Spaces.Dbcoh.NonVacuity
 
 /-!
@@ -28,11 +29,15 @@ satisfiable.
 * **Theorem 12.9, Theorem 1.2** (`theorem_12_9`, `theorem_12_9_of`, `theorem_1_2_of`): Setup 2.20
   is satisfiable and the zero kernel lies in `D^b_coh` and in `D^-_coh`
   (`Dbcoh.nonVacuity_lemma_6_14`); the open subspace `Locus.openSubspace W hW` is defined for
-  every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premise `Statements.remark_2_7Statement` has the same
-  hypotheses on `f_i` and `K`, and "`Φ_K` induces an equivalence" is satisfiable for a functor
-  (`Statements.isEquivalenceOn_id`); the premises `Statements.lemma_12_2Statement`,
+  every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premises `Statements.lemma_12_2Statement`,
   `Statements.theorem_12_3Statement`, `Statements.corollary_12_4Statement` are GL26 Lemma 12.2,
   Theorem 12.3, Corollary 12.4.
+* **Remark 2.7, the case of `D_qc`** (`remark_2_7_dqc`, `isPseudoCoherent_push_of_isProper`,
+  `ProperPushforwardMinusCohInput`): proper morphisms exist (identities), the zero kernel lies in
+  `D^-_coh` (`Dbcoh.nonVacuity_lemma_6_14`), and "`Φ_K` induces an equivalence on `D_qc`" is
+  satisfiable for a functor (`Statements.isEquivalenceOn_id`); no kernel inducing an equivalence
+  is constructed here.  The premises `Dbcoh.Corollary14Statement`, `Dbcoh.Lemma61Statement` are
+  GL26 Corollary 1.4 and Lemma 6.1.
 * **Fourier–Mukai partners** (`AreFourierMukaiPartners`, `areFourierMukaiPartners_baseChange`):
   the definition asks for a kernel in `D^b_coh` (the zero kernel is one) inducing an equivalence
   on `D_qc` (`Statements.isEquivalenceOn_id` for the notion); the hypotheses of the base change

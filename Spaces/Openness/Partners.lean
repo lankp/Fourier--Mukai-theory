@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Openness.Corollary125
-import Spaces.Openness.Theorem129
+import Spaces.Openness.Remark27
 
 /-!
 # GL26 Corollary 12.5 (1), "in particular": base change of Fourier–Mukai partners
@@ -22,8 +22,9 @@ over algebraic spaces.
 
 ## Proof
 
-Let `K ∈ D^b_coh` with `Φ_K` an equivalence on `D_qc`.  By Remark 2.7 (`hrem`), `K` is relatively
-perfect over each `Y_i`; so `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9, with Corollary 9.4),
+Let `K ∈ D^b_coh` with `Φ_K` an equivalence on `D_qc`.  By Remark 2.7 (`remark_2_7_dqc`), `K` is
+relatively perfect over each `Y_i`; so `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9, with
+Corollary 9.4),
 hence so is `Φ_{L(t')^*K}` (Corollary 12.5 (1)), hence `Φ_{L(t')^*K}` is an equivalence on `D_qc`
 (Lemma 10.9 over `T`, `L(t')^*K` being pseudo-coherent and relatively perfect over each
 `Y_i ×_S T` by Corollary 6.18), and `L(t')^*K ∈ D^b_coh` (Remark 4.2 (1)).  GL26 gives no separate
@@ -32,7 +33,7 @@ argument ("In particular"); the use of Remark 2.7 is implicit there.
 ## Premises
 
 Those of `corollary_12_5` (Proposition 10.12, Theorem 10.13, Corollary 12.4, Corollary 9.4) and
-`remark_2_7Statement`.
+of `remark_2_7_dqc` (Corollary 1.4, Lemma 6.1).
 
 ## Non-vacuity
 
@@ -110,9 +111,11 @@ Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic spaces, `f_i : Y_i
 flat), if `Y₁` and `Y₂` are Fourier–Mukai `S'`-partners, then `Y₁ ×_{S'} T` and `Y₂ ×_{S'} T` are
 Fourier–Mukai `T`-partners; the kernel is `L(t')^*K`.
 
-From Remark 2.7 (`hrem`), Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4
+From Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4, `h14`, and Lemma 6.1, `h61`),
+Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4
 (`h124`) and Corollary 9.4 (`h94`); module docstring. -/
-theorem areFourierMukaiPartners_baseChange (hrem : remark_2_7Statement B S hS)
+theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
+    (h61 : Lemma61Statement B S hS) (hpush : ProperPushforwardMinusCohInput B S hS)
     (h1012 : Proposition1012Statement B S hS) (h1013 : theorem_10_13Statement B S hS)
     (h124 : corollary_12_4Statement B S hS)
     (h94 : BaseChangeAdjoints.Corollary94Statement B S hS)
@@ -125,8 +128,9 @@ theorem areFourierMukaiPartners_baseChange (hrem : remark_2_7Statement B S hS)
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   -- Remark 2.7: `K` is relatively perfect over each `Y_i`
-  obtain ⟨h1, h2⟩ := hrem hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hf₂ K
-    (Properness.dminusCoh_of_isPseudoCoherent h08IKp hZ hW hK.1.2 hK.2) (Or.inl hKe)
+  obtain ⟨h1, h2⟩ := remark_2_7_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h4 h5 hFA h08H4
+    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂
+    (Properness.dminusCoh_of_isPseudoCoherent h08IKp hZ hW hK.1.2 hK.2) hKe
   -- `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9)
   have hL := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
