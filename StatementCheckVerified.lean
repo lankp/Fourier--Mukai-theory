@@ -380,6 +380,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.exists_kill
 #check @RelativeFM.SpacesVerified.Duality.exists_kill_open
 #check @RelativeFM.SpacesVerified.Duality.exists_annihilator
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -746,3 +749,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.exists_kill
 #print axioms RelativeFM.SpacesVerified.Duality.exists_kill_open
 #print axioms RelativeFM.SpacesVerified.Duality.exists_annihilator
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
