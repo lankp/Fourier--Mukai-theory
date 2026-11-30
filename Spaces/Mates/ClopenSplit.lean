@@ -14,7 +14,8 @@ The derived-category step of **Lank 2026c, Proposition 1.4**, as used in GL26 Le
 `exists_section_unit_of_clopen_pair`: let `i : U ⟶ W`, `j : V ⟶ W` be monomorphisms of algebraic
 spaces, flat, quasi-compact and quasi-separated, whose images in `|W|` are disjoint and cover
 `|W|` (two complementary open and closed subspaces).  Then for every `G ∈ D_qc(W)` the unit
-`G ⟶ Ri_* Li^* G` has a section.
+`G ⟶ Ri_* Li^* G` has a section; indeed the pair of units `G ⟶ Ri_* Li^* G ⊞ Rj_* Lj^* G` is an
+isomorphism (`isIso_unitPair_of_clopen_pair`).
 
 ## Proof
 
@@ -178,10 +179,10 @@ variable (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
 
 include h08IR hA hTF hTS hempty h08F4 h08FA h06UQ hex hsupp in
-/-- **Two complementary open and closed subspaces split `D_qc`**: for flat, quasi-compact,
-quasi-separated monomorphisms `i : U ⟶ W`, `j : V ⟶ W` with disjoint images covering `|W|`, the
-unit `G ⟶ Ri_* Li^* G` has a section, for every `G ∈ D_qc(W)`. -/
-theorem exists_section_unit_of_clopen_pair [Mono i] [Mono j] (hi : IsFlatHom i)
+/-- For flat, quasi-compact, quasi-separated monomorphisms `i : U ⟶ W`, `j : V ⟶ W` with
+disjoint images covering `|W|`, the pair of units `G ⟶ Ri_* Li^* G ⊞ Rj_* Lj^* G` is invertible,
+for every `G ∈ D_qc(W)`. -/
+theorem isIso_unitPair_of_clopen_pair [Mono i] [Mono j] (hi : IsFlatHom i)
     (hiqc : IsQuasiCompact B S hS i.hom) (hiqs : IsQuasiSeparated B S hS i.hom)
     (hj : IsFlatHom j) (hjqc : IsQuasiCompact B S hS j.hom)
     (hjqs : IsQuasiSeparated B S hS j.hom)
@@ -190,7 +191,7 @@ theorem exists_section_unit_of_clopen_pair [Mono i] [Mono j] (hi : IsFlatHom i)
     (hdisj : ∀ (x : points B S hS U.1) (y : points B S hS V.1),
       pointsMap B S hS U.1 i.hom x ≠ pointsMap B S hS V.1 j.hom y)
     (G : D B S hS W) (hG : Dqc W G) :
-    ∃ τ : (push i).obj ((pull i).obj G) ⟶ G, τ ≫ (pullPushAdj i).unit.app G = 𝟙 _ := by
+    IsIso (unitPair (pullPushAdj i) (pullPushAdj j) G) := by
   have := delta_pull i
   have := delta_pull j
   have hGi : Dqc U ((pull i).obj G) := h08F4 i G hG
@@ -209,8 +210,25 @@ theorem exists_section_unit_of_clopen_pair [Mono i] [Mono j] (hi : IsFlatHom i)
   have hT : Dqc W ((push i).obj ((pull i).obj G) ⊞ (push j).obj ((pull j).obj G)) :=
     (Dqc W).prop_of_iso (biprod.isoProd _ _).symm
       ((Dqc W).prop_prod _ _ (h08FA i hiqc hiqs _ hGi) (h08FA j hjqc hjqs _ hGj))
-  have := isIso_of_isIso_pull_pair hex hsupp hempty i j h06UQ hi hj hcov
+  exact isIso_of_isIso_pull_pair hex hsupp hempty i j h06UQ hi hj hcov
     (unitPair (pullPushAdj i) (pullPushAdj j) G) hG hT e₁ e₂
+
+include h08IR hA hTF hTS hempty h08F4 h08FA h06UQ hex hsupp in
+/-- **Two complementary open and closed subspaces split `D_qc`**: for flat, quasi-compact,
+quasi-separated monomorphisms `i : U ⟶ W`, `j : V ⟶ W` with disjoint images covering `|W|`, the
+unit `G ⟶ Ri_* Li^* G` has a section, for every `G ∈ D_qc(W)`. -/
+theorem exists_section_unit_of_clopen_pair [Mono i] [Mono j] (hi : IsFlatHom i)
+    (hiqc : IsQuasiCompact B S hS i.hom) (hiqs : IsQuasiSeparated B S hS i.hom)
+    (hj : IsFlatHom j) (hjqc : IsQuasiCompact B S hS j.hom)
+    (hjqs : IsQuasiSeparated B S hS j.hom)
+    (hcov : ∀ x : points B S hS W.1, x ∈ Set.range (pointsMap B S hS U.1 i.hom) ∨
+      x ∈ Set.range (pointsMap B S hS V.1 j.hom))
+    (hdisj : ∀ (x : points B S hS U.1) (y : points B S hS V.1),
+      pointsMap B S hS U.1 i.hom x ≠ pointsMap B S hS V.1 j.hom y)
+    (G : D B S hS W) (hG : Dqc W G) :
+    ∃ τ : (push i).obj ((pull i).obj G) ⟶ G, τ ≫ (pullPushAdj i).unit.app G = 𝟙 _ := by
+  have := isIso_unitPair_of_clopen_pair h08IR hA hTF hTS i j hempty h08F4 h08FA h06UQ hex hsupp
+    hi hiqc hiqs hj hjqc hjqs hcov hdisj G hG
   exact exists_section_unit_of_isIso_unitPair (pullPushAdj i) (pullPushAdj j) G
 
 end Split

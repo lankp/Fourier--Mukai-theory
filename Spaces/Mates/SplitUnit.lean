@@ -21,7 +21,8 @@ only; nothing is assumed.
   `isIso_map_unitPair`: `L₁` of it is invertible if the counit of `L₁ ⊣ R₁` is invertible at
   `L₁G` and `L₁R₂L₂G = 0`; `exists_section_unit_of_isIso_unitPair`: if the pair of units is
   invertible at `G`, the unit `G ⟶ R₁L₁G` has a section.
-* `exists_retract_of_section`: a retract from a section and two isomorphisms.
+* `exists_retract_of_section`: a retract from a section and two isomorphisms;
+  `nonempty_iso_biprod_of_isIso`: the same with a direct sum decomposition.
 * `essentiallyDense₀_of_retract`: a functor every object of whose target is a retract of an
   object in its image is essentially dense (GL26 §2.1, `RelativeFM.EssentiallyDense₀`).
 
@@ -167,6 +168,15 @@ theorem exists_retract_of_section {C D : Type*} [Category C] [Category D] {H : D
   ⟨κ.inv ≫ R.map τ ≫ inv (θ.app F), θ.app F ≫ R.map η ≫ κ.hom, by
     simp only [Category.assoc, IsIso.inv_hom_id_assoc]
     rw [← R.map_comp_assoc, h, R.map_id, Category.id_comp, Iso.inv_hom_id]⟩
+
+/-- A direct summand from a decomposition: for `θ : H ⟶ P ⋙ R` invertible at `F`, a
+decomposition `P F ≅ A ⊞ B` and an isomorphism `R A ≅ F`, with `R` additive, `H F ≅ F ⊞ R B`. -/
+theorem nonempty_iso_biprod_of_isIso {C D : Type*} [Category C] [Category D] [Preadditive C]
+    [Preadditive D] [HasBinaryBiproducts C] [HasBinaryBiproducts D] {H : D ⥤ D} {P : D ⥤ C}
+    {R : C ⥤ D} [R.Additive] {θ : H ⟶ P ⋙ R} {F : D} (hθ : IsIso (θ.app F)) {A B : C}
+    (φ : P.obj F ≅ A ⊞ B) (κ : R.obj A ≅ F) : Nonempty (H.obj F ≅ F ⊞ R.obj B) :=
+  haveI : PreservesBinaryBiproducts R := preservesBinaryBiproducts_of_preservesBiproducts R
+  ⟨asIso (θ.app F) ≪≫ R.mapIso φ ≪≫ R.mapBiprod A B ≪≫ biprod.mapIso κ (Iso.refl _)⟩
 
 section EssentiallyDense
 
