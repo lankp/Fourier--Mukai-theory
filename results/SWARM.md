@@ -149,7 +149,8 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-rel-perfect-locus` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | cleanup; Lemma 9.5, Prop 9.6 with Thm 5.18; Cor 6.18, Thm 1.5; Prop 12.8 | `Spaces/QuasiPerfectRest/`, `Spaces/BaseChangeAdjoints/`, `Spaces/Dbcoh/`, `Spaces/Locus/` |
 | `wave14/gl26-section10` (`session_0111iGd7qX2NwQjzQentY6ty`, Opus, warm) | Lemma 10.9, Props 10.12, 10.5, Cor 9.4, Prop 10.11, Thm 10.13 (factorized where open) | `Spaces/BaseChangeAdjoints/`, `Spaces/DescentAscent/` |
 | `wave14/gl26-lemma92` (`session_0111iGd6z8BVNkQUPrFwevgT`, Opus, warm) | Prop 9.3 in full and Prop 9.6 from `Lemma92Statement` (to re-push on the single def); then Lemma 9.2 for relatively perfect `E` by mate calculus in `Spaces` | `Spaces/BaseChangeAdjoints/` |
-| `wave14/gl26-section12` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | Lemma 12.2, Thm 12.3, Thm 12.9, Thm 1.2, Cor 12.4, 12.5 | `Spaces/Openness/`, `Spaces/Locus/` |
+| `wave14/gl26-section12` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable; merged 30 Nov) | §12 from Lemma 9.2; Remarks 2.6 (modulo one statement over a field), 2.7 | `Spaces/Openness/`, `Spaces/Equivalences/` |
+| `wave14/gl26-spherical-twist` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | the Seidel–Thomas twist theorem for Thm 1.7 | `FourierMukai/SphericalTwist/` |
 
 
 `wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).

@@ -139,6 +139,22 @@ theorem sumCompactObjects_eq (h09M8 : LP26.Tag09M8Input B S hS) {hZ : B.Contains
   funext A
   exact propext (isCompactAb_iff_perf h09M8 hXqc hXqs A)
 
+/-- A compact generator of `D_qc(X)` (`BoxGeneration.IsCompactGeneratorQc`) is compact
+(`SumUniverse.IsCompactAb`) and a generator in the sense of `IsPaperGenerator` (GL26 §2.1), as an
+object of the triangulated category `D_qc(X)`. -/
+theorem isCompactAb_and_isPaperGenerator [(Dqc X).IsTriangulated]
+    {P : (Dqc X).FullSubcategory} (hP : IsCompactGeneratorQc P) :
+    SumUniverse.IsCompactAb.{u} P ∧ IsPaperGenerator P := by
+  refine ⟨(Stacks.isCompactObject_iff_sumUniverse_isCompactAb P).1 hP.1, fun {K} hK => ?_⟩
+  refine IsZero.of_full_of_faithful_of_isZero (Dqc X).ι K (hP.2 K.obj K.property fun n g => ?_)
+  have h := congrArg (fun φ => φ.hom)
+    (hK n (ObjectProperty.homMk (((Dqc X).ι.commShiftIso n).hom.app P ≫ g)))
+  change ((Dqc X).ι.commShiftIso n).hom.app P ≫ g = 0 at h
+  calc g = ((Dqc X).ι.commShiftIso n).inv.app P ≫
+        (((Dqc X).ι.commShiftIso n).hom.app P ≫ g) := by
+        rw [← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
+    _ = 0 := by rw [h, comp_zero]
+
 /-- **`D_qc(X)` has a compact generator** (Stacks 09IY), in the paper's sense
 (`IsPaperGenerator`, GL26 §2.1). -/
 theorem exists_compactGenerator [(Dqc X).IsTriangulated] (h06 : Tag06UQInput B S hS)
@@ -148,16 +164,7 @@ theorem exists_compactGenerator [(Dqc X).IsTriangulated] (h06 : Tag06UQInput B S
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     ∃ G : (Dqc X).FullSubcategory, SumUniverse.IsCompactAb.{u} G ∧ IsPaperGenerator G := by
   obtain ⟨P, hP⟩ := exists_isCompactGeneratorQc h06 hsuppT h0AEC h0AED h09M8 X hXqc hZ hXqs
-  let P' : (Dqc X).FullSubcategory := P
-  refine ⟨P', (Stacks.isCompactObject_iff_sumUniverse_isCompactAb P').1 hP.1, fun {K} hK => ?_⟩
-  refine IsZero.of_full_of_faithful_of_isZero (Dqc X).ι K (hP.2 K.obj K.property fun n g => ?_)
-  have h := congrArg (fun φ => φ.hom)
-    (hK n (ObjectProperty.homMk (((Dqc X).ι.commShiftIso n).hom.app P' ≫ g)))
-  change ((Dqc X).ι.commShiftIso n).hom.app P' ≫ g = 0 at h
-  calc g = ((Dqc X).ι.commShiftIso n).inv.app P' ≫
-        (((Dqc X).ι.commShiftIso n).hom.app P' ≫ g) := by
-        rw [← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
-    _ = 0 := by rw [h, comp_zero]
+  exact ⟨P, isCompactAb_and_isPaperGenerator hP⟩
 
 end Subcategories
 
@@ -230,6 +237,7 @@ theorem transform_isCompactAb (hY₁ : IsNoetherianSpace hZ Y₁) (hY₂ : IsNoe
     (isProperHom_snd hf₁) hKpc h2) A.obj hA
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- instances on the triangulated subcategories `D_qc` of the fibre products
 include h08F3 h09M8 h312 h08F4 h08F5 hPq h08IKp hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
   hGE hGEt hLEt hpp h0E55 in
 /-- **Lemma 10.9, the "in particular" clause** (GL26's precise statement at the end of the proof of
@@ -280,6 +288,7 @@ theorem lemma_10_9_generator [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangula
       hG₁ hG₂c hG₂).out 1 4⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- instances on the triangulated subcategories `D_qc` of the fibre products
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h08F4 h08F5 h08H4 h08IK h08IKp
   hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in

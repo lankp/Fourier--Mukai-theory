@@ -243,6 +243,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
 set_option maxHeartbeats 800000 in
+-- the adjunctions and mates on the cube of Setup 2.20 are large terms
 set_option synthInstance.maxHeartbeats 400000 in
 include h06 h0E55 h0CR4 h4 h5 h073B hN hFA hIN hF hA h08IR hTF hTS h073B2 h32 in
 /-- **The ascent step of Proposition 10.12 on `D_qc`** (module docstring of
@@ -340,6 +341,7 @@ theorem ascent_dqc (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
       ((isEquivalenceOn_iff_of_forall (fun X => X.property) (fun Y => Y.property)).2 hΦ')
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- instances on the triangulated subcategories `D_qc` of the fibre products
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA
   h08IR hTF hTS h073B2 hsrc h32 h44 in

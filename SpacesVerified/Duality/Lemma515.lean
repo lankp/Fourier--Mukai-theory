@@ -148,7 +148,8 @@ theorem dplusCoh_pull_chart_upperShriek {Y' : AlgebraicSpaces B S hS} {TU : BigF
     exact (isSeparated_yoneda_map_iff B S hS g).2 inferInstance
   have htsep : IsSeparated B S hS tV.hom := isSeparated_of_comp B S hS tV.hom f'.hom hgsep
   have htft : IsFiniteType B S hS tV.hom :=
-    ⟨tag06LT B S hS _ hét, isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y'.2 hY'N.2.1 hVN.1 tV.hom⟩
+    ⟨tag06LT B S hS _ hét,
+      isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y'.2 hY'N.2.1 hVN.1 tV.hom⟩
   haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
     have h := isLocallyOfFiniteType_comp' B S hS tV.hom f'.hom Y'.2 (representedSpace TU).2
       htft.1 hft
@@ -193,7 +194,8 @@ theorem lemma_5_15 : Reflexive.Lemma515Statement hZ (tag08FA B S hS) (tag08F4 B 
   obtain ⟨Us, hUsurj, hUaff, hUN0, hUN, hsqa⟩ := exists_noetherian_chart hZ X hXN
   haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj Us)) :=
     hUaff
-  haveI : IsNoetherian ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj Us)) :=
+  haveI : IsNoetherian
+      ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj Us)) :=
     hUN0
   let s := chartToSpace B S hS X Us
   have hsét : IsEtale B S hS s.hom := isEtale_chartToSpace B S hS X Us
@@ -206,7 +208,8 @@ theorem lemma_5_15 : Reflexive.Lemma515Statement hZ (tag08FA B S hS) (tag08F4 B 
       (coherentPullback B S hS) s hsf hUN.2.2 hE
   have h23 := lemma_2_23_shriek_etale sq c hXN hUN hsf hsét hsqa E ⟨hE.1, E.property⟩
   -- `Y' = Y ×_X U` is Noetherian and `f' : Y' ⟶ U` is locally of finite type
-  have hsnd : IsQcqsHom hZ (pullback.snd f s) := isQcqsHom_of_isPullback sq hf.isQcqsHom hUN.1 hUN.2.1
+  have hsnd : IsQcqsHom hZ (pullback.snd f s) :=
+    isQcqsHom_of_isPullback sq hf.isQcqsHom hUN.1 hUN.2.1
   have hfLFT : IsLocallyOfFiniteType B S hS f.hom :=
     isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.finitePresentation.1
   have hsndLFT : IsLocallyOfFiniteType B S hS (pullback.snd f s).hom := by
