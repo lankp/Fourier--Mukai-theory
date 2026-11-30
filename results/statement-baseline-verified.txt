@@ -3150,6 +3150,42 @@ RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity : ∀ (B : Algebr
                               (CategoryTheory.CategoryStruct.comp
                                 ((RelativeFM.Spaces.Kernels.tensorLeftUnitor X).hom.app P) α) =
                             0
+@RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {W X Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS} {u : W ⟶ X} {f : W ⟶ Y} {g : X ⟶ Z} {v : Y ⟶ Z}
+  (sq : CategoryTheory.IsPullback u f g v) (hg : RelativeFM.Spaces.Duality.IsQcqsHom hZ g),
+  AlgebraicGeometry.Space.IsOpenImmersion B S hS v.hom →
+    AlgebraicGeometry.Space.IsQuasiCompact B S hS v.hom →
+      ∀ (hYqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj)
+        (hYqs : AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
+        (hvf : AlgebraicGeometry.Space.IsFlat B S hS v.hom),
+        RelativeFM.Spaces.Duality.IsQcqsHom hZ u →
+          RelativeFM.Spaces.Duality.IsQcqsHom hZ f →
+            RelativeFM.Spaces.Duality.IsQcqsHom hZ v →
+              RelativeFM.Spaces.Duality.IsQcqsHom hZ (CategoryTheory.CategoryStruct.comp u g) →
+                RelativeFM.Spaces.Duality.IsQcqsHom hZ (CategoryTheory.CategoryStruct.comp f v) →
+                  IsClosed (Set.range (AlgebraicGeometry.Space.pointsMap B S hS Y.obj v.hom)) →
+                    IsClosed (Set.range (AlgebraicGeometry.Space.pointsMap B S hS W.obj u.hom)) →
+                      ∀ (E : (RelativeFM.Spaces.Dqc Z).FullSubcategory),
+                        CategoryTheory.IsIso
+                          ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg hYqc hYqs hvf).app E)
+@RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
+  (D : RelativeFM.SpacesVerified.Duality.RhoData f g) (hXN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+  (hYN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ Y.obj),
+  AlgebraicGeometry.Space.IsProper B S hS g.hom →
+    ∀ (E : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+      CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.rho D hXN hYN).app E)
+RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  ∃ D,
+    ∃ (hN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ (RelativeFM.Spaces.baseSpace B S hS).obj),
+      AlgebraicGeometry.Space.IsProper B S hS
+          (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)).hom ∧
+        ∀ (E : (RelativeFM.Spaces.Dqc (RelativeFM.Spaces.baseSpace B S hS)).FullSubcategory),
+          CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.rho D hN hN).app E)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3762,3 +3798,10 @@ RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity : ∀ (B : Algebr
 'RelativeFM.SpacesVerified.Duality.exists_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.exists_kill_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.exists_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
