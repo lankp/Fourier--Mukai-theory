@@ -39,6 +39,14 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
+/-- **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (3), in the statement form taken by
+Lemma 8.5 and Proposition 9.3 (`Spaces.Reflexive.lemma_5_3_pseudoCoherentStatement`):
+`lemma_5_3_pseudoCoherent_unconditional`. -/
+theorem lemma_5_3_pseudoCoherentStatement_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
+    lemma_5_3_pseudoCoherentStatement hZ (tag08FA B S hS) (tag0E55 B S hS)
+      (structureSheafQcoh B S hS) :=
+  fun f hf hXqc _ hE hpc hY hω => lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω
+
 /-- **Lemma 8.5** (`lem:involution_for_f_perfect`), unconditional.  Let `f : Y ⟶ X` be a proper
 morphism of Noetherian algebraic spaces, separated of finite presentation (GL26: proper flat;
 flatness is not needed), and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E` is an
@@ -71,9 +79,7 @@ theorem lemma_8_5_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (hT := tensorHomDiagonalPerfect B S hS) (h06 := tag06UQ B S hS) (h0AEC := tag0AEC B S hS)
     (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
     (h57 := gl26_lemma_5_7_unconditional) (h515 := lemma_5_15 hZ)
-    (h53 := fun f hf hXqc _ hE hpc hY hω =>
-      lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω)
-    hf hfp c hrp hpc
+    (h53 := lemma_5_3_pseudoCoherentStatement_unconditional hZ) hf hfp c hrp hpc
 
 open ZeroObject in
 /-- **Non-vacuity of Lemma 8.5**, unconditional: over an affine Noetherian base `S`, `f = 𝟙_{h_S}`
@@ -98,5 +104,6 @@ theorem lemma_8_5_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [I
 
 end RelativeFM.SpacesVerified.Reflexive
 
+#print axioms RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity

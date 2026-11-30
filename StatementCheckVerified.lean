@@ -483,6 +483,13 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
+#check @RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition93KernelStatement_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.corollary_9_4_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
+#check @RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -952,3 +959,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition93KernelStatement_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.corollary_9_4_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
+#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
