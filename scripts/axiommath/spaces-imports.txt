@@ -166,3 +166,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceSchemeComparison
 # `F 𝟙 ≅ 𝟙` is oplax monoidal (`CategoryTheory.OplaxOfAssoc`, Mathlib imports only), used to make
 # `Lf^*` a monoidal functor.  1 module beyond the list above, free of MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Monoidal.OplaxOfAssociativity
+# GL26 Lemma 8.5 (wave14/gl26-section8): `𝒪_X` is coherent on a Noetherian algebraic space
+# (`isCoherent_structureSheaf`, Stacks 07UB).  1 module beyond the list above, free of
+# MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf

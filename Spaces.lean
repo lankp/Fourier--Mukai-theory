@@ -102,6 +102,13 @@ import Spaces.QuasiPerfectRest.Preservation
 import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.SmallCoproducts
 import Spaces.QuasiPerfectRest.Zero
+import Spaces.Reflexive.Basic
+import Spaces.Reflexive.Inputs
+import Spaces.Reflexive.Involution
+import Spaces.Reflexive.Lemma83
+import Spaces.Reflexive.NonVacuity
+import Spaces.Reflexive.Pullback
+import Spaces.Reflexive.QcBridge
 import Spaces.RelPerfect.Bounded
 import Spaces.RelPerfect.Inputs
 import Spaces.RelPerfect.Locality

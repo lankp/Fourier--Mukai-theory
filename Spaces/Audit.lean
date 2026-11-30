@@ -40,6 +40,7 @@ import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
+import Spaces.Reflexive.NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -951,3 +952,23 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.essentialDensity
 #print axioms RelativeFM.Spaces.Mates.essentiallyDense₀_pull
 #print axioms RelativeFM.Spaces.Mates.isEtale_isSeparated_id
+
+-- GL26 §8, derived reflexivity (wave14/gl26-section8)
+#print axioms RelativeFM.Spaces.Reflexive.reflexMap_comp_doubleDualIsoOfIso
+#print axioms RelativeFM.Spaces.Reflexive.isDerivedReflexive_iff_of_iso
+#print axioms RelativeFM.Spaces.Reflexive.IsDerivedReflexive.nonempty_iso
+#print axioms RelativeFM.Spaces.Reflexive.derivedTensorBraiding_hom
+#print axioms RelativeFM.Spaces.Reflexive.transpose_sheafHomPullbackMap
+#print axioms RelativeFM.Spaces.Reflexive.pull_map_reflexMap_comp
+#print axioms RelativeFM.Spaces.Reflexive.isIso_pull_map_reflexMap_iff
+#print axioms RelativeFM.Spaces.Reflexive.IsDerivedReflexive.pull
+#print axioms RelativeFM.Spaces.Reflexive.isDerivedReflexive_of_pull
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_3
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_3_of_twoImpOne
+#print axioms RelativeFM.Spaces.Reflexive.qcReflexMap_comp
+#print axioms RelativeFM.Spaces.Reflexive.isIso_qcReflexMap_iff
+#print axioms RelativeFM.Spaces.Reflexive.structureSheafQc_mem_DplusCoh
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_5
+#print axioms RelativeFM.Spaces.Reflexive.isDerivedReflexive_zero
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_3_hypotheses_satisfiable
+#print axioms RelativeFM.Spaces.Reflexive.lemma_8_5_hypotheses_satisfiable
