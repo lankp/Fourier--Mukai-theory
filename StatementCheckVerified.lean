@@ -459,6 +459,28 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
 #check @RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
 #check @RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
+#check @RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
+#check @RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
+#check @RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
+#check @RelativeFM.SpacesVerified.Duality.coh_representedZariskiPullback_iff
+#check @RelativeFM.SpacesVerified.Duality.coh_of_iso
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_of_iso
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.coherentPullback
+#check @RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.dplusQc_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.coherentEtaleChart
+#check @RelativeFM.SpacesVerified.Duality.exists_affine_surjective_chart
+#check @RelativeFM.SpacesVerified.Duality.exists_noetherian_chart
+#check @RelativeFM.SpacesVerified.Duality.nonempty_compactification_p_comp_j
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
+#check @RelativeFM.SpacesVerified.Duality.lemma_5_15
+#check @RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -904,3 +926,25 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.proposition_12_8_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
 #print axioms RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
+#print axioms RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
+#print axioms RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
+#print axioms RelativeFM.SpacesVerified.Duality.coh_representedZariskiPullback_iff
+#print axioms RelativeFM.SpacesVerified.Duality.coh_of_iso
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_of_iso
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isProper_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.coherentPullback
+#print axioms RelativeFM.SpacesVerified.Duality.exists_siteCompactification_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.dplusQc_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.coherentEtaleChart
+#print axioms RelativeFM.SpacesVerified.Duality.exists_affine_surjective_chart
+#print axioms RelativeFM.SpacesVerified.Duality.exists_noetherian_chart
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_compactification_p_comp_j
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
