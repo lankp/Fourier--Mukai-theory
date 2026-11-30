@@ -38,10 +38,10 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §9 Base change for adjoints | done: Lemma 9.5, Corollary 9.4 (unconditional); Lemma 9.2 for perfect complexes; Propositions 9.3, 9.6 from Lemma 9.2.  Open: Lemma 9.1 (two base-change steps), Lemma 9.2 for relatively perfect complexes |
 | §10 Full faithfulness and equivalences | done (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.12; Proposition 10.11, Theorem 10.13 and Theorem 1.6 are proved from Lemma 9.2 and a few facts on closed points being discharged |
 | §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (from AxiomMath inputs); Theorem 1.7 is stated.  Open: Theorem 1.7 |
-| §12 Openness of loci | done: Proposition 12.8 (unconditional); Lemma 12.2, Corollaries 12.4, 12.5, Theorem 12.9 and Theorem 1.2 from the results still open (Lemma 9.2, Theorem 12.3, Remark 2.7).  Open: Theorem 12.3 (second half done) |
+| §12 Openness of loci | done: Proposition 12.8 (unconditional); Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Theorem 12.9 and Theorem 1.2 are proved from Lemma 9.2 |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2 and 1.6 proved from the results still open (Lemma 9.2, Theorem 12.3); 1.7 open (stated) |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2 and 1.6 proved from Lemma 9.2, the main result still open; 1.7 open (stated) |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Where a Lean
 statement differs from the paper's (for example a hypothesis that turned out not to be needed),
@@ -71,7 +71,8 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   Noetherian algebraic spaces, an equivalence of `D_qc` restricts to equivalences of `D^-_coh`,
   `D^b_coh` and `Perf`; proved directly (`Spaces/Equivalences/`): `D^-_coh` is Neeman's `𝒯^-_c`
   for the preferred class (LP26 Lemma 5.9, GL26 Lemma A.9), `D^b_coh` is cut out in `D^-_coh` by
-  Hom-vanishing (GL26 Lemma 6.1); the step to `Perf` is in progress.
+  Hom-vanishing (GL26 Lemma 6.1), and `Perf` in `D^b_coh` as the homologically finite objects
+  (Stacks 09MB, GL26 Proposition 3.12).
 * **Doctrinal adjunction** (Kelly), the 2-cell half: the mate of a monoidal natural
   transformation between strong monoidal composites is monoidal for the lax structures of the
   right adjoints (`Spaces/BaseChangeAdjoints/MonoidalMate.lean`).
