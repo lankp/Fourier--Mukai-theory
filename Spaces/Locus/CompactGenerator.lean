@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.BoxGeneration.Lemma54
-import Spaces.DescentAscent.Proposition1012
+import Spaces.Conservative.QuasiAffine
 
 /-!
 # Pullback of a compact generator along a quasi-affine morphism
@@ -18,7 +18,7 @@ only zero maps from the shifts of `Lf^*G`, then by `Lf^* ⊣ Rf_*` the object `R
 receives only zero maps from the shifts of `G`, so `Rf_*E ≅ 0`, and `E ≅ 0` by GL26 Lemma 3.2
 (`lem:quasi-affine_is_conservative`).
 
-Lemma 3.2 is the premise `DescentAscent.Lemma32Statement` (proved in `SpacesVerified`).
+Lemma 3.2 is the premise `Conservative.Lemma32Statement` (proved in `SpacesVerified`).
 AxiomMath inputs: `Tag08F4Input`, `Tag08FAInput`, `LP26.Tag09M8Input`, `LP26.PerfectPullbackInput`,
 `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`.
 -/
@@ -42,7 +42,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 for `f : Y ⟶ X` quasi-affine between quasi-compact quasi-separated algebraic spaces and `G` a
 compact generator of `D_qc(X)`, `Lf^*G` is a compact generator of `D_qc(Y)` (GL26 Lemma 3.2,
 `lem:quasi-affine_is_conservative`, and `Lf^* ⊣ Rf_*`). -/
-theorem isCompactGeneratorQc_pull (h32 : DescentAscent.Lemma32Statement B S hS)
+theorem isCompactGeneratorQc_pull (h32 : Conservative.Lemma32Statement B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) (h08F4 : Tag08F4Input B S hS)
     (h08FA : Tag08FAInput B S hS) (h09M8 : LP26.Tag09M8Input B S hS)
     (hpp : LP26.PerfectPullbackInput B S hS) (h073B : LP26.Tag073BInput B S hS)

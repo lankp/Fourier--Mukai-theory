@@ -26,7 +26,7 @@ satisfiable.
   every compact generator, `Rf_*(0 ⊗^L G) ≅ 0` being perfect.
 
 The statements `Properness.Proposition312_3_1Statement`, `Dbcoh.Proposition312SomeClosedStatement`,
-`DescentAscent.Lemma32Statement`, `Lemma67Statement` are GL26 results proved in `SpacesVerified`.
+`Conservative.Lemma32Statement`, `Lemma67Statement` are GL26 results proved in `SpacesVerified`.
 -/
 
 noncomputable section

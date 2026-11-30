@@ -3,6 +3,7 @@ import Spaces.DescentAscent.Ascent
 import Spaces.DescentAscent.Lemma109
 import Spaces.BaseChange.Lemma102
 import Spaces.Dbcoh.Lemma614
+import Spaces.Conservative.QuasiAffine
 
 /-!
 # GL26 Propositions 10.5 and 10.12: base change of adjoint integral transforms; ascent
@@ -21,8 +22,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `Φ_K ⊣ Φ_{K'}`, `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` on `D_qc` (GL26: those of Proposition 9.3): the
   left mate `λ^K` of `α^{K'}` is an isomorphism.  From Lemma 10.2 for `K'` and the categorical
   `isIso_mateEquiv_symm_of_isIso`.
-* `Lemma32Statement`: GL26 Lemma 3.2 (`lem:quasi-affine_is_conservative`), a premise here (proved
-  in `SpacesVerified`, `lemma_3_2_unconditional`).
+* GL26 Lemma 3.2 (`lem:quasi-affine_is_conservative`) is the premise
+  `Conservative.Lemma32Statement` (proved in `SpacesVerified`, `lemma_3_2_unconditional`).
 * `ascent_dqc`: if `Φ_K` is fully faithful (an equivalence) on `D_qc`, so is `Φ_{L(t')^*K}`.
 * **`Proposition1012Statement`, `proposition_10_12_fullyFaithful`,
   `proposition_10_12_of_corollary_9_4`: Proposition 10.12** (`prop:ascending`): the fully
@@ -48,8 +49,8 @@ Corollary 9.4, as in GL26.
   10.2 uses (`PushQcqs`; in Setup 2.20 they hold, not formalized, as for Lemmas 6.11 and 10.1).
 * Proposition 10.12 takes GL26's hypotheses (`K ∈ D_qc` pseudo-coherent, relatively perfect over
   each `Y_i`, `t` quasi-affine, Setup 2.20).
-* Lemma 3.2 is a premise `Lemma32Statement`, stated as `SpacesVerified.lemma_3_2_unconditional`
-  proves it (no quasi-compactness of `X`).
+* Lemma 3.2 is a premise `Conservative.Lemma32Statement`, stated as
+  `SpacesVerified.lemma_3_2_unconditional` proves it (no quasi-compactness of `X`).
 
 ## Inputs
 
@@ -198,17 +199,6 @@ end Proposition105
 
 section Proposition1012
 
-/-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`): for a quasi-affine morphism `f : Y ⟶ X`
-with `Y` quasi-compact and quasi-separated and `X` quasi-separated, `Rf_*` is conservative on
-`D_qc(Y)`: `Rf_*E ≅ 0` implies `E ≅ 0`.  Stated as `SpacesVerified.lemma_3_2_unconditional`
-proves it (in `SpacesVerified`, where Stacks 081X and 086S are available;
-`Spaces/Conservative/QuasiAffine.lean`, "What is missing"); here it is a premise. -/
-def Lemma32Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
-    IsQuasiAffineHom f → IsQuasiCompactSpace B S hS Y.1 →
-    IsAbsolutelyQuasiSeparated B S hS hZ Y.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →
-    ∀ E : D B S hS Y, Dqc Y E → IsZero ((push f).obj E) → IsZero E
-
 /-- **Proposition 10.12** (`prop:ascending`).  In Setup 2.20 with `t` quasi-affine (`S'`, `T`
 Noetherian, `f_i` proper flat), let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively
 perfect over each `Y_i`.  If `Φ_K` is fully faithful (`equiv = false`), resp. an equivalence
@@ -248,7 +238,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h32 : Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h32 : Conservative.Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
@@ -442,7 +432,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h32 : Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h32 : Conservative.Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA

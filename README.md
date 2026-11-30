@@ -36,7 +36,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
 | §8 Derived reflexivity | in progress |
 | §9 Base change for adjoints | Lemma 9.1 (from two base-change hypotheses), 9.2 (perfect case), 9.3, 9.5, 9.6 (conditional on §5 results); in progress |
-| §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2, Proposition 10.5; Lemma 10.9 and Proposition 10.12 (fully faithful case; equivalence case from Corollary 9.4).  Open: Corollary 9.4, Proposition 10.11, Theorem 10.13 |
+| §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2, Proposition 10.5; Lemma 10.9 and Proposition 10.12 (fully faithful case; the equivalence case and Corollary 9.4 wait only for Lemma 5.15).  Open: Proposition 10.11, Theorem 10.13 |
 | §11 Elliptic fibrations, §12 Openness of loci | open |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
@@ -61,7 +61,7 @@ statement differs from the paper's (for example a hypothesis that turned out not
 * **Stacks Project results not in AxiomMath for algebraic spaces**: Tag 068W (perfectness from
   the fibres), Tag 08J9 (tensor–hom), the tensor product of pseudo-coherent complexes on a
   Noetherian space (09J9), 0FPV in the derived tensor structure (perfect complexes are
-  dualizable), 0A9C and 0A9P (base change for `f^×` across open immersions), 07UB for
+  dualizable), 0A9C and 0A9P (base change for `f^×` across open immersions), 0FWI (`t^! ≅ Lt^*` for `t` étale), 07UB for
   complexes (`D^+_coh` and `D^b_coh` are preserved by flat pullback and descend along étale charts).
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).

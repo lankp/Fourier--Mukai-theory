@@ -65,7 +65,7 @@ is closed because `f` is proper.
 Statements of GL26 results proved in `SpacesVerified` (hypotheses in `Spaces`):
 `Lemma67Statement` (Lemma 6.7, `lem:perfect_locus_open`; `SpacesVerified/Lemma67.lean`,
 `lemma_6_7_unconditional`), `Properness.Proposition312_3_1Statement`,
-`Dbcoh.Proposition312SomeClosedStatement` (Proposition 3.12), `DescentAscent.Lemma32Statement`
+`Dbcoh.Proposition312SomeClosedStatement` (Proposition 3.12), `Conservative.Lemma32Statement`
 (Lemma 3.2).  `Properness.Proposition62Statement` is GL26 Proposition 6.2, proved
 (`Properness.proposition_6_2`).  AxiomMath inputs: those of `Spaces/Dbcoh/Reflecting.lean`, of
 `QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`, of
@@ -140,7 +140,7 @@ section Criterion
 variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h312c : Proposition312SomeClosedStatement B S hS)
   (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h67 : Lemma67Statement B S hS) (h32 : DescentAscent.Lemma32Statement B S hS)
+  (h67 : Lemma67Statement B S hS) (h32 : Conservative.Lemma32Statement B S hS)
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -349,7 +349,7 @@ section Proposition
 variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h312c : Proposition312SomeClosedStatement B S hS)
   (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h67 : Lemma67Statement B S hS) (h32 : DescentAscent.Lemma32Statement B S hS)
+  (h67 : Lemma67Statement B S hS) (h32 : Conservative.Lemma32Statement B S hS)
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)

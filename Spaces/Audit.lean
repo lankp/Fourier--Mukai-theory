@@ -432,6 +432,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Conservative.lemma_2_15_homology
 #print axioms RelativeFM.Spaces.Conservative.lemma_2_18
 #print axioms RelativeFM.Spaces.Conservative.lemma_3_2_of_factorization
+#print axioms RelativeFM.Spaces.Conservative.Lemma32Statement
 #print axioms RelativeFM.Spaces.Conservative.nonVacuity_faithfullyFlat
 #print axioms RelativeFM.Spaces.Conservative.nonVacuity_lemma_2_15
 #print axioms RelativeFM.Spaces.Conservative.isQuasiAffineHom_of_isIso
@@ -1170,7 +1171,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.dbCoh_le_dqc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQcqsHom_fst
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQcqsHom_snd
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isQuasiPerfect_of_iso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.corollary_9_4_of
 
 -- GL26 Lemma 10.9 (`DescentAscent/Generation.lean`, `DescentAscent/Lemma109.lean`)
 #print axioms RelativeFM.Spaces.DescentAscent.fullyFaithfulOn_iff_of_iso
@@ -1206,7 +1207,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.setupCube
 #print axioms RelativeFM.Spaces.DescentAscent.swapCube
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_5
-#print axioms RelativeFM.Spaces.DescentAscent.Lemma32Statement
 #print axioms RelativeFM.Spaces.DescentAscent.Proposition1012Statement
 #print axioms RelativeFM.Spaces.DescentAscent.ascent_dqc
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_core

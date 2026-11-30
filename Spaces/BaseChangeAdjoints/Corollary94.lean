@@ -1,6 +1,9 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.BaseChangeAdjoints.Transform
-import Spaces.Properness.Lemma57
+import Spaces.QuasiPerfectRest.Proposition512
+import Spaces.QuasiPerfectRest.Ballard
+import Spaces.QuasiPerfectRest.Theorem518
+import Spaces.Properness.Proposition62
 import Spaces.Dbcoh.Coherent
 import Spaces.Kernels.Basic
 
@@ -29,23 +32,19 @@ each `Y_i`, and let `Φ_{K'}` be the right adjoint of `Φ_K` on `D_qc` (Proposit
   (`prop:right_adjoint_pullback`) at `t = 1`: `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and
   pseudo-coherent.  GL26 derives it from Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,
   open here) and `lem:quasi-perfect_bounded`; it is a premise.
-* **Not yet proved: Corollary 9.4** from Theorem 1.3 (`theorem_1_3Statement`, (3) ⇒ (1), open:
-  Proposition 6.2 "⇐") and `Proposition93KernelStatement`.  The route (GL26's proof) is:
-  1. `K` is `f'₁`-quasi-perfect (Lemma 5.7), so Proposition 5.12 at `G = 𝒪` identifies the right
+* **`corollary_9_4_of`: Corollary 9.4**, from `Proposition93KernelStatement` (open: it rests on
+  Lemma 5.15) and Proposition 6.2 (`Properness.Proposition62Statement`, premise `h62`, proved:
+  `Properness.proposition_6_2`), by GL26's proof:
+  1. `K` is `f'₁`-quasi-perfect (Proposition 6.2, "⇒"), so Proposition 5.12 at `G = 𝒪` identifies the right
      adjoint of `Φ_K` with `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)` (`transformAdjOfIso`; Lemma 9.2 is
      not needed at `t = 1`);
-  2. `K'` is `f'₁`-quasi-perfect by Lemma 5.10 (Ballard), hence `f'₁`-perfect by Theorem 1.3,
-     `K'` being pseudo-coherent (`Proposition93KernelStatement`);
+  2. `K'` is `f'₁`-quasi-perfect by Lemma 5.10 (Ballard, with `𝒪 ∈ Perf`,
+     `QuasiPerfectRest.perf_structureObj`; `K'` is the sheaf `R𝓗om` of Lemma 5.10 through the
+     counit of the coherator, Lemma 2.11), hence `f'₁`-perfect by Proposition 6.2, `K'` being
+     pseudo-coherent (`Proposition93KernelStatement`), so in `D^-_coh` (Stacks 08IK);
   3. so `K' ⊗^L L(f'₁)^*A ∈ D^b_coh(Y₁ ×_S Y₂)` for `A ∈ D^b_coh(Y₂)` (relative perfectness and
      Stacks 09J9), and `R(f'₂)_*` preserves `D^b_coh` (`f'₂` proper, Stacks 08GK): the
      proof of Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`.
-
-  Obstacles found: step 2 needs `𝒪_{Y₂} ∈ Perf(Y₂)` (the hypothesis `P ∈ Perf` of Lemma 5.10), which
-  is AxiomMath's `RingedSite.isPerfect_derivedStructureSheaf`
-  (`StacksFrontier/CategoryTheory/Sites/Cohomology/Perfect/StructureSheafPerfect.lean`, outside the
-  import list, for AxiomMath's model ringed site: a tagged input or a transport along
-  `smallEtaleModelDerivedEquivalence` is needed), and the identification of `qcHom adjZ K` with the
-  sheaf `R𝓗om(K, -)` of Lemma 5.10 on `D^+_qc` (Lemma 2.11, `lemma_2_11_of_mem`).
 * Helpers used here and by Lemma 10.9: `D^b_coh` is closed under isomorphisms and lies in `D_qc`;
   the projections of `Y₁ ×_S Y₂` are quasi-compact quasi-separated morphisms of qcqs spaces.
 
@@ -57,8 +56,9 @@ each `Y_i`, and let `Φ_{K'}` be the right adjoint of `Φ_K` on `D_qc` (Proposit
 
 ## Inputs
 
-None: the statements and helpers here use no AxiomMath theorem.  The proof outlined above will use
-those of Proposition 5.12, Lemma 5.10, Lemma 5.7 (with `h312`) and of Proposition 6.8.
+The statements and helpers use none.  `corollary_9_4_of`: those of Proposition 5.12
+(`QuasiPerfectRest.proposition_5_12`), Lemma 5.10 and of the proof of Proposition 6.8 (Stacks 08IK,
+08GK, 09J9 and the support inputs); premises `h62` (proved) and `h93` (open).
 -/
 
 noncomputable section
@@ -69,7 +69,7 @@ namespace RelativeFM.Spaces.BaseChangeAdjoints
 
 open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.Duality
   RelativeFM.Spaces.QuasiPerfect RelativeFM.Spaces.QuasiPerfectRest RelativeFM.Spaces.Dbcoh
-  RelativeFM.Spaces.Properness RelativeFM.Spaces.Kernels
+  RelativeFM.Spaces.Properness RelativeFM.Spaces.Kernels RelativeFM.Spaces.Mates
 
 universe u
 
@@ -126,13 +126,6 @@ theorem isQcqsHom_snd (hY₂ : IsNoetherianSpace hZ Y₂) (hW : IsNoetherianSpac
   ⟨hW.1, hW.2.1, hY₂.2.1, isQuasiCompact_of_isProper (isProperHom_snd hf₁),
     isQuasiSeparated_of_isProper (isProperHom_snd hf₁)⟩
 
-/-- `f`-quasi-perfectness is invariant under isomorphism. -/
-theorem isQuasiPerfect_of_iso {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} {E E' : D B S hS Y}
-    (e : E ≅ E') (h : IsQuasiPerfect f E) : IsQuasiPerfect f E' := by
-  have : (Dqc Y).IsClosedUnderIsomorphisms := Supported.isClosedUnderIsomorphisms_qcohDerived Y
-  refine ⟨(Dqc Y).prop_of_iso e h.1, fun P hP => RingedSite.IsPerfect.of_iso _ (h.2 P hP) ?_⟩
-  exact (push f).mapIso (((tensor Y).flip.obj P).mapIso e)
-
 end Helpers
 
 /-! ### Proposition 9.3, "in particular", at `t = 1` -/
@@ -159,5 +152,96 @@ def Proposition93KernelStatement (h08FA : Tag08FAInput B S hS) (h0E55 : Tag0E55I
           IsPseudoCoherent _ ((qcHom adjZ K).obj
             ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp).obj
               (QuasiPerfectRest.structureQcObj Y₂))).obj
+
+/-! ### Corollary 9.4 -/
+
+section Proof
+
+variable (hassoc : Mates.PullTensorAssocInput B S hS)
+  (hbraid : Mates.PullTensorBraidingInput B S hS)
+  (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS) (h08FA : Tag08FAInput B S hS)
+  (h08IN : BaseChange.Tag08INInput B S hS) (h0E55 : Tag0E55Input B S hS)
+  (hT : Mates.TensorHomDiagonalPerfectInput B S hS) (h0A8A : Tag0A8AInput B S hS)
+  (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
+  (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : Supported.SupportTriangulatedInput B S hS)
+  (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
+  (hPq : LP26.PerfectQcohInput B S hS) (h0CR4 : Tag0CR4Input B S hS)
+  (h08FAb : LP26.Tag08FABoundInput B S hS) (htr : QcohTruncLEInput B S hS)
+  (h09JB : Tag09JBInput B S hS) (hGEt : Perfectness.PerfectTensorGEInput B S hS)
+  (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
+  (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
+  (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
+  (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
+  (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
+  (hft : Properness.CoherentFiniteTypeInput B S hS) (hN : ProperNoetherianInput B S hS)
+  (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
+
+set_option maxHeartbeats 800000 in
+set_option maxRecDepth 8000 in
+include hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 hT h0A8A h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq
+  h0CR4 h08FAb htr h09JB hGEt hpt h08IK h08IKp h08H4 h08HP h08FU h073B hqcs hiso hle h08GK hps hft
+  hN h62 in
+/-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`),
+**from the "in particular" clause of Proposition 9.3** (`h93`, which rests on the open Lemma 5.15),
+by GL26's proof (module docstring): Proposition 5.12 identifies the right adjoint with
+`A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)`; `K'` is `f'₁`-quasi-perfect (Lemma 5.10), hence `f'₁`-perfect
+(Proposition 6.2, `h62`, proved: `Properness.proposition_6_2`); then the argument of
+Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`. -/
+theorem corollary_9_4_of (h93 : Proposition93KernelStatement h08FA h0E55) :
+    Corollary94Statement B S hS := by
+  intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc _ h2 F e R adj A hA
+  have hY₁ := isNoetherianSpace_of_isProperHom hN hZ f₁ hS' hf₁
+  have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
+  have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
+  have hp₁ := isQcqsHom_fst hZ f₁ f₂ hY₁ hW hf₂
+  have hp₂ := isQcqsHom_snd hZ f₁ f₂ hY₂ hW hf₁
+  let Kq : (Dqc (pullback f₁ f₂)).FullSubcategory := ⟨K, hKq⟩
+  let adjZ := coheratorAdj h0CR4 hZ _ hW.1 hW.2.1
+  let adjY₂ := coheratorAdj h0CR4 hZ Y₂ hY₂.1 hY₂.2.1
+  have hKm : DminusCoh _ K := dminusCoh_of_isPseudoCoherent h08IKp hZ hW hKq hKpc
+  have hqp : IsQuasiPerfect (pullback.snd f₁ f₂) K :=
+    (h62 hZ _ hY₂ hW (isProperHom_snd hf₁) K hKm).1.1 h2
+  -- Proposition 5.12 at `G = 𝒪`: the right adjoint is `Φ_{K'}`
+  have h512 := proposition_5_12 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4)
+    (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55) (h08IN := h08IN) (hT := hT) (h0A8A := h0A8A)
+    (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
+    (h0AED := h0AED) (hPq := hPq) (pullback.snd f₁ f₂) hp₂ hY₂.1 adjZ adjY₂ Kq hqp
+    (QuasiPerfectRest.structureQcObj Y₂)
+  have h512' : ∀ A, IsIso (tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN
+      (pullback.snd f₁ f₂) h0E55 hp₂ adjZ Kq (QuasiPerfectRest.structureQcObj Y₂) A) := fun A =>
+    NatIso.isIso_app_of_isIso (tensorComparisonQcNatTrans hassoc hbraid h08F4 h08F5 h08FA h08IN
+      (pullback.snd f₁ f₂) h0E55 hp₂ adjZ Kq (QuasiPerfectRest.structureQcObj Y₂)) A
+  let K' := (qcHom adjZ Kq).obj ((upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp₂).obj
+    (QuasiPerfectRest.structureQcObj Y₂))
+  let adj₀ := transformAdjOfIso hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 (pullback.fst f₁ f₂)
+    (pullback.snd f₁ f₂) (hp₂ := hp₂) adjZ Kq hp₁.qc hp₁.qs
+    h512' K' (Iso.refl _)
+  let iF : F ≅ transform h08F4 h08F5 h08FA (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) hp₂.qc hp₂.qs
+      Kq := (((Dqc Y₂).fullyFaithfulι.whiskeringRight _).preimageIso e)
+  let iR := adj.rightAdjointUniq (adj₀.ofNatIsoLeft iF.symm)
+  refine (DbCoh Y₁).prop_of_iso ((Dqc Y₁).ι.mapIso (iR.app A)).symm ?_
+  change DbCoh Y₁ ((push (pullback.fst f₁ f₂)).obj
+    (tensorObj K'.obj ((pull (pullback.snd f₁ f₂)).obj A.obj)))
+  -- `K'` is `f'₁`-perfect: Lemma 5.10 and Proposition 6.2
+  obtain ⟨-, hK'pc⟩ := h93 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ Kq hKpc h2 hp₂ adjZ
+  have hB := lemma_5_10 (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55)
+    (h08IN := h08IN) (h0CR4 := h0CR4) (h0A8A := h0A8A) (h08FAb := h08FAb) (htr := htr) (hPq := hPq)
+    (h09JB := h09JB) (hGEt := hGEt) (hpt := hpt) (pullback.snd f₁ f₂) hp₂ hY₂.1 hqp hKpc
+    (QuasiPerfectRest.structureQcObj Y₂) (perf_structureObj Y₂)
+  have hK'qp : IsQuasiPerfect (pullback.snd f₁ f₂) K'.obj :=
+    isQuasiPerfect_of_iso
+      (@asIso _ _ _ _ (adjZ.counit.app _) (isIso_counit_app_of_mem adjZ hB.1)).symm hB
+  have hK'rel : IsRelativelyPerfect (pullback.snd f₁ f₂) K'.obj :=
+    (h62 hZ _ hY₂ hW (isProperHom_snd hf₁) _
+      (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K'.property hK'pc)).1.2 hK'qp
+  have hT' : DbCoh _ (tensorObj K'.obj ((pull (pullback.snd f₁ f₂)).obj A.obj)) :=
+    ⟨hK'rel.2 A.obj hA.1, isPseudoCoherent_tensorObj h08IK hZ hW h08F5 hPq h08HP h08FU h073B hqcs
+      hiso hle hpt K'.property hK'pc (h08F4 _ A.obj hA.1.2) (h08H4 _ A.obj hA.2)⟩
+  exact dbCoh_push_of_isProper h08IK h08GK hps hft hN hZ (pullback.fst f₁ f₂) hY₁
+    (isProperHom_fst hf₂) hT'
+
+end Proof
 
 end RelativeFM.Spaces.BaseChangeAdjoints
