@@ -111,6 +111,7 @@ import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.QuasiPerfectRest.Preservation
 import Spaces.QuasiPerfectRest.Proposition512
+import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfectRest.Shriek

@@ -125,7 +125,7 @@ absent.
 | Lem 5.13 | `lem:zero_iff_pushforward_zero` | P | **Over algebraic spaces, unconditional, as stated**: `lemma_5_13_unconditional` (`SpacesVerified/QuasiPerfectRest.lean`), from `Spaces/QuasiPerfectRest/Zero.lean` (wave 14); GL26's "`P^∨` is a compact generator" replaced by a thick-envelope step (Lemma A.9) using the same facts. |
 | Lem 5.14 | `lem:upper_shriek_preserves_Dplusqc` | P | **Over algebraic spaces, unconditional, as stated**: `lemma_5_14_unconditional` (`SpacesVerified/QuasiPerfectRest.lean`), for `f^! = Lj^*p^×` and any Nagata compactification, which does not matter by `nonempty_upperShriek_iso` (`SpacesVerified/Duality/Domination.lean`) (wave 14). |
 | Lem 5.15 | `lem:upper_shriek_coherent_cohomology` | — | |
-| Prop 5.16 | `prop:ballard_quasi_perfect_involution` | — | |
+| Prop 5.16 | `prop:ballard_quasi_perfect_involution` | C (factorized: from Prop516PushStatement, which is in progress) | **Over algebraic spaces**: `Spaces/QuasiPerfectRest/Proposition516.lean` `bidualNu` (ν as in GL26's proof: tensor/hom, switch, tensor/hom), `Proposition516Statement` (GL26's hypotheses), `proposition_5_16_of` (any qcqs `f`, `E` f-quasi-perfect; GL26's properness, Noetherianity and pseudo-coherence are not needed, since GL26's bold 𝐑𝓗om is the internal Hom of `D_qc`, Remark after `lem:internal_hom`), `proposition516Statement_of`; `isIso_of_isIso_pushTensor` (`Rf_*(- ⊗ P)` reflects isomorphisms, Lemma 5.13).  Open: `Prop516PushStatement` (`Rf_*(ν_E ⊗ P)` iso for `P` perfect) (wave14/gl26-prop512). |
 | Thm 5.18 | `thm:adjoint_dqc_for_f-quasi-perfect` | — | |
 
 ### §6 Properness and base change
