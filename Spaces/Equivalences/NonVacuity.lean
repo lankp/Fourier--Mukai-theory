@@ -3,10 +3,11 @@ import Spaces.Equivalences.Compact
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.PseudoCoherent
 import Spaces.Equivalences.Remark26
+import Spaces.Equivalences.Remark27
 import Spaces.Statements.NonVacuity
 
 /-!
-# Non-vacuity of the statements of `Spaces/Equivalences/` (GL26 Remark 2.6)
+# Non-vacuity of the statements of `Spaces/Equivalences/` (GL26 Remarks 2.6, 2.7)
 
 CLAUDE.md, verification step 5: every hypothesis-carrying notion of `Spaces/Equivalences/` is
 satisfiable.
@@ -33,6 +34,11 @@ satisfiable.
   (`Statements.setup_hypotheses_satisfiable`).
 * `homologicallyFinite_of_perf`, `perf_of_homologicallyFinite` (`Perfect.lean`): a zero object is
   perfect, lies in `D^b_coh` and is homologically finite (`homologicallyFinite_of_isZero`).
+* **Remark 2.7** (`remark_2_7`): proper morphisms of Noetherian algebraic spaces exist
+  (identities), the zero kernel lies in `D^-_coh` (`DminusCoh_of_isZero`), and "`Φ_K` induces an
+  equivalence on `𝒮`" is satisfiable as a notion (`Statements.isEquivalenceOn_id`); no kernel
+  inducing an equivalence is constructed here (as for `Openness.remark_2_7_dqc`).  Its premises are
+  GL26 Remark 2.6, Corollary 1.4 and Lemma 6.1.
 * `FieldDualStatement` (a premise): representatives of points exist
   (`Perfectness.exists_represents`), and for a zero object `N` of `D_qc(Spec k)` the hypothesis
   "every `N ⟶ 𝒪[n]` is zero" holds, as does the conclusion (`nonVacuity_fieldDual`).  The premises

@@ -74,6 +74,7 @@ import Spaces.Equivalences.NonVacuity
 import Spaces.Equivalences.Perfect
 import Spaces.Equivalences.PseudoCoherent
 import Spaces.Equivalences.Remark26
+import Spaces.Equivalences.Remark27
 import Spaces.Functors
 import Spaces.IntegralTransform
 import Spaces.InternalHom.Basic
@@ -128,6 +129,7 @@ import Spaces.Openness.ConeSupport
 import Spaces.Openness.Corollary124
 import Spaces.Openness.Corollary125
 import Spaces.Openness.CubeComposition
+import Spaces.Openness.FromLemma92
 import Spaces.Openness.Inputs
 import Spaces.Openness.IsoTransport
 import Spaces.Openness.Lemma122
