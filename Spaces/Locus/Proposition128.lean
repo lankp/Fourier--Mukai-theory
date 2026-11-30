@@ -45,14 +45,12 @@ is closed because `f` is proper.
 * "⇒" is GL26's argument: `L(t')^*K` is `γ`-quasi-perfect (Lemma 5.7), so
   `Lt₁^*M ≅ Rγ_*L(t')^*(K ⊗^L G)` (flat base change) is perfect, and every point of `|Y|` over
   `p` has a representative factoring through `t₁` (`Dbcoh.exists_representative_over`).
-* "⇐": GL26 applies Proposition 3.12 (`prop:perfectness`) on `Y ×_S Spec k` to `Lt₁^*M`, which
-  is pseudo-coherent but **not known to be bounded below** (`t` is not flat), whereas
-  Proposition 3.12 is stated for objects of `D^b_qc`.  Here Proposition 3.12 is applied instead on
-  the open subspace `j : U' ⟶ Y` with `|U'| = U` (`Locus.openSubspace`) to `Lj^*M`, which lies in
-  `D^b_qc(U')` because `j` is flat: all its fibres are perfect, so `Lj^*M` is perfect.  As
-  `|t₁|` lands in `U`, `t₁` factors through `j` (Stacks 03BZ) and `Lt₁^*M` is perfect.  Then
-  `Rγ_*(L(t')^*K ⊗^L L(t')^*G)` is perfect, `L(t')^*G` is a compact generator (`t'` is
-  quasi-affine, `Locus.isCompactGeneratorQc_pull`), so `L(t')^*K` is `γ`-quasi-perfect
+* "⇐", the inclusion `|S| ∖ S₁ ⊆ |f₁|(|Y₁| ∖ U)`, follows the changed proof (maintainer,
+  30 November 2026): in contrapositive form, Proposition 3.12 (`prop:perfectness`) is applied on
+  the open subspace `j : U' ⟶ Y` with underlying set `U` (`Locus.openSubspace`), through which
+  `t₁` factors (Stacks 03BZ) when every point of `|Y|` over `p` lies in `U`.  So `Lj^*M` is
+  perfect, hence so is `Lt₁^*M ≅ Rγ_*(L(t')^*K ⊗^L L(t')^*G)`; `L(t')^*G` is a compact generator
+  (`t'` is quasi-affine, `Locus.isCompactGeneratorQc_pull`), so `L(t')^*K` is `γ`-quasi-perfect
   (`QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`), hence `γ`-perfect by Proposition 6.2.
 * GL26 takes `G = Lg₁^*G₁ ⊗^L Lg₂^*G₂` for compact generators `G_i` of `D_qc(Y_i)`
   (Lemma 5.4); any compact generator of `D_qc(Y₁ ×_S Y₂)` serves, so Lemma 5.4 is not used.
@@ -225,8 +223,9 @@ then `L(c')^*K` is `γ`-perfect.
 
 `t₁` factors through the open subspace `j : U' ⟶ Y` with `|U'| = U`, on which `Lj^*M` is perfect
 by Proposition 3.12 (`h312c`); so `Lt₁^*M ≅ Rγ_*(L(c')^*K ⊗^L L(c')^*G)` is perfect, `L(c')^*G`
-is a compact generator (`c'` is quasi-affine), and Proposition 6.2 (`h62`) applies.  See the
-module docstring for the difference from GL26's proof. -/
+is a compact generator (`c'` is quasi-affine), and Proposition 6.2 (`h62`) applies.  This is the
+changed proof of the inclusion `|S| ∖ S₁ ⊆ |f₁|(|Y₁| ∖ U)` (maintainer, 30 November 2026; module
+docstring). -/
 theorem isRelativelyPerfect_of_forall_mem_perfectFibreLocus (hS' : IsNoetherianSpace hZ S')
     (hf : IsProperHom f) (hg : IsProperHom g) (hgfl : IsFlatHom g) {K : D B S hS W}
     (hK : DbCoh W K) (G : Space.QuasicoherentDerivedCategory.{u, u} B S hS W.1 W.2)
