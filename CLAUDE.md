@@ -79,9 +79,11 @@ scripts/check_statements.sh             # pinned statements (also --spaces, --ve
 * `SpacesVerified` discharges the inputs and holds what can only be proved with the full
   AxiomMath build (~14 700 modules, ~12 h, 16 GB + 16 GB swap).  Only sessions that keep that
   build run it (the persistent verifier; a task whose brief says so).
-* After a container restart (`uptime`): `swapon /home/user/.swapfile; sysctl -w
-  vm.max_map_count=262144`, else imports fail with "failed to read file ...olean".  One heavy
-  build at a time per container.
+* After a container restart (`uptime`) the build needs swap and `vm.max_map_count=262144`, else
+  imports fail with "failed to read file ...olean".  A session-start hook in
+  `.claude/settings.json` restores both; if a build still fails that way, run `swapon
+  /home/user/.swapfile; sysctl -w vm.max_map_count=262144` by hand.  One heavy build at a time
+  per container.
 * Do not override `autoImplicit`, `relaxedAutoImplicit`, `maxSynthPendingDepth` in a file.
 
 ## Hard rules
