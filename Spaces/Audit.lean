@@ -41,6 +41,7 @@ import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
@@ -1036,3 +1037,18 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_5_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of
+
+-- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
+#print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
+#print axioms RelativeFM.Spaces.Coherence.CoherentEtaleChartInput
+#print axioms RelativeFM.Spaces.Coherence.isZero_homology_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.coh_homology_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.dplusCoh_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.dbCohH_pull_of_isFlat
+#print axioms RelativeFM.Spaces.Coherence.isZero_homology_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.coh_homology_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.dbCohH_of_pull_chart
+#print axioms RelativeFM.Spaces.Coherence.dbCohH_of_isZero
+#print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_isZero
+#print axioms RelativeFM.Spaces.Coherence.hasEtaleLocalProperty_baseSpace

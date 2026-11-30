@@ -19,6 +19,9 @@ import Spaces.BoxGeneration.Inputs
 import Spaces.BoxGeneration.Lemma54
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Categories
+import Spaces.Coherence.EtaleLocal
+import Spaces.Coherence.Inputs
+import Spaces.Coherence.NonVacuity
 import Spaces.Conservative.Flat
 import Spaces.Conservative.Inputs
 import Spaces.Conservative.NonVacuity
