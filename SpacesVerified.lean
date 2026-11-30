@@ -21,6 +21,8 @@ import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.ProperRestriction
+import SpacesVerified.Duality.RepresentedCoherent
+import SpacesVerified.Duality.RepresentedCoherentNonVacuity
 import SpacesVerified.Duality.Rho
 import SpacesVerified.Duality.RhoComposite
 import SpacesVerified.Duality.RhoProper

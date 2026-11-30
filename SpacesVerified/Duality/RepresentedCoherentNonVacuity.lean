@@ -1,0 +1,61 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import SpacesVerified.Duality.NonVacuity
+import SpacesVerified.Duality.RepresentedCoherent
+import SpacesVerified.Coherence
+import Spaces.Coherence.NonVacuity
+
+/-!
+# Non-vacuity of `RepresentedCoherent.lean`
+
+CLAUDE.md, verification step 5, for `dplusCoh_representedRightAdjoint` (a step of GL26 Lemma 5.15,
+`lem:upper_shriek_coherent_cohomology`): over an affine Noetherian base, the identity of the base
+object and `E = 0` satisfy every hypothesis.  (A separate file: the imports of
+`RepresentedCoherent.lean` disturb instance resolution in `NonVacuity.lean`.)
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+
+namespace RelativeFM.SpacesVerified.Duality
+
+open RelativeFM.Spaces RelativeFM.Spaces.Duality RelativeFM.Spaces.Statements
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+
+variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+
+/-- **Non-vacuity of `dplusCoh_representedRightAdjoint`** (a step of GL26
+`lem:upper_shriek_coherent_cohomology`), unconditionally: over an affine Noetherian base `S`, the
+identity of the base object (whose underlying morphism of schemes `𝟙_S` is proper, `S`
+Noetherian) and `E = 0 ∈ D^+_coh(h_S)` satisfy every hypothesis, and the conclusion holds. -/
+theorem dplusCoh_representedRightAdjoint_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    [IsAffine S] [IsNoetherian S] :
+    ∃ (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (_ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)))
+      (_ : IsProper ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS)))),
+      Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+      haveI := isLeftAdjoint_quasicoherentDerivedPushforward hZ
+        (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) hN.1 hN.2.1 hN.2.1
+      Spaces.Coherence.DplusCoh (baseSpace B S hS)
+        ((quasicoherentDerivedPushforward B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS)))
+          (representedSpaceMap_isQuasiCompact hZ _ hN.1 hN.2.1)
+          (representedSpaceMap_isQuasiSeparated hZ _ hN.2.1)).rightAdjoint.obj
+            (zeroQc (baseSpace B S hS))).obj := by
+  have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
+  haveI hS₀ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+    inferInstanceAs (IsNoetherian S)
+  haveI hp : IsProper ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS))) := by
+    rw [CategoryTheory.Functor.map_id]; infer_instance
+  have h0 : Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
+    Spaces.Coherence.dplusCoh_of_isZero (coherentOfIsZero B S hS) (isZero_zero _)
+  exact ⟨hN, hS₀, hp, h0, dplusCoh_representedRightAdjoint hZ (𝟙 (baseObj B S hS)) hN.1 hN.2.1
+    hN.1 hN.2.1 (zeroQc _) h0⟩
+
+
+end RelativeFM.SpacesVerified.Duality
+
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity

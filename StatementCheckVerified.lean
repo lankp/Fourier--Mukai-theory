@@ -426,6 +426,15 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.qcqs_compactification_space
 #check @RelativeFM.SpacesVerified.Duality.nonempty_rhoData
 #check @RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
+#check @RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
+#check @RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
+#check @RelativeFM.SpacesVerified.Duality.coh_representedZariskiPullback_iff
+#check @RelativeFM.SpacesVerified.Duality.coh_of_iso
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_of_iso
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
+#check @RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -838,3 +847,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.qcqs_compactification_space
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData
 #print axioms RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
+#print axioms RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
+#print axioms RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
+#print axioms RelativeFM.SpacesVerified.Duality.coh_representedZariskiPullback_iff
+#print axioms RelativeFM.SpacesVerified.Duality.coh_of_iso
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_of_iso
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedDuality_iff
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint
+#print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
