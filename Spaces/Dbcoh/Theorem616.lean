@@ -30,9 +30,10 @@ Setup 2.20 (`setup:fm_cube_pullback`: `S` Noetherian, `f_i : Y_i ⟶ S` proper a
 ## What is proved
 
 * `thm_6_16_fst`, `thm_6_16_snd`, `thm_6_16`: the equivalence of the six conditions,
-  **conditional on GL26 Theorem 1.3** (`h13 : Statements.theorem_1_3Statement`), which enters
+  from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`, proved by
+  `Properness.proposition_6_2`), which enters
   only through (5) ⇒ (1) (Proposition 6.15 (3), `prop_6_15_3_fst`, `prop_6_15_3_snd`).
-* **Without Theorem 1.3**: (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5) and (1) ⇔ (6)
+* **Without Proposition 6.2**: (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5) and (1) ⇔ (6)
   (`thm_6_16_fst_of_one`, `thm_6_16_snd_of_one`, `thm_6_16_fst_one_iff_six`,
   `thm_6_16_snd_one_iff_six`), from tagged AxiomMath inputs and the statements `h44` (GL26
   Lemma 4.4), proved in `SpacesVerified`.
@@ -109,7 +110,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (h08IR : Mates.Tag08IRInput B S hS) (h08IN : BaseChange.Tag08INInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS) (h44 : Lemma44Statement B S hS hZ)
-  (htor : TorIndependentOfIsFlatLeftInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
+  (htor : Mates.TorIndependentOfFlatInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
   (hN : ProperNoetherianInput B S hS)
   -- (2) ⇒ (3)
   (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
@@ -118,7 +119,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 
 include h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN hcomp hqs in
 /-- **Theorem 6.16, (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5), over `Y₁`**
-(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), without Theorem 1.3: for
+(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), without Proposition 6.2: for
 `S'` Noetherian, `f₁` proper, `f₂` proper and flat, if `K` is relatively perfect over `Y₁`, then
 `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` for every quasi-affine `t : T ⟶ S'` from a
 Noetherian algebraic space, and for every `t : Spec k ⟶ S'` from a field. -/
@@ -138,7 +139,7 @@ theorem thm_6_16_fst_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
     (isQuasiAffineHom_hom hZ hcomp hS'.2.1 x)⟩
 
 include h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN hcomp hqs in
-/-- **Theorem 6.16, (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5), over `Y₂`**, without Theorem 1.3: as
+/-- **Theorem 6.16, (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5), over `Y₂`**, without Proposition 6.2: as
 `thm_6_16_fst_of_one`, for `f₁` proper and flat and `f₂` proper. -/
 theorem thm_6_16_snd_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
@@ -158,7 +159,7 @@ theorem thm_6_16_snd_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm
   hN in
 /-- **Theorem 6.16, (1) ⇔ (6), over `Y₁`**
-(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), without Theorem 1.3: for
+(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), without Proposition 6.2: for
 `S'` Noetherian, `f₁` proper, `f₂` proper and flat and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, `K` is relatively
 perfect over `Y₁` iff `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` for some faithfully flat
 `t : T ⟶ S'` of Noetherian algebraic spaces.  "⇒": `t = 𝟙`; "⇐": Proposition 6.15 (1). -/
@@ -178,7 +179,7 @@ theorem thm_6_16_fst_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProp
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm
   hN in
-/-- **Theorem 6.16, (1) ⇔ (6), over `Y₂`**, without Theorem 1.3: as `thm_6_16_fst_one_iff_six`,
+/-- **Theorem 6.16, (1) ⇔ (6), over `Y₂`**, without Proposition 6.2: as `thm_6_16_fst_one_iff_six`,
 for `f₁` proper and flat and `f₂` proper. -/
 theorem thm_6_16_snd_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
@@ -198,7 +199,7 @@ theorem thm_6_16_snd_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProp
 
 variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h312c : Proposition312SomeClosedStatement B S hS)
-  (h13 : theorem_1_3Statement B S hS)
+  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS) (hPq : LP26.PerfectQcohInput B S hS)
@@ -209,9 +210,9 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hcomp hqs h312 h312c h13 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
+  hcomp hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), over
-`Y₁`, **conditional on Theorem 1.3** (`h13`, used only for (5) ⇒ (1); `h44`, `h312`, `h312c` are
+`Y₁`, from Proposition 6.2 (`h62`, proved; used only for (5) ⇒ (1); `h44`, `h312`, `h312c` are
 proved in `SpacesVerified`).  Let `S'` be a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper,
 `f₂ : Y₂ ⟶ S'` proper and flat and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The six conditions of the
 theorem for `Y₁` are equivalent (module docstring, in GL26's order).  GL26 assumes also `f₁`
@@ -242,7 +243,7 @@ theorem thm_6_16_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     h _ x.hom (isNoetherianSpace_space hqs hZ x) (isQuasiAffineHom_hom hZ hcomp hS'.2.1 x)
   tfae_have 3 → 4 := fun h _ _ x _ => h x
   tfae_have 4 → 5 := fun h p hp => (exists_represents p).imp fun x hx => ⟨hx, h p hp x hx⟩
-  tfae_have 5 → 1 := prop_6_15_3_fst h312 h312c h13 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
+  tfae_have 5 → 1 := prop_6_15_3_fst h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
   tfae_have 1 ↔ 6 :=
     thm_6_16_fst_one_iff_six hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B
@@ -250,9 +251,9 @@ theorem thm_6_16_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
   tfae_finish
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hcomp hqs h312 h312c h13 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
+  hcomp hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), over
-`Y₂`, **conditional on Theorem 1.3** (`h13`, used only for (5) ⇒ (1)).  Let `S'` be a Noetherian
+`Y₂`, from Proposition 6.2 (`h62`, proved; used only for (5) ⇒ (1)).  Let `S'` be a Noetherian
 algebraic space, `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper and
 `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The six conditions of the theorem for `Y₂` are equivalent. -/
 theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
@@ -281,7 +282,7 @@ theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     h _ x.hom (isNoetherianSpace_space hqs hZ x) (isQuasiAffineHom_hom hZ hcomp hS'.2.1 x)
   tfae_have 3 → 4 := fun h _ _ x _ => h x
   tfae_have 4 → 5 := fun h p hp => (exists_represents p).imp fun x hx => ⟨hx, h p hp x hx⟩
-  tfae_have 5 → 1 := prop_6_15_3_snd h312 h312c h13 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
+  tfae_have 5 → 1 := prop_6_15_3_snd h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
   tfae_have 1 ↔ 6 :=
     thm_6_16_snd_one_iff_six hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B
@@ -289,9 +290,9 @@ theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
   tfae_finish
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hcomp hqs h312 h312c h13 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
+  hcomp hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`),
-**conditional on Theorem 1.3** (`h13 : Statements.theorem_1_3Statement`, used only for
+from Proposition 6.2 (`h62 : Properness.Proposition62Statement`, proved; used only for
 (5) ⇒ (1), through Proposition 6.15 (3)).  In Setup 2.20 (`setup:fm_cube_pullback`: `S'`
 Noetherian, `f_i : Y_i ⟶ S'` proper and flat) let `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then the following
 are equivalent, for `Y₁` and (resp.) for `Y₂`:
@@ -339,10 +340,10 @@ theorem thm_6_16 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl
           IsSurjective B S hS t.hom ∧
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] :=
   ⟨thm_6_16_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
-      htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h13 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
+      htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
       hLEt hF hpp h08H4 hS' hf₁ hf₂ hfl₂ hK,
     thm_6_16_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
-      htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h13 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
+      htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
       hLEt hF hpp h08H4 hS' hf₁ hfl₁ hf₂ hK⟩
 
 end Theorem

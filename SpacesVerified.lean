@@ -14,6 +14,7 @@ import SpacesVerified.Duality.Annihilator
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.Chi
 import SpacesVerified.Duality.Domination
+import SpacesVerified.Duality.EtaleShriek
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Kill

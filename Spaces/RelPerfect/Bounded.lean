@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.RelPerfect.Inputs
+import Spaces.Perfectness.Affine
 import Spaces.BaseChange.PullPush
 import Spaces.BoxGeneration.Lemma54
 import Spaces.Conservative.Flat
@@ -18,7 +19,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object lies in `D^b_qc(Y)`
   (`remark_4_2_1`).
 * The tools the rest of §4 uses: `D^b_qc` as "`D_qc`, in `D^{≥ a} ∩ D^{≤ b}` for some `a`, `b`"
-  (`dbqc_iff`), its invariance under isomorphism (`dbqc_of_iso`), flat pullback preserves
+  (`Perfectness.dbqc_iff`), its invariance under isomorphism (`Perfectness.dbqc_of_iso`), flat
+  pullback preserves
   `D^b_qc` (`dbqc_pull_of_isFlat`), faithfully flat pullback reflects it on `D_qc`
   (`dbqc_of_dbqc_pull`, GL26 Lemma 2.15), the compatibility of `⊗^L` and `Lf^*` with a commutative
   square (`pullTensorSquareIso`), and an abstract criterion for a triangulated functor to reflect
@@ -137,26 +139,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### `D^b_qc` -/
 
-/-- **`D^b_qc(X)`** is the objects of `D_qc(X)` lying in `D^{≥ a} ∩ D^{≤ b}` of the standard
-`t`-structure of `D(𝒪_X)` for some `a`, `b` (Mathlib's `DerivedCategory.isGE_iff`,
-`DerivedCategory.isLE_iff`). -/
-theorem dbqc_iff {X : AlgebraicSpaces B S hS} (E : D B S hS X) :
-    Dbqc X E ↔ Dqc X E ∧ ∃ a b : ℤ, E.IsGE a ∧ E.IsLE b := by
-  constructor
-  · rintro ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hq⟩
-    exact ⟨hq, a, b, (DerivedCategory.isGE_iff E a).2 ha, (DerivedCategory.isLE_iff E b).2 hb⟩
-  · rintro ⟨hq, a, b, ha, hb⟩
-    exact ⟨⟨⟨a, (DerivedCategory.isGE_iff E a).1 ha⟩, ⟨b, (DerivedCategory.isLE_iff E b).1 hb⟩⟩,
-      hq⟩
-
-/-- `D^b_qc(X)` is closed under isomorphisms. -/
-theorem dbqc_of_iso {X : AlgebraicSpaces B S hS} {E F : D B S hS X} (e : E ≅ F)
-    (h : Dbqc X E) : Dbqc X F := by
-  obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hq⟩ := h
-  exact ⟨⟨⟨a, fun i hi => (ha i hi).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso e.symm)⟩,
-    ⟨b, fun i hi => (hb i hi).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso e.symm)⟩⟩,
-    fun n => SheafOfModules.IsQuasicoherentOnSite.of_iso
-      ((DerivedCategory.homologyFunctor _ n).mapIso e) (hq n)⟩
+/- `D^b_qc(X)` as "`D_qc(X)`, in `D^{≥ a} ∩ D^{≤ b}` for some `a`, `b`", its invariance under
+isomorphism and `𝒪_X[0] ∈ D^b_qc(X)` are `Perfectness.dbqc_iff`, `Perfectness.dbqc_of_iso`,
+`Perfectness.dbqc_unitD` (`Spaces/Perfectness/Affine.lean`). -/
 
 /-! ### Lemma 4.3 -/
 
@@ -192,9 +177,10 @@ theorem lemma_4_3 (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : Dbqc Y E) :
     Dbqc X ((push f).obj E) := by
-  obtain ⟨hq, a, b, ha, hb⟩ := (dbqc_iff E).1 hE
+  obtain ⟨⟨a, b, ha, hb⟩, hq⟩ := (Perfectness.dbqc_iff E).1 hE
   obtain ⟨N, hN⟩ := h08FAb f hfqc hfqs hXqc
-  exact (dbqc_iff _).2 ⟨h08FA f hfqc hfqs E hq, a, b + N, isGE_push f E a ha, hN E hq b hb⟩
+  exact (Perfectness.dbqc_iff _).2
+    ⟨⟨a, b + N, isGE_push f E a ha, hN E hq b hb⟩, h08FA f hfqc hfqs E hq⟩
 
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), as stated in GL26: for a
 morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces
@@ -269,21 +255,14 @@ def pullTensorSquareIso {V U Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} {p : U 
 
 /-! ### Remark 4.2 (1) -/
 
-/-- `𝒪_X[0] ∈ D^b_qc(X)` (`QuasiPerfect.StructureSheafQcohInput`; it is concentrated in degree
-`0`). -/
-theorem dbqc_unitD (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
-    (X : AlgebraicSpaces B S hS) : Dbqc X (BoxGeneration.unitD X) :=
-  (dbqc_iff _).2 ⟨(QuasiPerfect.structureSheafQc hO X).property, 0, 0,
-    DerivedCategory.instIsGEObjSingleFunctor _ _, DerivedCategory.instIsLEObjSingleFunctor _ _⟩
-
 /-- **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object of `D_qc(Y)` lies in
 `D^b_qc(Y)` (take `A = 𝒪_X`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`).  For every morphism `f`. -/
 theorem remark_4_2_1 (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS Y}
     (hE : IsRelativelyPerfect f E) : Dbqc Y E :=
-  dbqc_of_iso
+  Perfectness.dbqc_of_iso
     (((tensor Y).obj E).mapIso (BoxGeneration.pullUnitIso f) ≪≫
       (smallEtaleDerivedTensorProduct B S hS Y).unitIso E)
-    (hE.2 _ (dbqc_unitD hO X))
+    (hE.2 _ (Perfectness.dbqc_unitD hO X))
 
 end RelativeFM.Spaces.RelPerfect

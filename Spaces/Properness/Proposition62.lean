@@ -16,20 +16,15 @@ has bounded cohomology.
   through Lemma 5.7, exactly as GL26 argues: `E ∈ D^-_coh(Y)` is pseudo-coherent (Stacks 08IK),
   and an `f`-perfect object lies in `D^b_qc(Y)` (Remark 4.2 (1)).
 * `isPseudoCoherent_of_dminusCoh`, `dqc_of_dminusCoh`: on a Noetherian space, `D^-_coh ⊆ D_qc` and
-  every object of `D^-_coh` is pseudo-coherent (Stacks 08IK).
+  every object of `D^-_coh` is pseudo-coherent (Stacks 08IK); `dminusCoh_of_isPseudoCoherent`:
+  the converse.
 * `Proposition62Statement`: the paper's statement, as a `Prop`.
 
-## What is not proved here (open, recorded in `results/COVERAGE.md`)
+## The converse
 
-**The converse, `f`-quasi-perfect ⇒ `f`-perfect.**  GL26's proof base-changes along an affine
-étale chart `s : U ⟶ X` and uses, on `Y ×_X U ⟶ U`: GL26 Lemma A.7
-(`lem:pullback_compact_generator`; `L(s')^* Perf(Y)` generates `D_qc(Y ×_X U)`), Theorem 5.18
-(`thm:adjoint_dqc_for_f-quasi-perfect`; the right adjoint of `E ⊗^L Lf^*(-)`), Lemma 5.10
-(`lem:Ballard_relative_perf_implies_dual_is_such`), Lemma 2.22 (`f^! ≅ f^×` for proper `f`) and
-Lemma 6.1.  Lemmas A.7, 5.10 and Theorem 5.18 are not yet formalized over spaces (COVERAGE), so
-the converse is not attempted here.  Hence "in such a case" (boundedness) is proved only for the
-`f`-perfect side, which is the case GL26's proof treats ("the last claim follows from the fact `E`
-is pseudocoherent and `f`-perfect").
+**`f`-quasi-perfect ⇒ `f`-perfect** is proved in `Spaces/Properness/Converse.lean`
+(`proposition_6_2_mpr`, and `proposition_6_2 : Proposition62Statement`), from Theorem 5.18
+(`thm:adjoint_dqc_for_f-quasi-perfect`), Lemma 5.10 and Lemma 6.1.
 
 ## Differences from GL26
 
@@ -75,11 +70,19 @@ theorem isPseudoCoherent_of_dminusCoh (h08IK : Tag08IKInput B S hS)
     ⟨hE.1, fun i =>
       { toIsQuasicoherentOnSite := (hE.2 i).1, toIsCoherentOnSite := (hE.2 i).2 }⟩
 
+/-- **Stacks 08IK**, the converse: on a Noetherian algebraic space a pseudo-coherent object of
+`D_qc` lies in `D^-_coh`. -/
+theorem dminusCoh_of_isPseudoCoherent (h08IK : Tag08IKInput B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u})) {Y : AlgebraicSpaces B S hS} (hY : IsNoetherianSpace hZ Y)
+    {E : D B S hS Y} (hEq : Dqc Y E) (hE : IsPseudoCoherent Y E) : DminusCoh Y E :=
+  have h := (h08IK hZ Y hY ⟨E, hEq⟩).1 hE
+  ⟨h.1, fun i => ⟨(h.2 i).toIsQuasicoherentOnSite, (h.2 i).toIsCoherentOnSite⟩⟩
+
 /-- **Proposition 6.2** (`prop:stacky_all_coincide`), the paper's statement: for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff
-it is `f`-quasi-perfect, and then `E` has bounded cohomology (`E ∈ D^b_coh(Y)`).  **Not proved**
-(the converse is open; module docstring); `proposition_6_2_mp_of_proposition_3_12` is the
-forward implication with the boundedness. -/
+it is `f`-quasi-perfect, and then `E` has bounded cohomology (`E ∈ D^b_coh(Y)`).  Proved in
+`Spaces/Properness/Converse.lean` (`proposition_6_2`); `proposition_6_2_mp_of_proposition_3_12` is
+the forward implication with the boundedness. -/
 def Proposition62Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
     IsNoetherianSpace hZ X → IsNoetherianSpace hZ Y → IsProperHom f →
@@ -102,7 +105,8 @@ include h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE 
 from Proposition 3.12, (3) ⇒ (1): for a proper morphism `f : Y ⟶ X` of Noetherian algebraic
 spaces and an `f`-perfect `E ∈ D^-_coh(Y)`, `E` is `f`-quasi-perfect and has bounded cohomology
 (`E ∈ D^b_coh(Y)`).  GL26's argument: `E` is pseudo-coherent (Stacks 08IK) and Lemma 5.7 applies;
-an `f`-perfect object is bounded (Remark 4.2 (1)).  The converse is open (module docstring). -/
+an `f`-perfect object is bounded (Remark 4.2 (1)).  The converse is `proposition_6_2_mpr`
+(`Spaces/Properness/Converse.lean`). -/
 theorem proposition_6_2_mp_of_proposition_3_12 (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
     (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) {E : D B S hS Y} (hE : DminusCoh Y E)

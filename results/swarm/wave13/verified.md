@@ -118,3 +118,35 @@ forms of `prop_6_15_1`, `lemma_6_14`, `thm_6_16_*_of_one`, `thm_6_16_*_one_iff_s
 `SpacesVerified` forms of `proposition_5_16` and `proposition516Statement_holds`
 (`Spaces/QuasiPerfectRest/Proposition516.lean`, `BidualityPush.lean`): GL26 Proposition 5.16
 (`prop:ballard_quasi_perfect_involution`) unconditional; together with item 11 (Prop 5.12).
+
+### Item 15 (appended 30 Nov, after wave14/gl26-prop62-converse)
+
+(a) Prove `ClosedPointResidueStatement` (`Spaces/Properness/Theorem13.lean`): every closed point of a
+Noetherian algebraic space has a representative `i : Spec k ⟶ X` with `Ri_*𝒪` pseudo-coherent
+(Stacks 06QZ, 0H1R, 0H1U: `IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`; then the
+argument of `SpacesVerified/Lemma65.lean` `isPseudoCoherent_push_unit`).  With it: Theorem 1.3
+(`thm:stacky_all_coincide`) unconditional from `theorem_1_3_of`, then Prop 6.8 ⇐ and Cor 1.4.
+(b) Unconditional forms of `theorem_5_18`, `proposition_6_2`, `prop_6_15_2`, `prop_6_15_3`, `thm_6_16`,
+`corollary_1_4_snd` (plug `proposition_6_2`, `h312`, `h312c`, `h44`, `h54`); this extends item 13.
+(c) Remove the abbrev `Dbcoh.TorIndependentOfIsFlatLeftInput` and the duplicate
+`SpacesVerified.torIndependentOfIsFlatLeft` (same statement as `Mates.TorIndependentOfFlatInput`);
+tell the orchestrator which pinned line goes, so that the baseline is re-recorded by the orchestrator.
+
+### Item 16 (appended 30 Nov, after wave14/gl26-rel-perfect-locus, first part)
+
+Confirm with the full build the textual renames `RelPerfect.dbqc_of_iso` / `dbqc_unitD` →
+`Perfectness.…` in `SpacesVerified/PerfectLocality.lean`, `SpacesVerified/Lemma36Point.lean`, and the single
+`QuasiPerfectRest.structureQcObj`; unconditional forms of `corollary_6_18` and `theorem_1_5`
+(`Spaces/Dbcoh/Corollary618.lean`, `Theorem15.lean`), with item 13 / 15 (b).
+
+### Item 17 (appended 30 Nov, after wave14/gl26-section8 and gl26-rel-perfect-locus)
+
+(a) Discharge `Reflexive.EtalePullbackSheafHomInput`
+(`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`) and `Locus.Lemma67Statement` (by
+`lemma_6_7_unconditional`); unconditional forms of `lemma_8_3`, `proposition_12_8`; `lemma_8_5` with
+`Lemma57Statement` and `lemma_5_3_pseudoCoherentStatement` discharged, leaving `Lemma515Statement` only.
+(b) GL26 Lemma 8.3 (2)⇒(1) (`Reflexive.lemma_8_3_twoImpOneStatement`; Avramov–Iyengar–Lipman II,
+Prop 1.3.3, to be proved here for algebraic spaces): the route is in the docstring of
+`Spaces/Reflexive/Lemma83.lean` (formal part by adjunction; then "a split-mono endomorphism of a
+pseudo-coherent object on a quasi-compact space is an isomorphism", through fibres at residue fields).
+Lowest priority of the list: nothing else depends on it.

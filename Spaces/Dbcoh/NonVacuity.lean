@@ -35,7 +35,8 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   zero, hence relatively perfect over both factors (`nonVacuity_prop_6_15`), so the hypotheses of
   the three parts hold for every representative `t` of every point.  The statement hypotheses
   `Properness.Proposition312_3_1Statement`, `Proposition312SomeClosedStatement` are proved in
-  `SpacesVerified`; `Statements.theorem_1_3Statement` is GL26 Theorem 1.3 (open).
+  `SpacesVerified`; `Properness.Proposition62Statement` is GL26 Proposition 6.2, proved in
+  `Spaces/Properness/Converse.lean`.
 * **Lemma 6.14** (`lemma_6_14`) and **Theorem 6.16** (`thm_6_16`): Setup 2.20 is satisfiable with
   a quasi-affine `t` (the identity, `Statements.setup_hypotheses_satisfiable`); the zero kernel
   lies in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
@@ -46,6 +47,14 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
 * **Corollary 1.4** (`Corollary14Statement`, `Spaces/Dbcoh/Corollary14.lean`): the base space is
   Noetherian and its identity proper (`nonVacuity_proposition_6_8`), and the zero kernel lies in
   `D^-_coh` (`nonVacuity_lemma_6_14`).
+* **Corollary 6.18** (`corollary_6_18`, `Spaces/Dbcoh/Corollary618.lean`) and **Theorem 1.5**
+  (`theorem_1_5`, `Spaces/Dbcoh/Theorem15.lean`): Setup 2.20 is satisfiable
+  (`Statements.setup_hypotheses_satisfiable`), the zero kernel lies in `D^b_coh` and is relatively
+  perfect over both factors (`nonVacuity_lemma_6_14`), and the four conditions of Theorem 1.5
+  hold for it (`nonVacuity_prop_6_15`, `nonVacuity_faithfullyFlat`).  A Noetherian algebraic
+  space has an étale surjective chart from an affine scheme
+  (`RelPerfect.exists_affine_etale_chart`), so the hypotheses of
+  `isNoetherianSpace_yonedaSpace_of_isEtale` and of the two `…_of_cover` lemmas are satisfiable.
 
 The inputs `Statements.Tag06LTInput`, `IsQuasiCompactOfIsIsoInput`,
 `UniversallyClosedOfIsIsoInput`, `IsFlatIdInput`, `AffineQuasiSeparatedInput`
@@ -79,7 +88,7 @@ theorem dbCohSupported_of_isZero {X : AlgebraicSpaces B S hS} {E : D B S hS X} (
 
 /-- **Non-vacuity of Lemma 6.10**: the six faces of the cube of identities of any algebraic
 space are tor-independent squares (identities are flat). -/
-theorem nonVacuity_lemma_6_10 (htor : TorIndependentOfIsFlatLeftInput B S hS)
+theorem nonVacuity_lemma_6_10 (htor : Mates.TorIndependentOfFlatInput B S hS)
     (hfl : IsFlatIdInput B S hS) (X : AlgebraicSpaces B S hS) :
     IsTorIndependentSquare (pullback.fst (𝟙 X) (𝟙 X)) (pullback.snd (𝟙 X) (𝟙 X)) (𝟙 X) (𝟙 X) ∧
       IsTorIndependentSquare (cubeMap (𝟙 X) (𝟙 X) (𝟙 X))

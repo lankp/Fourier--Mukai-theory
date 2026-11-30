@@ -60,7 +60,15 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `D_qc(X)` is pseudo-coherent iff it lies in `D^-_Coh(X)`: its cohomology sheaves vanish in high
 degrees and are all coherent.  AxiomMath:
 `AlgebraicGeometry.Space.isPseudoCoherent_iff_isCoherent_homology hZ X hX E`
-(`Spaces/PseudoCoherent/PseudoCoherentIffCoherentHomology.lean`), verbatim. -/
+(`Spaces/PseudoCoherent/PseudoCoherentIffCoherentHomology.lean`), verbatim.
+
+Not the same AxiomMath theorem as `LP26.Tag08IKInput` (`isPseudoCoherent_iff_of_isNoetherian`,
+`Spaces/LP26/Inputs.lean`): here `E` is an object of AxiomMath's `QuasicoherentDerivedCategory` of
+an object `X` of `AlgebraicSpaces`, and coherence of a cohomology sheaf is AxiomMath's
+`Space.IsCoherent` (Stacks 07U7, modules on an algebraic space); there `E` is an object of
+`D(𝒪_F)` with a proof of quasi-coherence of its cohomology, boundedness above is
+`DerivedCategoryB.IsBoundedAbove`, and coherence is `SheafOfModules.IsCoherentOnSite` on the small
+étale site.  Both are Stacks 08IK; each is kept verbatim (CLAUDE.md, tagged inputs). -/
 def Tag08IKInput : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (_hX : IsNoetherian B S hS hZ X.1) (E : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2),

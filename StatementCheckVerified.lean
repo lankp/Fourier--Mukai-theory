@@ -417,6 +417,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.proposition_5_16_unconditional
 #check @RelativeFM.SpacesVerified.proposition516Statement_holds_unconditional
 #check @RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional
+#check @RelativeFM.SpacesVerified.Duality.pullQcIdIso
+#check @RelativeFM.SpacesVerified.Duality.selfFibreFstIso
+#check @RelativeFM.SpacesVerified.Duality.selfFibreSndIso
+#check @RelativeFM.SpacesVerified.Duality.upperShriekIsoPullQcOfIsEtale
+#check @RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
 #check @RelativeFM.SpacesVerified.coherentPullback
 #check @RelativeFM.SpacesVerified.coherentEtaleChart
 #check @RelativeFM.SpacesVerified.dplusCoh_pull_of_isFlat_unconditional
@@ -836,6 +841,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.proposition_5_16_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition516Statement_holds_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.pullQcIdIso
+#print axioms RelativeFM.SpacesVerified.Duality.selfFibreFstIso
+#print axioms RelativeFM.SpacesVerified.Duality.selfFibreSndIso
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriekIsoPullQcOfIsEtale
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
 #print axioms RelativeFM.SpacesVerified.coherentPullback
 #print axioms RelativeFM.SpacesVerified.coherentEtaleChart
 #print axioms RelativeFM.SpacesVerified.dplusCoh_pull_of_isFlat_unconditional

@@ -89,7 +89,7 @@ theorem dbCoh_tensorObj_pull {E : D B S hS (pullback f₁ f₂)} (hEq : Dqc _ E)
     DbCoh (pullback f₁ f₂) (tensorObj ((pull (pullback.fst f₁ f₂)).obj A) E) := by
   have hP : IsNoetherianSpace hZ (pullback f₁ f₂) :=
     isNoetherianSpace_of_isProperHom hN hZ (pullback.fst f₁ f₂) hY₁ (isProperHom_fst hf₂)
-  refine ⟨RelPerfect.dbqc_of_iso (((tensorBraiding _).app E).app _) (hrel.2 A hA.1), ?_⟩
+  refine ⟨Perfectness.dbqc_of_iso (((tensorBraiding _).app E).app _) (hrel.2 A hA.1), ?_⟩
   exact isPseudoCoherent_tensorObj h08IK hZ hP h08F5 hPq h08HP h08FU h073B hqcs hiso hle hpt
     (h08F4 _ A hA.1.2) (h08H4 _ A hA.2) hEq hEpc
 
