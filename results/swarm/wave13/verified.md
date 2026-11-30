@@ -131,3 +131,10 @@ argument of `SpacesVerified/Lemma65.lean` `isPseudoCoherent_push_unit`).  With i
 (c) Remove the abbrev `Dbcoh.TorIndependentOfIsFlatLeftInput` and the duplicate
 `SpacesVerified.torIndependentOfIsFlatLeft` (same statement as `Mates.TorIndependentOfFlatInput`);
 tell the orchestrator which pinned line goes, so that the baseline is re-recorded by the orchestrator.
+
+### Item 16 (appended 30 Nov, after wave14/gl26-rel-perfect-locus, first part)
+
+Confirm with the full build the textual renames `RelPerfect.dbqc_of_iso` / `dbqc_unitD` →
+`Perfectness.…` in `SpacesVerified/PerfectLocality.lean`, `SpacesVerified/Lemma36Point.lean`, and the single
+`QuasiPerfectRest.structureQcObj`; unconditional forms of `corollary_6_18` and `theorem_1_5`
+(`Spaces/Dbcoh/Corollary618.lean`, `Theorem15.lean`), with item 13 / 15 (b).

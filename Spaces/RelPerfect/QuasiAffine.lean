@@ -157,7 +157,7 @@ theorem pushReflectsBounded_of_isAffineHom (h06UQ : Tag06UQInput B S hS)
     {P X : AlgebraicSpaces B S hS} (p : P ⟶ X) (hp : IsAffineHom B S hS p.hom) :
     PushReflectsBounded p := by
   intro E hE h
-  obtain ⟨-, a, b, ha, hb⟩ := (dbqc_iff _).1 h
+  obtain ⟨⟨a, b, ha, hb⟩, -⟩ := (Perfectness.dbqc_iff _).1 h
   have := Dqc_isTriangulated h06UQ P
   have : (Dqc P).IsClosedUnderIsomorphisms := Supported.isClosedUnderIsomorphisms_qcohDerived P
   have htr' : ∀ (K : D B S hS P) (n : ℤ), Dqc P K →
@@ -173,11 +173,11 @@ theorem pushReflectsBounded_of_isAffineHom (h06UQ : Tag06UQInput B S hS)
     fun K n _ hn => isGE_push p K n hn
   have hzero : ∀ K : D B S hS P, Dqc P K → IsZero ((push p).obj K) → IsZero K :=
     fun K hK hz => haff p hp K hK hz
-  exact (dbqc_iff _).2 ⟨hE, a, b,
+  exact (Perfectness.dbqc_iff _).2 ⟨⟨a, b,
     isGE_of_isGE_obj DerivedCategory.TStructure.t DerivedCategory.TStructure.t (push p) (Dqc P)
       htr' hle' hge' hzero E hE a ha,
     isLE_of_isLE_obj DerivedCategory.TStructure.t DerivedCategory.TStructure.t (push p) (Dqc P)
-      htr' hle' hge' hzero E hE b hb⟩
+      htr' hle' hge' hzero E hE b hb⟩, hE⟩
 
 /-! ### Open immersions -/
 
@@ -193,7 +193,7 @@ theorem pushReflectsBounded_of_isOpenImmersion (h08F4 : Tag08F4Input B S hS)
   have : IsIso ((pullPushAdj j).counit.app E) :=
     LP26.isIso_pullPushAdj_counit_app j hét E
       (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ (hcounit j hét) E)
-  refine dbqc_of_iso (asIso ((pullPushAdj j).counit.app E)) ?_
+  refine Perfectness.dbqc_of_iso (asIso ((pullPushAdj j).counit.app E)) ?_
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hq⟩ := h
   exact ⟨⟨⟨a, fun i hi => LP26.isZero_homology_pull_of_isEtale j hét _ i (ha i hi)⟩,
     ⟨b, fun i hi => LP26.isZero_homology_pull_of_isEtale j hét _ i (hb i hi)⟩⟩,
@@ -219,7 +219,7 @@ theorem lemma_4_4_of_factorization (h06UQ : Tag06UQInput B S hS) (h08F4 : Tag08F
   have hqc : Dqc P ((push j).obj E) :=
     h08FA j hjqc (LP26.isQuasiSeparated_of_isOpenImmersion j hj) E hE
   have h₁ : Dbqc X ((push p).obj ((push j).obj E)) :=
-    dbqc_of_iso ((smallEtaleDerivedPushforwardCompIso B S hS j p).app E).symm h
+    Perfectness.dbqc_of_iso ((smallEtaleDerivedPushforwardCompIso B S hS j p).app E).symm h
   exact pushReflectsBounded_of_isOpenImmersion h08F4 hcounit j hj E hE
     (pushReflectsBounded_of_isAffineHom h06UQ htr hle haff p hp _ hqc h₁)
 

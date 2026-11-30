@@ -124,7 +124,7 @@ theorem isRelativelyPerfect_of_iso {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     {E F : D B S hS Y} (e : E ≅ F) (h : IsRelativelyPerfect f E) : IsRelativelyPerfect f F :=
   ⟨fun n => SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.homologyFunctor _ n).mapIso e) (h.1 n),
-    fun A hA => dbqc_of_iso (((tensor Y).mapIso e).app ((pull f).obj A)) (h.2 A hA)⟩
+    fun A hA => Perfectness.dbqc_of_iso (((tensor Y).mapIso e).app ((pull f).obj A)) (h.2 A hA)⟩
 
 section Descent
 
@@ -139,7 +139,7 @@ theorem isRelativelyPerfect_pull_comp {V W U : AlgebraicSpaces B S hS} (k : V �
     (hk : IsFlatHom k) {M : D B S hS W} (hM : IsRelativelyPerfect g₀ M) :
     IsRelativelyPerfect (k ≫ g₀) ((pull k).obj M) :=
   ⟨h08F4 k M hM.1, fun A hA =>
-    dbqc_of_iso
+    Perfectness.dbqc_of_iso
       (pullTensorIso k M ((pull g₀).obj A) ≪≫
         ((tensor V).obj ((pull k).obj M)).mapIso ((BaseChange.pullComp B S hS k g₀).app A).symm)
       (dbqc_pull_of_isFlat h08F4 hex k hk (hM.2 A hA))⟩
@@ -157,7 +157,7 @@ theorem isRelativelyPerfect_of_pull {V U Y X : AlgebraicSpaces B S hS} (f : Y �
     (h : IsRelativelyPerfect g ((pull q).obj E)) : IsRelativelyPerfect f E := by
   refine ⟨hE, fun A hA => ?_⟩
   refine dbqc_of_dbqc_pull hex hsupp hempty q hq hqs (h08F5 Y _ _ hE (h08F4 f A hA.2)) ?_
-  exact dbqc_of_iso (pullTensorSquareIso w E A).symm
+  exact Perfectness.dbqc_of_iso (pullTensorSquareIso w E A).symm
     (h.2 _ (dbqc_pull_of_isFlat h08F4 hex p hp hA))
 
 include h08F4 h08F5 hex hsupp hempty in
@@ -213,16 +213,16 @@ theorem isRelativelyPerfect_pull_of_baseChangeIso {Y X U W : AlgebraicSpaces B S
   -- base change: `Lf^* Rs_* A ≅ R(s')_* L(f')^* A`
   obtain ⟨ebc⟩ := hbc A hA.2
   have h₂ : Dbqc Y (tensorObj E ((push s').obj ((pull f').obj A))) :=
-    dbqc_of_iso (((tensor Y).obj E).mapIso ebc) h₁
+    Perfectness.dbqc_of_iso (((tensor Y).obj E).mapIso ebc) h₁
   -- the symmetry of `⊗^L` and the projection formula
   have h₃ : Dbqc Y (tensorObj ((push s').obj ((pull f').obj A)) E) :=
-    dbqc_of_iso (((tensorBraiding Y).app E).app _) h₂
+    Perfectness.dbqc_of_iso (((tensorBraiding Y).app E).app _) h₂
   have hpf := hIN s' hs'qc hs'qs _ hG E hE.1
   have h₄ : Dbqc Y ((push s').obj (tensorObj ((pull f').obj A) ((pull s').obj E))) :=
-    dbqc_of_iso (@asIso _ _ _ _ _ hpf) h₃
+    Perfectness.dbqc_of_iso (@asIso _ _ _ _ _ hpf) h₃
   -- `R(s')_*` reflects boundedness
   have h₅ := hrefl _ (h08F5 W _ _ hG hE') h₄
-  exact dbqc_of_iso (((tensorBraiding W).app ((pull f').obj A)).app ((pull s').obj E)) h₅
+  exact Perfectness.dbqc_of_iso (((tensorBraiding W).app ((pull f').obj A)).app ((pull s').obj E)) h₅
 
 include h08F4 h08F5 h08FA h08FAb hF hIN in
 /-- **Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`), **with the conclusion of

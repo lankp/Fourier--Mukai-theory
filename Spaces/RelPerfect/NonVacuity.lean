@@ -54,7 +54,7 @@ relatively perfect object (on a nonzero space). -/
 theorem isRelativelyPerfect_id_unitD (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
     (X : AlgebraicSpaces B S hS) : IsRelativelyPerfect (𝟙 X) (BoxGeneration.unitD X) :=
   ⟨(QuasiPerfect.structureSheafQc hO X).property, fun A hA =>
-    dbqc_of_iso
+    Perfectness.dbqc_of_iso
       ((((BaseChange.pullPseudofunctor B S hS).pullId X).app A).symm ≪≫
         (BoxGeneration.leftUnitIso ((pull (𝟙 X)).obj A)).symm) hA⟩
 

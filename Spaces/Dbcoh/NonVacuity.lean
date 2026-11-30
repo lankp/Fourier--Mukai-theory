@@ -47,6 +47,14 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
 * **Corollary 1.4** (`Corollary14Statement`, `Spaces/Dbcoh/Corollary14.lean`): the base space is
   Noetherian and its identity proper (`nonVacuity_proposition_6_8`), and the zero kernel lies in
   `D^-_coh` (`nonVacuity_lemma_6_14`).
+* **Corollary 6.18** (`corollary_6_18`, `Spaces/Dbcoh/Corollary618.lean`) and **Theorem 1.5**
+  (`theorem_1_5`, `Spaces/Dbcoh/Theorem15.lean`): Setup 2.20 is satisfiable
+  (`Statements.setup_hypotheses_satisfiable`), the zero kernel lies in `D^b_coh` and is relatively
+  perfect over both factors (`nonVacuity_lemma_6_14`), and the four conditions of Theorem 1.5
+  hold for it (`nonVacuity_prop_6_15`, `nonVacuity_faithfullyFlat`).  A Noetherian algebraic
+  space has an étale surjective chart from an affine scheme
+  (`RelPerfect.exists_affine_etale_chart`), so the hypotheses of
+  `isNoetherianSpace_yonedaSpace_of_isEtale` and of the two `…_of_cover` lemmas are satisfiable.
 
 The inputs `Statements.Tag06LTInput`, `IsQuasiCompactOfIsIsoInput`,
 `UniversallyClosedOfIsIsoInput`, `IsFlatIdInput`, `AffineQuasiSeparatedInput`

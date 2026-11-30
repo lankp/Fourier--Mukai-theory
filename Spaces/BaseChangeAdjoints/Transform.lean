@@ -142,9 +142,9 @@ variable {hp₂ : IsQcqsHom hZ p₂} {Q : D B S hS Z ⥤ (Dqc Z).FullSubcategory
 def transformAdjOfIso (hp₁qc : IsQuasiCompact B S hS p₁.hom)
     (hp₁qs : IsQuasiSeparated B S hS p₁.hom)
     (h512 : ∀ A : (Dqc Y₂).FullSubcategory, IsIso (tensorComparisonQc hassoc hbraid h08F4 h08F5
-      h08FA h08IN p₂ h0E55 hp₂ adjZ K (structureQc Y₂) A))
+      h08FA h08IN p₂ h0E55 hp₂ adjZ K (structureQcObj Y₂) A))
     (K' : (Dqc Z).FullSubcategory)
-    (e : K' ≅ (qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₂ hp₂).obj (structureQc Y₂))) :
+    (e : K' ≅ (qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₂ hp₂).obj (structureQcObj Y₂))) :
     transform h08F4 h08F5 h08FA p₁ p₂ hp₂.qc hp₂.qs K ⊣
       pullQc h08F4 p₂ ⋙ tensorQc h08F5 K' ⋙ pushQc h08FA p₁ hp₁qc hp₁qs :=
   (transformAdj h08F4 h08F5 h08FA h0E55 p₁ p₂ hp₁qc hp₁qs hp₂ adjZ K).ofNatIsoRight
@@ -179,10 +179,10 @@ pseudo-coherent and relatively perfect over `Y₁`, which gives `adj518`. -/
 def lemma_9_5_of (hp₁ : IsQcqsHom hZ p₁) (hp₂qc : IsQuasiCompact B S hS p₂.hom)
     (hp₂qs : IsQuasiSeparated B S hS p₂.hom)
     (adj518 : tensorQcRight h08F5 ((qcHom adjZ K).obj
-          ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQc Y₁))) ⋙
+          ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQcObj Y₁))) ⋙
         pushQc h08FA p₁ hp₁.qc hp₁.qs ⊣ pullQc h08F4 p₁ ⋙ tensorQc h08F5 K) :
     transform h08F4 h08F5 h08FA p₂ p₁ hp₁.qc hp₁.qs
-        ((qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQc Y₁))) ⊣
+        ((qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQcObj Y₁))) ⊣
       pullQc h08F4 p₁ ⋙ tensorQc h08F5 K ⋙ pushQc h08FA p₂ hp₂qc hp₂qs :=
   transformLeftAdjOfIso h08F4 h08F5 h08FA p₁ p₂ hp₁.qc hp₁.qs hp₂qc hp₂qs K _ _ adj518
     (Iso.refl _)
@@ -216,7 +216,7 @@ def lemma_9_5 (hp₁ : IsQcqsHom hZ p₁) (hY₁qc : IsQuasiCompactSpace B S hS 
     (hp₂qc : IsQuasiCompact B S hS p₂.hom) (hp₂qs : IsQuasiSeparated B S hS p₂.hom)
     (hK : IsQuasiPerfect p₁ K.obj) (hKpc : IsPseudoCoherent Z K.obj) :
     transform h08F4 h08F5 h08FA p₂ p₁ hp₁.qc hp₁.qs
-        ((qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQc Y₁))) ⊣
+        ((qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQcObj Y₁))) ⊣
       pullQc h08F4 p₁ ⋙ tensorQc h08F5 K ⋙ pushQc h08FA p₂ hp₂qc hp₂qs :=
   lemma_9_5_of h08F4 h08F5 h08FA h0E55 p₁ p₂ adjZ K hp₁ hp₂qc hp₂qs
     (theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB
@@ -249,11 +249,11 @@ def prop_9_3_of
     (h92 : IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K))
     (h512 : ∀ A : (Dqc X'.obj).FullSubcategory, IsIso (tensorComparisonQc hassoc hbraid h08F4
       h08F5 h08FA h08IN f'.hom h0E55 (isQcqsHom f') adjY' ((pullQc h08F4 g'.hom).obj K)
-      (structureQc X'.obj) A)) :
+      (structureQcObj X'.obj) A)) :
     transform h08F4 h08F5 h08FA q.hom f'.hom (isQcqsHom f').qc (isQcqsHom f').qs
         ((pullQc h08F4 g'.hom).obj K) ⊣
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj
-        ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQc X.obj)))) ⋙
+        ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj)))) ⋙
         pushQc h08FA q.hom (isQcqsHom q).qc (isQcqsHom q).qs :=
   transformAdjOfIso hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 q.hom f'.hom
     (hp₂ := isQcqsHom f') adjY' ((pullQc h08F4 g'.hom).obj K) (isQcqsHom q).qc (isQcqsHom q).qs
@@ -270,12 +270,12 @@ fibered square `g' = t' : Y' ⟶ Y`, `f' = g'₂ : Y' ⟶ X'`, `f = f'₂ : Y �
 def prop_9_6_of
     (h92 : IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K))
     (adj518 : tensorQcRight h08F5 ((qcHom adjY' ((pullQc h08F4 g'.hom).obj K)).obj
-          ((upperTimes h08FA h0E55 f').obj (structureQc X'.obj))) ⋙
+          ((upperTimes h08FA h0E55 f').obj (structureQcObj X'.obj))) ⋙
         pushQc h08FA f'.hom (isQcqsHom f').qc (isQcqsHom f').qs ⊣
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj K)) :
     transform h08F4 h08F5 h08FA q.hom f'.hom (isQcqsHom f').qc (isQcqsHom f').qs
         ((pullQc h08F4 g'.hom).obj
-          ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQc X.obj)))) ⊣
+          ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj)))) ⊣
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj K) ⋙
         pushQc h08FA q.hom (isQcqsHom q).qc (isQcqsHom q).qs :=
   transformLeftAdjOfIso h08F4 h08F5 h08FA f'.hom q.hom (isQcqsHom f').qc (isQcqsHom f').qs
@@ -294,7 +294,7 @@ def prop_9_6_of_lemma_9_2
     (hKpc' : IsPseudoCoherent Y'.obj ((pullQc h08F4 g'.hom).obj K).obj) :
     transform h08F4 h08F5 h08FA q.hom f'.hom (isQcqsHom f').qc (isQcqsHom f').qs
         ((pullQc h08F4 g'.hom).obj
-          ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQc X.obj)))) ⊣
+          ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj)))) ⊣
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj K) ⋙
         pushQc h08FA q.hom (isQcqsHom q).qc (isQcqsHom q).qs :=
   prop_9_6_of h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' q K h92
