@@ -4460,6 +4460,27 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity :
               (CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.baseSpace B S hS)).hom ∧
             ∀ (E : (RelativeFM.Spaces.Dqc (RelativeFM.Spaces.baseSpace B S hS)).FullSubcategory),
               CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg ⋯ ⋯ hv).app E)
+@RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X},
+  RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ f →
+    RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ g → Nonempty (RelativeFM.SpacesVerified.Duality.RhoData f g)
+@RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
+  (hf : RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ f) (hg : RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ g),
+  AlgebraicGeometry.Space.IsProper B S hS g.hom →
+    ∃ D,
+      ∀ (E : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+        CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.rho D ⋯ ⋯).app E)
+@RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Z Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
+  (hf : RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ f) (hg : RelativeFM.Spaces.Duality.IsNoethSepFpHom hZ g),
+  AlgebraicGeometry.Space.IsProper B S hS (CategoryTheory.CategoryStruct.comp f g).hom →
+    ∃ D,
+      ∀ (E : (RelativeFM.Spaces.Dqc X).FullSubcategory),
+        CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.rho D ⋯ ⋯).app E)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5331,5 +5352,14 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity :
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
