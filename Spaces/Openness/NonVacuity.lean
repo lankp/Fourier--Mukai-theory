@@ -1,0 +1,61 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import Spaces.Openness.Lemma122
+import Spaces.Openness.Corollary124
+import Spaces.Dbcoh.NonVacuity
+
+/-!
+# Non-vacuity of the statements of `Spaces/Openness/` (GL26 §12)
+
+CLAUDE.md, verification step 5: every hypothesis-carrying notion of `Spaces/Openness/` is
+satisfiable.
+
+* **Lemma 12.2** (`lemma_12_2_of`, `lemma_12_2_fullyFaithful`): Setup 2.20 is satisfiable
+  (`Statements.setup_hypotheses_satisfiable`); the zero kernel lies in `D_qc`, is pseudo-coherent
+  and relatively perfect over both factors (`nonVacuity_lemma_12_2`); every point of `|S'|` has a
+  representative (`Perfectness.exists_represents`), and two representatives of one point exist
+  (`x = y`).
+* **Corollary 12.4** (`corollary_12_4_of`): its hypotheses are those of Lemma 12.2 together with
+  a morphism `t : T ⟶ S'` of Noetherian algebraic spaces (an identity); its premise
+  `Statements.lemma_12_2Statement` is Lemma 12.2.
+* **Proposition 10.11 (1)** (`DescentAscent.Proposition1011OneStatement`, a premise): an identity
+  morphism is quasi-affine, flat and surjective (`nonVacuity_proposition_10_11_one`), so its
+  hypotheses on `t` are satisfiable; the hypotheses on `K` are those of Lemma 12.2.
+* `pullEquivalence`, `spanTransformIso`, `cubeIso`: isomorphisms of algebraic spaces exist
+  (identities), and `cubeIso` is defined for every pair of composable morphisms.
+* `fFOrEquivOn_conj`: identity functors and `𝟭 ⋙ F ⋙ 𝟭 ≅ F`.
+
+The premises `Properness.Proposition312_3_1Statement`, `RelPerfect.Lemma44Statement`,
+`Conservative.Lemma32Statement` are GL26 results proved in `SpacesVerified`.
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+
+namespace RelativeFM.Spaces.Openness
+
+open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.Dbcoh
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-- **Non-vacuity of Lemma 12.2**: a zero kernel lies in `D_qc(Y₁ ×_{S'} Y₂)`, is pseudo-coherent
+and is relatively perfect over `Y₁` and over `Y₂`. -/
+theorem nonVacuity_lemma_12_2 {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) :
+    Dqc _ K ∧ IsPseudoCoherent _ K ∧ IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K :=
+  have h := nonVacuity_lemma_6_14 f₁ f₂ hK
+  ⟨h.2.1.1.2, h.2.1.2, h.2.2.1, h.2.2.2⟩
+
+/-- **Non-vacuity of Proposition 10.11 (1)**: an identity morphism is quasi-affine, flat and
+surjective. -/
+theorem nonVacuity_proposition_10_11_one (hfl : IsFlatIdInput B S hS)
+    (X : AlgebraicSpaces B S hS) :
+    IsQuasiAffineHom (𝟙 X) ∧ IsFlatHom (𝟙 X) ∧ IsSurjective B S hS (𝟙 X : X ⟶ X).hom :=
+  ⟨isQuasiAffineHom_id X, nonVacuity_faithfullyFlat hfl X⟩
+
+end RelativeFM.Spaces.Openness

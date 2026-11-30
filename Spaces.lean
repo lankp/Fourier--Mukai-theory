@@ -98,6 +98,13 @@ import Spaces.Mates.ShiftRestrict
 import Spaces.Mates.SplitUnit
 import Spaces.Mates.TorConverse
 import Spaces.NonVacuity
+import Spaces.Openness.Corollary124
+import Spaces.Openness.CubeComposition
+import Spaces.Openness.IsoTransport
+import Spaces.Openness.Lemma122
+import Spaces.Openness.NonVacuity
+import Spaces.Openness.Proposition1011Statement
+import Spaces.Openness.Restriction
 import Spaces.Perfectness.Affine
 import Spaces.Perfectness.Inputs
 import Spaces.Perfectness.NonVacuity
