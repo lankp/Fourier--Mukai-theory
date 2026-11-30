@@ -32,7 +32,7 @@ Gorenstein curve with `H⁰(𝒪_C) = k̄`, of genus one, with `ω_C ≅ 𝒪_C`
 | B1 | `𝓘_{Δ_f} = C_f[-1]` (`Elliptic.diagIdeal`) with its distinguished triangle | done | — |
 | B1' | identification of `C_f[-1]` with the ideal sheaf (see "Open item" below) | open | 800–1 200 |
 | B2 | `C_f` (hence `𝓘_{Δ_f}`) relatively perfect over both factors (Lemma 11.1, `Elliptic.lemma_11_1`) | done | — |
-| B3 | `𝓘_{Δ_f}` in `D^b_coh(Y ×_X Y)` and pseudo-coherent | open | ~80 |
+| B3 | `𝓘_{Δ_f}` in `D^b_coh(Y ×_X Y)` and pseudo-coherent (`Elliptic.dbCoh_diagIdeal`, `Spaces/Elliptic/Coherence.lean`) | done | — |
 | B4 | `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` (Prop 11.4). The Lean statement `Elliptic.proposition_11_4_of` is proved without the affine hypothesis on `t` and without Noetherian `T`, so it applies to field-valued points | done | — |
 
 ## C, D. Adjoints and the fibrewise criterion
@@ -66,7 +66,7 @@ A1, and from E at the fibres of A. About 200 lines.
 | block | estimate |
 |---|---|
 | A1–A4, A6 | ~1 200–1 400 |
-| B1', B3 | ~900–1 300 |
+| B1' | 800–1 200 |
 | D2, assembly | ~250 |
 | E1–E3 | ~1 000–1 200 |
 | E4 | ~1 500–2 500 |
