@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-50 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+49 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -31,7 +31,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §2 Preliminaries | done, except parts of Lemmas 2.13, 2.21, 2.23, 2.24 (in progress) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
-| §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13, 5.14, Propositions 5.6, 5.12, 5.16, Theorem 5.18 (5.16 and 5.18 from AxiomMath inputs, discharged in `SpacesVerified` next).  Open: Lemma 5.15 |
+| §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13, 5.14, Propositions 5.6, 5.12, 5.16, Theorem 5.18 (5.18 from AxiomMath inputs, discharged in `SpacesVerified` next).  Open: Lemma 5.15 |
 | §6 Properness and base change | done: Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.15, Theorem 6.16 (6.2, 6.14–6.16 from AxiomMath inputs, discharged in `SpacesVerified` next); Proposition 6.8 (1)⇒(2).  Open: Proposition 6.8 ⇐ (needs Theorem 1.3, which is proved up to one step on residue fields of closed points), Corollary 6.18 |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
 | §8 Derived reflexivity | in progress |
@@ -76,7 +76,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 400 results (unconditional)
+scripts/check_statements.sh --verified   # 403 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
