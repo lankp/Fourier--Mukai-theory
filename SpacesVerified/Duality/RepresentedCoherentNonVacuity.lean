@@ -7,14 +7,19 @@ import SpacesVerified.Duality.Projective
 import SpacesVerified.Duality.Lemma515
 
 /-!
-# Non-vacuity of `RepresentedCoherent.lean`
+# Non-vacuity of `RepresentedCoherent.lean`, `Projective.lean` and `Lemma515.lean`
 
-CLAUDE.md, verification step 5, for `dplusCoh_representedRightAdjoint` (a step of GL26 Lemma 5.15,
-`lem:upper_shriek_coherent_cohomology`): over an affine Noetherian base, the identity of the base
-object and `E = 0` satisfy every hypothesis; likewise for `exists_compactification_dplusCoh_upperShriek`
-(`Projective.lean`), and for **Lemma 5.15** (`lemma_5_15`): `f = 𝟙_{h_S}` is a 1-morphism of
-`(Sp/S)_{Noeth,sep,fp}` with a compactification, and `E = 0 ∈ D^+_coh`.  (A separate file: the imports of
-`RepresentedCoherent.lean` disturb instance resolution in `NonVacuity.lean`.)
+CLAUDE.md, verification step 5, over an affine Noetherian base `S`:
+
+* `dplusCoh_representedRightAdjoint_nonVacuity`: the identity of the base object and `E = 0`
+  satisfy every hypothesis of `dplusCoh_representedRightAdjoint`;
+* `exists_compactification_dplusCoh_upperShriek_nonVacuity`: likewise for
+  `exists_compactification_dplusCoh_upperShriek`;
+* `lemma_5_15_nonVacuity`: for **Lemma 5.15** (`lemma_5_15`), `f = 𝟙_{h_S}` is a 1-morphism of
+  `(Sp/S)_{Noeth,sep,fp}` with a compactification, and `E = 0 ∈ D^+_coh`.
+
+A separate file: the imports of `RepresentedCoherent.lean` disturb instance resolution in
+`NonVacuity.lean`.
 -/
 
 noncomputable section
@@ -90,7 +95,8 @@ unconditionally: over an affine Noetherian base `S`, `f = 𝟙_{h_S}` is a 1-mor
 `(Sp/S)_{Noeth,sep,fp}` with a compactification `c`, `E = 0 ∈ D^+_coh(h_S)`, and the conclusion
 `f^!E ∈ D^+_coh` holds. -/
 theorem lemma_5_15_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsNoetherian S] :
-    ∃ (hf : IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS))) (c : Compactification (𝟙 (baseSpace B S hS))),
+    ∃ (hf : IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS)))
+      (c : Compactification (𝟙 (baseSpace B S hS))),
       Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
       Spaces.Coherence.DplusCoh (baseSpace B S hS)
         ((upperShriek c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
