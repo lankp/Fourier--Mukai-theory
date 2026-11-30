@@ -50,6 +50,7 @@ import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
+import Spaces.DescentAscent.Theorem1013
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
@@ -1229,6 +1230,19 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_core
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_12_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.phiQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.phiTQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.swapPhiQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.swapPhiTQcIso
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.Proposition1011OneStatement
+#print axioms RelativeFM.Spaces.DescentAscent.descent_dqc
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_core
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_fullyFaithful
+#print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
+#print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
+
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
 #print axioms RelativeFM.Spaces.Coherence.CoherentEtaleChartInput
