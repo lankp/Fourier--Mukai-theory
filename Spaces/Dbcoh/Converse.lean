@@ -261,9 +261,9 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
   -- `R(p₂)_* R𝓗om(Lp₁^*G₁, M) ≅ Φ_E(G₁^∨ ⊗^L A)` is bounded below
   have hN' : Dbqc Y₂ ((push (pullback.snd f₁ f₂)).obj
       (sheafHomObj ((pull (pullback.fst f₁ f₂)).obj (qcObj G₁)) M)) :=
-    RelPerfect.dbqc_of_iso ((push (pullback.snd f₁ f₂)).mapIso
+    Perfectness.dbqc_of_iso ((push (pullback.snd f₁ f₂)).mapIso
       (sheafHomPullIso h08I3 hpp (pullback.fst f₁ f₂) (qcObj G₁) A hG₁p E)).symm hΦ.1
-  obtain ⟨hN'q, a', -, ha', -⟩ := (RelPerfect.dbqc_iff _).1 hN'
+  obtain ⟨⟨a', -, ha', -⟩, hN'q⟩ := (Perfectness.dbqc_iff _).1 hN'
   -- Lemma 6.1 on `Y₂`, then on `Y₁ ×_S Y₂`
   obtain ⟨i, hi, hvan⟩ := (h61 hZ Y₂ hY₂.1 hY₂.2.1 G₂ hG₂ _ hN'q).1 ⟨a', ha'⟩
   obtain ⟨a, ha⟩ := (h61 hZ _ hP.1 hP.2.1 ⟨_, hGq⟩ hG M hMq).2 ⟨i, hi, fun t ht g => by
@@ -272,7 +272,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
       ⟨fun x y => (hvan t ht x).trans (hvan t ht y).symm⟩
     have := (boxHomEquiv f₁ f₂ (qcObj G₁) (qcObj G₂) M t).symm.subsingleton
     exact Subsingleton.elim _ _⟩
-  exact ⟨(RelPerfect.dbqc_iff _).2 ⟨hMq, a, b, ha, (DerivedCategory.isLE_iff M b).2 hb⟩, hMpc⟩
+  exact ⟨(Perfectness.dbqc_iff _).2 ⟨⟨a, b, ha, (DerivedCategory.isLE_iff M b).2 hb⟩, hMq⟩, hMpc⟩
 
 /-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), the statement of the paper,
 **conditional on Theorem 1.3 and Lemma 5.4** for the implication (2) ⇒ (1)

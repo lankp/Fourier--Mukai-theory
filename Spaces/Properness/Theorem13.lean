@@ -154,15 +154,15 @@ theorem isQuasiPerfect_of_dbCoh_tensor (hX : IsNoetherianSpace hZ X)
   have hfqs : IsQuasiSeparated B S hS f.hom := isQuasiSeparated_of_isSeparated B S hS hf.1
   -- `E ∈ D^b_qc(Y)`: take `A = 𝒪_X`
   have hOc : DbCoh X (unitD X) :=
-    ⟨RelPerfect.dbqc_unitD hO X, h08G8 X (QuasiPerfectRest.perf_structureObj X)⟩
+    ⟨Perfectness.dbqc_unitD hO X, h08G8 X (QuasiPerfectRest.perf_structureObj X)⟩
   have hEb : Dbqc Y E :=
-    RelPerfect.dbqc_of_iso (((tensor Y).obj E).mapIso (pullUnitIso f) ≪≫
+    Perfectness.dbqc_of_iso (((tensor Y).obj E).mapIso (pullUnitIso f) ≪≫
       (smallEtaleDerivedTensorProduct B S hS Y).unitIso E) (h2 _ hOc).1
   -- `M = Rf_*(E ⊗^L Q) ∈ D^b_coh(X)`
   have hQf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hQ
   let bE : tensorObj Q E ≅ tensorObj E Q := ((tensorBraiding Y).app E).app Q |>.symm
   have hMY : DbCoh Y (tensorObj E Q) :=
-    ⟨RelPerfect.dbqc_of_iso bE (hQf.2 E hEb), isPseudoCoherent_of_iso bE (hpt (Z := Y) Q E hQ hEpc)⟩
+    ⟨Perfectness.dbqc_of_iso bE (hQf.2 E hEb), isPseudoCoherent_of_iso bE (hpt (Z := Y) Q E hQ hEpc)⟩
   have hM : DbCoh X ((push f).obj (tensorObj E Q)) :=
     dbCoh_push_of_isProper h08IK h08GK hps hft hZ f hY hX hf hMY
   refine h312c hZ hX.1 hX.2.1 hM.1 hM.2 fun p hp => ?_
@@ -177,11 +177,11 @@ theorem isQuasiPerfect_of_dbCoh_tensor (hX : IsNoetherianSpace hZ X)
   let e₁ : tensorObj (tensorObj E Q) L ≅ tensorObj Q (tensorObj E L) :=
     ((tensor Y).flip.obj L).mapIso (((tensorBraiding Y).app E).app Q) ≪≫
       (tensorAssoc E L).app Q
-  have h₃ : Dbqc Y (tensorObj (tensorObj E Q) L) := RelPerfect.dbqc_of_iso e₁.symm h₂
+  have h₃ : Dbqc Y (tensorObj (tensorObj E Q) L) := Perfectness.dbqc_of_iso e₁.symm h₂
   have h₄ := lemma_4_3 h08FA h08FAb f hfqc hfqs hX.1 h₃
   have := h08IN f hfqc hfqs (tensorObj E Q) hMY.1.2 _ hA.2
   exact lemma_3_3 h08F4 h08IN hcons hLE hGE hO hZ hX.2.1 x hM.1.2
-    (RelPerfect.dbqc_of_iso (asIso (BaseChange.projectionFormulaMap f (tensorObj E Q) _)).symm h₄)
+    (Perfectness.dbqc_of_iso (asIso (BaseChange.projectionFormulaMap f (tensorObj E Q) _)).symm h₄)
 
 include h62 h312c hR h08IK h08IKl h08GK hps hft hpt h08F4 h08F5 h08FA h08FAb hPq h08IN hO hLE hGE
   hGEt hLEt hcons h08G8 h08H4 h08HP h08FU h073B hqcs hiso hle in

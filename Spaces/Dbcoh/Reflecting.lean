@@ -239,8 +239,8 @@ theorem dbqc_of_perf (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input 
     (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
     (hO : QuasiPerfect.StructureSheafQcohInput B S hS) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS X} (hE : Perf X E) : Dbqc X E :=
-  RelPerfect.dbqc_of_iso ((smallEtaleDerivedTensorProduct B S hS X).unitIso E)
-    ((proposition_3_12_1_2 hPq h08F5 hGEt hLEt hXqc hE).2 _ (RelPerfect.dbqc_unitD hO X))
+  Perfectness.dbqc_of_iso ((smallEtaleDerivedTensorProduct B S hS X).unitIso E)
+    ((proposition_3_12_1_2 hPq h08F5 hGEt hLEt hXqc hE).2 _ (Perfectness.dbqc_unitD hO X))
 
 /-! #### The criterion for one proper flat morphism -/
 
@@ -319,7 +319,7 @@ theorem isRelativelyPerfect_of_closedFibres {Y X : AlgebraicSpaces B S hS} (f : 
   let bK : tensorObj P K ≅ tensorObj K P := ((tensorBraiding Y).app K).app P |>.symm
   have hM : DbCoh X ((push f).obj (tensorObj K P)) :=
     Properness.dbCoh_push_of_isProper h08IK h08GK hps hft hZ f hY hX hf
-      ⟨RelPerfect.dbqc_of_iso bK (hPf.2 K hK.1),
+      ⟨Perfectness.dbqc_of_iso bK (hPf.2 K hK.1),
         isPseudoCoherent_of_iso bK (hpct (Z := Y) P K hP hK.2)⟩
   refine h312c hZ hX.1 hX.2.1 hM.1 hM.2 fun p hp => ?_
   obtain ⟨X', Y', s, s', f', y, g, sq, hX', hY', hy, hg, hrel⟩ := h p hp

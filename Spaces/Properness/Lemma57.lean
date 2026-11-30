@@ -138,7 +138,7 @@ theorem dbCoh_push_of_isProper (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInp
     exact hsupp Y.2 X.2 f.hom hf.2.1.1 hf _
   have hD := (derivedCategoryBBounded_isCoherent_iff h08IK hZ hX _).1 hR
   have e := ((smallEtaleDerivedModulePushforwardIso B S hS f).app M).symm
-  exact ⟨RelPerfect.dbqc_of_iso e hD.1, isPseudoCoherent_of_iso e hD.2⟩
+  exact ⟨Perfectness.dbqc_of_iso e hD.1, isPseudoCoherent_of_iso e hD.2⟩
 
 end Pushforward
 
@@ -192,7 +192,7 @@ theorem lemma_5_7_core (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpace
   have hEb : Dbqc Y E := remark_4_2_1 hO f hE
   have hPf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hP
   let bE : tensorObj P E ≅ tensorObj E P := ((tensorBraiding Y).app E).app P |>.symm
-  have hMb : Dbqc Y (tensorObj E P) := RelPerfect.dbqc_of_iso bE (hPf.2 E hEb)
+  have hMb : Dbqc Y (tensorObj E P) := Perfectness.dbqc_of_iso bE (hPf.2 E hEb)
   have hMpc : IsPseudoCoherent Y (tensorObj E P) :=
     isPseudoCoherent_of_iso bE (hpct (Z := Y) P E hP hpc)
   -- Step 2: `Rf_* M ∈ D^b_Coh(X)`.
@@ -206,10 +206,10 @@ theorem lemma_5_7_core (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpace
   let e1 : tensorObj (tensorObj E P) L ≅ tensorObj P (tensorObj E L) :=
     ((tensor Y).flip.obj L).mapIso (((tensorBraiding Y).app E).app P) ≪≫
       (tensorAssoc E L).app P
-  have h3 : Dbqc Y (tensorObj (tensorObj E P) L) := RelPerfect.dbqc_of_iso e1.symm h2
+  have h3 : Dbqc Y (tensorObj (tensorObj E P) L) := Perfectness.dbqc_of_iso e1.symm h2
   have h4 := lemma_4_3 h08FA h08FAb f hfqc hfqs hX.1 h3
   have := h08IN f hfqc hfqs (tensorObj E P) hMb.2 _ hA.2
-  exact RelPerfect.dbqc_of_iso (asIso (BaseChange.projectionFormulaMap f (tensorObj E P) _)).symm h4
+  exact Perfectness.dbqc_of_iso (asIso (BaseChange.projectionFormulaMap f (tensorObj E P) _)).symm h4
 
 include h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt in
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`) **from Proposition 3.12, (3) ⇒ (1)**:

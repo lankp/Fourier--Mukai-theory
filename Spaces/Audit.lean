@@ -651,8 +651,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.RelPerfect.AffineSeparatedInput
 #print axioms RelativeFM.Spaces.RelPerfect.isLE_of_isLE_obj
 #print axioms RelativeFM.Spaces.RelPerfect.isGE_of_isGE_obj
-#print axioms RelativeFM.Spaces.RelPerfect.dbqc_iff
-#print axioms RelativeFM.Spaces.RelPerfect.dbqc_of_iso
+#print axioms RelativeFM.Spaces.Perfectness.dbqc_iff
+#print axioms RelativeFM.Spaces.Perfectness.dbqc_of_iso
 #print axioms RelativeFM.Spaces.RelPerfect.isGE_push
 #print axioms RelativeFM.Spaces.RelPerfect.lemma_4_3
 #print axioms RelativeFM.Spaces.RelPerfect.lemma_4_3_of_isQcqsHom
@@ -661,7 +661,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.RelPerfect.pullTensorIso
 #print axioms RelativeFM.Spaces.RelPerfect.pullSquareIso
 #print axioms RelativeFM.Spaces.RelPerfect.pullTensorSquareIso
-#print axioms RelativeFM.Spaces.RelPerfect.dbqc_unitD
+#print axioms RelativeFM.Spaces.Perfectness.dbqc_unitD
 #print axioms RelativeFM.Spaces.RelPerfect.remark_4_2_1
 #print axioms RelativeFM.Spaces.RelPerfect.PushReflectsBounded
 #print axioms RelativeFM.Spaces.RelPerfect.Lemma44Statement
@@ -1092,7 +1092,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_nonVacuity
 
 -- GL26 Lemma 9.2, reduction and perfect case (`Spaces/BaseChangeAdjoints/RelativeDual.lean`)
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.structureQc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullStructureQcIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.betaStructure
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.relativeDualBaseChange
@@ -1105,6 +1104,7 @@ open RelativeFM.Spaces
 -- GL26 Proposition 9.3, Lemma 9.5, Proposition 9.6, factorized (`BaseChangeAdjoints/Transform.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transform
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdj
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.structureQcObj
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorQcStructureIso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorQcMapIso
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorQcRightMapIso

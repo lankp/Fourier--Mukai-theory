@@ -114,7 +114,7 @@ variable {X : AlgebraicSpaces B S hS}
 
 /-- `D^b_coh(X)` is closed under isomorphisms. -/
 instance isClosedUnderIsomorphisms_dbCoh : (DbCoh X).IsClosedUnderIsomorphisms :=
-  ⟨fun e h => ⟨RelPerfect.dbqc_of_iso e h.1, isPseudoCoherent_of_iso e h.2⟩⟩
+  ⟨fun e h => ⟨Perfectness.dbqc_of_iso e h.1, isPseudoCoherent_of_iso e h.2⟩⟩
 
 /-- `Perf(X)` is closed under isomorphisms. -/
 instance isClosedUnderIsomorphisms_perf : (Perf X).IsClosedUnderIsomorphisms :=
