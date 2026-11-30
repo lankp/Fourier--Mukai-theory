@@ -29,8 +29,11 @@ import Spaces.Conservative.QuasiAffine
 import Spaces.Dbcoh.Coherent
 import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Inputs
+import Spaces.Dbcoh.Lemma614
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Dbcoh.Proposition68
+import Spaces.Dbcoh.Reflecting
+import Spaces.Dbcoh.Theorem616
 import Spaces.Dbcoh.TorIndependent
 import Spaces.Dbcoh.TrivialFibre
 import Spaces.Duality.Basic
