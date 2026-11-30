@@ -26,6 +26,13 @@ latest `formalization`.  Container: the `Spaces` build only.
 A premise is always a `def …Statement : Prop` rendering a GL26 result exactly (reuse existing ones:
 grep first).  If a step needs the full build, report at once and take the next target.
 
+## Status (30 Nov)
+
+Done on `wave14/gl26-prop62-converse` (6007f0c): the move of the helper isos to
+`Spaces/QuasiPerfectRest/TensorUnit.lean`, `lemma_9_5`, `prop_9_6_of_lemma_9_2`.  Left of target 0:
+`structureQc` / `structureQcObj` and the `dbqc_*` duplicates.  `ClosedPointResidueStatement` is with the
+verifier (item 15).
+
 ## Files
 
 `Spaces/QuasiPerfectRest/`, `Spaces/BaseChangeAdjoints/`, `Spaces/RelPerfect/`,

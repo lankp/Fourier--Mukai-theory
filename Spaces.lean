@@ -127,6 +127,7 @@ import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.SmallCoproducts
 import Spaces.QuasiPerfectRest.TensorComparison
+import Spaces.QuasiPerfectRest.TensorUnit
 import Spaces.QuasiPerfectRest.Theorem518
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.RelPerfect.Bounded
