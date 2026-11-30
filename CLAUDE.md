@@ -97,7 +97,8 @@ scripts/check_statements.sh             # pinned statements (also --spaces, --ve
 5. **Mathlib first, then AxiomMath.**  Reduce to what exists and say so in the docstring.
 6. **Never write under `.github/workflows/`** (change `ci/ci.yml` and say so in the commit).
 7. **Privacy.**  The maintainer's private material (scratchpad) is never committed or sent to
-   a worker.
+   a worker.  Nothing about the maintainer's account or plan goes into the repository, commit
+   messages or briefs; state only the usage rules.
 
 ## Verification before anything is called proved
 
