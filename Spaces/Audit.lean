@@ -866,6 +866,17 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16_of
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.Proposition516Statement
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_of
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_whiskerLeft_comp_of_tensorHomBijective
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_twistEvaluation
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.whiskerLeft_tensorLeftHomEquiv_twistEvaluation
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_pushEvaluation
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_map_whiskerLeft_of_biduality
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.braidQc_hom_app
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.bidualNu_whiskerRight_counit
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop516PushStatement
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_holds
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition_5_16_zero
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_11_nonVacuity
 -- GL26 Lemma 10.2 on `D_qc` over algebraic spaces (wave 14, `Spaces/Mates/MateRestrict.lean`,
 -- `Spaces/BaseChange/Lemma102.lean`)
