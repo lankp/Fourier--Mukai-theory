@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-37 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+36 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -34,7 +34,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §5 Relatively quasi-perfect complexes | done: Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 (5.18 from AxiomMath inputs, discharged in `SpacesVerified` next) |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
-| §8 Derived reflexivity | done: Definition 8.1; Lemma 8.3 except (2)⇒(1); Lemma 8.5 (waits only for Lemma 5.15).  Open: Lemma 8.3 (2)⇒(1) |
+| §8 Derived reflexivity | done: Definition 8.1, Lemma 8.5 (unconditional), Lemma 8.3 except (2)⇒(1).  Open: Lemma 8.3 (2)⇒(1) |
 | §9 Base change for adjoints | done: Lemma 9.5; Lemma 9.2 for perfect complexes; Propositions 9.3, 9.6 and Corollary 9.4 from Lemma 9.2.  Open: Lemma 9.1 (two base-change steps), Lemma 9.2 for relatively perfect complexes |
 | §10 Full faithfulness and equivalences | done: Lemmas 10.1, 10.2, Proposition 10.5; Lemma 10.9, Propositions 10.11 (1), 10.12 and Theorem 10.13 (1)⇔(2), the fully faithful cases from Lemma 9.2, the equivalence cases also from Lemma 5.15.  Open: Proposition 10.11 (2), Theorem 10.13 (3), (4) |
 | §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (from AxiomMath inputs); Theorem 1.7 is stated.  Open: Theorem 1.7 |
