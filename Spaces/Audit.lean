@@ -1011,3 +1011,14 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.etaleChartBaseChange_of_isIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.affineBaseChange_of_isIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_nonVacuity
+
+-- GL26 Lemma 9.2, reduction and perfect case (`Spaces/BaseChangeAdjoints/RelativeDual.lean`)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.structureQc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullStructureQcIso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.betaStructure
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.relativeDualBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_betaStructure
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_iff
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_nonVacuity

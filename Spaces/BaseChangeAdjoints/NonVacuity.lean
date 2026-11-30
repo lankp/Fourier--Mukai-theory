@@ -1,13 +1,17 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.BaseChangeAdjoints.UpperTimes
 import Spaces.BaseChangeAdjoints.BetaIso
+import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.Duality.NonVacuity
+import Spaces.InternalHom.NonVacuity
 
 /-!
-# Non-vacuity of GL26 Lemma 9.1 over algebraic spaces
+# Non-vacuity of GL26 Lemmas 9.1 and 9.2 over algebraic spaces
 
 CLAUDE.md, verification step 5, for `lemma_9_1_of` (`Spaces/BaseChangeAdjoints/UpperTimes.lean`;
-GL26 Lemma 9.1, `lem:base_change_relative_formula`).
+GL26 Lemma 9.1, `lem:base_change_relative_formula`) and `lemma_9_2_perfect_of`
+(`Spaces/BaseChangeAdjoints/RelativeDual.lean`; GL26 Lemma 9.2,
+`lem:base_change_relative_dualizing_complex`).
 
 * `etaleChartBaseChange_of_isIso`, `affineBaseChange_of_isIso`: the two premises of `lemma_9_1_of`
   (GL26 Lemma 2.23 (1) and Stacks 0E5I (1), in the forms used) hold when `f` is an isomorphism:
@@ -16,6 +20,8 @@ GL26 Lemma 9.1, `lem:base_change_relative_formula`).
 * `lemma_9_1_nonVacuity`: over an affine, locally Noetherian base scheme `S` (e.g. `Spec k`), the
   base space is a Noetherian object of `Sp`, its identity is flat and satisfies both premises,
   and the identity square is fibered; so all hypotheses of `lemma_9_1_of` hold.
+* `lemma_9_2_perfect_nonVacuity`: moreover a coherator of the base space exists (Stacks 0CR4)
+  and `0 ∈ D_qc` is perfect; so all hypotheses of `lemma_9_2_perfect_of` hold.
 
 The premises are not vacuous in general either: for `f` proper, flat and of finite presentation
 they are GL26 Lemma 2.23 (1) and Stacks 0E5I (1) (module docstring of `UpperTimes.lean`).  The
@@ -86,5 +92,19 @@ theorem lemma_9_1_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
     isFlat_of_isEtale B S hS (isEtale_of_isIso B S hS _),
     etaleChartBaseChange_of_isIso h08F4 h08FA h0E55 _,
     affineBaseChange_of_isIso h08F4 h08FA h0E55 _, IsPullback.id_horiz _⟩
+
+/-- **Lemma 9.2 for perfect `E`, non-vacuity**: over an affine, locally Noetherian base scheme
+`S`, besides the hypotheses of `lemma_9_1_of` (`lemma_9_1_nonVacuity`), the base space `X` has a
+coherator (Stacks 0CR4) and `E = 0 ∈ D_qc(X)` is perfect; so all hypotheses of
+`lemma_9_2_perfect_of` hold (with `Y = Y' = X' = X`, `f = g = 𝟙`). -/
+theorem lemma_9_2_perfect_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
+    (h0CR4 : Tag0CR4Input B S hS) (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+    [IsLocallyNoetherian S] :
+    ∃ (X : Sp B S hS hZ), IsNoetherian B S hS hZ X.obj.1 ∧
+      (∃ Q : D B S hS X.obj ⥤ (Dqc X.obj).FullSubcategory, Nonempty ((Dqc X.obj).ι ⊣ Q)) ∧
+      Perf X.obj (zeroQc X.obj).obj := by
+  have hN := isNoetherianSpace_baseSpace B S hS hqs hZ
+  exact ⟨⟨baseSpace B S hS, hN.1, hN.2.1⟩, hN, ⟨_, ⟨coheratorAdj h0CR4 hZ _ hN.1 hN.2.1⟩⟩,
+    Perf_of_isZero (Limits.isZero_zero _)⟩
 
 end RelativeFM.Spaces.BaseChangeAdjoints
