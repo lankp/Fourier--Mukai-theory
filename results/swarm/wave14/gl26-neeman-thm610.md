@@ -58,7 +58,7 @@ Dependencies: N1 → N2 → N3; N4, N5 independent of N1–N3; N6 needs N2–N5;
 | N0 | Stacks 068B bridge (optional) | `f` of finite type, target locally Noetherian: `HasFiniteTorDimension f ↔ Space.IsPerfect f.hom` | 200–400 |
 | N1 | Lemma 5.14 | for `C ∈ D^b_qc(X)` pseudo-coherent, the set of points where `C` is perfect is open, and `C` restricted to it is perfect | 300–500 |
 | N2 | Lemma 5.19 (i) | `v : Y ⟶ Z` flat, `C'' ∈ D_qc(Z)` pseudo-coherent with `Lv^*C''` perfect: `Lv^*R𝓗om(C'', E) ⟶ R𝓗om(Lv^*C'', Lv^*E)` invertible for every `E ∈ D_qc(Z)` (factor `v` through the open of N1; the open-immersion step is the argument of `annihilates_of_isPerfect_pull`) | 400–700 |
-| N3 | Lemma 5.20 (i) | T3 for `v` flat: `g` proper, `f` perfect ⇒ `Lu^*g^×E ⟶ f^×Lv^*E` iso for all `E`; from `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects` with 0GG4 (1) for the traces (`f` perfect, 0E4U), N2 for `R𝓗om`, and [N, Lemmas 5.7, 5.9] (generation by `C'' ⊗ Lg^*C̃`) in place of "`Ru_*` reflects zero" | 500–800 |
+| N3 | Lemma 5.20 (i) | T3 for `v` flat: `g` proper, `f` perfect ⇒ `Lu^*g^×E ⟶ f^×Lv^*E` iso for all `E` (route below) | 500–800 |
 | N4 | Lemma 6.9 | a finite-type morphism `α : V ⟶ X` from an affine (quasi-affine) scheme to a space with quasi-affine diagonal factors as a locally closed immersion `V ⟶ P(S)` followed by `P(S) ⟶ X`, `S` coherent | 600–1 000 |
 | N5 | Lemma 6.5 | Notation 6.4 (i)–(iii) when `g` factors as a closed immersion into the projective bundle `P(𝒱)` of a vector bundle: on the open where `f` is perfect, the base change map is invertible and respects coproducts.  Uses N3 for the closed immersion and smooth base change for `P(𝒱) ⟶ Z` | 600–900 |
 | N6 | Lemma 6.2, Lemma 6.7, Prop. 6.8 | Lemma 6.2 (composition of squares; formal from N3); 6.7, 6.8: étale-local version over a cover with the resolution property (for affine étale charts of a Noetherian space the resolution property holds) | 500–800 |
@@ -67,6 +67,32 @@ Dependencies: N1 → N2 → N3; N4, N5 independent of N1–N3; N6 needs N2–N5;
 
 Total about 4 000–7 000 lines.  N4 and N5 (projective bundles of coherent sheaves on spaces) are
 the least anchored in AxiomMath and the most uncertain.
+
+## Route for N3 (Lemma 5.20 (i), `v` flat)
+
+The trace map `Rg_*R𝓗om(M, g^×E) ⟶ R𝓗om(Rg_*M, E)` used in `FlatBaseChange.lean` is invertible
+for unbounded `E` only when `Rg_*M` is perfect (Stacks 0GG4 (1)); [N] avoids this with the
+`D_qc`-internal Hom.  Here:
+
+* Step A (reduce to `Y` affine): an affine étale chart `t : Y' ⟶ Y`, surjective; the base change
+  maps paste (Stacks 0E5E/0E5F, AxiomMath `Spaces/DualityBaseChangePasting.lean`); the map for `t`
+  is invertible by the étale case with `f` proper perfect
+  (`isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect` applied to `f`); `L(t')^*` reflects
+  isomorphisms (GL26 Lemma 2.14, `Conservative`).
+* Step B: `Y` affine, so `v` is quasi-affine (GL26 Lemma 2.19, `Points.lemma_2_19` with
+  `quasiAffineComp`) and `Ru_*` reflects zero (Lemma 3.2).
+* Step C: `Lv^*Rg_*M ≅ Rf_*Lu^*M` is perfect (0E4U for `f`), so `v` factors through the open
+  `V ⊂ Z` where `Rg_*M` is perfect (N1, with Stacks 068T for the descent of perfectness along the
+  flat `v`).  On `V`, `Rg_*` of every compact object is perfect, and the traces are invertible by
+  0GG4 (1); `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects` gives the map for
+  `Y ⟶ V`.
+* Step D: the map for the open immersion `V ⟶ Z` is `isIso_upperTimesBaseChange_app_of_isPerfect_pull`
+  (its hypothesis holds on `V` by construction); paste C and D.
+
+AxiomMath ring-level anchors for N1: `StacksDraft.Perfect.isPerfect_of_localizationSpan` (066Y),
+`isPerfect_of_faithfullyFlat_baseChange` (068T), `isPerfect_iff_isPerfect_at_primes_...` (068W),
+`Homology/Perfect/Local.lean`; the passage from a chart's `D(R)` to `D_qc` of the space is part of
+N1.
 
 ## Independent first pieces
 
