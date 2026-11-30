@@ -50,6 +50,7 @@ import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
+import Spaces.DescentAscent.Theorem1013
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
