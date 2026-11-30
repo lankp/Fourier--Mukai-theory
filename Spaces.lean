@@ -18,6 +18,7 @@ import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.PullbackGenerator
 import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.BaseChangeAdjoints.UpperTimes

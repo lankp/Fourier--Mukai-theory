@@ -56,6 +56,7 @@ import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 import Spaces.BaseChangeAdjoints.Lemma92
+import Spaces.BaseChangeAdjoints.PullbackGenerator
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -1299,6 +1300,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.homEquiv_symm_relativeDualBaseChange
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.adj_eq_pullQcPushQcAdj
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.LemmaA7Statement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isCompactGeneratorQc_pullQc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullPushData.theta_comp_map_beta_comp_counit
 #print axioms RelativeFM.Spaces.Elliptic.structureUnit_baseChange
