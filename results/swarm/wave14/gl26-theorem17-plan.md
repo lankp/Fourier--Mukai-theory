@@ -176,3 +176,39 @@ Notes for the separate session:
   3. `T` is fully faithful on `Ω`, hence fully faithful (Bridgeland's criterion, also to be proved).
   4. Essential surjectivity: the image contains `Ω`, and the essential image of a fully faithful exact functor containing a spanning class is everything
      (Serre duality).
+
+## Interface between E1/E2 and E4
+
+The fibre statement (E) is applied to one curve `C` over one field `K` (`K = k̄`, A1–A4): a proper
+Gorenstein integral curve with `H⁰(C, 𝒪_C) = K` and `h¹(𝒪_C) = 1`.  The category is
+`D^b_coh(C)`, the spherical object is `E = 𝒪_C` with `d = 1`, the kernel is `𝓘_Δ` on `C ×_K C`.
+The facts used, and the form each is needed in:
+
+| fact | used for (Seidel–Thomas, RHMS09 2.16) | form needed |
+|---|---|---|
+| `Hom(F, G)` finite dimensional over `K` for `F, G ∈ D^b_coh(C)` | Serre duality to dual spaces; `G F` in `⟨E⟩` | `K`-linear (finite-dimensional `K`-vector spaces) |
+| `Hom(𝒪_C, 𝒪_C) = K · id` | `T(E) ≅ E[1 - d]`; `ev` is the projection on the `K`-summand | `K`-linear and multiplicative (the identity spans) |
+| `Hom(𝒪_C, 𝒪_C[1])` of dimension 1 | `T(E) ≅ E[1 - d]` | finrank |
+| `Hom(𝒪_C, 𝒪_C[n]) = 0` for `n ≠ 0, 1` | `T(E) ≅ E[1 - d]` | vanishing |
+| Serre duality `Hom(𝒪_C, F[n]) ≅ Hom(F, 𝒪_C[1 - n])^∨`, natural in `F` (from `ω_C ≅ 𝒪_C`, A6, and duality for the proper Cohen–Macaulay curve) | spanning class `{E[m]} ∪ E^⊥`; essential surjectivity | `K`-linear (dual vector space), natural |
+| `Φ_{𝓘_Δ} ≅ T_{𝒪_C}[-1]` (E1): `Φ_{𝒪}(F) = RΓ(C, F) ⊗_K 𝒪_C` with `ev : Φ_𝒪 ⟶ id` from the triangle `𝓘_Δ → 𝒪 → Δ_*𝒪` | identifies the functor of Theorem 1.7 with the twist | an iso of exact functors; `ev` induces bijections `Hom(𝒪[m], Φ_𝒪 F) ≅ Hom(𝒪[m], F)` |
+
+So E4 needs a `K`-linear category in any case (dual spaces, `K · id`), and E1/E2 need to be
+stated in that linear structure, not only as finrank statements.  Only the dimension of
+`Hom(𝒪_C, 𝒪_C[1])` and the vanishing are finrank/vanishing statements.
+
+**Treating the fibre as a scheme throughout.**  This looks preferable:
+- AxiomMath's Zariski side already has the `K`-linear structure:
+  - `AlgebraicGeometry.modulesLinear` (`TwistedCohomologyLocalization/OverFieldAction`) for a scheme over a field, in the `Spaces` closure, +22 modules;
+  - `R`-linear derived pushforward, pullback, tensor and Fourier–Mukai functors (`DerivedVarieties/FourierMukai/Linear`, closure contains `MilnorPatching.Relative`);
+  - `Hom(𝒪_X, F[i]) ≃ Hⁱ(X, F)` on the Zariski site (`Cohomology/ExtFromStructureSheaf`, in the closure, +6), which matches AxiomMath's `genus` (Zariski `structureSheafCohomology`) with no étale/Zariski comparison of cohomology groups;
+  - abstract Serre functors on linear categories (`DerivedVarieties/SerreFunctors`, in the closure).
+- The comparison is then made once, at the level of `D_qc`:
+  - Stacks 071Q for a represented space, `D_QCoh(𝒪_{W,Zar}) ≌ D_QCoh(𝒪_{h_W})`, is AxiomMath's `Space.representedDualityQuasicoherentDerivedEquivalence` (`Spaces/RepresentedQuasicoherentDerivedSquare`), over the original base `S`, so no change of base scheme is needed.
+  - Its compatibility with `Lf^*` and `Rf_*` is Stacks 08GH (same file).
+  - Both have `MilnorPatching.Relative` in their closure, so they would be tagged inputs (an equivalence is data: the input would be a `Nonempty` of the equivalence with the 08GH squares, or the composite statement Theorem 1.7 needs).
+  - What has to cross is the fibre equivalence: Theorem 10.13 (4) asks that `Φ_{𝓘_{Δ_f}}` restricted to the fibre over a representative be an equivalence on `D^b_coh` (or `D_qc`) of the space fibre; via 071Q and 08GH (and the tensor compatibility, still to locate) this is the scheme-level `Φ_{𝓘_Δ}` on `D_qc(W)`, which E4 shows is an equivalence.
+- Field: E is over `K = k̄`.
+  - Either the representative is taken with `K = k̄` (A1: `Spec k̄` must be an object of the site);
+  - or the scheme-level statement over `k` is deduced from the one over `k̄`. That direction is not formal for essential surjectivity and needs a descent argument along `k̄ / k`, to be avoided.
+  - A1 decides.
