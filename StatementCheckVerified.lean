@@ -393,6 +393,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
 #check @RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
 #check @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Charts.essentialDensity_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -772,3 +776,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional
 #print axioms RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall
 #print axioms RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Charts.essentialDensity_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity

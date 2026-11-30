@@ -3287,6 +3287,22 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity : ∀ (B : Alge
 @RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
   {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (X : AlgebraicGeometry.AlgebraicSpaces B S hS),
   RelativeFM.Spaces.DbCoh X 0
+@RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Mates.ChartsStatement B S hS hZ
+@RelativeFM.SpacesVerified.Lemma720Charts.essentialDensity_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Mates.EssentialDensityStatement hZ ⋯ ⋯
+@RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom),
+  CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯) →
+    RelativeFM.Spaces.Mates.TorIndep p.hom q.hom
+@RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  (X : RelativeFM.Spaces.Mates.Sp B S hS hZ),
+  RelativeFM.Spaces.Mates.TorIndep (CategoryTheory.CategoryStruct.id X).hom (CategoryTheory.CategoryStruct.id X).hom
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3904,6 +3920,8 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity : ∀ (B : Alge
  Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.Lemma720Affine.torIndependent_of_isZero_homology' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -3924,3 +3942,15 @@ RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity : ∀ (B : Alge
 'RelativeFM.SpacesVerified.Lemma67.lemma_6_7_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Lemma67.perfectLocus_eq_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Lemma67.lemma_6_7_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Charts.essentialDensity_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
