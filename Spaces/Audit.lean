@@ -47,6 +47,7 @@ import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
+import Spaces.BaseChangeAdjoints.Proposition93
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -1243,3 +1244,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Coherence.dbCohH_of_isZero
 #print axioms RelativeFM.Spaces.Coherence.dplusCoh_of_isZero
 #print axioms RelativeFM.Spaces.Coherence.hasEtaleLocalProperty_baseSpace
+
+-- GL26 §9: Lemma 9.2 statement, Propositions 9.3, 9.6 from it (wave14/gl26-lemma92)
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isNoethSepFpHom_of_isProperHom
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition93KernelStatement_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_nonVacuity
