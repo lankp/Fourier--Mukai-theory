@@ -57,6 +57,16 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Algebra
 
 namespace RelativeFM.Spaces.Mates
 
+/- `tensorPullPushData` is a `def` (see its docstring); the proofs of this file read its
+components through instance search, so it is reducible here. -/
+set_option allowUnsafeReducibility true in
+attribute [local reducible] RelativeFM.Spaces.BaseChange.tensorPullPushData
+
+/- `pullPseudofunctor` is a `def` (see its docstring); the proofs of this file read its components
+through instance search, so it is reducible here. -/
+set_option allowUnsafeReducibility true in
+attribute [local reducible] RelativeFM.Spaces.BaseChange.pullPseudofunctor
+
 open RelativeFM.Spaces RelativeFM.Spaces.BaseChange RelativeFM.Spaces.Statements
 
 universe u
