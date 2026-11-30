@@ -147,7 +147,9 @@ counit of `Φ_K ⊣ Φ_{K'}` on `D_qc` (`DescentAscent.descentAdj`) and `G_i` co
 `D_qc(Y_i)`.  Then `Φ_{L(t')^*K}` is fully faithful on `D_qc` iff `Lt₁^*(η_{G₁})` is invertible,
 and an equivalence on `D_qc` iff `Lt₁^*(η_{G₁})` and `Lt₂^*(ε_{G₂})` are invertible.  GL26
 Lemma 2.5 for the adjunction over `T` and the compact generators `Lt_i^*G_i`, and
-`eq:ff_descent1`, `eq:ff_descent2`. -/
+`eq:ff_descent1`, `eq:ff_descent2`.  The hypotheses `hqp` (`K` quasi-perfect over `Y₂`) and `hKdb`
+(`K ∈ D^b_coh`) follow from the others by Proposition 6.2; they are arguments so that the
+adjunction can be named in the statement. -/
 theorem fibre_iff_isIso_pull_unit (hS' : IsNoetherianSpace hZ S') (hT' : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     (ht : IsQuasiAffineHom t) (hY₁ : IsNoetherianSpace hZ Y₁) (hY₂ : IsNoetherianSpace hZ Y₂)
