@@ -17,6 +17,7 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | # | label | status | where / note |
 |---|---|---|---|
 | Thm 1.2 | `thm:fm_locus` | C (from Theorems 12.9, 12.3 and Corollary 12.4) | **Over algebraic spaces**: stated `Spaces/Statements/Main.lean` `theorem_1_2Statement`; `Spaces/Openness/Theorem129.lean` `theorem_1_2_of` (wave14/gl26-section1 |
+| Rmk 2.7 | `rem:rel_perfect_is_free` | C (the case of D_qc proved, from Corollary 1.4, Lemma 6.1 and tagged inputs; the cases of D^-_coh, D^b_coh, Perf wait for Remark 2.6) | **Over algebraic spaces**: stated `Spaces/Statements/Main.lean` `remark_2_7Statement` (four cases); `Spaces/Openness/Remark27.lean` `remark_2_7_dqc` (`Φ_K` an e |
 | Lem 2.13 | `lem:spacey_Lipman_Hashimoto` | C (pseudofunctor, adjunction, conjugacy, Δ, `Lf^*` symmetric monoidal proved; `d_{f,g}` monoidal, `Rf_*` monoidal structure, "closed" open) | **Over qcqs algebraic spaces**: `Spaces/Mates/Qcqs.lean` `lemma_2_13`; Δ: `Delta.lean`, `DeltaQc.lean`; monoidal: `Monoidal.lean`, `MonoidalPull.lean`, `Braided |
 | Lem 2.19 | `lem:quasi_affine_diagonal` | C (from one tagged input, discharged in SpacesVerified) | **Over algebraic spaces, as stated** (absolute quasi-separatedness, the Stacks convention): `Spaces/Points/QuasiAffine.lean` `lemma_2_19` (wave 13), GL26's proo |
 | Lem 2.21 | `lem:neeman186` | C (cases (2), (3), (4) proved, unconditional, for every composable pair; case (1) open) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Rho.lean` `rho`, `lemma_2_21_dplus` (case (4)); `RhoProper.lean` `lemma_2_21_proper_g` (case ( |
@@ -41,11 +42,10 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 | Lem 12.2 | `lem:independence_for_rep_with_ff_or_eq` | C (from Prop 10.11 (1) and Corollary 9.4; fully faithful case without Corollary 9.4) | **Over algebraic spaces**: stated `Spaces/Statements/Main.lean` `lemma_12_2Statement`; `Spaces/Openness/Lemma122.lean` `lemma_12_2_of` (premises `Proposition101 |
 | Cor 12.4 | `cor:deform` | C (from Lemma 12.2 alone) | **Over algebraic spaces**: stated `corollary_12_4Statement`; `Spaces/Openness/Corollary124.lean` `corollary_12_4_of` (wave14/gl26-section12). Deviation (docstri |
 | Cor 12.5 | `cor:FM_partners_detects_surjectivity` | C (from Prop 10.12, Thm 10.13, Cor 12.4, Cor 9.4 and Remark 2.7) | **Over algebraic spaces**: `Spaces/Openness/Corollary125.lean` `corollary_12_5` ((1) and (2), fully faithful and equivalence), `ffLocus_eq_univ_iff`; `Partners. |
-| Thm 12.9 | `thm:fm_locus_weak_approx` | C (from Remark 2.7, Lemma 12.2 and Theorem 12.3) | **Over algebraic spaces**: stated `theorem_12_9Statement`; `Spaces/Openness/Theorem129.lean` `theorem_12_9_of`, with Prop 12.8 and Thm 6.16 (wave14/gl26-section |
+| Thm 12.9 | `thm:fm_locus_weak_approx` | C (from Lemma 12.2 and Theorem 12.3) | **Over algebraic spaces**: stated `theorem_12_9Statement`; `Spaces/Openness/Theorem129.lean` `theorem_12_9_of`, with Prop 12.8, Thm 6.16 and `remark_2_7_dqc` (w |
 | Rmk 2.6 | `rmk:equivalences_induced` | H | `Scheme/Inputs.lean`, `GL26Theorem12Reduction.lean` |
 | Thm 1.6 | `introthm:descent_ascent` | T | **stated over algebraic spaces**: `Spaces/Statements/Main.lean` `Spaces.Statements.theorem_1_6Statement` (wave 7); earlier: `theorem_1_6Statement` |
 | Thm 1.7 | `thm:elliptic_fibration_autoequivalence` | T | **Stated over algebraic spaces**: `Spaces/Elliptic/Statement.lean` `theorem_1_7SpacesStatement`, with Reminder 11.2 as `IsEllipticFibration` (`Spaces/Elliptic/F |
-| Rmk 2.7 | `rem:rel_perfect_is_free` | T | Stated over algebraic spaces: `Spaces/Statements/Main.lean` `remark_2_7Statement` (four cases); the `D_qc` case, the one used by Theorem 12.9, is in progress (w |
 | Thm 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | T (second half proved: the loci are complements of images of supports of two cones) | **Over algebraic spaces**: stated `theorem_12_3Statement`; `Spaces/Openness/ConeSupport.lean` `loci_eq_compl_of_cones` (premise Lemma 2.9), `isClosed_supp_of_db |
 | Question 1.1 | `question:main` | – |  |
 | Def C.3 | `cmp:def:induced` | — |  |
