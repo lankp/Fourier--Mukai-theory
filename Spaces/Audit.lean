@@ -40,6 +40,7 @@ import Spaces.LP26.StandardWA
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
+import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 
 /-!
@@ -951,3 +952,37 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.essentialDensity
 #print axioms RelativeFM.Spaces.Mates.essentiallyDense₀_pull
 #print axioms RelativeFM.Spaces.Mates.isEtale_isSeparated_id
+
+-- Perfect objects are dualizable (Stacks 0FPV); `Lf^*` symmetric monoidal (GL26 Lemma 2.13);
+-- GL26 Proposition 5.12 for perfect `B` (wave 14, `wave14/perfect-dualizable`)
+#print axioms RelativeFM.Spaces.Mates.derivedTensorBraiding
+#print axioms RelativeFM.Spaces.Mates.PullTensorBraidingInput
+#print axioms RelativeFM.Spaces.Mates.TensorHomDiagonalPerfectInput
+#print axioms RelativeFM.Spaces.Mates.liftBraided
+#print axioms RelativeFM.Spaces.Mates.braiding_symmetricD
+#print axioms RelativeFM.Spaces.Mates.pullBraided
+#print axioms RelativeFM.Spaces.Mates.pullQcBraided
+#print axioms RelativeFM.Spaces.Mates.pullQcBraided_toMonoidal
+#print axioms RelativeFM.Spaces.Mates.exactPairingD
+#print axioms RelativeFM.Spaces.Mates.exactPairingD_evaluation
+#print axioms RelativeFM.Spaces.Mates.dualQc
+#print axioms RelativeFM.Spaces.Mates.exactPairingDqc
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.projectionMapRight
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.projectionMapRight_naturality_left
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.projectionFormulaMap_eq
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_projectionFormulaMap
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparison
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparison_naturality
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonNatTrans
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_tensorComparison
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.homEquiv_symm_tensorComparison
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pullQcPushQcAdj_homEquiv_hom
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.pullQcPushQcAdj_counit_app_hom
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.projectionMapRight_hom
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_projectionMapRight
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQc
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQcNatTrans
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQcNatTrans_app
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect_iso
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.prop_5_12_perfect_nonVacuity
