@@ -63,7 +63,7 @@ needed.  "Restricts to an exact functor on `D^b_coh`" is `Φ(D^b_coh) ⊆ D^b_co
 * Over `Y₁` only `f₂` flat is used, over `Y₂` only `f₁` flat; `lemma_6_14` is stated in
   Setup 2.20.
 * AxiomMath inputs: those of `RelPerfect.prop_4_5_of_lemma_4_4`, with Stacks 08IR in general
-  (`Mates.Tag08IRInput`) in place of flat base change, `TorIndependentOfIsFlatLeftInput`,
+  (`Mates.Tag08IRInput`) in place of flat base change, `Mates.TorIndependentOfFlatInput`,
   `Mates.TorIndependentSymmInput`; those of `proposition_6_8_mp` and of Lemma 5.7.
 
 ## Non-vacuity
@@ -104,36 +104,18 @@ be the fibered square of `f : Y ⟶ X` and `s : U ⟶ X`, with `s` quasi-compact
 `X` quasi-compact, and `s`, `f` Tor independent (Stacks 08IP).  If `R(s')_*` reflects boundedness
 on `D_qc(W)` and `E` is `f`-perfect, then `L(s')^*E` is `f'`-perfect.
 
-This is `RelPerfect.prop_4_5_of_pushReflectsBounded` with "`s` flat" replaced by "`s`, `f` Tor
-independent" (GL26's proof, with Stacks 08IR for the tor-independent square). -/
+`RelPerfect.isRelativelyPerfect_pull_of_baseChangeIso` (GL26's proof of Proposition 4.5) with
+Stacks 08IR for the tor-independent square; `RelPerfect.prop_4_5_of_pushReflectsBounded` is the
+case "`s` flat". -/
 theorem isRelativelyPerfect_pull_of_torIndependent {Y X U W : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (s : U ⟶ X) {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s)
     (hsqc : IsQuasiCompact B S hS s.hom) (hsqs : IsQuasiSeparated B S hS s.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hTor : TorIndependent U.2 Y.2 X.2 s.hom f.hom)
     (hrefl : PushReflectsBounded s') {E : D B S hS Y} (hE : IsRelativelyPerfect f E) :
-    IsRelativelyPerfect f' ((pull s').obj E) := by
-  have hE' : Dqc W ((pull s').obj E) := h08F4 s' E hE.1
-  refine ⟨hE', fun A hA => ?_⟩
-  have sq' := AlgebraicSpaces.isPullback_hom B S hS sq.flip
-  have hs'qc : IsQuasiCompact B S hS s'.hom := isQuasiCompact_of_isPullback B S hS sq' hsqc
-  have hs'qs : IsQuasiSeparated B S hS s'.hom := isQuasiSeparated_of_isPullback B S hS sq' hsqs
-  have hG : Dqc W ((pull f').obj A) := h08F4 f' A hA.2
-  -- `E ⊗^L Lf^* Rs_* A ∈ D^b_qc(Y)` (Lemma 4.3)
-  have h₁ := hE.2 _ (lemma_4_3 h08FA h08FAb s hsqc hsqs hXqc hA)
-  -- tor-independent base change: `Lf^* Rs_* A ≅ R(s')_* L(f')^* A`
-  have hbc := h08IR sq.flip hsqc hsqs hTor A hA.2
-  have h₂ : Dbqc Y (tensorObj E ((push s').obj ((pull f').obj A))) :=
-    dbqc_of_iso (((tensor Y).obj E).mapIso (@asIso _ _ _ _ _ hbc)) h₁
-  -- the symmetry of `⊗^L` and the projection formula
-  have h₃ : Dbqc Y (tensorObj ((push s').obj ((pull f').obj A)) E) :=
-    dbqc_of_iso (((tensorBraiding Y).app E).app _) h₂
-  have hpf := hIN s' hs'qc hs'qs _ hG E hE.1
-  have h₄ : Dbqc Y ((push s').obj (tensorObj ((pull f').obj A) ((pull s').obj E))) :=
-    dbqc_of_iso (@asIso _ _ _ _ _ hpf) h₃
-  -- `R(s')_*` reflects boundedness
-  have h₅ := hrefl _ (h08F5 W _ _ hG hE') h₄
-  exact dbqc_of_iso (((tensorBraiding W).app ((pull f').obj A)).app ((pull s').obj E)) h₅
+    IsRelativelyPerfect f' ((pull s').obj E) :=
+  isRelativelyPerfect_pull_of_baseChangeIso h08F4 h08F5 h08FA h08FAb hIN f s sq hsqc hsqs hXqc
+    (fun A hA => ⟨@asIso _ _ _ _ _ (h08IR sq.flip hsqc hsqs hTor A hA)⟩) hrefl hE
 
 variable (hZ : B.Contains (⊤_ Scheme.{u})) (h073B : LP26.Tag073BInput B S hS)
   (h073B2 : LP26.Tag073BTwoInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
@@ -182,7 +164,7 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) (h073B : LP26.Tag073BInput B S hS)
   (h073B2 : LP26.Tag073BTwoInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : Lemma44Statement B S hS hZ)
-  (htor : TorIndependentOfIsFlatLeftInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
+  (htor : Mates.TorIndependentOfFlatInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
   (hN : ProperNoetherianInput B S hS)
   {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 

@@ -413,6 +413,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.pullQcBraided_unconditional
 #check @RelativeFM.SpacesVerified.prop_5_12_perfect_unconditional
 #check @RelativeFM.SpacesVerified.prop_5_12_perfect_nonVacuity_unconditional
+#check @RelativeFM.SpacesVerified.proposition_5_12_unconditional
+#check @RelativeFM.SpacesVerified.proposition_5_16_unconditional
+#check @RelativeFM.SpacesVerified.proposition516Statement_holds_unconditional
+#check @RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional
 #check @RelativeFM.SpacesVerified.Duality.pullQcIdIso
 #check @RelativeFM.SpacesVerified.Duality.selfFibreFstIso
 #check @RelativeFM.SpacesVerified.Duality.selfFibreSndIso
@@ -821,6 +825,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.pullQcBraided_unconditional
 #print axioms RelativeFM.SpacesVerified.prop_5_12_perfect_unconditional
 #print axioms RelativeFM.SpacesVerified.prop_5_12_perfect_nonVacuity_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_5_12_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_5_16_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition516Statement_holds_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_5_16_zero_unconditional
 #print axioms RelativeFM.SpacesVerified.Duality.pullQcIdIso
 #print axioms RelativeFM.SpacesVerified.Duality.selfFibreFstIso
 #print axioms RelativeFM.SpacesVerified.Duality.selfFibreSndIso

@@ -228,7 +228,7 @@ theorem dbCoh_push_of_isProper {E : D B S hS Y} (hE : DbCoh Y E) :
     exact hps Y.2 X.2 f.hom hf.2.1.1 hf _
   have hD := (dbCoh_iff_of_isNoetherian h08IK hZ hX _).2 hR
   have e := ((smallEtaleDerivedModulePushforwardIso B S hS f).app E).symm
-  exact ⟨RelPerfect.dbqc_of_iso e hD.1, Properness.isPseudoCoherent_of_iso e hD.2⟩
+  exact ⟨Perfectness.dbqc_of_iso e hD.1, Properness.isPseudoCoherent_of_iso e hD.2⟩
 
 /-- **`D^b_{coh,Z}(X)`** (GL26 §2.2): the objects of `D^b_coh(X)` supported on `Z ⊆ |X|`. -/
 def DbCohSupported (X : AlgebraicSpaces B S hS) (Z : Set (Pts X)) :

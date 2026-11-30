@@ -2,6 +2,7 @@
 import Spaces.BaseChangeAdjoints.UpperTimes
 import Spaces.InternalHom.Pullback
 import Spaces.BoxGeneration.Lemma54
+import Spaces.QuasiPerfectRest.StructureQc
 
 /-!
 # GL26 Lemma 9.2 (`lem:base_change_relative_dualizing_complex`): base change for relative duals
@@ -58,7 +59,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeomet
 namespace RelativeFM.Spaces.BaseChangeAdjoints
 
 open RelativeFM.Spaces.Mates RelativeFM.Spaces.BaseChange RelativeFM.Spaces.Kernels
-  RelativeFM.Spaces.BoxGeneration
+  RelativeFM.Spaces.BoxGeneration RelativeFM.Spaces.QuasiPerfectRest
 
 universe u
 
@@ -70,15 +71,11 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})}
 
-/-- The structure sheaf `𝒪_X`, as an object of `D_qc(X)`. -/
-def structureQc (X : AlgebraicSpaces B S hS) : (Dqc X).FullSubcategory :=
-  ⟨structureObj X, Dqc_structureObj X⟩
-
 variable (h08F4 : Tag08F4Input B S hS)
 
 /-- `Lg^*𝒪_X ≅ 𝒪_{X'}` in `D_qc(X')` (AxiomMath's `derivedPullbackUnitIsoGeneral`). -/
 def pullStructureQcIso {X' X : AlgebraicSpaces B S hS} (g : X' ⟶ X) :
-    (pullQc h08F4 g).obj (structureQc X) ≅ structureQc X' :=
+    (pullQc h08F4 g).obj (structureQcObj X) ≅ structureQcObj X' :=
   ObjectProperty.isoMk _ (pullUnitIso g)
 
 variable (h08FA : Tag08FAInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)
@@ -92,9 +89,9 @@ variable {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'
 /-- `L(g')^* f^×𝒪_S ⟶ (f')^×𝒪_{S'}`: the base change morphism `β_{f,g}(𝒪_S)` of Lemma 9.1
 (`upperTimesBeta`) followed by `(f')^×(Lg^*𝒪_S ≅ 𝒪_{S'})`. -/
 def betaStructure :
-    (pullQc h08F4 g'.hom).obj ((upperTimes h08FA h0E55 f).obj (structureQc X.obj)) ⟶
-      (upperTimes h08FA h0E55 f').obj (structureQc X'.obj) :=
-  (upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQc X.obj) ≫
+    (pullQc h08F4 g'.hom).obj ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj)) ⟶
+      (upperTimes h08FA h0E55 f').obj (structureQcObj X'.obj) :=
+  (upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQcObj X.obj) ≫
     (upperTimes h08FA h0E55 f').map (pullStructureQcIso h08F4 g.hom).hom
 
 /-- **The morphism `θ_E` of Lemma 9.2** (`lem:base_change_relative_dualizing_complex`,
@@ -103,16 +100,16 @@ pullback–Hom morphism of GL26 Lemma 2.16 (`qcHomPullbackMap`, Stacks 08JF) fol
 `𝐑𝓗om(L(g')^*E, -)` of `betaStructure`.  (`f^× ≅ f^!` for proper `f`, Lemma 2.22.) -/
 def relativeDualBaseChange (E : (Dqc Y.obj).FullSubcategory) :
     (pullQc h08F4 g'.hom).obj
-        ((qcHom adjY E).obj ((upperTimes h08FA h0E55 f).obj (structureQc X.obj))) ⟶
+        ((qcHom adjY E).obj ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj))) ⟶
       (qcHom adjY' ((pullQc h08F4 g'.hom).obj E)).obj
-        ((upperTimes h08FA h0E55 f').obj (structureQc X'.obj)) :=
+        ((upperTimes h08FA h0E55 f').obj (structureQcObj X'.obj)) :=
   qcHomPullbackMap h08F4 g'.hom adjY adjY' E
-      ((upperTimes h08FA h0E55 f).obj (structureQc X.obj)) ≫
+      ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj)) ≫
     (qcHom adjY' ((pullQc h08F4 g'.hom).obj E)).map (betaStructure h08F4 h08FA h0E55 sq hθ)
 
 /-- If `β_{f,g}(𝒪_S)` is invertible (Lemma 9.1), so is `betaStructure`. -/
 theorem isIso_betaStructure
-    (hβ : IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQc X.obj))) :
+    (hβ : IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQcObj X.obj))) :
     IsIso (betaStructure h08F4 h08FA h0E55 sq hθ) :=
   @IsIso.comp_isIso _ _ _ _ _ _ _ hβ
     (Iso.isIso_hom ((upperTimes h08FA h0E55 f').mapIso (pullStructureQcIso h08F4 g.hom)))
@@ -122,10 +119,10 @@ theorem isIso_betaStructure
 `L(g')^* 𝐑𝓗om(E, f^×𝒪_S) ⟶ 𝐑𝓗om(L(g')^*E, L(g')^* f^×𝒪_S)` of GL26 Lemma 2.16
 (`qcHomPullbackMap`, Stacks 08JF) is. -/
 theorem isIso_relativeDualBaseChange_iff (E : (Dqc Y.obj).FullSubcategory)
-    (hβ : IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQc X.obj))) :
+    (hβ : IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQcObj X.obj))) :
     IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' E) ↔
       IsIso (qcHomPullbackMap h08F4 g'.hom adjY adjY' E
-        ((upperTimes h08FA h0E55 f).obj (structureQc X.obj))) := by
+        ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj))) := by
   have h2 : IsIso ((qcHom adjY' ((pullQc h08F4 g'.hom).obj E)).map
       (betaStructure h08F4 h08FA h0E55 sq hθ)) :=
     haveI := isIso_betaStructure h08F4 h08FA h0E55 sq hθ hβ
@@ -146,7 +143,7 @@ pullback–Hom morphism is invertible by GL26 Lemma 2.16 (1).  GL26 assumes `E �
 `f`-perfect and `g` quasi-affine instead of `E` perfect; that case is not proved (module
 docstring). -/
 theorem lemma_9_2_perfect (E : (Dqc Y.obj).FullSubcategory) (hE : Perf Y.obj E.obj)
-    (hβ : IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQc X.obj))) :
+    (hβ : IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app (structureQcObj X.obj))) :
     IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' E) :=
   (isIso_relativeDualBaseChange_iff h08F4 h08FA h0E55 sq hθ adjY adjY' E hβ).2
     (lemma_2_16_perfect h08F4 h0A8A h08I3 g'.hom adjY adjY' E _ hE)

@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.QuasiPerfectRest.Proposition512
+import Spaces.QuasiPerfectRest.StructureQc
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.QuasiPerfectRest.BidualityPush
 
@@ -80,10 +81,6 @@ variable (h08F5 : Tag08F5Input B S hS) (h08FA : Tag08FAInput B S hS)
   (h0E55 : Tag0E55Input B S hS)
 
 /-! ### The canonical morphism `ν` -/
-
-/-- `𝒪_X` as an object of `D_qc(X)`. -/
-def structureQcObj (X : AlgebraicSpaces B S hS) : (Dqc X).FullSubcategory :=
-  ⟨Kernels.structureObj X, Kernels.Dqc_structureObj X⟩
 
 section Nu
 

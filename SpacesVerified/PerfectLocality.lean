@@ -162,9 +162,9 @@ theorem lemma_3_7_perf_converse_unconditional (hZ : B.Contains (⊤_ Scheme.{u})
     RingedSite.isPseudoCoherent_of_isPerfect_general _ h
   have hpc : IsPseudoCoherent X E := (lemma_3_7_unconditional hZ hX hY f hf hs E hE).2 hpcY
   have hbY : Dbqc Y ((pull f).obj E) :=
-    RelPerfect.dbqc_of_iso ((smallEtaleDerivedTensorProduct B S hS Y).unitIso _)
+    Perfectness.dbqc_of_iso ((smallEtaleDerivedTensorProduct B S hS Y).unitIso _)
       ((proposition_3_12_1_2_unconditional hY.1 h).2 _
-        (RelPerfect.dbqc_unitD (structureSheafQcoh B S hS) Y))
+        (Perfectness.dbqc_unitD (structureSheafQcoh B S hS) Y))
   have hb : Dbqc X E := RelPerfect.dbqc_of_dbqc_pull (flatPullbackExact B S hS)
     (flatPullbackSupport B S hS) (supportEmpty B S hS) f hf hs hE hbY
   have hfibY : Perfectness.FibreBounded Y ((pull f).obj E) :=
@@ -175,7 +175,7 @@ theorem lemma_3_7_perf_converse_unconditional (hZ : B.Contains (⊤_ Scheme.{u})
   let q' : Representative X := q.map B S hS Y.1 f.hom
   have hq' : q'.hom = Representative.hom q ≫ f := FieldValuedPoint.toSpace_map X f q
   have hD : Dbqc q'.space ((pull q'.hom).obj E) :=
-    RelPerfect.dbqc_of_iso (eqToIso (congrArg (fun g => (pull g).obj E) hq') ≪≫
+    Perfectness.dbqc_of_iso (eqToIso (congrArg (fun g => (pull g).obj E) hq') ≪≫
       ((BaseChange.pullComp B S hS (Representative.hom q) f).app E)).symm (hfibY q)
   exact ((lemma_3_8_unconditional p.point E hpc).1
     ⟨q', hQ, hD, pseudoCoherentPullback B S hS q'.hom E hpc⟩ p rfl).1
