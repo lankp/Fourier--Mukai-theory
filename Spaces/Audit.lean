@@ -44,6 +44,7 @@ import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
+import Spaces.Points.ClosedPoints
 import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
@@ -1321,7 +1322,17 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.phiTQcIso
 #print axioms RelativeFM.Spaces.DescentAscent.swapPhiQcIso
 #print axioms RelativeFM.Spaces.DescentAscent.swapPhiTQcIso
-#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_unit_iff_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_iff_of_mates
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_unit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_unit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_map_counit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_counit_ofNatIso_iff
+#print axioms RelativeFM.Spaces.DescentAscent.descentKernel
+#print axioms RelativeFM.Spaces.DescentAscent.descentAdj
+#print axioms RelativeFM.Spaces.DescentAscent.descentAdj'
+#print axioms RelativeFM.Spaces.DescentAscent.fibreTransformDqcIso
+#print axioms RelativeFM.Spaces.DescentAscent.eq_ff_descent
 #print axioms RelativeFM.Spaces.DescentAscent.Proposition1011OneStatement
 #print axioms RelativeFM.Spaces.DescentAscent.descent_dqc
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_core
@@ -1329,6 +1340,12 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
+
+-- Closed points and field-valued points (`Spaces/Points/ClosedPoints.lean`)
+#print axioms RelativeFM.Spaces.Points.exists_isClosedPt_of_isClosed
+#print axioms RelativeFM.Spaces.Points.ClosedPointFiniteTypeStatement
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_of_isAffineHom
+#print axioms RelativeFM.Spaces.Points.Representative.isQuasiAffineHom_hom
 
 -- Stacks 07UB for `D^+_coh`, `D^b_coh` (piece P1 of GL26 Lemma 5.15; `Spaces/Coherence/`)
 #print axioms RelativeFM.Spaces.Coherence.CoherentPullbackInput
