@@ -145,9 +145,10 @@ to you.
 
 14. **Deviations** (maintainer, 1 December 2026): each deviation is a paragraph of the result's
    docstring (`Deviation (statement|proof|stronger):`), named in the worker's report.  The
-   separate ledger (`results/DEVIATIONS.md` (deleted), with replacement LaTeX) was handed to the maintainer
-   and removed on 1 December 2026; do not recreate it unless asked.  When a wave session ends,
-   check that the docstrings of its results are current.
+   generated ledger `results/DEVIATIONS.md` (deleted) was replaced on 1 December 2026, at the
+   maintainer's request, by the hand-written `results/SUGGESTIONS.md` (what can be improved in
+   the manuscripts, with replacement LaTeX).  When a wave session ends, check that the docstrings
+   of its results are current and add what is new to that file.
 
 15. **Manuscript round trip** (maintainer, 1 December 2026).  When the maintainer sends a revised
    manuscript: (a) replace `manuscripts/<paper>/` in one commit; (b) diff the labels and the
@@ -156,7 +157,7 @@ to you.
    by label, renumber, and correct the numbers in docstrings (`scripts/check_docs.py`);
    (d) for each changed statement, give a direct task: adapt the Lean statement and proof,
    keep the old declaration only if another result still uses it, re-pin (the orchestrator
-   re-records a changed pin and says so in the commit); (e) remove the deviation paragraphs
+   re-records a changed pin and says so in the commit); (e) remove the entries of `results/SUGGESTIONS.md` and the deviation paragraphs
    the new version resolves;
    (f) run `scripts/verify_all.sh` again on the result.  A revised section is treated the
    same way: its new machinery is formalized first, then the results that depend on it are

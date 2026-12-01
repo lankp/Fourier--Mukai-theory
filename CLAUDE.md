@@ -26,8 +26,7 @@ is recorded as such.
 
 **Stage** (1 December 2026): every numbered result of GL26 is proved, and the whole tree passed
 the end-to-end verification (`results/VERIFICATION_RUN.md`).  What follows, in order: the
-maintainer revises the manuscripts (the list of deviations was handed over on 1 December 2026
-and is no longer kept as a file); the formalization is adapted to
+maintainer revises the manuscripts from `results/SUGGESTIONS.md`; the formalization is adapted to
 the new versions; then reading and publication (`results/SWARM.md`, "State on 1 December 2026").
 
 ## Working principles (maintainer, 30 November 2026)
@@ -155,11 +154,11 @@ Report the outcome of each step; say which were skipped.
   `python3 scripts/check_docs.py` must report no problem.
 * **Deviations.**  Every place where a Lean statement or proof differs from the papers is
   recorded in the docstring of the result, as `Deviation (statement):`, `Deviation (proof):` or
-  `Deviation (stronger):`; a worker names the deviations of its results in its report.  No
-  separate ledger is kept (the maintainer received the list on 1 December 2026 and had the file
-  removed): `grep -rn "Deviation (" --include=*.lean .` lists them.  When a wave session ends, the
-  orchestrator checks that the docstrings are current, and after a new manuscript removes the
-  paragraphs it resolves.
+  `Deviation (stronger):`; a worker names the deviations of its results in its report.
+  `results/SUGGESTIONS.md` (written by hand, not generated) states them as suggestions for the
+  manuscripts, with replacement LaTeX.  When a wave session ends, the orchestrator checks that the
+  docstrings are current and adds what is new to that file; after a new manuscript it removes the
+  entries and docstring paragraphs the manuscript resolves.
 * **Usage** (maintainer, 30 November 2026: no limit in the five-hour window for now).
   At most six sessions work at once, the persistent verifier included; Opus by default, Fable
   for the hardest proofs or when the maintainer says so.  No extra usage: a session stopped by

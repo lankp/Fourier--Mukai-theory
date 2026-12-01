@@ -50,7 +50,8 @@ of the result says how (a paragraph starting `Deviation (statement):`, `Deviatio
 "Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
 a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
 to be needed) is stated in the docstring of that result, in a paragraph starting `Deviation (statement):`,
-`Deviation (proof):` or `Deviation (stronger):`.
+`Deviation (proof):` or `Deviation (stronger):`, and collected, as suggestions for the papers
+with replacement LaTeX, in [`results/SUGGESTIONS.md`](results/SUGGESTIONS.md).
 
 ## Also formalized along the way
 
