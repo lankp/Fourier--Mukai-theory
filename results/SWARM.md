@@ -161,12 +161,11 @@ the tasks of wave 14 listed above are merged, and later tasks of 30 Nov – 1 De
 the assembly of Theorem 1.7, the deviations ledger) are recorded in the commit history and in
 `results/swarm/wave14/`.
 
-Open (`results/TODO.md`): Theorem 1.7, the unconditional as-stated forms of Propositions 9.3
-and 9.6, and the paper's Question 1.1.  Two sessions work on them:
+Open (`results/TODO.md`): Theorem 1.7 and the paper's Question 1.1.  Two sessions work on them:
 
 | session | task |
 |---|---|
-| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | unconditional Props 9.3, 9.6 (as stated) and 6.8; `AffineEtaleVanishingInput`, `FieldPointCoherentFreeStatement`; the fibre statements S1, S2, S5′, S4 of `Spaces/Elliptic/`; `theorem_1_7_unconditional` with a non-vacuity instance |
+| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | merged 1 Dec: unconditional Props 9.3, 9.6 (as stated) and 6.8, `AffineEtaleVanishingInput`, `FieldPointCoherentFreeStatement`, S1; now the fibre statements S2, S5′, S4 of `Spaces/Elliptic/`; `theorem_1_7_unconditional` with a non-vacuity instance |
 | `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, full build) | `upperTimesBeta` = the base change map of Tag 0E5D, which discharges the premises of `lemma_9_1_of` (time-boxed) |
 
 Idle and available: `session_0111iGd9YcbdrvRtNqWY7qrE`, `session_0111iGd5nb7MnPH6FhAQCYb3`,
