@@ -5370,6 +5370,12 @@ RelativeFM.SpacesVerified.ellipticFibreStatement : ∀ (B : AlgebraicGeometry.Bi
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.EllipticFibreStatement B S hS
 RelativeFM.SpacesVerified.theorem_1_7_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
   (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement B S hS
+RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X),
+  RelativeFM.Spaces.Elliptic.IsEllipticFibration hZ f →
+    RelativeFM.Spaces.Statements.IsEquivalenceOn (RelativeFM.Spaces.DbCoh Y) (RelativeFM.Spaces.DbCoh Y)
+      (RelativeFM.Spaces.transformOver f f (RelativeFM.Spaces.Elliptic.idealSheaf f))
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6450,3 +6456,6 @@ RelativeFM.SpacesVerified.theorem_1_7_unconditional : ∀ (B : AlgebraicGeometry
 'RelativeFM.SpacesVerified.structureExtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.ellipticFibreStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.theorem_1_7_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

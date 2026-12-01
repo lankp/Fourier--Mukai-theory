@@ -608,6 +608,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.structureExtOne
 #check @RelativeFM.SpacesVerified.ellipticFibreStatement
 #check @RelativeFM.SpacesVerified.theorem_1_7_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1202,3 +1203,4 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.structureExtOne
 #print axioms RelativeFM.SpacesVerified.ellipticFibreStatement
 #print axioms RelativeFM.SpacesVerified.theorem_1_7_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional

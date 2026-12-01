@@ -7,6 +7,7 @@ import SpacesVerified.FromLemma92
 import SpacesVerified.EllipticFibrationNonVacuity
 import Spaces.Elliptic.Theorem17
 import Spaces.Elliptic.EllipticFibre
+import Spaces.Elliptic.IdealSheafResults
 
 /-!
 # GL26 Theorem 1.7, unconditional
@@ -67,5 +68,15 @@ theorem theorem_1_7_unconditional : Spaces.Statements.theorem_1_7SpacesStatement
     (hIR := tag08IR B S hS) (hU := pullUnitComp B S hS) (hsymm := torIndependentSymm B S hS)
     (hid := isFlatId B S hS) (hTF := torIndependentOfFlat B S hS)
     (theorem_10_13_unconditional B S hS) (ellipticFibreStatement B S hS)
+
+/-- **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`), unconditional, for the ideal sheaf
+of the diagonal itself: for an elliptic `X`-fibration `f : Y ⟶ X`, `Φ_{𝓘_{Δ_f}}` with
+`𝓘_{Δ_f} = Elliptic.idealSheaf f` induces an autoequivalence of `D^b_coh(Y)`
+(`Elliptic.theorem_1_7_idealSheaf` applied to `theorem_1_7_unconditional`). -/
+theorem theorem_1_7_idealSheaf_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : Spaces.Elliptic.IsEllipticFibration hZ f) :
+    Spaces.Statements.IsEquivalenceOn (Spaces.DbCoh Y) (Spaces.DbCoh Y)
+      (Spaces.transformOver f f (Spaces.Elliptic.idealSheaf f)) :=
+  Spaces.Elliptic.theorem_1_7_idealSheaf (theorem_1_7_unconditional B S hS) hZ f hf
 
 end RelativeFM.SpacesVerified
