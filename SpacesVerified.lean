@@ -58,6 +58,8 @@ import SpacesVerified.PerfectFibres
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Perfectness
 import SpacesVerified.PointHom
+import SpacesVerified.PerfectLocus.Affine
+import SpacesVerified.PerfectLocus.Ring
 import SpacesVerified.PointsSupport
 import SpacesVerified.Properness
 import SpacesVerified.PullbackHom
