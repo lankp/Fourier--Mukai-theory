@@ -13,7 +13,7 @@ Status keys: **done** (pushed, verified), **open**.  Estimates are Lean lines.
 |---|---|---|---|
 | T1 | Lemma 2.21 (`lem:neeman186`), case (1): `f` of finite Tor dimension ⇒ `ρ(f,g)` invertible on all of `D_qc(X)` | Prop. 9.12 (i) | open |
 | T2 | Lemma 2.23 (`lem:neeman188`), first part, case (1): `u, v` flat, `f` of finite Tor dimension ⇒ `θ : Lu^*g^! ⟶ f^!Lv^*` invertible on all of `D_qc(Z)` | Prop. 11.13 (i) | open |
-| T3 | Lemma 2.23, second part, case (1): `g` proper, `v` flat, `f` of finite Tor dimension ⇒ `Lu^*g^× ⟶ f^×Lv^*` invertible on all of `D_qc(Z)` | Lemma 5.20 (i) | done for `v` a quasi-compact open immersion (`Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`) and for `v` étale quasi-affine with `g` perfect (`Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`); open for `v` flat |
+| T3 | Lemma 2.23, second part, case (1): `g` proper, `v` flat, `f` of finite Tor dimension ⇒ `Lu^*g^× ⟶ f^×Lv^*` invertible on all of `D_qc(Z)` | Lemma 5.20 (i) | **done** (`Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect`, `SpacesVerified/Duality/FlatPerfectBaseChange.lean`; `f` perfect) |
 | T4 | Lemma 2.24 (`lem:neeman189`), last sentence: `f` of finite Tor dimension ⇒ `σ(f,E,G)` invertible for all `E, G ∈ D_qc(X)` | Prop. 13.11 | open |
 
 The `D^+_qc` cases of T1–T3 and the perfect-`E` case of T4 are done (`lemma_2_21_dplus`,
@@ -51,14 +51,14 @@ definition).  Each docstring states this rendering.  Optional piece N0 proves th
 
 ## Pieces
 
-Dependencies: N1 → N2 → N3; N4, N5 independent of N1–N3; N6 needs N2–N5; N7 needs N6.
+Dependencies: N1 → N3 (done); N4, N5 independent of N1–N3; N6 needs N3–N5; N7 needs N6.
 
 | piece | content ([N]) | statement for algebraic spaces (Noetherian, `Sp/S`) | estimate |
 |---|---|---|---|
 | N0 | Stacks 068B bridge (optional) | `f` of finite type, target locally Noetherian: `HasFiniteTorDimension f ↔ Space.IsPerfect f.hom` | 200–400 |
 | N1 | Lemma 5.14 | **done** (`SpacesVerified/PerfectLocus/`): for `Z` locally Noetherian and `C ∈ D_qc(Z)` pseudo-coherent in `D^{≥ c}`, the perfect locus (points with an étale neighbourhood on which `C` is perfect) is open, `C` is perfect on it, and every `v : Y ⟶ Z` with `Lv^*C` perfect factors through it (`exists_lift_perfectLocusι`; no flatness needed) | 300–500 |
-| N2 | Lemma 5.19 (i) | `v : Y ⟶ Z` flat, `C'' ∈ D_qc(Z)` pseudo-coherent with `Lv^*C''` perfect: `Lv^*R𝓗om(C'', E) ⟶ R𝓗om(Lv^*C'', Lv^*E)` invertible for every `E ∈ D_qc(Z)` (factor `v` through the open of N1; the open-immersion step is the argument of `annihilates_of_isPerfect_pull`) | 400–700 |
-| N3 | Lemma 5.20 (i) | T3 for `v` flat: `g` proper, `f` perfect ⇒ `Lu^*g^×E ⟶ f^×Lv^*E` iso for all `E` (route below) | 500–800 |
+| N2 | Lemma 5.19 (i) | not needed: N3 uses AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect` (`Lv^*R𝓗om(P, E) ≅ R𝓗om(Lv^*P, Lv^*E)` for `P` perfect, any `v`) on the perfect locus | — |
+| N3 | Lemma 5.20 (i) | **done**: T3 (route below; Steps A–D as planned, with `V` the quasi-compact open of `exists_isQuasiCompactSpace_lift_isPerfect`) | 500–800 |
 | N4 | Lemma 6.9 | a finite-type morphism `α : V ⟶ X` from an affine (quasi-affine) scheme to a space with quasi-affine diagonal factors as a locally closed immersion `V ⟶ P(S)` followed by `P(S) ⟶ X`, `S` coherent | 600–1 000 |
 | N5 | Lemma 6.5 | Notation 6.4 (i)–(iii) when `g` factors as a closed immersion into the projective bundle `P(𝒱)` of a vector bundle: on the open where `f` is perfect, the base change map is invertible and respects coproducts.  Uses N3 for the closed immersion and smooth base change for `P(𝒱) ⟶ Z` | 600–900 |
 | N6 | Lemma 6.2, Lemma 6.7, Prop. 6.8 | Lemma 6.2 (composition of squares; formal from N3); 6.7, 6.8: étale-local version over a cover with the resolution property (for affine étale charts of a Noetherian space the resolution property holds) | 500–800 |
@@ -97,7 +97,7 @@ N1.
 
 ## Independent first pieces
 
-* N1 and N4 have no dependency on each other or on the rest; N2 needs N1; N3 needs N2.
+* N1 and N4 have no dependency on each other or on the rest; N3 needed N1 only.
 * T1 needs Theorem 6.10 only with `v` an open immersion, but its proof uses N3 for flat `v`
   internally (the covers `V ⟶ X` of [N, Theorem 6.10]), so N3 is not avoidable.
 
