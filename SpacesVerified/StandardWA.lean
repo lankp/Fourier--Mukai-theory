@@ -27,8 +27,7 @@ they hold with axioms `propext`, `Classical.choice`, `Quot.sound` only:
 `D_QCoh(𝒪_X)` and `D_T(𝒪_X)` are triangulated (Stacks 06UQ and `SupportTriangulatedInput`, both
 proved) are supplied by the local instances `isTriangulated_qcohDerived'`,
 `isTriangulated_support'`.  The statements are otherwise those of the `Spaces` theorems cited in
-each docstring, with the differences from the paper recorded there (for Corollary 1.2: LP26's
-hypothesis of quasi-finite separated diagonal is not needed, so the statement is stronger).
+each docstring, with the differences from the paper recorded there.
 -/
 
 noncomputable section
@@ -89,8 +88,7 @@ theorem proposition_5_8_standard_unconditional {X : AlgebraicSpaces B S hS}
 unconditional: a quasi-compact quasi-separated algebraic space `X` satisfies **standard W.A.**
 (Definition 5.3): for every closed `S ⊆ |X|` with quasi-compact complement there are weak
 approximation data on `D_{qc,S}(X)` whose `t`-structure is the standard one
-(`Spaces.LP26.corollary_1_2_standard` with its inputs proved).  As there, LP26's hypothesis of
-quasi-finite separated diagonal is not needed. -/
+(`Spaces.LP26.corollary_1_2_standard` with its inputs proved). -/
 theorem corollary_1_2_standard_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :

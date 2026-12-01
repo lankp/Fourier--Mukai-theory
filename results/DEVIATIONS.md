@@ -2120,23 +2120,6 @@ Replacement statement:
 
 ## LP26
 
-### Cor 1.2 (`cor:weak_approx_spaces`)
-
-* **stronger** — `X` is not assumed to have quasi-finite separated diagonal (LP26 assumes it): the induction starts at the empty open subspace rather than at the schematic locus, so only affine spaces enter and no hypothesis on the diagonal is used.  (`Spaces/LP26/Corollary12.lean`)
-
-Replacement statement:
-
-```latex
-\begin{corollary}
-    \label{cor:weak_approx_spaces}
-    Let $X$ be a quasi-compact quasi-separated algebraic space.
-    Suppose $S\subseteq |X|$ is a closed subset with quasi-compact complement.
-    Then $D_{\operatorname{qc},S}(X)$ is weakly approximable. 
-    In particular, $D_{\operatorname{qc}}(X)$ is weakly approximable.
-    If $X$ is Noetherian, then $D_{\operatorname{qc},S}(X)$ is coherent.
-\end{corollary}
-```
-
 ### Lem 5.6 (`lem:perf_vanishing`)
 
 * **stronger** — The generation hypothesis on `G'` is not used: the vanishing holds for every compact object of `D_{qc,T}(X)` (`lemma_5_6_of_isCompactObject`).  (`Spaces/LP26/HomVanishing.lean`)

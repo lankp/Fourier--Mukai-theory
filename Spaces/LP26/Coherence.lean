@@ -63,11 +63,9 @@ is bounded above) and in `𝒯^-_c` (the restriction), so in `𝒯^b_c`; and
   not depend on it within the class, `minusC_eq_of_tStructureEquivalent`).  "Weakly approximable"
   is `SumUniverse.SatisfiesPaperWA.{w}`.  For `D_{qc,T}(X)` the coproduct universe is `w = u`
   (direct sums over `Type u`, AxiomMath's `D(𝒪_X)`), as in `Spaces/LP26/Proposition58.lean`.
-* **Hypotheses.**  LP26 states Corollary 1.2 for `X` quasi-compact quasi-separated with
-  quasi-finite separated diagonal; the coherence clause adds "Noetherian".  Here `X` is Noetherian
-  (AxiomMath's `IsNoetherian`, Stacks 03EA, which includes quasi-compact and quasi-separated) and
-  the diagonal hypothesis is not assumed (as `corollary_1_2_standard`); the statement is therefore
-  stronger than the paper's.
+* **Hypotheses.**  LP26 states Corollary 1.2 for `X` quasi-compact quasi-separated; the coherence
+  clause adds "Noetherian".  Here `X` is Noetherian (AxiomMath's `IsNoetherian`, Stacks 03EA,
+  which includes quasi-compact and quasi-separated).
 * As in Lemma 5.9, the instance arguments making `D_qc(X)` and `D_{qc,T}(X)` triangulated are
   instance arguments (`Spaces/Supported/CompactGeneration.lean`).
 
@@ -439,8 +437,7 @@ variable [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
 Noetherian algebraic space and `T ⊆ |X|` is closed with quasi-compact complement, then
 `D_{qc,T}(X)` is **coherent** (`IsCoherent.{u}`, LP26 §2 and CHNS, Definition 10.1.1).
 
-LP26 assumes moreover that `X` has quasi-finite separated diagonal; it is not needed
-(`corollary_1_2_standard`), so the statement is stronger than the paper's.  Noetherian
+Noetherian
 (AxiomMath's `IsNoetherian`, Stacks 03EA) includes quasi-compact and quasi-separated.  Proof
 (LP26's): standard W.A. (`corollary_1_2_standard`), Lemma 5.9 (`lemma_5_9_minus_noetherian`),
 the restriction of the standard `t`-structure to `𝒯^-_c` (`standardMinusC_trunc`) and the
