@@ -96,10 +96,54 @@ variable (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS) (h0E55 : Ta
 
 include h08F4 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
   h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
+/-- **The relative dual of a relatively perfect pseudo-coherent object is in `D^b_coh`** (GL26,
+proofs of Propositions 9.3 and 9.6: "follows from Lemmas 5.15 and 5.3"): for `p : W ⟶ X` proper
+between Noetherian algebraic spaces and `E ∈ D_qc(W)` pseudo-coherent and `p`-perfect,
+`𝐑𝓗om(E, p^×𝒪_X) ∈ D^b_coh(W)` (`𝐑𝓗om` for any coherator `adjW`, Lemma 2.11).
+
+Proof (module docstring): `p^×𝒪 ≅ p^!𝒪` (Lemma 2.22) lies in `D^+_coh` (Lemma 5.15, `h515`);
+`E` is `p`-quasi-perfect (Proposition 6.2); Lemma 5.3 (2) and (3) (`h53`). -/
+theorem dbCoh_qcHom_upperTimes_structure
+    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
+    (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
+      Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)
+    {hZ : B.Contains (⊤_ Scheme.{u})} {W X : AlgebraicSpaces B S hS} (p : W ⟶ X)
+    (hX : IsNoetherianSpace hZ X) (hW : IsNoetherianSpace hZ W) (hpp : IsProperHom p)
+    (hp : IsQcqsHom hZ p) {Q : D B S hS W ⥤ (Dqc W).FullSubcategory} (adjW : (Dqc W).ι ⊣ Q)
+    (E : (Dqc W).FullSubcategory) (hEpc : IsPseudoCoherent W E.obj)
+    (hErp : IsRelativelyPerfect p E.obj) :
+    DbCoh W ((qcHom adjW E).obj ((upperTimes h08FA h0E55 p hp).obj
+      (QuasiPerfectRest.structureQcObj X))).obj := by
+  have hpN := isNoethSepFpHom_of_isProperHom hZ hW hX hpp
+  let c := Compactification.ofIsProper p hpp
+  -- `p^×𝒪 ≅ p^!𝒪` (Lemma 2.22) lies in `D^+_coh` (Lemma 5.15)
+  obtain ⟨e⟩ := lemma_2_22 h08FA h08F4 h0E55 hqcs h04NX h073B hcounit hres hsuppT hEDS h08GGu
+    hdisj h0AFJ hpN hpp c
+  let O := QuasiPerfectRest.structureQcObj X
+  let ω := (upperTimes h08FA h0E55 p hp).obj O
+  have hω : Coherence.DplusCoh _ ω.obj :=
+    Reflexive.dplusCoh_of_iso hcoi ((Dqc _).ι.mapIso (e.app O)).symm
+      (h515 hZ hpN c O (Reflexive.structureQcObj_mem_dplusCoh hcoi hcoz hZ hX))
+  -- `E` is `p`-quasi-perfect (Proposition 6.2, Stacks 08IK)
+  have hqp : IsQuasiPerfect p E.obj :=
+    (h62 hZ _ hX hW hpp E.obj (dminusCoh_of_isPseudoCoherent h08IKp hZ hW E.property hEpc)).1.1 hErp
+  -- `R𝓗om(E, p^×𝒪) ∈ D^b_coh` (Lemma 5.3 (2), (3))
+  have hDb : Dbqc _ (sheafHomObj E.obj ω.obj) :=
+    QuasiPerfect.lemma_5_3_bounded h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
+      h0GFI hO p hp hX.1 hqp hEpc
+  have hDpc : IsPseudoCoherent _ (sheafHomObj E.obj ω.obj) := h53 hZ p hp hX.1 hqp hEpc hW hω.2
+  -- Lemma 2.11: `i𝐑𝓗om(E, p^×𝒪) ≅ R𝓗om(E, p^×𝒪)`
+  let ε := @asIso _ _ _ _ (adjW.counit.app (sheafHomObj E.obj ω.obj))
+    (isIso_counit_app_of_mem adjW hDb.2)
+  exact ⟨Perfectness.dbqc_of_iso ε.symm hDb, isPseudoCoherent_of_iso ε.symm hDpc⟩
+
+include h08F4 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
+  h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
 /-- **Proposition 9.3** (`prop:right_adjoint_pullback`), **"in particular" clause at `t = 1`**
-(`Proposition93KernelStatement`), from **Lemma 5.15** (`h515`, open) and Lemma 5.3, claim (3)
-(`h53`, proved in `SpacesVerified`): for `K ∈ D_qc(Y₁ ×_S Y₂)` pseudo-coherent and relatively
-perfect over `Y₂`, `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and pseudo-coherent. -/
+(`Proposition93KernelStatement`), from **Lemma 5.15** (`h515`) and Lemma 5.3, claim (3) (`h53`),
+both proved in `SpacesVerified`: for `K ∈ D_qc(Y₁ ×_S Y₂)` pseudo-coherent and relatively perfect
+over `Y₂`, `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and pseudo-coherent
+(`dbCoh_qcHom_upperTimes_structure` for `f'₁`). -/
 theorem proposition93KernelStatement_of
     (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
@@ -108,30 +152,9 @@ theorem proposition93KernelStatement_of
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ _ hf₂ _ K hKpc hKrp hp Q adjZ
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
-  have hpN := isNoethSepFpHom_of_isProperHom hZ hW hY₂ (isProperHom_snd hf₁)
-  let c := Compactification.ofIsProper (pullback.snd f₁ f₂) (isProperHom_snd hf₁)
-  -- `p^×𝒪 ≅ p^!𝒪` (Lemma 2.22) lies in `D^+_coh` (Lemma 5.15)
-  obtain ⟨e⟩ := lemma_2_22 h08FA h08F4 h0E55 hqcs h04NX h073B hcounit hres hsuppT hEDS h08GGu
-    hdisj h0AFJ hpN (isProperHom_snd hf₁) c
-  let O := QuasiPerfectRest.structureQcObj Y₂
-  let ω := (upperTimes h08FA h0E55 (pullback.snd f₁ f₂) hp).obj O
-  have hω : Coherence.DplusCoh _ ω.obj :=
-    Reflexive.dplusCoh_of_iso hcoi ((Dqc _).ι.mapIso (e.app O)).symm
-      (h515 hZ hpN c O (Reflexive.structureQcObj_mem_dplusCoh hcoi hcoz hZ hY₂))
-  -- `K` is `p`-quasi-perfect (Proposition 6.2, Stacks 08IK)
-  have hqp : IsQuasiPerfect (pullback.snd f₁ f₂) K.obj :=
-    (h62 hZ _ hY₂ hW (isProperHom_snd hf₁) K.obj
-      (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K.property hKpc)).1.1 hKrp
-  -- `R𝓗om(K, p^×𝒪) ∈ D^b_coh` (Lemma 5.3 (2), (3))
-  have hDb : Dbqc _ (sheafHomObj K.obj ω.obj) :=
-    QuasiPerfect.lemma_5_3_bounded h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
-      h0GFI hO (pullback.snd f₁ f₂) hp hY₂.1 hqp hKpc
-  have hDpc : IsPseudoCoherent _ (sheafHomObj K.obj ω.obj) :=
-    h53 hZ (pullback.snd f₁ f₂) hp hY₂.1 hqp hKpc hW hω.2
-  -- Lemma 2.11: `i𝐑𝓗om(K, p^×𝒪) ≅ R𝓗om(K, p^×𝒪)`
-  let ε := @asIso _ _ _ _ (adjZ.counit.app (sheafHomObj K.obj ω.obj))
-    (isIso_counit_app_of_mem adjZ hDb.2)
-  exact ⟨Perfectness.dbqc_of_iso ε.symm hDb, isPseudoCoherent_of_iso ε.symm hDpc⟩
+  exact dbCoh_qcHom_upperTimes_structure h08FA h08F4 h0E55 hqcs hN h08IKp h62 hcoi hcoz hO h08F5
+    h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu
+    hdisj h0AFJ h515 h53 (pullback.snd f₁ f₂) hY₂ hW (isProperHom_snd hf₁) hp adjZ K hKpc hKrp
 
 section Corollary94
 

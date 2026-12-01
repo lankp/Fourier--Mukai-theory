@@ -13,14 +13,22 @@ docstring that starts with
     Deviation (stronger): ...      the Lean statement is more general than the paper's
 
 and runs to the next blank line, list item or `Deviation (`.  It belongs to the first result
-named in that docstring in the form `**Lemma 7.4** (`lem:morph_adj`)`; papers, numbers and
-the order of entries come from results/COVERAGE.md.
+named in that docstring in the form `**Lemma 7.4** (`lem:morph_adj`)`, or, for a result without
+a TeX label, `**Lemma 12.7**` (keyed by its number, `Lem 12.7`, as in the first column of
+COVERAGE.md); papers, numbers and the order of entries come from results/COVERAGE.md.
 
 Replacement LaTeX for the manuscript, where one is offered, is a file of results/deviations/
-named after the TeX label with `:` written `__`: `<label>.statement.tex` (the statement, as it
+named after the TeX label with `:` written `__` (for a result without label, its number with
+` ` written `_`, e.g. `Lem_12.7`): `<label>.statement.tex` (the statement, as it
 would read in the paper) and `<label>.proof.tex` (the proof).  It is copied into the entry.
 
-Do not edit DEVIATIONS.md by hand: edit the docstring or the .tex file and regenerate.
+A comment for the author about the manuscript itself (a wording to settle, a reading that was
+chosen), which is not a deviation of the Lean development, is a file `<label>.note.md` of
+results/deviations/; it is copied into the entry of that result as "Note for the author", and
+the result is listed even if it has no deviation.
+
+Do not edit DEVIATIONS.md by hand: edit the docstring, the .tex or the .note.md file and
+regenerate.
 """
 import os, re, sys
 
@@ -33,6 +41,13 @@ RESULT = re.compile(r'\*\*[A-Z][^*]*\*\*\s*\(`([^`]+)`')
 ITEM = re.compile(r'Deviation \((statement|proof|stronger)\):\s*(.*?)(?=\n\s*\n|\n\s*[*-] |Deviation \(|\Z)',
                   re.S)
 ROW = re.compile(r'^\| ([^|]+?) \| `([^`]+)` \|')
+# a row of COVERAGE.md for a result without TeX label: `| Lem 12.7 | | ...`
+ROW_NOLABEL = re.compile(r'^\| ((?:Lem|Thm|Prop|Cor|Def|Rmk|Setup) [0-9A-Z.]+) \| +\|')
+# a result named without TeX label: `**Lemma 12.7**`
+RESULT_NOLABEL = re.compile(
+    r'\*\*(Lemma|Theorem|Proposition|Corollary|Definition|Remark|Setup) ([0-9A-Z]+(?:\.[0-9]+)+)\*\*')
+ABBREV = {'Lemma': 'Lem', 'Theorem': 'Thm', 'Proposition': 'Prop', 'Corollary': 'Cor',
+          'Definition': 'Def', 'Remark': 'Rmk', 'Setup': 'Setup'}
 
 
 def coverage():
@@ -45,7 +60,15 @@ def coverage():
         m = ROW.match(line)
         if m and paper:
             out.setdefault(m.group(2), (paper, m.group(1), i))
+        m = ROW_NOLABEL.match(line)
+        if m and paper:
+            out.setdefault(m.group(1), (paper, m.group(1), i))
     return out
+
+
+def stem(label):
+    """The file stem of a label (or of the number of a result without label)."""
+    return label.replace(':', '__').replace(' ', '_')
 
 
 def collect():
@@ -62,13 +85,18 @@ def collect():
                     if not items:
                         continue
                     m = RESULT.search(doc)
-                    if not m:
-                        orphans.append(rel)
-                        continue
+                    if m:
+                        key = m.group(1)
+                    else:
+                        n = RESULT_NOLABEL.search(doc)
+                        if not n:
+                            orphans.append(rel)
+                            continue
+                        key = f'{ABBREV[n.group(1)]} {n.group(2)}'
                     for kind, text in items:
                         text = re.sub(r'\s+', ' ', text).strip()
-                        if (m.group(1), kind, text, rel) not in found:
-                            found.append((m.group(1), kind, text, rel))
+                        if (key, kind, text, rel) not in found:
+                            found.append((key, kind, text, rel))
     return found, sorted(set(orphans))
 
 
@@ -94,41 +122,57 @@ def latex(label):
     """The replacement LaTeX offered for a label: [(part, text)]."""
     out = []
     for part in ('statement', 'proof'):
-        path = os.path.join(TEX, label.replace(':', '__') + f'.{part}.tex')
+        path = os.path.join(TEX, stem(label) + f'.{part}.tex')
         if os.path.exists(path):
             out.append((part, open(path, encoding='utf8').read().rstrip('\n')))
     return out
 
 
+def notes(cov):
+    """The notes for the author: {label: text}, from results/deviations/<label>.note.md."""
+    out = {}
+    for f in sorted(os.listdir(TEX)) if os.path.isdir(TEX) else []:
+        if f.endswith('.note.md'):
+            label = next((l for l in cov if stem(l) == f[:-len('.note.md')]), None)
+            if label:
+                out[label] = open(os.path.join(TEX, f), encoding='utf8').read().strip()
+    return out
+
+
 def render():
     cov, (found, orphans) = coverage(), collect()
+    note = notes(cov)
     out = ['# Deviations from the papers', '',
            'Generated by `scripts/deviations.py` from the docstrings and `results/deviations/`; do',
            'not edit by hand.  Every place where a Lean statement or proof differs from GL26 or',
            'LP26: the result and its TeX label, how it differs, and, where offered, LaTeX to paste',
            'into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof** (the',
            'argument differs), **stronger** (the Lean statement is more general).  A result that',
-           'is not listed is formalized as stated, by the argument of the paper.', '']
+           'is not listed is formalized as stated, by the argument of the paper.  A "Note for the',
+           'author" is a comment on the manuscript itself, not a deviation.', '']
     todo = unconverted()
     if todo:
         out += [f'**Being completed**: {len(todo)} files still record differences in free-form',
                 'docstring sections that are not yet entries here.', '']
     for paper in ('GL26', 'LP26'):
-        labels = sorted({l for l, _, _, _ in found if l in cov and cov[l][0] == paper},
-                        key=lambda l: cov[l][2])
+        labels = sorted({l for l, _, _, _ in found if l in cov and cov[l][0] == paper} |
+                        {l for l in note if cov[l][0] == paper}, key=lambda l: cov[l][2])
         out += [f'## {paper}', '']
         if not labels:
             out += ['No deviation recorded.', '']
         for label in labels:
-            out += [f'### {cov[label][1]} (`{label}`)', '']
+            out += [f'### {cov[label][1]} (`{label}`)' if cov[label][1] != label
+                    else f'### {label} (no TeX label)', '']
             for l, kind, text, f in found:
                 if l == label:
                     out += [f'* **{kind}** — {text}  (`{f}`)']
+            if label in note:
+                out += ['', '**Note for the author.**  ' + note[label]]
             out.append('')
             for part, tex in latex(label):
                 out += [f'Replacement {part}:', '', '```latex', tex, '```', '']
     bad = sorted({l for l, _, _, _ in found if l not in cov})
-    listed = {l.replace(':', '__') for l, _, _, _ in found}
+    listed = {stem(l) for l, _, _, _ in found} | {stem(l) for l in note}
     stray = sorted(f for f in (os.listdir(TEX) if os.path.isdir(TEX) else [])
                    if f.endswith('.tex') and f.rsplit('.', 2)[0] not in listed)
     return '\n'.join(out), bad, orphans, stray, len(found)

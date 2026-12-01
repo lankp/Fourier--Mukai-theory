@@ -537,6 +537,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
 #check @RelativeFM.SpacesVerified.fieldDual
 #check @RelativeFM.SpacesVerified.lemma61Statement
 #check @RelativeFM.SpacesVerified.remark_2_6_unconditional
@@ -1096,6 +1097,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
 #print axioms RelativeFM.SpacesVerified.fieldDual
 #print axioms RelativeFM.SpacesVerified.lemma61Statement
 #print axioms RelativeFM.SpacesVerified.remark_2_6_unconditional

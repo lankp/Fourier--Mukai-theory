@@ -5,7 +5,8 @@ not edit by hand.  Every place where a Lean statement or proof differs from GL26
 LP26: the result and its TeX label, how it differs, and, where offered, LaTeX to paste
 into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof** (the
 argument differs), **stronger** (the Lean statement is more general).  A result that
-is not listed is formalized as stated, by the argument of the paper.
+is not listed is formalized as stated, by the argument of the paper.  A "Note for the
+author" is a comment on the manuscript itself, not a deviation.
 
 ## GL26
 
@@ -246,13 +247,19 @@ Replacement statement:
 \end{lemma}
 ```
 
+### Lem 2.21 (`lem:neeman186`)
+
+* **statement** — of the four cases of Lemma 2.21, cases (2), (3), (4) are proved (`lemma_2_21_proper_g_exists`, `lemma_2_21_proper_comp_exists`, this theorem); case (1) (`ρ(f,g)` invertible on all of `D_qc(X)` for `f` of finite tor-dimension) is not formalized. GL26 does not use case (1): Lemma 2.21 is applied in the proof of Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`) and in the example-claim `cmp:ex:unit`, both times to objects of `D^+_qc` (case (4); the second use is also covered by cases (2) and (3)). Case (1) seems obtainable from Neeman, arXiv:1406.7599, Proposition 9.12 (i), through his Theorem 6.10, by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued.  (`SpacesVerified/Duality/Nagata.lean`)
+
 ### Lem 2.23 (`lem:neeman188`)
 
 * **statement** — In case (1), `f` is assumed perfect where GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but that equivalence is not proved here.  (`SpacesVerified/Duality/FlatPerfectBaseChange.lean`)
+* **statement** — of Lemma 2.23, the second part, case (1), is proved for flat `v` (this theorem); the second part, case (2) (`D^+_qc`), for `v` étale quasi-affine or a quasi-compact open immersion (`isIso_upperTimesBaseChange_app_of_isEtale`, `isIso_upperTimesBaseChange_app_of_isOpenImmersion`); the first part, case (2), for `v` étale quasi-affine or open (`lemma_2_23_shriek_etale`, `lemma_2_23_shriek_open`). Not formalized: the first part, case (1) (`Lu^*g^! ⟶ f^!Lv^*` on all of `D_qc` for `f` of finite tor-dimension), and case (2) of either part for flat `v` that is neither étale nor an open immersion. GL26 does not use them: Lemma 2.23 is applied in the proof of Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`, first part on `D^+_qc` along étale morphisms from affine schemes, quasi-affine by Lemma 2.19) and in the proof of Lemma 9.1 (`lem:base_change_relative_formula`, second part, case (1), along étale morphisms; `BaseChangeAdjoints.lemma_9_1` uses this theorem). The first part, case (1), seems obtainable from Neeman, arXiv:1406.7599, Proposition 11.13 (i), through his Theorem 6.10, by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued.  (`SpacesVerified/Duality/FlatPerfectBaseChange.lean`)
 
 ### Lem 2.24 (`lem:neeman189`)
 
 * **stronger** — GL26 states the lemma for `f` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`. Here `f` is any morphism satisfying the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact and quasi-separated, `X` quasi-separated); a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is one (`IsNoethSepFpHom.isQcqsHom`), and `lemma_2_24_chi_noeth` states the paper's case.  (`SpacesVerified/Duality/Chi.lean`)
+* **statement** — the last clause of Lemma 2.24 (`σ(f,E,G)` invertible for all `E, G ∈ D_qc(X)` when `f` is of finite tor-dimension) is not formalized. GL26 does not cite Lemma 2.24 elsewhere. The clause seems obtainable from Neeman, arXiv:1406.7599, Proposition 13.11, through his Theorem 6.10, by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued.  (`SpacesVerified/Duality/Sigma.lean`)
 
 Replacement statement:
 
@@ -776,6 +783,11 @@ Replacement statement:
 	which is natural in $B$, is an isomorphism.
 \end{proposition}
 ```
+
+### Lem 5.15 (`lem:upper_shriek_coherent_cohomology`)
+
+
+**Note for the author.**  In the proof, at "Applying \Cref{lem:neeman188}, there exists an isomorphism `t_2^! Lt^* (f')^! Ls^* E ≅ Lt_1^* t^! (f')^! Ls^* E`" (main.tex l.2596), the source comment says "Use that t and t_i are of finite tor-dimension".  The object `(f')^! Ls^* E` lies in `D^+_qc`, so case (2) of Lemma 2.23 (first part, restriction to `D^+_qc`) applies, and the finite tor-dimension case (1) is not needed there; the formalization uses case (2) at this step and at l.2574.  To settle in the manuscript: which case is invoked.  (Case (1) of the first part of Lemma 2.23 is not formalized: see the entry of `lem:neeman188`.)
 
 ### Prop 5.16 (`prop:ballard_quasi_perfect_involution`)
 
@@ -1455,6 +1467,11 @@ Replacement proof:
 
 * **proof** — Lemma 9.1 (`lem:base_change_relative_formula`) is not used: the base change map `β_□` is not assumed invertible, and the compact generator is twisted as `L(g')^*P₀` with `Rf_*(P₀^∨ ⊗^L E)` perfect (Lemma 5.7, `lem:f_perf_implies_perf_preserved`), in place of GL26's `Rf_*(P ⊗^L E)`, before Lemma 5.13 (`lem:zero_iff_pushforward_zero`) is applied.  (`Spaces/BaseChangeAdjoints/Lemma92.lean`)
 
+### Prop 9.3 (`prop:right_adjoint_pullback`)
+
+
+**Note for the author.**  In the last sentence of the statement, "In particular, the kernel of the right adjoint is a bounded pseudocoherent complex": read literally, the kernel of the right adjoint is `L(t')^*K'` on `Y₁ ×_S Y₂ ×_S T`, while the proof (Lemmas 5.15 and 5.3) shows that `K'` on `Y₁ ×_S Y₂` is bounded and pseudocoherent; the two agree for `t = 1`.  Both are formalized (`proposition_9_3`, clauses 2 and 3; the one for `L(t')^*K'` through Lemma 9.2 and Lemmas 5.15, 5.3 applied to `L(t')^*K`).  To settle in the manuscript: which object is meant, and, if it is `L(t')^*K'`, a sentence in the proof for the general `t`.
+
 ### Lem 9.5 (`lem:left_adjoint`)
 
 * **stronger** — GL26 assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces that `K` is `p₁`-quasi-perfect (Corollary 1.4, `cor:preservation`; Lemma 5.7, `lem:f_perf_implies_perf_preserved`, `p₁` being proper between Noetherian spaces); the hypothesis here is that conclusion, with `p₁` as in Stacks 0E55 and `Y₁` quasi-compact.  (`Spaces/BaseChangeAdjoints/Transform.lean`)
@@ -1701,6 +1718,7 @@ Replacement proof:
 
 ### Lem 11.1 (`lem:ideal_sheaf_relatively_perfect`)
 
+* **stronger** — as `lemma_11_1_of`, `f` is not assumed to be a morphism of Noetherian spaces.  (`Spaces/Elliptic/IdealSheafResults.lean`)
 * **stronger** — `f` is assumed proper and flat, not between Noetherian spaces (the proof uses that `f` is separated and flat); GL26 assumes `f` a proper flat morphism of Noetherian algebraic spaces, as `lemma_11_1` does.  (`Spaces/Elliptic/Lemma111.lean`)
 
 Replacement statement:
@@ -1714,6 +1732,10 @@ Replacement statement:
 	Then $C_f$ is relatively perfect for $p$ and $q$.
 \end{lemma}
 ```
+
+### Prop 11.4 (`prop:derived_pullback_ideal_sheaf`)
+
+* **stronger** — as `proposition_11_4_of`, no Noetherian hypothesis and `t` arbitrary (GL26: `X`, `T`, `Y` Noetherian, `t` affine).  (`Spaces/Elliptic/IdealSheafResults.lean`)
 
 ### Thm 12.3 (`thm:openness_for_equivalence_fullfaithful_dbcoh`)
 
@@ -1793,6 +1815,10 @@ Replacement proof:
 	The proof for equivalences is similar.
 \end{proof}
 ```
+
+### Lem 12.7 (no TeX label)
+
+* **stronger** — every representative of a point, not only the residue-field morphism `t_p`; `f_i` flat only (GL26 also assumes `S` Noetherian and `f_i` proper, unused by the proof).  (`Spaces/Locus/Lemma127.lean`)
 
 ### Prop 12.8 (`prop:relatively_perfect_locus`)
 

@@ -23,20 +23,20 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-5 items are still to do, four results and the paper's open Question 1.1
+4 items are still to do: Theorem 1.7 (proved from statements on the fibres that are being discharged), the unconditional forms of Propositions 9.3 and 9.6, and the paper's open Question 1.1
 ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
 |---|---|
-| §2 Preliminaries | done, except the finite Tor dimension clauses of Lemmas 2.21, 2.23, 2.24, formalized only as far as GL26 uses them (being recorded).  In Lemma 2.13 the compatibility of the monoidal constraints with shifts is stated and checked on complexes, not proved ([`results/DEVIATIONS.md`](results/DEVIATIONS.md)) |
+| §2 Preliminaries | **done** as far as GL26 uses it.  Recorded as not formalized ([`results/DEVIATIONS.md`](results/DEVIATIONS.md)): the finite Tor dimension clauses of Lemmas 2.21, 2.23 (first part), 2.24, which GL26 does not use, and in Lemma 2.13 the compatibility of the monoidal constraints with shifts (stated, checked on complexes) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | **done**; Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories |
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
-| §9 Base change for adjoints | **done** (unconditional): Lemmas 9.1, 9.2, 9.5, Propositions 9.3, 9.6, Corollary 9.4 |
+| §9 Base change for adjoints | done: Lemmas 9.1, 9.2, 9.5, Corollary 9.4 (unconditional); Propositions 9.3, 9.6 with the paper's hypotheses, from premises that are all proved (the unconditional forms are being added) |
 | §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
 | §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4.  Theorem 1.7 is proved as stated from three statements on the fibres (the fibre at a closed point is spherical; `D^b_coh` of the spectrum of a field), which are being discharged |
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
@@ -104,8 +104,8 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 
 ```bash
 scripts/check_statements.sh              # 23 results (Mathlib only)
-scripts/check_statements.sh --spaces     # 11 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 548 results (unconditional)
+scripts/check_statements.sh --spaces     # 13 results (algebraic spaces)
+scripts/check_statements.sh --verified   # 549 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

@@ -27,7 +27,8 @@ works with the triangle `𝓘_{Δ_f} ⟶ 𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y ⟶
 separated: `R(Δ_f)_*𝒪_Y = (Δ_f)_*𝒪_Y` and `𝒪 ⟶ (Δ_f)_*𝒪_Y` is surjective (`Δ_f` is a closed
 immersion), so `C_f[-1]` is the ideal sheaf placed in degree zero: for `f` proper,
 `diagIdeal f ≅ (ker(Δ_f^♯ : 𝒪_{Y ×_X Y} ⟶ (Δ_f)_*𝒪_Y))[0]` (`Elliptic.nonempty_diagIdeal_iso`,
-`Spaces/Elliptic/IdealSheaf.lean`).
+`Spaces/Elliptic/IdealSheaf.lean`); Lemma 11.1, Proposition 11.4 and Theorem 1.7 for the ideal
+sheaf itself are in `Spaces/Elliptic/IdealSheafResults.lean`.
 Every statement about `diagIdeal f` is invariant under isomorphism, and for every `f` the triangle
 `𝓘_{Δ_f} ⟶ 𝒪 ⟶ R(Δ_f)_*𝒪_Y ⟶ 𝓘_{Δ_f}[1]` is distinguished.
 -/

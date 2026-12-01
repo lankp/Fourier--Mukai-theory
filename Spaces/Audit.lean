@@ -8,6 +8,7 @@ import Spaces.Supported.CompactGeneration
 import Spaces.Supported.Preferred
 import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
+import Spaces.BaseChange.ThetaSquare
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
@@ -41,6 +42,8 @@ import Spaces.Mates.NonVacuity
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ThetaPasting
 import Spaces.Mates.TorConverse
+import Spaces.Mates.RestrictTheta
+import Spaces.Mates.ThetaBaseChange
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -57,10 +60,10 @@ import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.CounitComparison
 import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.DescentPremises
+import Spaces.Elliptic.EndPullback
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
-import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
@@ -69,6 +72,7 @@ import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.KernelTriangle
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.FieldPoint
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -83,6 +87,7 @@ import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.Proposition93AsStated
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
@@ -1432,6 +1437,10 @@ open RelativeFM.Spaces
 -- GL26 §9: Lemma 9.2 statement, Propositions 9.3, 9.6 from it (wave14/gl26-lemma92)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isNoethSepFpHom_of_isProperHom
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition93KernelStatement_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.dbCoh_qcHom_upperTimes_structure
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.nonempty_adjunction_of_isos
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_6
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.corollary_9_4_of_lemma_5_15
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
@@ -1520,18 +1529,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
 #print axioms RelativeFM.Spaces.Elliptic.globalFunctionsIsField_of_isIso
-#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.exists_generator_of_map
-#print axioms RelativeFM.Spaces.Elliptic.exists_finset_of_map
-#print axioms RelativeFM.Spaces.Elliptic.finite_of_map
-#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_eq_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.fibre_isIso_of_ne_zero
-#print axioms RelativeFM.Spaces.Elliptic.fibre_exists_generator
-#print axioms RelativeFM.Spaces.Elliptic.fibre_ext_eq_zero
-#print axioms RelativeFM.Spaces.Elliptic.fibre_finite
-#print axioms RelativeFM.Spaces.Elliptic.fibre_bounded
-#print axioms RelativeFM.Spaces.Elliptic.fibre_serre
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_transpose_comp
 #print axioms RelativeFM.Spaces.Elliptic.eq_id_of_transpose_comp
 #print axioms RelativeFM.Spaces.Elliptic.exists_iso_map_comp_eq
@@ -1539,6 +1536,15 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.exists_structureUnit_eq
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_structureCone_iso
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_diagIdeal_iso
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_of_iso
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.conj_map_eq
+#print axioms RelativeFM.Spaces.Elliptic.map_comp_hom_eq
+#print axioms RelativeFM.Spaces.Elliptic.conj_eq_of_comp_transpose
+#print axioms RelativeFM.Spaces.Elliptic.conj_pull_single_map
+#print axioms RelativeFM.Spaces.Elliptic.structureEndPullbackStatement_of
 #print axioms RelativeFM.Spaces.Locus.lemma_12_7
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_shift
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.theorem_10_13_premises
@@ -1639,3 +1645,21 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
 #print axioms RelativeFM.Spaces.Elliptic.isSphericalFibre_schemeSpaceMap
 #print axioms RelativeFM.Spaces.Elliptic.ellipticFibreStatement_of
+
+-- GL26 Lemma-Definition 7.13: θ_□ is AxiomMath's base change map (Stacks 07A7), on D(𝒪) and on D_qc
+#print axioms RelativeFM.Spaces.BaseChange.twoSquare_eq_smallEtaleDerivedBaseChangeSquare
+#print axioms RelativeFM.Spaces.BaseChange.baseChangeMap_eq_smallEtaleDerivedModuleBaseChangeMap
+#print axioms RelativeFM.Spaces.BaseChange.theta_eq_twoSquare
+#print axioms RelativeFM.Spaces.BaseChange.theta_eq_smallEtaleDerivedBaseChangeSquare
+#print axioms RelativeFM.Spaces.BaseChange.theta_app_eq_smallEtaleDerivedModuleBaseChangeMap
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.thetaLift
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.thetaLift_app_hom
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_eq_thetaLift
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_eq_of_app
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_thetaLift
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_app_hom
+#print axioms RelativeFM.Spaces.Mates.dqcBaseChange
+#print axioms RelativeFM.Spaces.Mates.dqcBaseChange_app_hom
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_dqcBaseChange
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_dqcBaseChange_of_isPullback
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_app_hom_eq_baseChangeMap

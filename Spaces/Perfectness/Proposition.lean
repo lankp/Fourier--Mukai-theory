@@ -5,7 +5,7 @@ import Spaces.Perfectness.Affine
 # GL26 Proposition 3.12 over algebraic spaces: what is proved
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §3
-(`sec:perfectness`): the definition of **finite flat dimension** (before `prop:perfectness`) and
+(`sec:perfectness`): **Definition 3.10**, finite flat dimension (no TeX label), and
 **Proposition 3.12** (`prop:perfectness`), the pointwise characterization of perfectness.  Let
 `X` be a quasi-compact quasi-separated algebraic space and `E ∈ D^b_qc(X)` pseudo-coherent.
 GL26 states that the following are equivalent:
@@ -81,8 +81,9 @@ section Conditions
 
 variable (X : AlgebraicSpaces B S hS) (E : D B S hS X)
 
-/-- **Finite flat dimension** (GL26 §3, the definition before `prop:perfectness`): an object
-`E ∈ D_qc(X)` has finite flat dimension if `E ⊗^L A ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`. -/
+/-- **Definition 3.10** (no TeX label; `main.tex`, after `lem:pullback_is_perfect_iff_closed_pt`,
+before `rmk:topological_fact_for_stacks` and `prop:perfectness`): an object `E ∈ D_qc(X)` has
+**finite flat dimension** if `E ⊗^L A ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`. -/
 def HasFiniteFlatDimension : Prop :=
   Dqc X E ∧ ∀ A : D B S hS X, Dbqc X A → Dbqc X (tensorObj E A)
 

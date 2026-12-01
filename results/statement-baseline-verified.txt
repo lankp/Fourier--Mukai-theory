@@ -4817,6 +4817,16 @@ RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity : ∀ (B : Alg
     ∀ (E : AlgebraicGeometry.Space.QuasicoherentDerivedCategory B S hS (RelativeFM.Spaces.baseSpace B S hS).obj ⋯),
       CategoryTheory.IsIso
         ((AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq ⋯ ⋯ ⋯ ⋯ ⋯ ⋯).app E)
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv : ∀ {DX : Type u_5}
+  {DY : Type u_6} {DX' : Type u_7} {DY' : Type u_8} [inst : CategoryTheory.Category.{u_1, u_5} DX]
+  [inst_1 : CategoryTheory.Category.{u_2, u_6} DY] [inst_2 : CategoryTheory.Category.{u_3, u_7} DX']
+  [inst_3 : CategoryTheory.Category.{u_4, u_8} DY'] {Rf : CategoryTheory.Functor DX DY}
+  {a : CategoryTheory.Functor DY DX} {Rf' : CategoryTheory.Functor DX' DY'} {a' : CategoryTheory.Functor DY' DX'}
+  {Lg : CategoryTheory.Functor DY DY'} {Rg : CategoryTheory.Functor DY' DY} {Lg' : CategoryTheory.Functor DX DX'}
+  {Rg' : CategoryTheory.Functor DX' DX} (adjF : Rf ⊣ a) (adjF' : Rf' ⊣ a') (adjG : Lg ⊣ Rg) (adjG' : Lg' ⊣ Rg')
+  (θ : Rf.comp Lg ⟶ Lg'.comp Rf') [inst_4 : CategoryTheory.IsIso θ],
+  CategoryTheory.RightAdjointBaseChange.map adjF adjF' adjG adjG' θ =
+    (CategoryTheory.mateEquiv adjF adjF') (CategoryTheory.inv θ)
 RelativeFM.SpacesVerified.fieldDual : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Equivalences.FieldDualStatement B S hS
 RelativeFM.SpacesVerified.lemma61Statement : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
@@ -6083,6 +6093,9 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
  Quot.sound]
 'RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.fieldDual' depends on axioms: [propext, Classical.choice, Quot.sound]

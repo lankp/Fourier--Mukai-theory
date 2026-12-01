@@ -8,6 +8,7 @@ import Spaces.Audit
 import Spaces.AxiomMathInputs
 import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
+import Spaces.BaseChange.ThetaSquare
 import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.BaseChangeAdjoints.BetaIso
 import Spaces.BaseChangeAdjoints.Corollary94
@@ -17,6 +18,7 @@ import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.Proposition93AsStated
 import Spaces.BaseChangeAdjoints.PullbackGenerator
 import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.BaseChangeAdjoints.Transform
@@ -67,10 +69,10 @@ import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.DerivedSplitting
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EllipticFibre
+import Spaces.Elliptic.EndPullback
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
-import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreCohomology
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
@@ -79,6 +81,7 @@ import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.FieldPoint
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.KernelTriangle
@@ -150,6 +153,8 @@ import Spaces.Mates.MonoidalRestrict
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.Qcqs
 import Spaces.Mates.Restrict
+import Spaces.Mates.RestrictTheta
+import Spaces.Mates.ThetaBaseChange
 import Spaces.Mates.ThetaPasting
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ShiftLemmas
