@@ -28,7 +28,9 @@ independence of `X'` and `Y` over `X` given by the flatness of `f`; `g` is arbit
 map GL26 states: GL26 defines the base change morphisms of upper shriek functors as those of
 Stacks 0E5D, through `f^× ≅ f^!` for proper `f` (Lemma 2.22).  Its agreement with
 `Spaces.BaseChangeAdjoints.upperTimesBeta` (the mate of `θ⁻¹`, GL26 Lemma-Definition 7.15, used
-by `Spaces.BaseChangeAdjoints.lemma_9_1_of`) is not proved here.
+by `Spaces.BaseChangeAdjoints.lemma_9_1_of`) is not proved here; the generic step is
+`rightAdjointBaseChange_map_eq_mateEquiv_inv` (the 0E5D map is the mate of `θ⁻¹`), and the
+missing step is the equality of `θ` of `Mates.lemma_2_13` with AxiomMath's `squareBaseChange`.
 
 **Proof** (GL26's, with the two étale charts composed): choose an affine étale surjective chart
 `s : U ⟶ X` and an affine étale surjective chart `r : W ⟶ X' ×_X U`, and put `t = r ≫ pr₁ : W ⟶ X'`,
@@ -62,6 +64,29 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
+
+section Mate
+
+universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
+
+variable {DX : Type u₁} {DY : Type u₂} {DX' : Type u₃} {DY' : Type u₄}
+  [Category.{v₁} DX] [Category.{v₂} DY] [Category.{v₃} DX'] [Category.{v₄} DY']
+  {Rf : DX ⥤ DY} {a : DY ⥤ DX} {Rf' : DX' ⥤ DY'} {a' : DY' ⥤ DX'}
+  {Lg : DY ⥤ DY'} {Rg : DY' ⥤ DY} {Lg' : DX ⥤ DX'} {Rg' : DX' ⥤ DX}
+
+/-- **The base change map of Stacks 0E5D is the mate of the inverse of `θ`**: AxiomMath's
+`RightAdjointBaseChange.map` (the unit of `Lg ⊣ Rg`, the inverse of the mate of `θ` under the
+composite adjunctions, the counit of `Lg' ⊣ Rg'`) is the mate of `θ⁻¹` for `Rf ⊣ a` and
+`Rf' ⊣ a'`, the description of GL26 Lemma-Definition 7.15 (`def:upper_star_upper_cross_bc`).  Both
+transpose to `θ⁻¹` followed by `Lg` of the counit (`map_app_eq_homEquiv`, `mateEquiv_apply`). -/
+theorem rightAdjointBaseChange_map_eq_mateEquiv_inv (adjF : Rf ⊣ a) (adjF' : Rf' ⊣ a')
+    (adjG : Lg ⊣ Rg) (adjG' : Lg' ⊣ Rg') (θ : Rf ⋙ Lg ⟶ Lg' ⋙ Rf') [IsIso θ] :
+    RightAdjointBaseChange.map adjF adjF' adjG adjG' θ = mateEquiv adjF adjF' (inv θ) := by
+  ext K
+  rw [RightAdjointBaseChange.map_app_eq_homEquiv, mateEquiv_apply, Adjunction.homEquiv_unit]
+  simp [NatIso.isIso_inv_app]
+
+end Mate
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -252,4 +277,6 @@ end RelativeFM.SpacesVerified.BaseChangeAdjoints
 #print axioms
   RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
+#print axioms
+  RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
