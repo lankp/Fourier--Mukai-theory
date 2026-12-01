@@ -62,6 +62,7 @@ import Spaces.Duality.ProperShriek
 import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
+import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit

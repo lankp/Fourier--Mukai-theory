@@ -53,6 +53,7 @@ import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
+import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreCategory
@@ -1477,6 +1478,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isProperHom_diagonal
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_obj₃
+#print axioms RelativeFM.Spaces.Dbcoh.dbqc_shift
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_shift
 #print axioms RelativeFM.Spaces.Dbcoh.isTriangulated_dbCoh
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
@@ -1523,6 +1525,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_structureCone_iso
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_diagIdeal_iso
 #print axioms RelativeFM.Spaces.Locus.lemma_12_7
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_shift
+#print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.theorem_10_13_premises
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point

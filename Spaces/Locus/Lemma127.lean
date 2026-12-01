@@ -15,8 +15,8 @@ tor-independent square.
 This is Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`, `Dbcoh.lemma_6_10`) for the
 cube of `t = t_p`, as GL26's proof (flatness of `f_i` and `g_i`) is the proof of Lemma 6.10.
 
-The Lean statement is stronger (see the deviation in the docstring of `lemma_12_7`): every
-representative of a point, and only flatness of `f₁`, `f₂`.
+The Lean statement is stronger (see the docstring of `lemma_12_7`): every representative of a
+point, and only flatness of `f₁`, `f₂`.
 
 Input: `Mates.TorIndependentOfFlatInput`, as for Lemma 6.10.
 -/
@@ -41,8 +41,10 @@ and `t' = cubeMap f₁ f₂ t`, the faces are, in this order: `Y₁ ×_S Y₂` o
 face over `g₁`, `g₂`; `Y₁ ×_S Spec k` over `f₁`, `t`; `Y₂ ×_S Spec k` over `f₂`, `t`; the face
 over `Y₁` through `t'`; the face over `Y₂` through `t'`.
 
-Deviation (stronger): every representative of a point, not only the residue-field morphism `t_p`;
-`f_i` flat only (GL26 also assumes `S` Noetherian and `f_i` proper, unused by the proof). -/
+The Lean statement is stronger than GL26's: it holds for every representative of a point, not
+only the residue-field morphism `t_p`, and assumes only that `f_i` is flat (GL26 also assumes `S`
+Noetherian and `f_i` proper, unused by the proof).  (The lemma has no TeX label, so this is not
+in the `Deviation (…)` form that `scripts/deviations.py` keys by label.) -/
 theorem lemma_12_7 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (x : Representative S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧

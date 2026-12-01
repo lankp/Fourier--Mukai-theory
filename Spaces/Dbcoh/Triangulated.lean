@@ -99,15 +99,20 @@ theorem dbCoh_obj₃ {Z : AlgebraicSpaces B S hS} {T : Triangle (D B S hS Z)}
       (smallEtaleRingedSite B S hS Z.1 Z.2) T hT).1 h₁.2 h₂.2⟩
 
 include h06UQ in
-/-- **`D^b_coh` is closed under shifts.** -/
-theorem dbCoh_shift {Z : AlgebraicSpaces B S hS} {E : D B S hS Z} (hE : DbCoh Z E) (n : ℤ) :
-    DbCoh Z (E⟦n⟧) := by
+/-- **`D^b_qc` is closed under shifts.** -/
+theorem dbqc_shift {Z : AlgebraicSpaces B S hS} {E : D B S hS Z} (hE : Dbqc Z E) (n : ℤ) :
+    Dbqc Z (E⟦n⟧) := by
   have := Dqc_isTriangulated h06UQ Z
-  obtain ⟨⟨a, b, ha, hb⟩, hq⟩ := (Perfectness.dbqc_iff _).1 hE.1
-  refine ⟨(Perfectness.dbqc_iff _).2 ⟨⟨a - n, b - n, ?_, ?_⟩, (Dqc Z).le_shift n _ hq⟩,
-    RingedSite.isPseudoCoherentObject_shift _ hE.2 n⟩
+  obtain ⟨⟨a, b, ha, hb⟩, hq⟩ := (Perfectness.dbqc_iff _).1 hE
+  refine (Perfectness.dbqc_iff _).2 ⟨⟨a - n, b - n, ?_, ?_⟩, (Dqc Z).le_shift n _ hq⟩
   · exact DerivedCategory.TStructure.t.isGE_shift E a n (a - n) (add_sub_cancel n a)
   · exact DerivedCategory.TStructure.t.isLE_shift E b n (b - n) (add_sub_cancel n b)
+
+include h06UQ in
+/-- **`D^b_coh` is closed under shifts.** -/
+theorem dbCoh_shift {Z : AlgebraicSpaces B S hS} {E : D B S hS Z} (hE : DbCoh Z E) (n : ℤ) :
+    DbCoh Z (E⟦n⟧) :=
+  ⟨dbqc_shift h06UQ hE.1 n, RingedSite.isPseudoCoherentObject_shift _ hE.2 n⟩
 
 include h06UQ in
 open ZeroObject in
