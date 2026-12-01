@@ -1,5 +1,4 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import FourierMukai.Prelim.BaseChangeMates
 import Spaces.QuasiPerfectRest.BidualityPush
 import StacksFrontier.CategoryTheory.Monoidal.Rigid
 import Spaces.BaseChangeAdjoints.MonoidalMate
@@ -31,10 +30,12 @@ is an object `I` with an evaluation `e : I ⊗ K ⟶ L` such that `g ↦ g ▷ K
   products and a `β` compatible with the traces, `G'(θ_K)` is invertible when `G K` is dualizable.
 * `twistEvaluation_map`, `isIso_map_whiskerRight_of_evaluation`: the same after twisting by a
   dualizable object (GL26: `𝐑𝓗om(L(g')^*P, 𝒪) ⊗ θ_E` is `θ_{P ⊗ E}`).
-* `PullPushData.theta_comp_map_beta_comp_counit`: **Stacks 0E5L, categorically**: for a square of
-  a `PullPushData` with invertible `θ_□` and right adjoints `p^×`, `(p')^×` of the pushforwards, the
-  base change map `β_□ = mate(θ_□⁻¹)` is compatible with the traces (the counits):
-  `θ ≫ Rp'_*(β_M) ≫ Tr_{p'} = Lq^*(Tr_p)`.
+* `mateEquiv_inv_trace`: **Stacks 0E5L, categorically**: for adjunctions `G₁ ⊣ a₁`, `G₂ ⊣ a₂`
+  (`Rp_* ⊣ p^×`, `Rp'_* ⊣ (p')^×`) and an invertible `θ` (`θ_□`), the base change map
+  `β = mate(θ⁻¹)` is compatible with the traces (the counits): `θ ≫ G₂(β_M) ≫ Tr₂ = u(Tr₁)`.
+* `isIso_map_whiskerRight_of_mates`: the twisted step for `θ = mate(α)` with `α` monoidal and
+  `β = mate(θ⁻¹)`: the cup-product and trace compatibilities are then automatic
+  (`isMonoidal_mateEquiv`, `mateEquiv_inv_trace`).
 
 Mathlib and AxiomMath's monoidal-category statements only; nothing is assumed.
 -/
@@ -182,6 +183,28 @@ theorem pushPairing_eq_μ (I K : D) :
 
 end CupProduct
 
+/-! ### Stacks 0E5L for functors -/
+
+section Trace
+
+variable {C₁ : Type u₁} {D₁ : Type u₂} {C₂ : Type u₃} {D₂ : Type u₄} [Category.{v₁} C₁]
+  [Category.{v₂} D₁] [Category.{v₃} C₂] [Category.{v₄} D₂]
+  {G₁ : D₁ ⥤ C₁} {a₁ : C₁ ⥤ D₁} {G₂ : D₂ ⥤ C₂} {a₂ : C₂ ⥤ D₂} {u : C₁ ⥤ C₂} {v : D₁ ⥤ D₂}
+
+/-- **Stacks 0E5L** (the base change map is compatible with the traces), for functors: for
+adjunctions `G₁ ⊣ a₁`, `G₂ ⊣ a₂` (`Rf_* ⊣ f^×`, `Rf'_* ⊣ (f')^×`) and an invertible
+`θ : G₁ ⋙ u ⟶ v ⋙ G₂` (`θ_□ : Lg^* Rf_* ⟶ Rf'_* L(g')^*`), the base change map
+`β = mate(θ⁻¹) : a₁ ⋙ v ⟶ u ⋙ a₂` satisfies `θ_{a₁ M} ≫ G₂(β_M) ≫ Tr₂ = u(Tr₁ M)`. -/
+theorem mateEquiv_inv_trace (cp : G₁ ⊣ a₁) (cp' : G₂ ⊣ a₂) (θ : G₁ ⋙ u ⟶ v ⋙ G₂) [IsIso θ]
+    (M : C₁) :
+    θ.app (a₁.obj M) ≫ G₂.map ((mateEquiv cp cp' (inv θ)).app M) ≫ cp'.counit.app (u.obj M) =
+      u.map (cp.counit.app M) := by
+  have h := mateEquiv_counit cp cp' (inv θ) M
+  simp only [Functor.comp_obj] at h
+  rw [h, NatIso.isIso_inv_app, IsIso.hom_inv_id_assoc]
+
+end Trace
+
 /-! ### The pushed-forward step of Lemma 9.2 -/
 
 section PushedForward
@@ -203,7 +226,7 @@ categorically.  Data: monoidal adjunctions `F ⊣ G ⊣ a` and `F' ⊣ G' ⊣ a'
 and `L(f')^* ⊣ Rf'_* ⊣ (f')^×`), monoidal functors `u`, `v` (for `Lg^*`, `L(g')^*`), a base
 change map `θ : G ⋙ u ⟶ v ⋙ G'` compatible with the cup products (`htensor`, Stacks 0H9A:
 `mate_comparison_tensor`), a map `β : a ⋙ v ⟶ u ⋙ a'` compatible with the traces at `𝟙` (`htrace`,
-Stacks 0E5L: `PullPushData.theta_comp_map_beta_comp_counit`) and `c : u 𝟙 ≅ 𝟙`.  Let `I` be an
+Stacks 0E5L: `mateEquiv_inv_trace`) and `c : u 𝟙 ≅ 𝟙`.  Let `I` be an
 internal Hom from `K` to `a 𝟙` (`I = 𝐑𝓗om(K, f^×𝒪)`), `I'` one from `v K` to `a' 𝟙`, and
 `φ : v I ⟶ I'` the morphism adjoint to `v I ⊗ v K ⟶ v(I ⊗ K) ⟶ v a 𝟙 ⟶ a' u 𝟙 ≅ a' 𝟙` (`hφ`;
 GL26's `θ_K`).  If `G K` is dualizable, the projection maps of `K` and `v K` are invertible and
@@ -290,34 +313,33 @@ theorem isIso_map_whiskerRight_of_evaluation
   rw [Functor.map_comp] at key
   exact IsIso.of_isIso_comp_left (G'.map (δ v I P')) _
 
+/-- **The pushed-forward step of Lemma 9.2, for base change maps that are mates** (the form used
+on `D_qc`): as `isIso_map_whiskerRight_of_evaluation`, with `θ = mate(α)` the mate of a monoidal
+`α : u ⋙ F' ⟶ F ⋙ v` (`λ_□`) under `F ⊣ G`, `F' ⊣ G'`, and `β = mate(θ⁻¹)` under `G ⊣ a`,
+`G' ⊣ a'`.  The compatibilities with the cup products (Stacks 0H9A) and with the traces (Stacks
+0E5L) are then automatic (`isMonoidal_mateEquiv`, `mateEquiv_inv_trace`). -/
+theorem isIso_map_whiskerRight_of_mates (α : u ⋙ F' ⟶ F ⋙ v) [NatTrans.IsMonoidal α]
+    (hθ : IsIso (mateEquiv adj adj₂ α)) (c : u.obj (𝟙_ CX) ≅ 𝟙_ CX')
+    {K I : CY} {e : I ⊗ K ⟶ a.obj (𝟙_ CX)}
+    (hI : ∀ T : CY, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e)
+    {I' : CY'} {e' : I' ⊗ v.obj K ⟶ a'.obj (𝟙_ CX')}
+    (hI' : ∀ T : CY', Function.Bijective fun g : T ⟶ I' => g ▷ v.obj K ≫ e')
+    (φ : v.obj I ⟶ I')
+    (hφ : φ ▷ v.obj K ≫ e' = μ v I K ≫ v.map e ≫
+      (mateEquiv adj' adj₂' (inv (mateEquiv adj adj₂ α))).app (𝟙_ CX) ≫ a'.map c.hom)
+    (P P' : CY) [ExactPairing P P'] (K' : CX) [ExactPairing (G.obj (P ⊗ K)) K']
+    [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj (P ⊗ K) Z)]
+    [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj (P ⊗ K)) Z)] :
+    IsIso (G'.map (φ ▷ v.obj P')) := by
+  let := adj.rightAdjointLaxMonoidal
+  let := adj₂.rightAdjointLaxMonoidal
+  have hmon := isMonoidal_mateEquiv adj adj₂ α
+  exact isIso_map_whiskerRight_of_evaluation adj adj' adj₂ adj₂' (mateEquiv adj adj₂ α)
+    (mateEquiv adj' adj₂' (inv (mateEquiv adj adj₂ α))) c
+    (fun A A' => by simpa only [LaxMonoidal.comp_μ, Category.assoc] using hmon.tensor A A')
+    (mateEquiv_inv_trace adj' adj₂' (mateEquiv adj adj₂ α) (𝟙_ CX)) hI hI' φ hφ P P' K'
+    (NatIso.isIso_app_of_isIso _ _) (NatIso.isIso_app_of_isIso _ _)
+
 end PushedForward
-
-/-! ### Stacks 0E5L -/
-
-namespace PullPushData
-
-open RelativeFM.BaseChangeMates
-
-variable {S : Type*} [Category S] (P : PullPushData S)
-variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
-  {Cp : P.obj Z ⥤ P.obj X} {Cp' : P.obj Z' ⥤ P.obj X'}
-
-attribute [local instance] PullPushData.cat
-
-/-- **Stacks 0E5L** (the base change map is compatible with the traces), for a square
-`q' ≫ p = p' ≫ q` of a `PullPushData` with invertible `θ_□` and right adjoints `p^× = Cp`,
-`(p')^× = Cp'` of the pushforwards: `θ_{p^× M} ≫ Rp'_*(β_M) ≫ Tr_{p'}(Lq^*M) = Lq^*(Tr_p M)`, where
-`Tr` is the counit of `Rp_* ⊣ p^×` and `β = mate(θ⁻¹)` (`PullPushData.beta`). -/
-theorem theta_comp_map_beta_comp_counit (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp)
-    (cp' : P.push p' ⊣ Cp') [IsIso (P.theta sq)] (M : P.obj Z) :
-    (P.theta sq).app (Cp.obj M) ≫ (P.push p').map ((P.beta sq cp cp').app M) ≫
-        cp'.counit.app ((P.pull q).obj M) =
-      (P.pull q).map (cp.counit.app M) := by
-  have h := mateEquiv_counit cp cp' (inv (P.theta sq)) M
-  rw [PullPushData.beta]
-  erw [h]
-  simp
-
-end PullPushData
 
 end RelativeFM.Spaces.BaseChangeAdjoints
