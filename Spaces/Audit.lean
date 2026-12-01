@@ -83,6 +83,7 @@ import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.Proposition93AsStated
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
@@ -1432,6 +1433,10 @@ open RelativeFM.Spaces
 -- GL26 §9: Lemma 9.2 statement, Propositions 9.3, 9.6 from it (wave14/gl26-lemma92)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isNoethSepFpHom_of_isProperHom
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition93KernelStatement_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.dbCoh_qcHom_upperTimes_structure
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.nonempty_adjunction_of_isos
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_6
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.corollary_9_4_of_lemma_5_15
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
