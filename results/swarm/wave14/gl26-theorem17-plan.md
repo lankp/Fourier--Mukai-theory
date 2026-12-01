@@ -165,41 +165,31 @@ Notes for the separate session:
   4. Essential surjectivity: the image contains `Ω`, and the essential image of a fully faithful exact functor containing a spanning class is everything
      (Serre duality).
 
-## Interface between E1/E2 and E4
+## Interface between E1/E2 and E4 (settled 1 December 2026; supersedes the earlier version)
 
-The fibre statement (E) is applied to one curve `C` over one field `K` (`K = k̄`, A1–A4): a proper
-Gorenstein integral curve with `H⁰(C, 𝒪_C) = K` and `h¹(𝒪_C) = 1`.  The category is
-`D^b_coh(C)`, the spherical object is `E = 𝒪_C` with `d = 1`, the kernel is `𝓘_Δ` on `C ×_K C`.
-The facts used, and the form each is needed in:
+E4, `FourierMukai/SphericalTwist/` (`isEquivalence_twist`), is abstract and has no ground field. For a pretriangulated `C`, `E : C`, `d ≠ 0` it assumes:
+- `E ≠ 0`;
+- every nonzero `t : E ⟶ E` invertible;
+- `θ : E ⟶ E⟦d⟧`, nonzero, that generates `Hom(E, E⟦d⟧)` on the left (`hθr`, `g = t ≫ θ`) and on the right (`hθl`, `g = θ ≫ t⟦d⟧'`);
+- `Hom(E, E⟦n⟧) = 0` for `n ≠ 0, d`;
+- `Hom(E⟦n⟧, F)` finitely generated over `End(E)` (`hfin`) and zero for almost all `n` (`hbdd`);
+- `(∀ n, Hom(E⟦n⟧, F) = 0) ⇒ ∀ n, Hom(F, E⟦n⟧) = 0` (`hS`);
+- `G` with `ev : G ⟶ 𝟭`, an additive `coev` compatible with `End(E)`, `ev` and naturality, and the universal property `hG`;
+- `T` a left adjoint with `ι : 𝟭 ⟶ T`, `δ : T ⟶ G ⋙ ⟦1⟧` and distinguished triangles `G F ⟶ F ⟶ T F ⟶`.
 
-| fact | used for (Seidel–Thomas, RHMS09 2.16) | form needed |
+For Theorem 1.7: `C = D^b_coh` of the fibre `h_W` over `k̄` (a space; see "The fibre: space or scheme"), `E = 𝒪`, `d = 1`, `G = Φ_𝒪`, `T = Φ_{𝓘_Δ}[1]`.
+
+| E4 hypothesis | geometric content | where it is proved |
 |---|---|---|
-| `Hom(F, G)` finite dimensional over `K` for `F, G ∈ D^b_coh(C)` | Serre duality to dual spaces; `G F` in `⟨E⟩` | `K`-linear (finite-dimensional `K`-vector spaces) |
-| `Hom(𝒪_C, 𝒪_C) = K · id` | `T(E) ≅ E[1 - d]`; `ev` is the projection on the `K`-summand | `K`-linear and multiplicative (the identity spans) |
-| `Hom(𝒪_C, 𝒪_C[1])` of dimension 1 | `T(E) ≅ E[1 - d]` | finrank |
-| `Hom(𝒪_C, 𝒪_C[n]) = 0` for `n ≠ 0, 1` | `T(E) ≅ E[1 - d]` | vanishing |
-| Serre duality `Hom(𝒪_C, F[n]) ≅ Hom(F, 𝒪_C[1 - n])^∨`, natural in `F` (from `ω_C ≅ 𝒪_C`, A6, and duality for the proper Cohen–Macaulay curve) | spanning class `{E[m]} ∪ E^⊥`; essential surjectivity | `K`-linear (dual vector space), natural |
-| `Φ_{𝓘_Δ} ≅ T_{𝒪_C}[-1]` (E1): `Φ_{𝒪}(F) = RΓ(C, F) ⊗_K 𝒪_C` with `ev : Φ_𝒪 ⟶ id` from the triangle `𝓘_Δ → 𝒪 → Δ_*𝒪` | identifies the functor of Theorem 1.7 with the twist | an iso of exact functors; `ev` induces bijections `Hom(𝒪[m], Φ_𝒪 F) ≅ Hom(𝒪[m], F)` |
+| `E ≠ 0`, nonzero endomorphisms invertible | `End(𝒪) = Γ(h_W, 𝒪)` (composition = multiplication), `Γ(h_W, 𝒪) ≃+* Γ(W, 𝒪_W) = k̄` (A3) | Spaces, done for any `X` with `Γ(X, 𝒪)` a field: `Elliptic.isIso_of_ne_zero`, `not_isZero_structureObj` (`EndUnit.lean`). Open: `GlobalFunctionsIsField h_W` from A3 through `globalFunctionsYonedaRingEquiv` |
+| `θ`, `hθr`, `hθl` | `Hom(𝒪, 𝒪[1]) ≃ H¹`, of dimension 1 over `Γ` (genus 1); `hθl` from `hθr` by centrality of the `Γ(𝒪)`-action on `D(𝒪)`, which commutes with shifts | dimension: Statement S1, discharged in SpacesVerified (étale/Zariski `Along` comparison, MILNOR); centrality and `hθl` from `hθr`: Spaces, done (`Elliptic.comp_eq_comp_shift`, `exists_eq_comp_shift_of_exists_eq_comp`, `Central.lean`) |
+| vanishing for `n ≠ 0, 1` | `Hⁿ(h_W, 𝒪) = 0` for `n ≥ 2` (and `n < 0`) | Statement S1 (02UZ plus the comparison), SpacesVerified |
+| `hfin`, `hbdd` | `Hom(𝒪[n], F) ≃ H^{-n}(h_W, F)` (`homStructureObjAddEquiv`, done), finite-dimensional over `k̄` and bounded for `F ∈ D^b_coh` (08GK plus "coherent on `Spec k̄` ⇒ finite-dimensional") | Statement S3, SpacesVerified (affine comparison) |
+| `hS` | Serre duality with `ω ≅ 𝒪` (A6): `RΓ(F) = 0 ⇒ Hom(F, 𝒪[n]) = 0` | Statement S2, SpacesVerified (`DualizingDegree`, 0C19, 0BY8, 0B40 (4), the `π^×` comparison) |
+| `G`, `ev`, `coev`, `hG` | `Φ_𝒪 ≅ Lπ^*Rπ_*`; the objectwise decomposition `Φ_𝒪 F ≅ ⊕ 𝒪[n_i]` along `coev` of a homogeneous basis, from which the twist session derives `hG` | Statement S4, SpacesVerified (`D(Spec k̄)` semisimple, `FieldDual`); `coev` from the adjunction unit, Spaces |
+| `T`, right adjoint, `ι`, `δ`, triangles (E1) | the triangle of kernels `𝓘_Δ → 𝒪 → Δ_*𝒪` gives `Φ_{𝓘_Δ} → Φ_𝒪 → id` (Lemma 2.25); right adjoint by Proposition 9.3 and Corollary 9.4 (Lemma 9.2 proved) | Spaces |
 
-So E4 needs a `K`-linear category in any case (dual spaces, `K · id`), and E1/E2 need to be
-stated in that linear structure, not only as finrank statements.  Only the dimension of
-`Hom(𝒪_C, 𝒪_C[1])` and the vanishing are finrank/vanishing statements.
-
-**Treating the fibre as a scheme throughout.**  This looks preferable:
-- AxiomMath's Zariski side already has the `K`-linear structure:
-  - `AlgebraicGeometry.modulesLinear` (`TwistedCohomologyLocalization/OverFieldAction`) for a scheme over a field, in the `Spaces` closure, +22 modules;
-  - `R`-linear derived pushforward, pullback, tensor and Fourier–Mukai functors (`DerivedVarieties/FourierMukai/Linear`, closure contains `MilnorPatching.Relative`);
-  - `Hom(𝒪_X, F[i]) ≃ Hⁱ(X, F)` on the Zariski site (`Cohomology/ExtFromStructureSheaf`, in the closure, +6), which matches AxiomMath's `genus` (Zariski `structureSheafCohomology`) with no étale/Zariski comparison of cohomology groups;
-  - abstract Serre functors on linear categories (`DerivedVarieties/SerreFunctors`, in the closure).
-- The comparison is then made once, at the level of `D_qc`:
-  - Stacks 071Q for a represented space, `D_QCoh(𝒪_{W,Zar}) ≌ D_QCoh(𝒪_{h_W})`, is AxiomMath's `Space.representedDualityQuasicoherentDerivedEquivalence` (`Spaces/RepresentedQuasicoherentDerivedSquare`), over the original base `S`, so no change of base scheme is needed.
-  - Its compatibility with `Lf^*` and `Rf_*` is Stacks 08GH (same file).
-  - Both have `MilnorPatching.Relative` in their closure, so they would be tagged inputs (an equivalence is data: the input would be a `Nonempty` of the equivalence with the 08GH squares, or the composite statement Theorem 1.7 needs).
-  - What has to cross is the fibre equivalence: Theorem 10.13 (4) asks that `Φ_{𝓘_{Δ_f}}` restricted to the fibre over a representative be an equivalence on `D^b_coh` (or `D_qc`) of the space fibre; via 071Q and 08GH (and the tensor compatibility, still to locate) this is the scheme-level `Φ_{𝓘_Δ}` on `D_qc(W)`, which E4 shows is an equivalence.
-- Field: E is over `K = k̄`.
-  - Either the representative is taken with `K = k̄` (A1: `Spec k̄` must be an object of the site);
-  - or the scheme-level statement over `k` is deduced from the one over `k̄`. That direction is not formal for essential surjectivity and needs a descent argument along `k̄ / k`, to be avoided.
-  - A1 decides.
+Statements S1–S4 cannot be tagged inputs: the AxiomMath declarations they rest on (`dualizingSheafOverField`, `dualizingComplexOverField`, `representedSmallEtaleModuleEquivalence`) are defined in modules whose closure contains `MilnorPatching.Relative`, so even their statements cannot be imported into `Spaces`. They are stated in Spaces vocabulary, as Hom groups in `D(𝒪_{h_W})`, as `def …Statement : Prop`, and discharged in `SpacesVerified`.
 
 ## A1 and the tensor square for 071Q
 
