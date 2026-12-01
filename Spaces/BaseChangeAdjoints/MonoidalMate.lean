@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 import Mathlib.CategoryTheory.Adjunction.Mates
+import StacksFrontier.CategoryTheory.Monoidal.ConjugateMonoidal
 
 /-!
 # Mates of monoidal transformations are monoidal (doctrinal adjunction)
@@ -27,8 +28,13 @@ composition isomorphism `d_{f,g}` of `(-)^*`, the composition isomorphism of `R(
 * `map_rightAdjointLaxMonoidal_μ_comp_counit`, `map_rightAdjointLaxMonoidal_ε_comp_counit`: the
   structure maps of `R` followed by the counit.
 * `isMonoidal_mateEquiv`: the mate of a monoidal natural transformation is monoidal.
+* `app_unit_comp_η_of_δ`, `isMonoidal_of_δ`: between strong monoidal functors, a natural
+  transformation compatible with the comparison morphisms `δ` and invertible at `𝟙` is compatible
+  with the counits `η`, hence monoidal.  (AxiomMath's `isMonoidal_of_η_of_δ` asks for both; the
+  composition isomorphisms of derived pullback are only known to be compatible with `δ`, Stacks
+  07A4 with 0D6D.)
 
-Mathlib only.
+Mathlib, and AxiomMath's `CategoryTheory.NatTrans.isMonoidal_of_η_of_δ`.
 -/
 
 open CategoryTheory MonoidalCategory Functor Functor.LaxMonoidal Functor.OplaxMonoidal
@@ -65,6 +71,43 @@ theorem map_rightAdjointLaxMonoidal_ε_comp_counit :
   simp [Adjunction.homEquiv_unit]
 
 end RightAdjoint
+
+section StrongMonoidal
+
+variable {F₁ F₂ : C ⥤ D} [F₁.Monoidal] [F₂.Monoidal]
+
+/-- **The unit axiom follows from the tensor axiom**: between strong monoidal functors, a natural
+transformation `σ` invertible at `𝟙` and compatible with the comparison morphisms `δ` at
+`(𝟙, 𝟙)` is compatible with the counits `η`.  (Both `σ_𝟙 ≫ η F₂` and `η F₁` satisfy the left
+unit law of `F₁` at `𝟙`, which determines a morphism `F₁ 𝟙 ⟶ 𝟙` since `F₁ 𝟙 ≅ 𝟙`.) -/
+theorem app_unit_comp_η_of_δ (σ : F₁ ⟶ F₂) [IsIso (σ.app (𝟙_ C))]
+    (hδ : σ.app (𝟙_ C ⊗ 𝟙_ C) ≫ δ F₂ (𝟙_ C) (𝟙_ C) =
+      δ F₁ (𝟙_ C) (𝟙_ C) ≫ (σ.app (𝟙_ C) ⊗ₘ σ.app (𝟙_ C))) :
+    σ.app (𝟙_ C) ≫ η F₂ = η F₁ := by
+  have key : (σ.app (𝟙_ C) ≫ η F₂) ▷ F₁.obj (𝟙_ C) = η F₁ ▷ F₁.obj (𝟙_ C) := by
+    rw [← cancel_epi (δ F₁ (𝟙_ C) (𝟙_ C)), ← cancel_mono (λ_ (F₁.obj (𝟙_ C))).hom,
+      Category.assoc, Category.assoc, left_unitality_hom]
+    have h1 : σ.app (𝟙_ C) ▷ F₁.obj (𝟙_ C) =
+        (σ.app (𝟙_ C) ⊗ₘ σ.app (𝟙_ C)) ≫ F₂.obj (𝟙_ C) ◁ inv (σ.app (𝟙_ C)) := by
+      rw [tensorHom_def_assoc, ← MonoidalCategory.whiskerLeft_comp]
+      simp
+    rw [comp_whiskerRight, h1, Category.assoc, Category.assoc, reassoc_of% hδ.symm,
+      whisker_exchange_assoc, leftUnitor_naturality, left_unitality_hom_assoc,
+      ← NatTrans.naturality_assoc]
+    simp
+  have key2 := congrArg (fun t => t ≫ 𝟙_ D ◁ η F₁) key
+  simp only [← whisker_exchange] at key2
+  rw [← whiskerRight_iff]
+  exact (cancel_epi _).1 key2
+
+/-- Between strong monoidal functors, a natural transformation invertible at `𝟙` and compatible
+with the comparison morphisms `δ` is monoidal. -/
+theorem isMonoidal_of_δ (σ : F₁ ⟶ F₂) [IsIso (σ.app (𝟙_ C))]
+    (hδ : ∀ X Y : C, σ.app (X ⊗ Y) ≫ δ F₂ X Y = δ F₁ X Y ≫ (σ.app X ⊗ₘ σ.app Y)) :
+    NatTrans.IsMonoidal σ :=
+  NatTrans.isMonoidal_of_η_of_δ σ (app_unit_comp_η_of_δ σ (hδ _ _)) hδ
+
+end StrongMonoidal
 
 variable {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ : C' ⥤ D'} {R₂ : D' ⥤ C'} {G : C ⥤ C'} {H : D ⥤ D'}
   (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) [L₁.Monoidal] [L₂.Monoidal] [G.Monoidal] [H.Monoidal]
