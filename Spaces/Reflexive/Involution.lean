@@ -12,7 +12,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §8,
 **Lemma 8.5** (`lem:involution_for_f_perfect`): let `f : Y ⟶ X` be a proper flat morphism of
 Noetherian algebraic spaces.  If `E` is an `f`-perfect pseudo-coherent complex on `Y`, there is a
-canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived `f^!𝒪_X`-reflexive.
+canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived
+`f^!𝒪_X`-reflexive.
 
 ## What is proved
 
