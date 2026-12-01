@@ -277,7 +277,7 @@ theorem sphericalFibreTwist_of : SphericalFibreTwistStatement B S hS := by
   exact isEquivalenceOn_transformOver_shift h06 π π (diagCone π) (-1)
     (isEquivalenceOn_transform_diagCone_of h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK
       h08GK hps hft hN h08H4 hPq h08HP h073B hqcs hiso hleT hpt hF h94 hZ π
-      (isNoetherianSpace_space hqsA hZ x) hπ hfl hs (hext x) (hsplit x))
+      (isNoetherianSpace_space hqsA hZ x) hπ hfl hs (hext x) (hsplit hZ x))
 
 variable (hIR : Mates.Tag08IRInput B S hS) (hU : PullUnitCompInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS) (hid : IsFlatIdInput B S hS)
@@ -329,7 +329,7 @@ theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
       (isEquivalenceOn_transform_diagCone_of h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK
         h08GK hps hft hN h08H4 hPq h08HP h073B hqcs hiso hleT hpt hF h94 hZ
         (e.hom ≫ pullback.snd f x.hom) (isNoetherianSpace_space hqsA hZ x) hπ'
-        (isFlat_of_isPullback' sq hfl) hs (hext x) (hsplit x)))⟩
+        (isFlat_of_isPullback' sq hfl) hs (hext x) (hsplit hZ x)))⟩
 
 end Main
 
