@@ -1,0 +1,36 @@
+\begin{proof}
+	[Proof of \Cref{lem:neeman2023cor5_10}]
+	Since $\mathbf{L}g_1^\ast P_1 \otimes^{\mathbf{L}} \mathbf{L}g_2^\ast P_2$ is perfect, it is compact.
+	Let $E\in D_{\operatorname{qc}}(Y_1\times_S Y_2)$ satisfy for all $n\in \mathbb{Z}$,
+	\begin{displaymath}
+		\operatorname{Hom}(\mathbf{L}g_1^\ast P_1 \otimes^{\mathbf{L}} \mathbf{L}g_2^\ast P_2 [n] , E)\cong 0.
+	\end{displaymath}
+	By tensor--Hom adjunction, and using that $P_1$ compactly generates $D_{\operatorname{qc}}(Y_1)$,
+	\begin{displaymath}
+		\mathbf{R}(g_1)_\ast
+		\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}
+		(\mathbf{L}g_2^\ast P_2,E)\cong 0.
+	\end{displaymath}
+	Choose an \'{e}tale surjection $v\colon V\to S$ with $V$ affine.
+	As $V$ is quasi-compact and $S$ is quasi-separated, $v$ is quasi-compact \cite[\href{https://stacks.math.columbia.edu/tag/073B}{Tag 073B}]{StacksProject}.
+	Moreover, $v$ is separated because $V$ is affine, and $v$ is locally quasi-finite because it is \'{e}tale.
+	Hence, $v$ is quasi-affine by Zariski's main theorem \cite[\href{https://stacks.math.columbia.edu/tag/082J}{Tag 082J}]{StacksProject}.
+	By base change, the projection $Y_1\times_S V\to Y_1$ is \'{e}tale, surjective and quasi-compact, and so $Y_1\times_S V$ is quasi-compact.
+	Choose an \'{e}tale surjection $u\colon U\to Y_1\times_S V$ with $U$ affine, and let $s\colon U\to Y_1$ be the composition of $u$ with the projection $Y_1\times_S V\to Y_1$.
+	Then $s$ is an \'{e}tale surjection with $U$ affine, and $f_1\circ s = v\circ w$, where $w\colon U\to V$ is the composition of $u$ with the projection $Y_1\times_S V\to V$.
+	As $w$ is a morphism of affine schemes, it is affine, and in particular quasi-affine.
+	Thus, $f_1\circ s = v\circ w$ is quasi-affine \cite[\href{https://stacks.math.columbia.edu/tag/03WN}{Tag 03WN}]{StacksProject}.
+	Set $t\colon U\times_S Y_2\to Y_1\times_S Y_2$ to be the base change of $s$. Denote by $h_1$ and $h_2$ respectively the projections from $U\times_S Y_2$ to $U$ and $Y_2$.
+	Flat base change and the perfectness of $P_2$ yield
+	\begin{displaymath}
+		\mathbf{R}(h_1)_\ast
+		\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}
+		(\mathbf{L}h_2^\ast P_2,\mathbf{L}t^\ast E)
+		\cong 0.
+	\end{displaymath}
+	As $U$ is affine, adjunction yields $\operatorname{Hom} (P_2,\mathbf{R}(h_2)_\ast\mathbf{L}t^\ast E[n])=0$ for every $n\in\mathbb{Z}$.
+	Since $P_2$ compactly generates $D_{\operatorname{qc}}(Y_2)$, it follows that $\mathbf{R}(h_2)_\ast\mathbf{L}t^\ast E\cong 0$.
+	As $h_2$ is the base change of the quasi-affine morphism $f_1\circ s\colon U\to S$, it is quasi-affine \cite[\href{https://stacks.math.columbia.edu/tag/03WO}{Tag 03WO}]{StacksProject}.
+	By \Cref{lem:quasi-affine_is_conservative}, $\mathbf{L}t^\ast E\cong 0$.
+	As $t$ is faithfully flat, $E\cong 0$.
+\end{proof}

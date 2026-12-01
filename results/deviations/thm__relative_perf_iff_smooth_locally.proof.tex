@@ -1,0 +1,53 @@
+\begin{proof}
+	In both cases, $E$ has bounded cohomology, and so we can impose this without loss of generality in the proof.
+	First, let $E\in D^b_{\operatorname{qc}}(Y)$ be $f$-perfect.
+	Form a commutative diagram
+	\begin{displaymath}
+		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJWIl0sWzAsMSwiXFxtYXRoY2Fse1l9Il0sWzEsMCwiVSJdLFsxLDEsIlxcbWF0aGNhbHtYfSJdLFswLDEsInEiLDJdLFsyLDMsInAiXSxbMSwzLCJmIiwyXSxbMCwyLCJnIl1d
+		\begin{tikzcd}
+			V & U \\
+			{Y} & {X}
+			\arrow["g", from=1-1, to=1-2]
+			\arrow["q"', from=1-1, to=2-1]
+			\arrow["p", from=1-2, to=2-2]
+			\arrow["f"', from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{displaymath}
+	where $p$ and $q$ are \'{e}tale surjective morphisms from quasi-compact quasi-separated schemes.
+	Choose $s\colon U^\prime \to U$ an \'{e}tale presentation from an affine scheme.
+	We show that $\mathbf{L}q^\ast E$ is $g$-perfect.
+	Consider the fibered squares
+	\begin{displaymath}
+		\begin{tikzcd}
+			{Y\times_{X} U^\prime} & {U^\prime} \\
+			{Y} & {X}
+			\arrow["{f^{\prime\prime}}", from=1-1, to=1-2]
+			\arrow["{p^{\prime\prime}}"', from=1-1, to=2-1]
+			\arrow["{p\circ s}", from=1-2, to=2-2]
+			\arrow["f"', from=2-1, to=2-2]
+		\end{tikzcd}
+		\qquad \textrm{and} \qquad
+		\begin{tikzcd}
+			{V^\prime := V\times_{U} U^\prime} & {U^\prime} \\
+			{V} & {U.}
+			\arrow["{g^\prime}", from=1-1, to=1-2]
+			\arrow["{v}"', from=1-1, to=2-1]
+			\arrow["s", from=1-2, to=2-2]
+			\arrow["g"', from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{displaymath}
+	By \Cref{lem:quasi_affine_diagonal}, $p\circ s$ is quasi-affine.
+	Moreover, as $p\circ s$ is flat,
+	\Cref{prop:relative_perfect_smooth_locality_ascent} implies that $\mathbf{L}(p^{\prime\prime})^\ast E$ is $f^{\prime\prime}$-perfect.
+	Since $f\circ q\circ v = p\circ g\circ v = p\circ s\circ g^\prime$, there is a morphism $k\colon V^\prime \to Y\times_{X} U^\prime$ with $p^{\prime\prime}\circ k = q\circ v$ and $f^{\prime\prime}\circ k = g^\prime$.
+	By base change, $v$ and $p^{\prime\prime}$ are \'{e}tale, and so $q\circ v$ is \'{e}tale.
+	Hence, $k$ is \'{e}tale \cite[\href{https://stacks.math.columbia.edu/tag/05W3}{Tag 05W3}]{StacksProject}; in particular, $k$ is flat.
+	For any $A\in D^b_{\operatorname{qc}}(U^\prime)$, we have
+	\begin{displaymath}
+		\mathbf{L}k^\ast \mathbf{L}(p^{\prime\prime})^\ast E \otimes^{\mathbf{L}} \mathbf{L}(g^\prime)^\ast A \cong \mathbf{L}k^\ast (\mathbf{L}(p^{\prime\prime})^\ast E \otimes^{\mathbf{L}} \mathbf{L}(f^{\prime\prime})^\ast A) \in D^b_{\operatorname{qc}}(V^\prime),
+	\end{displaymath}
+	because $\mathbf{L}k^\ast$ sends $D^b_{\operatorname{qc}}(Y\times_{X} U^\prime)$ to $D^b_{\operatorname{qc}}(V^\prime)$ as $k$ is flat.
+	Thus, $\mathbf{L}v^\ast \mathbf{L}q^\ast E \cong \mathbf{L}k^\ast \mathbf{L}(p^{\prime\prime})^\ast E$ is $g^\prime$-perfect.
+	As $s$ is flat and surjective, \Cref{prop:relative_perfect_smooth_locality_descent} applied to $g$ and $s$ shows $\mathbf{L}q^\ast E$ is $g$-perfect, which shows the desired claim.
+	The converse direction follows from \Cref{cor:smooth_locally_f_perfect_implies_f_perfect}.
+\end{proof}
