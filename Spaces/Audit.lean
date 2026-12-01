@@ -56,6 +56,7 @@ import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
+import Spaces.Elliptic.KernelTriangle
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -63,6 +64,7 @@ import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureTransform
+import Spaces.Elliptic.TwistRestriction
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
@@ -1543,3 +1545,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.structureEval_eq
 #print axioms RelativeFM.Spaces.Elliptic.homEquiv_symm_structureBaseChange
 #print axioms RelativeFM.Spaces.Elliptic.exists_structureCounitLift
+#print axioms RelativeFM.Spaces.Elliptic.kernelFunctorMap_commShift
+#print axioms RelativeFM.Spaces.Elliptic.spanTransformShiftIso
+#print axioms RelativeFM.Spaces.Elliptic.spanTransform_distinguished
+#print axioms RelativeFM.Spaces.Elliptic.res_distinguished
+#print axioms RelativeFM.Spaces.Elliptic.isEquivalence_resFunctor_of_twist

@@ -72,6 +72,7 @@ import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
+import Spaces.Elliptic.KernelTriangle
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -80,6 +81,7 @@ import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
 import Spaces.Elliptic.StructureTransform
+import Spaces.Elliptic.TwistRestriction
 import Spaces.Equivalences.Approximable
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.Compact
