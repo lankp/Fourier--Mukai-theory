@@ -1528,3 +1528,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Kernels.transformOver_commShift
 #print axioms RelativeFM.Spaces.Kernels.spanTransformMap_commShift
 #print axioms RelativeFM.Spaces.Kernels.transformOverMap_commShift
+#print axioms RelativeFM.Spaces.Elliptic.baseChange_comp_diagEval
+#print axioms RelativeFM.Spaces.Elliptic.exists_counit_lift
+#print axioms RelativeFM.Spaces.Elliptic.adjunctionEvaluationData
+#print axioms RelativeFM.Spaces.Elliptic.existsUnique_desc_of_isColimit
+#print axioms RelativeFM.Spaces.Elliptic.finite_of_adjunction
+#print axioms RelativeFM.Spaces.Elliptic.bounded_of_adjunction
