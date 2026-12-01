@@ -1158,6 +1158,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.symmetricDqc
 #print axioms RelativeFM.Spaces.Mates.tensorObj_monoidalDqc_eq_tensorQc
 #print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.tensorRight_monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.monoidalClosedDqc
+#print axioms RelativeFM.Spaces.Mates.ihom_monoidalClosedDqc
+#print axioms RelativeFM.Spaces.Mates.monoidalClosedDqcOfQcqs
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom
@@ -1391,6 +1395,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_μ_comp_counit
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_ε_comp_counit
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mateEquiv
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_conjugateEquiv
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.app_unit_comp_η_of_δ
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_of_δ
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pushPairing_eq_μ
@@ -1406,6 +1411,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullComp_hom_eq
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_hom
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_qc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.adjQc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pushComp_qc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_eqToHom_pullQc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_lam_qc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_theta_qc

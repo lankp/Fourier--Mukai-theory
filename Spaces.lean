@@ -121,6 +121,7 @@ import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
 import Spaces.Mates.Monoidal
+import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPull
 import Spaces.Mates.MonoidalRestrict
 import Spaces.Mates.NonVacuity

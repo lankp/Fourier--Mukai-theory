@@ -43,7 +43,9 @@ That `Lg^*` is *symmetric* monoidal is `Spaces/Mates/BraidedPull.lean`.  That `d
 monoidal natural isomorphism (from `Mates.PullTensorCompInput`, AxiomMath's
 `smallEtaleDerivedPullbackTensorIso_comp`) is `BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`,
 with `isMonoidal_pullComp_hom` (on `D(𝒪)`) and `isMonoidal_pullComp_qc` (on `D_qc`) in
-`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`; the lax monoidal structure of `Rf_*` is
+`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`, where `c_{f,g}` is shown monoidal too
+(`isMonoidal_pushComp_qc`); "closed" is `Spaces/Mates/MonoidalClosed.lean`; the lax monoidal
+structure of `Rf_*` is
 Mathlib's `Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup product
 (`BaseChangeAdjoints.pushPairing_eq_μ`), and the base change maps are monoidal for it
 (`BaseChangeAdjoints.isMonoidal_theta_qc`, doctrinal adjunction `isMonoidal_mateEquiv`).  The

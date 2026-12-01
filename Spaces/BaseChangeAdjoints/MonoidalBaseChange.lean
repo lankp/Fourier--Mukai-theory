@@ -6,7 +6,7 @@ import Spaces.BaseChange.Cube
 import Spaces.Mates.Qcqs
 
 /-!
-# The base change map `θ_□` is monoidal (Stacks 0H9A, cup products)
+# The composition isomorphisms and the base change map `θ_□` are monoidal (Stacks 0H9A)
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), proof of
 **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`): the left boundary of the diagram
@@ -19,6 +19,9 @@ of `L(-)^*` is monoidal (GL26 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`, monoida
   0D6D is a monoidal natural isomorphism, for the monoidal structures `pullMonoidal` (Stacks 07A4);
 * `isMonoidal_pullComp_hom`, `isMonoidal_pullComp_qc`: hence so are the composition isomorphisms
   of `pullPushData` on `D(𝒪)` (`pullComp_hom_eq`) and of `lemma_2_13` on `D_qc`;
+* `isMonoidal_pushComp_qc`: the composition isomorphisms `c_{f,g}` of `Rf_*` (Stacks 0D6E) of
+  `lemma_2_13`, conjugate to `d_{f,g}⁻¹`, are monoidal for the lax monoidal structures of the right
+  adjoints (doctrinal adjunction, `isMonoidal_conjugateEquiv`; GL26 Lemma 2.13, monoidal part);
 * `isMonoidal_lam_qc`: hence so is `λ_□` of `lemma_2_13`;
 * `isMonoidal_theta_qc`: hence (doctrinal adjunction, `isMonoidal_mateEquiv`) `θ_□` of
   `lemma_2_13`, the mate of `λ_□`, is monoidal for the lax monoidal structures of `Rf_*`, `Rf'_*`
@@ -140,6 +143,48 @@ theorem isMonoidal_pullComp_qc {X Y Z : Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z
   apply ObjectProperty.hom_ext
   exact hD
 
+
+/-- The adjunction `Lf^* ⊣ Rf_*` of `lemma_2_13`, typed by the functors `pullQc`, `pushQc` of
+`D_qc` (so that the monoidal structures of `D_qc` apply to it). -/
+abbrev adjQc {X Y : Sp B S hS hZ} (f : X ⟶ Y) :
+    pullQc h08F4 f.hom ⊣ pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs :=
+  (lemma_2_13 hZ h08F4 h08FA).adj f
+
+include hcomp hA in
+/-- **GL26 Lemma 2.13, monoidal (`c_{f,g}`), on `D_qc`**: the composition isomorphism
+`R(f ≫ g)_* ≅ Rf_* ⋙ Rg_*` of `lemma_2_13` (Stacks 0D6E) is monoidal for the lax monoidal
+structures of the right adjoints (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the
+relative cup product, `pushPairing_eq_μ`).  `c_{f,g}⁻¹` is the conjugate of `d_{f,g}`
+(`PullPushData.conj_comp_inv`), monoidal by `isMonoidal_pullComp_qc`, so `c_{f,g}` is monoidal by
+doctrinal adjunction (`isMonoidal_conjugateEquiv`). -/
+theorem isMonoidal_pushComp_qc {X Y Z : Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Y.obj h08F5
+    letI := monoidalDqc Z.obj h08F5
+    letI := pullQcMonoidal hassoc h08F4 h08F5 f.hom
+    letI := pullQcMonoidal hassoc h08F4 h08F5 g.hom
+    letI := pullQcMonoidal hassoc h08F4 h08F5 (f ≫ g).hom
+    letI := (adjQc h08F4 h08FA f).rightAdjointLaxMonoidal
+    letI := (adjQc h08F4 h08FA g).rightAdjointLaxMonoidal
+    letI := (adjQc h08F4 h08FA (f ≫ g)).rightAdjointLaxMonoidal
+    NatTrans.IsMonoidal (F₁ := pushQc h08FA (f ≫ g).hom (isQcqsHom (f ≫ g)).qc
+        (isQcqsHom (f ≫ g)).qs)
+      (F₂ := pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs ⋙
+        pushQc h08FA g.hom (isQcqsHom g).qc (isQcqsHom g).qs)
+      ((lemma_2_13 hZ h08F4 h08FA).pushComp f g).hom := by
+  let := monoidalDqc X.obj h08F5; let := monoidalDqc Y.obj h08F5
+  let := monoidalDqc Z.obj h08F5
+  let := pullQcMonoidal hassoc h08F4 h08F5 f.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 g.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 (f ≫ g).hom
+  let := (adjQc h08F4 h08FA f).rightAdjointLaxMonoidal
+  let := (adjQc h08F4 h08FA g).rightAdjointLaxMonoidal
+  let := (adjQc h08F4 h08FA (f ≫ g)).rightAdjointLaxMonoidal
+  let e : pullQc h08F4 (f ≫ g).hom ≅ pullQc h08F4 g.hom ⋙ pullQc h08F4 f.hom :=
+    (lemma_2_13 hZ h08F4 h08FA).pullComp f g
+  have : NatTrans.IsMonoidal e.hom := isMonoidal_pullComp_qc hassoc hcomp hA h08F4 h08F5 h08FA f g
+  rw [← (lemma_2_13 hZ h08F4 h08FA).conj_comp_inv f g]
+  exact isMonoidal_conjugateEquiv (adjQc h08F4 h08FA (f ≫ g))
+    ((adjQc h08F4 h08FA g).comp (adjQc h08F4 h08FA f)) e.inv
 
 /-- The identification `Lk₁^* = Lk₂^*` of `D_qc` along an equality `k₁ = k₂` is monoidal. -/
 theorem isMonoidal_eqToHom_pullQc {X Y : AlgebraicSpaces B S hS} {k₁ k₂ : X ⟶ Y} (h : k₁ = k₂) :

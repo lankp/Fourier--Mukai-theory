@@ -28,6 +28,8 @@ composition isomorphism `d_{f,g}` of `(-)^*`, the composition isomorphism of `R(
 * `map_rightAdjointLaxMonoidal_μ_comp_counit`, `map_rightAdjointLaxMonoidal_ε_comp_counit`: the
   structure maps of `R` followed by the counit.
 * `isMonoidal_mateEquiv`: the mate of a monoidal natural transformation is monoidal.
+* `isMonoidal_conjugateEquiv`: the conjugate of a monoidal natural transformation of strong
+  monoidal left adjoints is monoidal for lax structures compatible with the adjunctions.
 * `app_unit_comp_η_of_δ`, `isMonoidal_of_δ`: between strong monoidal functors, a natural
   transformation compatible with the comparison morphisms `δ` and invertible at `𝟙` is compatible
   with the counits `η`, hence monoidal.  (AxiomMath's `isMonoidal_of_η_of_δ` asks for both; the
@@ -156,5 +158,34 @@ theorem isMonoidal_mateEquiv (α : G ⋙ L₂ ⟶ L₁ ⋙ H) [NatTrans.IsMonoid
     erw [← δ_natural_assoc]
     rw [tensorHom_comp_tensorHom_assoc, hθ, hθ]
     rfl
+
+section Conjugate
+
+variable {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
+  [L₁.Monoidal] [L₂.Monoidal] [R₁.LaxMonoidal] [R₂.LaxMonoidal] [adj₁.IsMonoidal] [adj₂.IsMonoidal]
+
+/-- **Doctrinal adjunction, for conjugates.**  If `L₁ ⊣ R₁` and `L₂ ⊣ R₂` have strong monoidal
+left adjoints and lax monoidal right adjoints compatible with the adjunctions
+(`Adjunction.IsMonoidal`, e.g. `Adjunction.rightAdjointLaxMonoidal`), the conjugate
+`R₁ ⟶ R₂` of a monoidal natural transformation `σ : L₂ ⟶ L₁` is monoidal.  (The converse is
+AxiomMath's `Adjunction.isMonoidal_conjugateEquiv_symm`.) -/
+theorem isMonoidal_conjugateEquiv (σ : L₂ ⟶ L₁) [NatTrans.IsMonoidal σ] :
+    NatTrans.IsMonoidal (conjugateEquiv adj₁ adj₂ σ) := by
+  constructor
+  · apply (adj₂.homEquiv _ _).symm.injective
+    simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
+      conjugateEquiv_counit, Adjunction.map_ε_comp_counit_app_unit]
+    rw [σ.naturality_assoc, Adjunction.map_ε_comp_counit_app_unit,
+      NatTrans.IsMonoidal.app_unit_comp_η]
+  · intro X Y
+    apply (adj₂.homEquiv _ _).symm.injective
+    simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
+      conjugateEquiv_counit, Adjunction.map_μ_comp_counit_app_tensor]
+    rw [σ.naturality_assoc, Adjunction.map_μ_comp_counit_app_tensor,
+      NatTrans.IsMonoidal.app_tensor_comp_δ_assoc, ← δ_natural_assoc,
+      tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, conjugateEquiv_counit,
+      conjugateEquiv_counit]
+
+end Conjugate
 
 end RelativeFM.Spaces.BaseChangeAdjoints
