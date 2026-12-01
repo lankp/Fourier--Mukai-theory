@@ -104,7 +104,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 
 ```bash
 scripts/check_statements.sh              # 23 results (Mathlib only)
-scripts/check_statements.sh --spaces     # 11 results (algebraic spaces)
+scripts/check_statements.sh --spaces     # 13 results (algebraic spaces)
 scripts/check_statements.sh --verified   # 548 results (unconditional)
 ```
 
