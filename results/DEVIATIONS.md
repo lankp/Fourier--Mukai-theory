@@ -7,9 +7,6 @@ into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof
 argument differs), **stronger** (the Lean statement is more general).  A result that
 is not listed is formalized as stated, by the argument of the paper.
 
-**Being completed**: 1 files still record differences in free-form
-docstring sections that are not yet entries here.
-
 ## GL26
 
 ### Lem 2.4 (`lem:localizing_iff_cpt_gen`)
@@ -241,7 +238,7 @@ Replacement statement:
 
 ### Lem 2.23 (`lem:neeman188`)
 
-* **statement** — GL26 states case (1) with `f`, the base change of `g` along `v`, of finite Tor dimension. Here `g` is assumed perfect (then so is `f`, Stacks 0E4R for flat `v`). This is the form used for GL26 Lemma 9.1, where `g` is flat.  (`SpacesVerified/Duality/PerfectBaseChange.lean`)
+* **statement** — In case (1), `f` is assumed perfect where GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but that equivalence is not proved here.  (`SpacesVerified/Duality/FlatPerfectBaseChange.lean`)
 
 ### Lem 2.24 (`lem:neeman189`)
 
@@ -854,6 +851,10 @@ Replacement proof:
 \end{proof}
 ```
 
+### Lem 6.7 (`lem:perfect_locus_open`)
+
+* **proof** — The proof works with the derived fibres at residue-field points of an affine étale chart and Stacks 0BYP (Letz, Proposition 2.5) to find `D(f) ∋ z` on which every fibre is perfect; GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W. The two conditions are equivalent by 068W.  (`SpacesVerified/Lemma67.lean`)
+
 ### Lem 6.10 (`lem:fm_cube_locally_finite_tor_dimension`)
 
 * **stronger** — `lemma_6_10` assumes only that `f₁` and `f₂` are flat (flatness of `f_i'`, `g_i`, `g_i'` follows by base change, Stacks 03MO); the Noetherian and properness hypotheses of Setup 2.20 are not used.  (`Spaces/Dbcoh/TorIndependent.lean`)
@@ -1182,6 +1183,11 @@ Replacement proof:
 \end{proof}
 ```
 
+### Cor 6.18 (`cor:noetherian_base_change_for_relative_perfectness`)
+
+* **proof** — After the quasi-affine case for `s ≫ t`, GL26 shows that `L(t')^*K` is bounded and pseudo-coherent and applies Theorem 6.16 (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), (6) ⇒ (1), over `T`; here Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`) is applied to the cartesian square between the cubes of `s ≫ t` and of `t`, whose lower arrow is flat and surjective.  (`Spaces/Dbcoh/Corollary618.lean`)
+* **stronger** — No hypothesis on `K` is needed (GL26: `K ∈ D^b_coh`), and `f₁` need not be flat (over `Y₂` symmetrically, `corollary_6_18_snd`).  (`Spaces/Dbcoh/Corollary618.lean`)
+
 ### Lem 7.12 (`lem:pseudofunctoriality_isos_are_conjugate`)
 
 * **stronger** — The square is any commutative square of algebraic spaces and the functors are on `D(𝒪)`; GL26 fixes a square of quasi-compact quasi-separated algebraic spaces (diagram `diag:abstract_base_change`) and works on `D_qc`.  (`Spaces/BaseChange/PullPush.lean`)
@@ -1434,6 +1440,10 @@ Replacement proof:
 ### Lem 9.1 (`lem:base_change_relative_formula`)
 
 * **stronger** — "`f` proper and of finite presentation" enters only through the two premises; the proof uses that `f` is flat and that `S`, `S'` are Noetherian (to apply the first premise), and `Y`, `Y'` are quasi-compact and quasi-separated (objects of `Sp`), not assumed Noetherian.  (`Spaces/BaseChangeAdjoints/UpperTimes.lean`)
+
+### Lem 9.2 (`lem:base_change_relative_dualizing_complex`)
+
+* **proof** — Lemma 9.1 (`lem:base_change_relative_formula`) is not used: the base change map `β_□` is not assumed invertible, and the compact generator is twisted as `L(g')^*P₀` with `Rf_*(P₀^∨ ⊗^L E)` perfect (Lemma 5.7, `lem:f_perf_implies_perf_preserved`), in place of GL26's `Rf_*(P ⊗^L E)`, before Lemma 5.13 (`lem:zero_iff_pushforward_zero`) is applied.  (`Spaces/BaseChangeAdjoints/Lemma92.lean`)
 
 ### Lem 9.5 (`lem:left_adjoint`)
 

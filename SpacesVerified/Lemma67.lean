@@ -28,8 +28,10 @@ representative of `p`, is open (`lemma_6_7_unconditional`; independent of the re
 * The image of `D(f)` in `|X|` is open (Stacks 03IR, AxiomMath's `isOpenMap_pointsMap_of_isEtale`)
   and lies in the locus.
 
-GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W; the fibres at residue field
-points used here are equivalent by 068W.
+Deviation (proof): The proof works with the derived fibres at residue-field points of an affine
+étale chart and Stacks 0BYP (Letz, Proposition 2.5) to find `D(f) ∋ z` on which every fibre is
+perfect; GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W.  The two conditions
+are equivalent by 068W.
 -/
 
 noncomputable section

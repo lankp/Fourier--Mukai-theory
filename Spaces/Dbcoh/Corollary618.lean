@@ -27,7 +27,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * `isNoetherianSpace_yonedaSpace_of_isEtale`: an affine scheme étale over a Noetherian algebraic
   space is a Noetherian algebraic space (Stacks 03E8).
 
-## Proof, and the difference from GL26's
+## Proof
 
 As in GL26, choose an étale surjective `s : U ⟶ T` from an affine scheme
 (`RelPerfect.exists_affine_etale_chart`, Stacks 03H6); `s ≫ t` is quasi-affine by Lemma 2.19
@@ -50,6 +50,14 @@ arrow is the base change of `s`, hence flat and surjective; so Proposition 4.6
 (`RelPerfect.prop_4_6`) applies, which is the content of Theorem 6.16, (6) ⇒ (1), and needs no
 hypothesis on `K` beyond `K ∈ D_qc`.  This avoids identifying the cube of `s` over `T` with the
 cube of `s ≫ t` over `S`.
+
+## Deviations
+
+Deviation (proof): After the quasi-affine case for `s ≫ t`, GL26 shows that `L(t')^*K` is bounded
+and pseudo-coherent and applies Theorem 6.16
+(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), (6) ⇒ (1), over `T`; here
+Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`) is applied to the cartesian
+square between the cubes of `s ≫ t` and of `t`, whose lower arrow is flat and surjective.
 
 ## Hypotheses
 
@@ -204,8 +212,10 @@ include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN h
 /-- **Corollary 6.18, over `Y₁`** (`cor:noetherian_base_change_for_relative_perfectness`): let
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and
 `f₂ : Y₂ ⟶ S'` proper and flat.  If `K` is relatively perfect over `Y₁`, then `L(t')^*K` is
-relatively perfect over `Y₁ ×_{S'} T`.  No hypothesis on `K` is needed (GL26: `K ∈ D^b_coh`),
-and `f₁` need not be flat. -/
+relatively perfect over `Y₁ ×_{S'} T`.
+
+Deviation (stronger): No hypothesis on `K` is needed (GL26: `K ∈ D^b_coh`), and `f₁` need not be
+flat (over `Y₂` symmetrically, `corollary_6_18_snd`). -/
 theorem corollary_6_18_fst (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : IsRelPerfOverFst f₁ f₂ K) :

@@ -21,7 +21,7 @@ is monoidal closed.
 * `monoidalClosedDqcOfQcqs`: for `X` quasi-compact and quasi-separated, with the coherator of
   Stacks 0CR4 (`coheratorAdj`).
 
-## Deviation
+## Rendering
 
 Mathlib's `MonoidalClosed` asks for a right adjoint of `E ⊗ -`; GL26's internal Hom is the right
 adjoint of `- ⊗ E`.  The two are identified by the symmetry (`tensorLeftIsoTensorRight`), which
