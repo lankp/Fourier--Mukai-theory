@@ -42,7 +42,7 @@ subcategory (`highHomVanishing`), so it contains the thick envelope of `G`, whic
 object (Stacks 0GFD with 0AED); then Stacks 0GFH ((7) ⇒ (1), `QuasiPerfect.Tag0GFHInput`) gives
 `E ∈ D^-`.  GL26 says only "similarly"; this is the argument via 0GFH which GL26 cites.
 
-## Differences from GL26
+## Rendering
 
 * `Hom(G[t], E) ≅ 0` is rendered as "every morphism `G[t] ⟶ E` is zero".
 * `D_{qc,Z}(X)` is `Supported.DqcZ X Z` with its standard `t`-structure `Supported.stdT`; a

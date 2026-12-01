@@ -100,12 +100,11 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
-  h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hcomp in
+  h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty in
 /-- **Corollary 12.5 (1), "in particular"** (`cor:FM_partners_detects_surjectivity`): in
 Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic spaces, `f_i : Y_i ⟶ S'` proper
 flat), if `Y₁` and `Y₂` are Fourier–Mukai `S'`-partners, then `Y₁ ×_{S'} T` and `Y₂ ×_{S'} T` are
@@ -141,13 +140,13 @@ theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
   have hKtb : IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) :=
     (corollary_12_5 h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK
       h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
-      hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hZ hcomp f₁ f₂ t h1012
+      hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hZ f₁ f₂ t h1012
       h1013 h124 hS' hT hf₁ hfl₁ hf₂ hfl₂ hK.1.2 hK.2 h1 h2 true (fun _ => h94)).1 hKb
   -- `L(t')^*K` over `T` satisfies the hypotheses of Lemma 10.9 (Corollary 6.18)
   have hKt₁ := corollary_6_18_fst h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
-    hN hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h1
+    hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h1
   have hKt₂ := corollary_6_18_snd h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
-    hN hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
+    hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hKtq : Dqc _ (baseChangeKernel f₁ f₂ t K) := h4 (cubeMap f₁ f₂ t) K hK.1.2
   have hKtpc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 (cubeMap f₁ f₂ t) K hK.2
   have hLT := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5

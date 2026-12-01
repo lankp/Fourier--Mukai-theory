@@ -18,7 +18,7 @@ different definition (flat, locally of finite presentation, pseudo-coherent with
 dimension over `X`); GL26 compares them in `rem:comparison_stacks_project`, which AxiomMath
 does not prove (`AXIOMMATH_MAP.md`, A.6).  Nothing of 0DKN is used here.
 
-## Differences from GL26
+## Rendering
 
 GL26 states both definitions for a morphism of quasi-compact quasi-separated algebraic
 spaces.  The Lean `Prop`s impose the same condition on every morphism `f`; for qcqs `f`

@@ -22,15 +22,18 @@ representative `t : Spec(k) ⟶ S` of `p`, `L(t')^*K` is relatively perfect over
   `Supp(K)`, since `f₁ ∘ f₂' ∘ t'` factors through `t`, whose image is `{p}`.
 * `lemma_6_13`: the three conclusions of the lemma.
 
-## Differences from GL26
+## Deviations
 
-The Lean statement assumes only `p ∉ (f₁ ∘ f₂')(Supp(K))`: none of the hypotheses of Setup 2.20
-(Noetherian spaces, `f_i` proper and flat) nor `K ∈ D^b_coh` is used (GL26 uses them to know
-that `(f₁ ∘ f₂')(Supp(K))` is closed, which the statement does not need).  GL26's proof goes
-through Lemma 2.9 (`lem:support_is_cohomological_for_finite_type_cohomology`) and Lemma 2.8
-(`lem:factor_residual_gerbes`); here the vanishing is AxiomMath's
-`isZero_smallEtaleDerivedModulePullback_of_disjoint` (Stacks 08GF, 04K5), the tagged input
-`LP26.PullbackDisjointInput`.  "`Φ(E) ≅ 0` for all `E ∈ D_qc`" is proved for all `E ∈ D(𝒪)`.
+Deviation (stronger): The Lean statement assumes only `p ∉ (f₁ ∘ f₂')(Supp(K))`: none of the
+hypotheses of Setup 2.20 (Noetherian spaces, `f_i` proper and flat) nor `K ∈ D^b_coh` is used
+(GL26 uses them to know that `(f₁ ∘ f₂')(Supp(K))` is closed, which the statement does not
+need), and `Φ_{L(t')^*K}(E) ≅ 0` is proved for every `E ∈ D(𝒪)`, not only `E ∈ D_qc`.
+
+Deviation (proof): The vanishing is Stacks 08GF and 04K5 (AxiomMath's
+`isZero_smallEtaleDerivedModulePullback_of_disjoint`, the tagged input
+`LP26.PullbackDisjointInput`); GL26's proof goes through Lemma 2.9
+(`lem:support_is_cohomological_for_finite_type_cohomology`) and Lemma 2.8
+(`lem:factor_residual_gerbes`).
 -/
 
 noncomputable section

@@ -53,17 +53,14 @@ containing `G` is all of `T`.
   Theorem 1.17 and Proposition 9.1.19) was deleted in wave 6 (`results/OPEN_INPUTS.md`
   row 6.16): the headline uses 09SN.
 
-## Deviations from the paper's statement
+## Hypotheses
 
 * Compactness is `RelativeWeakApprox.IsCompactAb` (the additive `Hom(G, -)` preserves
   `Type v₁`-small coproducts), and `⟨G⟩‾` is formed with `Type v₁`-small coproducts.
-* The paper's hypothesis "`T` is compactly generated" is not assumed: the proof uses only
-  that `G` is compact, that `T` has small coproducts, and 09SN (whose own hypothesis is
-  that the given compact family generates).  The Lean statement is stronger in this
-  respect.
-* The converse direction depends on the tagged Stacks input `Tag09SN C` (row in
-  `results/ASSUMPTIONS.md`), with AxiomMath's `IsCompactObject` replaced by `IsCompactAb`
-  (see `Prelim/Stacks09SN.lean`).
+* The converse direction depends on Stacks 09SN, here the hypothesis `Tag09SN C`, with
+  AxiomMath's `IsCompactObject` replaced by `IsCompactAb` (see `Prelim/Stacks09SN.lean`); it
+  is discharged in `Spaces.Stacks.lemma_2_4`, whose docstring records the differences from
+  the paper.
 -/
 
 @[expose] public section
@@ -168,9 +165,7 @@ with small (`Type v₁`-indexed) coproducts satisfying Stacks 09SN, and `G` a co
 (`RelativeWeakApprox.IsCompactAb`).  Then `G` compactly generates `C` (zero detection by
 the shifts of `G`, `IsPaperGenerator G`) if and only if `⟨G⟩‾ = C`.
 
-The paper assumes in addition that `C` is compactly generated; this is not needed.  The
-converse direction uses Stacks 09SN in place of Neeman's Bousfield localization (module
-docstring). -/
+The comparison with the paper is recorded at `Spaces.Stacks.lemma_2_4`. -/
 theorem lemma_2_4 [HasCoproducts.{v₁} C] (h09SN : Tag09SN C)
     {G : C} (hG : IsCompactAb G) :
     IsPaperGenerator G ↔

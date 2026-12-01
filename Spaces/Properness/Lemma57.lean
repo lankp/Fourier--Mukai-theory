@@ -46,7 +46,7 @@ Let `P ∈ Perf(Y)` and `M = E ⊗^L P`.
 GL26 says "`D^b_coh`" in step 1–2 and "freely appeal to Lemma 4.3"; the Lean proof makes each
 step explicit.  The order `E ⊗^L P` of GL26's Definition 5.1 is kept.
 
-## Differences from GL26
+## Hypotheses
 
 * The statement is GL26's, with GL26's hypotheses: `f` proper (`IsProperHom`), `X`, `Y` Noetherian
   (`IsNoetherianSpace`, Stacks 03EA), `E` pseudo-coherent; `IsRelativelyPerfect` and

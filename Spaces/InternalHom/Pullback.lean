@@ -5,8 +5,8 @@ import Spaces.InternalHom.Basic
 # GL26 Lemma 2.16 (`lem:gortz_wedhorn_internal_hom`)
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2,
-**Lemma 2.16**: for a morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces, the
-canonical morphism
+**Lemma 2.16** (`lem:gortz_wedhorn_internal_hom`): for a morphism `f : Y ⟶ X` of quasi-compact
+quasi-separated algebraic spaces, the canonical morphism
 
 `Lf^* 𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)`
 
@@ -55,10 +55,11 @@ The étale-local proof of GL26 needs, besides those, AxiomMath's composition law
 contains `MilnorPatching.Relative`, outside the `Spaces` closure (wave 11 report), so the proof
 belongs in `SpacesVerified`.
 
-## Differences from GL26
+## Deviations
 
-* The coherators are data (`adjX`, `adjY`); the lemma holds for every `f : Y ⟶ X` for which they
-  exist, in particular for qcqs `X`, `Y` (GL26's hypothesis), see `lemma_2_16_perfect_qcqs`.
+Deviation (stronger): The coherators are data (`adjX`, `adjY`), so the lemma holds for every
+`f : Y ⟶ X` for which they exist; GL26 assumes `X`, `Y` quasi-compact and quasi-separated, the
+case `lemma_2_16_perfect_qcqs`.
 -/
 
 noncomputable section

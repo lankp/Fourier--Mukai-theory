@@ -39,15 +39,17 @@ implies `P(W₂)`: the open part of the square is isomorphic to `W₁`, `V` to a
 satisfy W.A. (`P(W₁)`, `satisfiesWA_space`, `satisfiesWA_of_iso`), and Proposition 5.8
 (`prop:A8`, `proposition_5_8`) gives W.A. for `W₂`.
 
-## Difference from LP26
+## Deviations
 
-* LP26 assumes moreover that `X` has quasi-finite separated diagonal.  The statements here do not:
-  the induction starts at the empty open subspace rather than at the schematic locus, so only
-  affine spaces enter and no hypothesis on the diagonal is used.  The statements are therefore
-  stronger than the paper's.
-* Weak approximability is `SumUniverse.SatisfiesPaperWA.{u}`: LP26 Definition 2.1 with
-  compactness and coproducts for `Type u`-indexed direct sums, the sums of AxiomMath's model (as in
-  `proposition_5_8`).  Its `t`-structure is existential.
+Deviation (stronger): `X` is not assumed to have quasi-finite separated diagonal (LP26 assumes
+it): the induction starts at the empty open subspace rather than at the schematic locus, so only
+affine spaces enter and no hypothesis on the diagonal is used.
+
+## Rendering
+
+Weak approximability is `SumUniverse.SatisfiesPaperWA.{u}`: LP26 Definition 2.1 with compactness
+and coproducts for `Type u`-indexed direct sums, the sums of AxiomMath's model (as in
+`proposition_5_8`).  Its `t`-structure is existential, as in LP26 Definition 2.1.
 
 ## What is not proved
 

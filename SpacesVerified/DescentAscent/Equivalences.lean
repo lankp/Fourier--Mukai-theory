@@ -2,6 +2,7 @@
 import Spaces.DescentAscent.Theorem1013
 import Spaces.DescentAscent.Lemma109
 import SpacesVerified.BaseChangeAdjoints.Corollary94
+import SpacesVerified.BaseChangeAdjoints.Lemma92
 import SpacesVerified.ReflexiveLocus
 import SpacesVerified.RelPerfect
 import SpacesVerified.Section6
@@ -14,11 +15,11 @@ The `§10` results of `Spaces/DescentAscent/` with Corollary 9.4 proved
 
 * `lemma_10_9_unconditional`: **Lemma 10.9** (`lem:equivalences_induced`), as stated;
 * `proposition_10_12_unconditional`: **Proposition 10.12** (`prop:ascending`), as stated;
-* `proposition_10_11_one_of_lemma_9_2`: **Proposition 10.11 (1)** (`prop:descent`,
-  `prop:descent1`), as stated, from **Lemma 9.2** (`lem:base_change_dualizing_complex`,
-  `Spaces.BaseChangeAdjoints.Lemma92Statement`, open);
-* `theorem_10_13_one_iff_two_of_lemma_9_2`: **Theorem 10.13** (`thm:descent_ascent`), (1) ⇔ (2),
-  from Lemma 9.2.
+* `proposition_10_11_one_unconditional`: **Proposition 10.11 (1)** (`prop:descent`,
+  `prop:descent1`), as stated, with **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`)
+  proved (`lemma_9_2_unconditional`);
+* `theorem_10_13_one_iff_two_unconditional`: **Theorem 10.13** (`thm:descent_ascent`), (1) ⇔ (2),
+  likewise.
 
 The statements are those of `Spaces`; their deviations are recorded there.  Non-vacuity: the
 hypotheses (Setup 2.20 with `K` pseudo-coherent and relatively perfect over both factors) hold for
@@ -85,13 +86,11 @@ theorem proposition_10_12_unconditional : Spaces.DescentAscent.Proposition1012St
     (hsrc := quasiCompactSource B S hS) (h32 := Section6.lemma32Statement B S hS)
     (h44 := lemma_4_4_unconditional) (corollary_9_4_unconditional B S hS)
 
-/-- **Proposition 10.11 (1)** (`prop:descent`, `prop:descent1`), from **Lemma 9.2**
-(`lem:base_change_dualizing_complex`, `h92`, open), every other input proved: in Setup 2.20 with
+/-- **Proposition 10.11 (1)** (`prop:descent`, `prop:descent1`), unconditional (Lemma 9.2,
+`lem:base_change_relative_dualizing_complex`, is `lemma_9_2_unconditional`): in Setup 2.20 with
 `S'`, `T` Noetherian and `t : T ⟶ S'` faithfully flat (flat and surjective) and quasi-affine, if
 `Φ_{K_T}` is fully faithful (an equivalence) on `D^b_coh`, so is `Φ_K`. -/
-theorem proposition_10_11_one_of_lemma_9_2
-    (h92 : Spaces.BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS)
-      (Duality.tag0E55 B S hS)) :
+theorem proposition_10_11_one_unconditional :
     Spaces.DescentAscent.Proposition1011OneStatement B S hS :=
   Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4 (h06 := tag06UQ B S hS)
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
@@ -107,7 +106,7 @@ theorem proposition_10_11_one_of_lemma_9_2
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IKp := properness08IK B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := lemma_4_4_unconditional) (h92 := h92)
+    (h44 := lemma_4_4_unconditional) (h92 := lemma_9_2_unconditional B S hS)
     (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
@@ -118,14 +117,12 @@ theorem proposition_10_11_one_of_lemma_9_2
     (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS)
     (corollary_9_4_unconditional B S hS)
 
-/-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, from **Lemma 9.2**
-(`lem:base_change_dualizing_complex`, `h92`, open), every other input proved: in Setup 2.20 with
+/-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, unconditional (Lemma 9.2,
+`lem:base_change_relative_dualizing_complex`, is `lemma_9_2_unconditional`): in Setup 2.20 with
 `S'` Noetherian and `K` pseudo-coherent and relatively perfect over both factors, `Φ_K` is fully
 faithful (an equivalence) on `D^b_coh` iff `Φ_{K_T}` is so for every quasi-affine `t : T ⟶ S'`
 from a Noetherian space. -/
-theorem theorem_10_13_one_iff_two_of_lemma_9_2
-    (h92 : Spaces.BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS)
-      (Duality.tag0E55 B S hS))
+theorem theorem_10_13_one_iff_two_unconditional
     (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)} (hKq : Spaces.Dqc _ K)
@@ -148,7 +145,7 @@ theorem theorem_10_13_one_iff_two_of_lemma_9_2
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IKp := properness08IK B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := lemma_4_4_unconditional) (h92 := h92)
+    (h44 := lemma_4_4_unconditional) (h92 := lemma_9_2_unconditional B S hS)
     (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
@@ -164,5 +161,5 @@ end RelativeFM.SpacesVerified.DescentAscent
 
 #print axioms RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
 #print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
-#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
+#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_unconditional

@@ -35,7 +35,7 @@ and only the projection map is not invertible in general.  It is invertible at `
 The tagged AxiomMath inputs `Tag08INInput` (Stacks 08IN, `Spaces/BaseChange/Inputs.lean`) and
 `Tag08F4Input` (Stacks 08F4, `Spaces/AxiomMathInputs.lean`); no new input.
 
-## Differences from GL26
+## Rendering
 
 * "`Φ ≅ id_{D_qc(Y)}`" is rendered as an isomorphism of functors `D_qc(Y) ⥤ D(𝒪_Y)`,
   `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` (`lemma_2_25Iso`); since `(Dqc Y).ι` is fully faithful, this
@@ -43,9 +43,6 @@ The tagged AxiomMath inputs `Tag08INInput` (Stacks 08IN, `Spaces/BaseChange/Inpu
   (`lemma_2_25IsoQc`).
 * The base `S` of GL26 is an object `S'` of `AlgebraicSpaces B S hS` (`Spaces/Statements/Main.lean`,
   common conventions); `Y ×_{S'} Y` is `pullback f f` and `Δ` is Mathlib's `pullback.diagonal f`.
-* The proof uses only that `f` is separated (part of proper).  The theorem `lemma_2_25` carries the
-  paper's hypotheses (Noetherian `S'`, `Y`; `f` proper and flat); `lemma_2_25_of_isProper` is the
-  form with only properness.
 -/
 
 noncomputable section
@@ -206,7 +203,11 @@ def lemma_2_25IsoQc (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf :
     ((Dqc Y).liftCompιIso _ _ ≪≫ lemma_2_25Iso f h4 hIN hf ≪≫ (Functor.leftUnitor _).symm))
 
 /-- **Lemma 2.25** (`lem:funct_on_kernel`) with only the hypothesis its proof uses: for a proper
-morphism `f : Y ⟶ S'` of algebraic spaces, `Φ_{RΔ_*𝒪_Y} ≅ id` on `D_qc(Y)`. -/
+morphism `f : Y ⟶ S'` of algebraic spaces, `Φ_{RΔ_*𝒪_Y} ≅ id` on `D_qc(Y)`.
+
+Deviation (stronger): The proof uses only that `f` is separated (part of proper),
+`lemma_2_25_of_isProper`; GL26 assumes `S`, `Y` Noetherian and `f` proper and flat, as
+`lemma_2_25` does. -/
 theorem lemma_2_25_of_isProper (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
     (hf : IsProperHom f) :
     Nonempty ((Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι) :=

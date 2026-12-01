@@ -41,13 +41,10 @@ Tagged AxiomMath inputs, and the premises `h312` (Proposition 3.12 (3) ⇒ (1)),
 (`BaseChangeAdjoints.Lemma92Statement`, Lemma 9.2), which gives the adjunction
 `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` through Proposition 9.3 (`BaseChangeAdjoints.prop_9_3_of`).
 
-## Deviations
+## Rendering
 
-* "Faithfully flat" is rendered as flat and surjective.
-* GL26 argues with cones of the unit (counit) on `D^b_coh`; here the unit and counit are shown
-  invertible on `D_qc` and Lemma 10.9 transfers the conclusion to `D^b_coh`, as in the proof of
-  Proposition 10.12.
-* Part (2) (`prop:descent2_closed`, closed points) is not in this file.
+"Faithfully flat" is rendered as flat and surjective.  Part (2) (`prop:descent2_closed`, closed
+points) is in `Proposition1011Two.lean`.
 -/
 
 noncomputable section
@@ -203,7 +200,12 @@ end Transport
 Noetherian, `f_i` proper flat) with `t` quasi-affine and faithfully flat, let
 `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`.  If
 `Φ_{L(t')^*K}` is fully faithful (`equiv = false`), resp. an equivalence (`equiv = true`), on
-`D^b_coh`, then so is `Φ_K`.  "Faithfully flat" is rendered as flat and surjective. -/
+`D^b_coh`, then so is `Φ_K`.  "Faithfully flat" is rendered as flat and surjective.
+
+Deviation (proof): The unit and counit of `Φ_K ⊣ Φ_{K'}` are shown invertible on `D_qc`, and
+Lemma 10.9 (`lem:equivalences_induced`) transfers the conclusion to `D^b_coh`, as in the proof of
+Proposition 10.12 (`prop:ascending`); GL26 argues with the cones of the unit (counit) on
+`D^b_coh`. -/
 def Proposition1011OneStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}

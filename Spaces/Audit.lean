@@ -79,6 +79,7 @@ import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
+import Spaces.Kernels.Induced
 
 /-!
 # Axiom audit of the algebraic-space layer
@@ -824,7 +825,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverFst_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverSnd_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_14
-#print axioms RelativeFM.Spaces.Dbcoh.isQuasiAffineHom_hom
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_of_one
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_of_one
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_one_iff_six
@@ -1520,3 +1520,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Equivalences.approximable_of_mem
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_fieldDual
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_remark_2_6
+
+-- GL26 Definition C.3 (`Spaces/Kernels/Induced.lean`)
+#print axioms RelativeFM.Spaces.Kernels.spanTransformMap
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap_comp
+#print axioms RelativeFM.Spaces.Kernels.IsInducedByKernelMorphism
+#print axioms RelativeFM.Spaces.Kernels.spanTransform_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOver_commShift
+#print axioms RelativeFM.Spaces.Kernels.spanTransformMap_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap_commShift

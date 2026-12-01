@@ -38,13 +38,13 @@ four steps are isomorphisms of right adjoints: with `K₀ = 𝐑𝓗om(E, f^×�
                                                 `f`-quasi-perfect by Lemma 5.10)
 `≅ E ⊗^L Lf^*G`                                 (Proposition 5.16: `ν : E ≅ 𝐑𝓗om(K₀, f^×𝒪_X)`).
 
-## Differences from GL26
+## Deviations
 
-GL26 assumes `f` proper and `X`, `Y` Noetherian.  The Lean statement assumes only that `f`
-satisfies the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact quasi-separated, `X`
-quasi-separated) and that `X` is quasi-compact: Propositions 5.12 and 5.16 and Lemma 5.10 are
-proved in that generality, and properness is not used.  So the statement is the paper's with
-weaker hypotheses.  Pseudo-coherence of `E` is used (Lemma 5.10, Lemma 2.11).
+Deviation (stronger): GL26 assumes `f` proper and `X`, `Y` Noetherian.  The Lean statement assumes
+only that `f` satisfies the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact
+quasi-separated, `X` quasi-separated) and that `X` is quasi-compact: Propositions 5.12 and 5.16
+and Lemma 5.10 are proved in that generality, and properness is not used.  Pseudo-coherence of
+`E` is used (Lemma 5.10, Lemma 2.11).
 
 ## Inputs
 

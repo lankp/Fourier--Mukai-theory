@@ -46,13 +46,18 @@ universe (`AlgebraicGeometry.Space.derivedCategoryBPlus_isCoherentOnSite_sheafHo
 not identify that complex with `smallEtaleDerivedSheafHom` (`ℝ𝓗om` here).  Claim (3) is therefore
 left open (`results/COVERAGE.md`).
 
-## Differences from GL26
+## Rendering
 
 * The hypothesis on `f` is `IsQcqsHom hZ f` (`Y` qcqs, `X` quasi-separated, `f` qcqs) together
   with `X` quasi-compact: exactly "morphism of qcqs algebraic spaces".
 * `𝒪_X` is `𝒪_X[0] = (singleFunctor 0).obj (SheafOfModules.unit _)`, which lies in `D_qc(X)` by
-  `StructureSheafQcohInput`.  Claim (2) is proved for every `P ∈ D^b_qc(X)`, which is stronger.
+  `StructureSheafQcohInput`.
 * GL26's first claim is stated for `E ∈ D_qc(Y)`; `IsQuasiPerfect` includes `E ∈ D_qc(Y)`.
+
+## Deviations
+
+Deviation (stronger): The second claim, `𝐑𝓗om(E, f^×𝒪_X) ∈ D^b_qc(Y)` for `E` pseudo-coherent, is
+proved with `𝒪_X` replaced by any `P ∈ D^b_qc(X)`.
 
 ## Assumptions
 

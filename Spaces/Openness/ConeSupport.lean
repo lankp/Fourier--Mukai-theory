@@ -36,11 +36,11 @@ with `Li^*C ≇ 0` for a representative `i` of `q`), which is `Supp(C)` by Lemma
 
 `h29 : Points.lemma_2_9Statement` (GL26 Lemma 2.9, proved in `SpacesVerified`).
 
-## Differences from GL26
+## Relation to GL26
 
-GL26 quotes Lemma 12.2 (`lem:independence_for_rep_with_ff_or_eq`) to pass from one representative
-to all; here the hypotheses of `loci_eq_compl_of_cones` are for every representative, and the
-independence is that of `Lt₁^*C ≅ 0` (`isZero_pull_fst_iff`).
+The hypotheses of `loci_eq_compl_of_cones` are for every representative, and the independence of
+the representative is that of `Lt₁^*C ≅ 0` (`isZero_pull_fst_iff`); the comparison with the paper
+is recorded at Theorem 12.3 (`Spaces/Openness/Theorem123.lean`).
 
 ## Non-vacuity
 

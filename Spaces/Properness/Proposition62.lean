@@ -26,7 +26,7 @@ has bounded cohomology.
 (`proposition_6_2_mpr`, and `proposition_6_2 : Proposition62Statement`), from Theorem 5.18
 (`thm:adjoint_dqc_for_f-quasi-perfect`), Lemma 5.10 and Lemma 6.1.
 
-## Differences from GL26
+## Hypotheses
 
 * Conditional on Proposition 3.12, (3) ⇒ (1) (as Lemma 5.7 is), otherwise tagged inputs only.
 * `E ∈ D^-_coh(Y)` is `DminusCoh Y E` (bounded above, all cohomology sheaves quasi-coherent and

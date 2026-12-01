@@ -35,15 +35,13 @@ quasi-separated algebraic spaces, `j : U ⟶ X` a quasi-compact open immersion a
   adjunction `Lf^* ⊣ Rf_*` (`LP26.pullPushZAdj`) `Hom(G[n], Rf_* E) = 0`, so `Rf_* E ≅ 0` and
   `E ≅ 0` by conservativity (GL26 Lemma 3.2 with Lemma A.3).
 
-## Differences from the paper
+## Scope
 
-* A.2 and A.3 are proved in greater generality (`_general`); `lemma_A_2`, `lemma_A_3` are the
-  paper's statements.  The quasi-compactness of `j` is not used.
-* **A.7 is not proved here for every quasi-affine `f`**: GL26's Lemma 3.2 is unconditional only in
-  `SpacesVerified` (`lemma_3_2_unconditional`, Stacks 081X and 086S, whose modules are outside
-  the `Spaces` import closure), so `lemma_A_7_of_factorization` needs the factorization
-  `f = j ≫ p`.  The unconditional form is `lemma_A_7_of_conservative` with
-  `lemma_3_2_unconditional`, in `SpacesVerified`.
+A.7 is proved here for a quasi-affine `f` given with a factorization `f = j ≫ p`
+(`lemma_A_7_of_factorization`), and for `f` with `Rf_*` conservative on `D_qc`
+(`lemma_A_7_of_conservative`): GL26's Lemma 3.2 is unconditional only in `SpacesVerified`
+(`lemma_3_2_unconditional`, Stacks 081X and 086S, whose modules are outside the `Spaces` import
+closure), where the unconditional form is assembled.
 
 ## Assumptions
 
@@ -87,8 +85,11 @@ theorem lemma_A_2_general (h08F4 : Tag08F4Input B S hS) (hpb : PullbackSupportIn
 
 /-- **Lemma A.2** (`lem:support_for_pullback`).  Let `f : Y ⟶ X` be a morphism of
 quasi-compact quasi-separated algebraic spaces, `j : U ⟶ X` a quasi-compact open immersion and
-`Z = |X| ∖ |U|`.  Then `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)`.  None of the hypotheses on `f`,
-`X`, `Y`, `j` is needed (`lemma_A_2_general`); they are omitted. -/
+`Z = |X| ∖ |U|`.  Then `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)`.
+
+Deviation (stronger): None of the hypotheses on `f`, `X`, `Y`, `j` (quasi-compact
+quasi-separated spaces, `j` a quasi-compact open immersion) is used: the inclusion holds for every
+morphism `f` and every subset `Z ⊆ |X|` (`lemma_A_2_general`); they are omitted here. -/
 theorem lemma_A_2 (h08F4 : Tag08F4Input B S hS) (hpb : PullbackSupportInput B S hS)
     {Y X U : AlgebraicSpaces B S hS} (f : Y ⟶ X) (j : U ⟶ X) (E : D B S hS X)
     (hE : Dqc X E)
@@ -115,7 +116,10 @@ theorem lemma_A_3_general (h08FA : Tag08FAInput B S hS) (h0AFJ : Tag0AFJInput B 
 quasi-compact quasi-separated algebraic spaces, `j : U ⟶ X` a quasi-compact open immersion and
 `Z = |X| ∖ |U|`.  Then `Rf_*(D_{qc,f⁻¹(Z)}(Y)) ⊆ D_{qc,Z}(X)`.  Used: `Y` quasi-compact and
 `X`, `Y` quasi-separated (so `f` is quasi-compact and quasi-separated, Stacks 073B), `j` an open
-immersion (so `Z` is closed); the quasi-compactness of `X` and of `j` is not needed. -/
+immersion (so `Z` is closed).
+
+Deviation (stronger): The quasi-compactness of `X` and of `j` is not used; `lemma_A_3_general`
+holds for every quasi-compact quasi-separated `f` and every closed `Z`. -/
 theorem lemma_A_3 (h08FA : Tag08FAInput B S hS) (h0AFJ : Tag0AFJInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) {Y X U : AlgebraicSpaces B S hS}

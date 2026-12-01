@@ -42,7 +42,8 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   lies in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
   (`nonVacuity_lemma_6_14`), and all six conditions of Theorem 6.16 hold for it
   (`nonVacuity_prop_6_15`, `nonVacuity_faithfullyFlat`; every point has a representative, and a
-  morphism from a field to a quasi-separated space is quasi-affine, `isQuasiAffineHom_hom`).
+  morphism from a field to a quasi-separated space is quasi-affine,
+  `Points.Representative.isQuasiAffineHom_hom`).
   The statement hypothesis `RelPerfect.Lemma44Statement` is proved in `SpacesVerified`.
 * **Corollary 1.4** (`Corollary14Statement`, `Spaces/Dbcoh/Corollary14.lean`): the base space is
   Noetherian and its identity proper (`nonVacuity_proposition_6_8`), and the zero kernel lies in

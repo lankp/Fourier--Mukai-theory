@@ -50,14 +50,13 @@ class.
   `SumUniverse.InPreferredClass.{w}`
   (Neeman 2024, Definition 2.9 and Remark 2.11).
 
-## Differences from the paper
+## Deviations
 
-* The aisle equality `Coprod.{w}({G[n]}) = gluedLe` is proved without assuming that a
-  `t`-structure with that aisle exists, and needs `Type w`-indexed coproducts in `D` (the
-  swindle); GL26 works in compactly generated categories, which have them.
-* The hypotheses `Hom(G'[-n], G') = 0` for `n ≫ 0`, `m > 0` and "`G_U` generates" are not used
-  by the proof (nor by GL26's); they are kept in `lemma_A_1` as in the paper and dropped in
-  `lemma_A_1_core`.
+Deviation (stronger): The aisle equality `Coprod({G[n]}) = gluedLe` is proved without assuming
+that a `t`-structure with that aisle exists (it uses `Type w`-indexed coproducts in `D`, which the
+paper's compactly generated categories have), and without the hypotheses `Hom(G'[-n], G') = 0` for
+`n ≫ 0`, `m > 0` and "`G_U` generates" (`lemma_A_1_core`); `lemma_A_1` carries the paper's
+hypotheses.
 
 ## Assumptions
 
