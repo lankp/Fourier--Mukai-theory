@@ -125,6 +125,7 @@ import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
 import Spaces.Mates.Monoidal
+import Spaces.Mates.DeltaMonoidal
 import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPseudofunctor
 import Spaces.Mates.MonoidalPull

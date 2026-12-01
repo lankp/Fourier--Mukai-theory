@@ -34,10 +34,11 @@ The other monoidal clauses of Lemma 2.13: `D_qc(X)` symmetric monoidal (`monoida
 (`BaseChangeAdjoints.isMonoidal_pullComp_qc`); the projection maps of `Lf^* ⊣ Rf_*` invertible
 (Stacks 08IN, `BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13`).
 
-## Not rendered
+## Elsewhere
 
-The `Δ`-compatibility of `⊗` and `𝐑𝓗om` in each variable ("closed `Δ`-category", Stacks
-0FPK–0FPN).
+The `Δ`-compatibility of `⊗` and `𝐑𝓗om` in each variable ("closed `Δ`-category") is
+`Spaces/Mates/DeltaMonoidal.lean`; that of the constraints (Stacks 0FPK–0FPN) is the statement
+`MonoidalShiftStatement` there, not proved.
 
 ## Inputs
 
@@ -206,8 +207,8 @@ product of Stacks 0B6C):
 3. each adjunction `Lf^* ⊣ Rf_*` is compatible with the monoidal structures
    (`Adjunction.IsMonoidal`).
 `D_qc(X)` closed is `monoidalClosedDqc`; the `Δ` clauses are `Spaces/Mates/DeltaQc.lean` (for
-`d`, `c` and the adjunctions); the `Δ`-compatibility of `⊗`, `𝐑𝓗om` is not rendered (module
-docstring). -/
+`d`, `c` and the adjunctions) and `Spaces/Mates/DeltaMonoidal.lean` (for `⊗`, `𝐑𝓗om`; the
+constraints are `MonoidalShiftStatement`, not proved). -/
 theorem lemma_2_13_monoidal :
     (∀ Y : Sp B S hS hZ,
       letI := monoidalDqc Y.obj h08F5
