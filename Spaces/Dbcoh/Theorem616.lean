@@ -94,7 +94,7 @@ theorem isQuasiAffineHom_hom (hZ : B.Contains (⊤_ Scheme.{u}))
     (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
     {X : AlgebraicSpaces B S hS} (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (x : Representative X) : IsQuasiAffineHom x.hom :=
-  Points.lemma_2_19 hZ hcomp hX (x.siteObject B S hS X.1)
+  Points.lemma_2_19 hZ hX (x.siteObject B S hS X.1)
     (inferInstanceAs (Scheme.IsQuasiAffine (Spec (.of x.carrier)))) x.hom
 
 section Theorem

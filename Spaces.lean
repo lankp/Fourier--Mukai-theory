@@ -33,6 +33,7 @@ import Spaces.Conservative.Flat
 import Spaces.Conservative.Inputs
 import Spaces.Conservative.NonVacuity
 import Spaces.Conservative.QuasiAffine
+import Spaces.Conservative.QuasiAffineComposition
 import Spaces.Dbcoh.Coherent
 import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
