@@ -213,13 +213,12 @@ variable (h09M8 : LP26.Tag09M8Input B S hS) (h09MB : LP26.Tag09MBInput B S hS)
   (hO : QuasiPerfect.StructureSheafQcohInput B S hS) (h06 : Tag06UQInput B S hS)
   (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input B S hS)
   (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {Y₁ Y₂ : AlgebraicSpaces B S hS}
   [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangulated]
   (Φ : (Dqc Y₁).FullSubcategory ⥤ (Dqc Y₂).FullSubcategory) [Φ.CommShift ℤ]
   [Φ.PreservesZeroMorphisms]
 
-include h09M8 h09MB h312c hR hF h08F4 h08FA hLE hGE hO h06 hPq h08F5 hGEt hLEt h08G8 in
+include h09M8 h09MB h312c hR hF h08F4 h08FA hLE hGE hO h06 hPq h08F5 hGEt hLEt in
 /-- **Remark 2.6, (3) ⇒ (4)** (`rmk:equivalences_induced`): for Noetherian algebraic spaces
 `Y₁`, `Y₂` and `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` commuting with shifts, if `Φ` restricts to an equivalence
 `D^b_coh(Y₁) ⟶ D^b_coh(Y₂)`, then it restricts to an equivalence `Perf(Y₁) ⟶ Perf(Y₂)`.  GL26
@@ -241,7 +240,7 @@ theorem isEquivalenceOn_perf_of_dbCoh (hY₁ : IsNoetherianSpace hZ Y₁)
         DbCoh X A.obj ∧
           homologicallyFinite (fun F : (Dqc X).FullSubcategory => DbCoh X F.obj) A :=
     fun {X} _ hX => funext fun A => propext
-      ⟨fun hA => ⟨perf_le_dbCoh hPq h08F5 hGEt hLEt hO h08G8 hX.1 _ hA,
+      ⟨fun hA => ⟨perf_le_dbCoh hPq h08F5 hGEt hLEt hO hX.1 _ hA,
         homologicallyFinite_of_perf h09M8 h09MB hZ hX.1 hX.2.1 A hA⟩,
       fun hA => perf_of_homologicallyFinite h312c hR hF h08F4 h08FA hLE hGE hO hZ hX A hA.1 hA.2⟩
   rw [e hY₁, e hY₂]

@@ -72,7 +72,7 @@ theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
     (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
     (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
     (hPq : LP26.PerfectQcohInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
-    (h08FU : LP26.Tag08FU2Input B S hS) (h073B : LP26.Tag073BInput B S hS)
+    (h073B : LP26.Tag073BInput B S hS)
     (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
     (hle : TensorIsLEInput B S hS) (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
     (hN : ProperNoetherianInput B S hS) (hGEt : PerfectTensorGEInput B S hS)
@@ -111,7 +111,7 @@ theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
     · exact (h26'.out 1 4).2
         ((isEquivalenceOn_iff_of_iso e (perf_le_dqc hPq) (perf_le_dqc hPq)).1 h)
   exact remark_2_7_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IK
-    h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂ hK
+    h08IKp hPq h08HP h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂ hK
     (e₁.2 hFe)
 
 end RelativeFM.Spaces.Equivalences

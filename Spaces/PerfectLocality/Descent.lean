@@ -42,7 +42,7 @@ The first claim is AxiomMath's Stacks 08H4 for algebraic spaces
 flat surjective quasi-compact `f` is a one-member fpqc covering (`FpqcOfFlatSurjectiveInput`,
 Stacks 03MQ); `m`-pseudo-coherence descends along fpqc coverings for objects of `D_QCoh`
 (`Tag0DL1Input`, Stacks 0DL1), and pseudo-coherence is `m`-pseudo-coherence for every `m`
-(`LP26.Tag08FU2Input`, Stacks 08FU (2)).  For Noetherian `X`, `Y`, the morphism `f` is
+(`LP26.tag08FU2`, Stacks 08FU (2)).  For Noetherian `X`, `Y`, the morphism `f` is
 quasi-compact because `Y` is quasi-compact and `X` quasi-separated (Stacks 073B,
 `LP26.Tag073BInput`).  GL26's proof reduces to schemes through an étale chart and Görtz–Wedhorn
 22.52 and then uses Stacks 08FU; AxiomMath's 0DL1 contains that reduction.
@@ -60,7 +60,7 @@ quasi-compact because `Y` is quasi-compact and `X` quasi-separated (Stacks 073B,
 ## Assumptions
 
 The tagged AxiomMath inputs `PseudoCoherentPullbackInput`, `Tag0DL1Input`,
-`FpqcOfFlatSurjectiveInput` (this directory), `LP26.PerfectPullbackInput`, `LP26.Tag08FU2Input`,
+`FpqcOfFlatSurjectiveInput` (this directory), `LP26.PerfectPullbackInput`,
 `LP26.Tag073BInput`; nothing else.
 -/
 
@@ -98,9 +98,8 @@ theorem lemma_3_7_perf (h08H6 : LP26.PerfectPullbackInput B S hS)
   h08H6 f E hE
 
 variable (h0DL1 : Tag0DL1Input B S hS) (hfpqc : FpqcOfFlatSurjectiveInput B S hS)
-  (h08FU : LP26.Tag08FU2Input B S hS)
 
-include h0DL1 hfpqc h08FU in
+include h0DL1 hfpqc in
 /-- **Faithfully flat quasi-compact descent of pseudo-coherence**: for `f : Y ⟶ X` flat,
 surjective and quasi-compact, and `E ∈ D_qc(X)`, if `Lf^*E` is pseudo-coherent then so is `E`
 (Stacks 03MQ, 0DL1, 08FU (2)). -/
@@ -109,12 +108,12 @@ theorem isPseudoCoherent_of_isPseudoCoherent_pull {X Y : AlgebraicSpaces B S hS}
     (E : D B S hS X) (hE : Dqc X E) (h : IsPseudoCoherent Y ((pull f).obj E)) :
     IsPseudoCoherent X E := by
   have hcov := hfpqc f (I := Unit) hqc hf hs
-  refine (h08FU X E).2 fun m => ?_
-  exact (h0DL1 (fun _ : Unit => f) hcov E hE m).2 fun _ => (h08FU Y _).1 h m
+  refine (LP26.tag08FU2 X E).2 fun m => ?_
+  exact (h0DL1 (fun _ : Unit => f) hcov E hE m).2 fun _ => (LP26.tag08FU2 Y _).1 h m
 
 variable (h08H4 : PseudoCoherentPullbackInput B S hS) (h073B : LP26.Tag073BInput B S hS)
 
-include h0DL1 hfpqc h08FU h073B in
+include h0DL1 hfpqc h073B in
 /-- **Lemma 3.7**, converse, pseudo-coherent reading
 (`lem:pseudocoherence_affine_faithfully_flat_cover`): for a faithfully flat (flat and surjective)
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(X)`, if `Lf^*E` is
@@ -124,10 +123,10 @@ theorem lemma_3_7_converse_pseudoCoherent (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y)
     (f : Y ⟶ X) (hf : IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X)
     (hE : Dqc X E) (h : IsPseudoCoherent Y ((pull f).obj E)) : IsPseudoCoherent X E :=
-  isPseudoCoherent_of_isPseudoCoherent_pull h0DL1 hfpqc h08FU f hf hs
+  isPseudoCoherent_of_isPseudoCoherent_pull h0DL1 hfpqc f hf hs
     (h073B hZ X.2 hX.2.1 hY.1 f.hom) E hE h
 
-include h0DL1 hfpqc h08FU h08H4 h073B in
+include h0DL1 hfpqc h08H4 h073B in
 /-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), pseudo-coherent reading,
 as an equivalence: for a faithfully flat morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is. -/
@@ -136,6 +135,6 @@ theorem lemma_3_7 (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Dqc X E) :
     IsPseudoCoherent X E ↔ IsPseudoCoherent Y ((pull f).obj E) :=
   ⟨lemma_3_7_pseudoCoherent h08H4 f,
-    lemma_3_7_converse_pseudoCoherent h0DL1 hfpqc h08FU h073B hZ hX hY f hf hs E hE⟩
+    lemma_3_7_converse_pseudoCoherent h0DL1 hfpqc h073B hZ hX hY f hf hs E hE⟩
 
 end RelativeFM.Spaces.PerfectLocality

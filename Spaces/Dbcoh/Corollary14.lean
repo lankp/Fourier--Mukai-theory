@@ -93,7 +93,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
   (hPq : LP26.PerfectQcohInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -105,7 +105,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
 
-include h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps
+include h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps
   hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt hpp in
 /-- **Corollary 1.4, (1) ⇒ (2)** (`cor:preservation`), without Theorem 1.3: for a Noetherian
 algebraic space `S'`, proper `f_i : Y_i ⟶ S'` and `E ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, if `E` is
@@ -122,7 +122,7 @@ theorem corollary_1_4_mp (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : Alg
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hP := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   have hEpc : IsPseudoCoherent _ E := isPseudoCoherent_of_dminusCoh h08IKp hZ hP hE
-  exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs hiso
+  exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso
       hle hpt hN h08GK hps hft hZ f₁ f₂ hS' hf₁ hf₂ (dqc_of_dminusCoh hE) hEpc hrel,
     fun hrel => QuasiPerfectRest.proposition_5_6_mp f₁ f₂ hpp
       (lemma_5_7_of_proposition_3_12 h312 h08IKp h08GK hps hft hpt h08FA h08F5 h08FAb hPq h08IN hO
@@ -161,7 +161,7 @@ variable (h13 : theorem_1_3Statement B S hS)
   (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
   (h08I3 : Tag08I3PerfectInput B S hS)
 
-include h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps
+include h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps
   hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt hpp h13 h08F3 hsum h0GFD I hPQs h54 h08I3 h06 hsuppT
   h0AEC h0AED h09M8 h09JB h073B2 hsrc in
 /-- **Corollary 1.4** (`cor:preservation`), the statement of the paper, **conditional on
@@ -175,11 +175,11 @@ theorem corollary_1_4_of_theorem_1_3 : Corollary14Statement B S hS := by
   have hP := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   have hEq : Dqc _ E := dqc_of_dminusCoh hE
   have hEpc : IsPseudoCoherent _ E := isPseudoCoherent_of_dminusCoh h08IKp hZ hP hE
-  have hmp := corollary_1_4_mp h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs
+  have hmp := corollary_1_4_mp h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs
     hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hf₁
     hf₂ hE
   refine ⟨proposition_6_8 h13 h08F3 hsum h0GFD I hPQs h54 h08F4 h08F5 h08H4 h08IK hPq h08HP
-    h08FU h073B hqcs hiso hle hpt hN h08GK hps hft h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED
+    h073B hqcs hiso hle hpt hN h08GK hps hft h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED
     h09M8 hZ f₁ f₂ hS' hf₁ hf₂ E hEq hEpc, hmp.2, fun h => ?_⟩
   refine ((h13 hZ (pullback.snd f₁ f₂) hY₂ hP (isProperHom_snd hf₁) E hEq hEpc).out 3 1).1 ?_
   exact (QuasiPerfectRest.proposition_5_6 f₁ f₂ hZ h06 h08F5 h08FA h08IN h09JB h09M8 hPq hpp

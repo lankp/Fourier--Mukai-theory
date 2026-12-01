@@ -19,11 +19,25 @@ Gorenstein curve with `H⁰(𝒪_C) = k̄`, of genus one, with `ω_C ≅ 𝒪_C`
 | item | content | status | estimate |
 |---|---|---|---|
 | A1 | `Spec k̄ ⟶ Spec k ⟶ X` represents the same point; `Spec k̄` in the site | open | ~100 |
-| A2 | the fibre over `k̄` is the base change of the fibre over `k`: a scheme, geometrically integral (Mathlib instance), of dimension 1, of genus one (Stacks 0BY9: AxiomMath `Curves/GenusCurve/BaseChange`, closure +416) | open | ~300 |
-| A3 | `H⁰(C, 𝒪_C) = k̄` (Stacks 0BUG(7): AxiomMath `isIso_globalSections_of_isProper`, closure +14) | open | ~50 |
-| A4 | `C` proper and Gorenstein over `k̄` (properness of the fibre; Gorenstein base change, AxiomMath `Spaces/Morphisms/Gorenstein/BaseChange`; space-level to scheme-level Gorenstein) | open | ~350 |
+| A2 | the base change `Z_K` of the fibre `Z ⟶ Spec k` to a field extension `K` (e.g. `k̄`) is proper, geometrically integral, integral, of dimension 1 and of genus one (`Elliptic.IsGenusOneCurve.of_isPullback`, `isProper_of_isPullback`, `IsGenusOneCurve.isIntegral`; Stacks 0BY9). Remaining: `Z_K` as an algebraic space over `Spec K` (needs A1) | done (scheme level) | — |
+| A3 | `H⁰(Z, 𝒪_Z) = k` for `Z` proper geometrically integral (`Elliptic.IsGenusOneCurve.isIso_globalSections`, Stacks 0BUG (7)); applied to `Z_K` by A2 | done (scheme level) | — |
+| A4 | `Z` proper (`Elliptic.isProper_of_fibre`, `IsEllipticFibration.exists_fibre`); Gorenstein local rings pass to `Z_K` (`Elliptic.isGorensteinLocalRing_stalk_baseChange`, Stacks 0C03). Open: `f` Gorenstein ⇒ the local rings of the fibre scheme `Z` are Gorenstein (see below) | partly done | 500–800 |
 | A5 | `C` projective (Stacks 0A26; AxiomMath, closure +1 208). Not needed on the twist route | — | — |
-| A6 | `ω_C ≅ 𝒪_C` (Stacks 0FW1; not in AxiomMath): `ω_C` invertible of degree 0 with `h⁰(ω_C) = h¹(𝒪_C) = 1`, and a nonzero section of a degree-0 invertible sheaf on an integral proper curve has no zero | open (literature) | ~400–600 |
+| A6 | `ω_C ≅ 𝒪_C` (Stacks 0FW1; not in AxiomMath; AxiomMath's 0E3K, `Quot/C1764Prereq/GenusOneFibreTrivial.lean`, is for genus-one fibres of prestable, i.e. at-worst-nodal, families and is a private lemma; it does not cover the cuspidal fibres that Reminder 11.2 allows, so it is not used): `ω_C` invertible of degree 0 with `h⁰(ω_C) = h¹(𝒪_C) = 1`, and a nonzero section of a degree-0 invertible sheaf on an integral proper curve has no zero | open (literature) | ~400–600 |
+
+Open step of A4: `f` Gorenstein (AxiomMath's `Space.IsGorenstein`: Gorenstein fibre local rings in
+every étale chart) ⇒ every local ring of the fibre scheme `Z = Y ×_X Spec k` is Gorenstein.  AxiomMath's
+base change of Gorenstein morphisms of spaces (`Spaces/Morphisms/Gorenstein/BaseChange`) needs the
+base change locally of finite type, which `Spec k ⟶ X` is not.  Route: for `z ∈ Z` take an étale
+chart `U ⟶ V` of `f` at the image of `z`; `V ×_X Spec k` is étale over `Spec k`, a disjoint union of
+spectra of finite separable extensions `k_i ⊇ κ(v)`; `U ×_X Spec k ⟶ Z` is étale and
+`U ×_V Spec k_i = U_v ×_{κ(v)} k_i`, whose local rings are Gorenstein by 0C03 applied to the fibre
+`U_v` (locally of finite type over `κ(v)`); Gorenstein descends along the étale map to `Z` (flat local
+homomorphism with field fibres, Stacks 0BJL).
+
+Non-vacuity of `IsGenusOneCurve`: AxiomMath gives `genus = 1` and `H⁰ = k` for a Weierstrass cubic
+(`Stacks/WeierstrassFamilyFibres`, +387 modules); geometric integrality and dimension one of a
+smooth Weierstrass cubic are not in AxiomMath (~300 lines).
 
 ## B. The kernel
 
@@ -65,7 +79,7 @@ A1, and from E at the fibres of A. About 200 lines.
 
 | block | estimate |
 |---|---|
-| A1–A4, A6 | ~1 200–1 400 |
+| A1, A4 (rest), A6 | ~1 000–1 500 |
 | B1' | 800–1 200 |
 | D2, assembly | ~250 |
 | E1–E3 | ~1 000–1 200 |
@@ -162,3 +176,53 @@ Notes for the separate session:
   3. `T` is fully faithful on `Ω`, hence fully faithful (Bridgeland's criterion, also to be proved).
   4. Essential surjectivity: the image contains `Ω`, and the essential image of a fully faithful exact functor containing a spanning class is everything
      (Serre duality).
+
+## Interface between E1/E2 and E4
+
+The fibre statement (E) is applied to one curve `C` over one field `K` (`K = k̄`, A1–A4): a proper
+Gorenstein integral curve with `H⁰(C, 𝒪_C) = K` and `h¹(𝒪_C) = 1`.  The category is
+`D^b_coh(C)`, the spherical object is `E = 𝒪_C` with `d = 1`, the kernel is `𝓘_Δ` on `C ×_K C`.
+The facts used, and the form each is needed in:
+
+| fact | used for (Seidel–Thomas, RHMS09 2.16) | form needed |
+|---|---|---|
+| `Hom(F, G)` finite dimensional over `K` for `F, G ∈ D^b_coh(C)` | Serre duality to dual spaces; `G F` in `⟨E⟩` | `K`-linear (finite-dimensional `K`-vector spaces) |
+| `Hom(𝒪_C, 𝒪_C) = K · id` | `T(E) ≅ E[1 - d]`; `ev` is the projection on the `K`-summand | `K`-linear and multiplicative (the identity spans) |
+| `Hom(𝒪_C, 𝒪_C[1])` of dimension 1 | `T(E) ≅ E[1 - d]` | finrank |
+| `Hom(𝒪_C, 𝒪_C[n]) = 0` for `n ≠ 0, 1` | `T(E) ≅ E[1 - d]` | vanishing |
+| Serre duality `Hom(𝒪_C, F[n]) ≅ Hom(F, 𝒪_C[1 - n])^∨`, natural in `F` (from `ω_C ≅ 𝒪_C`, A6, and duality for the proper Cohen–Macaulay curve) | spanning class `{E[m]} ∪ E^⊥`; essential surjectivity | `K`-linear (dual vector space), natural |
+| `Φ_{𝓘_Δ} ≅ T_{𝒪_C}[-1]` (E1): `Φ_{𝒪}(F) = RΓ(C, F) ⊗_K 𝒪_C` with `ev : Φ_𝒪 ⟶ id` from the triangle `𝓘_Δ → 𝒪 → Δ_*𝒪` | identifies the functor of Theorem 1.7 with the twist | an iso of exact functors; `ev` induces bijections `Hom(𝒪[m], Φ_𝒪 F) ≅ Hom(𝒪[m], F)` |
+
+So E4 needs a `K`-linear category in any case (dual spaces, `K · id`), and E1/E2 need to be
+stated in that linear structure, not only as finrank statements.  Only the dimension of
+`Hom(𝒪_C, 𝒪_C[1])` and the vanishing are finrank/vanishing statements.
+
+**Treating the fibre as a scheme throughout.**  This looks preferable:
+- AxiomMath's Zariski side already has the `K`-linear structure:
+  - `AlgebraicGeometry.modulesLinear` (`TwistedCohomologyLocalization/OverFieldAction`) for a scheme over a field, in the `Spaces` closure, +22 modules;
+  - `R`-linear derived pushforward, pullback, tensor and Fourier–Mukai functors (`DerivedVarieties/FourierMukai/Linear`, closure contains `MilnorPatching.Relative`);
+  - `Hom(𝒪_X, F[i]) ≃ Hⁱ(X, F)` on the Zariski site (`Cohomology/ExtFromStructureSheaf`, in the closure, +6), which matches AxiomMath's `genus` (Zariski `structureSheafCohomology`) with no étale/Zariski comparison of cohomology groups;
+  - abstract Serre functors on linear categories (`DerivedVarieties/SerreFunctors`, in the closure).
+- The comparison is then made once, at the level of `D_qc`:
+  - Stacks 071Q for a represented space, `D_QCoh(𝒪_{W,Zar}) ≌ D_QCoh(𝒪_{h_W})`, is AxiomMath's `Space.representedDualityQuasicoherentDerivedEquivalence` (`Spaces/RepresentedQuasicoherentDerivedSquare`), over the original base `S`, so no change of base scheme is needed.
+  - Its compatibility with `Lf^*` and `Rf_*` is Stacks 08GH (same file).
+  - Both have `MilnorPatching.Relative` in their closure, so they would be tagged inputs (an equivalence is data: the input would be a `Nonempty` of the equivalence with the 08GH squares, or the composite statement Theorem 1.7 needs).
+  - What has to cross is the fibre equivalence: Theorem 10.13 (4) asks that `Φ_{𝓘_{Δ_f}}` restricted to the fibre over a representative be an equivalence on `D^b_coh` (or `D_qc`) of the space fibre; via 071Q and 08GH (and the tensor compatibility, still to locate) this is the scheme-level `Φ_{𝓘_Δ}` on `D_qc(W)`, which E4 shows is an equivalence.
+- Field: E is over `K = k̄`.
+  - Either the representative is taken with `K = k̄` (A1: `Spec k̄` must be an object of the site);
+  - or the scheme-level statement over `k` is deduced from the one over `k̄`. That direction is not formal for essential surjectivity and needs a descent argument along `k̄ / k`, to be avoided.
+  - A1 decides.
+
+## A1 and the tensor square for 071Q
+
+**A1, `Spec k̄` in the site.**
+- No hypothesis on `B` is needed.
+- `B.Contains X` is `X.size < B.cutoff`, the cutoff being an uncountable strong limit cardinal.
+- AxiomMath's `BigFppfSite.contains_spec_algebraicClosure (B) (hK : B.Contains (Spec (.of K))) : B.Contains (Spec (.of (AlgebraicClosure K)))` (`Spaces/PrimeResidueFieldSite`, in the `Spaces` closure, +1 module) gives `Spec k̄` from the `Spec k` of any representative.
+- The representative over `k̄` is the composite `Spec k̄ ⟶ Spec k ⟶ X`. It represents the same point, because points are classes of field-valued points under field extension. The lemma to write is that a field extension of a representative represents the same point: ~30 lines.
+
+**Tensor square for 071Q.**
+- The 071Q equivalence for a represented space, `Space.representedDualityQuasicoherentDerivedEquivalence T` (`Spaces/RepresentedQuasicoherentDerivedSquare`), is the model comparison `Stacks.Duality.quasiCoherentDerivedCategoryModelEquiv` composed with `representedZariskiQuasicoherentDerivedEquivalence`. The latter is built from the derived pullback `Lε^*` along `ε = representedSchemeRepresentedZariskiRingedToposHom`, the morphism of ringed topoi `(h_T)_ét ⟶ T_Zar`.
+- Derived pullback along any morphism of ringed topoi commutes with the derived tensor product. This is AxiomMath's `derivedPullbackTensorIso` (`CategoryTheory/Sites/Cohomology/DerivedPullback/DerivedPullbackTensorOfToposHom`, natural in both variables, in the `Spaces` closure, 0 new modules).
+- So the tensor square for 071Q is that isomorphism at `f = ε`, transported across the model comparison `StacksDraft.DerivedModel.schemeModulesComparison`. The transport is the step to check: the model comparison must be compatible with the two derived tensor products. The 08GH squares (`representedDerivedPullbackSquareIso` and its pushforward companion) are stated with the same model comparison, so the tensor square would be stated the same way.
+- Everything in `Spaces/RepresentedQuasicoherentDerivedSquare` has `MilnorPatching.Relative` in its closure (+3 345 modules), so the 071Q package would enter as tagged inputs.
