@@ -226,3 +226,33 @@ For `C` a proper Gorenstein integral curve over `K` with `H⁰(C, 𝒪_C) = K` a
 - In the closure: `Stacks.Duality.isIso_of_epi_structureModule_to_dualizingModule` (`Duality/DualizingModuleEpiFromUnit`, +74): on an integral locally Noetherian scheme, an epimorphism `𝒪 ⟶ ω` onto a dualizing module is an isomorphism.
 
 Still to prove (not found in AxiomMath): a nonzero section of an invertible module of degree 0 on an integral proper curve has no zero, so `𝒪 ⟶ ω_C` is an epimorphism. The route is the degree of the zero scheme of the section, which equals the degree of the module. `Curves/GenusZeroPositiveDegree/BasePointFree` has the zero-scheme machinery (`surjective_unit_app_top_zeroScheme`, +977, in the closure). Estimate 200–400 lines; the duality inputs are fixed by the E4 interface (Serre duality is used there too).
+
+## The fibre: space or scheme (decision for E1/E2, after the E4 statement)
+
+E4's main theorem has no ground field. It needs from the fibre only Hom-group statements in the category where `Φ_{𝓘_Δ}` acts:
+- `End(𝒪_C)` is a division ring;
+- `Hom(𝒪_C, 𝒪_C[1])` has a two-sided generator, and `Hom(𝒪_C, 𝒪_C[n]) = 0` otherwise;
+- the total `Hom(𝒪_C, F[•])` is finite;
+- `RΓ(F) = 0 ⇒ Hom(F, 𝒪_C[n]) = 0`;
+- `G = Φ_𝒪` with `ev`, `coev` and the universal property;
+- `T = Φ_{𝓘_Δ}[1]` with a right adjoint.
+
+So the `K`-linear structure is not needed.
+
+**Choice: treat `C` as the algebraic space `h_W` (the fibre of Theorem 10.13), and transport only the fibre-specific cohomology of `𝒪` from the scheme `W`.**
+- The functors `Φ_𝒪`, `Φ_{𝓘_Δ}`, their right adjoints and `f^×` already exist on the space side: `Kernels`, `BaseChangeAdjoints` (Lemma 9.2, Proposition 9.3), `Duality/ProperShriek` (Lemma 2.22). Theorem 10.13 consumes them there.
+- Transporting the functors to the scheme would need 071Q, both 08GH squares and the tensor square, all as inputs, plus their compatibilities with the kernels. Transporting Hom groups out of `𝒪` needs much less:
+  1. `End(𝒪_C)` as a ring: `Hom(𝒪_C, 𝒪_C) ≃ H⁰(h_W, 𝒪) = Γ(W, 𝒪_W)`. This is `homStructureObjAddEquiv` (done) together with AxiomMath's `globalFunctionsYonedaRingEquiv` (`Spaces/SpacesEtaleChartGlobalFunctions`, in the closure, +141). Compatibility of composition with multiplication is to prove (degree zero, the unit corepresents `Γ`). `Γ(W, 𝒪_W) = K` by A3.
+  2. `Hom(𝒪_C, 𝒪_C[n]) ≃ Hⁿ_ét(h_W, 𝒪)`: done (`homStructureObjAddEquiv`).
+     - For `n ≥ 2`, vanishing: AxiomMath's `isZero_rightDerived_unit_schemeSpace_iff` (`Hⁿ_ét(h_T, 𝒪) = 0 ↔ Hⁿ_Zar(T, 𝒪_T) = 0`, MILNOR: tagged input) with Zariski 02UZ (`isZero_cohomologyOverField_of_topologicalKrullDim_le`, in the closure).
+     - For `n = 1`, a generator over `End(𝒪_C) = K`: the `Γ`-module iso `representedCohomologyAssociatedModuleIsoAlong` (MILNOR: tagged input) with `genus = 1`.
+     - The AxiomMath statements at hand are over a base `Spec K` or `Spec A`. Before writing the inputs, check that an `Along` version over the original base `S` is available (`Spaces/RepresentedCohomologyAlongRingMap`). Otherwise the inputs need the base change of the base scheme.
+  3. Finiteness of `Hom(𝒪_C, F[•])` for `F ∈ D^b_coh(h_W)`: `Rπ_*F ∈ D^b_coh(Spec K)` by 08GK (`Dbcoh.dbCoh_push_of_isProper`, already used for B3), together with `Hom(𝒪, F[n]) = Hⁿ(RΓ F)`.
+  4. `RΓ(F) = 0 ⇒ Hom(F, 𝒪_C[n]) = 0`:
+     - Duality on the space side: `π^× ⊣ Rπ_*` (Lemma 2.22, `Spaces/Duality/ProperShriek`) and `π^×𝒪_{Spec K} ≅ 𝒪_C[1]`.
+     - The latter is A6 on the space side: the dualizing complex of the Gorenstein genus-one curve is `𝒪[1]`.
+     - The scheme-level facts (`ω_W` invertible of degree 0: `DualizingDegree`, MILNOR) plus the degree-zero section argument give `ω_W ≅ 𝒪_W`. They must be compared with `π^×` of the space once. This single comparison is the one place where a 071Q-type input is needed.
+- Cost:
+  - tagged inputs for the étale/Zariski statements in 2 and for the comparison in 4;
+  - no transport of functors;
+  - E1 stays on the space side: the triangle of kernels and `Φ_{Δ_*𝒪} = id` (Lemma 2.25, done).
