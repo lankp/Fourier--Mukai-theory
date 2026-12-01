@@ -226,6 +226,20 @@ open RelativeFM
 #print axioms RelativeWeakApprox.SumUniverse.inPreferredClass_iff
 #print axioms RelativeWeakApprox.SumUniverse.inPreferredClass_transport
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.zeroSub_satisfiesPaperWA_univ
+-- Seidel–Thomas, Proposition 2.10 (the twist along a spherical object), `FourierMukai/SphericalTwist/`
+#print axioms RelativeFM.SphericalTwist.exists_dual_family
+#print axioms RelativeFM.SphericalTwist.isIso_of_spanning
+#print axioms RelativeFM.SphericalTwist.isEquivalence_of_spanning
+#print axioms RelativeFM.SphericalTwist.EvaluationData.exists_iso_twist
+#print axioms RelativeFM.SphericalTwist.EvaluationData.isEquivalence_of_family
+#print axioms RelativeFM.SphericalTwist.isSphericalFamily_shift
+#print axioms RelativeFM.SphericalTwist.isEquivalence_twist
+#print axioms RelativeFM.SphericalTwist.isEquivalence_twist_of_linear
+#print axioms RelativeFM.SphericalTwist.existsUnique_desc_of_isColimit
+#print axioms RelativeFM.SphericalTwist.NonVacuity.spans_singleton_id
+#print axioms RelativeFM.SphericalTwist.NonVacuity.independent_singleton_id
+#print axioms RelativeFM.SphericalTwist.NonVacuity.evaluationDataZero
+#print axioms RelativeFM.SphericalTwist.NonVacuity.isEquivalence_id_of_spanning
 -- Stacks 09SR and 09SN are discharged from AxiomMath/Stacks in the `Spaces` library
 -- (not a default target, so not imported here): the `#print axioms` lines for
 -- `RelativeFM.Spaces.Stacks.{tag09SRPaper, tag09SN, theorem_1_1, lemma_2_4, lemma_2_5,
