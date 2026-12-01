@@ -1,0 +1,72 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import SpacesVerified.EllipticSerre
+import SpacesVerified.EllipticFibreExtOne
+import SpacesVerified.EllipticFibreEnd
+import SpacesVerified.Elliptic
+import SpacesVerified.FromLemma92
+import SpacesVerified.EllipticFibrationNonVacuity
+import Spaces.Elliptic.Theorem17
+import Spaces.Elliptic.EllipticFibre
+
+/-!
+# GL26 Theorem 1.7, unconditional
+
+Guisado Villalgordo–Lank (GL26), **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`): for an
+elliptic `X`-fibration `f : Y ⟶ X` (Reminder 11.2), `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of
+`D^b_coh(Y)`.
+
+`theorem_1_7_unconditional` is `Elliptic.theorem_1_7_of` with every premise and input proved:
+Theorem 10.13 (`theorem_10_13_unconditional`), Corollary 9.4 (`corollary_9_4_unconditional`), the
+fibre statement (`ellipticFibreStatement`, from S1 `structureExtVanishing`, S2 `structureExtOne`,
+S4 `serreVanishing` and S5 `structureEndPullback`), and the field-point statements
+(`Elliptic.fieldPointExt_of`, `Elliptic.fieldPointSplit_of` with Stacks 03DW and
+`fieldPointCoherentFree`).  The hypothesis is satisfiable
+(`isEllipticFibration_nonVacuity`: the Weierstrass curve `y² = x³ - x` over `Spec ℚ`).
+
+The proof deviates from GL26 as `Elliptic.theorem_1_7_of` does (recorded at
+`theorem_1_7_unconditional`).
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+namespace RelativeFM.SpacesVerified
+
+universe u
+
+variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+
+/-- **The fibres of an elliptic fibration are spherical** (`Elliptic.EllipticFibreStatement`),
+unconditional: `Elliptic.ellipticFibreStatement_of` with S1, S2, S4 and S5 proved. -/
+theorem ellipticFibreStatement : Spaces.Elliptic.EllipticFibreStatement B S hS :=
+  Spaces.Elliptic.ellipticFibreStatement_of structureExtVanishing structureExtOne serreVanishing
+    (structureEndPullback B S hS)
+
+/-- **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`), unconditional: for an elliptic
+`X`-fibration `f : Y ⟶ X`, `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`
+(`Elliptic.theorem_1_7_of` with every premise and input proved; module docstring).
+
+Deviation (proof): the fibre statement is proved by the twist theorem of Seidel–Thomas for the
+spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de
+Salas 2009, Proposition 2.16. -/
+theorem theorem_1_7_unconditional : Spaces.Statements.theorem_1_7SpacesStatement B S hS :=
+  Spaces.Elliptic.theorem_1_7_of (h06 := tag06UQ B S hS) (h08F4 := tag08F4 B S hS)
+    (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS)
+    (h0CR4 := tag0CR4 B S hS) (hIN := tag08IN B S hS) (hex := flatPullbackExact B S hS)
+    (hle := affinePushIsLE B S hS) (h08IK := tag08IK B S hS) (h08GK := properness08GK B S hS)
+    (hps := properFiniteTypeSupport B S hS) (hft := coherentFiniteType B S hS)
+    (hN := properNoetherian B S hS) (h08H4 := pseudoCoherentPullback B S hS)
+    (hPq := perfectQcoh B S hS) (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
+    (hqcs := openSubspaceQuasiCompact B S hS) (hiso := coherentOfIso B S hS)
+    (hleT := tensorIsLE B S hS) (hpt := perfectTensorPseudoCoherent B S hS)
+    (hF := flatBaseChange B S hS) (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
+    (hqsA := affineQuasiSeparatedYoneda B S hS)
+    (hext := Spaces.Elliptic.fieldPointExt_of (affineEtaleVanishing B S hS))
+    (hsplit := Spaces.Elliptic.fieldPointSplit_of (affineEtaleVanishing B S hS)
+      (affineQuasiSeparatedYoneda B S hS) (tag08IK B S hS) (fieldPointCoherentFree B S hS))
+    (hIR := tag08IR B S hS) (hU := pullUnitComp B S hS) (hsymm := torIndependentSymm B S hS)
+    (hid := isFlatId B S hS) (hTF := torIndependentOfFlat B S hS)
+    (theorem_10_13_unconditional B S hS) (ellipticFibreStatement B S hS)
+
+end RelativeFM.SpacesVerified
