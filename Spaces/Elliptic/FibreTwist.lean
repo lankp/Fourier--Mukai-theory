@@ -34,7 +34,7 @@ The category is `D^b_coh(C)`: `Rπ_*F ∈ D^b_coh(P)` (hypothesis `hpush`) is wh
 `bounded_of_adjunction`); `Lπ^*` preserves `D^b_coh` (`hpull`) only because `π` is flat, which is
 where flatness of the fibration enters.
 
-The triangulated structure of `D^b_coh` is an instance argument.
+The triangulated structure of `D^b_coh` (`Dbcoh.isTriangulated_dbCoh`) is an instance argument.
 -/
 
 noncomputable section
