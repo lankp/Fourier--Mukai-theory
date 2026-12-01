@@ -8,6 +8,7 @@ import SpacesVerified.BaseChangeAdjoints.Lemma91
 import SpacesVerified.BaseChangeAdjoints.Lemma92
 import SpacesVerified.BaseChangeAdjoints.Lemma95
 import SpacesVerified.BaseChangeAdjoints.Proposition93
+import SpacesVerified.BaseChangeAdjoints.Proposition93AsStated
 import SpacesVerified.Coherence
 import SpacesVerified.CoherenceEtaleLocal
 import SpacesVerified.Conservative
@@ -44,6 +45,10 @@ import SpacesVerified.Duality.Sigma
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
 import SpacesVerified.EllipticNonVacuity
+import SpacesVerified.EllipticFibre
+import SpacesVerified.EllipticFibreCohomology
+import SpacesVerified.EllipticFibreStatements
+import SpacesVerified.EllipticFieldPoint
 import SpacesVerified.Equivalences.FieldDual
 import SpacesVerified.Equivalences.Remark26
 import SpacesVerified.Duality.UnboundedRestriction
@@ -103,14 +108,16 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
 `Section6Rest.lean`, `ReflexiveLocus.lean`, `Theorem518.lean`, `Openness.lean`,
-`FromLemma92.lean`, `Elliptic.lean`, `EllipticNonVacuity.lean`; GL26 Remarks 2.6 and 2.7 and duality over a field in `Equivalences/`;
+`FromLemma92.lean`, `Elliptic.lean`, `EllipticNonVacuity.lean`, `EllipticFibre.lean`, `EllipticFibreCohomology.lean`,
+`EllipticFibreStatements.lean`, `EllipticFieldPoint.lean`; GL26 Remarks 2.6 and 2.7 and duality over a field in `Equivalences/`;
 GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
 GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Lemma 8.3 in `Reflexive/Lemma83.lean`; GL26 Proposition 9.3 ("in particular") and
 Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 9.1, for the base change map of
 Stacks 0E5D, in `BaseChangeAdjoints/Lemma91.lean`; GL26 Lemma 9.2 in
 `BaseChangeAdjoints/Lemma92.lean`; GL26 Propositions 9.3 and 9.6 in
-`BaseChangeAdjoints/Proposition93.lean`; Neeman's Lemma 5.14 in `PerfectLocus/`; GL26 Lemma 9.5 in
+`BaseChangeAdjoints/Proposition93.lean` and, with the paper's hypotheses,
+`BaseChangeAdjoints/Proposition93AsStated.lean`; Neeman's Lemma 5.14 in `PerfectLocus/`; GL26 Lemma 9.5 in
 `BaseChangeAdjoints/Lemma95.lean`; GL26 Proposition 10.5 in `DescentAscent/Proposition105.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
 and 10.12, Theorem 10.13 (1) ⇔ (2) in `DescentAscent/Equivalences.lean`), so that the
 results over algebraic

@@ -450,6 +450,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
 #check @RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
 #check @RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#check @RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional
 #check @RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
 #check @RelativeFM.SpacesVerified.Section6.lemma67Statement
 #check @RelativeFM.SpacesVerified.Section6.lemma32Statement
@@ -560,6 +561,22 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #check @RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
 #check @RelativeFM.SpacesVerified.lemma_11_1_unconditional
+#check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
+#check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
+#check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
+#check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve
+#check @RelativeFM.SpacesVerified.representedBaseRingHom
+#check @RelativeFM.SpacesVerified.representedCohomologyIsoCohomologyOverField
+#check @RelativeFM.SpacesVerified.finrank_representedCohomology_eq
+#check @RelativeFM.SpacesVerified.finrank_representedCohomology_one_unit_eq_genus
+#check @RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le
+#check @RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg
+#check @RelativeFM.SpacesVerified.structureExtVanishing
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_3_as_stated_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_6_as_stated_unconditional
+#check @RelativeFM.SpacesVerified.affineEtaleVanishing
+#check @RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField
+#check @RelativeFM.SpacesVerified.fieldPointCoherentFree
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
@@ -999,6 +1016,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
 #print axioms RelativeFM.SpacesVerified.Section6.lemma67Statement
 #print axioms RelativeFM.SpacesVerified.Section6.lemma32Statement
@@ -1109,6 +1127,22 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #print axioms RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
 #print axioms RelativeFM.SpacesVerified.lemma_11_1_unconditional
+#print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
+#print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
+#print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
+#print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve
+#print axioms RelativeFM.SpacesVerified.representedBaseRingHom
+#print axioms RelativeFM.SpacesVerified.representedCohomologyIsoCohomologyOverField
+#print axioms RelativeFM.SpacesVerified.finrank_representedCohomology_eq
+#print axioms RelativeFM.SpacesVerified.finrank_representedCohomology_one_unit_eq_genus
+#print axioms RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le
+#print axioms RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg
+#print axioms RelativeFM.SpacesVerified.structureExtVanishing
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_3_as_stated_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_6_as_stated_unconditional
+#print axioms RelativeFM.SpacesVerified.affineEtaleVanishing
+#print axioms RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField
+#print axioms RelativeFM.SpacesVerified.fieldPointCoherentFree
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional
