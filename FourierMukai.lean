@@ -19,6 +19,8 @@ import FourierMukai.Prelim.AppendixB
 import FourierMukai.Prelim.TransTwoCategory
 import FourierMukai.Prelim.TriangTwoCategory
 import FourierMukai.Prelim.AdjunctionUnitsBicategory
+import FourierMukai.Prelim.MatesBicategory
+import FourierMukai.Prelim.AdjointEquivalenceBicategory
 import FourierMukai.Prelim.Thickness
 import FourierMukai.Prelim.Generation
 import FourierMukai.Paper.DerivedSetup

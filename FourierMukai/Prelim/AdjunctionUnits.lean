@@ -63,8 +63,10 @@ For Lemma-Definition 7.10:
   part (2) in `Prelim/AdjunctionUnitsBicategory.lean` (`RelativeFM.Bicategorical.lemma_C_1`),
   with the instance `𝒯 = Triang` ("in particular this holds in `Triang`") there as
   `RelativeFM.Triang.lemma_C_1`.  The torsor remark and Lemma-Definition 7.10 are proved
-  here for `𝒯 = Cat` only, with Mathlib functors and natural transformations: the paper
-  uses the representable 2-functors `𝒯(D, -)` and a 2-Yoneda argument for 7.10 (3) ⇔ (4).
+  here for `𝒯 = Cat`, with Mathlib functors and natural transformations;
+  Lemma-Definition 7.10 in an arbitrary bicategory (with the representable 2-functors
+  `𝒯(D, -)` of the paper's proof) and in `Triang` is in
+  `Prelim/AdjointEquivalenceBicategory.lean`.
 * In 7.10 "representably fully faithful" quantifies over categories `D` in one pair of
   universes `(w, w')`; the equivalence with full faithfulness holds for every choice.
 

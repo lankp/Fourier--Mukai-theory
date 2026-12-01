@@ -52,31 +52,68 @@ namespace Bicategorical
 
 open CategoryTheory.Bicategory
 
-variable {B : Type*} [CategoryTheory.Bicategory B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+variable {B : Type*} [CategoryTheory.Bicategory B] {a b : B} {f : a ⟶ b} {g g' : b ⟶ a}
 
-/-- The paper's `β = (Gε) ∘ (η'G) : G ⇒ G` (Lemma C.1 (2), `cmp:lem:units`) for two adjunction
-structures `adj = (η, ε)` and `adj' = (η', ε')` on `f ⊣ g` in a bicategory. -/
-def unitsComparison (adj adj' : CategoryTheory.Bicategory.Adjunction f g) : g ⟶ g :=
-  (ρ_ g).inv ≫ g ◁ adj'.unit ≫ (α_ g f g).inv ≫ adj.counit ▷ g ≫ (λ_ g).hom
+/-- The paper's `β = (Gε) ∘ (η'G)` (Lemma C.1 (2), `cmp:lem:units`) for adjunctions
+`adj = (η, ε) : f ⊣ g` and `adj' = (η', ε') : f ⊣ g'` in a bicategory; for `g' = g` it is the
+comparison of two adjunction structures on `f ⊣ g`.  (Lemma-Definition 7.10 uses it for
+`g' ≠ g`.) -/
+def unitsComparison (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') : g ⟶ g' :=
+  (ρ_ g).inv ≫ g ◁ adj'.unit ≫ (α_ g f g').inv ≫ adj.counit ▷ g' ≫ (λ_ g').hom
 
 /-- `unitsComparison adj adj'` is the conjugate of `𝟙 f` with respect to `adj` and `adj'`
 (the definition of `β` in the paper's proof of Lemma C.1 (2)). -/
-theorem unitsComparison_eq_conjugateEquiv (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
+theorem unitsComparison_eq_conjugateEquiv (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') :
     unitsComparison adj adj' = conjugateEquiv adj adj' (𝟙 f) := by
   simp [conjugateEquiv_apply', unitsComparison]
 
-instance (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
+instance (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') :
     IsIso (unitsComparison adj adj') := by
   rw [unitsComparison_eq_conjugateEquiv]; infer_instance
 
-/-- The comparison `β` of Lemma C.1 (2) as an automorphism of `g`. -/
-noncomputable def unitsComparisonIso (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
-    g ≅ g :=
+/-- The comparison `β` of Lemma C.1 (2) as an isomorphism `g ≅ g'`. -/
+noncomputable def unitsComparisonIso (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') : g ≅ g' :=
   asIso (unitsComparison adj adj')
 
 @[simp]
-theorem unitsComparisonIso_hom (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
+theorem unitsComparisonIso_hom (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') :
     (unitsComparisonIso adj adj').hom = unitsComparison adj adj' := rfl
+
+/-- The unit formula of Lemma C.1 (2) for `β`: `η' = (βF) ∘ η`. -/
+theorem unit_comp_whiskerLeft_unitsComparison (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') :
+    adj.unit ≫ f ◁ unitsComparison adj adj' = adj'.unit :=
+  calc adj.unit ≫ f ◁ unitsComparison adj adj'
+      = 𝟙 _ ⊗≫ (adj.unit ▷ 𝟙 a ≫ (f ≫ g) ◁ adj'.unit) ⊗≫ f ◁ adj.counit ▷ g' ⊗≫ 𝟙 _ := by
+        rw [unitsComparison]; bicategory
+    _ = 𝟙 _ ⊗≫ (𝟙 a ◁ adj'.unit ≫ adj.unit ▷ (f ≫ g')) ⊗≫ f ◁ adj.counit ▷ g' ⊗≫ 𝟙 _ := by
+        rw [whisker_exchange]
+    _ = adj'.unit ⊗≫ leftZigzag adj.unit adj.counit ▷ g' ⊗≫ 𝟙 _ := by
+        bicategory
+    _ = adj'.unit := by
+        rw [adj.left_triangle]; bicategory
+
+/-- The counit formula of Lemma C.1 (2) for `β`, in the form `ε = ε' ∘ (Fβ)`. -/
+theorem unitsComparison_whiskerRight_comp_counit
+    (adj : CategoryTheory.Bicategory.Adjunction f g)
+    (adj' : CategoryTheory.Bicategory.Adjunction f g') :
+    unitsComparison adj adj' ▷ f ≫ adj'.counit = adj.counit :=
+  calc unitsComparison adj adj' ▷ f ≫ adj'.counit
+      = 𝟙 _ ⊗≫ g ◁ adj'.unit ▷ f ⊗≫ (adj.counit ▷ (g' ≫ f) ≫ 𝟙 b ◁ adj'.counit) ⊗≫
+          𝟙 _ := by
+        rw [unitsComparison]; bicategory
+    _ = 𝟙 _ ⊗≫ g ◁ adj'.unit ▷ f ⊗≫ ((g ≫ f) ◁ adj'.counit ≫ adj.counit ▷ 𝟙 b) ⊗≫
+          𝟙 _ := by
+        rw [whisker_exchange]
+    _ = 𝟙 _ ⊗≫ g ◁ leftZigzag adj'.unit adj'.counit ⊗≫ adj.counit ⊗≫ 𝟙 _ := by
+        bicategory
+    _ = adj.counit := by
+        rw [adj'.left_triangle]; bicategory
 
 /-- Lemma C.1 (2), the unit formula, in a bicategory: for `γ : g ≅ g`, `η' = (γF) ∘ η` iff
 `γ = β`. -/
@@ -95,16 +132,7 @@ theorem unit_eq_iff (adj adj' : CategoryTheory.Bicategory.Adjunction f g) (γ : 
       _ = γ.hom := by
           rw [adj.right_triangle]; simp
   · intro h
-    symm
-    calc adj.unit ≫ f ◁ γ.hom
-        = 𝟙 _ ⊗≫ (adj.unit ▷ 𝟙 a ≫ (f ≫ g) ◁ adj'.unit) ⊗≫ f ◁ adj.counit ▷ g ⊗≫ 𝟙 _ := by
-          rw [h, unitsComparison]; bicategory
-      _ = 𝟙 _ ⊗≫ (𝟙 a ◁ adj'.unit ≫ adj.unit ▷ (f ≫ g)) ⊗≫ f ◁ adj.counit ▷ g ⊗≫ 𝟙 _ := by
-          rw [whisker_exchange]
-      _ = adj'.unit ⊗≫ leftZigzag adj.unit adj.counit ▷ g ⊗≫ 𝟙 _ := by
-          bicategory
-      _ = adj'.unit := by
-          rw [adj.left_triangle]; bicategory
+    rw [h, unit_comp_whiskerLeft_unitsComparison]
 
 /-- Lemma C.1 (2), the counit formula, in a bicategory: for `γ : g ≅ g`, `ε' = ε ∘ (Fγ⁻¹)`
 iff `γ = β`. -/
@@ -132,17 +160,7 @@ theorem counit_eq_iff (adj adj' : CategoryTheory.Bicategory.Adjunction f g) (γ 
       _ = γ.hom := by
           rw [adj'.right_triangle]; simp
   · intro h
-    calc γ.hom ▷ f ≫ adj'.counit
-        = 𝟙 _ ⊗≫ g ◁ adj'.unit ▷ f ⊗≫ (adj.counit ▷ (g ≫ f) ≫ 𝟙 b ◁ adj'.counit) ⊗≫
-            𝟙 _ := by
-          rw [h, unitsComparison]; bicategory
-      _ = 𝟙 _ ⊗≫ g ◁ adj'.unit ▷ f ⊗≫ ((g ≫ f) ◁ adj'.counit ≫ adj.counit ▷ 𝟙 b) ⊗≫
-            𝟙 _ := by
-          rw [whisker_exchange]
-      _ = 𝟙 _ ⊗≫ g ◁ leftZigzag adj'.unit adj'.counit ⊗≫ adj.counit ⊗≫ 𝟙 _ := by
-          bicategory
-      _ = adj.counit := by
-          rw [adj'.left_triangle]; bicategory
+    rw [h, unitsComparison_whiskerRight_comp_counit]
 
 /-- **Lemma C.1** (`cmp:lem:units`), part (2), in an arbitrary bicategory `𝒯`.  Let
 `adj = (η, ε)` and `adj' = (η', ε')` be two adjunction structures on `f ⊣ g`, and

@@ -39,8 +39,10 @@ Nothing is assumed: everything is proved from Mathlib.
 
 * The paper states these results in an arbitrary 2-category `𝒯`; here they are
   stated and proved for the 2-category of categories (Mathlib categories,
-  functors and natural transformations).  Part (4) of Lemma 7.4 is in the paper
-  only for `Cat` anyway.
+  functors and natural transformations).  Lemma 7.4 (1) ⇔ (2) ⇔ (3), Lemma 7.6 and
+  Lemma 7.9 in an arbitrary bicategory, and their instances in `Triang`, are in
+  `Prelim/MatesBicategory.lean`.  Part (4) of Lemma 7.4 is in the paper only for
+  `Cat` anyway.
 * Mathlib composes functors diagrammatically: the paper's `F'H` is `H ⋙ F'`,
   `KF` is `F ⋙ K`, `HG` is `G ⋙ H` and `G'K` is `K ⋙ G'`.  Whiskerings and the
   associators/unitors of `Cat`, which are identities in the paper, are written
