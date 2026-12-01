@@ -143,13 +143,11 @@ to you.
    `python3 scripts/progress.py` and `python3 scripts/todo.py` whenever a wave closes (and after any merge that
    changes `COVERAGE.md`, the baseline or the SWARM log); commit it with the docs.
 
-14. **Deviations** (maintainer, 1 December 2026): when a wave session ends, update
-   `results/DEVIATIONS.md` as needed.  Check that the worker's report names the deviations of
-   its results and that each is in the docstring in the convention of `scripts/deviations.py`;
-   run `python3 scripts/deviations.py`; add or revise the replacement LaTeX in
-   `results/deviations/` (statement or proof, in the manuscript's macros and labels); commit
-   with the docs.  After a manuscript is replaced, remove the entries it resolves (docstring
-   and LaTeX file) and regenerate.
+14. **Deviations** (maintainer, 1 December 2026): each deviation is a paragraph of the result's
+   docstring (`Deviation (statement|proof|stronger):`), named in the worker's report.  The
+   separate ledger (`results/DEVIATIONS.md` (deleted), with replacement LaTeX) was handed to the maintainer
+   and removed on 1 December 2026; do not recreate it unless asked.  When a wave session ends,
+   check that the docstrings of its results are current.
 
 15. **Manuscript round trip** (maintainer, 1 December 2026).  When the maintainer sends a revised
    manuscript: (a) replace `manuscripts/<paper>/` in one commit; (b) diff the labels and the
@@ -159,7 +157,7 @@ to you.
    (d) for each changed statement, give a direct task: adapt the Lean statement and proof,
    keep the old declaration only if another result still uses it, re-pin (the orchestrator
    re-records a changed pin and says so in the commit); (e) remove the deviation paragraphs
-   and LaTeX files the new version resolves, regenerate `results/DEVIATIONS.md`;
+   the new version resolves;
    (f) run `scripts/verify_all.sh` again on the result.  A revised section is treated the
    same way: its new machinery is formalized first, then the results that depend on it are
    re-proved on it, and nothing downstream is merged until the pins of the results that cite

@@ -68,7 +68,7 @@ logs stay in `$LOGDIR`).  With `--spaces-only` it skips `FourierMukai`, `WeakApp
 6. checks that every `def …Input : Prop` and `def …Statement : Prop` of `Spaces` is proved,
    unconditionally, by a named declaration of `Spaces` or `SpacesVerified`, or is listed as open
    in `COVERAGE.md`/`TODO.md`, and prints the open ones (`scripts/verify_sources.py inputs`);
-7. runs `check_docs.py`, `progress.py --check`, `deviations.py --check` and checks `TODO.md`.
+7. runs `check_docs.py`, `progress.py --check` and checks `TODO.md`.
 
 ## CI
 

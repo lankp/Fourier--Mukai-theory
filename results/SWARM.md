@@ -179,12 +179,13 @@ End game, in this order (maintainer, 1 December 2026):
    verifier on commit `f9422d0`: all seven steps pass (`results/VERIFICATION_RUN.md`;
    AxiomMath's and Mathlib's compiled dependencies were reused, the five libraries of this
    repository rebuilt);
-2. **next**: the maintainer revises the manuscripts from `results/DEVIATIONS.md`; the
+2. **next**: the maintainer revises the manuscripts from the list of deviations (handed over
+   on 1 December 2026; `results/DEVIATIONS.md` (deleted), its LaTeX directory and its generator were
+   then removed at the maintainer's request, the docstrings keep each deviation); the
    orchestrator installs the new versions, re-checks `COVERAGE.md` against the numbering,
    removes resolved entries, and adapts the formalization where a statement or a section
    changes (the maintainer mentioned a possible revision of §7, Mates in geometry);
-3. reading of the replacement LaTeX in `results/deviations/` against the Lean statements,
-   pruning of the older layers (`FourierMukai/Paper/`, `FourierMukai/Scheme/`,
+3. pruning of the older layers (`FourierMukai/Paper/`, `FourierMukai/Scheme/`,
    `results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`), publication.
 
 No session is working; the verifier and the full-build session keep their builds.

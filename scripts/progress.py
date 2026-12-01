@@ -77,7 +77,7 @@ def render():
          '## Numbered results of the two papers', '',
          'Status codes as defined in [`COVERAGE.md`](COVERAGE.md).  **P** counts a result proved with '
          'nothing assumed beyond Mathlib and AxiomMath; `COVERAGE.md` names the declaration per row, and '
-         '[`DEVIATIONS.md`](DEVIATIONS.md) lists every difference from the papers.', '',
+         'each difference from the papers is stated in the docstring of the result.', '',
          '| paper | ' + ' | '.join(CODES) + ' | total |', '|---|' + '---:|' * (len(CODES) + 1)]
     for p in ('GL26', 'LP26'):
         c = cov[p]; L.append(f'| {p} | ' + ' | '.join(str(c[k]) for k in CODES) + f' | {sum(c.values())} |')

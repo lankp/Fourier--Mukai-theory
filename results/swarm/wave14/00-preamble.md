@@ -90,6 +90,6 @@ Branch + final commit hash (or "nothing pushed"), what was done, every open poin
   duplicated inputs, no dead code).
 * Deviations (1 December 2026): where your Lean statement or proof differs from the paper's,
   say so in one paragraph of the result's docstring starting `Deviation (statement):`,
-  `Deviation (proof):` or `Deviation (stronger):` (convention in `scripts/deviations.py`), in a
+  `Deviation (proof):` or `Deviation (stronger):` (convention in `CLAUDE.md`), in a
   form an author can act on (the paper's version, the Lean version, the results used), and name
-  the deviations in your report.  The orchestrator regenerates `results/DEVIATIONS.md`.
+  the deviations in your report.

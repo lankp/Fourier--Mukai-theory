@@ -24,14 +24,15 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 ## Status of GL26
 
 Every numbered result of GL26 is formalized; the one item left on the to-do list is the paper's
-open Question 1.1.  Where a Lean statement or proof differs from the paper, the difference is
-recorded in [`results/DEVIATIONS.md`](results/DEVIATIONS.md)
+open Question 1.1.  Where a Lean statement or proof differs from the paper, the docstring
+of the result says how (a paragraph starting `Deviation (statement):`, `Deviation (proof):` or
+`Deviation (stronger):`)
 ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
 |---|---|
-| §2 Preliminaries | **done** as far as GL26 uses it.  Recorded as not formalized ([`results/DEVIATIONS.md`](results/DEVIATIONS.md)): the finite Tor dimension clauses of Lemmas 2.21, 2.23 (first part), 2.24, which GL26 does not use, and in Lemma 2.13 the compatibility of the monoidal constraints with shifts (stated, checked on complexes) |
+| §2 Preliminaries | **done** as far as GL26 uses it.  Recorded as not formalized (in the docstrings and in [`results/COVERAGE.md`](results/COVERAGE.md)): the finite Tor dimension clauses of Lemmas 2.21, 2.23 (first part), 2.24, which GL26 does not use, and in Lemma 2.13 the compatibility of the monoidal constraints with shifts (stated, checked on complexes) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
@@ -48,8 +49,8 @@ recorded in [`results/DEVIATIONS.md`](results/DEVIATIONS.md)
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
 a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
-to be needed) is listed in [`results/DEVIATIONS.md`](results/DEVIATIONS.md), generated from the
-docstrings, with replacement LaTeX where one is offered.
+to be needed) is stated in the docstring of that result, in a paragraph starting `Deviation (statement):`,
+`Deviation (proof):` or `Deviation (stronger):`.
 
 ## Also formalized along the way
 
@@ -145,7 +146,7 @@ By AI agents, checked before anything is merged: a coordinating Claude Code sess
 work into waves, worker sessions prove each task on its own branch, and the coordinator
 re-runs the checks and reads each statement against the paper before merging into
 `formalization` ([`results/SWARM.md`](results/SWARM.md)).  Each difference from the paper is recorded
-in the docstring of the result and collected in [`results/DEVIATIONS.md`](results/DEVIATIONS.md).  Mistakes, including the agents',
+in the docstring of the result.  Mistakes, including the agents',
 are recorded in the commit messages.
 
 ## Licence

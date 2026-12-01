@@ -98,7 +98,7 @@ row 6 $S "$(tail -1 "$LOGDIR/6-inputs.txt")"
 
 # 7. Generated documents up to date.
 S=PASS; N=""
-for c in "check_docs.py" "progress.py --check" "deviations.py --check"; do
+for c in "check_docs.py" "progress.py --check"; do
   if python3 -I -B scripts/$c > "$LOGDIR/7-${c%% *}.txt" 2>&1; then N="$N ${c%% *}: ok;"
   else S=FAIL; N="$N ${c%% *}: FAIL;"; fi
 done
