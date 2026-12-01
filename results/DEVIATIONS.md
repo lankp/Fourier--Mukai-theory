@@ -7,7 +7,7 @@ into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof
 argument differs), **stronger** (the Lean statement is more general).  A result that
 is not listed is formalized as stated, by the argument of the paper.
 
-**Being completed**: 12 files still record differences in free-form
+**Being completed**: 10 files still record differences in free-form
 docstring sections that are not yet entries here.
 
 ## GL26
@@ -69,9 +69,19 @@ Replacement statement:
 \end{remark}
 ```
 
+### Lem 2.8 (`lem:factor_residual_gerbes`)
+
+* **proof** — GL26's proof goes through the residual space `Z_p` (Stacks 06QZ, 06R0, 0H1T) to produce a common extension of `t` with a representative `h` of `p`; here, with `|X|` the field-valued points modulo common extension (Stacks 03BT, 03BU), `[t] ∈ t(Spec k)` holds by the definition of `|t|`, so `t(Spec k) = p` gives `[t] = p` directly.  (`Spaces/Points/Residual.lean`)
+* **stronger** — The hypothesis that `X` is decent, which GL26 needs for the residual space, is not used (`lemma_2_8_of_mem_range`); `lemma_2_8` keeps it to state GL26's lemma as written.  (`Spaces/Points/Residual.lean`)
+
 ### Lem 2.11 (`lem:internal_hom`)
 
 * **statement** — The right adjoint `Q` of `i : D_qc(X) ⟶ D(𝒪_X)` is a hypothesis (any right adjoint), so the statement covers every `X` for which `Q` exists, in particular every qcqs `X` (`coheratorAdj`); GL26 states the lemma for every algebraic space, with `Q` constructed for qcqs `X`. In the last sentence, `L` is asked to be bounded below (`L ∈ D^+_qc(X)`, the hypothesis of Stacks 0A8A) where GL26 has "locally bounded below"; the two agree for quasi-compact `X`.  (`Spaces/InternalHom/Basic.lean`)
+
+### Lem 2.15 (`lem:zero_object_via_covers`)
+
+* **stronger** — `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it), and the last clause needs only `Hʲ(E)` quasi-coherent.  (`Spaces/Conservative/Flat.lean`)
+* **proof** — "Faithfully flat" being "flat and surjective", (4) ⇒ (1) is Lemma 2.14 (`lem:faithfully_flat_is_conservative`) itself; GL26 deduces it by composing with an étale presentation.  (`Spaces/Conservative/Flat.lean`)
 
 ### Lem 2.16 (`lem:gortz_wedhorn_internal_hom`)
 
@@ -89,21 +99,72 @@ Replacement statement:
 
 * **stronger** — `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and quasi-separated.  (`Spaces/Perfectness/Affine.lean`)
 
+### Lem 3.2 (`lem:quasi-affine_is_conservative`)
+
+* **stronger** — `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and quasi-separated.  (`Spaces/Conservative/QuasiAffine.lean`)
+
 ### Lem 3.3 (`lem:34`)
 
 * **stronger** — `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and quasi-separated.  (`Spaces/Perfectness/Affine.lean`)
+
+### Lem 3.4 (`lem:45`)
+
+* **proof** — The proof goes through perfectness (Proposition 3.12, `prop:perfectness`, (4) ⇒ (1), then (1) ⇒ (5)) instead of GL26's affine-local argument.  (`SpacesVerified/Perfectness.lean`)
+* **stronger** — `X` is not assumed quasi-separated.  (`SpacesVerified/Perfectness.lean`)
+
+### Lem 3.5 (`lem:perf_pullback_characterize`)
+
+* **stronger** — The implication "`Ls^*E` perfect ⇒ `E` perfect" holds for every étale surjective `s` and every algebraic space `X` (`perf_of_perf_pull_of_isEtale_of_isSurjective`); quasi-compactness and quasi-separatedness of `X` are used only to produce an étale presentation.  (`Spaces/PerfectLocality/Etale.lean`)
+
+### Lem 3.7 (`lem:pseudocoherence_affine_faithfully_flat_cover`)
+
+* **stronger** — The first claim holds for every morphism `f` of algebraic spaces and every `E ∈ D(𝒪_X)` (Stacks 08H4 for spaces, 08H6); GL26 assumes `X`, `Y` Noetherian and `E ∈ D_qc(X)`. The converse for pseudo-coherence needs only `f` flat, surjective and quasi-compact (`isPseudoCoherent_of_isPseudoCoherent_pull`).  (`Spaces/PerfectLocality/Descent.lean`)
+* **proof** — The converse for pseudo-coherence is fpqc descent of `m`-pseudo-coherence (Stacks 0DL1, along the one-member fpqc covering `f`, Stacks 03MQ) with Stacks 08FU (2); GL26's proof reduces to schemes through an étale chart and Görtz–Wedhorn, Proposition 22.52, and then uses Stacks 08FU.  (`Spaces/PerfectLocality/Descent.lean`)
+
+### Lem 3.8 (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`)
+
+* **stronger** — `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it).  (`Spaces/PerfectLocality/Representatives.lean`)
+
+### Lem 3.9 (`lem:pullback_is_perfect_iff_closed_pt`)
+
+* **stronger** — The closedness of `p` is not used: (2) ⇒ (1) is trivial and (1) ⇒ (2) holds for every `p ∈ |X|`; closedness matters only in Proposition 3.12 (`prop:perfectness`).  (`SpacesVerified/Lemma39.lean`)
+
+### Prop 3.12 (`prop:perfectness`)
+
+* **stronger** — `X` is assumed quasi-compact only; GL26 assumes `X` quasi-compact and quasi-separated.  (`SpacesVerified/Perfectness.lean`)
 
 ### Lem 4.3 (`lem:finite_coh_dim_implies_restriction_to_bounded`)
 
 * **stronger** — `f` is assumed quasi-compact and quasi-separated and `X` quasi-compact; GL26 states the lemma for a morphism of quasi-compact quasi-separated algebraic spaces (`lemma_4_3_of_isQcqsHom`), a special case (Stacks 073B).  (`Spaces/RelPerfect/Bounded.lean`)
 
+### Prop 4.6 (`prop:relative_perfect_smooth_locality_descent`)
+
+* **stronger** — `Y` and `X` are not assumed quasi-compact quasi-separated (GL26 assumes it).  (`Spaces/RelPerfect/Locality.lean`)
+
+### Cor 4.7 (`cor:smooth_locally_f_perfect_implies_f_perfect`)
+
+* **stronger** — `Y` is assumed quasi-compact only; GL26 assumes `Y` quasi-compact and quasi-separated.  (`Spaces/RelPerfect/Locality.lean`)
+
+### Thm 4.8 (`thm:relative_perf_iff_smooth_locally`)
+
+* **stronger** — `Y` is assumed quasi-compact only; GL26 assumes `f` a morphism of quasi-compact quasi-separated algebraic spaces.  (`Spaces/RelPerfect/Locality.lean`)
+* **proof** — "⇒" takes an affine étale chart `s : U' ⟶ U`, applies Proposition 4.5 to `u = s ≫ p` and descends along the étale surjection `V ×_U U' ⟶ V` (`etaleLocally_of_isRelativelyPerfect`), without GL26's intermediate space `Y ×_X U`.  (`Spaces/RelPerfect/Locality.lean`)
+
 ### Lem 5.3 (`lem:quasi-perfect_bounded`)
 
 * **stronger** — The second claim, `𝐑𝓗om(E, f^×𝒪_X) ∈ D^b_qc(Y)` for `E` pseudo-coherent, is proved with `𝒪_X` replaced by any `P ∈ D^b_qc(X)`.  (`Spaces/QuasiPerfect/Bounded.lean`)
 
+### Lem 5.4 (`lem:neeman2023cor5_10`)
+
+* **proof** — The étale cover `s : U ⟶ Y₁` is chosen so that `U ⟶ T` is quasi-affine directly: an affine étale `v : V ⟶ T` is quasi-affine by Zariski's main theorem (Stacks 082J), and `U` is an affine étale cover of `Y₁ ×_T V`; then Lemma 3.2 (`lem:quasi-affine_is_conservative`) applies through the factorization of Stacks 081X, 086S (`SpacesVerified.lemma_5_4_unconditional`). GL26 takes any affine `U` and uses Lemma 2.19 (`lem:quasi_affine_diagonal`) for the quasi-affineness of `U ⟶ T`.  (`Spaces/BoxGeneration/Lemma54.lean`)
+
 ### Prop 5.6 (`prop:preservation_of_perfect`)
 
 * **statement** — `Y₁` and `Y₂` are assumed quasi-compact and quasi-separated; GL26 assumes only `S` quasi-compact quasi-separated. `f`-quasi-perfectness (Definition 5.1, `def:quasi_perf`) is defined for morphisms of quasi-compact quasi-separated algebraic spaces, and the proof uses compact generators of `D_qc(Y_i)` (Stacks 09IY).  (`Spaces/QuasiPerfectRest/Preservation.lean`)
+
+### Prop 5.12 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`)
+
+* **stronger** — GL26 states that there exists an isomorphism `𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ≅ 𝐑𝓗om(E, f^×(G ⊗^L B))`; the Lean statement proves that the canonical morphism is an isomorphism, naturally in `B`.  (`Spaces/QuasiPerfectRest/Proposition512.lean`)
 
 ### Prop 5.16 (`prop:ballard_quasi_perfect_involution`)
 
@@ -112,6 +173,20 @@ Replacement statement:
 ### Thm 5.18 (`thm:adjoint_dqc_for_f-quasi-perfect`)
 
 * **stronger** — GL26 assumes `f` proper and `X`, `Y` Noetherian. The Lean statement assumes only that `f` satisfies the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact quasi-separated, `X` quasi-separated) and that `X` is quasi-compact: Propositions 5.12 and 5.16 and Lemma 5.10 are proved in that generality, and properness is not used. Pseudo-coherence of `E` is used (Lemma 5.10, Lemma 2.11).  (`Spaces/QuasiPerfectRest/Theorem518.lean`)
+
+### Prop 6.2 (`prop:stacky_all_coincide`)
+
+* **proof** — The bound `Hom(G[t], Rf_*(A ⊗^L K₀)) = 0` for `t ≫ 0` is obtained on `f` itself, a perfect object being bounded above; GL26 first passes to an étale presentation `s : U ⟶ X` by an affine scheme, shows that `L(s')^*E` is `f'`-quasi-perfect (Lemma A.7, `lem:pullback_compact_generator`, and flat base change) and applies Lemma 6.1 (`lem:boundedness_via_coaisle`) on `U` with the compact generator `Rf'_*(G ⊗^L K₀) ⊕ 𝒪_U`, and says "a similar argument" for `D^-`. Lemma A.7 and Lemma 2.19 are not used.  (`Spaces/Properness/Converse.lean`)
+* **stronger** — Properness and Noetherianity are not used in "⇐" (Theorem 5.18 holds for `f` as in Stacks 0E55); `D^-_coh` enters as "pseudo-coherent and bounded above" (Stacks 08IK).  (`Spaces/Properness/Converse.lean`)
+
+### Lem 6.7 (`lem:perfect_locus_open`)
+
+* **stronger** — `X` is not assumed Noetherian: `E` pseudo-coherent, with quasi-coherent cohomology and bounded below, suffices.  (`SpacesVerified/Lemma67.lean`)
+
+### Lem 6.10 (`lem:fm_cube_locally_finite_tor_dimension`)
+
+* **stronger** — `lemma_6_10` assumes only that `f₁` and `f₂` are flat (flatness of `f_i'`, `g_i`, `g_i'` follows by base change, Stacks 03MO); the Noetherian and properness hypotheses of Setup 2.20 are not used.  (`Spaces/Dbcoh/TorIndependent.lean`)
+* **proof** — Tor independence is AxiomMath's (Stacks 08IP on the étale local rings at compatible geometric points), for which a flat morphism is Tor independent of every morphism into its target directly; GL26 cites Stacks 08IQ and Görtz–Wedhorn to reduce to schemes.  (`Spaces/Dbcoh/TorIndependent.lean`)
 
 ### Lem 6.11 (`lem:fm_cube_flat_base_change_natural_isomorphism`)
 
@@ -127,11 +202,20 @@ Replacement statement:
 * **stronger** — The Lean statement assumes only `p ∉ (f₁ ∘ f₂')(Supp(K))`: none of the hypotheses of Setup 2.20 (Noetherian spaces, `f_i` proper and flat) nor `K ∈ D^b_coh` is used (GL26 uses them to know that `(f₁ ∘ f₂')(Supp(K))` is closed, which the statement does not need), and `Φ_{L(t')^*K}(E) ≅ 0` is proved for every `E ∈ D(𝒪)`, not only `E ∈ D_qc`.  (`Spaces/Dbcoh/TrivialFibre.lean`)
 * **proof** — The vanishing is Stacks 08GF and 04K5 (AxiomMath's `isZero_smallEtaleDerivedModulePullback_of_disjoint`, the tagged input `LP26.PullbackDisjointInput`); GL26's proof goes through Lemma 2.9 (`lem:support_is_cohomological_for_finite_type_cohomology`) and Lemma 2.8 (`lem:factor_residual_gerbes`).  (`Spaces/Dbcoh/TrivialFibre.lean`)
 
+### Lem 6.14 (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`)
+
+* **proof** — GL26 proves Lemma 6.14 through Corollary 1.4 (`cor:preservation`, both directions), a classical generator of `Perf(Y₁ ×_S Y₂)` and its pullback (Stacks 09SR). Here Corollary 1.4 is not used: `L(t')^*K` is relatively perfect over `Y_i ×_S T` by Proposition 4.5 (`prop:relative_perfect_smooth_locality_ascent`) for the tor-independent face of the cube (flatness of `s` replaced by Tor independence, Stacks 08IR), and then Proposition 6.8, (1) ⇒ (2) (`prop:preservation_of_dbcoh`), over `Y₁`, resp. Lemma 5.7 and Proposition 5.6, (1) ⇒ (2), over `Y₂`.  (`Spaces/Dbcoh/Lemma614.lean`)
+
 ### Prop 6.15 (`prop:reflecting_bounded_pseudocoherence_perfectness`)
 
 * **stronger** — Part (1) uses none of the hypotheses of Setup 2.20 and only `K ∈ D_qc(Y₁ ×_S Y₂)`; parts (2), (3) over `Y₁` use only `f₁` proper and `f₂` proper and flat (over `Y₂` symmetrically).  (`Spaces/Dbcoh/Reflecting.lean`)
 * **proof** — Part (1) is Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`) for the cartesian face of the cube over `Y_i`, with Lemma 2.15 (`L(t')^*` reflects boundedness on `D_qc`); GL26 goes through Corollary 1.4 (`cor:preservation`) and Lemma 6.11 (`lem:fm_cube_flat_base_change_natural_isomorphism`).  (`Spaces/Dbcoh/Reflecting.lean`)
 * **proof** — In parts (2), (3), `M = R(f₂')_*(K ⊗^L P)` is formed for every perfect `P`, not only for a compact generator `G` (GL26 concludes with `⟨G⟩ = Perf`), and the points are not restricted to `Supp(M)` (Lemma 6.12 is not used). In (3) a common extension of the given representative `t̃` of `f₁(p)` and of `f₁ ∘ h₁` is itself used as the representative of `p` (Proposition 3.12, `prop:perfectness`, needs only some representative of each closed point), so Lemma 6.14 (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`) and part (1) are not used, and (2) is a special case of (3). The final step "`K` is relatively perfect over `Y₁`" uses Proposition 6.2 (`prop:stacky_all_coincide`), "⇐", in place of Corollary 1.4.  (`Spaces/Dbcoh/Reflecting.lean`)
+
+### Thm 6.16 (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`)
+
+* **proof** — (1) ⇒ (2) is Proposition 4.5 (`prop:relative_perfect_smooth_locality_ascent`) for the tor-independent face of the cube (`Spaces/Dbcoh/Lemma614.lean`); GL26 uses Lemma 6.14 (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`) with Corollary 1.4 (`cor:preservation`). (1) ⇒ (6) takes `t = 𝟙_S` and (1) ⇒ (2); GL26 proves (5) ⇒ (6) by the same choice.  (`Spaces/Dbcoh/Theorem616.lean`)
+* **stronger** — Over `Y₁` only `f₁` proper and `f₂` proper and flat are used (over `Y₂` symmetrically; `thm_6_16_fst`, `thm_6_16_snd`); `thm_6_16` is stated in Setup 2.20.  (`Spaces/Dbcoh/Theorem616.lean`)
 
 ### Lem 7.12 (`lem:pseudofunctoriality_isos_are_conjugate`)
 
@@ -142,9 +226,18 @@ Replacement statement:
 * **stronger** — The squares are any commutative squares of algebraic spaces and the functors are on `D(𝒪)`; GL26 asks quasi-compact quasi-separated algebraic spaces and works on `D_qc`.  (`Spaces/BaseChange/PullPush.lean`)
 * **proof** — Item (1) is proved from description (2) of Lemma-Definition 7.13 (`def:upper_star_lower_star_bc`, `θ_□` as the right mate of `λ_□`) by Mathlib's `mateEquiv_vcomp`; the paper uses description (1). The two agree by Lemma-Definition 7.13.  (`Spaces/BaseChange/PullPush.lean`)
 
+### Lem 8.5 (`lem:involution_for_f_perfect`)
+
+* **proof** — GL26 passes from "an isomorphism" to the canonical one through Lemma 8.3 (`lem:derived_reflexive_by_covers`), (2) ⇒ (1); here the canonical morphisms are compared directly, so (2) ⇒ (1) is not used. GL26 also uses Example 8.4 (`ex:relative_dualizing_is_bounded`, `f^!𝒪_X ∈ D^b_coh(Y)`); only `f^!𝒪_X ∈ D^+_coh(Y)` is used, which is Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`).  (`Spaces/Reflexive/Involution.lean`)
+* **stronger** — `f` is not assumed flat (GL26 uses flatness only through Example 8.4); it is taken proper, separated and of finite presentation between Noetherian spaces, as GL26's use of `f^!` requires.  (`Spaces/Reflexive/Involution.lean`)
+
 ### Lem 10.1 (`lem:fm_cube_pullback_natural_isomorphism`)
 
 * **stronger** — The hypotheses "Noetherian", "proper", "flat" of Setup 2.20 (`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `t'` quasi-compact and quasi-separated (it follows from Setup 2.20 by base change).  (`Spaces/BaseChange/Cube.lean`)
+
+### Prop 10.5 (`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`)
+
+* **stronger** — GL26 states this for `t` quasi-affine, `K ∈ D^b_coh` relatively perfect over `Y₂`, `K'` the kernel of Proposition 9.3 (`prop:right_adjoint_pullback`) and the adjunctions of Proposition 9.3; it holds for every `K, K' ∈ D_qc` and every pair of adjunctions `Φ_K ⊣ Φ_{K'}`, `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` (Proposition 9.3 provides them: `BaseChangeAdjoints.prop_9_3_of`).  (`Spaces/DescentAscent/Proposition1012.lean`)
 
 ### Lem 10.9 (`lem:equivalences_induced`)
 
@@ -155,6 +248,10 @@ Replacement statement:
 
 * **proof** — The unit and counit of `Φ_K ⊣ Φ_{K'}` are shown invertible on `D_qc`, and Lemma 10.9 (`lem:equivalences_induced`) transfers the conclusion to `D^b_coh`, as in the proof of Proposition 10.12 (`prop:ascending`); GL26 argues with the cones of the unit (counit) on `D^b_coh`.  (`Spaces/DescentAscent/Proposition1011.lean`)
 * **proof** — In part (2), GL26 represents a closed point `p ∈ |Y₁|` of `Supp(cone η_P)` by a finite-type `s : Spec k ⟶ Y₁` and uses `t := f₁ ∘ s`; here a finite-type representative `x` of the closed point `f₁(p) ∈ |S'|` is taken directly, and the vanishing of `Lt₁^*(cone η_P)` is tested with `Openness.isZero_pull_fst_iff` in place of the factorization through `h`.  (`Spaces/DescentAscent/Proposition1011Two.lean`)
+
+### Prop 10.12 (`prop:ascending`)
+
+* **proof** — GL26 tests full faithfulness on a compact generator `G₁` (Lemma 10.9, `lem:equivalences_induced`) and transports the unit along `eq:ff_descent1`, which uses the base change `L(t')^*K'` of the right-adjoint kernel (Proposition 9.3, `prop:right_adjoint_pullback`, through Lemma 9.2). Here the unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the essential image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`) for `t₁` quasi-affine, and the counit on the essential image of `Lt₂^*`; only `α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2 for `K`) are used, not `K'` nor Lemma 9.2 (`Spaces/DescentAscent/Ascent.lean`).  (`Spaces/DescentAscent/Proposition1012.lean`)
 
 ### Thm 12.3 (`thm:openness_for_equivalence_fullfaithful_dbcoh`)
 
@@ -304,3 +401,11 @@ Replacement proof:
 ### Cor 1.2 (`cor:weak_approx_spaces`)
 
 * **stronger** — `X` is not assumed to have quasi-finite separated diagonal (LP26 assumes it): the induction starts at the empty open subspace rather than at the schematic locus, so only affine spaces enter and no hypothesis on the diagonal is used.  (`Spaces/LP26/Corollary12.lean`)
+
+### Lem 5.6 (`lem:perf_vanishing`)
+
+* **stronger** — The generation hypothesis on `G'` is not used: the vanishing holds for every compact object of `D_{qc,T}(X)` (`lemma_5_6_of_isCompactObject`).  (`Spaces/LP26/HomVanishing.lean`)
+
+### Lem 5.7 (`lem:qcqs_open_pushforward`)
+
+* **stronger** — `U` and `X` are not assumed quasi-separated, `U` is not assumed quasi-compact, and `V` is any open subset; LP26 assumes `U`, `X` quasi-compact quasi-separated and `V` quasi-compact.  (`Spaces/LP26/OpenPushforward.lean`)

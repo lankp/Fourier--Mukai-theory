@@ -34,11 +34,17 @@ on `D^b_coh` (resp. on `Perf`).
   `K ∈ D_qc(Y₁ ×_S Y₂)`.
 * `lemma_6_14`: **Lemma 6.14**, as stated.
 
-## Proof, and the difference from GL26's
+## Deviations
 
-GL26 proves Lemma 6.14 through Corollary 1.4 (`cor:preservation`, both directions), a classical
-generator of `Perf(Y₁ ×_S Y₂)` and its pullback (Stacks 09SR).  Here **Corollary 1.4 is not
-used**:
+Deviation (proof): GL26 proves Lemma 6.14 through Corollary 1.4 (`cor:preservation`, both
+directions), a classical generator of `Perf(Y₁ ×_S Y₂)` and its pullback (Stacks 09SR).  Here
+Corollary 1.4 is not used: `L(t')^*K` is relatively perfect over `Y_i ×_S T` by Proposition 4.5
+(`prop:relative_perfect_smooth_locality_ascent`) for the tor-independent face of the cube (flatness
+of `s` replaced by Tor independence, Stacks 08IR), and then Proposition 6.8, (1) ⇒ (2)
+(`prop:preservation_of_dbcoh`), over `Y₁`, resp. Lemma 5.7 and Proposition 5.6, (1) ⇒ (2), over
+`Y₂`.
+
+## Proof
 
 1. the face of the cube over `Y_i` is cartesian (`isPullback_cubeMap_fst`,
    `isPullback_cubeMap_snd`) and tor-independent, the projection `Y₁ ×_S Y₂ ⟶ Y_i` being flat

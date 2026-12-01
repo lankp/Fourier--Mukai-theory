@@ -137,8 +137,11 @@ theorem lemma_3_2_of_factorization (h08FA : Tag08FAInput B S hS)
 `f : Y ⟶ X` with `Y` quasi-compact and quasi-separated and `X` quasi-separated, `Rf_*` is
 conservative on `D_qc(Y)`: `Rf_*E ≅ 0` implies `E ≅ 0`.  Stated as
 `SpacesVerified.lemma_3_2_unconditional` proves it (Stacks 081X and 086S are available there; see
-"What is missing"); GL26 assumes `X` quasi-compact as well, which is not needed.  A premise of
-GL26 Proposition 10.12 in `Spaces` (`DescentAscent.proposition_10_12_fullyFaithful`). -/
+"What is missing").  A premise of GL26 Proposition 10.12 in `Spaces`
+(`DescentAscent.proposition_10_12_fullyFaithful`).
+
+Deviation (stronger): `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and
+quasi-separated. -/
 def Lemma32Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
     Statements.IsQuasiAffineHom f → IsQuasiCompactSpace B S hS Y.1 →

@@ -172,11 +172,15 @@ adjunctions `Φ_K ⊣ Φ_{K'}` on `D_qc` and `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` 
 `α^{K'} : L t₁^* Φ_{K'} ⟶ Φ_{L(t')^*K'} L t₂^*` (Lemma 6.11 for `K'`, in the exchanged cube) is an
 isomorphism.
 
-GL26 states this for `t` quasi-affine, `K ∈ D^b_coh` relatively perfect over `Y₂`, `K'` the kernel
-of Proposition 9.3 and the adjunctions of Proposition 9.3 (which provide the adjunctions,
-factorized there: `BaseChangeAdjoints.prop_9_3_of`); the proof (`isIso_mateEquiv_symm_of_isIso`,
-Lemma 10.2 for `K'`) uses none of these hypotheses, only that `β^{K'}` (Lemma 10.1 for `K'`) is
-invertible and is the mate of `α^{K'}`.  Inputs: those of `lemma_10_2_qc_of_isFlat`. -/
+The proof (`isIso_mateEquiv_symm_of_isIso`, Lemma 10.2 for `K'`) uses only that `β^{K'}`
+(Lemma 10.1 for `K'`) is invertible and is the mate of `α^{K'}`.  Inputs: those of
+`lemma_10_2_qc_of_isFlat`.
+
+Deviation (stronger): GL26 states this for `t` quasi-affine, `K ∈ D^b_coh` relatively perfect
+over `Y₂`, `K'` the kernel of Proposition 9.3 (`prop:right_adjoint_pullback`) and the adjunctions
+of Proposition 9.3; it holds for every `K, K' ∈ D_qc` and every pair of adjunctions
+`Φ_K ⊣ Φ_{K'}`, `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` (Proposition 9.3 provides them:
+`BaseChangeAdjoints.prop_9_3_of`). -/
 theorem proposition_10_5 (C : FMCube (AlgebraicSpaces B S hS)) (hC : PushQcqs C)
     (hC' : PushQcqs (swapCube C)) {K K' : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K)
     (hK' : Dqc C.Y₁₂ K') (hfl₁ : IsFlat B S hS C.f'₁.hom) (hfl₂ : IsFlat B S hS C.f'₂.hom)
@@ -202,7 +206,15 @@ section Proposition1012
 /-- **Proposition 10.12** (`prop:ascending`).  In Setup 2.20 with `t` quasi-affine (`S'`, `T`
 Noetherian, `f_i` proper flat), let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively
 perfect over each `Y_i`.  If `Φ_K` is fully faithful (`equiv = false`), resp. an equivalence
-(`equiv = true`), on `D^b_coh`, then so is `Φ_{L(t')^*K}`. -/
+(`equiv = true`), on `D^b_coh`, then so is `Φ_{L(t')^*K}`.
+
+Deviation (proof): GL26 tests full faithfulness on a compact generator `G₁` (Lemma 10.9,
+`lem:equivalences_induced`) and transports the unit along `eq:ff_descent1`, which uses the base
+change `L(t')^*K'` of the right-adjoint kernel (Proposition 9.3, `prop:right_adjoint_pullback`,
+through Lemma 9.2).  Here the unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the
+essential image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`)
+for `t₁` quasi-affine, and the counit on the essential image of `Lt₂^*`; only `α^K`, `β^K`
+(Lemmas 6.11, 10.1, 10.2 for `K`) are used, not `K'` nor Lemma 9.2 (`Spaces/DescentAscent/Ascent.lean`). -/
 def Proposition1012Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),
