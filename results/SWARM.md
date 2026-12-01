@@ -173,10 +173,18 @@ Open (`results/TODO.md`): the paper's Question 1.1 only; Theorem 1.7 is proved
 Idle and available: `session_0111iGd9YcbdrvRtNqWY7qrE`,
 `session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.
 
-Then, in this order (maintainer, 1 December 2026):
+End game, in this order (maintainer, 1 December 2026):
 
-1. the end-to-end verification `scripts/verify_all.sh`, run by the verifier, reported in
-   `results/VERIFICATION_RUN.md` with its commit;
-2. the maintainer revises the manuscripts from `results/DEVIATIONS.md`; the orchestrator installs
-   the new versions, re-checks `COVERAGE.md` against the numbering and removes resolved entries;
-3. reading of the replacement LaTeX, pruning of the older layers, publication.
+1. **done, 1 December**: the end-to-end verification `scripts/verify_all.sh`, run by the
+   verifier on commit `f9422d0`: all seven steps pass (`results/VERIFICATION_RUN.md`;
+   AxiomMath's and Mathlib's compiled dependencies were reused, the five libraries of this
+   repository rebuilt);
+2. **next**: the maintainer revises the manuscripts from `results/DEVIATIONS.md`; the
+   orchestrator installs the new versions, re-checks `COVERAGE.md` against the numbering,
+   removes resolved entries, and adapts the formalization where a statement or a section
+   changes (the maintainer mentioned a possible revision of §7, Mates in geometry);
+3. reading of the replacement LaTeX in `results/deviations/` against the Lean statements,
+   pruning of the older layers (`FourierMukai/Paper/`, `FourierMukai/Scheme/`,
+   `results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`), publication.
+
+No session is working; the verifier and the full-build session keep their builds.

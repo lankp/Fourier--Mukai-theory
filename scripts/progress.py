@@ -75,10 +75,9 @@ def render():
          'regenerate with `python3 scripts/progress.py`.  Do not edit by hand.', '',
          f'Generated from commit `{head}`.', '',
          '## Numbered results of the two papers', '',
-         'Status codes as defined in [`COVERAGE.md`](COVERAGE.md).  **P** counts a result proved in the '
-         'form the tree states it, which for most GL26 results is a categorical, abstract or affine form; '
-         'the goal is the papers\' full generality, over algebraic spaces, and `COVERAGE.md` says per row '
-         'which form is proved.', '',
+         'Status codes as defined in [`COVERAGE.md`](COVERAGE.md).  **P** counts a result proved with '
+         'nothing assumed beyond Mathlib and AxiomMath; `COVERAGE.md` names the declaration per row, and '
+         '[`DEVIATIONS.md`](DEVIATIONS.md) lists every difference from the papers.', '',
          '| paper | ' + ' | '.join(CODES) + ' | total |', '|---|' + '---:|' * (len(CODES) + 1)]
     for p in ('GL26', 'LP26'):
         c = cov[p]; L.append(f'| {p} | ' + ' | '.join(str(c[k]) for k in CODES) + f' | {sum(c.values())} |')
@@ -91,9 +90,8 @@ def render():
           '| declaration | axioms |', '|---|---|']
     L += [f'| `{d}` | {ax.strip() or "none"} |' for d, ax in dec]
     L += ['', '## Work log', '',
-          f'{ntask} swarm tasks in waves {", ".join(waves)} are logged in [`SWARM.md`](SWARM.md); '
-          f'{nmerged} of them are merged into `formalization` after the orchestrator\'s seven-step verification '
-          '(the others were stopped, deferred or are in progress; see the log).', '',
+          'The tasks of the swarm, wave by wave, are logged in [`SWARM.md`](SWARM.md); the last '
+          'end-to-end verification is reported in [`VERIFICATION_RUN.md`](VERIFICATION_RUN.md).', '',
           '## Size and `sorry`s', '',
           f'{nfiles} Lean modules, {nlines:,} lines (`FourierMukai/`, `WeakApprox/`, `Spaces/`, `SpacesVerified/`).  '
           f'Files containing `sorry`: {", ".join("`"+f+"`" for f in sorry_files) or "none"} '

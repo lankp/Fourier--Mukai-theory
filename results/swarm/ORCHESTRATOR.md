@@ -151,6 +151,20 @@ to you.
    with the docs.  After a manuscript is replaced, remove the entries it resolves (docstring
    and LaTeX file) and regenerate.
 
+15. **Manuscript round trip** (maintainer, 1 December 2026).  When the maintainer sends a revised
+   manuscript: (a) replace `manuscripts/<paper>/` in one commit; (b) diff the labels and the
+   statements against the previous version (`git diff` on `main.tex`), and list every result
+   whose number, label, statement or proof route changed; (c) re-check `results/COVERAGE.md`
+   by label, renumber, and correct the numbers in docstrings (`scripts/check_docs.py`);
+   (d) for each changed statement, give a direct task: adapt the Lean statement and proof,
+   keep the old declaration only if another result still uses it, re-pin (the orchestrator
+   re-records a changed pin and says so in the commit); (e) remove the deviation paragraphs
+   and LaTeX files the new version resolves, regenerate `results/DEVIATIONS.md`;
+   (f) run `scripts/verify_all.sh` again on the result.  A revised section is treated the
+   same way: its new machinery is formalized first, then the results that depend on it are
+   re-proved on it, and nothing downstream is merged until the pins of the results that cite
+   the section are identical or deliberately re-recorded.
+
 ## Infrastructure
 
 * Repository: `lankp/Fourier--Mukai-theory` (lower-case alias
@@ -205,13 +219,10 @@ clean the scratchpad (CLAUDE.md, "Scratchpad").
 
 ## Current state
 
-See [`HANDOFF.md`](HANDOFF.md) and the current wave section of `results/SWARM.md`.  At the
-time of writing (27 November 2026, 04:30 UTC): waves 1–7 are merged and archived; wave 8
-(LP26 in full generality) is running: cloud workers `universe-bridge`,
-`neeman-approximability`, `prune-pinned-vacuous` and `axiommath-verified` (the full
-`SpacesVerified` build and the discharge of every tagged input of waves 7–8); its local
-tasks `lp26-section5` and `lp26-lemma-5-9` are merged; `lp26-recollement` and
-`lp26-corollary-1-2` follow.  The container restarts often: CLAUDE.md, "Robust long work".
+See [`HANDOFF.md`](HANDOFF.md) and `results/SWARM.md`, "State on 1 December 2026".  On
+1 December 2026: every numbered result of GL26 and LP26 is proved; the end-to-end verification
+passed on `f9422d0` (`results/VERIFICATION_RUN.md`); no task is running.  Next: the manuscript
+round trip (procedure 15).
 
 **Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
 maintainer will split LP26 and GL26 into separate repositories once both are finished.

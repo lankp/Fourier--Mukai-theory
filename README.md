@@ -7,7 +7,7 @@
 
 as stated, over algebraic spaces.
 
-561 Lean modules, about 128 000 lines, no `sorry`.  Every result depends only on the axioms
+597 Lean modules, about 135 000 lines, no `sorry`.  Every result depends only on the axioms
 `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Dependencies
@@ -44,7 +44,7 @@ recorded in [`results/DEVIATIONS.md`](results/DEVIATIONS.md)
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
 | Appendix A | **done** |
 | Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 proved from three statements on the fibres, being discharged |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | **done** (unconditional) |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
 a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
@@ -109,6 +109,11 @@ scripts/check_statements.sh              # 23 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 13 results (algebraic spaces)
 scripts/check_statements.sh --verified   # 595 results (unconditional)
 ```
+
+The whole tree is checked at once by `scripts/verify_all.sh` (the five libraries rebuilt, axiom
+audits, pinned statements, a scan for forbidden constructs, every input and statement proved or
+listed as open, generated documents).  Last run: all steps pass on commit `f9422d0`
+([`results/VERIFICATION_RUN.md`](results/VERIFICATION_RUN.md)).
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
 

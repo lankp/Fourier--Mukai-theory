@@ -24,6 +24,11 @@ is recorded as such.
 **Deadline** (maintainer, 30 November 2026): GL26 fully formalized before the end of December
 2026.  Plan waves backwards from it (`results/SWARM.md`, "Timeline").
 
+**Stage** (1 December 2026): every numbered result of GL26 is proved, and the whole tree passed
+the end-to-end verification (`results/VERIFICATION_RUN.md`).  What follows, in order: the
+maintainer revises the manuscripts from `results/DEVIATIONS.md`; the formalization is adapted to
+the new versions; then reading and publication (`results/SWARM.md`, "State on 1 December 2026").
+
 ## Working principles (maintainer, 30 November 2026)
 
 1. **Waves target direct tasks.**  Each task is a named list of GL26 results (number and TeX
