@@ -71,6 +71,7 @@ import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
+import Spaces.Kernels.Induced
 
 /-!
 # Axiom audit of the algebraic-space layer
@@ -1475,3 +1476,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Equivalences.approximable_of_mem
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_fieldDual
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_remark_2_6
+
+-- GL26 Definition C.3 (`Spaces/Kernels/Induced.lean`)
+#print axioms RelativeFM.Spaces.Kernels.spanTransformMap
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap_comp
+#print axioms RelativeFM.Spaces.Kernels.IsInducedByKernelMorphism
+#print axioms RelativeFM.Spaces.Kernels.spanTransform_commShift
+#print axioms RelativeFM.Spaces.Kernels.InducedCommShiftStatement
