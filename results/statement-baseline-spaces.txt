@@ -154,6 +154,30 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                                                           RelativeWeakApprox.SumUniverse.SatisfiesPaperWA
                                                                             (AlgebraicGeometry.Space.QuasicoherentDerivedCategory
                                                                               B S hS X.obj ⋯)
+@RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S},
+  RelativeFM.Spaces.Mates.PullTensorAssocInput B S hS →
+    ∀ (h08F4 : RelativeFM.Spaces.Tag08F4Input B S hS),
+      RelativeFM.Spaces.Tag08F5Input B S hS →
+        ∀ (h08FA : RelativeFM.Spaces.Tag08FAInput B S hS) (h0E55 : RelativeFM.Spaces.Duality.Tag0E55Input B S hS),
+          RelativeFM.Spaces.Mates.PullTensorBraidingInput B S hS →
+            RelativeFM.Spaces.BaseChange.Tag08INInput B S hS →
+              RelativeFM.Spaces.Mates.PullTensorCompInput B S hS →
+                RelativeFM.Spaces.BaseChange.CompIsoAgreeInput B S hS →
+                  RelativeFM.Spaces.Mates.TensorHomDiagonalPerfectInput B S hS →
+                    RelativeFM.Spaces.Tag0A8AInput B S hS →
+                      RelativeFM.Spaces.Tag06UQInput B S hS →
+                        RelativeFM.Spaces.Supported.SupportTriangulatedInput B S hS →
+                          RelativeFM.Spaces.Supported.Tag0AECInput B S hS →
+                            RelativeFM.Spaces.Supported.Tag0AEDInput B S hS →
+                              RelativeFM.Spaces.Supported.Tag0GFDInput B S hS →
+                                RelativeFM.Spaces.LP26.Tag09M8Input B S hS →
+                                  RelativeFM.Spaces.LP26.PerfectQcohInput B S hS →
+                                    ∀ (hpb : RelativeFM.Spaces.LP26.PullbackSupportInput B S hS),
+                                      RelativeFM.Spaces.LP26.PerfectPullbackInput B S hS →
+                                        RelativeFM.Spaces.BaseChangeAdjoints.LemmaA7Statement ⋯ ⋯ →
+                                          RelativeFM.Spaces.Properness.Lemma57Statement →
+                                            RelativeFM.Spaces.BaseChangeAdjoints.Lemma92Statement ⋯ ⋯ h0E55
 'RelativeFM.Spaces.Stacks.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Stacks.lemma_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Stacks.lemma_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -165,3 +189,4 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
  Quot.sound]
 'RelativeFM.Spaces.LP26.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.LP26.corollary_1_2_dqc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of' depends on axioms: [propext, Classical.choice, Quot.sound]
