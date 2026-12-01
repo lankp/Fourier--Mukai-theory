@@ -60,7 +60,8 @@ the new versions; then reading and publication (`results/SWARM.md`, "State on 1 
 
 ## Manuscripts
 
-`manuscripts/GL26/` and `manuscripts/LP26/` (`main.tex`, `mainbib.bib`, `main.pdf`).  Read the
+`manuscripts/GL26/` and `manuscripts/LP26/` (`main.tex`, `mainbib.bib`, `main.pdf`); LaTeX written
+for the papers follows `manuscripts/LATEX_CONVENTIONS.md`.  Read the
 statements there; cite results by number **and** TeX label (labels are stable).  Do not edit
 them: only the orchestrator replaces them with a version from the maintainer, then re-checks
 `COVERAGE.md` against the new numbering.

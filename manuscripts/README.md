@@ -14,5 +14,6 @@ Where the formalization differs from a statement or a proof of these manuscripts
 is stated in the docstring of the Lean result (a paragraph starting `Deviation (statement):`,
 `Deviation (proof):` or `Deviation (stronger):`), and
 [`results/SUGGESTIONS.md`](../results/SUGGESTIONS.md) lists what this suggests changing, with
-replacement LaTeX in the manuscripts' macros.  After a manuscript is replaced, the entries
+replacement LaTeX in the manuscripts' macros and conventions
+([`LATEX_CONVENTIONS.md`](LATEX_CONVENTIONS.md)).  After a manuscript is replaced, the entries
 it resolves are removed and `results/COVERAGE.md` is re-checked against the new numbering.
