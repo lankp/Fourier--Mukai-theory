@@ -5274,6 +5274,81 @@ RelativeFM.SpacesVerified.structureMapGenerates : ∀ (B : AlgebraicGeometry.Big
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.StructureMapGeneratesStatement B S hS
 RelativeFM.SpacesVerified.structureEndPullback : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.StructureEndPullbackStatement B S hS
+@RelativeFM.SpacesVerified.isoShiftSingleOfHomology : {A : Type u_1} →
+  [inst : CategoryTheory.Category.{u_2, u_1} A] →
+    [inst_1 : CategoryTheory.Abelian A] →
+      [inst_2 : HasDerivedCategory A] →
+        (K : DerivedCategory A) →
+          (M : A) →
+            (n : ℤ) →
+              (∀ (j : ℤ), j ≠ -n → CategoryTheory.Limits.IsZero ((DerivedCategory.homologyFunctor A j).obj K)) →
+                ((DerivedCategory.homologyFunctor A (-n)).obj K ≅ M) →
+                  (K ≅
+                    (CategoryTheory.shiftFunctor (DerivedCategory A) n).obj ((DerivedCategory.singleFunctor A 0).obj M))
+@RelativeFM.SpacesVerified.isTrivial_dualizingSheafOverField : ∀ {k : Type u_1} [inst : Field k]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec ↧k),
+  RelativeFM.Spaces.Elliptic.IsGenusOneCurve f →
+    ∀ [inst_1 : AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsGorenstein X],
+      AlgebraicGeometry.SheafOfModules.IsTrivial X.presheaf ⋯ (Stacks.Duality.dualizingSheafOverField f)
+@RelativeFM.SpacesVerified.isZero_homology_dualizingComplexOverField_of_ne : ∀ {k : Type u_1} [inst : Field k]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec ↧k),
+  RelativeFM.Spaces.Elliptic.IsGenusOneCurve f →
+    ∀ [inst_1 : AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsGorenstein X] (j : ℤ),
+      j ≠ -1 →
+        CategoryTheory.Limits.IsZero
+          ((DerivedCategory.homologyFunctor X.Modules j).obj (Stacks.Duality.dualizingComplexOverField f).obj)
+@RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S},
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    ∀ {X : AlgebraicGeometry.AlgebraicSpaces B S hS} (x : RelativeFM.Spaces.Statements.Representative X)
+      {C : AlgebraicGeometry.AlgebraicSpaces B S hS} (g : C ⟶ x.space),
+      RelativeFM.Spaces.Statements.IsProperHom g →
+        ∀ (F : RelativeFM.Spaces.D B S hS C),
+          RelativeFM.Spaces.DbCoh C F →
+            (∀ (n : ℤ)
+                (a :
+                  (CategoryTheory.shiftFunctor (RelativeFM.Spaces.D B S hS C) n).obj
+                      (RelativeFM.Spaces.Kernels.structureObj C) ⟶
+                    F),
+                a = 0) →
+              CategoryTheory.Limits.IsZero ((RelativeFM.Spaces.push g).obj F)
+@RelativeFM.SpacesVerified.rightAdjointStructureSheafIso : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      {X : AlgebraicGeometry.AlgebraicSpaces B S hS} →
+        (x : RelativeFM.Spaces.Statements.Representative X) →
+          {W : AlgebraicGeometry.BigFppfOver B S hS} →
+            (π : W ⟶ AlgebraicGeometry.Space.FieldValuedPoint.siteObject B S hS X.obj x) →
+              (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)) →
+                (hXqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (CategoryTheory.yoneda.obj W)) →
+                  (hXqs : AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ (CategoryTheory.yoneda.obj W)) →
+                    AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS
+                        (CategoryTheory.yoneda.obj
+                          (AlgebraicGeometry.Space.FieldValuedPoint.siteObject B S hS X.obj x)) →
+                      (hYqs :
+                          AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ
+                            (CategoryTheory.yoneda.obj
+                              (AlgebraicGeometry.Space.FieldValuedPoint.siteObject B S hS X.obj x))) →
+                        RelativeFM.Spaces.Elliptic.IsGenusOneCurve
+                            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π) →
+                          [AlgebraicGeometry.IsProper ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π)] →
+                            [AlgebraicGeometry.IsGorenstein ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)] →
+                              ((AlgebraicGeometry.Space.quasicoherentDerivedRightAdjoint hZ
+                                        (AlgebraicGeometry.schemeSpaceMap π) hXqc hXqs hYqs).obj
+                                    (AlgebraicGeometry.Space.derivedStructureSheaf B S hS
+                                      (AlgebraicGeometry.schemeSpace
+                                          (AlgebraicGeometry.Space.FieldValuedPoint.siteObject B S hS X.obj x)).obj
+                                      ⋯)).obj ≅
+                                (CategoryTheory.shiftFunctor
+                                      (DerivedCategory
+                                        (SheafOfModules
+                                          (Stacks.SheafOfModules.Tensor.ringSheaf
+                                            (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+                                                (AlgebraicGeometry.schemeSpace W).obj ⋯).O)))
+                                      1).obj
+                                  (RelativeFM.Spaces.Kernels.structureObj (AlgebraicGeometry.schemeSpace W))
+@RelativeFM.SpacesVerified.serreVanishing : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S}, RelativeFM.Spaces.Elliptic.SerreVanishingStatement B S hS
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6336,3 +6411,11 @@ RelativeFM.SpacesVerified.structureEndPullback : ∀ (B : AlgebraicGeometry.BigF
 'RelativeFM.SpacesVerified.surjective_fSharp_app' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.structureMapGenerates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.structureEndPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isoShiftSingleOfHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isTrivial_dualizingSheafOverField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isZero_homology_dualizingComplexOverField_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.rightAdjointStructureSheafIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.serreVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
