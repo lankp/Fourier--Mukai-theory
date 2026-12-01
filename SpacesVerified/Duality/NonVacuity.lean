@@ -6,6 +6,8 @@ import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Domination
 import SpacesVerified.Duality.FlatBaseChange
+import SpacesVerified.Duality.PerfectBaseChange
+import StacksFrontier.AlgebraicGeometry.Spaces.IdentityMorphismProperties
 import SpacesVerified.Duality.Rho
 import SpacesVerified.Duality.RhoProper
 import SpacesVerified.Duality.RhoComposite
@@ -42,6 +44,10 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   `exists_dominating_compactification` (a compactification of `𝟙_{h_S}`, `h_S` Noetherian);
 * `upperTimesBaseChange_etale_nonVacuity`: the hypotheses of
   `isIso_upperTimesBaseChange_app_of_isEtale` (`v = h(𝟙_S)` étale and quasi-affine);
+* `upperTimesBaseChange_open_perfect_nonVacuity`: the hypotheses of
+  `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect` (`v = 𝟙`, `f = 𝟙` perfect);
+* `upperTimesBaseChange_etale_perfect_nonVacuity`: the hypotheses of
+  `isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect` (`g = 𝟙_{h_S}` proper and perfect);
 * `lemma_2_21_dplus_nonVacuity`: a datum `RhoData (𝟙 h_S) (𝟙 h_S)` (trivial compactifications),
   with `ρ` invertible at `0 ∈ D^+_qc`;
 * `lemma_2_21_proper_g_nonVacuity`: the same datum, with `g = 𝟙_{h_S}` proper; `ρ` is invertible
@@ -169,6 +175,32 @@ theorem upperTimesBaseChange_open_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     isIso_upperTimesBaseChange_app_of_isOpenImmersion hZ sq hf.isQcqsHom hp hN hN hoi hqc hN.1
       hN.2.1 hv _ hE⟩
 
+/-- **Non-vacuity of Lemma 2.23, case (1), for a quasi-compact open immersion and `f` perfect**
+(`lem:neeman188`), unconditionally: over an affine, locally Noetherian base `S`, the square of
+identities of `h_S` (`g = 𝟙` proper, `v = 𝟙` a quasi-compact open immersion, `f = 𝟙` perfect)
+satisfies every hypothesis of `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`,
+whose conclusion holds at every `E ∈ D_qc(h_S)`. -/
+theorem upperTimesBaseChange_open_perfect_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    [IsAffine S] [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (𝟙 (baseSpace B S hS)))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom),
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧
+        IsOpenImmersion B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        IsQuasiCompact B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
+        Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom ∧
+        ∀ E : (Spaces.Dqc (baseSpace B S hS)).FullSubcategory,
+          IsIso ((upperTimesBaseChange sq hg hN.1 hN.2.1 hv).app E) := by
+  obtain ⟨sq, hg, -, -, hv, hp, hN, hoi, hqc, -, -⟩ := upperTimesBaseChange_open_nonVacuity B S hS hZ
+  have hperf : Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom :=
+    isPerfect_of_isFlat_of_isLocallyOfFinitePresentation _ (isFlatId B S hS (baseSpace B S hS).2)
+      (isLocallyOfFinitePresentation_id B S hS (baseSpace B S hS).2)
+  exact ⟨sq, hg, hN, hv, hp, hoi, hqc, hperf, fun E =>
+    isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect hZ sq hg hp hN hN hN hoi hqc hv
+      hperf E⟩
+
 /-- **Non-vacuity of the unbounded open-immersion case of Lemma 2.23** (`lem:neeman188`, second
 part, case (1)), unconditionally: over an affine, locally Noetherian base `S`, the square of
 identities of `h_S` satisfies every hypothesis of `isIso_upperTimesBaseChange_app_of_isPerfect_pull`
@@ -265,6 +297,31 @@ theorem upperTimesBaseChange_etale_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})
     ⟨DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _), (zeroQc _).property⟩
   exact ⟨sq, hf.isQcqsHom, hN, hv, hp, hét, hqa, hE,
     isIso_upperTimesBaseChange_app_of_isEtale hZ sq hf.isQcqsHom hp hN hN hN hét hqa hv _ hE⟩
+
+/-- **Non-vacuity of Lemma 2.23, case (1), along an étale chart, for `g` perfect**
+(`lem:neeman188`), unconditionally: over an affine, locally Noetherian base `S`, the square of
+identities of `h_S` over `v = h(𝟙_S)` has `g = 𝟙_{h_S}` proper and perfect (flat and locally of
+finite presentation) and `v` étale and quasi-affine, so it satisfies every hypothesis of
+`isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`, whose conclusion holds at every
+`E ∈ D_qc(h_S)`. -/
+theorem upperTimesBaseChange_etale_perfect_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    [IsAffine S] [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧ Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom ∧
+        IsEtale B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom ∧
+        Statements.IsQuasiAffineHom (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) ∧
+        ∀ E : (Spaces.Dqc (baseSpace B S hS)).FullSubcategory,
+          IsIso ((upperTimesBaseChange sq hg hN.1 hN.2.1 hv).app E) := by
+  obtain ⟨sq, hg, hN, hv, hp, hét, hqa, -, -⟩ := upperTimesBaseChange_etale_nonVacuity B S hS hZ
+  have hperf : Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom :=
+    isPerfect_of_isFlat_of_isLocallyOfFinitePresentation _ (isFlatId B S hS (baseSpace B S hS).2)
+      (isLocallyOfFinitePresentation_id B S hS (baseSpace B S hS).2)
+  exact ⟨sq, hg, hN, hv, hp, hperf, hét, hqa, fun E =>
+    isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect hZ sq hg hp hperf hN hN hN hét hqa hv E⟩
 
 /-- **Non-vacuity of Lemma 2.21, case (4)** (`lem:neeman186`), unconditionally: over an affine,
 locally Noetherian base `S`, `f = g = 𝟙_{h_S}` with the trivial compactifications is a datum for
@@ -412,3 +469,5 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity

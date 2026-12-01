@@ -2,6 +2,7 @@
 import Spaces
 import SpacesVerified.Coherence
 import SpacesVerified.LP26Inputs
+import SpacesVerified.Mates
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Properness
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ProperFlatSingleDegreeRankLocus
@@ -11,14 +12,14 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.RightTExactn
 /-!
 # `D^b_coh` and integral transforms over algebraic spaces, unconditional: GL26 §6, second half
 
-Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`).  The three tagged inputs of
+Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`).  The two tagged inputs of
 `Spaces/Dbcoh/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
 (commit `f56a316`); the other inputs of `Spaces/Dbcoh/` are those of
-`Spaces/Properness/Inputs.lean`, discharged in `SpacesVerified/Properness.lean`:
+`Spaces/Properness/Inputs.lean`, discharged in `SpacesVerified/Properness.lean`, and
+`Mates.TorIndependentOfFlatInput` (Stacks 08IP), discharged in `SpacesVerified/Mates.lean`:
 
 | input | Stacks | proved by |
 |---|---|---|
-| `TorIndependentOfIsFlatLeftInput` | 08IP | `Space.torIndependent_of_isFlat_left` |
 | `ProperNoetherianInput` | 04ZK, 03ZM | `Space.isNoetherian_of_isProper` |
 | `TensorIsLEInput` | 06YU | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` |
 
@@ -45,12 +46,6 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inputs of `Spaces/Dbcoh/Inputs.lean` -/
-
-/-- **Stacks 08IP**, flat case, proved: a flat morphism is Tor independent of every morphism into
-its target. -/
-theorem torIndependentOfIsFlatLeft : Dbcoh.TorIndependentOfIsFlatLeftInput B S hS := by
-  intro X Y' Y f g hf
-  exact torIndependent_of_isFlat_left f g hf
 
 /-- **Stacks 04ZK, 03ZM**, proved: an algebraic space proper over a Noetherian one is
 Noetherian. -/
@@ -85,7 +80,7 @@ theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁
       IsTorIndependentSquare (cubeMap f₁ f₂ t)
         (pullback.snd (pullback.snd f₁ t) (pullback.snd f₂ t)) (pullback.snd f₁ f₂)
         (pullback.fst f₂ t) :=
-  lemma_6_10 (torIndependentOfIsFlatLeft B S hS) hf₁ hf₂ t
+  lemma_6_10 (torIndependentOfFlat B S hS) hf₁ hf₂ t
 
 /-! ### Lemma 6.12 -/
 

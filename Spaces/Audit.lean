@@ -752,7 +752,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity
 #print axioms RelativeFM.Spaces.Properness.lemma_6_1_nonVacuity_affine
 -- GL26 §6, second half (wave13/gl26-dbcoh-preservation): Lemmas 6.10, 6.12, 6.13, Proposition 6.8
-#print axioms RelativeFM.Spaces.Dbcoh.TorIndependentOfIsFlatLeftInput
 #print axioms RelativeFM.Spaces.Dbcoh.ProperNoetherianInput
 #print axioms RelativeFM.Spaces.Dbcoh.TensorIsLEInput
 #print axioms RelativeFM.Spaces.Dbcoh.IsTorIndependentSquare
@@ -918,7 +917,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.ffLocus
 #print axioms RelativeFM.Spaces.Openness.ffLocus_false
 #print axioms RelativeFM.Spaces.Openness.ffLocus_true
-#print axioms RelativeFM.Spaces.Openness.lemma_10_9_fibre
 #print axioms RelativeFM.Spaces.Openness.fibreTransform_dqc_of_dbCoh
 #print axioms RelativeFM.Spaces.Openness.fibreTransform_dbCoh_of_dqc
 #print axioms RelativeFM.Spaces.Openness.ffLocus_eq_univ_iff
@@ -942,9 +940,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isZero_pull_fst_iff
 #print axioms RelativeFM.Spaces.Openness.isClosed_image_derivedFibreSupport
 #print axioms RelativeFM.Spaces.Openness.loci_eq_compl_of_cones
-#print axioms RelativeFM.Spaces.Openness.isCompactAb_and_isPaperGenerator
 #print axioms RelativeFM.Spaces.Openness.fibre_iff_isIso_pull_unit
 #print axioms RelativeFM.Spaces.Openness.theorem_12_3_of
+#print axioms RelativeFM.Spaces.Openness.lemma_12_2_of_lemma_9_2
+#print axioms RelativeFM.Spaces.Openness.theorem_12_9_of_lemma_9_2
+#print axioms RelativeFM.Spaces.Openness.theorem_1_2_of_lemma_9_2
 -- Corollary 12.5 (1), Fourier–Mukai partners
 #print axioms RelativeFM.Spaces.Openness.AreFourierMukaiPartners
 #print axioms RelativeFM.Spaces.Openness.areFourierMukaiPartners_baseChange
@@ -1297,6 +1297,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.Lemma109Statement
 #print axioms RelativeFM.Spaces.DescentAscent.perf_le_dbCoh
 #print axioms RelativeFM.Spaces.DescentAscent.sumCompactObjects_eq
+#print axioms RelativeFM.Spaces.DescentAscent.isCompactAb_and_isPaperGenerator
 #print axioms RelativeFM.Spaces.DescentAscent.exists_compactGenerator
 #print axioms RelativeFM.Spaces.DescentAscent.transformDqcIso
 #print axioms RelativeFM.Spaces.DescentAscent.transform_isCompactAb
@@ -1453,6 +1454,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Equivalences.perf_of_homologicallyFinite
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_perf_of_dbCoh
 #print axioms RelativeFM.Spaces.Equivalences.remark_2_6
+#print axioms RelativeFM.Spaces.Equivalences.remark_2_7
 #print axioms RelativeFM.Spaces.Equivalences.homBoundedBelow_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.homologicallyFinite_of_isZero
 #print axioms RelativeFM.Spaces.Equivalences.genAisle_of_isZero

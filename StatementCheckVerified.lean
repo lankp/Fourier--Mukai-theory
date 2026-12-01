@@ -219,7 +219,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_6_1_unconditional
 #check @RelativeFM.SpacesVerified.lemma_6_1_minus_unconditional
 #check @RelativeFM.SpacesVerified.proposition_6_2_mp_unconditional
-#check @RelativeFM.SpacesVerified.torIndependentOfIsFlatLeft
 #check @RelativeFM.SpacesVerified.properNoetherian
 #check @RelativeFM.SpacesVerified.tensorIsLE
 #check @RelativeFM.SpacesVerified.lemma_6_10_unconditional
@@ -479,8 +478,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
 #check @RelativeFM.SpacesVerified.Duality.lemma_5_15
 #check @RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
-#check @RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
-#check @RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
@@ -490,6 +487,29 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
 #check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
 #check @RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
+#check @RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.isFiniteType_of_isNoethSepFpHom
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_exists
+#check @RelativeFM.SpacesVerified.theorem_5_18_unconditional
+#check @RelativeFM.SpacesVerified.theorem_5_18_nonVacuity
+#check @RelativeFM.SpacesVerified.lemma_9_5_unconditional
+#check @RelativeFM.SpacesVerified.proposition_10_5_unconditional
+#check @RelativeFM.SpacesVerified.braid_hom_braid_hom
+#check @RelativeFM.SpacesVerified.reflexMap_comp_map_reflexMap
+#check @RelativeFM.SpacesVerified.comp_reflexMap
+#check @RelativeFM.SpacesVerified.isZero_of_iso_biprod
+#check @RelativeFM.SpacesVerified.isIso_of_isSplitMono_of_iso
+#check @RelativeFM.SpacesVerified.lemma_8_3_twoImpOne
+#check @RelativeFM.SpacesVerified.lemma_8_3_full_unconditional
+#check @RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional
+#check @RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists
+#check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -695,7 +715,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_6_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_1_minus_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_6_2_mp_unconditional
-#print axioms RelativeFM.SpacesVerified.torIndependentOfIsFlatLeft
 #print axioms RelativeFM.SpacesVerified.properNoetherian
 #print axioms RelativeFM.SpacesVerified.tensorIsLE
 #print axioms RelativeFM.SpacesVerified.lemma_6_10_unconditional
@@ -955,8 +974,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
-#print axioms RelativeFM.SpacesVerified.lemma_8_5_of_lemma_5_15
-#print axioms RelativeFM.SpacesVerified.lemma_8_5_hypotheses_satisfiable_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
@@ -966,3 +983,26 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
 #print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
 #print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
+#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isFiniteType_of_isNoethSepFpHom
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_exists
+#print axioms RelativeFM.SpacesVerified.theorem_5_18_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_5_18_nonVacuity
+#print axioms RelativeFM.SpacesVerified.lemma_9_5_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_10_5_unconditional
+#print axioms RelativeFM.SpacesVerified.braid_hom_braid_hom
+#print axioms RelativeFM.SpacesVerified.reflexMap_comp_map_reflexMap
+#print axioms RelativeFM.SpacesVerified.comp_reflexMap
+#print axioms RelativeFM.SpacesVerified.isZero_of_iso_biprod
+#print axioms RelativeFM.SpacesVerified.isIso_of_isSplitMono_of_iso
+#print axioms RelativeFM.SpacesVerified.lemma_8_3_twoImpOne
+#print axioms RelativeFM.SpacesVerified.lemma_8_3_full_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional
+#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists
+#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists
