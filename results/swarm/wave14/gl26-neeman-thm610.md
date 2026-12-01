@@ -103,6 +103,15 @@ N1.
 
 ## Open questions
 
-* Whether a shorter route exists for algebraic spaces (for instance through Stacks 0AAA (2)
-  étale-locally on `Z`, if the perfect locus of `p₁` can be compactified separately) has not been
-  examined.
+* **A shorter route for T1, T2, T4?** (examined after N3; answer: none found.)  What T1, T2, T4
+  need beyond T3 is base change for a proper `p` that is perfect only on an open `U` of its source
+  (the image of `X` in a compactification `X̄ ⟶ Ȳ`), on all of `D_qc`; that is exactly
+  [N, Theorem 6.10].  The available shortcuts stop short of it: AxiomMath's flat base change for
+  `f^!` (Stacks 0E9U, `upperShriekFlatBaseChangeIso`) is on `D^+` only, which is the case already
+  done; `isIso_upperTimesBaseChange_app_of_isPerfect_pull` needs `Rp_*` to preserve perfect
+  objects over the whole open, not only near `U`; and the formula `f^!E ≅ Lf^*E ⊗ f^!𝒪`, which would
+  make T1, T2, T4 formal, holds on `D_qc` for `f` proper and perfect (`f^×` then commutes with direct sums) but for a
+  compactified `f` perfect only on `U` it is again Theorem 6.10.  Working étale-locally on `Z`
+  (legitimate now that T3 gives étale and flat base change on `D_qc`) makes `Z` affine but leaves
+  `X`, `Y` algebraic spaces, so the reduction of [N, Lemma 6.9] to a closed immersion into a
+  projective bundle (N4, N5) is still needed.  The one saving: N2 is not needed (see its row).

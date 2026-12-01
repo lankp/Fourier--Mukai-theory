@@ -31,6 +31,7 @@ import Spaces.Properness.Theorem13
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.EssentiallyDense
+import Spaces.Mates.ComplexTensorShift
 import Spaces.Mates.DeltaMonoidal
 import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPseudofunctor
@@ -1198,6 +1199,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.qcHomFlipCommShift
 #print axioms RelativeFM.Spaces.Mates.qcHomFlip_isTriangulated
 #print axioms RelativeFM.Spaces.Mates.MonoidalShiftStatement
+#print axioms RelativeFM.Spaces.Mates.mapBifunctorFlipNatIso
+#print axioms RelativeFM.Spaces.Mates.commShift_mapBifunctorFlipNatIso
+#print axioms RelativeFM.Spaces.Mates.mapBifunctorAssociator_shift₃
+#print axioms RelativeFM.Spaces.Mates.mapBifunctorAssociator_shift₁
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom

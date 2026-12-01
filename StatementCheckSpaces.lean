@@ -24,6 +24,7 @@ default check.
 #check @RelativeFM.Spaces.LP26.corollary_1_2
 #check @RelativeFM.Spaces.LP26.corollary_1_2_dqc
 #check @RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
+#check @RelativeFM.Spaces.Elliptic.theorem_1_7_of
 #print axioms RelativeFM.Spaces.Stacks.theorem_1_1
 #print axioms RelativeFM.Spaces.Stacks.lemma_2_4
 #print axioms RelativeFM.Spaces.Stacks.lemma_2_5
@@ -34,3 +35,4 @@ default check.
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2_dqc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
+#print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
