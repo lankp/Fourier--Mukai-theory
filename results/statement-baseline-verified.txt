@@ -5240,6 +5240,40 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
               Nonempty
                 (RelativeFM.Spaces.Statements.baseChangeKernel f f t (RelativeFM.Spaces.Elliptic.diagIdeal f) ≅
                   RelativeFM.Spaces.Elliptic.diagIdeal (CategoryTheory.Limits.pullback.snd f t))
+@RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_3, u_2} C]
+  {J : CategoryTheory.GrothendieckTopology C} {R : CategoryTheory.Sheaf J RingCat} {M : SheafOfModules R} {V : C}
+  (hV : CategoryTheory.Limits.IsTerminal V) (α β : SheafOfModules.unit R ⟶ M),
+  (ModuleCat.Hom.hom (α.val.app (Opposite.op V))) 1 = (ModuleCat.Hom.hom (β.val.app (Opposite.op V))) 1 → α = β
+RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+  (V : AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+  (hV : CategoryTheory.IsIso ((AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V).obj.hom),
+  Function.Surjective ⇑(AlgebraicGeometry.Space.terminalChartPullback B S hS f V hV) →
+    Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Space.structureMapApp B S hS f V))
+RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) {U₀ W : AlgebraicGeometry.BigFppfOver B S hS} (π : W ⟶ U₀),
+  Function.Surjective
+      ⇑(CommRingCat.Hom.hom
+          (AlgebraicGeometry.Scheme.Hom.appTop ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map π))) →
+    ∀
+      (hV :
+        CategoryTheory.IsIso
+          ((AlgebraicGeometry.Space.comparisonFunctor B S hS ((AlgebraicGeometry.schemeSpaceFunctor B S hS).obj U₀)).obj
+                (AlgebraicGeometry.Space.idEtaleChart B S hS U₀)).obj.hom),
+      Function.Surjective
+        ⇑(AlgebraicGeometry.Space.terminalChartPullback B S hS (AlgebraicGeometry.schemeSpaceMap π)
+            (AlgebraicGeometry.Space.idEtaleChart B S hS U₀) hV)
+RelativeFM.SpacesVerified.surjective_fSharp_app : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S) {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+  (V : AlgebraicGeometry.Space.SmallEtale B S hS Y.obj),
+  Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Space.structureMapApp B S hS f V)) →
+    Function.Surjective
+      ⇑(CommRingCat.Hom.hom
+          ((AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharp.hom.app (Opposite.op V)))
+RelativeFM.SpacesVerified.structureMapGenerates : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Elliptic.StructureMapGeneratesStatement B S hS
+RelativeFM.SpacesVerified.structureEndPullback : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Elliptic.StructureEndPullbackStatement B S hS
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6292,3 +6326,13 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.proposition_11_4_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.surjective_fSharp_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.structureMapGenerates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.structureEndPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
