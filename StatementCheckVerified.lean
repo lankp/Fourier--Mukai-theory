@@ -568,6 +568,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional
 #check @RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #check @RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
+#check @RelativeFM.SpacesVerified.isGenusOneCurve_curveXCubedMinusX
+#check @RelativeFM.SpacesVerified.ellipticFibrationXCubedMinusX
+#check @RelativeFM.SpacesVerified.ratPoint_hom
+#check @RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX
+#check @RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity
 #check @RelativeFM.SpacesVerified.lemma_11_1_unconditional
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
@@ -1148,6 +1153,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional
 #print axioms RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #print axioms RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
+#print axioms RelativeFM.SpacesVerified.isGenusOneCurve_curveXCubedMinusX
+#print axioms RelativeFM.SpacesVerified.ellipticFibrationXCubedMinusX
+#print axioms RelativeFM.SpacesVerified.ratPoint_hom
+#print axioms RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX
+#print axioms RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity
 #print axioms RelativeFM.SpacesVerified.lemma_11_1_unconditional
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
