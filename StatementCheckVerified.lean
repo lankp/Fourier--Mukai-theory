@@ -510,6 +510,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists
+#check @RelativeFM.SpacesVerified.PerfectLocus.fibreCohomologyVanishes_of_isPerfect_baseChange
+#check @RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_of_isPerfect_baseChange
+#check @RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1006,3 +1009,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.fibreCohomologyVanishes_of_isPerfect_baseChange
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_of_isPerfect_baseChange
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_nonVacuity
