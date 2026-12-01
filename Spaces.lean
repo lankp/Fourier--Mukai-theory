@@ -63,6 +63,7 @@ import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.CounitComparison
+import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
@@ -75,6 +76,7 @@ import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.FibreTwist
+import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.KernelTriangle
@@ -122,6 +124,7 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Locus.CompactGenerator
+import Spaces.Locus.Lemma127
 import Spaces.Locus.NonVacuity
 import Spaces.Locus.OpenSubspace
 import Spaces.Locus.Proposition128

@@ -32,7 +32,7 @@ Non-vacuity of `IsGenusOneCurve`: in `SpacesVerified`, not in `Spaces` (orchestr
 | item | content | status | estimate |
 |---|---|---|---|
 | B1 | `𝓘_{Δ_f} = C_f[-1]` (`Elliptic.diagIdeal`) with its distinguished triangle | done | — |
-| B1' | identification of `C_f[-1]` with the ideal sheaf (see "Open item" below) | open | 800–1 200 |
+| B1' | identification of `C_f[-1]` with the ideal sheaf: `Elliptic.nonempty_diagIdeal_iso`, from `nonempty_shift_structureCone_iso` for any closed immersion (`Spaces/Elliptic/IdealSheaf.lean`; the unit is identified with the structure map only up to an automorphism of `𝒪_X`, which has the same kernel; see "B1'" below) | done | — |
 | B2 | `C_f` (hence `𝓘_{Δ_f}`) relatively perfect over both factors (Lemma 11.1, `Elliptic.lemma_11_1`) | done | — |
 | B3 | `𝓘_{Δ_f}` in `D^b_coh(Y ×_X Y)` and pseudo-coherent (`Elliptic.dbCoh_diagIdeal`, `Spaces/Elliptic/Coherence.lean`) | done | — |
 | B4 | `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` (Prop 11.4). The Lean statement `Elliptic.proposition_11_4_of` is proved without the affine hypothesis on `t` and without Noetherian `T`, so it applies to field-valued points | done | — |
@@ -68,54 +68,22 @@ A1, and from E at the fibres of A. About 200 lines.
 | block | estimate |
 |---|---|
 | A6 | ~100 (scheme level, from 0B40 (4) and the duality inputs) + the `π^×` comparison |
-| B1' | 800–1 200 |
 | D2, assembly | ~250 |
 | E1–E3 | ~1 000–1 200 |
 | E4 | ~1 500–2 500 |
 
 The critical path is D1 (§10) and E4.
 
-## Open item: identification of `C_f[-1]` with the ideal sheaf
+## B1': identification of `C_f[-1]` with the ideal sheaf (done)
 
-Statement: for `f` separated, `C_f[-1] ≅ (ker(𝒪_{Y ×_X Y} ⟶ (Δ_f)_*𝒪_Y))[0]`, where the map is
-the structure map read on unit modules.
-
-Done: the categorical half, `Elliptic.nonempty_shift_obj₃_iso_single_kernel`
-(`Spaces/Elliptic/ConeKernel.lean`). If the unit `u : 𝒪 ⟶ R(Δ_f)_*𝒪_Y` is identified, through
-`𝒪 ≅ 𝒪[0]` and an isomorphism `R(Δ_f)_*𝒪_Y ≅ ((Δ_f)_*𝒪_Y)[0]`, with `v[0]` for an epimorphism `v`,
-then `C_f[-1] ≅ (ker v)[0]`.
-
-Geometric half. Ingredients, all in the `Spaces` closure:
-1. `Δ_f` is a closed immersion: `Kernels.isPullback_diagonal_hom`, `hf.1`, base change of closed
-   immersions.
-2. `(Δ_f)_*` is exact on modules: `Space.preservesFiniteColimits_modulePushforward_of_isClosedImmersion`
-   (`Spaces/ClosedImmersionModulePushforwardExact`).
-3. The comparison `Q(f_*K) ⟶ Rf_*Q(K)` is invertible when `f_*` is exact. AxiomMath has the
-   site-morphism version `Stacks.Cohomology.CompositeAdjunctionUnit.isIso_derivedPushforwardUnit_app_of_exact`;
-   the `RingedToposHom` version must be written (~40 lines, same proof).
-4. The derived unit is the degreewise unit after the comparisons:
-   `Stacks.Cohomology.DerivedPushforward.derivedPullbackPushforwardAdjunction_unit_fac`.
-   `pullPushAdj` is `DerivedPullbackOfToposHom.derivedAdjunction`, which is
-   `derivedPullbackPushforwardAdjunction f (kFlatLeftDerivedPullback f)`.
-5. `Lf^*𝒪[0] ≅ 𝒪[0]` (`derivedPullbackUnitIsoGeneral`) is built from the K-flat comparison
-   (`flatPullbackIso`) and `ν = pullbackModulesObjUnitIso`. Its compatibility with the comparison
-   of item 4 must be shown.
-6. `ν⁻¹ = pullbackUnitStructureMap`: `RingedToposPullbackUnitValue.pullbackModulesObjUnitIso_hom_comp_pullbackUnitStructureMap`.
-   The packaged lemma `pullbackModulesObjUnitIso_inv` lives in a module whose closure contains
-   `MilnorPatching.Relative`; its proof is three lines. Its transpose is
-   `RingedToposHom.unitStructureMap`.
-7. Epimorphism: `RingedToposHom.moduleSheafFunctor_map_unitStructureMap` (on underlying sheaves it
-   is `fSharpRing`) and `Space.isLocallySurjective_structureSharp` (Stacks 03MB).
-
-Obstacle: AxiomMath has two models of the direct image of modules, and they are related by an
-isomorphism, not by definitional equality.
-- `Space.modulePushforward` (through `structureSharp`) carries items 2 and 7.
-- `RingedToposHom.pushforwardModules` of `smallEtaleRingedToposHom` carries `Rf_*`, items 3, 4 and 6.
-The identification needs:
-- exactness and epimorphisms transported across the comparison of the two models;
-- `fSharpRing` / `structureSharpCommRing` compared with `structureSharp`;
-- the compatibility of item 5.
-Estimate: 800–1 200 lines.
+`Spaces/Elliptic/IdealSheaf.lean`, for any closed immersion `g : X ⟶ Y`: `g_*` is exact (08KS),
+so `Rg_*(M[0]) ≅ (g_*M)[0]` naturally in `M` (`singlePushIso`); `g^♯ : 𝒪_Y ⟶ g_*𝒪_X` is an
+epimorphism (03MB, `epi_structureSharpSet`); the unit `𝒪_Y ⟶ Rg_*𝒪_X` is `w[0]` with
+`w = g^♯ ≫ g_*(s)` for an automorphism `s` of `𝒪_X`, because both `w` and `g^♯` generate
+`Hom(𝒪_Y, g_*𝒪_X)` freely over `End(𝒪_X)` (the derived and the underived adjunctions, with
+`Lg^*𝒪 ≅ 𝒪` and `g^*𝒪 ≅ 𝒪`).  So the two models of the direct image and the derived/underived
+unit comparison anticipated here earlier are not needed.  43 AxiomMath modules added to the
+closure (6 756), free of `MilnorPatching.Relative`.
 
 ## E4 target statement (for the separate session)
 
