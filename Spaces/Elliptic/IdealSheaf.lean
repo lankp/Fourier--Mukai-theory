@@ -163,6 +163,10 @@ theorem smallEtale_hasWeakSheafify_addCommGrpCat :
     HasWeakSheafify (smallEtaleRingedTopos B S hS W).J AddCommGrpCat.{u} :=
   inferInstanceAs (HasWeakSheafify (SmallEtale.topology B S hS W.1) AddCommGrpCat.{u})
 
+theorem smallEtale_hasSheafify_addCommGrpCat :
+    HasSheafify (smallEtaleRingedTopos B S hS W).J AddCommGrpCat.{u} :=
+  inferInstanceAs (HasSheafify (SmallEtale.topology B S hS W.1) AddCommGrpCat.{u})
+
 theorem smallEtale_wEqualsLocallyBijective_addCommGrpCat :
     (smallEtaleRingedTopos B S hS W).J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
   inferInstanceAs ((SmallEtale.topology B S hS W.1).WEqualsLocallyBijective AddCommGrpCat.{u})
