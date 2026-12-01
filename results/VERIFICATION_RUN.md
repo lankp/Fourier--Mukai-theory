@@ -1,26 +1,25 @@
 # Verification run
 
-Written by `scripts/verify_all.sh --spaces-only`; do not edit by hand.
+Written by `scripts/verify_all.sh`; do not edit by hand.
 Procedure: [`VERIFICATION.md`](VERIFICATION.md), "End-to-end run".
 
-Commit `d85674764a73a886c478cbbadf9148355df7b22e`, 2026-12-01T08:45:18Z.
-Partial run (`--spaces-only`): FourierMukai, WeakApprox and SpacesVerified not built or audited.
+Commit `f9422d097160f267ded205ab79810082beee206c`, 2026-12-01T17:36:58Z.
 
 | step | result | details |
 |---|---|---|
-| 1 | PASS | commit `d856747`, leanprover/lean4:v4.35.0, Stacks `f56a316`, 0 modified file(s) |
-| 2 | PASS | Spaces: exit 0, 0 error(s), 16168 jobs |
-| 3 | PASS | Spaces/Audit.lean: 1367 declarations, 0 outside the three axioms, 0 sorryAx |
-| 4 | PASS | --spaces: identical |
+| 1 | PASS | commit `f9422d0`, leanprover/lean4:v4.35.0, Stacks `f56a316`, 1 modified file(s) |
+| 2 | PASS | FourierMukai: exit 0, 0 error(s), 4140 jobs; WeakApprox: exit 0, 0 error(s), 3918 jobs; StatementCheck: exit 0, 0 error(s), 4153 jobs; Spaces: exit 0, 0 error(s), 16238 jobs; SpacesVerified: exit 0, 0 error(s), 28557 jobs |
+| 3 | PASS | FourierMukai/Audit.lean: 247 declarations, 0 outside the three axioms, 0 sorryAx; Spaces/Audit.lean: 1454 declarations, 0 outside the three axioms, 0 sorryAx; SpacesVerified pins: 595 declarations, 0 outside the three axioms, 0 sorryAx |
+| 4 | PASS | default: identical; --spaces: identical; --verified: identical |
 | 5 | PASS | scan: 0 forbidden construct(s) |
-| 6 | FAIL | inputs: 174 propositions, 171 proved, 2 open, 1 unaccounted |
+| 6 | PASS | inputs: 187 propositions, 186 proved, 1 open, 0 unaccounted |
 | 7 | PASS | check_docs.py: ok; progress.py: ok; deviations.py: ok; todo.py: ok |
 
 ## Revisions
 
 ```
-commit d85674764a73a886c478cbbadf9148355df7b22e (tracked files modified: 0)
-date 2026-12-01T08:45:18Z
+commit f9422d097160f267ded205ab79810082beee206c (tracked files modified: 1)
+date 2026-12-01T17:36:58Z
 lean-toolchain leanprover/lean4:v4.35.0
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
@@ -39,10 +38,8 @@ Stacks f56a316ddf7a930906d88b78d6f9a2668cffd0cf
 ## Open inputs and statements (step 6)
 
 ```
-## open: 2
-  theorem_1_7SpacesStatement (Spaces/Elliptic/Statement.lean:52) — open, listed at results/COVERAGE.md:55
-  MonoidalShiftStatement (Spaces/Mates/DeltaMonoidal.lean:204) — open, listed at results/COVERAGE.md:70
-## unaccounted: 1
-  Proposition68Statement (Spaces/Dbcoh/Proposition68.lean:60) — neither proved nor listed as open (only conditional proofs, e.g. proposition_6_8 (Spaces/Dbcoh/Converse.lean:280))
-inputs: 174 propositions, 171 proved, 2 open, 1 unaccounted
+## open: 1
+  MonoidalShiftStatement (Spaces/Mates/DeltaMonoidal.lean:218) — open, listed at results/COVERAGE.md:70
+## unaccounted: 0
+inputs: 187 propositions, 186 proved, 1 open, 0 unaccounted
 ```
