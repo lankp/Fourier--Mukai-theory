@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-7 items are still to do, six results and the paper's open Question 1.1
+6 items are still to do, five results and the paper's open Question 1.1
 ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
@@ -36,7 +36,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | **done**; Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories |
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
-| §9 Base change for adjoints | done (unconditional): Lemma 9.2, Propositions 9.3, 9.6, Corollary 9.4, Lemma 9.5.  Lemma 9.1 is proved (for the base change map of Stacks 0E5D, as stated) and is being merged |
+| §9 Base change for adjoints | **done** (unconditional): Lemmas 9.1, 9.2, 9.5, Propositions 9.3, 9.6, Corollary 9.4 |
 | §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
 | §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4; the spherical-twist theorem used by Theorem 1.7.  Open: Theorem 1.7 (the fibre computations and the assembly) |
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
@@ -102,7 +102,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 23 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 10 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 545 results (unconditional)
+scripts/check_statements.sh --verified   # 548 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
