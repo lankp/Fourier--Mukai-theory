@@ -66,6 +66,7 @@ import Spaces.Elliptic.CounitComparison
 import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EllipticFibre
+import Spaces.Elliptic.EndPullback
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
