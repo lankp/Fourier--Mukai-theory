@@ -65,6 +65,7 @@ import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.IdealSheaf
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.KernelTriangle
 import Spaces.Elliptic.Lemma111
@@ -1525,6 +1526,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.exists_structureUnit_eq
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_structureCone_iso
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_diagIdeal_iso
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_of_iso
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_idealSheaf
 #print axioms RelativeFM.Spaces.Locus.lemma_12_7
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_shift
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.theorem_10_13_premises

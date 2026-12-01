@@ -20,8 +20,9 @@ Nothing is proved here; `theorem_1_7SpacesStatement` is the target, in the style
 * "elliptic `X`-fibration": `Elliptic.IsEllipticFibration hZ f` (`Spaces/Elliptic/Fibration.lean`);
 * `Φ_K` for `K ∈ D(Y ×_X Y)`: `transformOver f f K = Rp₂_*(Lp₁^*(-) ⊗^L K)`;
 * `𝓘_{Δ_f}`: `Elliptic.diagIdeal f = C_f[-1]`, the fibre of the unit `𝒪 ⟶ R(Δ_f)_*𝒪_Y`, which is
-  how GL26's proof handles it; see `Spaces/Elliptic/DiagonalIdeal.lean` for the identification
-  with the ideal sheaf of the closed immersion `Δ_f` (not formalized);
+  how GL26's proof handles it; for `f` proper it is isomorphic to the ideal sheaf of the closed
+  immersion `Δ_f` in degree zero (`Elliptic.nonempty_diagIdeal_iso`), and the statement for the
+  ideal sheaf itself is `Elliptic.theorem_1_7_idealSheaf`;
 * "induces an autoequivalence of `D^b_coh(Y)`": `IsEquivalenceOn (DbCoh Y) (DbCoh Y) Φ`, i.e.
   `Φ` maps `D^b_coh(Y)` into itself and the induced functor is an equivalence
   (`Spaces/Statements/Notions.lean`).
@@ -47,8 +48,9 @@ scheme of genus one).  Then `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^
 `𝓘_{Δ_f}` is the ideal sheaf of the diagonal `Δ_f : Y ⟶ Y ×_X Y`.
 
 Supersedes `RelativeFM.Noetherian.theorem_1_7Statement` of `FourierMukai/Scheme/Statements.lean`.
-`𝓘_{Δ_f}` is rendered as `C_f[-1]` (module docstring; the identification with the ideal sheaf
-is an open item, `Spaces/Elliptic/DiagonalIdeal.lean`). -/
+`𝓘_{Δ_f}` is rendered as `C_f[-1]` (module docstring), isomorphic to the ideal sheaf of `Δ_f`
+in degree zero (`Elliptic.nonempty_diagIdeal_iso`); `Elliptic.theorem_1_7_idealSheaf` states the
+theorem for the ideal sheaf itself. -/
 def theorem_1_7SpacesStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X),

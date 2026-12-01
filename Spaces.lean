@@ -75,6 +75,7 @@ import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.IdealSheaf
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
