@@ -31,8 +31,8 @@ No finiteness statement on the fibre is needed: finiteness of `Hom(𝒪[n], F)` 
 
 Deviation (proof): GL26 passes to an algebraic closure `k̄` of `k` (to have `H⁰ = k̄`, projectivity
 and a trivial dualizing sheaf).  Here the representative of Reminder 11.2 is used as it is: a
-geometrically integral proper curve over `k` has `H⁰ = k`, and S1, S2, S4 are stated over any
-field.
+geometrically integral proper curve over `k` has `H⁰ = k`, and S1, S2, S4, S5 hold over `k`
+itself (S1 and S2 are stated over any field).
 -/
 
 noncomputable section

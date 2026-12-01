@@ -47,9 +47,8 @@ theorem ellipticFibreStatement : Spaces.Elliptic.EllipticFibreStatement B S hS :
 `X`-fibration `f : Y ⟶ X`, `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`
 (`Elliptic.theorem_1_7_of` with every premise and input proved; module docstring).
 
-Deviation (proof): the fibre statement is proved by the twist theorem of Seidel–Thomas for the
-spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de
-Salas 2009, Proposition 2.16. -/
+The differences from the paper's proof are those recorded at `Elliptic.theorem_1_7_of`
+(`Spaces/Elliptic/Theorem17.lean`) and in `Spaces/Elliptic/EllipticFibre.lean`. -/
 theorem theorem_1_7_unconditional : Spaces.Statements.theorem_1_7SpacesStatement B S hS :=
   Spaces.Elliptic.theorem_1_7_of (h06 := tag06UQ B S hS) (h08F4 := tag08F4 B S hS)
     (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS)
