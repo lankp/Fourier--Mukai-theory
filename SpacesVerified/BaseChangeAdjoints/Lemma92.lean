@@ -1,0 +1,66 @@
+/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import SpacesVerified.AppendixA
+import SpacesVerified.Properness
+import SpacesVerified.Dualizable
+import SpacesVerified.LP26Inputs
+import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackTensorComp
+
+/-!
+# GL26 Lemma 9.2, unconditional
+
+The input of `Spaces/Mates/Inputs.lean` that Lemma 9.2 uses, proved from AxiomMath:
+
+* `pullTensorComp : Mates.PullTensorCompInput` (Stacks 07A4 is compatible with the composition of
+  pullbacks): AxiomMath's `smallEtaleDerivedPullbackTensorIso_comp`;
+
+and **Lemma 9.2** (`lemma_9_2_unconditional`): `Spaces.BaseChangeAdjoints.lemma_9_2_of` with its
+premises proved, Lemma A.7 (`lemmaA7Statement`, from `lemma_A_7_unconditional`) and Lemma 5.7
+(`gl26_lemma_5_7_unconditional`), and every input proved.  The statement is
+`BaseChangeAdjoints.Lemma92Statement`, with the deviations from GL26 recorded there.
+Non-vacuity: `Spaces.BaseChangeAdjoints` (the identity square of the base space, `E = 0`).
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+
+namespace RelativeFM.SpacesVerified
+
+open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.BaseChangeAdjoints
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
+  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
+
+variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+
+/-- **Stacks 07A4 and composition of pullbacks**, proved: AxiomMath's
+`smallEtaleDerivedPullbackTensorIso_comp`. -/
+theorem pullTensorComp : Mates.PullTensorCompInput B S hS := fun f g =>
+  smallEtaleDerivedPullbackTensorIso_comp f g
+
+/-- **Lemma A.7** (`lem:pullback_compact_generator`) in the form
+`BaseChangeAdjoints.LemmaA7Statement`: `lemma_A_7_unconditional`. -/
+theorem lemmaA7Statement :
+    LemmaA7Statement (tag08F4 B S hS) (pullbackSupport B S hS) :=
+  fun hZ _ _ _ _ _ _ hYqc hYqs hXqc hXqs f hf W hW hWc G hGc hGg =>
+    lemma_A_7_unconditional hZ hYqc hYqs hXqc hXqs f hf W hW hWc G hGc hGg
+
+/-- **Lemma 9.2**, unconditional: `BaseChangeAdjoints.lemma_9_2_of` with Lemma A.7, Lemma 5.7 and
+every input proved. -/
+theorem lemma_9_2_unconditional :
+    Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) :=
+  BaseChangeAdjoints.lemma_9_2_of (hassoc := pullTensorAssoc B S hS) (h08F4 := tag08F4 B S hS)
+    (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS)
+    (hbraid := pullTensorBraiding B S hS) (h08IN := tag08IN B S hS)
+    (hcomp := pullTensorComp B S hS) (hA := compIsoAgree B S hS)
+    (hT := tensorHomDiagonalPerfect B S hS) (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS)
+    (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
+    (h0GFD := tag0GFD B S hS) (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS)
+    (hpb := pullbackSupport B S hS) (hpp := perfectPullback B S hS)
+    (lemmaA7Statement B S hS) gl26_lemma_5_7_unconditional
+
+end RelativeFM.SpacesVerified

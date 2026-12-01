@@ -185,7 +185,7 @@ theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
       (isAffineSpace_yoneda B S hS U hUaff) (isAffineSpace_yoneda B S hS V hVaff)
   have hqa : Space.IsQuasiAffineHom B S hS (s ≫ f₁).hom := by
     rw [hw]
-    exact quasiAffineComp B S hS (Supported.representedSpace U).2 (Supported.representedSpace V).2
+    exact Spaces.Conservative.quasiAffineComp (Supported.representedSpace U).2 (Supported.representedSpace V).2
       T.2 (isQuasiAffineHom_of_isAffineHom hUV) hvqa
   -- Step 4: the factorization of Stacks 081X, 086S, 03KS.
   have hgqc : IsQuasiCompact B S hS (s ≫ f₁).hom := tag073B B S hS hZ T.2 hTqs hUqc _
