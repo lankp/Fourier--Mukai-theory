@@ -24,11 +24,12 @@ obtained by composing the results of `Spaces/Openness/` and `Spaces/DescentAscen
 
 ## Premises
 
-The only premise which is not proved in the repository is **GL26 Lemma 9.2** (`h92`,
-`BaseChangeAdjoints.Lemma92Statement`).  The other premises are GL26 results proved in `Spaces` or
-in `SpacesVerified`: Lemma 2.9 (`h29`), Lemma 3.2 (`h32`), Proposition 3.12 (`h312`, `h312c`),
-Lemma 4.4 (`h44`), Lemma 6.1 (`h61`), Proposition 6.2 (`h62`), Lemma 6.7 (`h67`), Corollary 1.4
-(`h14`) and Corollary 9.4 (`h94`).  The remaining hypotheses are tagged AxiomMath inputs.
+**GL26 Lemma 9.2** (`h92`, `BaseChangeAdjoints.Lemma92Statement`) is
+`BaseChangeAdjoints.lemma_9_2_of`, from Lemma A.7 and Lemma 5.7.  The other premises are GL26
+results proved in `Spaces` or in `SpacesVerified`: Lemma 2.9 (`h29`), Lemma 3.2 (`h32`),
+Proposition 3.12 (`h312`, `h312c`), Lemma 4.4 (`h44`), Lemma 6.1 (`h61`), Proposition 6.2
+(`h62`), Lemma 6.7 (`h67`), Corollary 1.4 (`h14`) and Corollary 9.4 (`h94`).  The remaining
+hypotheses are tagged AxiomMath inputs.
 
 No statement is changed: the three theorems prove the `def …Statement` of
 `Spaces/Statements/Main.lean`.
@@ -151,8 +152,8 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8
 in `|S'|` and commutes with arbitrary Noetherian base change; if `K` is relatively perfect over
 each `Y_i`, the same holds for `fm(K)`.  `theorem_1_2_of` with Theorem 12.9
 (`theorem_12_9_of_lemma_9_2`), Theorem 12.3 (`theorem_12_3_of`) and Corollary 12.4
-(`corollary_12_4_of`).  Lemma 9.2 is the only premise not proved in the repository (module
-docstring). -/
+(`corollary_12_4_of`).  Lemma 9.2 is `BaseChangeAdjoints.lemma_9_2_of`, from Lemma A.7 and
+Lemma 5.7 (module docstring). -/
 theorem theorem_1_2_of_lemma_9_2 : theorem_1_2Statement B S hS :=
   theorem_1_2_of
     (theorem_12_9_of_lemma_9_2 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT

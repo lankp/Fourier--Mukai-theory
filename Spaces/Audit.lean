@@ -50,10 +50,12 @@ import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.Statement
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
@@ -62,6 +64,9 @@ import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
+import Spaces.BaseChangeAdjoints.MonoidalBaseChange
+import Spaces.BaseChangeAdjoints.Lemma92
+import Spaces.BaseChangeAdjoints.PullbackGenerator
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
@@ -1144,6 +1149,7 @@ open RelativeFM.Spaces
 -- GL26 Lemma 2.13, monoidal: `D(𝒪_X)`, `D_qc(X)` symmetric monoidal, `Lf^*` monoidal (wave 14,
 -- `Spaces/Mates/Monoidal.lean`, `MonoidalRestrict.lean`, `MonoidalPull.lean`)
 #print axioms RelativeFM.Spaces.Mates.PullTensorAssocInput
+#print axioms RelativeFM.Spaces.Mates.PullTensorCompInput
 #print axioms RelativeFM.Spaces.Mates.monoidalD
 #print axioms RelativeFM.Spaces.Mates.curriedTensor_monoidalD
 #print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalD
@@ -1262,15 +1268,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.etaleChartBaseChange_of_isIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.affineBaseChange_of_isIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_1_nonVacuity
--- GL26 Lemma 9.2, reduction and perfect case (`Spaces/BaseChangeAdjoints/RelativeDual.lean`)
+-- GL26 Lemma 9.2, the morphism `θ_E` (`Spaces/BaseChangeAdjoints/RelativeDual.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullStructureQcIso
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.betaStructure
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.relativeDualBaseChange
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_betaStructure
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_iff
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_of
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_perfect_nonVacuity
 -- GL26 Proposition 9.3, Lemma 9.5, Proposition 9.6, factorized (`BaseChangeAdjoints/Transform.lean`)
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transform
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.transformAdj
@@ -1391,8 +1392,34 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_μ_comp_counit
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_ε_comp_counit
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mateEquiv
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.app_unit_comp_η_of_δ
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_of_δ
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pushPairing_eq_μ
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_whiskerRight_comp_iso
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_whiskerRight_whiskerLeft_comp
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_of_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_contraction_comp
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.twistEvaluation_map
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.mateEquiv_inv_trace
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_mates
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_moduleCompIso_hom
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullComp_hom_eq
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_hom
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_qc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_eqToHom_pullQc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_lam_qc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_theta_qc
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullMonoidal_μ
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.homEquiv_symm_qcHomPullbackMap
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.homEquiv_symm_relativeDualBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.adj_eq_pullQcPushQcAdj
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_pushQc_map_whiskerRight_relativeDualBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.LemmaA7Statement
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isCompactGeneratorQc_pullQc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.PullPushData.theta_comp_map_beta_comp_counit
 #print axioms RelativeFM.Spaces.Elliptic.structureUnit_baseChange
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_pull_structureCone_iso
 #print axioms RelativeFM.Spaces.Elliptic.diagIdealTriangle_distinguished
@@ -1430,6 +1457,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isProper_of_fibre
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.exists_fibre
 #print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv
+#print axioms RelativeFM.Spaces.Elliptic.isGorenstein_of_fibre
+#print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
+#print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
+#print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point
 -- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
 #print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf

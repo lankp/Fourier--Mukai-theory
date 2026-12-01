@@ -12,9 +12,12 @@ import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.BaseChangeAdjoints.BetaIso
 import Spaces.BaseChangeAdjoints.Corollary94
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
+import Spaces.BaseChangeAdjoints.Lemma92
+import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.BaseChangeAdjoints.NonVacuity
 import Spaces.BaseChangeAdjoints.Proposition93
+import Spaces.BaseChangeAdjoints.PullbackGenerator
 import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.BaseChangeAdjoints.UpperTimes
@@ -61,12 +64,14 @@ import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
 import Spaces.Equivalences.Approximable

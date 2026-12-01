@@ -212,6 +212,9 @@ StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType
 # beyond the list above (total closure 5 113), free of MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.TriangulatedSubcategory
 StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.PseudoCoherenceAndTorAmplitudeGeneral
+# wave14/gl26-lemma92 (Spaces/BaseChangeAdjoints/MonoidalMate.lean): AxiomMath's
+# NatTrans.isMonoidal_of_η_of_δ.  Mathlib imports only.
+StacksFrontier.CategoryTheory.Monoidal.ConjugateMonoidal
 # wave14/gl26-section11 (Spaces/Elliptic/FibreField.lean, FibreScheme.lean; proof of GL26
 # Theorem 1.7): extension of the ground field of a proper curve (dimension, genus, global
 # sections: Stacks 0BY9), global sections of a proper geometrically reduced and connected scheme
@@ -230,6 +233,21 @@ StacksFrontier.AlgebraicGeometry.Spaces.ModulePushforwardGlobalSections
 StacksFrontier.AlgebraicGeometry.Spaces.ModuleHigherPushforwardEtaleBaseChange
 StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparisonDef
 StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.GlobalSectionsCorepresentable
+# wave14/gl26-section11 (Spaces/Elliptic/FibreGorenstein.lean, proof of GL26 Theorem 1.7): the
+# Gorenstein locus of a flat morphism locally of finite presentation commutes with arbitrary
+# base change (Stacks 0E19, `isGorensteinAt_pullback_locus`), its invariance and étale-chart
+# reading, and Gorenstein schemes over a field (Stacks 0C04, 0C05).  1 002 modules beyond the
+# list above (total closure 6 569), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Locus
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.EtaleCharts
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Invariance
+StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
+StacksFrontier.AlgebraicGeometry.Duality.GorensteinMorphisms.OverAField
+StacksFrontier.AlgebraicGeometry.Variety.Defs.Fibre
+# wave14/gl26-section11 (Spaces/Elliptic/RepresentativeExtension.lean): Spec of an algebraic
+# closure lies in the site (`BigFppfSite.contains_spec_algebraicClosure`).  1 module beyond the
+# list above (total closure 6 570), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.PrimeResidueFieldSite
 # GL26 Lemma 2.19 (wave14/gl26-section2-rest): Stacks 03WN, a composite of quasi-affine morphisms
 # is quasi-affine (`IsQuasiAffineHom.comp`, discharging `Conservative.QuasiAffineCompInput`).
 # 1 module beyond the list above (total closure 5 568), free of MilnorPatching.Relative.
