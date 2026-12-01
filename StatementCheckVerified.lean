@@ -513,6 +513,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PerfectLocus.fibreCohomologyVanishes_of_isPerfect_baseChange
 #check @RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_of_isPerfect_baseChange
 #check @RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_nonVacuity
+#check @RelativeFM.SpacesVerified.PerfectLocus.isPerfect_sections_extension_of_isPerfect_pull
+#check @RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension
+#check @RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect
+#check @RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1012,3 +1016,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.fibreCohomologyVanishes_of_isPerfect_baseChange
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_of_isPerfect_baseChange
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_nonVacuity
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_sections_extension_of_isPerfect_pull
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE

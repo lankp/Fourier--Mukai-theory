@@ -4506,6 +4506,79 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity :
       (∃ c, K.IsGE c) ∧
         StacksDraft.Perfect.IsPerfect
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars (RingHom.id R)).functor.obj K)
+RelativeFM.SpacesVerified.PerfectLocus.isPerfect_sections_extension_of_isPerfect_pull : ∀
+  (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme) (hS : B.Contains S)
+  {U' U : AlgebraicGeometry.BigFppfOver B S hS}
+  [inst : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+  (E : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS (CategoryTheory.yoneda.obj U) ⋯)),
+  AlgebraicGeometry.Space.QcohDerived B S hS { obj := CategoryTheory.yoneda.obj U, property := ⋯ } E →
+    (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (CategoryTheory.yoneda.obj U') ⋯).IsPerfect
+        ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS
+              (AlgebraicGeometry.Space.representedSpaceMap B S hS g)).obj
+          E) →
+      StacksDraft.Perfect.IsPerfect
+        ((AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g).functor.obj
+          ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E))
+RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension : ∀
+  (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme) (hS : B.Contains S)
+  {U' U : AlgebraicGeometry.BigFppfOver B S hS}
+  [inst : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+  (E : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS (CategoryTheory.yoneda.obj U) ⋯)),
+  AlgebraicGeometry.Space.QcohDerived B S hS { obj := CategoryTheory.yoneda.obj U, property := ⋯ } E →
+    StacksDraft.Perfect.IsPerfect
+        ((AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g).functor.obj
+          ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E)) →
+      (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (CategoryTheory.yoneda.obj U') ⋯).IsPerfect
+        ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS
+              (AlgebraicGeometry.Space.representedSpaceMap B S hS g)).obj
+          E)
+RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) {U : AlgebraicGeometry.BigFppfOver B S hS}
+  [inst : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  {U' : AlgebraicGeometry.BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+  (E : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS (CategoryTheory.yoneda.obj U) ⋯)),
+  AlgebraicGeometry.Space.QcohDerived B S hS { obj := CategoryTheory.yoneda.obj U, property := ⋯ } E →
+    PseudoCoherence.IsPseudoCoherent ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E) →
+      (∃ c, ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E).IsGE c) →
+        (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (CategoryTheory.yoneda.obj U') ⋯).IsPerfect
+            ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS
+                  (AlgebraicGeometry.Space.representedSpaceMap B S hS g)).obj
+              E) →
+          ∀ (q : Ideal ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U').presheaf.obj (Opposite.op ⊤)))
+            [q.IsPrime],
+            ∃
+              s ∉
+                Ideal.comap (CommRingCat.Hom.hom (AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g)) q,
+              (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS
+                    (CategoryTheory.yoneda.obj
+                      (AlgebraicGeometry.Space.openSub U
+                        (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).basicOpen s)))
+                    ⋯).IsPerfect
+                ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS
+                      (AlgebraicGeometry.Space.representedSpaceMap B S hS
+                        (AlgebraicGeometry.Space.openSubHom U
+                          (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).basicOpen s)))).obj
+                  E)
+RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) {U : AlgebraicGeometry.BigFppfOver B S hS}
+  [inst : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsNoetherianRing ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).presheaf.obj (Opposite.op ⊤))],
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    ∀ (E : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS (CategoryTheory.yoneda.obj U) ⋯)),
+      AlgebraicGeometry.Space.QcohDerived B S hS { obj := CategoryTheory.yoneda.obj U, property := ⋯ } E →
+        (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (CategoryTheory.yoneda.obj U) ⋯).IsPseudoCoherent E →
+          ∀ (c : ℤ),
+            (∀ i < c,
+                CategoryTheory.Limits.IsZero
+                  ((DerivedCategory.homologyFunctor
+                        (AlgebraicGeometry.Space.Modules B S hS (CategoryTheory.yoneda.obj U) ⋯) i).obj
+                    E)) →
+              PseudoCoherence.IsPseudoCoherent
+                  ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E) ∧
+                ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E).IsGE c
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5397,5 +5470,17 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_perfect_nonVacuity :
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.PerfectLocus.exists_away_isPerfect_nonVacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.isPerfect_sections_extension_of_isPerfect_pull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
