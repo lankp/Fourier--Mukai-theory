@@ -21,19 +21,9 @@ Gorenstein curve with `H⁰(𝒪_C) = k̄`, of genus one, with `ω_C ≅ 𝒪_C`
 | A1 | `Spec k̄ ⟶ Spec k ⟶ X` represents the same point; `Spec k̄` in the site | open | ~100 |
 | A2 | the base change `Z_K` of the fibre `Z ⟶ Spec k` to a field extension `K` (e.g. `k̄`) is proper, geometrically integral, integral, of dimension 1 and of genus one (`Elliptic.IsGenusOneCurve.of_isPullback`, `isProper_of_isPullback`, `IsGenusOneCurve.isIntegral`; Stacks 0BY9). Remaining: `Z_K` as an algebraic space over `Spec K` (needs A1) | done (scheme level) | — |
 | A3 | `H⁰(Z, 𝒪_Z) = k` for `Z` proper geometrically integral (`Elliptic.IsGenusOneCurve.isIso_globalSections`, Stacks 0BUG (7)); applied to `Z_K` by A2 | done (scheme level) | — |
-| A4 | `Z` proper (`Elliptic.isProper_of_fibre`, `IsEllipticFibration.exists_fibre`); Gorenstein local rings pass to `Z_K` (`Elliptic.isGorensteinLocalRing_stalk_baseChange`, Stacks 0C03). Open: `f` Gorenstein ⇒ the local rings of the fibre scheme `Z` are Gorenstein (see below) | partly done | 500–800 |
+| A4 | `Z` proper (`Elliptic.isProper_of_fibre`, `IsEllipticFibration.exists_fibre`) and Gorenstein (`Elliptic.isGorenstein_of_fibre`, from Stacks 0E19 `isGorensteinAt_pullback_locus`: the Gorenstein locus of a flat morphism locally of finite presentation commutes with arbitrary base change); Gorenstein local rings pass to `Z_K` (`Elliptic.isGorensteinLocalRing_stalk_baseChange`, Stacks 0C03) | done (scheme level) | — |
 | A5 | `C` projective (Stacks 0A26; AxiomMath, closure +1 208). Not needed on the twist route | — | — |
 | A6 | `ω_C ≅ 𝒪_C` (Stacks 0FW1; not in AxiomMath; AxiomMath's 0E3K, `Quot/C1764Prereq/GenusOneFibreTrivial.lean`, is for genus-one fibres of prestable, i.e. at-worst-nodal, families and is a private lemma; it does not cover the cuspidal fibres that Reminder 11.2 allows, so it is not used): `ω_C` invertible of degree 0 with `h⁰(ω_C) = h¹(𝒪_C) = 1`, and a nonzero section of a degree-0 invertible sheaf on an integral proper curve has no zero | open (literature) | ~400–600 |
-
-Open step of A4: `f` Gorenstein (AxiomMath's `Space.IsGorenstein`: Gorenstein fibre local rings in
-every étale chart) ⇒ every local ring of the fibre scheme `Z = Y ×_X Spec k` is Gorenstein.  AxiomMath's
-base change of Gorenstein morphisms of spaces (`Spaces/Morphisms/Gorenstein/BaseChange`) needs the
-base change locally of finite type, which `Spec k ⟶ X` is not.  Route: for `z ∈ Z` take an étale
-chart `U ⟶ V` of `f` at the image of `z`; `V ×_X Spec k` is étale over `Spec k`, a disjoint union of
-spectra of finite separable extensions `k_i ⊇ κ(v)`; `U ×_X Spec k ⟶ Z` is étale and
-`U ×_V Spec k_i = U_v ×_{κ(v)} k_i`, whose local rings are Gorenstein by 0C03 applied to the fibre
-`U_v` (locally of finite type over `κ(v)`); Gorenstein descends along the étale map to `Z` (flat local
-homomorphism with field fibres, Stacks 0BJL).
 
 Non-vacuity of `IsGenusOneCurve`: AxiomMath gives `genus = 1` and `H⁰ = k` for a Weierstrass cubic
 (`Stacks/WeierstrassFamilyFibres`, +387 modules); geometric integrality and dimension one of a
@@ -79,7 +69,7 @@ A1, and from E at the fibres of A. About 200 lines.
 
 | block | estimate |
 |---|---|
-| A1, A4 (rest), A6 | ~1 000–1 500 |
+| A1 (one lemma), A6 | ~450–650 |
 | B1' | 800–1 200 |
 | D2, assembly | ~250 |
 | E1–E3 | ~1 000–1 200 |
