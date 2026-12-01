@@ -154,9 +154,9 @@ theorem exists_isColimit_pushDb
 omit [(DbCoh P).IsTriangulated] in
 /-- **The objects `𝒪_C[n]` form a spherical family of `D^b_coh(C)`** (the hypotheses of the twist
 theorem on the family, `SphericalTwist.IsSphericalFamily`, from the corresponding facts about
-`Hom` groups of `D(𝒪_C)`; the argument for the first five fields is that of
-`SphericalTwist.isSphericalFamily_shift`, here for objects of the subcategory `D^b_coh(C)` that are
-shifts in `D(𝒪_C)`). -/
+`Hom` groups of `D(𝒪_C)`; the first five fields are the lemmas behind
+`SphericalTwist.isSphericalFamily_shift`, applied in `D(𝒪_C)` to objects of `D^b_coh(C)` that are
+shifts there). -/
 theorem isSphericalFamily_structureShiftDb
     (hE₀ : ∀ t : structureObj C ⟶ structureObj C, t ≠ 0 → IsIso t)
     (θ₀ : structureObj C ⟶ (structureObj C)⟦(1 : ℤ)⟧) (hθ₀ : θ₀ ≠ 0)
@@ -178,55 +178,26 @@ theorem isSphericalFamily_structureShiftDb
       (fun j => ObjectProperty.homMk (shiftHom (structureObj C) θ₀ j)) where
   d_ne_zero := one_ne_zero
   isIso_of_ne_zero n t ht := by
-    obtain ⟨t₀, ht₀⟩ := (shiftFunctor (D B S hS C) n).map_surjective t.hom
-    have : IsIso t₀ := hE₀ t₀ fun h0 => ht (by
-      ext
-      rw [← ht₀, h0, Functor.map_zero]
-      rfl)
-    have : IsIso ((DbCoh C).ι.map t) := by
-      change IsIso t.hom
-      rw [← ht₀]
-      infer_instance
+    have : IsIso ((DbCoh C).ι.map t) :=
+      isIso_shift_of_ne_zero (structureObj C) hE₀ n t.hom fun h0 => ht (by
+        ext
+        exact h0)
     exact (DbCoh C).fullyFaithfulι.isIso_of_isIso_map t
-  θ_ne_zero j h := hθ₀ <| (shiftFunctor (D B S hS C) j).map_injective <| by
-    have h' : shiftHom (structureObj C) θ₀ j = 0 := congrArg InducedCategory.Hom.hom h
-    have hθ : θ₀⟦j⟧' = shiftHom (structureObj C) θ₀ j ≫
-        (shiftFunctorAdd' (D B S hS C) 1 j (j + 1) (add_comm 1 j)).hom.app (structureObj C) := by
-      rw [shiftHom, Category.assoc, Iso.inv_hom_id_app]
-      exact (Category.comp_id _).symm
-    rw [hθ, h', zero_comp, Functor.map_zero]
+  θ_ne_zero j h :=
+    shiftHom_ne_zero (structureObj C) θ₀ hθ₀ j (congrArg InducedCategory.Hom.hom h)
   exists_comp_θ j g := by
-    obtain ⟨g₀, hg₀⟩ := (shiftFunctor (D B S hS C) j).map_surjective
-      (g.hom ≫ (shiftFunctorAdd' (D B S hS C) 1 j (j + 1) (add_comm 1 j)).hom.app (structureObj C))
-    obtain ⟨t, rfl⟩ := hθr g₀
-    refine ⟨ObjectProperty.homMk (t⟦j⟧'), ?_⟩
-    ext
-    change g.hom = t⟦j⟧' ≫ shiftHom (structureObj C) θ₀ j
-    rw [shiftHom, ← Category.assoc, ← Functor.map_comp, hg₀, Category.assoc,
-      Iso.hom_inv_id_app, Category.comp_id]
+    obtain ⟨t, ht⟩ := exists_comp_shiftHom (structureObj C) θ₀ hθr j g.hom
+    exact ⟨ObjectProperty.homMk t, by
+      ext
+      exact ht⟩
   exists_θ_comp j g := by
-    obtain ⟨g₀, hg₀⟩ := (shiftFunctor (D B S hS C) j).map_surjective
-      (g.hom ≫ (shiftFunctorAdd' (D B S hS C) 1 j (j + 1) (add_comm 1 j)).hom.app (structureObj C))
-    obtain ⟨t, rfl⟩ := hθl g₀
-    refine ⟨ObjectProperty.homMk (t⟦j + 1⟧'), ?_⟩
-    ext
-    have hnat : (t⟦(1 : ℤ)⟧')⟦j⟧' ≫
-        (shiftFunctorAdd' (D B S hS C) 1 j (j + 1) (add_comm 1 j)).inv.app (structureObj C) =
-          (shiftFunctorAdd' (D B S hS C) 1 j (j + 1) (add_comm 1 j)).inv.app (structureObj C) ≫
-            t⟦j + 1⟧' :=
-      (shiftFunctorAdd' (D B S hS C) 1 j (j + 1) (add_comm 1 j)).inv.naturality t
-    change g.hom = shiftHom (structureObj C) θ₀ j ≫ t⟦j + 1⟧'
-    rw [shiftHom, Category.assoc, ← hnat, ← Category.assoc, ← Functor.map_comp, hg₀,
-      Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
+    obtain ⟨t, ht⟩ := exists_shiftHom_comp (structureObj C) θ₀ hθl j g.hom
+    exact ⟨ObjectProperty.homMk t, by
+      ext
+      exact ht⟩
   eq_zero j n hn hn' g := by
     ext
-    let e := (shiftFunctorAdd' (D B S hS C) (n - j) j n (by omega)).app (structureObj C)
-    obtain ⟨g₀, hg₀⟩ := (shiftFunctor (D B S hS C) j).map_surjective (g.hom ≫ e.hom)
-    rw [hEn (n - j) (by omega) (by omega) g₀, Functor.map_zero] at hg₀
-    have hg : g.hom = (g.hom ≫ e.hom) ≫ e.inv := by
-      rw [Category.assoc, Iso.hom_inv_id, Category.comp_id]
-    rw [hg, ← hg₀, zero_comp]
-    rfl
+    exact shift_hom_eq_zero (structureObj C) 1 hEn j n hn hn' g.hom
   finite := hfin
   bounded := hbdd
   orth F h n b := by

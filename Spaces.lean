@@ -64,6 +64,7 @@ import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.CounitComparison
 import Spaces.Elliptic.DiagonalIdeal
+import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit

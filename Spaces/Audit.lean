@@ -53,6 +53,7 @@ import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.CounitComparison
+import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
@@ -1609,3 +1610,5 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transform_diagCone_of_iso
 #print axioms RelativeFM.Spaces.Elliptic.sphericalFibreTwist_of
 #print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
+#print axioms RelativeFM.Spaces.Elliptic.isSphericalFibre_schemeSpaceMap
+#print axioms RelativeFM.Spaces.Elliptic.ellipticFibreStatement_of

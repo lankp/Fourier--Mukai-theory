@@ -301,7 +301,9 @@ spectrum of a field).
 Deviation (proof): The fibre statement is proved by the twist theorem of Seidel–Thomas for the
 spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de
 Salas 2009, Proposition 2.16; no algebraically closed field is needed here, only
-`EllipticFibreStatement`. -/
+`EllipticFibreStatement` (`ellipticFibreStatement_of`, `Spaces/Elliptic/EllipticFibre.lean`).
+Theorem 10.13 is applied to the kernel `C_f`, and the shift to `𝓘_{Δ_f} = C_f[-1]` is made at
+the end (`isEquivalenceOn_transformOver_shift`); GL26 applies it to `𝓘_{Δ_f}`. -/
 theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
     (hfib : EllipticFibreStatement B S hS) : theorem_1_7SpacesStatement B S hS := by
   intro hZ X Y f hf
