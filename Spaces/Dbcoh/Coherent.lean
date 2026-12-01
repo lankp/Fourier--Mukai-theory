@@ -47,7 +47,7 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
 
 ## Inputs
 
-`LP26.Tag08IKInput`, `LP26.Tag08HPInput`, `LP26.Tag08FU2Input`, `LP26.Tag073BInput`,
+`LP26.Tag08IKInput`, `LP26.Tag08HPInput`, `LP26.Tag073BInput`,
 `LP26.OpenSubspaceQuasiCompactInput`, `LP26.PerfectQcohInput`, `LP26.CoherentOfIsoInput`,
 `LP26.Tag0AFJInput`, `Tag08F5Input`, and the inputs of `Spaces/Dbcoh/Inputs.lean`
 (`TensorIsLEInput`, `Properness.PerfectTensorPseudoCoherentInput`, `Properness.Tag08GKInput`,
@@ -138,7 +138,7 @@ for `X` a Noetherian algebraic space (Stacks 09J9 (2) in this case; see the modu
 for the proof). -/
 theorem isPseudoCoherent_tensorObj (h08F5 : Tag08F5Input B S hS)
     (hPq : LP26.PerfectQcohInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
-    (h08FU : LP26.Tag08FU2Input B S hS) (h073B : LP26.Tag073BInput B S hS)
+    (h073B : LP26.Tag073BInput B S hS)
     (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
     (hle : TensorIsLEInput B S hS) (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
     {F E : D B S hS X} (hFq : Dqc X F) (hF : IsPseudoCoherent X F) (hEq : Dqc X E)
@@ -154,7 +154,7 @@ theorem isPseudoCoherent_tensorObj (h08F5 : Tag08F5Input B S hS)
     obtain ⟨r, hr⟩ := h08HP hZ X.1 X.2 hX.1 hX.2.1 Set.univ isClosed_univ
       (LP26.isQuasiCompact_ι_compl hqcs h073B hZ X hX.2.1 Set.univ isClosed_univ (by simp))
     obtain ⟨P, hPperf, -, α, hα, hepi⟩ :=
-      hr ⟨F, hFq⟩ (i - a - 1) ((h08FU X F).1 hF _) fun _ _ => Set.subset_univ _
+      hr ⟨F, hFq⟩ (i - a - 1) ((LP26.tag08FU2 X F).1 hF _) fun _ _ => Set.subset_univ _
     obtain ⟨C, g, k, hdist⟩ := distinguished_cocone_triangle α
     have hCle : C.IsLE (i - a - 2) := by
       refine (DerivedCategory.isLE_iff _ _).2 fun j hj => ?_

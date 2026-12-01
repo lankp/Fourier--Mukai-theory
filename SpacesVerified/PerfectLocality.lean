@@ -124,7 +124,7 @@ theorem lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : Algeb
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Spaces.Dqc X E) :
     IsPseudoCoherent X E ↔ IsPseudoCoherent Y ((pull f).obj E) :=
-  PerfectLocality.lemma_3_7 (tag0DL1 B S hS) (fpqcOfFlatSurjective B S hS) (tag08FU2 B S hS)
+  PerfectLocality.lemma_3_7 (tag0DL1 B S hS) (fpqcOfFlatSurjective B S hS)
     (pseudoCoherentPullback B S hS) (tag073B B S hS) hZ hX hY f hf hs E hE
 
 /-! ### Lemma 3.8 -/

@@ -2,6 +2,9 @@
 import Spaces.Supported.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackEtale
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ElementaryDistinguishedSquare
+import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.PseudoCoherenceAndTorAmplitudeGeneral
+import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.DistinguishedTriangles
+import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.Summands
 
 /-!
 # Tagged AxiomMath inputs for LP26 §5 (`sec:proof_of_results`)
@@ -36,6 +39,13 @@ AxiomMath declaration named in its docstring.
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, or to `StacksFrontier/` when marked †,
 AxiomMath commit `f56a316`.)  The inputs from `PerfectPseudoCoherentInput` on are used by
 `Spaces/LP26/Lemma59.lean` (LP26 Lemma 5.9, `lem:characterize_T-_c`).
+
+The four statements marked † (`PerfectPseudoCoherentInput`, `Tag08FVTwoInput`,
+`PseudoCoherentFromOfIsLEInput`, `Tag08FU2Input`) are **proved here**: their AxiomMath modules are
+now in the `Spaces` import closure, and `perfectPseudoCoherent`, `tag08FVTwo`,
+`pseudoCoherentFromOfIsLE` and `tag08FU2` are the one-line discharges, which the users of `Spaces`
+cite instead of taking the statements as hypotheses.  The statements are kept because
+`SpacesVerified` pins them (`results/statement-baseline-verified.txt`).
 
 ## Spelling
 
@@ -228,6 +238,40 @@ def Tag08FU2Input : Prop :=
   ∀ (X : AlgebraicSpaces B S hS) (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2)),
     (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E ↔
       ∀ n, (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherentFrom E n
+
+/-! The four statements above are proved here: their AxiomMath modules are in the `Spaces` import
+closure (`scripts/axiommath/spaces-imports.txt`).  They are kept as statements, and the proofs
+below are what the users of `Spaces` cite. -/
+
+section PseudoCoherenceProofs
+
+variable {B S hS}
+
+/-- `PerfectPseudoCoherentInput` holds (Stacks 08G8): AxiomMath's
+`RingedSite.isPseudoCoherent_of_isPerfect_general` at the small étale site. -/
+theorem perfectPseudoCoherent : PerfectPseudoCoherentInput B S hS := fun X {_} hE =>
+  AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general
+    (smallEtaleRingedSite B S hS X.1 X.2) hE
+
+/-- `Tag08FVTwoInput` holds (Stacks 08FV (2)): AxiomMath's
+`RingedSite.isPseudoCoherentFrom_of_distinguished_two_general` at the small étale site. -/
+theorem tag08FVTwo : Tag08FVTwoInput B S hS := fun X m T hT hK hM =>
+  AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_distinguished_two_general
+    (smallEtaleRingedSite B S hS X.1 X.2) m T hT hK hM
+
+/-- `PseudoCoherentFromOfIsLEInput` holds: AxiomMath's
+`RingedSite.isPseudoCoherentFrom_of_isLE_sub_one` at the small étale site. -/
+theorem pseudoCoherentFromOfIsLE : PseudoCoherentFromOfIsLEInput B S hS := fun X E t hE =>
+  AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isLE_sub_one
+    (smallEtaleRingedSite B S hS X.1 X.2) E t hE
+
+/-- `Tag08FU2Input` holds (Stacks 08FU (2)): AxiomMath's
+`RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom` at the small étale site. -/
+theorem tag08FU2 : Tag08FU2Input B S hS := fun X E =>
+  AlgebraicGeometry.RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom
+    (smallEtaleRingedSite B S hS X.1 X.2) E
+
+end PseudoCoherenceProofs
 
 /-- **A perfect object of `D(𝒪_X)` lies in `D_QCoh(𝒪_X)`** (no Stacks tag; it is pseudo-coherent,
 cf. 08G8).  AxiomMath: `AlgebraicGeometry.Space.qcohDerived_of_isPerfect_derivedCategoryB X E hE`

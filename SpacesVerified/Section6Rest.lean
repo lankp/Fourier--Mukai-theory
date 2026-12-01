@@ -228,7 +228,7 @@ theorem corollary_1_4_unconditional :
   Dbcoh.corollary_1_4_of_theorem_1_3 (h312 := Section6.proposition312_3_1 B S hS)
       (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS) (h08H4 := pseudoCoherentPullback B S hS)
       (h08IK := tag08IK B S hS) (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS)
-      (h08HP := tag08HP B S hS) (h08FU := tag08FU2 B S hS) (h073B := tag073B B S hS)
+      (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
       (hqcs := openSubspaceQuasiCompact B S hS) (hiso := coherentOfIso B S hS)
       (hle := tensorIsLE B S hS) (hpt := perfectTensorPseudoCoherent B S hS)
       (hN := properNoetherian B S hS) (h08GK := properness08GK B S hS)

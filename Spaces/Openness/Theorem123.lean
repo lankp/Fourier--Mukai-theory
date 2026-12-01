@@ -250,8 +250,8 @@ variable (h29 : Points.lemma_2_9Statement B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS) (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS) (h08IK : LP26.Tag08IKInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08IK : LP26.Tag08IKInput B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
   (hle : TensorIsLEInput B S hS)
 
@@ -261,7 +261,7 @@ set_option maxRecDepth 8000 in
 set_option synthInstance.maxHeartbeats 400000 in
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS h08IKp h08H4 h62 h44 h92 h312 h32 hpt h08GK hps hft
-  hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08G8 h08IK h08HP h08FU hqcs hiso hle in
+  hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08IK h08HP hqcs hiso hle in
 /-- **Theorem 12.3** (`thm:openness_for_equivalence_fullfaithful_dbcoh`): in Setup 2.20, for
 `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i`, `FM(K)` and
 `fm(K)` are open in `|S'|`.  GL26's proof (module docstring): with `η`, `ε` the unit and counit of
@@ -292,13 +292,13 @@ theorem theorem_12_3_of : theorem_12_3Statement (B := B) (S := S) (hS := hS) := 
     (Kernels.isQuasiSeparated_of_isProper (isProperHom_snd hf₁)) Kq
   -- `Φ_K` and `Φ_{K'}` preserve `D^b_coh` (Proposition 6.8, Corollary 9.4)
   have hDb : ∀ A, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ K).obj A) :=
-    proposition_6_8_mp h4 h5 h08H4 h08IK hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft
+    proposition_6_8_mp h4 h5 h08H4 h08IK hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft
       hZ f₁ f₂ hS' hf₁ hf₂ hKq hKpc h1
   have hR := fun A hA => h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 _ e _ adj A hA
   -- the cones of `η_{G₁}`, `ε_{G₂}` lie in `D^b_coh`
-  have hG₁db : DbCoh Y₁ G₁'.obj := perf_le_dbCoh hPq h5 hGEt hLEt hO h08G8 hY₁.1 _
+  have hG₁db : DbCoh Y₁ G₁'.obj := perf_le_dbCoh hPq h5 hGEt hLEt hO hY₁.1 _
     ((h09M8 hZ Y₁ hY₁.1 hY₁.2.1 G₁).1 hG₁.1)
-  have hG₂db : DbCoh Y₂ G₂'.obj := perf_le_dbCoh hPq h5 hGEt hLEt hO h08G8 hY₂.1 _
+  have hG₂db : DbCoh Y₂ G₂'.obj := perf_le_dbCoh hPq h5 hGEt hLEt hO hY₂.1 _
     ((h09M8 hZ Y₂ hY₂.1 hY₂.2.1 G₂).1 hG₂.1)
   obtain ⟨C₁, g₁, k₁, hT₁⟩ := distinguished_cocone_triangle (adj.unit.app G₁').hom
   obtain ⟨C₂, g₂, k₂, hT₂⟩ := distinguished_cocone_triangle (adj.counit.app G₂').hom

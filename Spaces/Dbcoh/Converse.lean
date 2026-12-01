@@ -215,7 +215,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
     (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
     (h08IK : LP26.Tag08IKInput B S hS) (hPq : LP26.PerfectQcohInput B S hS)
-    (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+    (h08HP : LP26.Tag08HPInput B S hS)
     (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
     (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
     (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -245,7 +245,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
   have hpA : Dqc _ ((pull (pullback.fst f₁ f₂)).obj A) := h08F4 _ A hA.1.2
   have hMq : Dqc _ M := h08F5 _ E _ hEq hpA
   have hMpc : IsPseudoCoherent _ M :=
-    isPseudoCoherent_tensorObj h08IK hZ hP h08F5 hPq h08HP h08FU h073B hqcs hiso hle hpt hEq hEpc
+    isPseudoCoherent_tensorObj h08IK hZ hP h08F5 hPq h08HP h073B hqcs hiso hle hpt hEq hEpc
       hpA (h08H4 _ A hA.2)
   obtain ⟨b, hb⟩ := ((h08IK _ _ hZ hP M hMq).1 hMpc).1
   -- compact generators
@@ -285,7 +285,7 @@ theorem proposition_6_8
     (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
     (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
     (h08IK : LP26.Tag08IKInput B S hS) (hPq : LP26.PerfectQcohInput B S hS)
-    (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+    (h08HP : LP26.Tag08HPInput B S hS)
     (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
     (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
     (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -298,10 +298,10 @@ theorem proposition_6_8
     (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
     (h09M8 : LP26.Tag09M8Input B S hS) : Proposition68Statement B S hS := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hf₂ E hEq hEpc
-  exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs hiso
+  exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso
       hle hpt hN h08GK hps hft hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel,
-    proposition_6_8_mpr hZ h13 h08F3 hsum h0GFD I hPQs (h54 hZ) h08F4 h08F5 h08H4 h08IK hPq h08HP h08FU h073B hqcs
-      hiso hle hpt hN h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED h09M8 f₁ f₂ hS' hf₁ hf₂ hEq
-      hEpc⟩
+    proposition_6_8_mpr hZ h13 h08F3 hsum h0GFD I hPQs (h54 hZ) h08F4 h08F5 h08H4 h08IK hPq h08HP
+      h073B hqcs hiso hle hpt hN h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED h09M8 f₁ f₂ hS' hf₁ hf₂
+      hEq hEpc⟩
 
 end RelativeFM.Spaces.Dbcoh
