@@ -41,13 +41,16 @@ Stacks 08IN) is perfect (09JB).  By Lemma 5.4, `G` is a compact generator of
 `D_qc(Y₁ ×_S Y₂)`, so its thick envelope is `Perf(Y₁ ×_S Y₂)` (GL26 Lemma A.9: 0GFD with 0AED;
 GL26 cites 09SR and 09M8), and the property holds for every perfect object.
 
-## Differences from GL26
+## Deviations
 
-* GL26 assumes only `S` quasi-compact quasi-separated.  `f`-quasi-perfectness (Definition 5.1)
-  is defined for morphisms of quasi-compact quasi-separated spaces, and the proof uses compact
-  generators of `D_qc(Y_i)` (Stacks 09IY), so `Y₁`, `Y₂` are assumed quasi-compact and
-  quasi-separated here (as GL26's statement implicitly does).
-* `Φ_E` is `transformOver f₁ f₂ E` on all of `D(𝒪_{Y₁})`; perfect objects lie in `D_qc`.
+Deviation (statement): `Y₁` and `Y₂` are assumed quasi-compact and quasi-separated; GL26 assumes
+only `S` quasi-compact quasi-separated.  `f`-quasi-perfectness (Definition 5.1, `def:quasi_perf`)
+is defined for morphisms of quasi-compact quasi-separated algebraic spaces, and the proof uses
+compact generators of `D_qc(Y_i)` (Stacks 09IY).
+
+## Rendering
+
+`Φ_E` is `transformOver f₁ f₂ E` on all of `D(𝒪_{Y₁})`; perfect objects lie in `D_qc`.
 
 ## Inputs
 

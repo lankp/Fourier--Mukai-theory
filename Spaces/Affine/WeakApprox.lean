@@ -38,7 +38,7 @@ Only the tagged AxiomMath inputs of `Spaces/Affine/Inputs.lean`: `Tag06Z0ExactIn
 in `SpacesVerified`.  No other hypothesis; Neeman 2024, Theorem 3.2 is not used (the module-model
 theorem it replaces is proved in the tree).
 
-## Difference from LP26
+## Rendering
 
 The statement is LP26's affine base case for the affine algebraic spaces of the site, with
 `Z = V(I)`, `I` finitely generated (that is, `Z` closed with quasi-compact complement).  The

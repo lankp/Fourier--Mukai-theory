@@ -88,7 +88,7 @@ This module removes that dependence.
   (`StacksSupportedExcisionInput`), unchanged from the existing assembly;
   isomorphism transport is proved.
 
-## Deviations
+## Relation to the papers
 
 None of the paper statements is reworded.  The headline is the existing qcqs
 statement of `NeemanSupportedWeakApproximability` (Neeman 2024, Theorem 3.2(iv))

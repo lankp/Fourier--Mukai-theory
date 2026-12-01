@@ -59,7 +59,7 @@ Stacks 0A6R, the derived tensor–Hom package (06YU/08J8) or the Čech augmentat
 which `AffineDerivedTensorHom.RecollementAssembly.toRecollement` needed in
 addition to 0E55.
 
-## Difference from the paper
+## Relation to the papers
 
 GL26 and LP26 take the recollement as standard.  Here, completing it is reduced to
 one input, a right adjoint of `Rj_*`; for a general `f` that input is the

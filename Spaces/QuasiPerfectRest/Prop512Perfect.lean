@@ -40,7 +40,7 @@ quasi-separated, `X` quasi-separated, `f` quasi-compact and quasi-separated), a 
   (`prop_5_12_perfect_iso`: the isomorphism).  `B` is dualizable in `D_qc(X)` with dual
   `R𝓗om(B, 𝒪_X)` (`Mates.exactPairingDqc`, Stacks 0FPV), and `isIso_tensorComparison` applies.
 
-## Differences from GL26
+## Relation to GL26
 
 * The hypothesis "`E` is `f`-quasi-perfect" is not used in part (I), and is not assumed.
 * `X` is quasi-separated, not necessarily quasi-compact (`IsQcqsHom`).

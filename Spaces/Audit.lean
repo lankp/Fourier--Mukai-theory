@@ -46,8 +46,10 @@ import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Points.ClosedPoints
 import Spaces.Points.DerivedNakayama
+import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
+import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGorenstein
@@ -76,6 +78,7 @@ import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
+import Spaces.Kernels.Induced
 
 /-!
 # Axiom audit of the algebraic-space layer
@@ -821,7 +824,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverFst_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverSnd_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_14
-#print axioms RelativeFM.Spaces.Dbcoh.isQuasiAffineHom_hom
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_of_one
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_of_one
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_one_iff_six
@@ -1457,6 +1459,16 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.exists_fibre
 #print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv
 #print axioms RelativeFM.Spaces.Elliptic.isGorenstein_of_fibre
+#print axioms RelativeFM.Spaces.Elliptic.endUnitSection_comp
+#print axioms RelativeFM.Spaces.Elliptic.isIso_endUnit_of_ne_zero
+#print axioms RelativeFM.Spaces.Elliptic.not_isZero_unit
+#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero
+#print axioms RelativeFM.Spaces.Elliptic.not_isZero_structureObj
+#print axioms RelativeFM.Spaces.Elliptic.endUnitSection_smulHom
+#print axioms RelativeFM.Spaces.Elliptic.mapDerivedCategory_id_app_single
+#print axioms RelativeFM.Spaces.Elliptic.centralNatTrans_app_structureObj
+#print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
+#print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point
@@ -1506,3 +1518,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Equivalences.approximable_of_mem
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_fieldDual
 #print axioms RelativeFM.Spaces.Equivalences.nonVacuity_remark_2_6
+
+-- GL26 Definition C.3 (`Spaces/Kernels/Induced.lean`)
+#print axioms RelativeFM.Spaces.Kernels.spanTransformMap
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap_comp
+#print axioms RelativeFM.Spaces.Kernels.IsInducedByKernelMorphism
+#print axioms RelativeFM.Spaces.Kernels.spanTransform_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOver_commShift
+#print axioms RelativeFM.Spaces.Kernels.spanTransformMap_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap_commShift

@@ -78,7 +78,6 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (hsrc : LP26.QuasiCompactSourceInput B S hS) (h44 : Lemma44Statement B S hS hZ)
   (htor : Mates.TorIndependentOfFlatInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
   (hN : ProperNoetherianInput B S hS)
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
   (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
@@ -94,7 +93,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hcomp hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
+  hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 1.5, over `Y₁`** (`introthm:base_change`): let `S'` be a Noetherian algebraic
 space, `f₁ : Y₁ ⟶ S'` proper, `f₂ : Y₂ ⟶ S'` proper and flat, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.
 The following are equivalent: (1) `K` is relatively perfect over `Y₁`; (2) `L(t')^*K` is
@@ -117,11 +116,11 @@ theorem theorem_1_5_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f�
           IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] := by
   have h := thm_6_16_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc
-    h44 htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
+    h44 htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
     hLEt hF hpp h08H4 hS' hf₁ hf₂ hfl₂ hK
   tfae_have 1 → 2 := fun h₁ _ t hT =>
     corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B h073B2 hsrc h44 htor hsymm hN
-      hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h₁
+      hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h₁
   tfae_have 2 → 3 := fun h₂ p _ => (exists_represents p).imp fun x hx =>
     ⟨hx, h₂ _ x.hom (isNoetherianSpace_space hqs hZ x)⟩
   tfae_have 3 → 1 := (h.out 5 1).1
@@ -129,7 +128,7 @@ theorem theorem_1_5_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f�
   tfae_finish
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hcomp hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
+  hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 1.5, over `Y₂`** (`introthm:base_change`): let `S'` be a Noetherian algebraic
 space, `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.
 The four conditions of `theorem_1_5_fst`, for `Y₂` in place of `Y₁`, are equivalent. -/
@@ -148,11 +147,11 @@ theorem theorem_1_5_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f�
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] := by
   have h := thm_6_16_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc
-    h44 htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
+    h44 htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
     hLEt hF hpp h08H4 hS' hf₁ hfl₁ hf₂ hK
   tfae_have 1 → 2 := fun h₁ _ t hT =>
     corollary_6_18_snd h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B h073B2 hsrc h44 htor hsymm hN
-      hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h₁
+      hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h₁
   tfae_have 2 → 3 := fun h₂ p _ => (exists_represents p).imp fun x hx =>
     ⟨hx, h₂ _ x.hom (isNoetherianSpace_space hqs hZ x)⟩
   tfae_have 3 → 1 := (h.out 5 1).1
@@ -160,7 +159,7 @@ theorem theorem_1_5_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f�
   tfae_finish
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hcomp hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
+  hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 1.5** (`introthm:base_change`): let `f_i : Y_i ⟶ S'` be proper flat morphisms of
 Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The following are equivalent, for
 `Y₁` and (the second list) for `Y₂`:
@@ -198,10 +197,10 @@ theorem theorem_1_5 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] :=
   ⟨theorem_1_5_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
-      htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
+      htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
       hLEt hF hpp h08H4 hS' hf₁ hf₂ hfl₂ hK,
     theorem_1_5_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
-      htor hsymm hN hcomp hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
+      htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
       hLEt hF hpp h08H4 hS' hf₁ hfl₁ hf₂ hK⟩
 
 end RelativeFM.Spaces.Dbcoh

@@ -55,12 +55,12 @@ AxiomMath's equivalence `D(R) ≃ D_QCoh(𝒪_{Spec R})` for an affine algebraic
 (its closure contains `MilnorPatching.Relative`).  It is a premise of `perf_of_homologicallyFinite`
 and of (3) ⇒ (4), to be discharged in `SpacesVerified`.
 
-## Difference from GL26
+## Relation to GL26
 
-GL26 quotes Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, for (3) ⇒ (4) (the passage from
-`𝒯^b_c` to `𝒯^c`).  For Noetherian algebraic spaces the argument above replaces the citation; it
-uses GL26 Proposition 3.12 and Lemma 3.1, Stacks 09MB, and the closed-point step of GL26
-Theorem 1.3.
+Recorded as a deviation at Remark 2.6 (`Spaces/Equivalences/Remark26.lean`).  GL26 quotes
+Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, for (3) ⇒ (4) (the passage from `𝒯^b_c` to `𝒯^c`).
+For Noetherian algebraic spaces the argument above replaces the citation; it uses GL26 Proposition
+3.12 and Lemma 3.1, Stacks 09MB, and the closed-point step of GL26 Theorem 1.3.
 
 `Φ` need not preserve coproducts for this implication.
 

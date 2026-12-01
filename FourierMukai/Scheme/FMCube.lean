@@ -53,7 +53,7 @@ projection formula is needed: because the base change maps and the projection ma
 as mates (Lemma-Definition 7.13), the mate of the pasting `α^K` is the pasting of the mates
 (Mathlib `mateEquiv_vcomp`), which is `β^K` by Lemma 7.13 (`PullPushData.lemma_7_13`).
 
-## Deviations from the paper
+## Rendering
 
 * Six-functor form: the categories and functors are parameters; the hypotheses "Noetherian",
   "proper", "flat" of Setup 2.20 enter only through the inputs above, which are what the paper's

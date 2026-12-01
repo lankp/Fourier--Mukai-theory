@@ -1,0 +1,79 @@
+\begin{proof}
+	We prove the case for $Y_1$ because the other is symmetric.
+	Denote by $S_1$ the collection of $p\in |S|$ such that $\mathbf{L}(t^\prime_p)^\ast K$ is relatively perfect over $Y_1^p$.
+	Choose a compact generator $G_i$ of $D_{\operatorname{qc}}(Y_i)$ for each $i$.
+	Since $\mathbf{L}(g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2 \in \operatorname{Perf}(Y_1\times_S Y_2)$ and $K$ is bounded pseudocoherent, it follows that
+	\begin{displaymath}
+		K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2 \in D^b_{\operatorname{coh}}(Y_1 \times_S Y_2).
+	\end{displaymath}
+	Properness of $g_1$ yields that
+	\begin{displaymath}
+		M := \mathbf{R}(g_1)_\ast (K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2) \in D^b_{\operatorname{coh}}(Y_1).
+	\end{displaymath}
+	By \Cref{lem:perfect_locus_open}, the collection $U$ of $y\in |Y_1|$ such that $\mathbf{L}h^\ast M \in D^b_{\operatorname{coh}}(k)$, where $h\colon \operatorname{Spec}(k)\to Y_1$ represents $y$, is an open subset of $|Y_1|$.
+	Moreover, $f_1$ being proper implies $|f_1|(|Y_1| \setminus U) \subseteq |S|$ is closed.
+	It suffices to show that $|f_1|(|Y_1|\setminus U) = |S| \setminus S_1$.
+
+	Let $p\in |S|$.
+	Consider the fibered square
+	\begin{displaymath}
+		\begin{tikzcd}
+			{Y^p_1} &&& {\operatorname{Spec}(\kappa(p))} \\
+			\\
+			{Y_1} &&& {S.}
+			\arrow["{f^p_1}", from=1-1, to=1-4]
+			\arrow["{t^p_1}"{pos=0.7}, from=1-1, to=3-1]
+			\arrow["{t_p}", from=1-4, to=3-4]
+			\arrow["{f_1}"', from=3-1, to=3-4]
+		\end{tikzcd}
+	\end{displaymath}
+	Since $\mathbf{L}(t^p_1 \circ g^p_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(t^p_2 \circ g^p_2)^\ast G_2$ is a compact generator (see \Cref{lem:neeman2023cor5_10}), \Cref{thm:stacky_all_coincide} implies $\mathbf{L}(t^\prime_p)^\ast K$ is relatively perfect over $Y^p_1$ if, and only if,
+	\begin{displaymath}
+		\mathbf{R}(g^p_1)_\ast  \mathbf{L} (t^\prime_p)^\ast (K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2)
+	\end{displaymath}
+	is perfect.
+	By tor-independent base change \cite[\href{https://stacks.math.columbia.edu/tag/08IQ}{Tag 08IQ} and \href{https://stacks.math.columbia.edu/tag/08IR}{08IR}]{StacksProject},
+	\begin{displaymath}
+		\mathbf{R}(g^p_1)_\ast  \mathbf{L} (t^\prime_p)^\ast (K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2) \cong \mathbf{L}(t^p_1)^\ast M.
+	\end{displaymath}
+	Hence,
+	\begin{equation}
+		\label{eq:relatively_perfect_locus_criterion}
+		p\in S_1 \iff \mathbf{L}(t^p_1)^\ast M \in \operatorname{Perf}(Y^p_1).
+	\end{equation}
+	Note that $\mathbf{L}(t^p_1)^\ast M$ is pseudocoherent, but it need not have bounded cohomology as $t^p_1$ is not flat.
+
+	First, we show $|S| \setminus S_1 \subseteq |f_1|(|Y_1|\setminus U)$ by proving the contrapositive.
+	Let $p\in |S|$ be such that $p \not\in |f_1|(|Y_1|\setminus U)$; that is, $|f_1|^{-1}(p) \subseteq U$.
+	Let $j\colon U^\prime \to Y_1$ be the open subspace whose underlying set of points is $U$ \cite[\href{https://stacks.math.columbia.edu/tag/03BZ}{Tag 03BZ}]{StacksProject}.
+	Then $U^\prime$ is a Noetherian algebraic space; in particular, it is quasi-compact and quasi-separated.
+	As $j$ is flat, $\mathbf{L}j^\ast M \in D^b_{\operatorname{coh}}(U^\prime)$, and so it is a pseudocoherent object of $D^b_{\operatorname{qc}}(U^\prime)$.
+	Let $u\in |U^\prime|$ and $h\colon \operatorname{Spec}(k)\to U^\prime$ be a representative of $u$.
+	By \Cref{lem:factor_residual_gerbes}, $j\circ h$ represents $|j|(u)\in U$, so the definition of $U$ gives
+	\begin{displaymath}
+		\mathbf{L}h^\ast \mathbf{L}j^\ast M \cong \mathbf{L}(j\circ h)^\ast M \in D^b_{\operatorname{coh}}(k).
+	\end{displaymath}
+	Therefore, \Cref{prop:perfectness} implies $\mathbf{L}j^\ast M$ is perfect.
+	Next, $f_1 \circ t^p_1 = t_p \circ f^p_1$ and the image of $|t_p|$ is $\{p\}$, so the image of $|t^p_1|$ is contained in $|f_1|^{-1}(p)\subseteq U$.
+	Hence, $t^p_1$ factors through the open subspace $U^\prime$; that is, there is a morphism $v\colon Y^p_1 \to U^\prime$ with $t^p_1 = j\circ v$.
+	Consequently,
+	\begin{displaymath}
+		\mathbf{L}(t^p_1)^\ast M \cong \mathbf{L}v^\ast \mathbf{L}j^\ast M
+	\end{displaymath}
+	is perfect, being the derived pullback of a perfect complex.
+	Thus, $p\in S_1$ by \eqref{eq:relatively_perfect_locus_criterion}.
+
+	Conversely, let $p\in |f_1|(|Y_1|\setminus U)$.
+	Choose $q\in |Y_1|\setminus U$ such that $|f_1| (q)=p$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/03H4}{Tag 03H4}]{StacksProject}, there exists $q^\prime \in |Y^p_1|$ such that $|t^p_1| (q^\prime)=q$.
+	Indeed, $(q,\{pt\})\in |Y_1| \times_{|S|} |\operatorname{Spec}(\kappa(p))|$ is a lift of $q$ along the natural map $|Y_1| \times_{|S|} |\operatorname{Spec}(\kappa(p))|\to |Y_1|$, through which $|t^p_1|$ factors, and \cite[\href{https://stacks.math.columbia.edu/tag/03H4}{Tag 03H4}]{StacksProject} gives a lift of $(q,\{pt\})$ to $|Y^p_1|$.
+	Let $s\colon \operatorname{Spec}(\ell) \to Y^p_1$ be a representative of $q^\prime$.
+	By \Cref{lem:factor_residual_gerbes}, $t^p_1 \circ s$ represents $q$.
+	Since $q\not\in U$,
+	\begin{displaymath}
+		\mathbf{L}s^\ast \mathbf{L}(t^p_1)^\ast M \cong \mathbf{L}(t^p_1\circ s)^\ast M \not\in D^b_{\operatorname{coh}}(\ell).
+	\end{displaymath}
+	The derived pullback of a perfect complex is perfect, and every perfect complex on $\operatorname{Spec}(\ell)$ belongs to $D^b_{\operatorname{coh}}(\ell)$.
+	Hence, $\mathbf{L}(t^p_1)^\ast M \not\in \operatorname{Perf}(Y^p_1)$.
+	Thus, $p\not\in S_1$ by \eqref{eq:relatively_perfect_locus_criterion}, and so $|f_1|(|Y_1|\setminus U) \subseteq |S| \setminus S_1$.
+\end{proof}

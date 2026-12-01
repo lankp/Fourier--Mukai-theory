@@ -90,10 +90,6 @@ theorem flatPullbackSupport : Conservative.FlatPullbackSupportInput B S hS := fu
 theorem flatOfSmooth : Conservative.FlatOfSmoothInput B S hS := fun f hf =>
   AlgebraicGeometry.Space.isFlat_of_isSmooth B S hS f hf
 
-/-- **Stacks 03WN**, proved: a composite of quasi-affine morphisms is quasi-affine. -/
-theorem quasiAffineComp : Conservative.QuasiAffineCompInput B S hS := fun {_ _ _} hX hY hZ {_ _} hf hg =>
-  AlgebraicGeometry.Space.IsQuasiAffineHom.comp hX hY hZ hf hg
-
 /-- **The derived direct image along an affine morphism is conservative on `D_QCoh`** (GL26 cites
 Stacks 0E4R), proved. -/
 theorem affinePushforwardConservative :
@@ -161,7 +157,7 @@ theorem lemma_2_18_unconditional {X Y Z : AlgebraicSpaces B S hS} (g : Z ⟶ Y) 
     (f : Y ⟶ X) (w : g ≫ f = h) (hh : Statements.IsQuasiAffineHom h)
     (hΔ : Statements.IsQuasiAffineHom (pullback.diagonal f)) :
     Statements.IsQuasiAffineHom g :=
-  Conservative.lemma_2_18 (quasiAffineComp B S hS) g h f w hh hΔ
+  Conservative.lemma_2_18 (Spaces.Conservative.quasiAffineComp) g h f w hh hΔ
 
 /-! ### Lemma 3.2 -/
 

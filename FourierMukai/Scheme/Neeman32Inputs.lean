@@ -62,7 +62,7 @@ indexed by `Type (u+1)`), is the unproved `liftCompact` parameter of
 small-model inputs `SmallHomM5.SmallFilteredFreeModelInput` /
 `SmallFiniteFreeImprovementInput`, never inhabited, were deleted in wave 6.)
 
-## Difference from the paper's statement
+## Scope
 
 The paper's 3.2(i) is for `D_qc,Z(X)`, `X` a qcqs scheme; here `X = Spec A`,
 `Z = X`, and `D_qc(Spec A)` is modelled by `D(A-Mod)`.  "Perfect" is the thick

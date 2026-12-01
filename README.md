@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-25 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+7 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -33,19 +33,20 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
-| §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
+| §7 Mates in geometry | **done**; Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories |
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
-| §9 Base change for adjoints | done: Lemma 9.5, Corollary 9.4 (unconditional); Lemma 9.2 (as stated, from Lemmas A.7 and 5.7); Propositions 9.3, 9.6 from Lemma 9.2.  Open: Lemma 9.1 |
-| §10 Full faithfulness and equivalences | done (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.12; Proposition 10.11, Theorem 10.13 and Theorem 1.6 are proved from Lemma 9.2 and a few facts on closed points being discharged |
-| §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (unconditional); Theorem 1.7 is stated.  Open: Theorem 1.7 |
-| §12 Openness of loci | done: Proposition 12.8 (unconditional); Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Theorem 12.9 and Theorem 1.2 are proved from Lemma 9.2 |
+| §9 Base change for adjoints | done: Lemma 9.2, Propositions 9.3, 9.6, Corollary 9.4, Lemma 9.5 (unconditional).  Open: Lemma 9.1 (in progress) |
+| §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
+| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4; the spherical-twist theorem used by Theorem 1.7.  Open: Theorem 1.7 (the fibre computations and the assembly) |
+| §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
 | Appendix A | **done** |
-| Appendices B, C | proved in categorical form |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.3 and 1.5 done (unconditional); 1.2 and 1.6 proved from Lemma 9.2, the main result still open; 1.7 open (stated) |
+| Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 open (stated; the spherical-twist theorem it uses is proved) |
 
-"Done" means: proved over algebraic spaces from the two dependencies only.  Where a Lean
-statement differs from the paper's (for example a hypothesis that turned out not to be needed),
-`COVERAGE.md` says how.
+"Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
+a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
+to be needed) is listed in [`results/DEVIATIONS.md`](results/DEVIATIONS.md), generated from the
+docstrings, with replacement LaTeX where one is offered.
 
 ## Also formalized along the way
 
@@ -81,6 +82,12 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   in the form GL26 Lemma 8.3 uses it, on a Noetherian algebraic space: an isomorphism
   `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive
   (`SpacesVerified/Reflexive/Lemma83.lean`).
+* **Seidel–Thomas**, *Braid group actions on derived categories of coherent sheaves*,
+  Definition 2.9 and Proposition 2.10: the twist along a spherical object is an equivalence
+  (`FourierMukai/SphericalTwist/`, Mathlib only), for a pretriangulated category without a ground
+  field, the twist given with its triangles and a right adjoint, their condition (K4) replaced
+  by its consequence `E^⊥ ⊆ ^⊥E`, and of (K2) only the part on `Hom^*(E, F)`; proved through the
+  spanning class `{E[n]} ∪ E^⊥` (Bridgeland); their `k`-linear form is a corollary.
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.
@@ -94,7 +101,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 535 results (unconditional)
+scripts/check_statements.sh --verified   # 545 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

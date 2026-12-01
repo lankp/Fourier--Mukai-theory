@@ -33,13 +33,10 @@ conservativity of `Rf_*` on `D_qc` for affine `f`
 (`Conservative.AffinePushforwardConservativeInput`, which is GL26 Lemma 3.2 for an affine
 morphism); dually for lower bounds.
 
-## Differences from GL26
+## Rendering
 
-* GL26 assumes `X` quasi-compact and quasi-separated; only quasi-separatedness is used, and only
-  it is assumed.
 * In Lemma 3.3, GL26's `E` is an object of `D_qc(X)` (the standing convention of §3, where the
-  lemma is applied to `E ∈ D^b_qc(X)`); the hypothesis `E ∈ D_qc(X)` is explicit here.  Without
-  it `Li^*E` need not lie in `D_qc`.
+  lemma is applied to `E ∈ D^b_qc(X)`); the hypothesis `E ∈ D_qc(X)` is explicit here.
 * The field `k` of a representative is one whose spectrum lies in the site (AxiomMath's model of
   `|X|`, see `Spaces/Statements/Notions.lean`).
 
@@ -283,8 +280,11 @@ variable {X : AlgebraicSpaces B S hS}
 `i : Spec k ⟶ X` a representative of a point of `X`.  Then `Ri_*E ∈ D^b_qc(X)` for every
 `E ∈ D^b_qc(Spec k)`.
 
-GL26 assumes `X` quasi-compact as well; it is not used.  The proof: `i` is affine (Stacks 09TF),
-and `Ri_*` maps `D^b_qc` into `D^b_qc` along an affine morphism. -/
+The proof: `i` is affine (Stacks 09TF), and `Ri_*` maps `D^b_qc` into `D^b_qc` along an affine
+morphism.
+
+Deviation (stronger): `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and
+quasi-separated. -/
 theorem lemma_3_1 (h08FA : Tag08FAInput B S hS) (hLE : AffinePushforwardLEInput B S hS)
     (hGE : PushforwardGEInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X)
@@ -333,9 +333,12 @@ def projectionIso (h08IN : BaseChange.Tag08INInput B S hS)
 `i : Spec k ⟶ X` a representative of a point of `X`.  If `E ∈ D_qc(X)` and
 `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)`, then `Li^*E ∈ D^b_qc(Spec k)`.
 
-GL26 assumes `X` quasi-compact as well (not used), and its `E` lies in `D_qc(X)` by the
-convention of §3 (explicit here).  The proof is GL26's: the projection formula gives
-`Ri_*Li^*E ∈ D^b_qc(X)`, and `Ri_*` reflects boundedness on `D_qc` since `i` is affine. -/
+GL26's `E` lies in `D_qc(X)` by the convention of §3 (explicit here).  The proof is GL26's: the
+projection formula gives `Ri_*Li^*E ∈ D^b_qc(X)`, and `Ri_*` reflects boundedness on `D_qc` since
+`i` is affine.
+
+Deviation (stronger): `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and
+quasi-separated. -/
 theorem lemma_3_3 (h08F4 : Tag08F4Input B S hS) (h08IN : BaseChange.Tag08INInput B S hS)
     (hcons : Conservative.AffinePushforwardConservativeInput B S hS)
     (hLE : AffinePushforwardLEInput B S hS) (hGE : PushforwardGEInput B S hS)

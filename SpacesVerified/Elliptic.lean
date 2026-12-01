@@ -1,10 +1,12 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import SpacesVerified.Mates
 import SpacesVerified.Statements
+import SpacesVerified.RelPerfect
+import SpacesVerified.Conservative
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackUnitComp
 
 /-!
-# GL26 Proposition 11.4, unconditional
+# GL26 Lemma 11.1 and Proposition 11.4, unconditional
 
 The input of `Spaces/Elliptic/Inputs.lean`, proved from AxiomMath:
 
@@ -12,7 +14,10 @@ The input of `Spaces/Elliptic/Inputs.lean`, proved from AxiomMath:
   identifications `L(-)^*(𝒪[0]) ≅ 𝒪[0]` are compatible with composition): AxiomMath's
   `smallEtaleDerivedModulePullbackCompIso_hom_app_unit_comp`;
 
-and **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) with every input proved:
+**Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) with every input proved:
+`lemma_11_1_unconditional` (as stated: `C_f` is relatively perfect over both factors for `f`
+proper flat between Noetherian spaces; statement of `Spaces/Elliptic/Lemma111.lean`); and
+**Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) with every input proved:
 `proposition_11_4_unconditional` (as stated: `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` for `f` proper flat,
 `t` affine, the spaces Noetherian) and `proposition_11_4_cone_unconditional` (the cone `C_f`, for
 `f` proper and flat).  Statements are those of `Spaces/Elliptic/Proposition114.lean`.
@@ -43,6 +48,18 @@ theorem pullUnitComp : Elliptic.PullUnitCompInput B S hS := fun f g =>
   smallEtaleDerivedModulePullbackCompIso_hom_app_unit_comp f g
 
 variable {B S hS} {X Y T : AlgebraicSpaces B S hS} (f : Y ⟶ X) (t : T ⟶ X)
+
+/-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`), unconditional.  Let `f : Y ⟶ X` be a
+proper flat morphism of Noetherian algebraic spaces and `C_f` the cone of the unit
+`𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y`.  Then `C_f` is relatively perfect for both projections
+`p, q : Y ×_X Y ⟶ Y` (`Elliptic.lemma_11_1` with Stacks 06UQ, 08F4, 08FA, 08IN, 08F7/073H and the
+exactness of flat pullback proved). -/
+theorem lemma_11_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (hX : IsNoetherianSpace hZ X)
+    (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) (hfl : IsFlatHom f) :
+    IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
+      IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=
+  Elliptic.lemma_11_1 f (tag06UQ B S hS) (tag08F4 B S hS) (tag08FA B S hS) (tag08IN B S hS)
+    (flatPullbackExact B S hS) (affinePushIsLE B S hS) hZ hX hY hf hfl
 
 /-- **Proposition 11.4 for the cone `C_f`**, unconditional: for `f` proper and flat,
 `L(t')^*C_f ≅ C_{f'}` (`Elliptic.proposition_11_4_cone_of` with every input proved). -/

@@ -3,28 +3,36 @@ import SpacesVerified.Equivalences.Remark26
 import SpacesVerified.ReflexiveLocus
 import SpacesVerified.Lemma102
 import SpacesVerified.PointsSupport
+import SpacesVerified.BaseChangeAdjoints.Lemma92
+import SpacesVerified.DescentAscent.Equivalences
+import Spaces.Openness.Corollary125
+import Spaces.Openness.Partners
 
 /-!
-# GL26 §10 and §12 with Lemma 9.2 the only premise
+# GL26 §10 and §12 with Lemma 9.2 proved
 
-The results of GL26 that rest on **Lemma 9.2** (`BaseChangeAdjoints.Lemma92Statement`, open),
-with every other premise and every tagged input proved:
+The results of GL26 that rest on **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`,
+proved as `lemma_9_2_unconditional`, `SpacesVerified/BaseChangeAdjoints/Lemma92.lean`), with every
+premise and every tagged input proved:
 
 * **Proposition 10.11 (2)** (`prop:descent`, `prop:descent2_closed`),
-  `proposition_10_11_two_of_lemma_9_2_unconditional`;
-* **Theorem 10.13** (`thm:descent_ascent`), `theorem_10_13_of_lemma_9_2_unconditional`, and
-  **Theorem 1.6** (`introthm:descent_ascent`), `theorem_1_6_of_lemma_9_2_unconditional`;
+  `proposition_10_11_two_unconditional`;
+* **Theorem 10.13** (`thm:descent_ascent`), `theorem_10_13_unconditional`, and
+  **Theorem 1.6** (`introthm:descent_ascent`), `theorem_1_6_unconditional`;
 * **Lemma 12.2** (`lem:independence_for_rep_with_ff_or_eq`), **Theorem 12.3**
-  (`thm:openness_for_equivalence_fullfaithful_dbcoh`), **Theorem 12.9** (`thm:fm_locus_weak_approx`)
-  and **Theorem 1.2** (`thm:fm_locus`).
+  (`thm:openness_for_equivalence_fullfaithful_dbcoh`), **Corollary 12.4** (`cor:deform`),
+  **Theorem 12.9** (`thm:fm_locus_weak_approx`) and **Theorem 1.2** (`thm:fm_locus`);
+* **Corollary 12.5** (`cor:FM_partners_detects_surjectivity`), `corollary_12_5_unconditional`,
+  and its "in particular" clause, `areFourierMukaiPartners_baseChange_unconditional`.
 
-The premises discharged here include Corollary 9.4
-(`BaseChangeAdjoints.corollary_9_4_unconditional`), closed points of finite type
-(`closedPointFiniteType`), Lemma 2.9 (`PointsSupport.lemma_2_9_unconditional`),
-Lemmas 3.2, 6.7 (`Section6.lemma32Statement`, `Section6.lemma67Statement`), Lemma 6.1
-(`lemma61Statement`), Corollary 1.4 and Propositions 3.12, 6.2.  The statements are those of
-`Spaces/DescentAscent/` and `Spaces/Openness/`.  Non-vacuity: the identities of the base space with
-`K = 0` (`setup_hypotheses_satisfiable_unconditional`).
+The premises discharged here include Lemma 9.2, Corollary 9.4
+(`BaseChangeAdjoints.corollary_9_4_unconditional`), Proposition 10.12
+(`DescentAscent.proposition_10_12_unconditional`), closed points of finite type
+(`closedPointFiniteType`), Lemma 2.9 (`PointsSupport.lemma_2_9_unconditional`), Lemmas 3.2, 6.7
+(`Section6.lemma32Statement`, `Section6.lemma67Statement`), Lemma 6.1 (`lemma61Statement`),
+Corollary 1.4 and Propositions 3.12, 6.2.  The statements are those of `Spaces/DescentAscent/` and
+`Spaces/Openness/`, with the deviations recorded there.  Non-vacuity: the identities of the base
+space with `K = 0` (`setup_hypotheses_satisfiable_unconditional`).
 -/
 
 noncomputable section
@@ -45,10 +53,9 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-/-- **Lemma 12.2** (`lem:independence_for_rep_with_ff_or_eq`), given **Lemma 9.2**:
-`Openness.lemma_12_2_of_lemma_9_2` with every other premise and input proved. -/
-theorem lemma_12_2_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Lemma 12.2** (`lem:independence_for_rep_with_ff_or_eq`), unconditional:
+`Openness.lemma_12_2_of_lemma_9_2` with every premise (Lemma 9.2 among them) and input proved. -/
+theorem lemma_12_2_unconditional :
     lemma_12_2Statement B S hS :=
   Openness.lemma_12_2_of_lemma_9_2 (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -64,7 +71,8 @@ theorem lemma_12_2_of_lemma_9_2_unconditional
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h44 := fun hZ => lemma_4_4_unconditional hZ)
-    (h92 := h92) (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h92 := lemma_9_2_unconditional B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -75,10 +83,9 @@ theorem lemma_12_2_of_lemma_9_2_unconditional
     (hqs := affineQuasiSeparatedYoneda B S hS)
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
 
-/-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), given **Lemma 9.2**:
-`Openness.theorem_12_9_of_lemma_9_2` with every other premise and input proved. -/
-theorem theorem_12_9_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), unconditional:
+`Openness.theorem_12_9_of_lemma_9_2` with every premise (Lemma 9.2 among them) and input proved. -/
+theorem theorem_12_9_unconditional :
     theorem_12_9Statement B S hS :=
   Openness.theorem_12_9_of_lemma_9_2 (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -94,7 +101,8 @@ theorem theorem_12_9_of_lemma_9_2_unconditional
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h44 := fun hZ => lemma_4_4_unconditional hZ)
-    (h92 := h92) (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h92 := lemma_9_2_unconditional B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -106,14 +114,13 @@ theorem theorem_12_9_of_lemma_9_2_unconditional
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (h312c := Section6.proposition312SomeClosed B S hS) (h67 := Section6.lemma67Statement B S hS)
-    (hcomp := fun hZ => quasiAffineComp B (⊤_ Scheme.{u}) hZ) (h0GFD := tag0GFD B S hS)
+    (h0GFD := tag0GFD B S hS)
     (h14 := Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
     (h61 := lemma61Statement B S hS) (hpush := properPushforwardMinusCoh B S hS)
 
-/-- **Theorem 1.2** (`thm:fm_locus`), given **Lemma 9.2**: `Openness.theorem_1_2_of_lemma_9_2` with
-every other premise and input proved. -/
-theorem theorem_1_2_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Theorem 1.2** (`thm:fm_locus`), unconditional: `Openness.theorem_1_2_of_lemma_9_2` with
+every premise (Lemma 9.2 among them) and input proved. -/
+theorem theorem_1_2_unconditional :
     theorem_1_2Statement B S hS :=
   Openness.theorem_1_2_of_lemma_9_2 (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -129,7 +136,8 @@ theorem theorem_1_2_of_lemma_9_2_unconditional
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h44 := fun hZ => lemma_4_4_unconditional hZ)
-    (h92 := h92) (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h92 := lemma_9_2_unconditional B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -141,14 +149,13 @@ theorem theorem_1_2_of_lemma_9_2_unconditional
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (h312c := Section6.proposition312SomeClosed B S hS) (h67 := Section6.lemma67Statement B S hS)
-    (hcomp := fun hZ => quasiAffineComp B (⊤_ Scheme.{u}) hZ) (h0GFD := tag0GFD B S hS)
+    (h0GFD := tag0GFD B S hS)
     (h14 := Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
     (h61 := lemma61Statement B S hS) (hpush := properPushforwardMinusCoh B S hS)
 
-/-- **Theorem 12.3** (`thm:openness_for_equivalence_fullfaithful_dbcoh`), given **Lemma 9.2**:
-`Openness.theorem_12_3_of` with every other premise and input proved. -/
-theorem theorem_12_3_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Theorem 12.3** (`thm:openness_for_equivalence_fullfaithful_dbcoh`), unconditional:
+`Openness.theorem_12_3_of` with every premise (Lemma 9.2 among them) and input proved. -/
+theorem theorem_12_3_unconditional :
     theorem_12_3Statement (B := B) (S := S) (hS := hS) :=
   Openness.theorem_12_3_of (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -162,7 +169,7 @@ theorem theorem_12_3_of_lemma_9_2_unconditional
     (h08IR := tag08IR B S hS) (hTF := torIndependentOfFlat B S hS)
     (hTS := torIndependentSymm B S hS) (h08IKp := properness08IK B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := fun hZ => lemma_4_4_unconditional hZ) (h92 := h92)
+    (h44 := fun hZ => lemma_4_4_unconditional hZ) (h92 := lemma_9_2_unconditional B S hS)
     (h312 := Section6.proposition312_3_1 B S hS) (h32 := Section6.lemma32Statement B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
     (hps := properFiniteTypeSupport B S hS) (hft := coherentFiniteType B S hS)
@@ -176,11 +183,10 @@ theorem theorem_12_3_of_lemma_9_2_unconditional
     (h08IK := tag08IK B S hS) (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
 
-/-- **Proposition 10.11 (2)** (`prop:descent`, case `prop:descent2_closed`), given **Lemma 9.2**:
-`DescentAscent.proposition_10_11_two_of` with every other premise (Corollary 9.4, closed points
-of finite type, Lemma 2.9, Propositions 3.12, 6.2, Lemma 4.4) and input proved. -/
-theorem proposition_10_11_two_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Proposition 10.11 (2)** (`prop:descent`, case `prop:descent2_closed`), unconditional:
+`DescentAscent.proposition_10_11_two_of` with every premise (Lemma 9.2, Corollary 9.4, closed
+points of finite type, Lemma 2.9, Propositions 3.12, 6.2, Lemma 4.4) and input proved. -/
+theorem proposition_10_11_two_unconditional :
     Proposition1011TwoStatement B S hS :=
   DescentAscent.proposition_10_11_two_of (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -196,7 +202,8 @@ theorem proposition_10_11_two_of_lemma_9_2_unconditional
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h44 := fun hZ => lemma_4_4_unconditional hZ)
-    (h92 := h92) (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h92 := lemma_9_2_unconditional B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -208,11 +215,10 @@ theorem proposition_10_11_two_of_lemma_9_2_unconditional
     (hfin := closedPointFiniteType B S hS)
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
 
-/-- **Theorem 10.13** (`thm:descent_ascent`), given **Lemma 9.2**: `DescentAscent.theorem_10_13_of`
-with every other premise (Corollary 9.4, Lemma 12.2 from Lemma 9.2, closed points of finite
-type) and input proved. -/
-theorem theorem_10_13_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Theorem 10.13** (`thm:descent_ascent`), unconditional: `DescentAscent.theorem_10_13_of`
+with every premise (Lemma 9.2, Corollary 9.4, Lemma 12.2, closed points of finite type) and
+input proved. -/
+theorem theorem_10_13_unconditional :
     theorem_10_13Statement B S hS :=
   DescentAscent.theorem_10_13_of (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -228,7 +234,8 @@ theorem theorem_10_13_of_lemma_9_2_unconditional
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h44 := fun hZ => lemma_4_4_unconditional hZ)
-    (h92 := h92) (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h92 := lemma_9_2_unconditional B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -239,13 +246,12 @@ theorem theorem_10_13_of_lemma_9_2_unconditional
     (hfl := isFlatId B S hS) (hqs := affineQuasiSeparatedYoneda B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (hfin := closedPointFiniteType B S hS)
-    (h122 := lemma_12_2_of_lemma_9_2_unconditional B S hS h92)
+    (h122 := lemma_12_2_unconditional B S hS)
      (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
 
-/-- **Theorem 1.6** (`introthm:descent_ascent`), given **Lemma 9.2**: `DescentAscent.theorem_1_6_of`
-with every other premise and input proved. -/
-theorem theorem_1_6_of_lemma_9_2_unconditional
-    (h92 : BaseChangeAdjoints.Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)) :
+/-- **Theorem 1.6** (`introthm:descent_ascent`), unconditional: `DescentAscent.theorem_1_6_of`
+with every premise (Lemma 9.2 among them) and input proved. -/
+theorem theorem_1_6_unconditional :
     theorem_1_6Statement B S hS :=
   DescentAscent.theorem_1_6_of (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
@@ -261,7 +267,8 @@ theorem theorem_1_6_of_lemma_9_2_unconditional
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h44 := fun hZ => lemma_4_4_unconditional hZ)
-    (h92 := h92) (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h92 := lemma_9_2_unconditional B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -272,7 +279,95 @@ theorem theorem_1_6_of_lemma_9_2_unconditional
     (hfl := isFlatId B S hS) (hqs := affineQuasiSeparatedYoneda B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (hfin := closedPointFiniteType B S hS)
-    (h122 := lemma_12_2_of_lemma_9_2_unconditional B S hS h92)
+    (h122 := lemma_12_2_unconditional B S hS)
      (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
+
+/-- **Corollary 12.4** (`cor:deform`), unconditional: `Openness.corollary_12_4_of` with Lemma 12.2
+proved (`lemma_12_2_unconditional`).  In Setup 2.20, for `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent
+and relatively perfect over each `Y_i`, `|t|⁻¹(fm(K)) = fm(L(t')^*K)` and
+`|t|⁻¹(FM(K)) = FM(L(t')^*K)`. -/
+theorem corollary_12_4_unconditional : corollary_12_4Statement B S hS :=
+  Openness.corollary_12_4_of (tag08F4 B S hS) (lemma_12_2_unconditional B S hS)
+
+/-- **Corollary 12.5** (`cor:FM_partners_detects_surjectivity`), unconditional: in Setup 2.20
+(`t : T ⟶ S'` a morphism of Noetherian algebraic spaces, `f_i : Y_i ⟶ S'` proper flat), let
+`K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`.
+
+1. If `Φ_K` is fully faithful (resp. an equivalence) on `D^b_coh`, then so is `Φ_{L(t')^*K}`.
+2. If `t` is surjective and `Φ_{L(t')^*K}` is fully faithful (resp. an equivalence) on `D^b_coh`,
+   then so is `Φ_K`.
+
+`Openness.corollary_12_5` with Proposition 10.12, Theorem 10.13, Corollaries 12.4 and 9.4 and every
+input proved. -/
+theorem corollary_12_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
+    (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hKq : Spaces.Dqc _ K) (hKpc : IsPseudoCoherent _ K)
+    (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) (equiv : Bool) :
+    (FFOrEquivOn equiv (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) →
+        FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K)) ∧
+      (IsSurjective B S hS t.hom →
+        FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) →
+        FFOrEquivOn equiv (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K)) :=
+  Openness.corollary_12_5 (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
+    (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
+    (h0AED := tag0AED B S hS) (h0E55 := tag0E55 B S hS) (h0CR4 := tag0CR4 B S hS)
+    (h312 := Section6.proposition312_3_1 B S hS) (h4 := tag08F4 B S hS) (h5 := tag08F5 B S hS)
+    (h08H4 := pseudoCoherentPullback B S hS) (h08IK := tag08IK B S hS)
+    (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS) (h08HP := tag08HP B S hS)
+    (h073B := tag073B B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
+    (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
+    (hpt := perfectTensorPseudoCoherent B S hS) (hN := properNoetherian B S hS)
+    (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
+    (hft := coherentFiniteType B S hS) (hFA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
+    (hIN := tag08IN B S hS) (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
+    (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
+    (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS) (h08IR := tag08IR B S hS)
+    (hTF := torIndependentOfFlat B S hS) (hTS := torIndependentSymm B S hS)
+    (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
+    (h44 := fun hZ => lemma_4_4_unconditional hZ) (hqs := affineQuasiSeparatedYoneda B S hS)
+    (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
+    (hempty := supportEmpty B S hS) (hZ := hZ)
+    f₁ f₂ t (DescentAscent.proposition_10_12_unconditional B S hS)
+    (theorem_10_13_unconditional B S hS) (corollary_12_4_unconditional B S hS) hS' hT hf₁ hfl₁
+    hf₂ hfl₂ hKq hKpc h1 h2 equiv
+    (fun _ => BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
+
+/-- **Corollary 12.5 (1), "in particular"** (`cor:FM_partners_detects_surjectivity`),
+unconditional: in Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic spaces,
+`f_i : Y_i ⟶ S'` proper flat), if `Y₁` and `Y₂` are Fourier–Mukai `S'`-partners, then
+`Y₁ ×_{S'} T` and `Y₂ ×_{S'} T` are Fourier–Mukai `T`-partners
+(`Openness.areFourierMukaiPartners_baseChange` with every premise and input proved). -/
+theorem areFourierMukaiPartners_baseChange_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
+    (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
+    (h : AreFourierMukaiPartners f₁ f₂) :
+    AreFourierMukaiPartners (pullback.snd f₁ t) (pullback.snd f₂ t) :=
+  Openness.areFourierMukaiPartners_baseChange (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
+    (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
+    (h0AED := tag0AED B S hS) (h0E55 := tag0E55 B S hS) (h0CR4 := tag0CR4 B S hS)
+    (h312 := Section6.proposition312_3_1 B S hS) (h4 := tag08F4 B S hS) (h5 := tag08F5 B S hS)
+    (h08H4 := pseudoCoherentPullback B S hS) (h08IK := tag08IK B S hS)
+    (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS) (h08HP := tag08HP B S hS)
+    (h073B := tag073B B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
+    (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
+    (hpt := perfectTensorPseudoCoherent B S hS) (hN := properNoetherian B S hS)
+    (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
+    (hft := coherentFiniteType B S hS) (hFA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
+    (hIN := tag08IN B S hS) (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
+    (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
+    (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS) (h08IR := tag08IR B S hS)
+    (hTF := torIndependentOfFlat B S hS) (hTS := torIndependentSymm B S hS)
+    (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
+    (h44 := fun hZ => lemma_4_4_unconditional hZ) (hqs := affineQuasiSeparatedYoneda B S hS)
+    (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
+    (hempty := supportEmpty B S hS) (hZ := hZ)
+    f₁ f₂ t (Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
+    (lemma61Statement B S hS) (properPushforwardMinusCoh B S hS)
+    (DescentAscent.proposition_10_12_unconditional B S hS) (theorem_10_13_unconditional B S hS)
+    (corollary_12_4_unconditional B S hS) (BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
+    hS' hT hf₁ hfl₁ hf₂ hfl₂ h
 
 end RelativeFM.SpacesVerified

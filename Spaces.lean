@@ -59,9 +59,11 @@ import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity
 import Spaces.Duality.ProperShriek
+import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.DiagonalIdeal
+import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGorenstein
@@ -94,6 +96,7 @@ import Spaces.InternalHom.TensorHomNatural
 import Spaces.Kernels.Basic
 import Spaces.Kernels.Convolution
 import Spaces.Kernels.Diagonal
+import Spaces.Kernels.Induced
 import Spaces.Kernels.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12

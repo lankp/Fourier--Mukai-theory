@@ -27,7 +27,7 @@ naturality (`RingedSite.derivedDualTensorSheafHomIso_naturality`), and the symme
 Everything used is in the `Spaces` import list (`scripts/axiommath/spaces-imports.txt`); there is
 no tagged input.
 
-## Differences from GL26
+## Rendering
 
 * "Functorial" is rendered as naturality in `L` here (an isomorphism of functors of `L`, for
   fixed perfect `K` and fixed `M`); naturality in `M` and in `K` (over perfect objects) is proved

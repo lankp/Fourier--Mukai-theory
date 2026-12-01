@@ -43,7 +43,7 @@ support are stated (`D_eq_derivedModules` below checks this by `rfl`).
   `Perf X`: `Perf(X)` (Stacks 08G5); `IsPseudoCoherent X` (Stacks 08FT).
 * `supp X E`: the support `⋃ⱼ Supp Hʲ(E) ⊆ |X|`; `DqcSupported X T`: `D_{qc,T}(X)`.
 
-## Differences from GL26
+## Rendering
 
 * GL26 takes `Perf(X)`, `D^b_coh(X)`, … as subcategories of `D_qc(X)`.  `Perf X` is
   AxiomMath's perfectness on all of `D(𝒪_X)`; perfect objects lie in `D_qc` (AxiomMath's

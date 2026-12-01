@@ -269,10 +269,10 @@ closed with `|X| ∖ T` quasi-compact.  Then:
    envelope is the subcategory of compact objects;
 3. its compact objects are exactly the perfect complexes (supported on `T`).
 
-From Stacks 08F3, 0AEC, 0AED and 0GFD (AxiomMath).  **Difference from the paper**: the clause
-"the standard `t`-structure of `D_{qc,T}(X)` lies in the preferred equivalence class"
-(Neeman 2024, Theorem 3.2(iii)) is not included; see the module docstring for why it cannot
-be stated with the repository's `InPreferredClass` in this model, and what it needs. -/
+From Stacks 08F3, 0AEC, 0AED and 0GFD (AxiomMath).  The clause "the standard `t`-structure of
+`D_{qc,T}(X)` lies in the preferred equivalence class" (Neeman 2024, Theorem 3.2(iii)) is
+`lemma_A_9_preferred` (`Spaces/Supported/Preferred.lean`); see the module docstring for why it
+cannot be stated with the repository's `InPreferredClass` in this model. -/
 theorem lemma_A_9 (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
     (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
