@@ -528,6 +528,13 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
 #check @RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
 #check @RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity
+#check @RelativeFM.SpacesVerified.PerfectLocus.exists_isCompact_isOpen_subset_perfectLocus
+#check @RelativeFM.SpacesVerified.PerfectLocus.exists_isQuasiCompactSpace_lift_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isCompactObject
+#check @RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #check @RelativeFM.SpacesVerified.fieldDual
 #check @RelativeFM.SpacesVerified.lemma61Statement
 #check @RelativeFM.SpacesVerified.remark_2_6_unconditional
@@ -539,13 +546,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.proposition_10_11_two_of_lemma_9_2_unconditional
 #check @RelativeFM.SpacesVerified.theorem_10_13_of_lemma_9_2_unconditional
 #check @RelativeFM.SpacesVerified.theorem_1_6_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.PerfectLocus.exists_isCompact_isOpen_subset_perfectLocus
-#check @RelativeFM.SpacesVerified.PerfectLocus.exists_isQuasiCompactSpace_lift_isPerfect
-#check @RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isCompactObject
-#check @RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
-#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
-#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
-#check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
@@ -1063,6 +1063,13 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_isCompact_isOpen_subset_perfectLocus
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_isQuasiCompactSpace_lift_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isCompactObject
+#print axioms RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.fieldDual
 #print axioms RelativeFM.SpacesVerified.lemma61Statement
 #print axioms RelativeFM.SpacesVerified.remark_2_6_unconditional
@@ -1074,13 +1081,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.proposition_10_11_two_of_lemma_9_2_unconditional
 #print axioms RelativeFM.SpacesVerified.theorem_10_13_of_lemma_9_2_unconditional
 #print axioms RelativeFM.SpacesVerified.theorem_1_6_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_isCompact_isOpen_subset_perfectLocus
-#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_isQuasiCompactSpace_lift_isPerfect
-#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isCompactObject
-#print axioms RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
-#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
-#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
-#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional
