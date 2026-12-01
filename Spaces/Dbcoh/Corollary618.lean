@@ -220,7 +220,7 @@ theorem corollary_6_18_fst (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
     (isRelPerfOverFst_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
       h44 htor hsymm hN f₁ f₂ (s ≫ t) hS'
       (isNoetherianSpace_yonedaSpace_of_isEtale hqs hZ hT U hU s hsét) hf₁ hf₂ hfl₂
-      (Points.lemma_2_19 hZ hcomp hS'.2.1 U hqa (s ≫ t)) hK)
+      (Points.lemma_2_19 hZ hS'.2.1 U hqa (s ≫ t)) hK)
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
   hcomp hqs in
@@ -241,7 +241,7 @@ theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
     (isRelPerfOverSnd_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
       h44 htor hsymm hN f₁ f₂ (s ≫ t) hS'
       (isNoetherianSpace_yonedaSpace_of_isEtale hqs hZ hT U hU s hsét) hf₁ hfl₁ hf₂
-      (Points.lemma_2_19 hZ hcomp hS'.2.1 U hqa (s ≫ t)) hK)
+      (Points.lemma_2_19 hZ hS'.2.1 U hqa (s ≫ t)) hK)
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
   hcomp hqs in

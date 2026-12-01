@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Conservative.QuasiAffine
+import Spaces.Conservative.QuasiAffineComposition
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.ChangeOfBaseScheme
 import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartSmallerBase
@@ -56,8 +57,8 @@ over `Spec ℤ` (Stacks 03I5; `viewOverIntegers` is `Λ` on objects):
 
 ## Assumptions
 
-`Conservative.QuasiAffineCompInput` (Stacks 03WN) over the base `Spec ℤ`, through Lemma 2.18.
-Nothing else.
+None: Stacks 03WN (`Conservative.QuasiAffineCompInput`), used through Lemma 2.18, is discharged in
+`Spaces` (`Conservative.quasiAffineComp`, AxiomMath's `IsQuasiAffineHom.comp`).
 -/
 
 noncomputable section
@@ -166,14 +167,13 @@ theorem isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine (U : BigFppfOver B S h
 /-- **Lemma 2.19** (`lem:quasi_affine_diagonal`): let `X` be a quasi-separated algebraic space.
 Then every morphism `f : U ⟶ X` from a quasi-affine scheme `U` is quasi-affine.  Proof: Lemma 2.18
 over `Spec ℤ`, the diagonal of `X` being quasi-affine (module docstring). -/
-theorem lemma_2_19 (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
-    {X : AlgebraicSpaces B S hS} (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+theorem lemma_2_19 {X : AlgebraicSpaces B S hS} (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (U : BigFppfOver B S hS) (hU : Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yonedaSpace B S hS U ⟶ X) : Statements.IsQuasiAffineHom f := by
   set k := toIntegers (hS := hS) hZ
   -- Step 4: `Λf` is quasi-affine, by Lemma 2.18 over `Spec ℤ`.
   have h4 : Statements.IsQuasiAffineHom (overIntegersMap hZ f) :=
-    Conservative.lemma_2_18 hcomp (overIntegersMap hZ f)
+    Conservative.lemma_2_18 Conservative.quasiAffineComp (overIntegersMap hZ f)
       (toIntegersSpace hZ (overIntegers hZ (yonedaSpace B S hS U)))
       (toIntegersSpace hZ (overIntegers hZ X))
       (ObjectProperty.hom_ext _ (isTerminal_integersSpace_hom hZ _ _))

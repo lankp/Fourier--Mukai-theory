@@ -37,14 +37,17 @@ associativity of 07A4 is the tagged input.
   `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity`.
 * For `D_qc`: `Spaces.Tag08F4Input`, `Spaces.Tag08F5Input`.
 
-## What is not rendered
+## What is not rendered here
 
-That `Lg^*` is *symmetric* monoidal (AxiomMath:
-`AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding`, stated with
-`DerivedTensorProduct.braiding`, whose module is outside the closure), that `d_{f,g}` is a
-monoidal natural isomorphism (AxiomMath: `smallEtaleDerivedPullbackTensorIso_comp`, for its
-composition isomorphism `smallEtaleDerivedModulePullbackCompIso`), and the lax monoidal structure
-of `Rf_*` with the projection formula.  See the report of `wave14/gl26-mates-spaces`.
+That `Lg^*` is *symmetric* monoidal is `Spaces/Mates/BraidedPull.lean`.  That `d_{f,g}` is a
+monoidal natural isomorphism (from `Mates.PullTensorCompInput`, AxiomMath's
+`smallEtaleDerivedPullbackTensorIso_comp`) is `BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`,
+with `isMonoidal_pullComp_hom` (on `D(𝒪)`) and `isMonoidal_pullComp_qc` (on `D_qc`) in
+`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`; the lax monoidal structure of `Rf_*` is
+Mathlib's `Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup product
+(`BaseChangeAdjoints.pushPairing_eq_μ`), and the base change maps are monoidal for it
+(`BaseChangeAdjoints.isMonoidal_theta_qc`, doctrinal adjunction `isMonoidal_mateEquiv`).  The
+projection formula is `Spaces/QuasiPerfectRest/`.
 
 ## Non-vacuity
 
