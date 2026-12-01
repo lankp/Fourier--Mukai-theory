@@ -52,9 +52,9 @@ in `Trans.lemma_B5_equivalence` by transnatural isomorphisms `𝟭 ≅ F ⋙ G`,
 inverse of a transnatural isomorphism is transnatural (`Trans.IsTransnatural.inv`), so
 these are 2-isomorphisms of `Trans`.
 
-The paper asks `T` to be an autoequivalence.  B.4 and B.5(2) hold for an arbitrary
-endofunctor and are stated so; B.5(1) uses `[T.IsEquivalence] [T'.IsEquivalence]` (only to
-show that the mate of `ξ` is invertible).
+B.4 and B.5(2) are stated for arbitrary endofunctors `T`, `T'`; B.5(1) uses
+`[T.IsEquivalence] [T'.IsEquivalence]`, as the paper (only to show that the mate of `ξ` is
+invertible).
 
 **Triangulated categories (B.7, B.10).**  Part II uses Mathlib's pretriangulated categories,
 whose translation is `shiftFunctor C (1 : ℤ)` inside a shift by `ℤ`, and Mathlib's triangulated
@@ -76,8 +76,7 @@ structure on `G`, not only `ζ = G.commShiftIso 1`.  We therefore prove:
 * existence: Mathlib's `Adjunction.rightAdjointCommShift` makes `G` triangulated with unit
   and counit trinatural (`lemma_B10_exists`);
 * uniqueness of the whole structure: any `CommShift ℤ` structure on `G` for which the unit is
-  trinatural equals Mathlib's (`lemma_B10_unique`) — the paper also asks the counit to be
-  trinatural and `G` triangulated; neither is needed;
+  trinatural equals Mathlib's (`lemma_B10_unique`);
 * its degree-`n` iso is the inverse of the mate of `F.commShiftIso n` (`lemma_B10_commShiftIso`);
   for `n = 1` this says the paper's `ζ` is the one of Lemma B.5.
 
@@ -280,11 +279,11 @@ an adjunction in `Cat`.  The following are equivalent:
 (4) the Hom-set square commutes; (5) `(F, ξ) ⊣ (G, ζ)` in `Trans` with the same unit and
 counit, here in the unit/counit form `IsTransAdjunction` (equivalent to an adjunction in
 the bicategory `Trans` by `Trans.isTransAdjunction_iff`; the TFAE with that form of (5) is
-`Trans.lemma_B4`).  `T` and `T'` are arbitrary endofunctors, and the categories are in
-arbitrary universes.
+`Trans.lemma_B4`).  `T` and `T'` are arbitrary endofunctors (see `Trans.lemma_B4`), and the
+categories are in arbitrary universes.
 
-The paper derives (1)–(4) from Lemma 7.4 (`lem:morph_adj`); here they are proved directly
-from Mathlib's `unit_mateEquiv` and `mateEquiv_counit`. -/
+Deviation (proof): (1) ⇔ (2) ⇔ (3) ⇔ (4) are proved directly from Mathlib's `unit_mateEquiv` and
+`mateEquiv_counit`; the paper derives them from Lemma 7.4 (`lem:morph_adj`). -/
 theorem lemma_B4_unitCounit :
     List.TFAE [AreMates adj ξ ζ, CounitTransnatural adj ξ ζ, UnitTransnatural adj ξ ζ,
       HomSquare adj ξ ζ, IsTransAdjunction adj ξ ζ] := by
@@ -402,8 +401,10 @@ theorem lemma_B5_iff [T.IsEquivalence] [T'.IsEquivalence] :
 
 /-- **Lemma B.5(2)** (`lem:adj_and_equiv_in_trans`).  `F` is an equivalence in `Cat` if and
 only if `(F, ξ)` is an equivalence in `Trans`: there are `(G, ζ)` and transnatural
-isomorphisms `𝟭 ≅ (G, ζ)(F, ξ)` and `(F, ξ)(G, ζ) ≅ 𝟭`.  No hypothesis on `T`, `T'` is
-needed (the mate of `ξ` is invertible because the unit and counit are). -/
+isomorphisms `𝟭 ≅ (G, ζ)(F, ξ)` and `(F, ξ)(G, ζ) ≅ 𝟭`.
+
+Deviation (stronger): The translations `T`, `T'` are arbitrary endofunctors; the paper asks them to
+be autoequivalences (the mate of `ξ` is invertible because the unit and counit are). -/
 theorem lemma_B5_equivalence :
     F.IsEquivalence ↔
       ∃ (G : C' ⥤ C) (ζ : T' ⋙ G ≅ G ⋙ T) (u : 𝟭 C ≅ F ⋙ G) (v : G ⋙ F ≅ 𝟭 C'),
@@ -503,7 +504,10 @@ variable {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
 /-- **Lemma B.7** (`lem:transnat_is_trinat`).  A family `η A : F A ⟶ G A` is a trinatural
 transformation `(F, ξ) ⇒ (G, ζ)` if and only if it is a transnatural transformation, i.e.
 natural and compatible with `ξ = F.commShiftIso 1` and `ζ = G.commShiftIso 1`
-(`ζ ∘ η_T = T η ∘ ξ`).  The paper assumes `F`, `G` triangulated; this is not needed. -/
+(`ζ ∘ η_T = T η ∘ ξ`).
+
+Deviation (stronger): `F`, `G` are functors with `CommShift ℤ` structures, not assumed
+triangulated; the paper assumes them triangulated. -/
 theorem lemma_B7 (η : ∀ A : C, F.obj A ⟶ G.obj A) :
     IsTrinatural F G η ↔
       (∀ ⦃A B : C⦄ (f : A ⟶ B), F.map f ≫ η B = η A ≫ G.map f) ∧
@@ -598,9 +602,11 @@ omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additi
   [Pretriangulated D] [F.IsTriangulated] in
 /-- **Lemma B.10(1)** (`lem:triadjoint_iff_adjoint`), uniqueness.  Any `CommShift ℤ`
 structure on the right adjoint `G` for which the unit is trinatural is Mathlib's
-`adj.rightAdjointCommShift ℤ`.  (The paper's uniqueness is among `ζ` for which `(G, ζ)` is
-triangulated and both `η` and `ε` are trinatural; neither of the extra conditions is
-needed.) -/
+`adj.rightAdjointCommShift ℤ`.
+
+Deviation (stronger): Uniqueness holds among all `CommShift ℤ` structures on `G` for which the
+unit `η` is trinatural; the paper's uniqueness is among those `ζ` for which `(G, ζ)` is
+triangulated and both `η` and `ε` are trinatural. -/
 theorem lemma_B10_unique [inst : G.CommShift ℤ]
     (hη : IsTrinatural (𝟭 C) (F ⋙ G) adj.unit.app) :
     inst = adj.rightAdjointCommShift ℤ := by

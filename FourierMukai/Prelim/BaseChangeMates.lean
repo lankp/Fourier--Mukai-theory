@@ -41,7 +41,7 @@ square (`constPullPushData_isIso_theta`); `Adjunction.id` supplies the right adj
 Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
 `Prelim/MatesCalculus.lean`.
 
-## Deviations from the paper
+## Rendering
 
 * Abstract setting: the derived categories, the functors and Lemma 2.13 are replaced by the data
   and the axiom `conj_comp` of `PullPushData`; the results are the categorical content of §7.2.
@@ -53,8 +53,8 @@ Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
   identifications" in 7.17 is made explicit by whiskering with `pullComp`/`pushComp`.
 * Lemma 7.8 (mates form an isomorphism of double categories) is not formalized; 7.17 uses its
   consequences in Mathlib (`mateEquiv_vcomp`, `conjugateEquiv_comp`, `conjugateEquiv_whiskerLeft`,
-  `conjugateEquiv_whiskerRight`, `conjugateEquiv_associator_hom`).  7.17(1) is proved from
-  description 7.13(2) (the paper uses 7.13(1); they agree by `lemma_7_13`).
+  `conjugateEquiv_whiskerRight`, `conjugateEquiv_associator_hom`); the comparison with the
+  paper's proof of 7.17 is recorded at `Spaces.BaseChange.lemma_7_17_theta`.
 
 ## Relation to `Scheme/Duality.lean`
 

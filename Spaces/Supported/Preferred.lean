@@ -42,7 +42,7 @@ Definitions 2.9–2.10 and Theorem 3.2(iii)).
    `NeemanAbstract.tStructureEquivalent_of_detectsBelowUniformly` gives
    `D^{≤ -N} ⊆ tG^{≤ 0} ⊆ D^{≤ N}` with `N = max(1 - A, b, 1)`.
 
-## Differences from the paper
+## Rendering
 
 * "Preferred equivalence class" is rendered as equivalence with *every* `t`-structure `tG`
   whose coaisle is `{Y | Hom(G[n], Y) = 0, n ≥ 0}`, for *every* compact generator `G`.  For the
@@ -186,9 +186,8 @@ for a quasi-compact quasi-separated algebraic space `X`, the standard `t`-struct
 `D_qc(X)` (as `D_{qc,|X|}(X)`) is equivalent (Neeman 2024, Definition 2.9) to every
 `t`-structure `tG` with `tG^{≥ 1} = {Y | Hom(G[n], Y) = 0, n ≥ 0}`, for every compact generator
 `G` (a compact generator exists: `lemma_A_9_generator`).  From AxiomMath's Stacks 08F3, 0AED,
-0GFD, 0GFI and the boundedness of perfect objects; Neeman's theorem is not assumed.
-**Difference from the paper**: `Z = |X|` only (general `Z`: `lemma_A_9_preferred`), and the
-existence of the compactly generated `tG` is not part of the statement (module docstring). -/
+0GFD, 0GFI and the boundedness of perfect objects; Neeman's theorem is not assumed.  The case
+`Z = |X|` of `lemma_A_9_preferred`, whose docstring records the comparison with the paper. -/
 theorem lemma_A_9_preferred_univ (h08F3 : Tag08F3Input B S hS)
     (hsum : SupportedDirectSumsInput B S hS) (h0AED : Tag0AEDInput B S hS)
     (h0GFD : Tag0GFDInput B S hS) (h0GFI : Tag0GFIInput B S hS)
@@ -267,9 +266,14 @@ complement, the standard `t`-structure of `D_{qc,T}(X)` is equivalent (Neeman 20
 Definition 2.9) to every `t`-structure `tG` with `tG^{≥ 1} = {Y | Hom(G[n], Y) = 0, n ≥ 0}`,
 for every compact generator `G` of `D_{qc,T}(X)` (a compact generator exists:
 `lemma_A_9_generator`).  From tagged AxiomMath inputs only (the supported Stacks 0GFI is proved
-in `Spaces/Supported/Detecting.lean`); Neeman's theorem is not assumed.  **Difference from the
-paper**: the existence of the compactly generated `tG` is not part of the statement (module
-docstring). -/
+in `Spaces/Supported/Detecting.lean`); Neeman's theorem is not assumed.
+
+Deviation (statement): "The standard `t`-structure of `D_{qc,T}(X)` lies in the preferred
+equivalence class" is stated as: it is equivalent to every `t`-structure `tG` with
+`tG^{≥ 1} = {Y | Hom(G[n], Y) = 0, n ≥ 0}`, for every compact generator `G` (Neeman 2024,
+Definition 2.10 and Remark 2.11); the existence of the compactly generated `tG`
+(Alonso–Jeremías–Souto) is not part of the statement, the repository's construction summing over
+the Hom universe `u + 1` while `D(𝒪_X)` has direct sums indexed by `Type u` only. -/
 theorem lemma_A_9_preferred (h08F3 : Tag08F3Input B S hS)
     (hsum : SupportedDirectSumsInput B S hS) (h0GFD : Tag0GFDInput B S hS)
     (I : StepInputs B S hS) (hPQ : PerfectQcohInput B S hS)

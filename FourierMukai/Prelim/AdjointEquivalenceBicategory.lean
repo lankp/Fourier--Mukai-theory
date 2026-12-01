@@ -34,7 +34,7 @@ This file formalizes, from
 
 Nothing is assumed.
 
-## Deviations
+## Rendering
 
 * Bicategories are Mathlib's (weak) bicategories; strict 2-categories are a special case.
 * In `𝒯 = Cat`, `RelativeFM.lemmaDef_7_10` (`Prelim/AdjunctionUnits.lean`) states (1), (2) with

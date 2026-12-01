@@ -53,17 +53,12 @@ and Lemmas 6.11 and 10.1 are stated objectwise on `D_qc`.
 * Stacks 08F4, 08F5 (`Tag08F4Input`, `Tag08F5Input`, `Spaces/AxiomMathInputs.lean`): the
   objects at which flat base change and the projection formula are applied lie in `D_qc`.
 
-## Deviations from GL26
+## Rendering
 
 * Objectwise on `D_qc`: Lemmas 6.11 and 10.1 say that `α^K`, `β^K` (natural transformations of
   functors on `D(𝒪)`) are invertible at every object of `D_qc`, i.e. restrict to natural
   isomorphisms on `D_qc`, which is the paper's statement (that `Φ` lands in `D_qc` is
   Stacks 08FA for `f'₁`, and is not needed for invertibility).
-* "Noetherian", "proper", "flat" of Setup 2.20 are replaced by the properties of individual
-  morphisms that the proofs use: `f'₁` flat, quasi-compact, quasi-separated (6.11); `t'`
-  quasi-compact, quasi-separated (10.1).  They follow from Setup 2.20 by stability of flatness and
-  of quasi-compact quasi-separated morphisms under base change; that implication is not formalized
-  here.
 * Mathlib conventions as in `FourierMukai/Scheme/FMCube.lean`.
 
 ## Implementation note
@@ -354,7 +349,11 @@ theorem lemma_6_11 (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
 /-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces, with
 the flatness hypothesis of Setup 2.20 in the form the proof uses: `f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` flat,
 quasi-compact and quasi-separated.  Only AxiomMath is assumed: the tagged inputs 0A1K/08IR
-(`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5. -/
+(`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5.
+
+Deviation (stronger): The hypotheses "Noetherian", "proper", "flat" of Setup 2.20
+(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `f'₁` flat,
+quasi-compact and quasi-separated (they follow from Setup 2.20 by base change). -/
 theorem lemma_6_11_of_isFlat (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hfl : IsFlat B S hS C.f'₁.hom)
     (hqc : IsQuasiCompact B S hS C.f'₁.hom) (hqs : IsQuasiSeparated B S hS C.f'₁.hom)
@@ -379,7 +378,11 @@ theorem lemma_10_1 (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
 /-- **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces, with the
 projection formula discharged by AxiomMath (`Tag08INInput`, Stacks 08IN) for `t'` quasi-compact
 and quasi-separated.  Still conditional on flat base change for the face
-`Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat pulled morphism; an open item). -/
+`Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat pulled morphism; an open item).
+
+Deviation (stronger): The hypotheses "Noetherian", "proper", "flat" of Setup 2.20
+(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `t'` quasi-compact and
+quasi-separated (it follows from Setup 2.20 by base change). -/
 theorem lemma_10_1_of (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E)) (hIN : Tag08INInput B S hS)
     (h4 : Tag08F4Input B S hS) (hqc : IsQuasiCompact B S hS C.t'.hom)

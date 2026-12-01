@@ -27,7 +27,7 @@ kernels** if it is of the form `Φ_w`.
   is a 2-morphism of `Triang` (Definition B.6, `def:trinat_trans`; Mathlib's `NatTrans.CommShift`),
   from the two-variable shift structure `commShift₂` of AxiomMath's derived tensor product.
 
-## Deviations
+## Rendering
 
 * `Φ_w` is defined on all of `D(𝒪_{Y₁})` and for any kernels (GL26: `A ∈ D_qc(Y₁)`, `M, N` in
   `D_qc`, `f_i` proper flat between Noetherian spaces); the hypotheses are not needed to define it.

@@ -32,7 +32,7 @@ This file formalizes, from
 
 Nothing is assumed.
 
-## Deviations
+## Rendering
 
 * Bicategories are Mathlib's (weak) bicategories; the paper's strict 2-categories are a special
   case.  Mathlib composes 1-morphisms diagrammatically: in the square of Setup 7.3

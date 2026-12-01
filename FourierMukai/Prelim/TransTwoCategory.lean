@@ -39,14 +39,8 @@ This file formalizes, from
 
 Nothing is assumed: no Stacks field, no hypothesis beyond the paper's.
 
-## Deviations
+## Rendering
 
-* The paper asks the translation `T` of a category with translation to be an
-  autoequivalence.  Here an object of `Trans` is a category with an arbitrary endofunctor
-  `T`: none of the 2-categorical structure uses invertibility of `T`, and Lemma B.4 holds
-  for arbitrary endofunctors.  The full sub-bicategory on the objects with `T` an
-  equivalence is the paper's `Trans`; Lemma B.2 for it is the restriction of the statement
-  here (all structure is computed in the same way).
 * Objects are bundled at fixed universe levels: `TransCat.{v, u}` has underlying category in
   `Cat.{v, u}`.  Accordingly `Trans.lemma_B4` is stated for categories `C C' : Type u` with
   morphisms in `Type v`; the universe-polymorphic form of conditions (1)–(4) and of the
@@ -210,7 +204,12 @@ lemma rightUnitor_transnat {X Y : TransCat.{v, u}} (f : X ⟶ Y) :
 /-- **Lemma B.2** (`lem:trans_is_2-cat`), existence: the bicategory `Trans`.  1-cells and
 their composition are those of Definition B.1; 2-cells are transnatural transformations,
 and all 2-cell operations (identities, vertical composition, whiskerings, associators,
-unitors) are computed in `Cat`. -/
+unitors) are computed in `Cat`.
+
+Deviation (stronger): An object of `Trans` is a category with an arbitrary endofunctor `T`; the
+paper (Definition B.1, `def:cat_with_trans`) asks `T` to be an autoequivalence.  None of the
+2-categorical structure uses invertibility of `T`; the full sub-bicategory on the objects with `T`
+an equivalence is the paper's `Trans`, with the same structure. -/
 instance instBicategory : Bicategory.{max u v, max u v} TransCat.{v, u} where
   homCategory := homCategory
   whiskerLeft f _ _ η := ⟨Functor.whiskerLeft f.F η.τ, IsTransnatural.whiskerLeft f.ξ η.transnat⟩
@@ -467,9 +466,11 @@ square commutes; (5) `(F, ξ) ⊣ (G, ζ)` is an adjunction in the 2-category `T
 (Lemma B.2; Mathlib's `Bicategory.Adjunction` in `Trans.instBicategory`) with unit `η` and
 counit `ε`.
 
-`T`, `T'` are arbitrary endofunctors; `C`, `C'` live in the universes of `TransCat.{v, u}`.
-The universe-polymorphic form, with (5) in unit/counit form, is
-`Trans.lemma_B4_unitCounit`. -/
+`C`, `C'` live in the universes of `TransCat.{v, u}`.  The universe-polymorphic form, with (5)
+in unit/counit form, is `Trans.lemma_B4_unitCounit`.
+
+Deviation (stronger): The translations `T`, `T'` are arbitrary endofunctors; the paper asks them to
+be autoequivalences (Definition B.1, `def:cat_with_trans`). -/
 theorem lemma_B4 :
     List.TFAE [AreMates adj ξ ζ, CounitTransnatural adj ξ ζ, UnitTransnatural adj ξ ζ,
       HomSquare adj ξ ζ, IsAdjunctionInTrans (Hom.of F ξ) (Hom.of G ζ) adj] := by

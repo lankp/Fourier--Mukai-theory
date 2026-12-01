@@ -55,7 +55,7 @@ For Lemma-Definition 7.10:
   `RepresentablyFullyFaithful F ∧ RepresentablyFullyFaithful G`,
   `IsIso adj.unit ∧ IsIso adj.counit` are equivalent (`List.TFAE`).
 
-## Deviations from the paper
+## Rendering
 
 * **Ambient 2-category.**  The paper states both results in an arbitrary 2-category `𝒯`.
   Part (1) of Lemma C.1 is proved in that generality here, for an arbitrary Mathlib

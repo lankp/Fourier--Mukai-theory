@@ -30,7 +30,7 @@ subset.
 * `isRelativelyPerfect_baseChange_iff`: the criterion behind both, for one proper flat morphism
   `g : W ⟶ Y` over a proper `f : Y ⟶ S` and its base changes along the points of `S`.
 
-## Proof, and the differences from GL26's
+## Proof
 
 Let `g : W ⟶ Y` be `Y₁ ×_S Y₂ ⟶ Y₁` (proper and flat), `G` a compact generator of `D_qc(W)`,
 `M = Rg_*(K ⊗^L G) ∈ D^b_coh(Y)` and `U ⊆ |Y|` the set of points at which the derived fibre of `M`
@@ -42,23 +42,35 @@ of `p`, with `t₁ : Y ×_S Spec k ⟶ Y` and `γ : W ×_S Spec k ⟶ Y ×_S Spe
 (`isRelativelyPerfect_baseChange_iff`), so the locus is the complement of `|f|(|Y| ∖ U)`, which
 is closed because `f` is proper.
 
-* "⇒" is GL26's argument: `L(t')^*K` is `γ`-quasi-perfect (Lemma 5.7), so
-  `Lt₁^*M ≅ Rγ_*L(t')^*(K ⊗^L G)` (flat base change) is perfect, and every point of `|Y|` over
-  `p` has a representative factoring through `t₁` (`Dbcoh.exists_representative_over`).
-* "⇐", the inclusion `|S| ∖ S₁ ⊆ |f₁|(|Y₁| ∖ U)`, follows the changed proof (maintainer,
-  30 November 2026): in contrapositive form, Proposition 3.12 (`prop:perfectness`) is applied on
-  the open subspace `j : U' ⟶ Y` with underlying set `U` (`Locus.openSubspace`), through which
-  `t₁` factors (Stacks 03BZ) when every point of `|Y|` over `p` lies in `U`.  So `Lj^*M` is
-  perfect, hence so is `Lt₁^*M ≅ Rγ_*(L(t')^*K ⊗^L L(t')^*G)`; `L(t')^*G` is a compact generator
-  (`t'` is quasi-affine, `Locus.isCompactGeneratorQc_pull`), so `L(t')^*K` is `γ`-quasi-perfect
-  (`QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`), hence `γ`-perfect by Proposition 6.2.
-* GL26 takes `G = Lg₁^*G₁ ⊗^L Lg₂^*G₂` for compact generators `G_i` of `D_qc(Y_i)`
-  (Lemma 5.4); any compact generator of `D_qc(Y₁ ×_S Y₂)` serves, so Lemma 5.4 is not used.
-* GL26 cites Theorem 1.3 for "relatively perfect iff quasi-perfect"; Lemma 5.7 and
-  Proposition 6.2 are what is used.  Tor-independent base change (Stacks 08IQ, 08IR) is flat
-  base change here, `g` being flat.  Lemma 2.8 and Stacks 03H4 enter through
-  `Dbcoh.exists_representative_over` and `Points.range_ptsMap`.
-* Over `Y₁` only `f₁` proper and `f₂` proper flat are used (over `Y₂` symmetrically).
+* "⇒": `L(t')^*K` is `γ`-quasi-perfect (Lemma 5.7), so `Lt₁^*M ≅ Rγ_*L(t')^*(K ⊗^L G)` (flat
+  base change) is perfect, and every point of `|Y|` over `p` has a representative factoring
+  through `t₁` (`Dbcoh.exists_representative_over`; Lemma 2.8 and Stacks 03H4).
+* "⇐": if every point of `|Y|` over `p` lies in `U`, then `t₁` factors through the open subspace
+  `j : U' ⟶ Y` with underlying set `U` (`Locus.openSubspace`, Stacks 03BZ); `Lj^*M` is perfect by
+  Proposition 3.12, hence so is `Lt₁^*M ≅ Rγ_*(L(t')^*K ⊗^L L(t')^*G)`; `L(t')^*G` is a compact
+  generator (`t'` is quasi-affine, `Locus.isCompactGeneratorQc_pull`), so `L(t')^*K` is
+  `γ`-quasi-perfect (`QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`), hence `γ`-perfect by
+  Proposition 6.2.
+
+## Deviations
+
+Deviation (proof): For the inclusion `|S| ∖ S₁ ⊆ |f₁|(|Y₁| ∖ U)`, the Lean proof shows the
+contrapositive: if `|f₁|⁻¹(p) ⊆ U`, then `t^p_1 : Y^p_1 ⟶ Y₁` factors through the open subspace
+`j : U' ⟶ Y₁` with underlying set `U` (Stacks 03BZ); `Lj^*M ∈ D^b_coh(U')` (`j` is flat) is
+perfect by Proposition 3.12 (`prop:perfectness`), so `L(t^p_1)^*M` is perfect and `p ∈ S₁`.  GL26
+applies Proposition 3.12 on the fibre `Y^p_1` to `L(t^p_1)^*M`, which is pseudocoherent but need
+not be bounded (`t^p_1` is not flat).
+
+Deviation (proof): The compact generator is an arbitrary compact generator `G` of
+`D_qc(Y₁ ×_S Y₂)`, and `L(t'_p)^*G` is a compact generator because `t'_p` is quasi-affine; GL26
+takes `G = L(g₁)^*G₁ ⊗^L L(g₂)^*G₂` and uses Lemma 5.4 (`lem:neeman2023cor5_10`) for its
+pullback.  "Relatively perfect iff `R(g^p_1)_*` of the twist is perfect" is obtained from
+Lemma 5.7 (`lem:f_perf_implies_perf_preserved`) and Proposition 6.2 (`prop:stacky_all_coincide`)
+in place of Theorem 1.3 (`thm:stacky_all_coincide`); tor-independent base change (Stacks 08IQ,
+08IR) is flat base change here, `g₁` being flat.
+
+Deviation (stronger): The openness of the locus over `Y₁` uses only `f₁` proper and `f₂` proper
+and flat (`isOpen_relPerfLocusFst`), and over `Y₂` only `f₁` proper and flat and `f₂` proper.
 
 ## Premises
 

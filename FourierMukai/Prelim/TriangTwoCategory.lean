@@ -50,18 +50,20 @@ every object carries the identity triadjunction.
   (`RelativeFM.lemma_B7_natTrans`) this is equivalent to the paper's trinaturality
   (`RelativeFM.IsTrinatural`) and to transnaturality for `ξ`.
 
+## Rendering
+
+Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying category in
+`Cat.{v, u}`.
+
 ## Deviations
 
-* Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying category in
-  `Cat.{v, u}`.
-* The paper's 2-categories are strict.  `Triang.instBicategory` is a bicategory whose
-  associators and unitors are those of `Cat` (identities on components); strictness of
-  1-cell composition on the nose would need the `CommShift` structure of `𝟭 ⋙ F` to *equal*
-  that of `F`, which holds only up to the canonical identification.  Nothing in GL26 uses
-  strictness beyond the coherence that every bicategory has.
-* "`Triang` is a 2-subcategory of `Trans`": stated here as the faithfulness of the forgetful
-  2-functor to `Cat` (2-morphisms of `Triang` are natural transformations with a property);
-  the comparison with `Trans` on 2-morphisms is Lemma B.7.
+Deviation (statement): `Triang` is constructed as a bicategory whose associators and unitors are
+those of `Cat` (identities on components); that composition of 1-morphisms is associative and
+unital on the nose (a strict 2-category, as in the paper) is not proved, since the `CommShift`
+structure of `𝟭 ⋙ F` equals that of `F` only up to the canonical identification.  "`Triang` is a
+2-subcategory of `Trans`" is stated as the faithfulness of the forgetful 2-functor to `Cat` on
+2-morphisms; the comparison of 2-morphisms with those of `Trans` is Lemma B.7
+(`lem:transnat_is_trinat`).
 -/
 
 @[expose] public section

@@ -42,13 +42,12 @@ over `Spec k ⟶ S'` (not flat) only `D_qc` is used: the fibre kernel `L(x')^*K`
 (Stacks 08H4) and relatively perfect over both factors (`isRelPerfOver*_baseChangeKernel`, `x`
 quasi-affine by Stacks 09TF), which is what Lemma 10.9 over `Spec k` needs.
 
-## Differences from GL26
+## Deviations
 
-* GL26 represents a closed point `p ∈ |Y₁|` of `Supp(cone η_P)` by a finite-type `s` and uses
-  `t := f₁ ∘ s`; here a finite-type representative `x` of the closed point `f₁(p) ∈ |S'|` is taken
-  directly, and `Openness.isZero_pull_fst_iff` replaces the factorisation through `h`.
-* GL26 shows `η_P` invertible for `P ∈ D^b_coh(Y₁)`, then full faithfulness on `D^b_coh`; the
-  same here (`fullyFaithfulOn_of_isIso_unit_app`).
+Deviation (proof): In part (2), GL26 represents a closed point `p ∈ |Y₁|` of `Supp(cone η_P)` by a
+finite-type `s : Spec k ⟶ Y₁` and uses `t := f₁ ∘ s`; here a finite-type representative `x` of the
+closed point `f₁(p) ∈ |S'|` is taken directly, and the vanishing of `Lt₁^*(cone η_P)` is tested
+with `Openness.isZero_pull_fst_iff` in place of the factorization through `h`.
 -/
 
 noncomputable section

@@ -41,16 +41,13 @@ The cube, `t' = cubeMap f₁ f₂ t` and `L(t')^*K = baseChangeKernel f₁ f₂ 
 * Points: `exists_representative_over` (lifting a common extension along a morphism),
   `isNoetherianSpace_space` (`Spec k` is a Noetherian algebraic space), `dbqc_of_perf`.
 
-## Proofs, and the differences from GL26's
+## Proofs
 
-*Part (1).*  GL26 goes through Corollary 1.4 (`cor:preservation`) and Lemma 6.11.  Here it is
-GL26 Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`, `RelPerfect.prop_4_6`) for
-the face of the cube over `Y_i`, which is cartesian (`isPullback_cubeMap_fst`,
-`isPullback_cubeMap_snd`), the base change `t_i` of `t` being flat and surjective: for
-`A ∈ D^b_qc(Y₁)`, `L(t')^*(K ⊗^L L(f₂')^*A) ≅ L(t')^*K ⊗^L L(g₂')^*Lt₁^*A` is bounded, and `L(t')^*`
-reflects boundedness on `D_qc` (GL26 Lemma 2.15).  So part (1) needs **none** of the hypotheses
-of Setup 2.20 and only `K ∈ D_qc(Y₁ ×_S Y₂)`: the Lean statement is the paper's with the unused
-hypotheses dropped, and Corollary 1.4 is not used.
+*Part (1).*  GL26 Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`,
+`RelPerfect.prop_4_6`) for the face of the cube over `Y_i`, which is cartesian
+(`isPullback_cubeMap_fst`, `isPullback_cubeMap_snd`), the base change `t_i` of `t` being flat and
+surjective: for `A ∈ D^b_qc(Y₁)`, `L(t')^*(K ⊗^L L(f₂')^*A) ≅ L(t')^*K ⊗^L L(g₂')^*Lt₁^*A` is
+bounded, and `L(t')^*` reflects boundedness on `D_qc` (GL26 Lemma 2.15).
 
 *Parts (2), (3)*, over `Y₁`, following GL26.  For `P ∈ Perf(Y₁ ×_S Y₂)` put
 `M = R(f₂')_*(K ⊗^L P) ∈ D^b_coh(Y₁)` (Stacks 08GK).  For a representative `y : Spec ℓ ⟶ Y₁`
@@ -60,19 +57,29 @@ because `L(t')^*K` is `g₂'`-perfect, hence `g₂'`-quasi-perfect (GL26 Lemma 5
 perfect, hence bounded.  Every closed point of `|Y₁|` has such a representative (its image in
 `|S|` is closed, `f₁` being proper; `exists_representative_over`), so `M` is perfect by
 Proposition 3.12 (closed-point variant ⇒ (1)).  Hence `K` is `f₂'`-quasi-perfect, and
-`f₂'`-perfect by Proposition 6.2.  Differences:
+`f₂'`-perfect by Proposition 6.2.
 
-* GL26 takes for `P` a compact generator `G` and concludes with `⟨G⟩ = Perf`; the argument
-  applies to every perfect `P`, so no generator is needed.
-* GL26 restricts to the points of `Supp(M)` (Lemma 6.12); not needed.
-* In (3), GL26 moves from the given representative `t̃` of `f₁(p)` to `f₁ ∘ h₁` through a common
-  extension, Lemma 6.14 with Corollary 1.4, and part (1).  Here the common extension itself is
-  used as the representative of `p` (Proposition 3.12 needs only *some* representative of each
-  closed point), so neither Lemma 6.14 nor part (1) is used, and (2) is a special case of (3).
-* GL26's final step "thus `K` is relatively perfect over `Y₁`" is Corollary 1.4; what it uses is
-  Proposition 6.2, "⇐", the hypothesis `h62`.
-* Hypotheses: over `Y₁` only `f₁` proper and `f₂` proper and flat are used (over `Y₂`
-  symmetrically); `prop_6_15_2`, `prop_6_15_3` are stated in Setup 2.20.
+## Deviations
+
+Deviation (stronger): Part (1) uses none of the hypotheses of Setup 2.20 and only
+`K ∈ D_qc(Y₁ ×_S Y₂)`; parts (2), (3) over `Y₁` use only `f₁` proper and `f₂` proper and flat
+(over `Y₂` symmetrically).
+
+Deviation (proof): Part (1) is Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`)
+for the cartesian face of the cube over `Y_i`, with Lemma 2.15 (`L(t')^*` reflects boundedness on
+`D_qc`); GL26 goes through Corollary 1.4 (`cor:preservation`) and Lemma 6.11
+(`lem:fm_cube_flat_base_change_natural_isomorphism`).
+
+Deviation (proof): In parts (2), (3), `M = R(f₂')_*(K ⊗^L P)` is formed for every perfect `P`, not
+only for a compact generator `G` (GL26 concludes with `⟨G⟩ = Perf`), and the points are not
+restricted to `Supp(M)` (Lemma 6.12 is not used).  In (3) a common extension of the given
+representative `t̃` of `f₁(p)` and of `f₁ ∘ h₁` is itself used as the representative of `p`
+(Proposition 3.12, `prop:perfectness`, needs only some representative of each closed point), so
+Lemma 6.14 (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`) and part (1) are not
+used, and (2) is a special case of (3).  The final step "`K` is relatively perfect over `Y₁`" uses
+Proposition 6.2 (`prop:stacky_all_coincide`), "⇐", in place of Corollary 1.4.
+
+## Inputs
 
 ## Inputs
 

@@ -37,13 +37,13 @@ So **no input** is used, Stacks or otherwise: in particular `DerivedPseudofuncto
 (Lipman (3.6.2), GL26 Lemma 2.13 `lem:spacey_Lipman_Hashimoto`, `results/ASSUMPTIONS.md` §1b) is
 not needed for algebraic spaces.
 
-## Deviations from GL26
+## Rendering
 
-* GL26 states 7.12–7.17 for `D_qc`; here they are stated on all of `D(𝒪_X)`.  This is more
-  general: the functors restrict to `D_qc` (Stacks 08F4; for `Rf_*`, 08FA for `f` qcqs) and
-  the restrictions of the natural transformations are the whiskerings by the inclusions, so the
-  `D_qc` statements are the whiskered ones.  `R(-)_*` does not preserve `D_qc` for every morphism,
-  which is why `PullPushData`, which wants `push f` for every `f`, is built on `D(𝒪_X)`.
+* GL26 §7.2 works on `D_qc`; here the functors are on all of `D(𝒪_X)`: they restrict to `D_qc`
+  (Stacks 08F4; for `Rf_*`, 08FA for `f` qcqs) and the restrictions of the natural transformations
+  are the whiskerings by the inclusions, so the `D_qc` statements are the whiskered ones.
+  `R(-)_*` does not preserve `D_qc` for every morphism, which is why `PullPushData`, which wants
+  `push f` for every `f`, is built on `D(𝒪_X)`.
 * `pushComp` is the conjugate of AxiomMath's canonical 0D6D isomorphism, built exactly as AxiomMath
   builds `AlgebraicGeometry.Space.smallEtaleDerivedPushforwardCompIso`; the latter is built from
   a second spelling of 0D6D (`smallEtaleDerivedPullbackCompIso`, `SmallEtaleDerivedBaseChange.lean`)
@@ -224,7 +224,11 @@ lemma theta_eq (sq : CommSq p' q' q p) :
 commutative square `p' ≫ q = q' ≫ p` of algebraic spaces, the pseudofunctoriality isomorphisms
 `λ_□ : L(p')^* Lq^* ≅ L(q')^* Lp^*` and `ρ_□ : Rp_* R(q')_* ≅ Rq_* R(p')_*` are conjugate with
 respect to the composite adjunctions `L(q')^*Lp^* ⊣ Rp_*R(q')_*` and `L(p')^*Lq^* ⊣ Rq_*R(p')_*`
-(Stacks 07A6).  No input (`pullPushData`). -/
+(Stacks 07A6).  No input (`pullPushData`).
+
+Deviation (stronger): The square is any commutative square of algebraic spaces and the
+functors are on `D(𝒪)`; GL26 fixes a square of quasi-compact quasi-separated algebraic spaces
+(diagram `diag:abstract_base_change`) and works on `D_qc`. -/
 theorem lemma_7_12 (sq : CommSq p' q' q p) :
     conjugateEquiv ((pullPushAdj p).comp (pullPushAdj q'))
         ((pullPushAdj q).comp (pullPushAdj p')) ((pullPushData B S hS).lam sq).hom =
@@ -247,7 +251,15 @@ variable {X'' X' X Y'' Y' Y : AlgebraicSpaces B S hS} {g' : X'' ⟶ X'} {g : X' 
 /-- **Lemma 7.17(1)** (`lem:base_change_mates_pasting`) for algebraic spaces: the `^*`-`_*` base
 change map of a horizontal pasting of two commutative squares of algebraic spaces is, under
 `L(h' ≫ h)^* ≅ L(h')^* Lh^*` and `L(g' ≫ g)^* ≅ L(g')^* Lg^*`, the pasting of the base change maps
-of the two squares.  No input. -/
+of the two squares.  No input.
+
+Deviation (stronger): The squares are any commutative squares of algebraic spaces and the
+functors are on `D(𝒪)`; GL26 asks quasi-compact quasi-separated algebraic spaces and works on
+`D_qc`.
+
+Deviation (proof): Item (1) is proved from description (2) of Lemma-Definition 7.13
+(`def:upper_star_lower_star_bc`, `θ_□` as the right mate of `λ_□`) by Mathlib's
+`mateEquiv_vcomp`; the paper uses description (1).  The two agree by Lemma-Definition 7.13. -/
 theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
     (pullPushData B S hS).theta (sl.vert_comp sr) =
       whiskerLeft (push f) (pullComp B S hS h' h).hom ≫ (Functor.associator _ _ _).inv ≫

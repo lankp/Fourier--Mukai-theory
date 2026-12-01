@@ -34,16 +34,21 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
   `Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)`.
 * `isProperHom_fst`, `isProperHom_snd`, `isNoetherianSpace_of_isProperHom`: permanence.
 
-## Differences from GL26
+## Deviations
 
-* Lemma 6.12 is stated in GL26 for `f` proper **and flat** between Noetherian algebraic spaces.
-  `lemma_6_12` does not assume flatness, and `Y` Noetherian is not a hypothesis (it follows from
-  `X` Noetherian and `f` proper).  The proof is not the paper's (which uses Lemma 2.9,
-  `lem:support_is_cohomological_for_finite_type_cohomology`, and flat base change): `f(Z)` is
-  closed because `f` is universally closed, `E` is supported on `|f|⁻¹(f(Z))`, and `Rf_*` sends
-  objects supported on `|f|⁻¹(T)` to objects supported on `T` for `T` closed (Stacks 0AFJ).
-* `D^b_{coh,Z}(X)` is `DbCohSupported X Z`: `D^b_coh(X)` with `Supp(E) ⊆ Z` (`Spaces.supp`, GL26
-  §2.2 `sec:preliminaries_stacks_support`).
+Deviation (stronger): `lemma_6_12` assumes `f` proper and `X` Noetherian; GL26 assumes `f` proper
+**and flat** between Noetherian algebraic spaces (`Y` Noetherian follows from `X` Noetherian and
+`f` proper).
+
+Deviation (proof): `f(Z)` is closed because `f` is universally closed, `E` is supported on
+`|f|⁻¹(f(Z))`, and `Rf_*` sends objects supported on `|f|⁻¹(T)` to objects supported on `T` for
+`T` closed (Stacks 0AFJ); GL26's proof uses Lemma 2.9
+(`lem:support_is_cohomological_for_finite_type_cohomology`) and flat base change.
+
+## Rendering
+
+`D^b_{coh,Z}(X)` is `DbCohSupported X Z`: `D^b_coh(X)` with `Supp(E) ⊆ Z` (`Spaces.supp`, GL26
+§2.2 `sec:preliminaries_stacks_support`).
 
 ## Inputs
 

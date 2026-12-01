@@ -42,15 +42,10 @@ quasi-compact quasi-separated and `X` quasi-compact are used); `Rf_* D_qc ⊆ D_
 so `Lf^*` preserves the vanishing of cohomology sheaves; for `f` flat and surjective it reflects
 it on quasi-coherent cohomology (`Conservative.lemma_2_15_homology`, GL26 Lemma 2.15).
 
-## Differences from GL26
+## Scope
 
-* `lemma_4_3` assumes only `f` quasi-compact and quasi-separated and `X` quasi-compact: weaker
-  hypotheses than "morphism of quasi-compact quasi-separated algebraic spaces" (Stacks 073B), so
-  a stronger statement; `lemma_4_3_of_isQcqsHom` is the paper's.
-* `remark_4_2_1` holds for every morphism `f` (the Lean `IsRelativelyPerfect` is defined for
-  every morphism, `Spaces/RelativePerfect.lean`).
-* Remark 4.2 (2) is a comment; (3) and (4) (the characterization by quasi-coherent modules, and
-  finite Tor dimension) are not used in §4 and are not proved here.
+Remark 4.2 (2) is a comment; (3) and (4) (the characterization by quasi-coherent modules, and
+finite Tor dimension) are not used in §4 and are not proved here.
 
 ## Assumptions
 
@@ -170,8 +165,11 @@ end LeftTExact
 
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`):
 `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` for `f : Y ⟶ X` quasi-compact and quasi-separated with `X`
-quasi-compact.  GL26 states it for `f` a morphism of quasi-compact quasi-separated algebraic
-spaces (`lemma_4_3_of_isQcqsHom`), which is a special case (Stacks 073B). -/
+quasi-compact.
+
+Deviation (stronger): `f` is assumed quasi-compact and quasi-separated and `X` quasi-compact;
+GL26 states the lemma for a morphism of quasi-compact quasi-separated algebraic spaces
+(`lemma_4_3_of_isQcqsHom`), a special case (Stacks 073B). -/
 theorem lemma_4_3 (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
@@ -256,7 +254,8 @@ def pullTensorSquareIso {V U Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} {p : U 
 /-! ### Remark 4.2 (1) -/
 
 /-- **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object of `D_qc(Y)` lies in
-`D^b_qc(Y)` (take `A = 𝒪_X`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`).  For every morphism `f`. -/
+`D^b_qc(Y)` (take `A = 𝒪_X`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`).  For every morphism `f`, the
+Lean `IsRelativelyPerfect` being defined for every morphism. -/
 theorem remark_4_2_1 (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS Y}
     (hE : IsRelativelyPerfect f E) : Dbqc Y E :=
