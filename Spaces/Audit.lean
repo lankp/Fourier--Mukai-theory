@@ -1447,6 +1447,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_obj₃
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_shift
+#print axioms RelativeFM.Spaces.Dbcoh.isTriangulated_dbCoh
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagIdeal
 #print axioms RelativeFM.Spaces.Elliptic.geometricallyConnected_of_geometricallyIrreducible
