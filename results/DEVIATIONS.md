@@ -5,7 +5,8 @@ not edit by hand.  Every place where a Lean statement or proof differs from GL26
 LP26: the result and its TeX label, how it differs, and, where offered, LaTeX to paste
 into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof** (the
 argument differs), **stronger** (the Lean statement is more general).  A result that
-is not listed is formalized as stated, by the argument of the paper.
+is not listed is formalized as stated, by the argument of the paper.  A "Note for the
+author" is a comment on the manuscript itself, not a deviation.
 
 ## GL26
 
@@ -1454,6 +1455,11 @@ Replacement proof:
 ### Lem 9.2 (`lem:base_change_relative_dualizing_complex`)
 
 * **proof** — Lemma 9.1 (`lem:base_change_relative_formula`) is not used: the base change map `β_□` is not assumed invertible, and the compact generator is twisted as `L(g')^*P₀` with `Rf_*(P₀^∨ ⊗^L E)` perfect (Lemma 5.7, `lem:f_perf_implies_perf_preserved`), in place of GL26's `Rf_*(P ⊗^L E)`, before Lemma 5.13 (`lem:zero_iff_pushforward_zero`) is applied.  (`Spaces/BaseChangeAdjoints/Lemma92.lean`)
+
+### Prop 9.3 (`prop:right_adjoint_pullback`)
+
+
+**Note for the author.**  In the last sentence of the statement, "In particular, the kernel of the right adjoint is a bounded pseudocoherent complex": read literally, the kernel of the right adjoint is `L(t')^*K'` on `Y₁ ×_S Y₂ ×_S T`, while the proof (Lemmas 5.15 and 5.3) shows that `K'` on `Y₁ ×_S Y₂` is bounded and pseudocoherent; the two agree for `t = 1`.  The statement for `K'` is formalized; the one for `L(t')^*K'` (through Lemma 9.2 and Lemmas 5.15, 5.3 applied to `L(t')^*K`) is being added.  To settle in the manuscript: which object is meant, and, if it is `L(t')^*K'`, a sentence in the proof for the general `t`.
 
 ### Lem 9.5 (`lem:left_adjoint`)
 
