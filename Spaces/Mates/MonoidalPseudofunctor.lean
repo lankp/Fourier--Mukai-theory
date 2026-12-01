@@ -208,7 +208,17 @@ product of Stacks 0B6C):
    (`Adjunction.IsMonoidal`).
 `D_qc(X)` closed is `monoidalClosedDqc`; the `Δ` clauses are `Spaces/Mates/DeltaQc.lean` (for
 `d`, `c` and the adjunctions) and `Spaces/Mates/DeltaMonoidal.lean` (for `⊗`, `𝐑𝓗om`; the
-constraints are `MonoidalShiftStatement`, not proved). -/
+constraints are `MonoidalShiftStatement`, not proved).
+
+Deviation (statement): of "an adjoint pair of monoidal `Δ`-pseudofunctors" with values the closed
+`Δ`-categories `D_qc(X)`, everything is proved (this theorem; `lemma_2_13`; `DeltaQc`;
+`monoidalClosedDqc`; `pullQcBraided`; `DeltaMonoidal`: `⊗` and `𝐑𝓗om` are `Δ`-functors in each
+variable and the tensor–Hom adjunction is compatible with the shifts) except that the
+associativity, unit and symmetry constraints of `D(𝒪_X)` commute with the shifts.  That clause is
+stated, one variable at a time (`MonoidalShiftStatement`), checked at the level of total complexes
+(`Spaces/Mates/ComplexTensorShift.lean`), and not used elsewhere in GL26; it seems obtainable by
+the K-flat descent and the transfer through AxiomMath's `reseat` (docstring of
+`MonoidalShiftStatement`), but was not pursued. -/
 theorem lemma_2_13_monoidal :
     (∀ Y : Sp B S hS hZ,
       letI := monoidalDqc Y.obj h08F5

@@ -194,12 +194,22 @@ unit and symmetry constraints of the symmetric monoidal category `D(𝒪_X)` (`m
 `Functor.CommShift₂Int` and without a sign correction: on the models (total complexes) the symmetry
 and the associator commute with the shifts in exactly this form
 (`Spaces/Mates/ComplexTensorShift.lean`: `commShift_mapBifunctorFlipNatIso`,
-`mapBifunctorAssociator_shift₃`, `mapBifunctorAssociator_shift₁`).  What AxiomMath has: the shifted unitors on a ringed site
-(`Stacks.../DerivedTensor/ShiftedUnitorNaturality`, `RightUnitTransCommShift`) and, for derived
-categories of abelian categories, `TensorCommShift`, `CurriedTensorTensorCommShift`,
-`DerivedTensorIsoCommShift` (`StacksFrontier/Homology/DerivedCategory/Monoidal/`,
-`StacksFrontier/CategoryTheory/Monoidal/LaxMonoidalCommShift.lean`), all outside the import
-closure of `Spaces`; no statement for the associator or the symmetry of `monoidalD`.
+`mapBifunctorAssociator_shift₃`, `mapBifunctorAssociator_shift₁`).
+
+A route to a proof, not pursued.  `monoidalD X` is AxiomMath's `DerivedTensorProduct.monoidal`,
+the `reseat` of `DerivedMonoidalGeneral.derivedMonoidal` (the `LocalizedMonoidal` of the K-flat
+part of the homotopy category at the quasi-isomorphisms, `KFlatMonoidal.derivedMonoidal`) along
+`monoidalTensorIso`.  Each clause would follow in three links: (i) the constraint of total
+complexes commutes with the shifts (done for the associator and the symmetry in
+`ComplexTensorShift`; the unitors carry no sign); (ii) descent to the localization, testing on
+K-flat complexes (AxiomMath's `DetectingCommShift`, in the closure); (iii) transfer through the
+`reseat`, which needs `monoidalTensorIso` to commute with the shifts in each variable.  What
+AxiomMath has: for the non-general development `canonicalDerivedMonoidal` (a different structure,
+not identified with `monoidalD`), the right unitor (`commShift_canonicalRightUnitor`) and link
+(iii) (`canonicalDerivedTensorProduct_commShift₂_eq`, `canonicalTensorIso_commShift₂`); the shifted
+unitors on a ringed site (`DerivedTensor/ShiftedUnitorNaturality`, `RightUnitTransCommShift`); for
+derived categories of abelian categories, `CurriedTensorCommShift`, `DerivedTensorIsoCommShift`;
+all outside the import closure of `Spaces`, and nothing for the associator or the symmetry.
 
 Deviation (statement): GL26 asks for a closed `Δ`-category in Lipman's sense; here the compatibility
 of the constraints with the shifts is rendered one variable at a time (each constraint, read as a
