@@ -10,9 +10,9 @@ import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
 # GL26 Lemma 8.5 (`lem:involution_for_f_perfect`), with Lemma 5.15 as a premise
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §8,
-**Lemma 8.5** (`lem:involution_for_f_perfect`): let `f : Y ⟶ X` be a proper flat morphism of Noetherian algebraic spaces.  If `E` is
-an `f`-perfect pseudo-coherent complex on `Y`, there is a canonical isomorphism
-`E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived `f^!𝒪_X`-reflexive.
+**Lemma 8.5** (`lem:involution_for_f_perfect`): let `f : Y ⟶ X` be a proper flat morphism of
+Noetherian algebraic spaces.  If `E` is an `f`-perfect pseudo-coherent complex on `Y`, there is a
+canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived `f^!𝒪_X`-reflexive.
 
 ## What is proved
 
@@ -31,8 +31,8 @@ their unconditional versions, which therefore discharge them verbatim:
 
 ## Proof
 
-GL26's, with the change recorded below.  `E` is `f`-quasi-perfect (Lemma 5.7, the forward implication of
-Proposition 6.2) and bounded (Remark 4.2 (1)).  By Lemma 2.22 there is an isomorphism
+GL26's, with the change recorded below.  `E` is `f`-quasi-perfect (Lemma 5.7, the forward
+implication of Proposition 6.2) and bounded (Remark 4.2 (1)).  By Lemma 2.22 there is an isomorphism
 `f^×𝒪_X ≅ f^!𝒪_X`; by Lemma 5.15, `f^!𝒪_X`, hence `f^×𝒪_X`, lies in `D^+_coh(Y)` (`𝒪_X` is
 coherent on a Noetherian space: AxiomMath's `isCoherent_structureSheaf`, Stacks 07UB).  Lemma 5.3
 (claims (2) and (3)) gives `R𝓗om(E, f^×𝒪_X) ∈ D^b_coh(Y)`, and Stacks 0A8A gives quasi-coherent

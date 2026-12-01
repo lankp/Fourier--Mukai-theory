@@ -214,7 +214,8 @@ change `L(t')^*K'` of the right-adjoint kernel (Proposition 9.3, `prop:right_adj
 through Lemma 9.2).  Here the unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the
 essential image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`)
 for `t₁` quasi-affine, and the counit on the essential image of `Lt₂^*`; only `α^K`, `β^K`
-(Lemmas 6.11, 10.1, 10.2 for `K`) are used, not `K'` nor Lemma 9.2 (`Spaces/DescentAscent/Ascent.lean`). -/
+(Lemmas 6.11, 10.1, 10.2 for `K`) are used, not `K'` nor Lemma 9.2
+(`Spaces/DescentAscent/Ascent.lean`). -/
 def Proposition1012Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),

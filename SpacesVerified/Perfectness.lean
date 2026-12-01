@@ -180,9 +180,9 @@ theorem lemma_3_4_of_fibreUniformlyBoundedBelow_unconditional
 /-! ### Proposition 3.12, (4) ⇒ (1), and Lemma 3.4 as stated -/
 
 /-- **Proposition 3.12** (`prop:perfectness`), (4) ⇒ (1) (`prop:perfectness4` ⇒
-`prop:perfectness1`), unconditional, as stated: on a quasi-compact `X`, a pseudo-coherent `E ∈ D^b_qc(X)` with
-`Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every point is perfect.  The bounds may
-depend on `i`; the proof is Stacks 068W on `X`
+`prop:perfectness1`), unconditional, as stated: on a quasi-compact `X`, a pseudo-coherent
+`E ∈ D^b_qc(X)` with `Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every point is
+perfect.  The bounds may depend on `i`; the proof is Stacks 068W on `X`
 (`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint`,
 `SpacesVerified/PerfectFibres.lean`).
 

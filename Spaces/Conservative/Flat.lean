@@ -30,7 +30,8 @@ from the input).  For quasi-coherent `F`, `Supp(f^*F) = |f|⁻¹ Supp(F)`
 zero.
 
 Here "faithfully flat" is "flat and surjective" (Stacks 03ME, 03MK, AxiomMath's `IsFlat` and
-`IsSurjective`), so (4) ⇒ (1) of Lemma 2.15 is Lemma 2.14 itself.  (1) ⇒ (2) is trivial; (2) ⇒ (3) takes `f = 𝟙 X`, smooth by
+`IsSurjective`), so (4) ⇒ (1) of Lemma 2.15 is Lemma 2.14 itself.  (1) ⇒ (2) is trivial;
+(2) ⇒ (3) takes `f = 𝟙 X`, smooth by
 AxiomMath's `isSmooth_id` and surjective since `|𝟙 X| = id`; (3) ⇒ (4) is "smooth ⇒ flat"
 (`FlatOfSmoothInput`).
 

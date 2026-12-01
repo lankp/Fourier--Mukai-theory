@@ -31,13 +31,11 @@ use GL26 Theorem 1.3, with every input proved:
   `thm_6_16_snd_one_iff_six_unconditional`;
 * **Corollary 1.4, (1) ⟹ (2)** (`cor:preservation`): `corollary_1_4_mp_unconditional`.
 
-The comparison with GL26 is recorded at the `Spaces` statements (see their docstrings).
-Non-vacuity: the hypotheses on spaces and morphisms hold for the base space over an affine locally Noetherian
-`S` with all morphisms `𝟙` (`setup_hypotheses_satisfiable_unconditional`: Noetherian, `𝟙` proper,
-flat, quasi-affine; `𝟙` is surjective, `Dbcoh.nonVacuity_faithfullyFlat`), and those on kernels
-for a zero kernel (`Dbcoh.nonVacuity_prop_6_15`, `Dbcoh.nonVacuity_lemma_6_14`, which use no
-input).
--/
+The comparison with GL26 is recorded at the `Spaces` statements (see their docstrings). Non-vacuity:
+the hypotheses on spaces and morphisms hold for the base space over an affine locally Noetherian `S`
+with all morphisms `𝟙` (`setup_hypotheses_satisfiable_unconditional`: Noetherian, `𝟙` proper, flat,
+quasi-affine; `𝟙` is surjective, `Dbcoh.nonVacuity_faithfullyFlat`), and those on kernels for a zero
+kernel (`Dbcoh.nonVacuity_prop_6_15`, `Dbcoh.nonVacuity_lemma_6_14`, which use no input). -/
 
 noncomputable section
 
