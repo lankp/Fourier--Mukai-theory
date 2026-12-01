@@ -784,6 +784,11 @@ Replacement statement:
 \end{proposition}
 ```
 
+### Lem 5.15 (`lem:upper_shriek_coherent_cohomology`)
+
+
+**Note for the author.**  In the proof, at "Applying \Cref{lem:neeman188}, there exists an isomorphism `t_2^! Lt^* (f')^! Ls^* E ≅ Lt_1^* t^! (f')^! Ls^* E`" (main.tex l.2596), the source comment says "Use that t and t_i are of finite tor-dimension".  The object `(f')^! Ls^* E` lies in `D^+_qc`, so case (2) of Lemma 2.23 (first part, restriction to `D^+_qc`) applies, and the finite tor-dimension case (1) is not needed there; the formalization uses case (2) at this step and at l.2574.  To settle in the manuscript: which case is invoked.  (Case (1) of the first part of Lemma 2.23 is not formalized: see the entry of `lem:neeman188`.)
+
 ### Prop 5.16 (`prop:ballard_quasi_perfect_involution`)
 
 * **stronger** — `f` is a morphism of quasi-compact quasi-separated algebraic spaces and `E` is `f`-quasi-perfect; GL26 assumes moreover `f` proper, the spaces Noetherian and `E` pseudo-coherent, which its proof uses (with Lemmas 5.15 and 2.21) only to identify the internal Hom of `D_qc` with the derived sheaf Hom.  (`Spaces/QuasiPerfectRest/Proposition516.lean`)

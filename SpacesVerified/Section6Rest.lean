@@ -257,4 +257,13 @@ theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   proposition_6_8_mpr_of_theorem_1_3 hZ (theorem_1_3_unconditional B S hS) f₁ f₂ hS' hf₁ hf₂
     hEq hEpc h2
 
+/-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), unconditional, as stated: for a
+Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
+`E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
+(`proposition_6_8_mp_unconditional` and `proposition_6_8_mpr_unconditional`). -/
+theorem proposition_6_8_unconditional : Proposition68Statement B S hS :=
+  fun hZ _ _ _ f₁ f₂ hS' hf₁ hf₂ _ hEq hEpc =>
+    ⟨fun hrel A hA => proposition_6_8_mp_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel A hA,
+      fun h2 => proposition_6_8_mpr_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc h2⟩
+
 end RelativeFM.SpacesVerified.Section6

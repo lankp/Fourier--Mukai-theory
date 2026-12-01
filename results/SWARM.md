@@ -153,10 +153,28 @@ A week that slips moves the next one; the orchestrator says so in this section.
 | `wave14/gl26-spherical-twist` (`session_0111iGd9YcbdrvRtNqWY7qrE`, Fable, warm) | the Seidel–Thomas twist theorem for Thm 1.7 | `FourierMukai/SphericalTwist/` |
 
 
-`wave13/verified` (persistent verifier): `results/swarm/wave13/verified.md` (Lemma 10.1, Lemma 5.3 (3), the wave 13 inputs, then Lemma 3.6).
+## State on 1 December 2026
 
-Then: Theorem 1.3 (from Propositions 6.2 and 6.8), §§9–10, §12, §11.
+The timeline above was overtaken: §§2–10, §12 and the appendices are merged (`results/COVERAGE.md`);
+the tasks of wave 14 listed above are merged, and later tasks of 30 Nov – 1 Dec (Lemmas 9.1, 9.2,
+8.3, 12.7, 2.13, the clause audit of Lemmas 2.21, 2.23, 2.24, Propositions 9.3 and 9.6 as stated,
+the assembly of Theorem 1.7, the deviations ledger) are recorded in the commit history and in
+`results/swarm/wave14/`.
 
-Later waves: §9–10 (base change for adjoints, Theorems 10.13 / 1.6), §12 (the loci, Theorems
-12.3, 12.9 / 1.2), §11 (Theorem 1.7, once Gorenstein morphisms and fibre genus are available).
+Open (`results/TODO.md`): Theorem 1.7 and the paper's Question 1.1.  Two sessions work on them:
 
+| session | task |
+|---|---|
+| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | merged 1 Dec: unconditional Props 9.3, 9.6 (as stated) and 6.8, `AffineEtaleVanishingInput`, `FieldPointCoherentFreeStatement`, S1; now the fibre statements S2, S5′, S4 of `Spaces/Elliptic/`; `theorem_1_7_unconditional` with a non-vacuity instance |
+| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, full build) | `upperTimesBeta` = the base change map of Tag 0E5D, which discharges the premises of `lemma_9_1_of` (time-boxed) |
+
+Idle and available: `session_0111iGd9YcbdrvRtNqWY7qrE`, `session_0111iGd5nb7MnPH6FhAQCYb3`,
+`session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.
+
+Then, in this order (maintainer, 1 December 2026):
+
+1. the end-to-end verification `scripts/verify_all.sh`, run by the verifier, reported in
+   `results/VERIFICATION_RUN.md` with its commit;
+2. the maintainer revises the manuscripts from `results/DEVIATIONS.md`; the orchestrator installs
+   the new versions, re-checks `COVERAGE.md` against the numbering and removes resolved entries;
+3. reading of the replacement LaTeX, pruning of the older layers, publication.
