@@ -4829,6 +4829,84 @@ RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity : ∀ (B : Alg
   (θ : Rf.comp Lg ⟶ Lg'.comp Rf') [inst_4 : CategoryTheory.IsIso θ],
   CategoryTheory.RightAdjointBaseChange.map adjF adjF' adjG adjG' θ =
     (CategoryTheory.mateEquiv adjF adjF') (CategoryTheory.inv θ)
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.theta_eq_squareBaseChange : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom),
+  (RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯ = AlgebraicGeometry.Space.squareBaseChange hZ sq ⋯ ⋯ ⋯ ⋯ ⋯
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap : ∀
+  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)} {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z}
+  {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X} (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom)
+  (hθ : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯))
+  (hTor : AlgebraicGeometry.Space.TorIndependent ⋯ ⋯ ⋯ p.hom.hom q.hom.hom),
+  RelativeFM.Spaces.BaseChangeAdjoints.upperTimesBeta ⋯ ⋯ ⋯ sq hθ =
+    AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq ⋯ ⋯ ⋯ ⋯ ⋯ hTor
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_iff : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X' X Z' Z : RelativeFM.Spaces.Mates.Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+  (sq : CategoryTheory.IsPullback q'.hom p'.hom p.hom q.hom)
+  (hθ : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯))
+  (hTor : AlgebraicGeometry.Space.TorIndependent ⋯ ⋯ ⋯ p.hom.hom q.hom.hom)
+  (E : (RelativeFM.Spaces.Dqc Z.obj).FullSubcategory),
+  CategoryTheory.IsIso ((RelativeFM.Spaces.BaseChangeAdjoints.upperTimesBeta ⋯ ⋯ ⋯ sq hθ).app E) ↔
+    CategoryTheory.IsIso
+      ((AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq ⋯ ⋯ ⋯ ⋯ ⋯ hTor).app E)
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.etaleChartBaseChange_of_isProper : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : Y ⟶ X),
+  AlgebraicGeometry.Space.IsProper B S hS f.hom.hom →
+    AlgebraicGeometry.Space.IsFlat B S hS f.hom.hom →
+      AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom.hom →
+        RelativeFM.Spaces.BaseChangeAdjoints.EtaleChartBaseChange ⋯ ⋯ ⋯ f
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.affineBaseChange_of_isProper : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X : RelativeFM.Spaces.Mates.Sp B S hS hZ} (f : Y ⟶ X),
+  AlgebraicGeometry.Space.IsProper B S hS f.hom.hom →
+    AlgebraicGeometry.Space.IsFlat B S hS f.hom.hom →
+      AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom.hom →
+        RelativeFM.Spaces.BaseChangeAdjoints.AffineBaseChange ⋯ ⋯ ⋯ f
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {Y X X' Y' : RelativeFM.Spaces.Mates.Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y}
+  (sq : CategoryTheory.IsPullback g'.hom f'.hom f.hom g.hom),
+  AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj.obj →
+    AlgebraicGeometry.Space.IsNoetherian B S hS hZ X'.obj.obj →
+      AlgebraicGeometry.Space.IsProper B S hS f.hom.hom →
+        AlgebraicGeometry.Space.IsFlat B S hS f.hom.hom →
+          AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom.hom →
+            ∀ (hθ : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯))
+              (E : (RelativeFM.Spaces.Dqc X.obj).FullSubcategory),
+              CategoryTheory.IsIso ((RelativeFM.Spaces.BaseChangeAdjoints.upperTimesBeta ⋯ ⋯ ⋯ sq hθ).app E)
+@RelativeFM.SpacesVerified.BaseChangeAdjoints.betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap : ∀
+  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)} {Y X X' Y' : RelativeFM.Spaces.Mates.Sp B S hS hZ} {f : Y ⟶ X}
+  {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : CategoryTheory.IsPullback g'.hom f'.hom f.hom g.hom)
+  (hθ : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯))
+  (hTor : AlgebraicGeometry.Space.TorIndependent ⋯ ⋯ ⋯ f.hom.hom g.hom.hom),
+  RelativeFM.Spaces.BaseChangeAdjoints.betaStructure ⋯ ⋯ ⋯ sq hθ =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Space.quasicoherentDerivedRightAdjointBaseChangeMap hZ sq ⋯ ⋯ ⋯ ⋯ ⋯ hTor).app
+        (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X.obj))
+      ((RelativeFM.Spaces.Mates.upperTimes ⋯ ⋯ f').map
+        (RelativeFM.Spaces.BaseChangeAdjoints.pullStructureQcIso ⋯ g.hom).hom)
+RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional_nonVacuity : ∀
+  (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)) [AlgebraicGeometry.IsAffine S]
+  [AlgebraicGeometry.IsLocallyNoetherian S],
+  ∃ X,
+    ∃ (sq :
+      CategoryTheory.IsPullback (CategoryTheory.CategoryStruct.id X).hom (CategoryTheory.CategoryStruct.id X).hom
+        (CategoryTheory.CategoryStruct.id X).hom (CategoryTheory.CategoryStruct.id X).hom)
+      (hθ : CategoryTheory.IsIso ((RelativeFM.Spaces.Mates.lemma_2_13 hZ ⋯ ⋯).theta ⋯)),
+      AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj.obj ∧
+        AlgebraicGeometry.Space.IsProper B S hS (CategoryTheory.CategoryStruct.id X).hom.hom ∧
+          AlgebraicGeometry.Space.IsFlat B S hS (CategoryTheory.CategoryStruct.id X).hom.hom ∧
+            AlgebraicGeometry.Space.IsFinitePresentation B S hS (CategoryTheory.CategoryStruct.id X).hom.hom ∧
+              AlgebraicGeometry.Space.TorIndependent ⋯ ⋯ ⋯ (CategoryTheory.CategoryStruct.id X).hom.hom
+                  (CategoryTheory.CategoryStruct.id X).hom.hom ∧
+                ∀ (E : (RelativeFM.Spaces.Dqc X.obj).FullSubcategory),
+                  CategoryTheory.IsIso ((RelativeFM.Spaces.BaseChangeAdjoints.upperTimesBeta ⋯ ⋯ ⋯ sq hθ).app E)
 RelativeFM.SpacesVerified.fieldDual : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Equivalences.FieldDualStatement B S hS
 RelativeFM.SpacesVerified.lemma61Statement : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
@@ -6123,6 +6201,30 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.theta_eq_squareBaseChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.etaleChartBaseChange_of_isProper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.affineBaseChange_of_isProper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.fieldDual' depends on axioms: [propext, Classical.choice, Quot.sound]
