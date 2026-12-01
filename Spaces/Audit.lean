@@ -55,6 +55,7 @@ import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
+import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
@@ -1480,6 +1481,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_obj₃
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_shift
+#print axioms RelativeFM.Spaces.Dbcoh.isTriangulated_dbCoh
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagIdeal
 #print axioms RelativeFM.Spaces.Elliptic.geometricallyConnected_of_geometricallyIrreducible
@@ -1504,6 +1506,18 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
 #print axioms RelativeFM.Spaces.Elliptic.globalFunctionsIsField_of_isIso
+#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero_of_map
+#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_map
+#print axioms RelativeFM.Spaces.Elliptic.exists_generator_of_map
+#print axioms RelativeFM.Spaces.Elliptic.exists_finset_of_map
+#print axioms RelativeFM.Spaces.Elliptic.finite_of_map
+#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_eq_zero_of_map
+#print axioms RelativeFM.Spaces.Elliptic.fibre_isIso_of_ne_zero
+#print axioms RelativeFM.Spaces.Elliptic.fibre_exists_generator
+#print axioms RelativeFM.Spaces.Elliptic.fibre_ext_eq_zero
+#print axioms RelativeFM.Spaces.Elliptic.fibre_finite
+#print axioms RelativeFM.Spaces.Elliptic.fibre_bounded
+#print axioms RelativeFM.Spaces.Elliptic.fibre_serre
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point

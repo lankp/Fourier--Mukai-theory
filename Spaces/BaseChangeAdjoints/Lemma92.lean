@@ -37,6 +37,13 @@ in the form required by the categorical core `isIso_map_whiskerRight_of_evaluati
   of a compact generator and apply Lemma 5.13 (`isIso_of_isIso_pushTensor`).  Lemma 9.1 is not
   used.
 
+## Deviations
+
+Deviation (proof): Lemma 9.1 (`lem:base_change_relative_formula`) is not used: the base change map
+`β_□` is not assumed invertible, and the compact generator is twisted as `L(g')^*P₀` with
+`Rf_*(P₀^∨ ⊗^L E)` perfect (Lemma 5.7, `lem:f_perf_implies_perf_preserved`), in place of GL26's
+`Rf_*(P ⊗^L E)`, before Lemma 5.13 (`lem:zero_iff_pushforward_zero`) is applied.
+
 ## Inputs
 
 Those of `RelativeDual.lean`, `Mates.PullTensorAssocInput`, `Mates.PullTensorBraidingInput`,

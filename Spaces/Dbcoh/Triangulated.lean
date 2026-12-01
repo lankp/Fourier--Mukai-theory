@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Perfectness.Affine
+import Spaces.NonVacuity
 import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.TriangulatedSubcategory
 import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.PseudoCoherenceAndTorAmplitudeGeneral
 
@@ -13,7 +14,9 @@ units and counits in §§10–12, the cone `C_f` of §11).
 
 * `isGE_obj₃`, `isLE_obj₃`, `dbqc_obj₃`: in a distinguished triangle of `D(𝒪_X)` whose first two
   vertices lie in `D^b_qc(X)`, so does the third (Stacks 06UQ and the standard `t`-structure).
-* `dbCoh_obj₃`, `dbCoh_shift`: `D^b_coh(X)` is closed under cones and shifts.  Pseudo-coherence:
+* `dbCoh_obj₃`, `dbCoh_shift`: `D^b_coh(X)` is closed under cones and shifts.
+* `isTriangulated_dbCoh`: `D^b_coh(X)` is a triangulated subcategory of `D(𝒪_X)` (Mathlib's
+  `ObjectProperty.IsTriangulated`), so `(DbCoh X).FullSubcategory` is pretriangulated.  Pseudo-coherence:
   AxiomMath's `RingedSite.isPseudoCoherent_of_distinguished_general` (Stacks 08FV) and
   `RingedSite.isPseudoCoherentObject_shift`, both in the `Spaces` import closure.
 
@@ -105,5 +108,16 @@ theorem dbCoh_shift {Z : AlgebraicSpaces B S hS} {E : D B S hS Z} (hE : DbCoh Z 
     RingedSite.isPseudoCoherentObject_shift _ hE.2 n⟩
   · exact DerivedCategory.TStructure.t.isGE_shift E a n (a - n) (add_sub_cancel n a)
   · exact DerivedCategory.TStructure.t.isLE_shift E b n (b - n) (add_sub_cancel n b)
+
+include h06UQ in
+open ZeroObject in
+/-- **`D^b_coh(X)` is a triangulated subcategory of `D(𝒪_X)`**: it contains a zero object, is stable
+under shifts, and is closed under extensions (the middle term of a distinguished triangle is the
+cone of the inverse rotation, `dbCoh_obj₃`). -/
+theorem isTriangulated_dbCoh (Z : AlgebraicSpaces B S hS) : (DbCoh Z).IsTriangulated where
+  exists_zero := ⟨(0 : D B S hS Z), isZero_zero _, DbCoh_of_isZero (isZero_zero _)⟩
+  isStableUnderShiftBy n := ⟨fun _ hE => dbCoh_shift h06UQ hE n⟩
+  ext₂' _ hT h₁ h₃ := ObjectProperty.le_isoClosure _ _
+    (dbCoh_obj₃ h06UQ (inv_rot_of_distTriang _ hT) (dbCoh_shift h06UQ h₃ (-1)) h₁)
 
 end RelativeFM.Spaces.Dbcoh
