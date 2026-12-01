@@ -4937,6 +4937,37 @@ RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity : ∃ k x Z π,
               (RelativeFM.Spaces.Elliptic.diagCone f) ∧
             RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.Limits.pullback.snd f f)
               (RelativeFM.Spaces.Elliptic.diagCone f)
+@RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      (U : AlgebraicGeometry.BigFppfOver B S hS) →
+        ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
+              (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)) ≃+*
+          ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).presheaf.obj (Opposite.op ⊤))
+@RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (U : AlgebraicGeometry.BigFppfOver B S hS)
+  (a : ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).presheaf.obj (Opposite.op ⊤))),
+  (CategoryTheory.ConcreteCategory.hom
+        ((AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U).obj.map
+          (AlgebraicGeometry.Space.representedTopToIdChartAlong B S hS U).op))
+      ((Stacks.Cohomology.SiteModules.globalSectionEval (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)
+          (Opposite.op (AlgebraicGeometry.Space.idChart B S hS U)))
+        ((RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv U).symm a)) =
+    (CategoryTheory.ConcreteCategory.hom
+        ((AlgebraicGeometry.SmallEtale.structureMap (AlgebraicGeometry.associatedBigEtaleSite B)
+                ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) ⋯).hom.app
+          (Opposite.op ⊤)))
+      a
+@RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (U : AlgebraicGeometry.BigFppfOver B S hS),
+  IsField ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).presheaf.obj (Opposite.op ⊤)) →
+    RelativeFM.Spaces.Elliptic.GlobalFunctionsIsField { obj := CategoryTheory.yoneda.obj U, property := ⋯ }
+@RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (U : AlgebraicGeometry.BigFppfOver B S hS) {k : Type u_1}
+  [inst : Field k] (π : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec ↧k)
+  [AlgebraicGeometry.IsProper π],
+  RelativeFM.Spaces.Elliptic.IsGenusOneCurve π →
+    RelativeFM.Spaces.Elliptic.GlobalFunctionsIsField { obj := CategoryTheory.yoneda.obj U, property := ⋯ }
 RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.PullUnitCompInput B S hS
 @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
@@ -5935,6 +5966,16 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
 'RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_11_1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.pullUnitComp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional' depends on axioms: [propext,
  Classical.choice,

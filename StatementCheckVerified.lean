@@ -556,6 +556,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #check @RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
 #check @RelativeFM.SpacesVerified.lemma_11_1_unconditional
+#check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
+#check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
+#check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
+#check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
@@ -1101,6 +1105,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #print axioms RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
 #print axioms RelativeFM.SpacesVerified.lemma_11_1_unconditional
+#print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
+#print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
+#print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
+#print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional
