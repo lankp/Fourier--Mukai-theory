@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-27 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+26 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
