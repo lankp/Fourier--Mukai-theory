@@ -26,11 +26,13 @@ with `f` proper, flat and of finite presentation, the base change morphism of St
 The map is AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap` (Stacks 0E5D), for the Tor
 independence of `X'` and `Y` over `X` given by the flatness of `f`; `g` is arbitrary.  This is the
 map GL26 states: GL26 defines the base change morphisms of upper shriek functors as those of
-Stacks 0E5D, through `f^× ≅ f^!` for proper `f` (Lemma 2.22).  Its agreement with
+Stacks 0E5D, through `f^× ≅ f^!` for proper `f` (Lemma 2.22).  It is equal to
 `Spaces.BaseChangeAdjoints.upperTimesBeta` (the mate of `θ⁻¹`, GL26 Lemma-Definition 7.15, used
-by `Spaces.BaseChangeAdjoints.lemma_9_1_of`) is not proved here; the generic step is
-`rightAdjointBaseChange_map_eq_mateEquiv_inv` (the 0E5D map is the mate of `θ⁻¹`), and the
-missing step is the equality of `θ` of `Mates.lemma_2_13` with AxiomMath's `squareBaseChange`.
+by `Spaces.BaseChangeAdjoints.lemma_9_1_of` and inside Lemma 9.2):
+`upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap` in
+`BaseChangeAdjoints/BetaBaseChangeMap.lean`, from the generic
+`rightAdjointBaseChange_map_eq_mateEquiv_inv` below (the 0E5D map is the mate of `θ⁻¹`).  There,
+`lemma_9_1` discharges the premises of `lemma_9_1_of` (`lemma_9_1_of_unconditional`).
 
 **Proof** (GL26's, with the two étale charts composed): choose an affine étale surjective chart
 `s : U ⟶ X` and an affine étale surjective chart `r : W ⟶ X' ×_X U`, and put `t = r ≫ pr₁ : W ⟶ X'`,

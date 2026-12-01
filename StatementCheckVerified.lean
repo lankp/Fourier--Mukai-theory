@@ -538,6 +538,14 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.theta_eq_squareBaseChange
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_iff
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.etaleChartBaseChange_of_isProper
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.affineBaseChange_of_isProper
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional_nonVacuity
 #check @RelativeFM.SpacesVerified.fieldDual
 #check @RelativeFM.SpacesVerified.lemma61Statement
 #check @RelativeFM.SpacesVerified.remark_2_6_unconditional
@@ -1087,6 +1095,14 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.theta_eq_squareBaseChange
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_iff
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.etaleChartBaseChange_of_isProper
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.affineBaseChange_of_isProper
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional_nonVacuity
 #print axioms RelativeFM.SpacesVerified.fieldDual
 #print axioms RelativeFM.SpacesVerified.lemma61Statement
 #print axioms RelativeFM.SpacesVerified.remark_2_6_unconditional
