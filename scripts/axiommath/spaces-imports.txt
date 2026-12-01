@@ -230,3 +230,14 @@ StacksFrontier.AlgebraicGeometry.Spaces.ModulePushforwardGlobalSections
 StacksFrontier.AlgebraicGeometry.Spaces.ModuleHigherPushforwardEtaleBaseChange
 StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparisonDef
 StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.GlobalSectionsCorepresentable
+# wave14/gl26-section11 (Spaces/Elliptic/FibreGorenstein.lean, proof of GL26 Theorem 1.7): the
+# Gorenstein locus of a flat morphism locally of finite presentation commutes with arbitrary
+# base change (Stacks 0E19, `isGorensteinAt_pullback_locus`), its invariance and étale-chart
+# reading, and Gorenstein schemes over a field (Stacks 0C04, 0C05).  1 002 modules beyond the
+# list above (total closure 6 569), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Locus
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.EtaleCharts
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Invariance
+StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
+StacksFrontier.AlgebraicGeometry.Duality.GorensteinMorphisms.OverAField
+StacksFrontier.AlgebraicGeometry.Variety.Defs.Fibre

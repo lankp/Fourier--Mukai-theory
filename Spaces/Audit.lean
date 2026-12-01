@@ -50,6 +50,7 @@ import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
@@ -1430,6 +1431,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isProper_of_fibre
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.exists_fibre
 #print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv
+#print axioms RelativeFM.Spaces.Elliptic.isGorenstein_of_fibre
 -- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
 #print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf
