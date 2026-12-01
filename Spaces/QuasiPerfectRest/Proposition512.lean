@@ -40,14 +40,18 @@ only for a universe reason: the wrapper asks for coproducts indexed by the unive
 while the morphisms of `D_qc(X)` lie in `Type (u + 1)` and its coproducts are `Type u`-indexed;
 the AxiomMath dévissage transports to a locally small model.
 
-## Statement and differences from GL26
+## Rendering
 
-* `𝐑𝓗om(E, -) = qcHom adjY E` for a coherator `adjY` of `Y` (Lemma 2.11); `f^×` is
-  `Duality.upperTimes`; `f` satisfies `IsQcqsHom` and `X` is quasi-compact, as in Lemma 5.11.
-  A coherator `adjX` of `X` is also an argument (it exists, `coheratorAdj`; it is used only to see
-  that `G ⊗^L -` preserves coproducts).
-* GL26 says "there exists an isomorphism"; the Lean statement proves that the canonical morphism
-  is one, naturally in `B`.
+`𝐑𝓗om(E, -) = qcHom adjY E` for a coherator `adjY` of `Y` (Lemma 2.11); `f^×` is
+`Duality.upperTimes`; `f` satisfies `IsQcqsHom` and `X` is quasi-compact, as in Lemma 5.11.  A
+coherator `adjX` of `X` is also an argument (it exists, `coheratorAdj`; it is used only to see
+that `G ⊗^L -` preserves coproducts).
+
+## Deviations
+
+Deviation (stronger): GL26 states that there exists an isomorphism
+`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ≅ 𝐑𝓗om(E, f^×(G ⊗^L B))`; the Lean statement proves that the canonical
+morphism is an isomorphism, naturally in `B`.
 
 ## Inputs
 

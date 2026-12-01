@@ -29,7 +29,7 @@ representative of `p`, is open (`lemma_6_7_unconditional`; independent of the re
   and lies in the locus.
 
 GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W; the fibres at residue field
-points used here are equivalent by 068W.  The Noetherianity of `X` is not used.
+points used here are equivalent by 068W.
 -/
 
 noncomputable section
@@ -176,8 +176,9 @@ Proof (GL26's): at `p`, an affine étale chart `U` with a point `z` over `p`
 (Lemma 3.8), and Stacks 0BYP on the chart (Letz, Proposition 2.5; `exists_basicOpen_isBounded`)
 gives an open `D(f) ∋ z` of `U` on which every derived fibre is perfect; its image in `|X|` is
 open (étale morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_isEtale`, Stacks
-03IR).  Over a field, perfect is bounded (`perf_iff_dbqc_of_representative`).  The
-Noetherianity of `X` is not used: `E` pseudo-coherent, quasi-coherent and bounded below suffice. -/
+03IR).  Over a field, perfect is bounded (`perf_iff_dbqc_of_representative`).
+
+The Noetherian hypothesis `_hN` is not used by the proof. -/
 theorem lemma_6_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (_hN : IsNoetherianSpace hZ X) {E : D B S hS X} (hE : DbCoh X E) :
     IsOpen {p : Pts X | ∃ s : Representative X, s.Represents p ∧

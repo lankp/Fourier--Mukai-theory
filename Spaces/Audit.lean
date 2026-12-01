@@ -31,6 +31,9 @@ import Spaces.Properness.Theorem13
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.EssentiallyDense
+import Spaces.Mates.DeltaMonoidal
+import Spaces.Mates.MonoidalClosed
+import Spaces.Mates.MonoidalPseudofunctor
 import Spaces.Mates.MonoidalPull
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.TorCharts
@@ -53,7 +56,9 @@ import Spaces.Elliptic.CounitComparison
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
+import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.FibreTwist
@@ -1168,6 +1173,30 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.symmetricDqc
 #print axioms RelativeFM.Spaces.Mates.tensorObj_monoidalDqc_eq_tensorQc
 #print axioms RelativeFM.Spaces.Mates.tensorUnit_monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.tensorRight_monoidalDqc
+#print axioms RelativeFM.Spaces.Mates.monoidalClosedDqc
+#print axioms RelativeFM.Spaces.Mates.ihom_monoidalClosedDqc
+#print axioms RelativeFM.Spaces.Mates.monoidalClosedDqcOfQcqs
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_of_whiskerRight
+#print axioms RelativeFM.Spaces.Mates.adjQc
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_pullId_qc
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_pushId_qc
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_pushComp_qc
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_monoidal
+#print axioms RelativeFM.Spaces.Mates.tensorCommShift₂
+#print axioms RelativeFM.Spaces.Mates.tensorCommShift₂_commShiftObj
+#print axioms RelativeFM.Spaces.Mates.tensorCommShift₂_commShiftFlipObj
+#print axioms RelativeFM.Spaces.Mates.sheafHomCommShift
+#print axioms RelativeFM.Spaces.Mates.tensorSheafHomAdj_commShift
+#print axioms RelativeFM.Spaces.Mates.sheafHom_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.sheafHom_flip_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.qcHomCommShift
+#print axioms RelativeFM.Spaces.Mates.tensorQcRightQcHomAdj_commShift
+#print axioms RelativeFM.Spaces.Mates.qcHomFlip
+#print axioms RelativeFM.Spaces.Mates.qcHomFlip_obj
+#print axioms RelativeFM.Spaces.Mates.qcHomFlipCommShift
+#print axioms RelativeFM.Spaces.Mates.qcHomFlip_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.MonoidalShiftStatement
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom
@@ -1401,6 +1430,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_μ_comp_counit
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_rightAdjointLaxMonoidal_ε_comp_counit
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_mateEquiv
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_conjugateEquiv
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.app_unit_comp_η_of_δ
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_of_δ
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pushPairing_eq_μ
@@ -1454,6 +1484,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_obj₃
 #print axioms RelativeFM.Spaces.Dbcoh.dbCoh_shift
+#print axioms RelativeFM.Spaces.Dbcoh.isTriangulated_dbCoh
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagIdeal
 #print axioms RelativeFM.Spaces.Elliptic.geometricallyConnected_of_geometricallyIrreducible
@@ -1477,6 +1508,19 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.centralNatTrans_app_structureObj
 #print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
+#print axioms RelativeFM.Spaces.Elliptic.globalFunctionsIsField_of_isIso
+#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero_of_map
+#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_map
+#print axioms RelativeFM.Spaces.Elliptic.exists_generator_of_map
+#print axioms RelativeFM.Spaces.Elliptic.exists_finset_of_map
+#print axioms RelativeFM.Spaces.Elliptic.finite_of_map
+#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_eq_zero_of_map
+#print axioms RelativeFM.Spaces.Elliptic.fibre_isIso_of_ne_zero
+#print axioms RelativeFM.Spaces.Elliptic.fibre_exists_generator
+#print axioms RelativeFM.Spaces.Elliptic.fibre_ext_eq_zero
+#print axioms RelativeFM.Spaces.Elliptic.fibre_finite
+#print axioms RelativeFM.Spaces.Elliptic.fibre_bounded
+#print axioms RelativeFM.Spaces.Elliptic.fibre_serre
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point

@@ -29,12 +29,10 @@ Let `r` be either projection; `r` is flat (base change of `f`) and `Δ_f ≫ r =
   immersion, Stacks 07U2), so `R(Δ_f)_*` is `t`-exact on `D_qc` (Stacks 08F7, 073H).  The third
   term `C_f ⊗^L Lr^*A` is then in `D^b_qc` (two out of three), which is Definition 4.1.
 
-## Differences from GL26
+## Rendering
 
 * The proof checks Definition 4.1 (`def:relative_perf_stacks`) directly, as GL26's does; no other
   result of GL26 is used.
-* Only "`f` separated (part of proper) and flat" is used (`lemma_11_1_of`); `lemma_11_1` carries
-  the paper's hypotheses.
 * The projections are `pullback.fst f f` (GL26's `p`) and `pullback.snd f f` (GL26's `q`).
 
 ## Inputs
@@ -127,7 +125,11 @@ theorem isRelativelyPerfect_diagCone (hf : IsProperHom f) (r : pullback f f ⟶ 
 
 include h06UQ h08F4 h08FA hIN hex hle in
 /-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) with only the hypotheses its proof uses
-(`f` proper and flat): `C_f` is relatively perfect for both projections `p, q : Y ×_X Y ⟶ Y`. -/
+(`f` proper and flat): `C_f` is relatively perfect for both projections `p, q : Y ×_X Y ⟶ Y`.
+
+Deviation (stronger): `f` is assumed proper and flat, not between Noetherian spaces (the proof
+uses that `f` is separated and flat); GL26 assumes `f` a proper flat morphism of Noetherian
+algebraic spaces, as `lemma_11_1` does. -/
 theorem lemma_11_1_of (hf : IsProperHom f) (hfl : IsFlatHom f) :
     IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
       IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=

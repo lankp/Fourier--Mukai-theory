@@ -381,8 +381,9 @@ and quasi-separated.  Still conditional on flat base change for the face
 `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat pulled morphism; an open item).
 
 Deviation (stronger): The hypotheses "Noetherian", "proper", "flat" of Setup 2.20
-(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `t'` quasi-compact and
-quasi-separated (it follows from Setup 2.20 by base change). -/
+(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `f'₂` flat and `t₁`,
+`t'` quasi-compact and quasi-separated (`SpacesVerified.lemma_10_1_unconditional`; they follow
+from Setup 2.20 by base change). -/
 theorem lemma_10_1_of (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E)) (hIN : Tag08INInput B S hS)
     (h4 : Tag08F4Input B S hS) (hqc : IsQuasiCompact B S hS C.t'.hom)

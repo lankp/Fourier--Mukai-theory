@@ -43,9 +43,8 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26):
   reflects the aisles (`Hⁱ(Φ M) ≅ Hⁱ(M)^~`, and `M ↦ M^~` reflects zero objects because `Φ` is
   fully faithful), so the transported `t`-structure on `D_{qc,V(I)}(Spec R)` is the standard one.
 * `satisfiesStandardWA_of_iso`, `corollary_1_2_standard`, `corollary_1_2_standard_nonVacuity`:
-  **Corollary 1.2**, standard W.A., by LP26's induction (Stacks 09IT) as `corollary_1_2`, without
-  the paper's quasi-finite-diagonal hypothesis (stronger than the paper's statement, for the
-  reason given at `corollary_1_2`); non-vacuity at an affine `h_{T₀}` with a point (`Spec ℤ`,
+  **Corollary 1.2**, standard W.A., by LP26's induction (Stacks 09IT) as `corollary_1_2`;
+  non-vacuity at an affine `h_{T₀}` with a point (`Spec ℤ`,
   `corollary_1_2_int_witness`).
 
 ## Proof (LP26's)
@@ -895,9 +894,7 @@ algebraic spaces: a quasi-compact quasi-separated algebraic space `X` satisfies 
 approximation data on `D_{qc,S}(X)` whose `t`-structure is the standard one.  This is what LP26's
 proof establishes ("We establish standard W.A., which is stronger than the first claim").
 
-As `corollary_1_2`, without LP26's hypothesis of quasi-finite separated diagonal (the induction
-starts at the empty open subspace, so only affine spaces enter); the statement is therefore
-stronger than the paper's.  Proof: LP26's induction (Stacks 09IT), with Proposition 5.8 in its
+Proof: LP26's induction (Stacks 09IT), with Proposition 5.8 in its
 standard form (`proposition_5_8_standard`), the affine case `satisfiesStandardWA_space` and
 `satisfiesStandardWA_of_iso`. -/
 theorem corollary_1_2_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)

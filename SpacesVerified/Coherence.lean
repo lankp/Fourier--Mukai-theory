@@ -32,8 +32,8 @@ steps of LP26's proof of Lemma 5.9 on the preferred class are unconditional too:
 `inPreferredClass_standardTStructure_unconditional` (the standard `t`-structure lies in the
 preferred class) and `minusC_boundedC_eq_standard_unconditional` (`𝒯^-_c`, `𝒯^b_c` computed for
 it), for `X` qcqs; the `…_of_standardWA_unconditional` forms keep standard W.A. as hypothesis.  The statements are those of
-`Spaces/LP26/Coherence.lean`, with the differences from the paper recorded there (LP26's
-hypothesis of quasi-finite separated diagonal is not needed).  The instance hypotheses that
+`Spaces/LP26/Coherence.lean`, with the differences from the paper recorded there.  The instance
+hypotheses that
 `D_QCoh(𝒪_X)` and `D_T(𝒪_X)` are triangulated (Stacks 06UQ and `SupportTriangulatedInput`,
 proved) are supplied by the local instances `isTriangulated_qcohDerived'`,
 `isTriangulated_support'`.  The instance context is that of `Spaces/LP26/Coherence.lean`.
@@ -85,8 +85,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), last clause, unconditional: if `X` is a
 Noetherian algebraic space and `T ⊆ |X|` is closed with quasi-compact complement, then
 `D_{qc,T}(X)` is coherent (`IsCoherent.{u}`, LP26 §2 and CHNS, Definition 10.1.1)
-(`Spaces.LP26.corollary_1_2_coherent` with its inputs proved).  As there, LP26's hypothesis of
-quasi-finite separated diagonal is not needed. -/
+(`Spaces.LP26.corollary_1_2_coherent` with its inputs proved). -/
 theorem corollary_1_2_coherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ) :

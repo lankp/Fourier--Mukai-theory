@@ -61,13 +61,10 @@ perfect by Proposition 3.12 (`prop:perfectness`), so `L(t^p_1)^*M` is perfect an
 applies Proposition 3.12 on the fibre `Y^p_1` to `L(t^p_1)^*M`, which is pseudocoherent but need
 not be bounded (`t^p_1` is not flat).
 
-Deviation (proof): The compact generator is an arbitrary compact generator `G` of
-`D_qc(Y₁ ×_S Y₂)`, and `L(t'_p)^*G` is a compact generator because `t'_p` is quasi-affine; GL26
-takes `G = L(g₁)^*G₁ ⊗^L L(g₂)^*G₂` and uses Lemma 5.4 (`lem:neeman2023cor5_10`) for its
-pullback.  "Relatively perfect iff `R(g^p_1)_*` of the twist is perfect" is obtained from
-Lemma 5.7 (`lem:f_perf_implies_perf_preserved`) and Proposition 6.2 (`prop:stacky_all_coincide`)
-in place of Theorem 1.3 (`thm:stacky_all_coincide`); tor-independent base change (Stacks 08IQ,
-08IR) is flat base change here, `g₁` being flat.
+Deviation (proof): `G` is any compact generator of `D_qc(Y₁ ×_S Y₂)` (`L(t'_p)^*G` is one since
+`t'_p` is quasi-affine), so Lemma 5.4 (`lem:neeman2023cor5_10`) is not used; and "relatively perfect
+iff quasi-perfect" comes from Lemma 5.7 (`lem:f_perf_implies_perf_preserved`) and Proposition 6.2
+(`prop:stacky_all_coincide`) in place of Theorem 1.3 (`thm:stacky_all_coincide`).
 
 Deviation (stronger): The openness of the locus over `Y₁` uses only `f₁` proper and `f₂` proper
 and flat (`isOpen_relPerfLocusFst`), and over `Y₂` only `f₁` proper and flat and `f₂` proper.

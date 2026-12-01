@@ -59,11 +59,20 @@ the content is that the conjugate composition law is coherent (`PullPseudofuncto
   `Spaces/Mates/DeltaQc.lean` (on `D_qc`, with Stacks 06UQ), not in this file.
 * **Monoidal.**  `Spaces/Mates/Monoidal.lean`: `D(𝒪_X)` and `D_qc(X)` are symmetric monoidal
   categories with product `⊗^L` and unit `𝒪_X` (Stacks 0FPT, 08F5);
-  `Spaces/Mates/MonoidalPull.lean`: `Lf^*` is a monoidal functor on `D(𝒪)` and on `D_qc`
-  (Stacks 07A4, with one tagged input).  Open: "closed" (the internal Hom of `D_qc`), `Lf^*`
-  symmetric monoidal, `d_{f,g}` monoidal, and the monoidal structure of `Rf_*` (item (3) of the
-  proof with Stacks 0FPK–0FPN, and Stacks 0B6C in item (5)); AxiomMath's statements for these
-  are outside the import closure of `Spaces`.
+  `Spaces/Mates/MonoidalClosed.lean`: "closed", `D_qc(X)` is monoidal closed with internal Hom
+  `𝐑𝓗om(E, -)` of Lemma 2.11 (`monoidalClosedDqc`, `monoidalClosedDqcOfQcqs` with Stacks 0CR4);
+  `Spaces/Mates/MonoidalPull.lean`, `Spaces/Mates/BraidedPull.lean`: `Lf^*` is a symmetric monoidal
+  functor (Stacks 07A4, tagged inputs); `Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`:
+  `d_{f,g}` is monoidal (`isMonoidal_pullComp_qc`); `Spaces/Mates/MonoidalPseudofunctor.lean`:
+  so are `L(𝟙)^* ≅ 𝟭`, `R(𝟙)_* ≅ 𝟭` and `c_{f,g}` (`lemma_2_13_monoidal`)
+  for the lax monoidal structure of `Rf_*` as right adjoint of `Lf^*`
+  (`Adjunction.rightAdjointLaxMonoidal`), whose tensorator is the relative cup product (Stacks
+  0B6C, `BaseChangeAdjoints.pushPairing_eq_μ`); the projection maps are invertible (Stacks 08IN,
+  `BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13`).
+  `Spaces/Mates/DeltaMonoidal.lean`: `⊗^L` and `𝐑𝓗om` are `Δ`-functors in each variable and the
+  tensor–Hom adjunction is compatible with the shifts; the compatibility of the associativity,
+  unit and symmetry constraints with the shifts (Stacks 0FPK–0FPN) is `MonoidalShiftStatement`,
+  not proved.
 
 So this file proves the part of Lemma 2.13 that GL26 §7 uses (footnote `fn:lipman_is_formal`:
 Lemmas 7.12, 7.13, 7.17, 7.21 are formal consequences of it): an adjoint pair of pseudofunctors
@@ -144,8 +153,9 @@ abstract setting of GL26 §7.2.
 
 This renders the pseudofunctor and adjunction part of Lipman (3.6.10); the table in the module
 docstring gives the correspondence field by field.  The `Δ` part is in `Spaces/Mates/DeltaQc.lean`.
-The monoidal part is in `Spaces/Mates/Monoidal.lean` and `Spaces/Mates/MonoidalPull.lean`, in
-part; see the module docstring.  Inputs: Stacks 08F4, 08FA (1). -/
+The monoidal part is in `Spaces/Mates/Monoidal.lean`, `MonoidalClosed.lean`, `MonoidalPull.lean`,
+`BraidedPull.lean` and `Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`; see the module
+docstring.  Inputs: Stacks 08F4, 08FA (1). -/
 abbrev lemma_2_13 : PullPushData (Sp B S hS hZ) := (dqc hZ h08F4 h08FA).toPullPushData
 
 section Fields

@@ -1,0 +1,26 @@
+\begin{proof}
+	By \Cref{prop:stacky_all_coincide}, $E$ is $f$-quasi-perfect.
+	By \Cref{rmk:relative_perfects1}, $E$ has bounded cohomology.
+	By \Cref{lem:neeman187}, there exists a natural isomorphism $f^\times \to f^!$, and so $f^\times \mathcal{O}_X \cong f^! \mathcal{O}_X$.
+	By \Cref{lem:upper_shriek_coherent_cohomology}, $f^! D^+_{\operatorname{coh}}(X)\subseteq D^+_{\operatorname{coh}}(Y)$.
+	As $\mathcal{O}_X \in D^+_{\operatorname{coh}}(X)$, it follows that $f^\times \mathcal{O}_X \cong f^! \mathcal{O}_X\in D^+_{\operatorname{coh}}(Y)$.
+	Applying \Cref{lem:quasi-perfect_bounded}, $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(E, f^\times \mathcal{O}_X) \in D^b_{\operatorname{coh}}(Y)$.
+	Then \Cref{prop:ballard_quasi_perfect_involution} shows that the canonical morphism
+	\begin{displaymath}
+		\nu\colon E \to \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (E,f^\times \mathcal{O}_{X}) , f^\times \mathcal{O}_{X})
+	\end{displaymath}
+	is an isomorphism.
+	Since $E$ and $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(E, f^\times \mathcal{O}_X)$ are pseudocoherent and $f^\times \mathcal{O}_X$ is bounded below, \Cref{lem:internal_hom} and \cite[\href{https://stacks.math.columbia.edu/tag/0A8A}{Tag 0A8A}]{StacksProject} identify $\nu$ with the canonical morphism
+	\begin{displaymath}
+		E \to \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}} (\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}} (E,f^\times \mathcal{O}_{X}) , f^\times \mathcal{O}_{X}),
+	\end{displaymath}
+	which is therefore an isomorphism.
+	As $E$ and $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(E, f^\times \mathcal{O}_X)$ are bounded pseudocoherent complexes, $E$ is derived $f^\times \mathcal{O}_X$-reflexive.
+	Derived reflexivity is invariant under replacing $f^\times \mathcal{O}_X$ by an isomorphic object (see the proof of the last claim of \Cref{lem:derived_reflexive_by_covers}), so $E$ is derived $f^! \mathcal{O}_X$-reflexive.
+	In particular, the canonical morphism
+	\begin{displaymath}
+		E \to \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}} (\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}} (E,f^! \mathcal{O}_{X}) , f^! \mathcal{O}_{X})
+	\end{displaymath}
+	is an isomorphism.
+	As $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(E, f^! \mathcal{O}_X)$ is pseudocoherent and $f^! \mathcal{O}_X$ is bounded below, \Cref{lem:internal_hom} and \cite[\href{https://stacks.math.columbia.edu/tag/0A8A}{Tag 0A8A}]{StacksProject} show that this is the canonical morphism $E\to \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} ( \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(E, f^! \mathcal{O}_{X}) , f^! \mathcal{O}_{X})$, which proves the first claim.
+\end{proof}

@@ -1,0 +1,29 @@
+\begin{proof}
+	We only prove the case of being relatively perfect over $Y_1$, since the other follows analogously.
+
+	First, \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine1} implies \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine2}.
+	Let $t\colon T\to S$ be a quasi-affine morphism from a Noetherian algebraic space.
+	By base change, $t_1$ is quasi-affine, and each algebraic space in \eqref{diag:fm_cube_pullback} is Noetherian (see \Cref{rmk:fm_cube_pullback}).
+	Consider the fibered square
+	\begin{displaymath}
+		\begin{tikzcd}
+			{Y_1\times_{S} Y_2\times_{S} T} & {Y_1\times_{S} T} \\
+			{Y_1\times_{S} Y_2} & {Y_1.}
+			\arrow["{g_2^\prime}", from=1-1, to=1-2]
+			\arrow["{t^\prime}"', from=1-1, to=2-1]
+			\arrow["{t_1}", from=1-2, to=2-2]
+			\arrow["{f^\prime_2}"', from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{displaymath}
+	It is a face of \eqref{diag:fm_cube_pullback}, hence tor-independent by \Cref{lem:fm_cube_locally_finite_tor_dimension}.
+	The proof of \Cref{prop:relative_perfect_smooth_locality_ascent} uses the flatness of $s$ only through the base change isomorphism $\mathbf{L}f^\ast \mathbf{R}s_\ast \cong \mathbf{R}s^\prime_\ast \mathbf{L}(f^\prime)^\ast$, which holds for every tor-independent fibered square \cite[\href{https://stacks.math.columbia.edu/tag/08IR}{Tag 08IR}]{StacksProject}.
+	Applying it to the square above with $s = t_1$, the $f^\prime_2$-perfect complex $K$ has $g^\prime_2$-perfect derived pullback $\mathbf{L}(t^\prime)^\ast K$; that is, $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over $Y_1\times_S T$.
+	Moreover, \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine2} implies \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine3} because $S$ is quasi-separated \cite[\href{https://stacks.math.columbia.edu/tag/09TF}{Tag 09TF}]{StacksProject}.
+	Clearly, \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine3} $\implies$
+	\eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine3_closed} $\implies$
+	\eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine3_closed_some}.
+	By \Cref{prop:reflecting_bounded_pseudocoherence_perfectness3}, \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine3_closed_some} implies \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine1}.
+
+	Furthermore, \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine1} implies \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine4}: take $t = 1_{S}$, which is quasi-affine and faithfully flat, and apply \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine1} $\implies$ \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine2}.
+	Lastly, by \Cref{prop:reflecting_bounded_pseudocoherence_perfectness1}, \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine4} implies \eqref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine1}.
+\end{proof}

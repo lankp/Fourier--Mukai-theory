@@ -68,7 +68,7 @@ Lean `v4.35.0`, Mathlib `v4.35.0`, AxiomMath/Stacks `f56a316` (pinned).
 export PATH="$HOME/.elan/bin:$PATH"
 lake exe cache get                      # Mathlib oleans
 lake build                              # FourierMukai, WeakApprox, StatementCheck
-lake build Spaces                       # ~4 900 AxiomMath modules, ~1 h the first time
+lake build Spaces                       # ~6 700 AxiomMath modules, more than an hour the first time
 scripts/check_statements.sh             # pinned statements (also --spaces, --verified)
 ```
 

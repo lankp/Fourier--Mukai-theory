@@ -50,8 +50,12 @@ representative: if it is one at `x`, then `p ∈ U`, every representative of `p`
 that of `L(t')^*E` at `z`, is an equivalence.  The same ingredients (Lemma 12.2 for `E_j` is what
 Corollary 12.4 for `E_j` rests on), without the algebraic space `T ×_S U`.
 
-In (2), `T` is any algebraic space: Noetherianity of `T` is not used.  The hypotheses "`Y₁`, `Y₂`
-Noetherian" of the statement follow from `S` Noetherian and `f_i` proper.
+The hypotheses "`Y₁`, `Y₂` Noetherian" of the statement follow from `S` Noetherian and `f_i`
+proper.
+
+## Deviations
+
+Deviation (stronger): In (2), `T` is any algebraic space; GL26 states (2) for `T` Noetherian.
 
 ## Non-vacuity
 
@@ -238,7 +242,7 @@ Corollary 1.4, `h14`, and Lemma 6.1, `h61`): let `f_i : Y_i ⟶ S'` be proper fl
 with `S'` Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then (1) `FM(E)` is open in `|S'|`;
 (2) `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'`; and whether the fibre
 transform of `E` at a representative of a point is an equivalence does not depend on the
-representative.  GL26 states (2) for `T` Noetherian; not needed (module docstring). -/
+representative.  `T` is any algebraic space (module docstring). -/
 theorem theorem_12_9 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {E : D B S hS (pullback f₁ f₂)} (hE : DbCoh _ E) :
