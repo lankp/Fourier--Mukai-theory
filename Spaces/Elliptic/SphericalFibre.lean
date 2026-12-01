@@ -27,10 +27,14 @@ field-valued point of the base, `C` the fibre):
 
 ## The fibre object
 
-In `EllipticFibreStatement` the fibre is the pullback `Y ×_X Spec k` of algebraic spaces
-(`pullback f x.hom`, with `π = pullback.snd f x.hom`), which is where Theorem 10.13 and
-Proposition 11.4 place the fibre transform.  `IsSphericalFibre π` and
-`SphericalFibreTwistStatement` are stated for an arbitrary `π : C ⟶ Spec K`.
+Theorem 10.13 and Proposition 11.4 place the fibre transform on the pullback `Y ×_X Spec k` of
+algebraic spaces (`pullback f x.hom`, with `pullback.snd f x.hom`).  In `EllipticFibreStatement`
+the fibre is any algebraic space `C` with an isomorphism `e : C ≅ Y ×_X Spec k`, and the facts are
+about `e.hom ≫ pullback.snd f x.hom : C ⟶ Spec k`; the statement "an equivalence on `D^b_coh`" is
+carried across `e` (`isEquivalenceOn_transform_diagCone_of_iso`,
+`Spaces/Elliptic/Theorem17.lean`).
+`IsSphericalFibre π` and `SphericalFibreTwistStatement` are stated for an arbitrary
+`π : C ⟶ Spec K`.
 
 ## What is not assumed
 
@@ -116,12 +120,15 @@ def SphericalFibreTwistStatement : Prop :=
 /-- **The fibres of an elliptic fibration are spherical** (GL26, proof of Theorem 1.7,
 `thm:elliptic_fibration_autoequivalence`, first paragraph): for an elliptic `X`-fibration
 `f : Y ⟶ X`, every closed point of `|X|` has a representative `x : Spec k ⟶ X` such that the
-structure sheaf of the fibre `Y ×_X Spec k ⟶ Spec k` is spherical (`IsSphericalFibre`).  GL26
+structure sheaf of the fibre `Y ×_X Spec k ⟶ Spec k` is spherical (`IsSphericalFibre`).  The fibre
+may be given as any algebraic space `C` with an isomorphism `e : C ≅ Y ×_X Spec k` (for instance
+the algebraic space of the scheme `W` of `FibreIsScheme`), the morphism being `C ⟶ Spec k`.  GL26
 takes `k` algebraically closed; the fibre is then a proper Gorenstein curve of genus one with
 `H⁰(𝒪) = k` (Stacks 0FD2) and trivial dualizing sheaf (Stacks 0FW1). -/
 def EllipticFibreStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X),
     IsEllipticFibration hZ f → ∀ p : Pts X, IsClosedPt p →
-      ∃ x : Representative X, x.Represents p ∧ IsSphericalFibre (pullback.snd f x.hom)
+      ∃ (x : Representative X) (C : AlgebraicSpaces B S hS) (e : C ≅ pullback f x.hom),
+        x.Represents p ∧ IsSphericalFibre (e.hom ≫ pullback.snd f x.hom)
 
 end RelativeFM.Spaces.Elliptic

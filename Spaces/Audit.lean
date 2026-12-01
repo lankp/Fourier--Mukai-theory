@@ -1562,5 +1562,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_shift
 #print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_of_iso
 #print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transform_diagCone_of
+#print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transform_diagCone_of_iso
 #print axioms RelativeFM.Spaces.Elliptic.sphericalFibreTwist_of
 #print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of

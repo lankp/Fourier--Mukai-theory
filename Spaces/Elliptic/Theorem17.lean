@@ -5,7 +5,7 @@ import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Statements.Main
 import Spaces.DescentAscent.Lemma109
-import Spaces.Openness.Restriction
+import Spaces.Openness.IsoTransport
 
 /-!
 # GL26 Theorem 1.7 over algebraic spaces
@@ -23,6 +23,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   on `D^b_coh`" is invariant under shifts and isomorphisms of the kernel;
 * `isEquivalenceOn_transform_diagCone_of`: the fibre statement for `C_π`, from the twist theorem
   (`isEquivalence_resFunctor_diagCone`) and the geometric inputs;
+* `isEquivalenceOn_transform_diagCone_of_iso`: it is invariant under isomorphisms of the fibre;
 * `sphericalFibreTwist_of`: `SphericalFibreTwistStatement`;
 * **`theorem_1_7_of`: Theorem 1.7**, as stated (`Statements.theorem_1_7SpacesStatement`).
 
@@ -154,6 +155,47 @@ theorem isEquivalenceOn_transformOver_of_iso {K K' : D B S hS (pullback g₁ g�
 
 end Shift
 
+section IsoTransport
+
+variable (h08F4 : Tag08F4Input B S hS) (hex : Conservative.FlatPullbackExactInput B S hS)
+  (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
+  (hIR : Mates.Tag08IRInput B S hS) (hU : PullUnitCompInput B S hS)
+  (hsymm : Mates.TorIndependentSymmInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
+  {C' C P : AlgebraicSpaces B S hS} (π : C ⟶ P) (e : C' ≅ C)
+
+/-- `C ×_P C ≅ C' ×_P C'` for an isomorphism `e : C' ≅ C` over `P`. -/
+def pullbackIsoOfIso : pullback π π ≅ pullback (e.hom ≫ π) (e.hom ≫ π) where
+  hom := pullback.map π π (e.hom ≫ π) (e.hom ≫ π) e.inv e.inv (𝟙 P) (by simp) (by simp)
+  inv := pullback.map (e.hom ≫ π) (e.hom ≫ π) π π e.hom e.hom (𝟙 P) (by simp) (by simp)
+  hom_inv_id := by ext <;> simp
+  inv_hom_id := by ext <;> simp
+
+include h08F4 hex h08H4 hIR hU hsymm hTF in
+/-- **The fibre statement is invariant under isomorphisms of the fibre**: for `e : C' ≅ C` and
+`π : C ⟶ P`, if `Φ_{C_{π'}}` is an autoequivalence of `D^b_coh(C')` for `π' = e ≫ π`, then
+`Φ_{C_π}` is one of `D^b_coh(C)`.  The cone base-changes along the isomorphism
+`C ×_P C ≅ C' ×_P C'` (`nonempty_pull_structureCone_iso`), and integral transforms of isomorphic
+spans are conjugate (`Openness.fFOrEquivOn_spanTransform_of_iso`). -/
+theorem isEquivalenceOn_transform_diagCone_of_iso (hπ' : IsProperHom (e.hom ≫ π))
+    (h : IsEquivalenceOn (DbCoh C') (DbCoh C')
+      (transformOver (e.hom ≫ π) (e.hom ≫ π) (diagCone (e.hom ≫ π)))) :
+    IsEquivalenceOn (DbCoh C) (DbCoh C) (transformOver π π (diagCone π)) := by
+  have sq : IsPullback e.inv (pullback.diagonal π) (pullback.diagonal (e.hom ≫ π))
+      (pullbackIsoOfIso π e).hom :=
+    IsPullback.of_horiz_isIso ⟨by ext <;> simp [pullbackIsoOfIso]⟩
+  obtain ⟨κ⟩ := nonempty_pull_structureCone_iso hU hIR sq (isQuasiCompact_diagonal _ hπ')
+    (isQuasiSeparated_diagonal _)
+    (hsymm (hTF (pullbackIsoOfIso π e).hom (pullback.diagonal (e.hom ≫ π))
+      (Openness.isFlatHom_of_iso (pullbackIsoOfIso π e))))
+  exact Openness.fFOrEquivOn_spanTransform_of_iso true (fun X => DbCoh X)
+    (fun _ => inferInstance)
+    (fun i E hE => Openness.dbCoh_pull_iso i h08F4 hex h08H4 hE)
+    (pullback.fst (e.hom ≫ π) (e.hom ≫ π)) (pullback.snd (e.hom ≫ π) (e.hom ≫ π))
+    (diagCone (e.hom ≫ π)) (pullback.fst π π) (pullback.snd π π) (diagCone π) e.symm e.symm
+    (pullbackIsoOfIso π e) (by simp [pullbackIsoOfIso]) (by simp [pullbackIsoOfIso]) κ.symm h
+
+end IsoTransport
+
 section Main
 
 variable (h06 : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
@@ -239,9 +281,10 @@ theorem sphericalFibreTwist_of : SphericalFibreTwistStatement B S hS := by
 
 variable (hIR : Mates.Tag08IRInput B S hS) (hU : PullUnitCompInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS) (hid : IsFlatIdInput B S hS)
+  (hTF : Mates.TorIndependentOfFlatInput B S hS)
 
 include h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK h08GK hps hft hN h08H4 hPq h08HP h073B
-  hqcs hiso hleT hpt hF htri h94 hqsA hext hsplit hIR hU hsymm hid in
+  hqcs hiso hleT hpt hF htri h94 hqsA hext hsplit hIR hU hsymm hid hTF in
 /-- **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`), as stated
 (`Statements.theorem_1_7SpacesStatement`): for an elliptic `X`-fibration `f : Y ⟶ X`,
 `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`.
@@ -270,13 +313,21 @@ theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
     hK.1.2 hK.2 h1 h2 true
   refine isEquivalenceOn_transformOver_shift h06 f f (diagCone f) (-1)
     ((h.out 1 4).2 fun p hp => ?_)
-  obtain ⟨x, hx, hs⟩ := hfib hZ f hf p hp
-  obtain ⟨e⟩ := proposition_11_4_cone_of f x.hom hIR hU hsymm hid hf.isProper hfl
-  exact ⟨x, hx, isEquivalenceOn_transformOver_of_iso _ _ e.symm
-    (isEquivalenceOn_transform_diagCone_of h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK
-      h08GK hps hft hN h08H4 hPq h08HP h073B hqcs hiso hleT hpt hF htri h94 hZ
-      (pullback.snd f x.hom) (isNoetherianSpace_space hqsA hZ x) (isProperHom_snd hf.isProper)
-      (isFlat_of_isPullback' (IsPullback.of_hasPullback f x.hom) hfl) hs (hext x) (hsplit x))⟩
+  obtain ⟨x, C, e, hx, hs⟩ := hfib hZ f hf p hp
+  obtain ⟨κ⟩ := proposition_11_4_cone_of f x.hom hIR hU hsymm hid hf.isProper hfl
+  -- the fibre `C ⟶ Spec k` is the base change of `f`: proper and flat
+  have sq : IsPullback (e.hom ≫ pullback.fst f x.hom) (e.hom ≫ pullback.snd f x.hom) f x.hom :=
+    IsPullback.of_iso (IsPullback.of_hasPullback f x.hom) e.symm (Iso.refl _) (Iso.refl _)
+      (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
+  have hπ' : IsProperHom (e.hom ≫ pullback.snd f x.hom) :=
+    (isProper_isStableUnderBaseChange B S hS).of_isPullback sq hf.isProper
+  exact ⟨x, hx, isEquivalenceOn_transformOver_of_iso _ _ κ.symm
+    (isEquivalenceOn_transform_diagCone_of_iso h08F4 hex h08H4 hIR hU hsymm hTF
+      (pullback.snd f x.hom) e hπ'
+      (isEquivalenceOn_transform_diagCone_of h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK
+        h08GK hps hft hN h08H4 hPq h08HP h073B hqcs hiso hleT hpt hF htri h94 hZ
+        (e.hom ≫ pullback.snd f x.hom) (isNoetherianSpace_space hqsA hZ x) hπ'
+        (isFlat_of_isPullback' sq hfl) hs (hext x) (hsplit x)))⟩
 
 end Main
 
