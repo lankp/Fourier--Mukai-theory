@@ -64,9 +64,23 @@ Regenerate after an intentional change:
 #check @RelativeFM.AffineSupportedSchemeBaseM1.neemanSupportedWeakApproximability_of_isAffine
 #check @RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg
 #check @RelativeFM.SphericalTwist.isEquivalence_twist
+#check @RelativeFM.Triang.instBicategory
+#check @RelativeFM.Triang.isAdjunctionInTriang_iff
+#check @RelativeFM.Bicategorical.lemma_C_1
+#check @RelativeFM.Triang.lemma_C_1
+#check @RelativeFM.Bicategorical.lemma_7_4
+#check @RelativeFM.Bicategorical.lemmaDef_7_10
+#check @RelativeFM.Triang.lemmaDef_7_10
 #print axioms RelativeFM.PrincipalNeemanM1.satisfiesPaperWA
 #print axioms RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported
 #print axioms RelativeFM.AffineSupportedSchemeBaseM1.neemanSupported_of_qc_closedComplement
 #print axioms RelativeFM.AffineSupportedSchemeBaseM1.neemanSupportedWeakApproximability_of_isAffine
 #print axioms RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg
 #print axioms RelativeFM.SphericalTwist.isEquivalence_twist
+#print axioms RelativeFM.Triang.instBicategory
+#print axioms RelativeFM.Triang.isAdjunctionInTriang_iff
+#print axioms RelativeFM.Bicategorical.lemma_C_1
+#print axioms RelativeFM.Triang.lemma_C_1
+#print axioms RelativeFM.Bicategorical.lemma_7_4
+#print axioms RelativeFM.Bicategorical.lemmaDef_7_10
+#print axioms RelativeFM.Triang.lemmaDef_7_10

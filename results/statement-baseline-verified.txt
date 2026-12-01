@@ -4923,6 +4923,20 @@ RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional : ∀
               RelativeFM.Spaces.Openness.AreFourierMukaiPartners f₁ f₂ →
                 RelativeFM.Spaces.Openness.AreFourierMukaiPartners (CategoryTheory.Limits.pullback.snd f₁ t)
                   (CategoryTheory.Limits.pullback.snd f₂ t)
+RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX : IsUnit RelativeFM.SpacesVerified.curveXCubedMinusX.Δ
+RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity : ∃ k x Z π,
+  AlgebraicGeometry.IsProper π ∧ RelativeFM.Spaces.Elliptic.IsGenusOneCurve π
+@RelativeFM.SpacesVerified.lemma_11_1_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    RelativeFM.Spaces.Statements.IsNoetherianSpace hZ Y →
+      RelativeFM.Spaces.Statements.IsProperHom f →
+        RelativeFM.Spaces.Statements.IsFlatHom f →
+          RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.Limits.pullback.fst f f)
+              (RelativeFM.Spaces.Elliptic.diagCone f) ∧
+            RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.Limits.pullback.snd f f)
+              (RelativeFM.Spaces.Elliptic.diagCone f)
 RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.PullUnitCompInput B S hS
 @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
@@ -5918,6 +5932,9 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
 'RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_11_1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.pullUnitComp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional' depends on axioms: [propext,
  Classical.choice,
