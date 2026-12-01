@@ -212,7 +212,25 @@ StacksFrontier.AlgebraicGeometry.Spaces.SupportClosedFiniteType
 # beyond the list above (total closure 5 113), free of MilnorPatching.Relative.
 StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.TriangulatedSubcategory
 StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.PseudoCoherenceAndTorAmplitudeGeneral
+# wave14/gl26-section11 (Spaces/Elliptic/FibreField.lean, FibreScheme.lean; proof of GL26
+# Theorem 1.7): extension of the ground field of a proper curve (dimension, genus, global
+# sections: Stacks 0BY9), global sections of a proper geometrically reduced and connected scheme
+# (Stacks 0BUG), Gorenstein local rings after a field extension (Stacks 0C03), properness of
+# represented morphisms (`presheaf_isProper_iff`).  446 modules beyond the list above (total
+# closure 5 559), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.BaseChange
+StacksFrontier.AlgebraicGeometry.ProperSectionsGeom.ReducedConnected
+StacksFrontier.AlgebraicGeometry.Duality.GorensteinSchemes.FieldExtension
+StacksFrontier.AlgebraicGeometry.Spaces.FiniteAffineProper
+# wave14/gl26-section11 (Spaces/Elliptic/ExtUnit.lean, proof of GL26 Theorem 1.7):
+# Hom(𝒪_X, F[n]) = Hⁿ(X, F) on the small étale site (global sections read in abelian groups,
+# `globalSectionsAb`; Ext out of a corepresenting object computes right derived functors).
+# 8 modules beyond the list above (total closure 5 567), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.ModulePushforwardGlobalSections
+StacksFrontier.AlgebraicGeometry.Spaces.ModuleHigherPushforwardEtaleBaseChange
+StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparisonDef
+StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.GlobalSectionsCorepresentable
 # GL26 Lemma 2.19 (wave14/gl26-section2-rest): Stacks 03WN, a composite of quasi-affine morphisms
 # is quasi-affine (`IsQuasiAffineHom.comp`, discharging `Conservative.QuasiAffineCompInput`).
-# Adds 1 module (total closure 5 114), free of MilnorPatching.Relative.
+# 1 module beyond the list above (total closure 5 568), free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineComposition

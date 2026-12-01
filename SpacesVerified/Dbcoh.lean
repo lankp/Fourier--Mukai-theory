@@ -125,7 +125,7 @@ theorem proposition_6_8_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hrel : Spaces.IsRelativelyPerfect (pullback.fst f₁ f₂) E) (A : D B S hS Y₁)
     (hA : DbCoh Y₁ A) : DbCoh Y₂ ((transformOver f₁ f₂ E).obj A) :=
   proposition_6_8_mp (tag08F4 B S hS) (tag08F5 B S hS) (pseudoCoherentPullback B S hS)
-    (tag08IK B S hS) (perfectQcoh B S hS) (tag08HP B S hS) (tag08FU2 B S hS) (tag073B B S hS)
+    (tag08IK B S hS) (perfectQcoh B S hS) (tag08HP B S hS) (tag073B B S hS)
     (openSubspaceQuasiCompact B S hS) (coherentOfIso B S hS) (tensorIsLE B S hS)
     (perfectTensorPseudoCoherent B S hS) (properNoetherian B S hS) (properness08GK B S hS)
     (properFiniteTypeSupport B S hS) (coherentFiniteType B S hS) hZ f₁ f₂ hS' hf₁ hf₂ hEq

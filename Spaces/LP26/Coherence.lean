@@ -364,8 +364,6 @@ theorem coherent_homology_truncLE_truncGE (hiso : CoherentOfIsoInput B S hS)
 the standard truncations of an object of `𝒯^-_c` lie in `𝒯^-_c` (Lemma 5.9,
 `lemma_5_9_minus_noetherian`, and `coherent_homology_truncLE_truncGE`). -/
 theorem standardMinusC_trunc (h0AED : Tag0AEDInput B S hS)
-    (h08G8 : PerfectPseudoCoherentInput B S hS) (h08FV : Tag08FVTwoInput B S hS)
-    (hle : PseudoCoherentFromOfIsLEInput B S hS) (h08FU : Tag08FU2Input B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
     (hiso : CoherentOfIsoInput B S hS) (hzero : CoherentOfIsZeroInput B S hS)
@@ -374,7 +372,7 @@ theorem standardMinusC_trunc (h0AED : Tag0AEDInput B S hS)
     (n : ℤ) :
     standardMinusC X T (((standardTStructure X T).truncLE n).obj Y) ∧
       standardMinusC X T (((standardTStructure X T).truncGE n).obj Y) := by
-  have h := lemma_5_9_minus_noetherian X h0AED h08G8 h08FV hle h08FU hpqc h08HP h073B hqcs h08IK
+  have h := lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcs h08IK
     hZ hN T hT hTc
   obtain ⟨hbd, hcoh⟩ := (h Y).1 hY
   obtain ⟨m, hm⟩ := (standardTStructure_minus_iff X T Y).2 hbd
@@ -464,8 +462,6 @@ theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Inp
     (hqsAff : AffineQuasiSeparatedInput B S hS)
     (hex : Affine.Tag06Z0ExactInput B S hS) (hq : Affine.Tag06Z0QcohInput B S hS)
     (h06Z0 : Affine.Tag06Z0Input B S hS) (h07TY : Affine.Tag07TYInput B S hS)
-    (h08G8 : PerfectPseudoCoherentInput B S hS) (h08FV : Tag08FVTwoInput B S hS)
-    (hle : PseudoCoherentFromOfIsLEInput B S hS) (h08FU : Tag08FU2Input B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
     (h08IK : Tag08IKInput B S hS) (hiso : CoherentOfIsoInput B S hS)
     (hzero : CoherentOfIsZeroInput B S hS)
@@ -480,10 +476,10 @@ theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Inp
   have : LocallySmall.{u} (DqcZ X T) := locallySmall_dqcZ h079Q _ _
   have : HasCoproducts.{u} (DqcZ X T) := hasCoproducts h08F3 hsum _ _ hT
   refine isCoherent_of_restricts W hW (fun Y hY => ?_) (fun Y hY n =>
-    standardMinusC_trunc X T h0AED h08G8 h08FV hle h08FU hpqc h08HP h073B hqcO h08IK hiso hzero
+    standardMinusC_trunc X T h0AED hpqc h08HP h073B hqcO h08IK hiso hzero
       hZ hN hT hTc Y hY n)
   exact (standardTStructure_minus_iff X T Y).2
-    (((lemma_5_9_minus_noetherian X h0AED h08G8 h08FV hle h08FU hpqc h08HP h073B hqcO h08IK hZ hN
+    (((lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcO h08IK hZ hN
       T hT hTc Y).1 hY).1)
 
 end Corollary
@@ -521,8 +517,6 @@ theorem corollary_1_2_coherent_nonVacuity (h06 : Tag06UQInput B S hS)
     (hqsAff : AffineQuasiSeparatedInput B S hS)
     (hex : Affine.Tag06Z0ExactInput B S hS) (hq : Affine.Tag06Z0QcohInput B S hS)
     (h06Z0 : Affine.Tag06Z0Input B S hS) (h07TY : Affine.Tag07TYInput B S hS)
-    (h08G8 : PerfectPseudoCoherentInput B S hS) (h08FV : Tag08FVTwoInput B S hS)
-    (hle : PseudoCoherentFromOfIsLEInput B S hS) (h08FU : Tag08FU2Input B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
     (h08IK : Tag08IKInput B S hS) (hiso : CoherentOfIsoInput B S hS)
     (hzero : CoherentOfIsZeroInput B S hS)
@@ -551,7 +545,7 @@ theorem corollary_1_2_coherent_nonVacuity (h06 : Tag06UQInput B S hS)
   refine ⟨_, rfl, hN, hcl, hco, inferInstance, inferInstance, fun {_ _} => ⟨?_, ?_⟩⟩
   · exact corollary_1_2_coherent h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
       h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb hEDSc
-      hempty hqcO h09IT hqsAff hex hq h06Z0 h07TY h08G8 h08FV hle h08FU hpqc h08HP h08IK hiso
+      hempty hqcO h09IT hqsAff hex hq h06Z0 h07TY hpqc h08HP h08IK hiso
       hzero hZ (baseSpace B S hS) hN Set.univ hcl hco
   · exact inPreferredClass_standardTStructure (baseSpace B S hS) Set.univ h079Q h08F3 hsum
       (corollary_1_2_standard h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
