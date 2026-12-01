@@ -5,7 +5,6 @@ import SpacesVerified.BaseChange
 import SpacesVerified.BoxGeneration
 import SpacesVerified.BaseChangeAdjoints.Corollary94
 import SpacesVerified.BaseChangeAdjoints.Lemma91
-import SpacesVerified.BaseChangeAdjoints.PullTensorComp
 import SpacesVerified.BaseChangeAdjoints.Lemma95
 import SpacesVerified.Coherence
 import SpacesVerified.CoherenceEtaleLocal
@@ -106,8 +105,7 @@ GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
 GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Lemma 8.3 in `Reflexive/Lemma83.lean`; GL26 Proposition 9.3 ("in particular") and
 Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 9.1, for the base change map of
-Stacks 0E5D, in `BaseChangeAdjoints/Lemma91.lean`, and the input `PullTensorCompInput` in
-`BaseChangeAdjoints/PullTensorComp.lean`; Neeman's Lemma 5.14 in `PerfectLocus/`; GL26 Lemma 9.5 in
+Stacks 0E5D, in `BaseChangeAdjoints/Lemma91.lean`; Neeman's Lemma 5.14 in `PerfectLocus/`; GL26 Lemma 9.5 in
 `BaseChangeAdjoints/Lemma95.lean`; GL26 Proposition 10.5 in `DescentAscent/Proposition105.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
 and 10.12, Theorem 10.13 (1) ⇔ (2) in `DescentAscent/Equivalences.lean`), so that the
 results over algebraic
