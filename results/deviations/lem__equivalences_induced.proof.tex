@@ -1,0 +1,54 @@
+\begin{proof}
+	[Proof of \Cref{lem:equivalences_induced}]
+	Set $K^\prime := \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (K,(f_1^\prime)^! \mathcal{O}_{Y_2})$ to be the kernel of the integral transform obtained in \Cref{prop:right_adjoint_pullback} which is right adjoint to $\Phi_K$ on $D_{\operatorname{qc}}$.
+	We start with full faithfulness.
+
+	As $K$ is relatively perfect over both $Y_i$, \Cref{lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine} implies $\Phi_K$ restricts to a functor on $D^b_{\operatorname{coh}}$ and $\operatorname{Perf}$.
+	This shows $\eqref{lem:equivalences_induced1} \implies \eqref{lem:equivalences_induced2} \implies \eqref{lem:equivalences_induced3}$.
+
+	Assume \eqref{lem:equivalences_induced3} holds.
+	We are in the situation where $\Phi_K$ restricts to a fully faithful functor on $\operatorname{Perf}$.
+	Set $\eta\colon 1\to\Phi_{K^\prime}\circ\Phi_K$ to be the unit of the adjoint pair $\Phi_K$ and $\Phi_{K^\prime}$.
+	Let $P\in \operatorname{Perf}(Y_1)$.
+	For every $A\in \operatorname{Perf}(Y_1)$, the map
+	\begin{displaymath}
+		\operatorname{Hom}(A,P) \xrightarrow{\eta_P\circ -} \operatorname{Hom}(A,(\Phi_{K^\prime}\circ\Phi_K)(P))
+	\end{displaymath}
+	is the composite of $\operatorname{Hom}(A,P)\to \operatorname{Hom}(\Phi_K(A),\Phi_K(P))$, $a\mapsto \Phi_K(a)$, which is bijective by hypothesis, and of the adjunction bijection $\operatorname{Hom}(\Phi_K(A),\Phi_K(P))\cong \operatorname{Hom}(A,(\Phi_{K^\prime}\circ\Phi_K)(P))$.
+	As $\operatorname{Perf}(Y_1)$ is closed under shifts, the long exact sequence of $\operatorname{Hom}(A,-)$ applied to a distinguished triangle on $\eta_P$ shows $\operatorname{Hom}(A,\operatorname{cone}(\eta_P))=0$ for all $A\in \operatorname{Perf}(Y_1)$.
+	Since $\operatorname{Perf}(Y_1)$ contains a compact generator of $D_{\operatorname{qc}}(Y_1)$, $\operatorname{cone}(\eta_P)\cong 0$; that is, $\eta_P$ is an isomorphism for all $P\in \operatorname{Perf}(Y_1)$.
+	Moreover, $\Phi_K$ preserves compact objects, as these coincide with perfect complexes \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, and so $\Phi_{K^\prime}$ preserves small coproducts \cite[Theorem 5.1]{Neeman:1996}.
+
+	Consider the strictly full subcategory $\mathcal{T}$ of objects $B\in D_{\operatorname{qc}}(Y_1)$ such that $\eta_B$ is an isomorphism.
+	It is a localizing subcategory by \Cref{lem:subcat_where_trinat_is_iso_is_localizing}, as $\Phi_K$ and $\Phi_{K^\prime}$ preserve small coproducts.
+	Coupled with the above, $\operatorname{Perf}(Y_1)\subseteq \mathcal{T}$.
+	Yet, $D_{\operatorname{qc}}(Y_1)$ is compactly generated, and so \Cref{lem:localizing_iff_cpt_gen} implies $D_{\operatorname{qc}}(Y_1) = \mathcal{T}$.
+	Then \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject} says $\Phi_K$ is fully faithful on $D_{\operatorname{qc}}$.
+
+	Next, we prove the case for equivalence.
+	By \Cref{lem:equivalence_or_fully_faithful_via_compacts}, $\eqref{lem:equivalences_induced1} \iff \eqref{lem:equivalences_induced3}$.
+	From \Cref{cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh}, $\Phi_K$ and $\Phi_{K^\prime}$ restrict to an adjoint pair on $D^b_{\operatorname{coh}}$.
+
+	Assume $\eqref{lem:equivalences_induced1}$ holds.
+	The unit and counit the adjoint pair $\Phi_K$ and $\Phi_{K^\prime}$ for objects in $D^b_{\operatorname{coh}}$ remain bounded and pseudocoherent.
+	Hence, \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject} yields $\eqref{lem:equivalences_induced1} \implies \eqref{lem:equivalences_induced2}$.
+
+	Next, suppose \eqref{lem:equivalences_induced2} holds.
+	Since $\Phi_K$ restricts to a functor on $\operatorname{Perf}$, it is a fully faithful functor on $\operatorname{Perf}$.
+	By the fully faithful case, we know that $\Phi_K$ is fully faithful on $D_{\operatorname{qc}}$.
+	Set $\mathcal{S}$ to be the strictly full subcategory of $B\in D_{\operatorname{qc}}(Y_2)$ such the counit $\epsilon_B\colon (\Phi_K \circ \Phi_{K^\prime})(B) \to B$ is an isomorphism.
+	Then $\mathcal{S}$ is localizing.
+	Note that $\epsilon_B$ is a morphism of $D^b_{\operatorname{coh}}(Y_2)$ for all $B\in D^b_{\operatorname{coh}}(Y_2)$.
+	It follows that $D^b_{\operatorname{coh}}(Y_2) \subseteq \mathcal{S}$.
+	Thus, $\operatorname{Perf}(Y_2)\subseteq \mathcal{S}$, and so \Cref{lem:localizing_iff_cpt_gen} implies $\mathcal{S}=D_{\operatorname{qc}}(Y_2)$.
+	Consequently, $\eqref{lem:equivalences_induced2} \implies \eqref{lem:equivalences_induced1}$.
+
+	We prove the last claim.
+	Set $\eta\colon 1\to\Phi_{K^\prime}\circ\Phi_K$ and $\epsilon\colon \Phi_K\circ \Phi_{K^\prime} \to 1$ respectively for the unit and counit.
+	For $i=1,2$, choose a compact generator $G_i$ of $D_{\operatorname{qc}}(Y_i)$.
+	We claim that $\Phi_K$ is fully faithful (resp.\ an equivalence) if, and only if, $\eta_{G_1}$ is an isomorphism (resp.\ both $\eta_{G_1}$ and $\epsilon_{G_2}$ are isomorphisms).
+	To see, let $\mathcal{T}^\prime\subseteq D_{\operatorname{qc}}(Y_1)$ and $\mathcal{S}^\prime\subseteq D_{\operatorname{qc}}(Y_2)$ be the strictly full subcategories where $\eta$ and $\epsilon$ are isomorphisms.
+	By \Cref{lem:subcat_where_trinat_is_iso_is_localizing}, $\mathcal{T}^\prime$ and $\mathcal{S}^\prime$ are closed under shifts, iterated cones, and small coproducts (hence, homotopy colimits).
+	Hence, \cite[\href{https://stacks.math.columbia.edu/tag/09SN}{Tag 09SN}]{StacksProject} says the condition implies $\mathcal{T}^\prime = D_{\operatorname{qc}}(Y_1)$
+	(resp.\ $\mathcal{T}^\prime = D_{\operatorname{qc}}(Y_1)$ and $\mathcal{S}^\prime = D_{\operatorname{qc}}(Y_2)$).
+\end{proof}

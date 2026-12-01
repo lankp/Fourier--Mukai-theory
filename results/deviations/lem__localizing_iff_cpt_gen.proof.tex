@@ -1,0 +1,17 @@
+\begin{proof}
+	Suppose $G$ compactly generates $\mathcal{T}$.
+	Let $\mathcal{L}\subseteq \mathcal{T}$ be a localizing subcategory containing $G$, and let $E\in \mathcal{T}$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09SN}{Tag 09SN}]{StacksProject}, $E$ is a homotopy colimit of a sequence $E_0 \to E_1 \to E_2 \to \cdots$, where $E_0$ is a coproduct of shifts of $G$ and each $E_n \to E_{n+1}$ fits in a distinguished triangle
+	\begin{displaymath}
+		Y_n \to E_n \to E_{n+1} \to Y_n[1]
+	\end{displaymath}
+	with $Y_n$ a coproduct of shifts of $G$.
+	Every coproduct of shifts of $G$ belongs to $\mathcal{L}$, so $E_n\in \mathcal{L}$ for all $n$ by induction on $n$.
+	The homotopy colimit $E$ is the cone of a morphism $\coprod_{n} E_n \to \coprod_{n} E_n$, and hence $E\in \mathcal{L}$.
+	Thus, $\overline{\langle G \rangle} = \mathcal{T}$.
+
+	Conversely, suppose $\overline{\langle G \rangle} = \mathcal{T}$, and let $E\in \mathcal{T}$ satisfy $\operatorname{Hom}(G[n],E)=0$ for all $n\in \mathbb{Z}$.
+	The objects $A\in \mathcal{T}$ such that $\operatorname{Hom}(A[n],E)=0$ for all $n\in \mathbb{Z}$ form a localizing subcategory of $\mathcal{T}$ containing $G$.
+	Hence, it is $\mathcal{T}$; in particular, $\operatorname{Hom}(E,E)=0$, and so $E\cong 0$.
+	Therefore, $G$ compactly generates $\mathcal{T}$.
+\end{proof}

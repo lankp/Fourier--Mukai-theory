@@ -43,7 +43,7 @@ of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of `D_qc(
 
 `Spaces.BoxGeneration.lemma_5_4_of_factorization` proves the lemma from an étale surjection
 `s : U ⟶ Y₁` from a qcqs `U` with `s ≫ f₁ = j ≫ p`, `j` a quasi-compact open immersion and `p`
-affine.  GL26 takes `U` affine and uses Lemma 2.17 (`lem:quasi_affine_diagonal`: `U ⟶ T` is
+affine.  GL26 takes `U` affine and uses Lemma 2.19 (`lem:quasi_affine_diagonal`: `U ⟶ T` is
 quasi-affine) and Lemma 3.2.  Here `U` is chosen so that `s ≫ f₁` is quasi-affine directly:
 
 1. `T` is quasi-compact, so there is an étale surjection `v : V ⟶ T` from an affine `V`
@@ -59,7 +59,7 @@ quasi-affine) and Lemma 3.2.  Here `U` is chosen so that `s ≫ f₁` is quasi-a
    `U ⟶ \underline{Spec}_T((s ≫ f₁)_* 𝒪_U) ⟶ T` (Stacks 081X), the first map a quasi-compact open
    immersion (Stacks 086S, 03KS), the second affine; apply `lemma_5_4_of_factorization`.
 
-This replaces GL26's Lemma 2.17 by step 1 (a weaker statement, for the étale `v` only, which is
+This replaces GL26's Lemma 2.19 by step 1 (a weaker statement, for the étale `v` only, which is
 all the proof needs).  The statement proved is `Lemma54Statement`, the paper's.
 -/
 

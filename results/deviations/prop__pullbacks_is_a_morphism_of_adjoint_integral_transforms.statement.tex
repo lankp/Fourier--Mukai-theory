@@ -1,0 +1,33 @@
+\begin{proposition}
+	\label{prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms}
+	Let $t\colon T \to S$, $f_1\colon Y_1 \to S$ and $f_2\colon Y_2 \to S$ be morphisms of algebraic spaces, and consider the commutative diagram \eqref{diag:fm_cube_pullback} obtained by base change along $t$.
+	Suppose $f^\prime_1$ and $f^\prime_2$ are flat, and $f^\prime_i$, $g^\prime_i$, $t_i$ for $i=1,2$ and $t^\prime$ are quasi-compact and quasi-separated.
+	Let $K,K^\prime\in D_{\operatorname{qc}}(Y_1\times_S Y_2)$, and suppose given adjunctions $\Phi_K\dashv\Phi_{K^\prime}$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K}\dashv\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}$ on $D_{\operatorname{qc}}$.
+	Consider the diagram:
+	\begin{displaymath}
+		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJEX3tcXG9wZXJhdG9ybmFtZXtxY319KFlfMSkiXSxbMCwxLCJEX3tcXG9wZXJhdG9ybmFtZXtxY319KFlfMikiXSxbMSwwLCJEX3tcXG9wZXJhdG9ybmFtZXtxY319KFlfMVxcdGltZXNfU1QpIl0sWzEsMSwiRF97XFxvcGVyYXRvcm5hbWV7cWN9fShZXzJcXHRpbWVzX1MgVCkiXSxbMCwyLCJcXG1hdGhiZntMfXRfMV4qIl0sWzEsMywiXFxtYXRoYmZ7TH10XzJeXFxhc3QiLDJdLFswLDEsIlxcUGhpX0siLDIseyJvZmZzZXQiOjJ9XSxbMSwwLCJcXFBoaV97S15cXHByaW1lfSIsMix7Im9mZnNldCI6Mn1dLFsyLDMsIlxcUGhpX3tcXG1hdGhiZntMfSh0XlxccHJpbWUpXlxcYXN0IEt9IiwyLHsib2Zmc2V0IjoyfV0sWzMsMiwiXFxQaGlfe1xcbWF0aGJme0x9KHReXFxwcmltZSleXFxhc3QgS15cXHByaW1lfSIsMix7Im9mZnNldCI6Mn1dLFs2LDcsIiIsMix7ImxldmVsIjoxLCJzdHlsZSI6eyJuYW1lIjoiYWRqdW5jdGlvbiJ9fV0sWzgsOSwiIiwyLHsibGV2ZWwiOjEsInN0eWxlIjp7Im5hbWUiOiJhZGp1bmN0aW9uIn19XV0=
+		\begin{tikzcd}
+			{D_{\operatorname{qc}}(Y_1)} & {D_{\operatorname{qc}}(Y_1\times_ST)} \\
+			{D_{\operatorname{qc}}(Y_2)} & {D_{\operatorname{qc}}(Y_2\times_S T).}
+			\arrow["{\mathbf{L}t_1^\ast }", from=1-1, to=1-2]
+			\arrow[""{name=0, anchor=center, inner sep=0}, "{\Phi_K}"', shift right=2, from=1-1, to=2-1]
+			\arrow[""{name=1, anchor=center, inner sep=0}, "{\Phi_{\mathbf{L}(t^\prime)^\ast K}}"', shift right=2, from=1-2, to=2-2]
+			\arrow[""{name=2, anchor=center, inner sep=0}, "{\Phi_{K^\prime}}"', shift right=2, from=2-1, to=1-1]
+			\arrow["{\mathbf{L}t_2^\ast}"', from=2-1, to=2-2]
+			\arrow[""{name=3, anchor=center, inner sep=0}, "{\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}}"', shift right=2, from=2-2, to=1-2]
+			\arrow["\dashv"{anchor=center}, draw=none, from=0, to=2]
+			\arrow["\dashv"{anchor=center}, draw=none, from=1, to=3]
+		\end{tikzcd}
+	\end{displaymath}
+	Then, under this diagram, the isomorphism
+	coming from \Cref{lem:fm_cube_flat_base_change_natural_isomorphism}
+	\begin{displaymath}
+		\alpha^{K^\prime}\colon \mathbf{L}t_1^\ast\Phi_{K^\prime}
+		\to \Phi_{\mathbf{L}(t^\prime)^\ast K^\prime} \mathbf{L}t_2^\ast
+	\end{displaymath}
+	has a left mate
+	\begin{displaymath}
+		\lambda^K\colon \Phi_{\mathbf{L}(t^\prime)^\ast K} \mathbf{L}t_1^\ast \to \mathbf{L}t_2^\ast\Phi_K
+	\end{displaymath}
+	that is an isomorphism.
+\end{proposition}

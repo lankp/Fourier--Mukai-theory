@@ -57,13 +57,10 @@ Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying 
 
 ## Deviations
 
-Deviation (statement): `Triang` is constructed as a bicategory whose associators and unitors are
-those of `Cat` (identities on components); that composition of 1-morphisms is associative and
-unital on the nose (a strict 2-category, as in the paper) is not proved, since the `CommShift`
-structure of `𝟭 ⋙ F` equals that of `F` only up to the canonical identification.  "`Triang` is a
-2-subcategory of `Trans`" is stated as the faithfulness of the forgetful 2-functor to `Cat` on
-2-morphisms; the comparison of 2-morphisms with those of `Trans` is Lemma B.7
-(`lem:transnat_is_trinat`).
+Deviation (statement): `Triang` is a bicategory with the associators and unitors of `Cat`; that
+it is strict (composition of 1-morphisms associative and unital on the nose) is not proved.
+"`Triang` is a 2-subcategory of `Trans`" is stated as faithfulness of the forgetful 2-functor to
+`Cat` on 2-morphisms, with Lemma B.7 (`lem:transnat_is_trinat`) for the comparison with `Trans`.
 -/
 
 @[expose] public section

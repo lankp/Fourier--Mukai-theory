@@ -49,8 +49,8 @@ Then the headline results of `Spaces/Conservative/` with every input proved:
   `isSeparated_of_isAffineHom`, 03KK), and whose second map is affine.  `f` is quasi-compact and
   quasi-separated by Stacks 073B (`tag073B`, `tag073BTwo`).
 
-**Difference from the paper (Lemma 3.2).**  The quasi-compactness of `X` is not used, so it is
-not a hypothesis; the statement is otherwise GL26's.
+Lemma 3.2: the quasi-compactness of `X` is not a hypothesis (recorded at
+`Spaces.Conservative.Lemma32Statement`); the statement is otherwise GL26's.
 
 Non-vacuity: `lemma_3_2_nonVacuity_unconditional` (the identity of an affine space, which is
 quasi-compact and quasi-separated), `nonVacuity_faithfullyFlat_unconditional`.

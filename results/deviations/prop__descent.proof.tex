@@ -1,0 +1,58 @@
+\begin{proof}
+	We first recall some properties satisfied by any morphism $t$ appearing in the statement.
+	In \eqref{prop:descent2_closed}, every morphism from a field to $S$ is affine \cite[\href{https://stacks.math.columbia.edu/tag/09TF}{Tag 09TF}]{StacksProject}, and hence quasi-affine.
+	By \Cref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine}, $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over each $Y_i \times_{S} T$. By \Cref{prop:right_adjoint_pullback}, $\Phi_K$ and $\Phi_{K^\prime}$, as well as $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}$, form adjoint pairs on $D_{\operatorname{qc}}$. Denote by $\eta$ (resp.\ $\eta^\prime$) the unit and by $\epsilon$ (resp.\ $\epsilon^\prime$) the counit of the adjunction $\Phi_K$ and $\Phi_{K^\prime}$ (resp.\ $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}$) on $D_{\operatorname{qc}}$.
+	By \Cref{cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh}, these adjoint pairs restrict to $D^b_{\operatorname{coh}}$. Moreover, \Cref{cor:preservation} implies that $\Phi_K$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restrict to functors on $\operatorname{Perf}$.
+	By \Cref{lem:pseudocoherence_affine_faithfully_flat_cover}, $\mathbf{L}(t^\prime)^\ast K$ is pseudocoherent.
+	Hence, by \Cref{prop:stacky_all_coincide}, $K$ and $\mathbf{L}(t^\prime)^\ast K$ have bounded cohomology, so \Cref{lem:equivalences_induced} applies to $K$ over $S$ and to $\mathbf{L}(t^\prime)^\ast K$ over $T$.
+	Since $\lambda^K$ and $\alpha^{K^\prime}$ are isomorphisms, \eqref{eq:ff_descent1} and \eqref{eq:ff_descent2} imply that, for $E\in D_{\operatorname{qc}}(Y_1)$ and $A\in D_{\operatorname{qc}}(Y_2)$,
+	\begin{equation}
+		\label{eq:descent_unit_counit}
+		\begin{aligned}
+			\mathbf{L}t_1^\ast (\eta_E) \textrm{ is an isomorphism} &\iff \eta^\prime_{\mathbf{L}t_1^\ast E} \textrm{ is an isomorphism},
+			\\ \mathbf{L}t_2^\ast (\epsilon_A) \textrm{ is an isomorphism} &\iff \epsilon^\prime_{\mathbf{L}t_2^\ast A} \textrm{ is an isomorphism}.
+		\end{aligned}
+	\end{equation}
+
+	We start by proving \eqref{prop:descent1}.
+	Suppose $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restricts to a fully faithful functor on $D^b_{\operatorname{coh}}$.
+	By \Cref{lem:equivalences_induced}, $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ is fully faithful on $D_{\operatorname{qc}}$, and so $\eta^\prime$ is an isomorphism \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject}.
+	Let $E\in D_{\operatorname{qc}}(Y_1)$.
+	By \eqref{eq:descent_unit_counit}, $\mathbf{L}t_1^\ast (\eta_E)$ is an isomorphism, that is, $\mathbf{L}t_1^\ast \operatorname{cone}(\eta_E)\cong 0$.
+	Since $t$ is faithfully flat, $t_1$ is as well, and so \Cref{lem:faithfully_flat_is_conservative} implies that $\operatorname{cone}(\eta_E)\cong 0$.
+	As $E$ was arbitrary, $\eta$ is an isomorphism, and so $\Phi_K$ is fully faithful on $D_{\operatorname{qc}}$ \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject}.
+	Hence, by \Cref{lem:equivalences_induced}, $\Phi_K$ restricts to a fully faithful functor on $D^b_{\operatorname{coh}}$.
+	If $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restricts to an equivalence on $D^b_{\operatorname{coh}}$, then by \Cref{lem:equivalences_induced} it is an equivalence on $D_{\operatorname{qc}}$, so $\eta^\prime$ and $\epsilon^\prime$ are isomorphisms.
+	The argument above shows $\eta$ is an isomorphism, and the same argument with \eqref{eq:descent_unit_counit} for $\epsilon$ and the faithfully flat morphism $t_2$ shows $\epsilon$ is an isomorphism.
+	Thus, $\Phi_K$ is an equivalence on $D_{\operatorname{qc}}$, and so it restricts to an equivalence on $D^b_{\operatorname{coh}}$ by \Cref{lem:equivalences_induced}.
+
+	Lastly we check \eqref{prop:descent2_closed}.
+	We prove the claim for full faithfulness.
+	Choose any $P\in D^b_{\operatorname{coh}}(Y_1)$.
+	Since $\Phi_K$ and $\Phi_{K^\prime}$ restrict to functors on $D^b_{\operatorname{coh}}$, we know that $\operatorname{cone}(\eta_P) \in D^b_{\operatorname{coh}}(Y_1)$.
+	Let $t\colon \operatorname{Spec}(k)\to S$ be a finite type representative of a closed point of $|S|$.
+	By hypothesis, $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restricts to a fully faithful functor on $D^b_{\operatorname{coh}}$, and so it is fully faithful on $D_{\operatorname{qc}}$ (see \Cref{lem:equivalences_induced}); that is, $\eta^\prime$ is an isomorphism.
+	By \eqref{eq:descent_unit_counit}, $\mathbf{L}t_1^\ast (\eta_P)$ is an isomorphism, and so
+	\begin{equation}
+		\label{eq:descent_closed_fibre_vanishing}
+		\mathbf{L}t_1^\ast \operatorname{cone}(\eta_P) \cong 0.
+	\end{equation}
+	As $\operatorname{cone}(\eta_P)$ is a bounded pseudocoherent complex, $\operatorname{Supp}(\operatorname{cone}(\eta_P))$ is closed.
+	Then properness of $f_1$ implies $f_1(\operatorname{Supp}(\operatorname{cone}(\eta_P))) \subseteq |S|$ is closed.
+	Suppose it is nonempty.
+	Since $|S|$ is a spectral space \cite[\href{https://stacks.math.columbia.edu/tag/0A4G}{Tag 0A4G}]{StacksProject}, it contains a closed point $s$ of $|S|$.
+	Let $t\colon \operatorname{Spec}(k)\to S$ be a finite type representative of $s$ \cite[\href{https://stacks.math.columbia.edu/tag/0H1U}{Tag 0H1U} and \href{https://stacks.math.columbia.edu/tag/06QX}{06QX}]{StacksProject}.
+	Choose $q\in \operatorname{Supp}(\operatorname{cone}(\eta_P))$ with $f_1(q)=s$, and a representative $y_0\colon \operatorname{Spec}(\ell_0) \to Y_1$ of $q$.
+	As $f_1\circ y_0$ and $t$ both represent $s$, there exist a field $\ell$ and morphisms $a\colon \operatorname{Spec}(\ell)\to \operatorname{Spec}(k)$ and $b\colon \operatorname{Spec}(\ell)\to \operatorname{Spec}(\ell_0)$ with $t\circ a = f_1\circ y_0\circ b$ \cite[\href{https://stacks.math.columbia.edu/tag/03BT}{Tag 03BT} and \href{https://stacks.math.columbia.edu/tag/03BU}{03BU}]{StacksProject}.
+	Then $y:=y_0\circ b$ represents $q$, and $f_1\circ y = t\circ a$, so $y$ factors as $y = t_1\circ h$ for a morphism $h\colon \operatorname{Spec}(\ell) \to Y_1 \times_S \operatorname{Spec}(k)$.
+	By \eqref{eq:descent_closed_fibre_vanishing},
+	\begin{displaymath}
+		\mathbf{L}y^\ast \operatorname{cone}(\eta_P) \cong \mathbf{L}h^\ast \mathbf{L}t_1^\ast \operatorname{cone}(\eta_P) \cong 0.
+	\end{displaymath}
+	By \Cref{lem:support_is_cohomological_for_finite_type_cohomology}, we see that $q\not\in \operatorname{Supp}(\operatorname{cone}(\eta_P))$, which is absurd.
+	Therefore, $f_1(\operatorname{Supp}(\operatorname{cone}(\eta_P)))=\emptyset$, and so $\operatorname{Supp}(\operatorname{cone}(\eta_P))=\emptyset$.
+	In other words, $\operatorname{cone}(\eta_P)$ is the zero object, which completes the proof for full faithfulness.
+
+	To prove the last claim for an equivalence, the same argument above can be adapted with the counit of the adjoint pair.
+	This completes the proof.
+\end{proof}

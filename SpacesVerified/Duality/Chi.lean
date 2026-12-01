@@ -31,15 +31,18 @@ if `E` is perfect.  (The second half, `σ` for `f^!`, is `SpacesVerified/Duality
   `Functor.rightAdjoint` of the same functor; the `IsLeftAdjoint` instances are proofs, equal by
   proof irrelevance), so AxiomMath's theorem applies verbatim.
 
-## Differences from GL26
+## Deviations
 
-* GL26 states the lemma for `f` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`.  Here `f` is any
-  morphism satisfying the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact and
-  quasi-separated, `X` quasi-separated); a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is one
-  (`IsNoethSepFpHom.isQcqsHom`), and `lemma_2_24_chi_noeth` states the paper's case.
-* `⊗^L` on `D_qc` is AxiomMath's `quasicoherentDerivedTensor` (the restriction of the tree's
-  `Spaces.tensor`; its value at `E` is the tree's `Spaces.tensorQc E` by definition,
-  `tensorQcBi_obj`).
+Deviation (stronger): GL26 states the lemma for `f` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`.
+Here `f` is any morphism satisfying the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact
+and quasi-separated, `X` quasi-separated); a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is one
+(`IsNoethSepFpHom.isQcqsHom`), and `lemma_2_24_chi_noeth` states the paper's case.
+
+## Rendering
+
+`⊗^L` on `D_qc` is AxiomMath's `quasicoherentDerivedTensor` (the restriction of the tree's
+`Spaces.tensor`; its value at `E` is the tree's `Spaces.tensorQc E` by definition,
+`tensorQcBi_obj`).
 
 ## Assumptions
 
