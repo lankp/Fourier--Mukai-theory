@@ -64,6 +64,7 @@ import Spaces.Elliptic.EndPullback
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
+import Spaces.Elliptic.ExtUnitLinear
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
@@ -1545,6 +1546,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.conj_eq_of_comp_transpose
 #print axioms RelativeFM.Spaces.Elliptic.conj_pull_single_map
 #print axioms RelativeFM.Spaces.Elliptic.structureEndPullbackStatement_of
+#print axioms RelativeFM.Spaces.Elliptic.homExtIsoClass_naturality
+#print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv_naturality
+#print axioms RelativeFM.Spaces.Elliptic.rightDerivedCompIso_inv_map_smul_id
+#print axioms RelativeFM.Spaces.Elliptic.structureExtOneAddEquiv_smulHom_comp
 #print axioms RelativeFM.Spaces.Locus.lemma_12_7
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_shift
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.theorem_10_13_premises

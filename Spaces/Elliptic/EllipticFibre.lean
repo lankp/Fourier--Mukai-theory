@@ -83,7 +83,7 @@ theorem isSphericalFibre_schemeSpaceMap (h1 : StructureExtVanishingStatement B S
     isIso_of_ne_zero (globalFunctionsIsField_of_isIso W ((BigFppfOver.toScheme B S hS).map π))
   exists_generator := h2 W ((BigFppfOver.toScheme B S hS).map π) hπ hprop
   eq_zero := h1 W ((BigFppfOver.toScheme B S hS).map π) hπ hprop
-  orth := h4 W ((BigFppfOver.toScheme B S hS).map π) hπ hprop hG
+  orth := h4 x π hπ hprop hG
 
 /-- **The fibres of an elliptic fibration are spherical** (`EllipticFibreStatement`), from S1, S2,
 S4 and S5: at the representative `x : Spec k ⟶ X` of Reminder 11.2 the fibre is the algebraic

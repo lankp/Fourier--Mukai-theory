@@ -26,7 +26,8 @@ space (`schemeSpace U`, its small étale site).  This file states the cohomologi
   Gorenstein curve `C`, with `ω_C ≅ 𝒪_C` for a Gorenstein curve of genus one with
   `H^0(𝒪_C) = K`, Stacks 0FW1).
 
-The ground field `K` is arbitrary (GL26 applies the statements over `k̄`; they hold over any field).
+In S1 and S2 the ground field `K` is arbitrary (GL26 applies the statements over `k̄`; they hold
+over any field); S4 is stated for the curve over a representative `x : Spec k ⟶ X`, the case used.
 These are open statements, to be proved in `SpacesVerified`.  `Hom(𝒪_C[n], F)` is
 `H^{-n}(C, F)` (`Elliptic.homStructureObjAddEquiv`); the rest needs AxiomMath modules whose
 closure contains `MilnorPatching.Relative`, so that not even their statements can be imported into
@@ -54,7 +55,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Sp
 
 namespace RelativeFM.Spaces.Elliptic
 
-open RelativeFM.Spaces RelativeFM.Spaces.Kernels
+open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.Kernels
 
 universe u
 
@@ -85,15 +86,20 @@ def StructureExtOneStatement : Prop :=
       ∀ g : structureObj (schemeSpace U) ⟶ (structureObj (schemeSpace U))⟦(1 : ℤ)⟧,
         ∃ t : structureObj (schemeSpace U) ⟶ structureObj (schemeSpace U), g = t ≫ θ
 
-/-- **S4: Serre vanishing**, on a proper Gorenstein `K`-curve of genus one `π : C ⟶ Spec K` seen as
-an algebraic space: for `F ∈ D^b_coh(C)` with `Hom(𝒪_C[n], F) = 0` for all `n` (that is,
-`RΓ(C, F) = 0`), also `Hom(F, 𝒪_C[n]) = 0` for all `n` (Serre duality with `ω_C ≅ 𝒪_C`). -/
+/-- **S4: Serre vanishing**, on a proper Gorenstein `k`-curve of genus one `π : W ⟶ Spec k` over a
+field-valued point `x : Spec k ⟶ X`, seen as an algebraic space: for `F ∈ D^b_coh(W)` with
+`Hom(𝒪_W[n], F) = 0` for all `n` (that is, `RΓ(W, F) = 0`), also `Hom(F, 𝒪_W[n]) = 0` for all `n`
+(Serre duality with `ω_W ≅ 𝒪_W`).  The curve is given over the site object of the representative
+`x`, as in Reminder 11.2 (`IsEllipticFibration.exists_fibre`), so that `π` is a morphism of the
+site and `π^×` (Stacks 0E55) is available for it. -/
 def SerreVanishingStatement : Prop :=
-  ∀ (U : BigFppfOver B S hS) {K : Type u} [Field K]
-    (π : (BigFppfOver.toScheme B S hS).obj U ⟶ Spec (.of K)), IsGenusOneCurve π → IsProper π →
-    IsGorenstein ((BigFppfOver.toScheme B S hS).obj U) →
-    ∀ F : D B S hS (schemeSpace U), DbCoh (schemeSpace U) F →
-      (∀ (n : ℤ) (a : (structureObj (schemeSpace U))⟦n⟧ ⟶ F), a = 0) →
-        ∀ (n : ℤ) (b : F ⟶ (structureObj (schemeSpace U))⟦n⟧), b = 0
+  ∀ {X : AlgebraicSpaces B S hS} (x : Representative X) {W : BigFppfOver B S hS}
+    (π : W ⟶ x.siteObject B S hS X.1),
+    IsGenusOneCurve ((BigFppfOver.toScheme B S hS).map π) →
+    IsProper ((BigFppfOver.toScheme B S hS).map π) →
+    IsGorenstein ((BigFppfOver.toScheme B S hS).obj W) →
+    ∀ F : D B S hS (schemeSpace W), DbCoh (schemeSpace W) F →
+      (∀ (n : ℤ) (a : (structureObj (schemeSpace W))⟦n⟧ ⟶ F), a = 0) →
+        ∀ (n : ℤ) (b : F ⟶ (structureObj (schemeSpace W))⟦n⟧), b = 0
 
 end RelativeFM.Spaces.Elliptic
