@@ -127,8 +127,9 @@ include h06UQ h08F4 h08FA hIN hex hle in
 /-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) with only the hypotheses its proof uses
 (`f` proper and flat): `C_f` is relatively perfect for both projections `p, q : Y ×_X Y ⟶ Y`.
 
-Deviation (stronger): Only "`f` separated (part of proper) and flat" is used; GL26 assumes `f`
-a proper flat morphism of Noetherian algebraic spaces, as `lemma_11_1` does. -/
+Deviation (stronger): `f` is assumed proper and flat, not between Noetherian spaces (the proof
+uses that `f` is separated and flat); GL26 assumes `f` a proper flat morphism of Noetherian
+algebraic spaces, as `lemma_11_1` does. -/
 theorem lemma_11_1_of (hf : IsProperHom f) (hfl : IsFlatHom f) :
     IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
       IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=

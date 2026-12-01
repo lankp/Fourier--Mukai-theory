@@ -40,11 +40,11 @@ of GL26 is not formalized; its categorical core is Lemma A.1 (`Spaces/AppendixA/
 * The elementary distinguished square is AxiomMath's `IsElementaryDistinguishedSquare`
   (Stacks 08GM), with `U = edsOpenSpace hsq` and `Y = edsEtaleSpace hsq`.
 
-## Deviations
+## Hypotheses
 
-Deviation (stronger): The proof uses only that `X` is quasi-compact and quasi-separated; the
-hypotheses on `U` and `Y` (quasi-compactness, quasi-separatedness, P.E.C.) are not used.  They are
-kept in the statement of `lemma_A_8`, as in the paper.
+The proof uses only that `X` is quasi-compact and quasi-separated; the hypotheses on `U` and `Y`
+(quasi-compactness, quasi-separatedness, P.E.C.) are kept in the statement of `lemma_A_8`, as in
+the paper, and not used.
 
 ## Assumptions
 

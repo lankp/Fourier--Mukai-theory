@@ -178,8 +178,7 @@ gives an open `D(f) ∋ z` of `U` on which every derived fibre is perfect; its i
 open (étale morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_isEtale`, Stacks
 03IR).  Over a field, perfect is bounded (`perf_iff_dbqc_of_representative`).
 
-Deviation (stronger): `X` is not assumed Noetherian: `E` pseudo-coherent, with quasi-coherent
-cohomology and bounded below, suffices. -/
+The Noetherian hypothesis `_hN` is not used by the proof. -/
 theorem lemma_6_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (_hN : IsNoetherianSpace hZ X) {E : D B S hS X} (hE : DbCoh X E) :
     IsOpen {p : Pts X | ∃ s : Representative X, s.Represents p ∧

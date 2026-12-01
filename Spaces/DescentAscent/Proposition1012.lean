@@ -208,14 +208,11 @@ Noetherian, `f_i` proper flat), let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-co
 perfect over each `Y_i`.  If `Φ_K` is fully faithful (`equiv = false`), resp. an equivalence
 (`equiv = true`), on `D^b_coh`, then so is `Φ_{L(t')^*K}`.
 
-Deviation (proof): GL26 tests full faithfulness on a compact generator `G₁` (Lemma 10.9,
-`lem:equivalences_induced`) and transports the unit along `eq:ff_descent1`, which uses the base
-change `L(t')^*K'` of the right-adjoint kernel (Proposition 9.3, `prop:right_adjoint_pullback`,
-through Lemma 9.2).  Here the unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the
-essential image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`)
-for `t₁` quasi-affine, and the counit on the essential image of `Lt₂^*`; only `α^K`, `β^K`
-(Lemmas 6.11, 10.1, 10.2 for `K`) are used, not `K'` nor Lemma 9.2
-(`Spaces/DescentAscent/Ascent.lean`). -/
+Deviation (proof): The unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the essential
+image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`), using only
+`α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2); GL26 tests on a compact generator through Lemma 10.9
+(`lem:equivalences_induced`) and `eq:ff_descent1`, which needs the base-changed right-adjoint kernel
+`L(t')^*K'` (Proposition 9.3, `prop:right_adjoint_pullback`, and Lemma 9.2). -/
 def Proposition1012Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),

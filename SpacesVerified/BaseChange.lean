@@ -140,7 +140,7 @@ quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
 `lemma_10_1_of_flatBaseChange` with its hypothesis proved (`flatBaseChangeLeftQc_of_isFlat`).
 As for Lemma 6.11, the properties of the individual morphisms the proof uses (flatness of `f'₂`,
 quasi-compactness and quasi-separatedness of `t₁`, `t'`) replace Setup 2.20's hypotheses
-(`Spaces/BaseChange/Cube.lean`, "Deviations from GL26"). -/
+(recorded at `Spaces.BaseChange.lemma_10_1_of` and `lemma_6_11_of_isFlat`). -/
 theorem lemma_10_1_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     (hfl : IsFlat B S hS C.f'₂.hom) (ht₁qc : IsQuasiCompact B S hS C.t₁.hom)
     (ht₁qs : IsQuasiSeparated B S hS C.t₁.hom) (hqc : IsQuasiCompact B S hS C.t'.hom)
