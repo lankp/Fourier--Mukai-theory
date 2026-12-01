@@ -26,7 +26,7 @@ AxiomMath declaration named in its docstring.
 
 Also used, from earlier waves (already discharged in `SpacesVerified`):
 `LP26.PerfectPullbackInput` (08H6), `LP26.Tag073BInput`, `LP26.Tag073BTwoInput` (073B),
-`LP26.Tag08FU2Input` (08FU (2)), `LP26.SupportEmptyInput` (04K5),
+`LP26.SupportEmptyInput` (04K5),
 `Conservative.FlatPullbackExactInput`, `Conservative.FlatPullbackSupportInput`,
 `Conservative.FlatOfSmoothInput` (GL26 Lemma 2.15) and `Spaces.Tag08F4Input`.
 

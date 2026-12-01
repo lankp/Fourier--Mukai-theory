@@ -85,7 +85,7 @@ variable (h61 : Lemma61Statement B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hPq : LP26.PerfectQcohInput B S hS)
   (h08F5 : Tag08F5Input B S hS) (hGEt : PerfectTensorGEInput B S hS)
   (hLEt : PerfectTensorLEInput B S hS) (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS) (h08IK : Properness.Tag08IKInput B S hS)
+  (h08IK : Properness.Tag08IKInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
 
@@ -106,7 +106,7 @@ theorem dbCoh_iff_dminusCoh_and_isGE (hX : IsNoetherianSpace hZ X) (E : D B S hS
 
 variable [(Dqc X).IsTriangulated]
 
-include h61 h06 hsuppT h0AEC h0AED h09M8 hPq h08F5 hGEt hLEt hO h08G8 h08IK in
+include h61 h06 hsuppT h0AEC h0AED h09M8 hPq h08F5 hGEt hLEt hO h08IK in
 /-- **Boundedness below is intrinsic in `D^-_coh(X)`**, for `X` Noetherian: `F ∈ D^-_coh(X)` is
 bounded below iff for every `G ∈ D^-_coh(X)`, `Hom(G[t], F) = 0` for `t ≫ 0`.  "⇐" is GL26
 Lemma 6.1 (`lem:boundedness_via_coaisle`) for a compact generator of `D_qc(X)`. -/
@@ -119,7 +119,7 @@ theorem homBoundedBelow_dminusCoh_iff (hX : IsNoetherianSpace hZ X)
     obtain ⟨P, hP⟩ := exists_isCompactGeneratorQc h06 hsuppT h0AEC h0AED h09M8 X hX.1 hZ hX.2.1
     let P' : (Dqc X).FullSubcategory := P
     have hPp : Perf X P'.obj := (h09M8 hZ X hX.1 hX.2.1 P).1 hP.1
-    have hPd : DbCoh X P'.obj := perf_le_dbCoh hPq h08F5 hGEt hLEt hO h08G8 hX.1 _ hPp
+    have hPd : DbCoh X P'.obj := perf_le_dbCoh hPq h08F5 hGEt hLEt hO hX.1 _ hPp
     obtain ⟨i, hi⟩ := h P' ((dbCoh_iff_dminusCoh_and_isGE h08IK hZ hX _).1 hPd).1
     refine (h61 hZ X hX.1 hX.2.1 P hP ((Dqc X).ι.obj F) F.property).2
       ⟨max 0 i, le_max_left _ _, fun t ht => ?_⟩
@@ -150,14 +150,14 @@ variable (h61 : Lemma61Statement B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hPq : LP26.PerfectQcohInput B S hS)
   (h08F5 : Tag08F5Input B S hS) (hGEt : PerfectTensorGEInput B S hS)
   (hLEt : PerfectTensorLEInput B S hS) (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS) (h08IK : Properness.Tag08IKInput B S hS)
+  (h08IK : Properness.Tag08IKInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {Y₁ Y₂ : AlgebraicSpaces B S hS}
   [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangulated]
   (Φ : (Dqc Y₁).FullSubcategory ⥤ (Dqc Y₂).FullSubcategory) [Φ.CommShift ℤ]
   [Φ.PreservesZeroMorphisms]
 
-include h61 h06 hsuppT h0AEC h0AED h09M8 hPq h08F5 hGEt hLEt hO h08G8 h08IK hiso in
+include h61 h06 hsuppT h0AEC h0AED h09M8 hPq h08F5 hGEt hLEt hO h08IK hiso in
 /-- **Remark 2.6, (2) ⇒ (3)** (`rmk:equivalences_induced`): for Noetherian algebraic spaces
 `Y₁`, `Y₂` and `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` commuting with shifts, if `Φ` restricts to an equivalence
 `D^-_coh(Y₁) ⟶ D^-_coh(Y₂)`, then it restricts to an equivalence `D^b_coh(Y₁) ⟶ D^b_coh(Y₂)`. -/
@@ -174,13 +174,13 @@ theorem isEquivalenceOn_dbCoh_of_dminusCoh (hY₁ : IsNoetherianSpace hZ Y₁)
         homBoundedBelow (fun G : (Dqc Y₁).FullSubcategory => DminusCoh Y₁ G.obj) A :=
     funext fun A => propext ((dbCoh_iff_dminusCoh_and_isGE h08IK hZ hY₁ A.obj).trans
       (and_congr Iff.rfl (homBoundedBelow_dminusCoh_iff h61 h06 hsuppT h0AEC h0AED h09M8 hPq
-        h08F5 hGEt hLEt hO h08G8 h08IK hZ hY₁ A).symm))
+        h08F5 hGEt hLEt hO h08IK hZ hY₁ A).symm))
   have e₂ : (fun A : (Dqc Y₂).FullSubcategory => DbCoh Y₂ A.obj) = fun A =>
       DminusCoh Y₂ A.obj ∧
         homBoundedBelow (fun G : (Dqc Y₂).FullSubcategory => DminusCoh Y₂ G.obj) A :=
     funext fun A => propext ((dbCoh_iff_dminusCoh_and_isGE h08IK hZ hY₂ A.obj).trans
       (and_congr Iff.rfl (homBoundedBelow_dminusCoh_iff h61 h06 hsuppT h0AEC h0AED h09M8 hPq
-        h08F5 hGEt hLEt hO h08G8 h08IK hZ hY₂ A).symm))
+        h08F5 hGEt hLEt hO h08IK hZ hY₂ A).symm))
   rw [e₁, e₂]
   exact key
 

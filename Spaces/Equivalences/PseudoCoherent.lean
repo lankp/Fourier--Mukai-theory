@@ -87,14 +87,12 @@ section PseudoCoherent
 variable (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
   (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS) (h0GFI : Tag0GFIInput B S hS)
   (hbdd : PerfectBoundedAboveInput B S hS)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS) (h08FV : LP26.Tag08FVTwoInput B S hS)
-  (hle : LP26.PseudoCoherentFromOfIsLEInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
   (hpqc : LP26.PerfectQcohInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hsuppT : SupportTriangulatedInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
 
-include h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8 h08FV hle h08FU hpqc h08HP h073B hqcs in
+include h08F3 hsum h0AED h0GFD h0GFI hbdd hpqc h08HP h073B hqcs in
 /-- **Pseudo-coherence is approximability by compact objects**, in `D_{qc,|X|}(X)`: for `X`
 quasi-compact quasi-separated, `G` a compact generator and `E` an object of `D_{qc,|X|}(X)`, `E`
 is pseudo-coherent iff for every `n` there is a distinguished triangle `D → E → F → D[1]` with `D`
@@ -123,10 +121,10 @@ theorem approximable_iff_isPseudoCoherent_univ [(qcohDerived X).IsTriangulated]
     (LP26.standardTStructure_isGE_iff X Set.univ Y A).2
       ((stdT_isGE_iff X Set.univ Y A).1 (hA Y hY))
   exact (approximable_iff_minusC (LP26.standardTStructure X Set.univ) (b := b) hU _ E).trans
-    (LP26.lemma_5_9 X h0AED h08G8 h08FV hle h08FU hpqc h08HP h073B hqcs hZ hXqc hXqs Set.univ
+    (LP26.lemma_5_9 X h0AED hpqc h08HP h073B hqcs hZ hXqc hXqs Set.univ
       isClosed_univ hT E)
 
-include h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8 h08FV hle h08FU hpqc h08HP h073B hqcs hsuppT in
+include h08F3 hsum h0AED h0GFD h0GFI hbdd hpqc h08HP h073B hqcs hsuppT in
 /-- **Pseudo-coherence is intrinsic in `D_qc(X)`**: for `X` quasi-compact quasi-separated, `G` a
 compact generator of `D_qc(X)` and `E ∈ D_qc(X)`, `E` is pseudo-coherent iff it is approximable by
 compact objects modulo the aisle of `G` (`Equivalences.approximable`).  This is
@@ -153,8 +151,8 @@ theorem approximable_iff_isPseudoCoherent [(Dqc X).IsTriangulated]
     (Q := fun D : (Dqc X).FullSubcategory => IsCompactObject.{u} D)
     (fun e h => isCompactObject_of_iso e.symm h)
     (fun D => isCompactObject_iff_isCompactObject_obj (qcSupportedOn X Set.univ).ι D) G' E'
-  exact key.trans (approximable_iff_isPseudoCoherent_univ h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8
-    h08FV hle h08FU hpqc h08HP h073B hqcs hZ X hXqc hXqs G' hGc hGg E')
+  exact key.trans (approximable_iff_isPseudoCoherent_univ h08F3 hsum h0AED h0GFD h0GFI hbdd
+    hpqc h08HP h073B hqcs hZ X hXqc hXqs G' hGc hGg E')
 
 end PseudoCoherent
 
@@ -201,8 +199,6 @@ section Equivalence
 variable (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
   (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS) (h0GFI : Tag0GFIInput B S hS)
   (hbdd : PerfectBoundedAboveInput B S hS)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS) (h08FV : LP26.Tag08FVTwoInput B S hS)
-  (hle : LP26.PseudoCoherentFromOfIsLEInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
   (hpqc : LP26.PerfectQcohInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hsuppT : SupportTriangulatedInput B S hS)
@@ -222,7 +218,7 @@ theorem dminusCoh_iff_isPseudoCoherent {X : AlgebraicSpaces B S hS} (hX : IsNoet
 variable [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangulated]
   (Φ : (Dqc Y₁).FullSubcategory ⥤ (Dqc Y₂).FullSubcategory) [Φ.CommShift ℤ] [Φ.IsTriangulated]
 
-include h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8 h08FV hle h08FU hpqc h08HP h073B hqcs hsuppT h06
+include h08F3 hsum h0AED h0GFD h0GFI hbdd hpqc h08HP h073B hqcs hsuppT h06
   h0AEC h09M8 h08IK hiso in
 /-- **Remark 2.6, (1) ⇒ (2)** (`rmk:equivalences_induced`): for Noetherian algebraic spaces
 `Y₁`, `Y₂`, an exact equivalence `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` restricts to an equivalence
@@ -240,11 +236,11 @@ theorem isEquivalenceOn_dminusCoh_of_isEquivalence (hY₁ : IsNoetherianSpace hZ
   have hiff : ∀ A : (Dqc Y₁).FullSubcategory,
       DminusCoh Y₂ (Φ.obj A).obj ↔ DminusCoh Y₁ A.obj := fun A =>
     (dminusCoh_iff_isPseudoCoherent h08IK hZ hY₂ (Φ.obj A)).trans <|
-      (approximable_iff_isPseudoCoherent h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8 h08FV hle h08FU
+      (approximable_iff_isPseudoCoherent h08F3 hsum h0AED h0GFD h0GFI hbdd
         hpqc h08HP h073B hqcs hsuppT hZ Y₂ hY₂.1 hY₂.2.1 (Φ.obj G₁) hG₂ (Φ.obj A)).symm.trans <|
       (approximable_map_iff Φ (fun e h => isCompactObject_of_iso e.symm h)
         (isCompactObject_map_iff Φ) G₁ A).trans <|
-      (approximable_iff_isPseudoCoherent h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8 h08FV hle h08FU
+      (approximable_iff_isPseudoCoherent h08F3 hsum h0AED h0GFD h0GFI hbdd
         hpqc h08HP h073B hqcs hsuppT hZ Y₁ hY₁.1 hY₁.2.1 G₁ hG A).trans
         (dminusCoh_iff_isPseudoCoherent h08IK hZ hY₁ A).symm
   refine isEquivalenceOn_of_fullyFaithfulOn

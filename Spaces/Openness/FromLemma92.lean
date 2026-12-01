@@ -74,10 +74,9 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
   (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (h92 : BaseChangeAdjoints.Lemma92Statement h4 hFA h0E55)
-  (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
   (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IK : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
-  (h08FU : LP26.Tag08FU2Input B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
+  (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
@@ -97,28 +96,28 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
-  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312
-  h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 in
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 in
 /-- **Lemma 12.2** (`lem:independence_for_rep_with_ff_or_eq`) from Lemma 9.2 (`h92`) and
 Corollary 9.4 (`h94`): `lemma_12_2_of` with Proposition 10.11 (1) given by
 `DescentAscent.proposition_10_11_one_of_corollary_9_4`. -/
 theorem lemma_12_2_of_lemma_9_2 : lemma_12_2Statement B S hS :=
   lemma_12_2_of (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT)
-    (h0AEC := h0AEC) (h0AED := h0AED) (h0E55 := h0E55) (h0CR4 := h0CR4) (h08G8 := h08G8)
+    (h0AEC := h0AEC) (h0AED := h0AED) (h0E55 := h0E55) (h0CR4 := h0CR4)
     (h312 := h312) (h4 := h4) (h5 := h5) (h08H4 := h08H4) (h08IK := h08IK) (h08IKp := h08IKp)
-    (hPq := hPq) (h08HP := h08HP) (h08FU := h08FU) (h073B := h073B) (hqcs := hqcs) (hiso := hiso)
+    (hPq := hPq) (h08HP := h08HP) (h073B := h073B) (hqcs := hqcs) (hiso := hiso)
     (hle := hle) (hpt := hpt) (hN := hN) (h08GK := h08GK) (hps := hps) (hft := hft) (hFA := hFA)
     (h08FAb := h08FAb) (hIN := hIN) (hO := hO) (hLE := hLE) (hGE := hGE) (hGEt := hGEt)
     (hLEt := hLEt) (hpp := hpp) (hF := hF) (hA := hA) (h08IR := h08IR) (hTF := hTF) (hTS := hTS)
     (h073B2 := h073B2) (hsrc := hsrc) (h32 := h32) (h44 := h44) (hqs := hqs)
     (proposition_10_11_one_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4
       hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp
-      hempty h08IKp h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft
+      hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft
       hO hLE hGE hGEt hLEt hpp h94) h94
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
-  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312
-  h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 h29 h312c
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 h29 h312c
   h67 hcomp h0GFD h14 h61 hpush in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`) from Lemma 9.2 (`h92`): `theorem_12_9_of` with
 Lemma 12.2 (`lemma_12_2_of_lemma_9_2`) and Theorem 12.3 (`theorem_12_3_of`).  The other premises
@@ -133,19 +132,19 @@ theorem theorem_12_9_of_lemma_9_2 : theorem_12_9Statement B S hS :=
     (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED) (h0GFD := h0GFD) (hsupp := hsupp)
     (hempty := hempty) (h08IR := h08IR) (hsrc := hsrc) (h44 := h44) (htor := hTF) (hsymm := hTS)
     (h14 := h14) (h61 := h61) (hpush := hpush) (h08IKl := h08IK) (h08HP := h08HP)
-    (h08FU := h08FU) (hiso := hiso) (hle := hle)
+    (hiso := hiso) (hle := hle)
     (lemma_12_2_of_lemma_9_2 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
       h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
-      h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
+      h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
       hLEt hpp h32 hqs h94)
     (theorem_12_3_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5
       hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS h08IKp h08H4 h62 h44 h92 h312 h32 hpt
-      h08GK hps hft hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08G8 h08IK h08HP h08FU
+      h08GK hps hft hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08IK h08HP
       hqcs hiso hle)
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
-  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h08G8 h312
-  h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 h29 h312c
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 h29 h312c
   h67 hcomp h0GFD h14 h61 hpush in
 /-- **Theorem 1.2** (`thm:fm_locus`) from Lemma 9.2 (`h92`): for proper flat morphisms
 `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(K)` is open
@@ -158,16 +157,16 @@ theorem theorem_1_2_of_lemma_9_2 : theorem_1_2Statement B S hS :=
   theorem_1_2_of
     (theorem_12_9_of_lemma_9_2 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
       h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
-      h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
+      h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
       hLEt hpp h32 hqs h94 h29 h312c h67 hcomp h0GFD h14 h61 hpush)
     (theorem_12_3_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5
       hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS h08IKp h08H4 h62 h44 h92 h312 h32 hpt
-      h08GK hps hft hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08G8 h08IK h08HP h08FU
+      h08GK hps hft hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08IK h08HP
       hqcs hiso hle)
     (corollary_12_4_of h4
       (lemma_12_2_of_lemma_9_2 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
         h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
-        h08H4 h62 h44 h92 h08G8 h312 h08IK h08HP h08FU hqcs hiso hle hpt h08GK hps hft hO hLE hGE
+        h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE
         hGEt hLEt hpp h32 hqs h94))
 
 end RelativeFM.Spaces.Openness

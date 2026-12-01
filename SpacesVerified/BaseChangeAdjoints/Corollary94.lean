@@ -74,7 +74,7 @@ theorem corollary_9_4_unconditional : Spaces.BaseChangeAdjoints.Corollary94State
     (h09JB := tag09JB B S hS) (hGEt := perfectTensorGE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08IK := tag08IK B S hS)
     (h08IKp := properness08IK B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h08HP := tag08HP B S hS) (h08FU := tag08FU2 B S hS) (h073B := tag073B B S hS)
+    (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
     (hqcs := openSubspaceQuasiCompact B S hS) (hiso := coherentOfIso B S hS)
     (hle := tensorIsLE B S hS) (h08GK := properness08GK B S hS)
     (hps := properFiniteTypeSupport B S hS) (hft := coherentFiniteType B S hS)

@@ -79,9 +79,8 @@ theorem remark_2_6 (h61 : Lemma61Statement B S hS)
     (h0A8G : LP26.Tag0A8GInput.{u}) (h08F3 : Tag08F3Input B S hS)
     (hsum : SupportedDirectSumsInput B S hS) (h0AED : Tag0AEDInput B S hS)
     (h0GFD : Tag0GFDInput B S hS) (h0GFI : Tag0GFIInput B S hS)
-    (hbdd : PerfectBoundedAboveInput B S hS) (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
-    (h08FV : LP26.Tag08FVTwoInput B S hS) (hpf : LP26.PseudoCoherentFromOfIsLEInput B S hS)
-    (h08FU : LP26.Tag08FU2Input B S hS) (hPq : LP26.PerfectQcohInput B S hS)
+    (hbdd : PerfectBoundedAboveInput B S hS)
+    (hPq : LP26.PerfectQcohInput B S hS)
     (h08HP : LP26.Tag08HPInput B S hS) (h073B : LP26.Tag073BInput B S hS)
     (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) (h06 : Tag06UQInput B S hS)
@@ -94,14 +93,14 @@ theorem remark_2_6 (h61 : Lemma61Statement B S hS)
     (hLEt : PerfectTensorLEInput B S hS) : remark_2_6Statement (B := B) (S := S) (hS := hS) := by
   intro hZ Y₁ Y₂ hY₁ hY₂ _ _ Φ _ _ hΦ
   tfae_have 1 → 2 := fun _ =>
-    isEquivalenceOn_dminusCoh_of_isEquivalence h08F3 hsum h0AED h0GFD h0GFI hbdd h08G8 h08FV hpf
-      h08FU hPq h08HP h073B hqcs hsuppT h06 h0AEC h09M8 h08IK hiso hZ Φ hY₁ hY₂
+    isEquivalenceOn_dminusCoh_of_isEquivalence h08F3 hsum h0AED h0GFD h0GFI hbdd
+      hPq h08HP h073B hqcs hsuppT h06 h0AEC h09M8 h08IK hiso hZ Φ hY₁ hY₂
   tfae_have 2 → 3 :=
     isEquivalenceOn_dbCoh_of_dminusCoh h61 h06 hsuppT h0AEC h0AED h09M8 hPq h08F5 hGEt hLEt hO
-      h08G8 h08IK hiso hZ Φ hY₁ hY₂
+      h08IK hiso hZ Φ hY₁ hY₂
   tfae_have 3 → 4 :=
     isEquivalenceOn_perf_of_dbCoh h09M8 h09MB h312c hR hF h08F4 h08FA hLE hGE hO h06 hPq h08F5
-      hGEt hLEt h08G8 hZ Φ hY₁ hY₂
+      hGEt hLEt hZ Φ hY₁ hY₂
   tfae_have 4 → 1 :=
     isEquivalence_of_isEquivalenceOn_perf h09M8 Φ h0A8G h08F3 h06 hsuppT h0AEC h0AED hY₁.1
       hY₁.2.1 hY₂.1 hY₂.2.1 hΦ

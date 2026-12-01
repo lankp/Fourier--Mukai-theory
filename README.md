@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-29 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+27 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -59,7 +59,7 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   Brown representability* (1996), both directions; from *An improvement on the base-change
   theorem and the functor `f^!`* (arXiv:1406.7599), for algebraic spaces and only what GL26
   needs: the maps `χ`, `σ`; base change for `f^×` along open and étale maps (Stacks 0A9C, 0A9P
-  for spaces; Neeman 5.19/5.20, with Lemma 5.20 (i) on all of `D_qc` for open immersions); the open perfect locus of a
+  for spaces; Neeman 5.19/5.20, with Lemma 5.20 (i) on all of `D_qc` for flat base change); the open perfect locus of a
   pseudo-coherent complex (Lemma 5.14; Stacks 0BYP); independence of `f^!` from the compactification
   (Construction 9.4); `ρ(f,g)` on `D^+`.
 * **Lank 2026c**, Proposition 1.4: for `s` separated étale, `Ls^*` is essentially dense.
@@ -94,7 +94,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 509 results (unconditional)
+scripts/check_statements.sh --verified   # 532 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

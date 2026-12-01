@@ -5,6 +5,7 @@ import SpacesVerified.Section6
 import SpacesVerified.Detecting
 import StacksFrontier.AlgebraicGeometry.Spaces.Decent.ResidualSpaceClosedPoint
 import StacksFrontier.AlgebraicGeometry.Spaces.Decent.ResidualSpaceFactorization
+import StacksFrontier.AlgebraicGeometry.Spaces.ProperClosedImmersion
 
 /-!
 # GL26 Theorem 1.3 and Proposition 6.2, unconditional
@@ -27,10 +28,13 @@ pseudo-coherent.  GL26's argument:
 * `p` being closed and `X` locally Noetherian, `i` is a closed immersion (Stacks 0H1U; AxiomMath's
   `IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`);
 * `i` is affine, so `Ri_*𝒪 ≅ (i_*𝒪)[0]` (AxiomMath's `derivedModulePushforwardStructureModuleIso`),
-  pseudo-coherent by Stacks 0CTR (5) (AxiomMath's `isPseudoCoherent_single_structureSheafPushforward`),
-  as in `Lemma65.isPseudoCoherent_push_unit`.
+  pseudo-coherent by Stacks 0CTR (5) (AxiomMath's
+  `isPseudoCoherent_single_structureSheafPushforward`), as in `Lemma65.isPseudoCoherent_push_unit`.
 
-Then `theorem_1_3_unconditional` is `Properness.theorem_1_3_of` with every input proved.
+Then `theorem_1_3_unconditional` is `Properness.theorem_1_3_of` with every input proved.  The same
+closed-immersion representative (`exists_representative_isClosedImmersion`) proves
+`Points.ClosedPointFiniteTypeStatement` (`closedPointFiniteType`, a closed immersion being of finite
+type).
 Non-vacuity: `Statements.setup_hypotheses_satisfiable_unconditional` (a Noetherian base space with
 `𝟙` proper) and `E = 0`.
 -/
@@ -54,22 +58,44 @@ attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-/-- **The open step of Theorem 1.3**, proved (module docstring): every closed point of a
-Noetherian algebraic space has a representative `i : Spec k ⟶ X` (the residual space, Stacks 06QZ,
-0H1R) with `Ri_*𝒪_{Spec k}` pseudo-coherent (`i` a closed immersion, Stacks 0H1U, 0CTR (5)). -/
-theorem closedPointResidue : Properness.ClosedPointResidueStatement B S hS := by
-  intro hZ X hN p hp
+/-- **A closed point has a closed-immersion representative** (Stacks 06QZ, 0H1R, 0H1U): for `X`
+Noetherian and `p ∈ |X|` closed, there is a representative `x : Spec k ⟶ X` of `p` (the residual
+space) that is a closed immersion.  `X` is decent (Stacks 03I8; AxiomMath's
+`isDecentSpace_of_isAbsolutelyQuasiSeparated`), so `p` has a monomorphic field-valued
+representative, the residual space at `p` (AxiomMath's `isResidualSpaceAt_fieldMorphism_of_mono`),
+which is a closed immersion as `p` is closed (AxiomMath's
+`IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`). -/
+theorem exists_representative_isClosedImmersion {hZ : B.Contains (⊤_ Scheme.{u})}
+    {X : AlgebraicSpaces B S hS} (hN : IsNoetherianSpace hZ X) (p : Pts X) (hp : IsClosedPt p) :
+    ∃ x : Representative X, x.Represents p ∧
+      IsClosedImmersion B S hS (fieldMorphism B S hS X.1 x) := by
   obtain ⟨x₀, hpx, hmono, -⟩ :=
     isDecentSpace_of_isAbsolutelyQuasiSeparated B S hS X.1 X.2 hN.2.1 p
   let x : Representative X := x₀
   have hres := isResidualSpaceAt_fieldMorphism_of_mono B S hS p x hpx hmono
-  have hci : IsClosedImmersion B S hS (fieldMorphism B S hS X.1 x) :=
-    (hres.isClosed_singleton_iff_isClosedImmersion B S hS X.2 hN.2.2).1 hp
+  exact ⟨x, hpx, (hres.isClosed_singleton_iff_isClosedImmersion B S hS X.2 hN.2.2).1 hp⟩
+
+/-- **The open step of Theorem 1.3**, proved: every closed point of a Noetherian algebraic space
+has a representative `i : Spec k ⟶ X` (the residual space,
+`exists_representative_isClosedImmersion`) with `Ri_*𝒪_{Spec k}` pseudo-coherent (`i` a closed
+immersion, Stacks 0CTR (5)). -/
+theorem closedPointResidue : Properness.ClosedPointResidueStatement B S hS := by
+  intro hZ X hN p hp
+  obtain ⟨x, hpx, hci⟩ := exists_representative_isClosedImmersion B S hS hN p hp
   refine ⟨x, hpx, ?_⟩
   have hi := Perfectness.isAffineHom_representative hZ hN.2.1 x
   exact Properness.isPseudoCoherent_of_iso
     (derivedModulePushforwardStructureModuleIso B S hS _ hi).symm
     (isPseudoCoherent_single_structureSheafPushforward B S hS hZ hN x.hom hci)
+
+/-- **Closed points have representatives of finite type**, proved
+(`Points.ClosedPointFiniteTypeStatement`): the closed-immersion representative of
+`exists_representative_isClosedImmersion` is of finite type (AxiomMath's
+`isFiniteType_of_isClosedImmersion`). -/
+theorem closedPointFiniteType : Points.ClosedPointFiniteTypeStatement B S hS := by
+  intro hZ X hN p hp
+  obtain ⟨x, hpx, hci⟩ := exists_representative_isClosedImmersion B S hS hN p hp
+  exact ⟨x, hpx, isFiniteType_of_isClosedImmersion B S hS _ hci⟩
 
 /-- **Proposition 6.2** (`prop:stacky_all_coincide`), unconditional: `Properness.proposition_6_2`
 with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
@@ -109,8 +135,8 @@ theorem theorem_1_3_unconditional : theorem_1_3Statement B S hS :=
     (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
     (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
     (hLEt := perfectTensorLE B S hS) (hcons := affinePushforwardConservative B S hS)
-    (h08G8 := perfectPseudoCoherent B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h08HP := tag08HP B S hS) (h08FU := tag08FU2 B S hS) (h073B := tag073B B S hS)
+    (h08H4 := pseudoCoherentPullback B S hS)
+    (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
     (hqcs := openSubspaceQuasiCompact B S hS) (hiso := coherentOfIso B S hS)
     (hle := tensorIsLE B S hS)
 

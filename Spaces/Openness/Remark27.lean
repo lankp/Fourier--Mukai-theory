@@ -86,7 +86,7 @@ variable (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
   (hPq : LP26.PerfectQcohInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -101,7 +101,7 @@ set_option maxHeartbeats 400000 in
 set_option synthInstance.maxHeartbeats 400000 in
 -- the shift structure of `Φ_K` (as in `lemma_10_9_core`)
 include h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IK h08IKp hPq h08HP
-  h08FU h073B hqcs hiso hle hpt hN hGEt hLEt hO in
+  h073B hqcs hiso hle hpt hN hGEt hLEt hO in
 /-- **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`): let `f_i : Y_i ⟶ S'` be
 proper morphisms with `S'` Noetherian and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` is an equivalence
 `D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`.
@@ -148,7 +148,7 @@ theorem remark_2_7_dqc (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁
     -- `B = Φ_K(A)` is pseudo-coherent
     have hPq' : Dqc _ ((pull (pullback.fst f₁ f₂)).obj A) := h08F4 _ A hAq
     have hT : IsPseudoCoherent _ (tensorObj ((pull (pullback.fst f₁ f₂)).obj A) K) :=
-      isPseudoCoherent_tensorObj h08IK hZ hW h08F5 hPq h08HP h08FU h073B hqcs hiso hle hpt hPq'
+      isPseudoCoherent_tensorObj h08IK hZ hW h08F5 hPq h08HP h073B hqcs hiso hle hpt hPq'
         (h08H4 _ A hA.2) hKq hKpc
     have hBpc : IsPseudoCoherent Y₂ ((transformOver f₁ f₂ K).obj A) :=
       isPseudoCoherent_push_of_isProper hpush h08IKp hN hZ (pullback.snd f₁ f₂) hY₂
