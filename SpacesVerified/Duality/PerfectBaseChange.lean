@@ -14,6 +14,14 @@ quasi-affine morphism `v` (for instance an étale chart by an affine scheme), fo
 presentation, `isPerfect_of_isFlat_of_isLocallyOfFinitePresentation`):
 `isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`.
 
+The same case along a **quasi-compact open immersion** `v`, with GL26's hypothesis on `f` (the base
+change): `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`, for `f` perfect (for `f`
+of finite type with Noetherian target, equivalently of finite Tor dimension, Stacks 068B; the
+equivalence is not proved).  Proof: Neeman's Lemma 5.20 (i) for open immersions
+(`isIso_upperTimesBaseChange_app_of_isPerfect_pull`), whose perfectness hypothesis
+`Lv^*Rg_*c ≅ Rf_*Lu^*c` perfect holds by Stacks 0E4U for `f` (`isPerfect_pull_push_of_isPerfect`,
+Neeman's Corollary 5.18 (i)).
+
 Deviation: GL26 states case (1) with `f`, the base change of `g` along `v`, of finite Tor
 dimension.  Here `g` is assumed perfect (then so is `f`, Stacks 0E4R for flat `v`).  This is the
 form used for GL26 Lemma 9.1, where `g` is flat.
@@ -105,8 +113,48 @@ theorem isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect (sq : IsPullback 
     (fun E' hE' => (isZero_iff_isZero_obj _).2 (lemma_3_2_unconditional hZ u huqa hWN.1 hWN.2.1
       hXN.2.1 E'.obj E'.property ((isZero_iff_isZero_obj _).1 hE')))
 
+/-- **The perfectness hypothesis of `isIso_upperTimesBaseChange_app_of_isPerfect_pull` when `f` is
+proper and perfect** (Neeman, arXiv:1406.7599, Corollary 5.18 (i), in the proper case): in a
+cartesian square `W = X ×_Z Y` with `v` flat, `Y` Noetherian and `f : W ⟶ Y` proper and perfect,
+`Lv^*Rg_*c ≅ Rf_*Lu^*c` (Stacks 08IR) is perfect for every compact `c ∈ D_qc(X)`: `Lu^*c` is
+perfect (Stacks 08H5) and `Rf_*` preserves perfect objects (Stacks 0E4U). -/
+theorem isPerfect_pull_push_of_isPerfect (sq : IsPullback u f g v) (hg : IsQcqsHom hZ g)
+    (hvf : IsFlat B S hS v.hom) (hYN : IsNoetherian B S hS hZ Y.1)
+    (hfp : IsProper B S hS f.hom) (hfperf : Space.IsPerfect B S hS f.hom)
+    (c : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2) (hc : IsCompactObject.{u} c) :
+    Spaces.Perf Y ((pull v).obj ((pushQc g hg.qc hg.qs).obj c).obj) := by
+  have hcperf := (isCompactObject_iff_isPerfect X hg.srcQc hg.srcQs c).1 hc
+  have hbc := isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent B S hS g v f u sq hg.qc hg.qs
+    (torIndependent_of_isFlat g hvf) c.obj c.property
+  have h1 := isPerfect_smallEtaleDerivedModulePullback u c.obj hcperf
+  have h2 := isPerfect_derivedModulePushforward_of_isProper B S hS hZ f hYN hfperf hfp _ h1
+  rw [totalRightDerived_modulePushforward_eq] at h2
+  exact RingedSite.IsPerfect.of_iso _ h2
+    (asIso (smallEtaleDerivedModuleBaseChangeMap B S hS g v f u sq.w c.obj)).symm
+
+/-- **GL26 Lemma 2.23, second part, case (1), for a quasi-compact open immersion** (`lem:neeman188`;
+Neeman, arXiv:1406.7599, Lemma 5.20 (i)): in a cartesian square `W = X ×_Z Y` of Noetherian
+algebraic spaces with `g : X ⟶ Z` proper, `v : Y ⟶ Z` a quasi-compact open immersion and
+`f : W ⟶ Y` perfect, the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is an isomorphism
+for **every** `E ∈ D_qc(Z)`.  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type
+with locally Noetherian target this is perfectness (Stacks 068B), which is the hypothesis here
+(the equivalence is not proved). -/
+theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect (sq : IsPullback u f g v)
+    (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
+    (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)
+    (hv : IsOpenImmersion B S hS v.hom) (hvqc : IsQuasiCompact B S hS v.hom)
+    (hvf : IsFlat B S hS v.hom) (hfperf : Space.IsPerfect B S hS f.hom)
+    (E : (Spaces.Dqc Z).FullSubcategory) :
+    IsIso ((upperTimesBaseChange sq hg hYN.1 hYN.2.1 hvf).app E) :=
+  isIso_upperTimesBaseChange_app_of_isPerfect_pull hZ sq hg hgp hXN hZN hv hvqc hYN.1 hYN.2.1 hvf
+    (isPerfect_pull_push_of_isPerfect hZ sq hg hvf hYN
+      ((isProper_isStableUnderBaseChange B S hS).of_isPullback sq hgp) hfperf) E
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
 #print axioms
   RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect
+#print axioms
+  RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect

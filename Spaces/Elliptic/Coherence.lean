@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Elliptic.Lemma111
+import Spaces.Dbcoh.Triangulated
 import Spaces.Dbcoh.Coherent
 import Spaces.QuasiPerfectRest.Theorem518
 import StacksFrontier.AlgebraicGeometry.Spaces.DiagonalProper
@@ -21,7 +22,6 @@ of the cone of the unit"; its cohomology is the coherent ideal sheaf).
   diagonal `Δ_f : Y ⟶ Y ×_X Y` of `AlgebraicSpaces` is a closed immersion and proper (Stacks
   04XZ; transported from the presheaf diagonal by `Kernels.isPullback_diagonal_hom`).
 * `dbCoh_structureObj`: `𝒪_X ∈ D^b_coh(X)` (perfect, hence pseudo-coherent: Stacks 08G8).
-* `dbCoh_obj₃`, `dbCoh_shift`: `D^b_coh` is closed under cones and shifts.
 * `dbCoh_diagCone`, `dbCoh_diagIdeal`: for `f : Y ⟶ X` proper with `X` Noetherian, `C_f` and
   `𝓘_{Δ_f} = C_f[-1]` lie in `D^b_coh(Y ×_X Y)`.
 
@@ -31,7 +31,7 @@ of the cone of the unit"; its cohomology is the coherent ideal sheaf).
 08GK (`Dbcoh.dbCoh_push_of_isProper`; `Δ_f` is proper and `Y ×_X Y` is Noetherian). Then
 `D^b_coh` is closed under cones and shifts.  Pseudo-coherence: AxiomMath's
 `RingedSite.isPseudoCoherent_of_distinguished_general` (Stacks 08FV) and
-`RingedSite.isPseudoCoherentObject_shift`.  Boundedness: `Elliptic.dbqc_obj₃` and the
+`RingedSite.isPseudoCoherentObject_shift`.  Boundedness: `Dbcoh.dbqc_obj₃` and the
 `t`-structure.
 
 ## Inputs
@@ -107,29 +107,6 @@ theorem dbCoh_structureObj (X : AlgebraicSpaces B S hS) : DbCoh X (structureObj 
         inferInstanceAs (DerivedCategory.IsLE (BoxGeneration.unitD X) 0)⟩, Dqc_structureObj X⟩,
     RingedSite.isPseudoCoherent_of_isPerfect_general _ (QuasiPerfectRest.perf_structureObj X)⟩
 
-variable (h06UQ : Tag06UQInput B S hS)
-
-include h06UQ in
-/-- **`D^b_coh` is closed under cones**: in a distinguished triangle of `D(𝒪_Z)` whose first two
-terms lie in `D^b_coh`, so does the third. -/
-theorem dbCoh_obj₃ {Z : AlgebraicSpaces B S hS} {T : Triangle (D B S hS Z)}
-    (hT : T ∈ distTriang (D B S hS Z)) (h₁ : DbCoh Z T.obj₁) (h₂ : DbCoh Z T.obj₂) :
-    DbCoh Z T.obj₃ :=
-  ⟨dbqc_obj₃ h06UQ hT h₁.1 h₂.1,
-    (RingedSite.isPseudoCoherent_of_distinguished_general
-      (smallEtaleRingedSite B S hS Z.1 Z.2) T hT).1 h₁.2 h₂.2⟩
-
-include h06UQ in
-/-- **`D^b_coh` is closed under shifts.** -/
-theorem dbCoh_shift {Z : AlgebraicSpaces B S hS} {E : D B S hS Z} (hE : DbCoh Z E) (n : ℤ) :
-    DbCoh Z (E⟦n⟧) := by
-  have := Dqc_isTriangulated h06UQ Z
-  obtain ⟨⟨a, b, ha, hb⟩, hq⟩ := (Perfectness.dbqc_iff _).1 hE.1
-  refine ⟨(Perfectness.dbqc_iff _).2 ⟨⟨a - n, b - n, ?_, ?_⟩, (Dqc Z).le_shift n _ hq⟩,
-    RingedSite.isPseudoCoherentObject_shift _ hE.2 n⟩
-  · exact DerivedCategory.TStructure.t.isGE_shift E a n (a - n) (add_sub_cancel n a)
-  · exact DerivedCategory.TStructure.t.isLE_shift E b n (b - n) (add_sub_cancel n b)
-
 end DbCoh
 
 /-! ### The kernel -/
@@ -148,7 +125,7 @@ theorem dbCoh_diagCone : DbCoh (pullback f f) (diagCone f) := by
   have hY := Dbcoh.isNoetherianSpace_of_isProperHom hN hZ f hX hf
   have hP := Dbcoh.isNoetherianSpace_of_isProperHom hN hZ (pullback.fst f f) hY
     (Dbcoh.isProperHom_fst hf)
-  exact dbCoh_obj₃ h06UQ (structureConeTriangle_distinguished (pullback.diagonal f))
+  exact Dbcoh.dbCoh_obj₃ h06UQ (structureConeTriangle_distinguished (pullback.diagonal f))
     (dbCoh_structureObj _)
     (Dbcoh.dbCoh_push_of_isProper h08IK h08GK hps hft hN hZ (pullback.diagonal f) hP
       (isProperHom_diagonal f hf) (dbCoh_structureObj Y))
@@ -157,7 +134,7 @@ include h06UQ h08IK h08GK hps hft hN hX hf in
 /-- **`𝓘_{Δ_f} ∈ D^b_coh(Y ×_X Y)`** (bounded, quasi-coherent and pseudo-coherent) for
 `f : Y ⟶ X` proper with `X` Noetherian. -/
 theorem dbCoh_diagIdeal : DbCoh (pullback f f) (diagIdeal f) :=
-  dbCoh_shift h06UQ (dbCoh_diagCone h06UQ h08IK h08GK hps hft hN hZ f hX hf) (-1)
+  Dbcoh.dbCoh_shift h06UQ (dbCoh_diagCone h06UQ h08IK h08GK hps hft hN hZ f hX hf) (-1)
 
 end Kernel
 

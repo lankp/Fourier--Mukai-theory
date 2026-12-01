@@ -66,7 +66,7 @@ def theorem_5_18_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS) f hf hXqc adjY E hE hEpc
 
 open ZeroObject in
-/-- **Non-vacuity of Theorem 5.18** (and of Lemma 9.5, `SpacesVerified/Section9.lean`): for every
+/-- **Non-vacuity of Theorem 5.18** (and of Lemma 9.5, `SpacesVerified/BaseChangeAdjoints/Lemma95.lean`): for every
 morphism `f : Y ⟶ X`, the zero object of `D(Y)` is `f`-quasi-perfect and pseudo-coherent. -/
 theorem theorem_5_18_nonVacuity {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) :
     Spaces.IsQuasiPerfect f (0 : D B S hS Y) ∧ IsPseudoCoherent Y (0 : D B S hS Y) :=

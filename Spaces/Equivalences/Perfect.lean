@@ -70,7 +70,7 @@ Premises: `Dbcoh.Proposition312SomeClosedStatement` (GL26 Proposition 3.12, prov
 `SpacesVerified`), `Properness.ClosedPointResidueStatement` (proved in `SpacesVerified`) and
 `FieldDualStatement` (above).  Tagged AxiomMath inputs: `LP26.Tag09M8Input`, `LP26.Tag09MBInput`,
 those of `Perfectness.lemma_3_1_structureSheaf` and of `DescentAscent.perf_le_dbCoh`, and
-`Tag06UQInput` (for `Elliptic.dbCoh_shift`).
+`Tag06UQInput` (for `Dbcoh.dbCoh_shift`).
 -/
 
 noncomputable section
@@ -232,7 +232,7 @@ theorem isEquivalenceOn_perf_of_dbCoh (hY₁ : IsNoetherianSpace hZ Y₁)
     IsEquivalenceOn (fun A : (Dqc Y₁).FullSubcategory => Perf Y₁ A.obj)
       (fun A : (Dqc Y₂).FullSubcategory => Perf Y₂ A.obj) Φ := by
   have key := isEquivalenceOn_homologicallyFinite h fun G t hG =>
-    have hs := Elliptic.dbCoh_shift h06 hG t
+    have hs := Dbcoh.dbCoh_shift h06 hG t
     have e := (((Dqc Y₁).ι.commShiftIso t).app G).symm
     ⟨dbqc_of_iso e hs.1, Properness.isPseudoCoherent_of_iso e hs.2⟩
   have e : ∀ {X : AlgebraicSpaces B S hS} [(Dqc X).IsTriangulated], IsNoetherianSpace hZ X →

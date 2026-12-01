@@ -70,7 +70,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h92 : BaseChangeAdjoints.Lemma92Statement h4 hFA h0E55)
   (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IK : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
-  (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
+ (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
@@ -80,7 +80,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hGEt : Perfectness.PerfectTensorGEInput B S hS) (hLEt : Perfectness.PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
   (h32 : Conservative.Lemma32Statement B S hS) (hfl : IsFlatIdInput B S hS)
-  (hqs : Supported.AffineQuasiSeparatedInput B S hS) (h08FV1 : Tag08FVOneInput B S hS)
+  (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
   (h122 : lemma_12_2Statement B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
@@ -139,7 +139,7 @@ theorem theorem_10_13_one_iff_two_of_corollary_9_4
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
-  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h08FV1 h29
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h29
   hfin h122 in
 /-- **Theorem 10.13** (`thm:descent_ascent`), as stated (`Statements.theorem_10_13Statement`),
 for "fully faithful" and "an equivalence", conditional on Corollary 9.4 (`h94`), Lemma 12.2
@@ -167,7 +167,7 @@ theorem theorem_10_13_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) 
     tfae_have 3 → 1 := proposition_10_11_two_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4
       hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp
       hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft
-      hO hLE hGE hGEt hLEt hpp hqs h08FV1 h29 hfin h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1
+      hO hLE hGE hGEt hLEt hpp hqs h29 hfin h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1
       h2 equiv
     tfae_have 3 → 4 := fun h p hp => by
       obtain ⟨x, hx, hxft⟩ := hfin hZ hS' p hp
@@ -180,7 +180,7 @@ theorem theorem_10_13_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) 
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
-  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h08FV1 h29
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h29
   hfin h122 in
 /-- **Theorem 1.6** (`introthm:descent_ascent`), as stated (`Statements.theorem_1_6Statement`):
 Theorem 10.13 without its item (2), for `K ∈ D^b_coh` (`theorem_10_13_of`). -/
@@ -190,7 +190,7 @@ theorem theorem_1_6_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) :
     have h := theorem_10_13_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
       h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
       h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
-      hLEt hpp h32 hfl hqs h08FV1 h29 hfin h122 h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1
+      hLEt hpp h32 hfl hqs h29 hfin h122 h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1
       h2 equiv
     tfae_have 1 ↔ 2 := h.out 1 3
     tfae_have 1 ↔ 3 := h.out 1 4

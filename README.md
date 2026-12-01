@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-30 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+29 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -34,7 +34,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | done; Lemmas 7.4–7.10 in categorical form |
-| §8 Derived reflexivity | done: Definition 8.1, Lemma 8.5 (unconditional), Lemma 8.3 except (2)⇒(1).  Open: Lemma 8.3 (2)⇒(1) |
+| §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
 | §9 Base change for adjoints | done: Lemma 9.5, Corollary 9.4 (unconditional); Lemma 9.2 for perfect complexes; Propositions 9.3, 9.6 from Lemma 9.2.  Open: Lemma 9.1 (two base-change steps), Lemma 9.2 for relatively perfect complexes |
 | §10 Full faithfulness and equivalences | done (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.12; Proposition 10.11, Theorem 10.13 and Theorem 1.6 are proved from Lemma 9.2 and a few facts on closed points being discharged |
 | §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (from AxiomMath inputs); Theorem 1.7 is stated.  Open: Theorem 1.7 |
@@ -59,7 +59,7 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   Brown representability* (1996), both directions; from *An improvement on the base-change
   theorem and the functor `f^!`* (arXiv:1406.7599), for algebraic spaces and only what GL26
   needs: the maps `χ`, `σ`; base change for `f^×` along open and étale maps (Stacks 0A9C, 0A9P
-  for spaces; Neeman 5.19/5.20); independence of `f^!` from the compactification
+  for spaces; Neeman 5.19/5.20, with Lemma 5.20 (i) on all of `D_qc` for open immersions); independence of `f^!` from the compactification
   (Construction 9.4); `ρ(f,g)` on `D^+`.
 * **Lank 2026c**, Proposition 1.4: for `s` separated étale, `Ls^*` is essentially dense.
 * **Stacks Project results not in AxiomMath for algebraic spaces**: Tag 068W (perfectness from
@@ -76,6 +76,10 @@ except the dependencies: whatever a proof needs that they lack is proved in this
 * **Doctrinal adjunction** (Kelly), the 2-cell half: the mate of a monoidal natural
   transformation between strong monoidal composites is monoidal for the lax structures of the
   right adjoints (`Spaces/BaseChangeAdjoints/MonoidalMate.lean`).
+* **Avramov–Iyengar–Lipman**, *Reflexivity and rigidity for complexes, II*, Proposition 1.3.3,
+  in the form GL26 Lemma 8.3 uses it, on a Noetherian algebraic space: an isomorphism
+  `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive
+  (`SpacesVerified/Reflexive/Lemma83.lean`).
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.
@@ -89,7 +93,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 439 results (unconditional)
+scripts/check_statements.sh --verified   # 496 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

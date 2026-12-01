@@ -1,0 +1,107 @@
+# The finite-Tor-dimension clauses of GL26 §2.3: plan (Neeman's Theorem 6.10 for algebraic spaces)
+
+Source: Neeman, *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599
+(GL26's `Neeman:2023`), cited below as [N] by result number.  GL26 quotes [N, Theorem 1.8.6–1.8.9]
+for Lemmas 2.21, 2.23, 2.24; the finite-Tor-dimension clauses are proved in [N] by Prop. 9.12 (i),
+Prop. 11.13 (i) and Prop. 13.11, all three from [N, Theorem 6.10].
+
+Status keys: **done** (pushed, verified), **open**.  Estimates are Lean lines.
+
+## Targets (GL26)
+
+| target | GL26 | [N] | status |
+|---|---|---|---|
+| T1 | Lemma 2.21 (`lem:neeman186`), case (1): `f` of finite Tor dimension ⇒ `ρ(f,g)` invertible on all of `D_qc(X)` | Prop. 9.12 (i) | open |
+| T2 | Lemma 2.23 (`lem:neeman188`), first part, case (1): `u, v` flat, `f` of finite Tor dimension ⇒ `θ : Lu^*g^! ⟶ f^!Lv^*` invertible on all of `D_qc(Z)` | Prop. 11.13 (i) | open |
+| T3 | Lemma 2.23, second part, case (1): `g` proper, `v` flat, `f` of finite Tor dimension ⇒ `Lu^*g^× ⟶ f^×Lv^*` invertible on all of `D_qc(Z)` | Lemma 5.20 (i) | done for `v` a quasi-compact open immersion (`Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`) and for `v` étale quasi-affine with `g` perfect (`Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`); open for `v` flat |
+| T4 | Lemma 2.24 (`lem:neeman189`), last sentence: `f` of finite Tor dimension ⇒ `σ(f,E,G)` invertible for all `E, G ∈ D_qc(X)` | Prop. 13.11 | open |
+
+The `D^+_qc` cases of T1–T3 and the perfect-`E` case of T4 are done (`lemma_2_21_dplus`,
+`lemma_2_21_exists`, `lemma_2_23_*`, `lemma_2_24_*` in `SpacesVerified/Duality/`).
+
+## Convention: "finite Tor dimension"
+
+For `f` of finite type into a locally Noetherian space, `f` is of finite Tor dimension iff it is
+perfect (Stacks 068B); the pieces below use AxiomMath's `Space.IsPerfect f.hom`
+(`Spaces/Morphisms/PseudoCoherent/Perfect.lean`) and its pointwise form `Space.IsPerfectAt`
+(defined as "perfect on an open neighbourhood", so the open locus of [N, Cor. 5.15] is by
+definition).  Each docstring states this rendering.  Optional piece N0 proves the bridge.
+
+## What exists (anchors)
+
+* `SpacesVerified/Duality/FlatBaseChange.lean`:
+  `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects`, the trace-diagram argument of
+  [N, Lemma 5.20] for a perfect generator `M`, with three hypotheses (trace maps at `M`, `R𝓗om`
+  commuting with `Lv^*`, `Lu^*`, `Ru_*` reflecting zero).
+* `SpacesVerified/Duality/UnboundedRestriction.lean`: [N, Lemma 5.19 (i)] for an open
+  immersion in the form "`Lv^*Rg_*c` perfect for compact `c` ⇒ base change iso on `D_qc`", via
+  Thomason's lift (AxiomMath `exists_isCompactObject_iso_biprod_shift_of_locallySmall`, Stacks 08EK)
+  and Stacks 0A9C.
+* `SpacesVerified/Duality/PerfectBaseChange.lean`: T3 for open `v` (with [N, Cor. 5.18 (i)] in the
+  proper case: `isPerfect_pull_push_of_isPerfect`, from Stacks 0E4U) and for étale `v`, `g` perfect.
+* AxiomMath: Stacks 0E4U for spaces (`isPerfect_derivedModulePushforward_of_isProper`), 0GG4 (1)
+  (`isIso_smallEtalePushforwardTrace_of_isPerfect`), perfect flat base change
+  (`isPerfect_of_isPullback_of_isFlat`), the scheme case of Stacks 0AAA (2)
+  (`isIso_rightAdjointBaseChange_app_of_isOpenImmersion_of_perfect`,
+  `Duality/TwistedInverseImage/ProperPerfectSupport.lean`), relative `Proj` for spaces
+  (`Spaces/RelativeProj*.lean`).  Not found in AxiomMath for spaces: the open perfect locus of a
+  pseudo-coherent complex ([N, Lemma 5.14]); the resolution property; `P(S)` as a functor of `S`
+  with the factorization of [N, Lemma 6.9].  The closure of each anchor in `Spaces` is to be
+  checked with `scripts/axiommath/built.py`; all pieces live in `SpacesVerified`.
+
+## Pieces
+
+Dependencies: N1 → N2 → N3; N4, N5 independent of N1–N3; N6 needs N2–N5; N7 needs N6.
+
+| piece | content ([N]) | statement for algebraic spaces (Noetherian, `Sp/S`) | estimate |
+|---|---|---|---|
+| N0 | Stacks 068B bridge (optional) | `f` of finite type, target locally Noetherian: `HasFiniteTorDimension f ↔ Space.IsPerfect f.hom` | 200–400 |
+| N1 | Lemma 5.14 | for `C ∈ D^b_qc(X)` pseudo-coherent, the set of points where `C` is perfect is open, and `C` restricted to it is perfect | 300–500 |
+| N2 | Lemma 5.19 (i) | `v : Y ⟶ Z` flat, `C'' ∈ D_qc(Z)` pseudo-coherent with `Lv^*C''` perfect: `Lv^*R𝓗om(C'', E) ⟶ R𝓗om(Lv^*C'', Lv^*E)` invertible for every `E ∈ D_qc(Z)` (factor `v` through the open of N1; the open-immersion step is the argument of `annihilates_of_isPerfect_pull`) | 400–700 |
+| N3 | Lemma 5.20 (i) | T3 for `v` flat: `g` proper, `f` perfect ⇒ `Lu^*g^×E ⟶ f^×Lv^*E` iso for all `E` (route below) | 500–800 |
+| N4 | Lemma 6.9 | a finite-type morphism `α : V ⟶ X` from an affine (quasi-affine) scheme to a space with quasi-affine diagonal factors as a locally closed immersion `V ⟶ P(S)` followed by `P(S) ⟶ X`, `S` coherent | 600–1 000 |
+| N5 | Lemma 6.5 | Notation 6.4 (i)–(iii) when `g` factors as a closed immersion into the projective bundle `P(𝒱)` of a vector bundle: on the open where `f` is perfect, the base change map is invertible and respects coproducts.  Uses N3 for the closed immersion and smooth base change for `P(𝒱) ⟶ Z` | 600–900 |
+| N6 | Lemma 6.2, Lemma 6.7, Prop. 6.8 | Lemma 6.2 (composition of squares; formal from N3); 6.7, 6.8: étale-local version over a cover with the resolution property (for affine étale charts of a Noetherian space the resolution property holds) | 500–800 |
+| N7 | Theorem 6.10 | square of Noetherian spaces, `g` proper, `v` flat, `U ⊂ W` the open where `f` is perfect: for every flat `ρ` with image in `U`, `Lρ^*Φ` is invertible and `Lρ^*Lu^*g^×` respects coproducts.  Proof of [N] with N4 (two compactifications through `P(S)`), N6, N3 | 600–1 000 |
+| N8 | Prop. 9.12 (i), 11.13 (i), 13.11 | T1, T2, T4 from N7: T1 on the datum `RhoData` (the image of `Z ⟶ Z̄` lies in the perfect locus of `p₁`; `v = j₂` is an open immersion); T2 on a compactification of `g` and its flat base change; T4: `Lf^*g^!` respects coproducts, then the localizing subcategory of `E` with `σ` invertible contains the perfect objects | 400–700 |
+
+Total about 4 000–7 000 lines.  N4 and N5 (projective bundles of coherent sheaves on spaces) are
+the least anchored in AxiomMath and the most uncertain.
+
+## Route for N3 (Lemma 5.20 (i), `v` flat)
+
+The trace map `Rg_*R𝓗om(M, g^×E) ⟶ R𝓗om(Rg_*M, E)` used in `FlatBaseChange.lean` is invertible
+for unbounded `E` only when `Rg_*M` is perfect (Stacks 0GG4 (1)); [N] avoids this with the
+`D_qc`-internal Hom.  Here:
+
+* Step A (reduce to `Y` affine): an affine étale chart `t : Y' ⟶ Y`, surjective; the base change
+  maps paste (Stacks 0E5E/0E5F, AxiomMath `Spaces/DualityBaseChangePasting.lean`); the map for `t`
+  is invertible by the étale case with `f` proper perfect
+  (`isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect` applied to `f`); `L(t')^*` reflects
+  isomorphisms (GL26 Lemma 2.14, `Conservative`).
+* Step B: `Y` affine, so `v` is quasi-affine (GL26 Lemma 2.19, `Points.lemma_2_19` with
+  `quasiAffineComp`) and `Ru_*` reflects zero (Lemma 3.2).
+* Step C: `Lv^*Rg_*M ≅ Rf_*Lu^*M` is perfect (0E4U for `f`), so `v` factors through the open
+  `V ⊂ Z` where `Rg_*M` is perfect (N1, with Stacks 068T for the descent of perfectness along the
+  flat `v`).  On `V`, `Rg_*` of every compact object is perfect, and the traces are invertible by
+  0GG4 (1); `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects` gives the map for
+  `Y ⟶ V`.
+* Step D: the map for the open immersion `V ⟶ Z` is `isIso_upperTimesBaseChange_app_of_isPerfect_pull`
+  (its hypothesis holds on `V` by construction); paste C and D.
+
+AxiomMath ring-level anchors for N1: `StacksDraft.Perfect.isPerfect_of_localizationSpan` (066Y),
+`isPerfect_of_faithfullyFlat_baseChange` (068T), `isPerfect_iff_isPerfect_at_primes_...` (068W),
+`Homology/Perfect/Local.lean`; the passage from a chart's `D(R)` to `D_qc` of the space is part of
+N1.
+
+## Independent first pieces
+
+* N1 and N4 have no dependency on each other or on the rest; N2 needs N1; N3 needs N2.
+* T1 needs Theorem 6.10 only with `v` an open immersion, but its proof uses N3 for flat `v`
+  internally (the covers `V ⟶ X` of [N, Theorem 6.10]), so N3 is not avoidable.
+
+## Open questions
+
+* Whether a shorter route exists for algebraic spaces (for instance through Stacks 0AAA (2)
+  étale-locally on `Z`, if the perfect locus of `p₁` can be compactified separately) has not been
+  examined.
