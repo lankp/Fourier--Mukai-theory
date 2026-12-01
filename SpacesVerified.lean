@@ -45,6 +45,7 @@ import SpacesVerified.Duality.ShriekBounded
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
+import SpacesVerified.EllipticFibrationNonVacuity
 import SpacesVerified.EllipticNonVacuity
 import SpacesVerified.EllipticFibre
 import SpacesVerified.EllipticFibreCohomology
@@ -109,7 +110,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
 `Section6Rest.lean`, `ReflexiveLocus.lean`, `Theorem518.lean`, `Openness.lean`,
-`FromLemma92.lean`, `Elliptic.lean`, `EllipticNonVacuity.lean`, `EllipticFibre.lean`, `EllipticFibreCohomology.lean`,
+`FromLemma92.lean`, `Elliptic.lean`, `EllipticNonVacuity.lean`, `EllipticFibrationNonVacuity.lean` (an elliptic fibration with nonempty base), `EllipticFibre.lean`, `EllipticFibreCohomology.lean`,
 `EllipticFibreStatements.lean`, `EllipticFieldPoint.lean`; GL26 Remarks 2.6 and 2.7 and duality over a field in `Equivalences/`;
 GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
