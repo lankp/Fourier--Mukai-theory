@@ -20,8 +20,8 @@ all `i`.
 
 This is the argument of Bridgeland, *Equivalences of triangulated categories and Fourier–Mukai
 transforms*, Theorem 2.3 (full faithfulness can be tested on a spanning class, Definition 2.1),
-for the class `{X i} ∪ X^⊥`, applied to the unit and to the counit of the adjunction.  Deviations:
-`T` and its adjoint are not assumed to be exact, nor to commute with the shift; in exchange the
+for the class `{X i} ∪ X^⊥`, applied to the unit and to the counit of the adjunction.  Compared
+with Bridgeland, `T` and its adjoint are not assumed to be exact, nor to commute with the shift; in exchange the
 bijectivity is asked for every `A`, not only for `A` in the spanning class.  The equivalence is
 not obtained from Bridgeland's Theorem 3.3 (which asks for an indecomposable target) but from the
 same cone argument for the counit, using the two conditions on the essential image.

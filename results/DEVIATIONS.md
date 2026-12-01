@@ -7,9 +7,6 @@ into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof
 argument differs), **stronger** (the Lean statement is more general).  A result that
 is not listed is formalized as stated, by the argument of the paper.
 
-**Being completed**: 10 files still record differences in free-form
-docstring sections that are not yet entries here.
-
 ## GL26
 
 ### Lem 2.4 (`lem:localizing_iff_cpt_gen`)
@@ -69,6 +66,10 @@ Replacement statement:
 \end{remark}
 ```
 
+### Rmk 2.7 (`rem:rel_perfect_is_free`)
+
+* **proof** — For `D^b_coh`, GL26 quotes Remark 2.6 (`rmk:equivalences_induced`), (1) ⇒ (3); here `Φ_K(A)` is pseudo-coherent (Stacks 09J9, `R(p₂)_*` proper) and bounded below by Lemma 6.1 (`lem:boundedness_via_coaisle`) applied to a compact generator of `D_qc(Y₂)`, so Remark 2.6 is not used.  (`Spaces/Openness/Remark27.lean`)
+
 ### Lem 2.8 (`lem:factor_residual_gerbes`)
 
 * **proof** — GL26's proof goes through the residual space `Z_p` (Stacks 06QZ, 06R0, 0H1T) to produce a common extension of `t` with a representative `h` of `p`; here, with `|X|` the field-valued points modulo common extension (Stacks 03BT, 03BU), `[t] ∈ t(Spec k)` holds by the definition of `|t|`, so `t(Spec k) = p` gives `[t] = p` directly.  (`Spaces/Points/Residual.lean`)
@@ -86,6 +87,14 @@ Replacement statement:
 ### Lem 2.16 (`lem:gortz_wedhorn_internal_hom`)
 
 * **stronger** — The coherators are data (`adjX`, `adjY`), so the lemma holds for every `f : Y ⟶ X` for which they exist; GL26 assumes `X`, `Y` quasi-compact and quasi-separated, the case `lemma_2_16_perfect_qcqs`.  (`Spaces/InternalHom/Pullback.lean`)
+
+### Lem 2.23 (`lem:neeman188`)
+
+* **statement** — GL26 states case (1) with `f`, the base change of `g` along `v`, of finite Tor dimension. Here `g` is assumed perfect (then so is `f`, Stacks 0E4R for flat `v`). This is the form used for GL26 Lemma 9.1, where `g` is flat.  (`SpacesVerified/Duality/PerfectBaseChange.lean`)
+
+### Lem 2.24 (`lem:neeman189`)
+
+* **stronger** — GL26 states the lemma for `f` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`. Here `f` is any morphism satisfying the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact and quasi-separated, `X` quasi-separated); a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is one (`IsNoethSepFpHom.isQcqsHom`), and `lemma_2_24_chi_noeth` states the paper's case.  (`SpacesVerified/Duality/Chi.lean`)
 
 ### Lem 2.25 (`lem:funct_on_kernel`)
 
@@ -231,6 +240,14 @@ Replacement statement:
 * **proof** — GL26 passes from "an isomorphism" to the canonical one through Lemma 8.3 (`lem:derived_reflexive_by_covers`), (2) ⇒ (1); here the canonical morphisms are compared directly, so (2) ⇒ (1) is not used. GL26 also uses Example 8.4 (`ex:relative_dualizing_is_bounded`, `f^!𝒪_X ∈ D^b_coh(Y)`); only `f^!𝒪_X ∈ D^+_coh(Y)` is used, which is Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`).  (`Spaces/Reflexive/Involution.lean`)
 * **stronger** — `f` is not assumed flat (GL26 uses flatness only through Example 8.4); it is taken proper, separated and of finite presentation between Noetherian spaces, as GL26's use of `f^!` requires.  (`Spaces/Reflexive/Involution.lean`)
 
+### Lem 9.1 (`lem:base_change_relative_formula`)
+
+* **stronger** — "`f` proper and of finite presentation" enters only through the two premises; the proof uses that `f` is flat and that `S`, `S'` are Noetherian (to apply the first premise), and `Y`, `Y'` are quasi-compact and quasi-separated (objects of `Sp`), not assumed Noetherian.  (`Spaces/BaseChangeAdjoints/UpperTimes.lean`)
+
+### Lem 9.5 (`lem:left_adjoint`)
+
+* **stronger** — GL26 assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces that `K` is `p₁`-quasi-perfect (Corollary 1.4, `cor:preservation`; Lemma 5.7, `lem:f_perf_implies_perf_preserved`, `p₁` being proper between Noetherian spaces); the hypothesis here is that conclusion, with `p₁` as in Stacks 0E55 and `Y₁` quasi-compact.  (`Spaces/BaseChangeAdjoints/Transform.lean`)
+
 ### Lem 10.1 (`lem:fm_cube_pullback_natural_isomorphism`)
 
 * **stronger** — The hypotheses "Noetherian", "proper", "flat" of Setup 2.20 (`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `t'` quasi-compact and quasi-separated (it follows from Setup 2.20 by base change).  (`Spaces/BaseChange/Cube.lean`)
@@ -253,9 +270,17 @@ Replacement statement:
 
 * **proof** — GL26 tests full faithfulness on a compact generator `G₁` (Lemma 10.9, `lem:equivalences_induced`) and transports the unit along `eq:ff_descent1`, which uses the base change `L(t')^*K'` of the right-adjoint kernel (Proposition 9.3, `prop:right_adjoint_pullback`, through Lemma 9.2). Here the unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the essential image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`) for `t₁` quasi-affine, and the counit on the essential image of `Lt₂^*`; only `α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2 for `K`) are used, not `K'` nor Lemma 9.2 (`Spaces/DescentAscent/Ascent.lean`).  (`Spaces/DescentAscent/Proposition1012.lean`)
 
+### Lem 11.1 (`lem:ideal_sheaf_relatively_perfect`)
+
+* **stronger** — Only "`f` separated (part of proper) and flat" is used; GL26 assumes `f` a proper flat morphism of Noetherian algebraic spaces, as `lemma_11_1` does.  (`Spaces/Elliptic/Lemma111.lean`)
+
 ### Thm 12.3 (`thm:openness_for_equivalence_fullfaithful_dbcoh`)
 
 * **proof** — GL26 identifies `Lt_i^*C_i` with the cones of `η'`, `ε'`; here the arrows are compared (`eq_ff_descent`), which gives the same equivalences. GL26 quotes Lemma 12.2 (`lem:independence_for_rep_with_ff_or_eq`) to pass from one representative to all; here step 2 holds for every representative, and the independence is that of `Lt_i^*C_i ≅ 0` (`isZero_pull_fst_iff`), so Lemma 12.2 is not used.  (`Spaces/Openness/Theorem123.lean`)
+
+### Cor 12.4 (`cor:deform`)
+
+* **proof** — GL26 argues with the residue fields `κ(q) ⟶ κ(t(q))` (Stacks 0EMV), Theorem 10.13 (`thm:descent_ascent`) and Proposition 10.11 (`prop:descent`); here Lemma 12.2 (`lem:independence_for_rep_with_ff_or_eq`) for the representative `t ∘ z` of `t(q)` is used, and the residue fields, Corollary 6.18 (`cor:noetherian_base_change_for_relative_perfectness`), Theorem 10.13 and Proposition 10.11 are not used beyond their use in Lemma 12.2.  (`Spaces/Openness/Corollary124.lean`)
 
 ### Prop 12.8 (`prop:relatively_perfect_locus`)
 
@@ -346,6 +371,10 @@ Replacement proof:
 	Thus, $p\not\in S_1$ by \eqref{eq:relatively_perfect_locus_criterion}, and so $|f_1|(|Y_1|\setminus U) \subseteq |S| \setminus S_1$.
 \end{proof}
 ```
+
+### Thm 12.9 (`thm:fm_locus_weak_approx`)
+
+* **stronger** — In (2), `T` is any algebraic space; GL26 states (2) for `T` Noetherian.  (`Spaces/Openness/Theorem129.lean`)
 
 ### Lem A.1 (`lem:BNP_weak_version_for_glueing`)
 

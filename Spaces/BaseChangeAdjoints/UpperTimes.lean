@@ -78,11 +78,12 @@ change of `t`, is flat and surjective, so `L(t')^*` reflects isomorphisms of `D_
 cube over `W` directly needs Lemma 2.23 only for étale maps from affine schemes, and one
 application less.
 
-## Differences from GL26
+## Deviations
 
-* "`f` proper and of finite presentation" enters only through the two premises; the proof uses
-  that `f` is flat and that `S`, `S'` are Noetherian (to apply the first premise).
-* `Y`, `Y'` are quasi-compact and quasi-separated (objects of `Sp`), not assumed Noetherian.
+Deviation (stronger): "`f` proper and of finite presentation" enters only through the two
+premises; the proof uses that `f` is flat and that `S`, `S'` are Noetherian (to apply the first
+premise), and `Y`, `Y'` are quasi-compact and quasi-separated (objects of `Sp`), not assumed
+Noetherian.
 
 ## Inputs
 
