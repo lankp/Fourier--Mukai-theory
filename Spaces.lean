@@ -82,6 +82,7 @@ import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
 import Spaces.Elliptic.StructureTransform
+import Spaces.Elliptic.Theorem17
 import Spaces.Elliptic.TwistRestriction
 import Spaces.Equivalences.Approximable
 import Spaces.Equivalences.BoundedBelow

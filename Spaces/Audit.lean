@@ -65,6 +65,7 @@ import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureTransform
+import Spaces.Elliptic.Theorem17
 import Spaces.Elliptic.TwistRestriction
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
@@ -1557,3 +1558,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.exists_isColimit_pushDb
 #print axioms RelativeFM.Spaces.Elliptic.isSphericalFamily_structureShiftDb
 #print axioms RelativeFM.Spaces.Elliptic.isEquivalence_resFunctor_diagCone
+#print axioms RelativeFM.Spaces.Elliptic.isLeftAdjoint_resFunctor_transformOver
+#print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_shift
+#print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_of_iso
+#print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transform_diagCone_of
+#print axioms RelativeFM.Spaces.Elliptic.sphericalFibreTwist_of
+#print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
