@@ -12,7 +12,7 @@ import StacksFrontier.AlgebraicGeometry.Variety.Curve.SmoothRelativeDimension
 /-!
 # Non-vacuity of `Elliptic.IsGenusOneCurve` (GL26 Reminder 11.2, `rem:elliptic_fibration`)
 
-`isGenusOneCurve_nonVacuity`: the plane cubic `y² = x³ - x` over `ℚ` (the Weierstrass curve with
+`isGenusOneCurve_curveXCubedMinusX`, `isGenusOneCurve_nonVacuity`: the plane cubic `y² = x³ - x` over `ℚ` (the Weierstrass curve with
 `a₁ = a₂ = a₃ = a₆ = 0`, `a₄ = -1`, discriminant `64`) is a proper, geometrically integral,
 `1`-dimensional `ℚ`-scheme of genus one.
 
@@ -44,12 +44,11 @@ theorem isUnit_Δ_curveXCubedMinusX : IsUnit curveXCubedMinusX.Δ := by
   norm_num [curveXCubedMinusX, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
 
-/-- **Non-vacuity of `Elliptic.IsGenusOneCurve`** (GL26 Reminder 11.2, `rem:elliptic_fibration`): there is a proper
-geometrically integral `1`-dimensional scheme of genus one over a field, the plane cubic
-`y² = x³ - x` over `ℚ` (module docstring). -/
-theorem isGenusOneCurve_nonVacuity :
-    ∃ (k : Type) (_ : Field k) (Z : Scheme.{0}) (π : Z ⟶ Spec (.of k)),
-      IsProper π ∧ RelativeFM.Spaces.Elliptic.IsGenusOneCurve π := by
+/-- **`y² = x³ - x` is a genus-one curve over `ℚ`** (GL26 Reminder 11.2, `rem:elliptic_fibration`):
+the projection of the plane cubic `y² = x³ - x` to `Spec ℚ` is geometrically integral, its source
+has dimension one, and its genus is one (module docstring). -/
+theorem isGenusOneCurve_curveXCubedMinusX :
+    RelativeFM.Spaces.Elliptic.IsGenusOneCurve (Weierstrass.projectionOf curveXCubedMinusX) := by
   let π := Weierstrass.projectionOf curveXCubedMinusX
   have : SmoothOfRelativeDimension 1 π :=
     Weierstrass.smoothOfRelativeDimension_projectionOf curveXCubedMinusX isUnit_Δ_curveXCubedMinusX
@@ -66,8 +65,16 @@ theorem isGenusOneCurve_nonVacuity :
       hiso
   have : IsIntegral (Weierstrass.projOf curveXCubedMinusX) :=
     GeometricallyIntegral.isIntegral_of_subsingleton π
-  exact ⟨ℚ, inferInstance, _, π, inferInstance, hint,
-    by exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension π 1,
+  exact ⟨hint, by exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension π 1,
     Weierstrass.genus_projectionOf curveXCubedMinusX⟩
+
+/-- **Non-vacuity of `Elliptic.IsGenusOneCurve`** (GL26 Reminder 11.2, `rem:elliptic_fibration`): there is a proper
+geometrically integral `1`-dimensional scheme of genus one over a field, the plane cubic
+`y² = x³ - x` over `ℚ` (`isGenusOneCurve_curveXCubedMinusX`). -/
+theorem isGenusOneCurve_nonVacuity :
+    ∃ (k : Type) (_ : Field k) (Z : Scheme.{0}) (π : Z ⟶ Spec (.of k)),
+      IsProper π ∧ RelativeFM.Spaces.Elliptic.IsGenusOneCurve π :=
+  ⟨ℚ, inferInstance, _, Weierstrass.projectionOf curveXCubedMinusX, inferInstance,
+    isGenusOneCurve_curveXCubedMinusX⟩
 
 end RelativeFM.SpacesVerified

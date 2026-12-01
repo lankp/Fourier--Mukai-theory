@@ -165,9 +165,9 @@ Open (`results/TODO.md`): Theorem 1.7 and the paper's Question 1.1.  Two session
 
 | session | task |
 |---|---|
-| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | merged 1 Dec: unconditional Props 9.3, 9.6 (as stated) and 6.8, `AffineEtaleVanishingInput`, `FieldPointCoherentFreeStatement`, S1; now the fibre statements S2, S5′, S4 of `Spaces/Elliptic/`; `theorem_1_7_unconditional` with a non-vacuity instance |
-| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, full build) | merged 1 Dec: `upperTimesBeta` = the base change map of Tag 0E5D, `lemma_9_1_of_unconditional`; free |
-| `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`) | for S2: naturality and Γ-linearity of `Elliptic.homStructureObjAddEquiv` (`Spaces/Elliptic/`) |
+| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | merged 1 Dec: unconditional Props 9.3, 9.6 (as stated) and 6.8, `AffineEtaleVanishingInput`, `FieldPointCoherentFreeStatement`, S1, S5′, S5; now the fibre statements S2, S4 of `Spaces/Elliptic/`; `theorem_1_7_unconditional` with a non-vacuity instance |
+| `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, full build) | merged 1 Dec: `upperTimesBeta` = the base change map of Tag 0E5D, `lemma_9_1_of_unconditional`; an elliptic fibration with nonempty base (`isEllipticFibration_nonVacuity`) |
+| `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`) | merged 1 Dec: for S2, naturality and Γ-linearity of `Elliptic.homStructureObjAddEquiv` (`Spaces/Elliptic/ExtUnitLinear.lean`); free |
 
 Idle and available: `session_0111iGd9YcbdrvRtNqWY7qrE`,
 `session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.

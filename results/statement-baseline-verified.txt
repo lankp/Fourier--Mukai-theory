@@ -5067,6 +5067,21 @@ RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional : ∀
 RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX : IsUnit RelativeFM.SpacesVerified.curveXCubedMinusX.Δ
 RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity : ∃ k x Z π,
   AlgebraicGeometry.IsProper π ∧ RelativeFM.Spaces.Elliptic.IsGenusOneCurve π
+RelativeFM.SpacesVerified.isGenusOneCurve_curveXCubedMinusX : RelativeFM.Spaces.Elliptic.IsGenusOneCurve
+  (AlgebraicGeometry.ModuliEllipticCurves.Weierstrass.projectionOf RelativeFM.SpacesVerified.curveXCubedMinusX)
+RelativeFM.SpacesVerified.ellipticFibrationXCubedMinusX : (B : AlgebraicGeometry.BigFppfSite) →
+  AlgebraicGeometry.yonedaSpace B (AlgebraicGeometry.Spec ↧ℚ) ⋯ (RelativeFM.SpacesVerified.curveObj B) ⟶
+    RelativeFM.Spaces.baseSpace B (AlgebraicGeometry.Spec ↧ℚ) ⋯
+RelativeFM.SpacesVerified.ratPoint_hom : ∀ (B : AlgebraicGeometry.BigFppfSite),
+  (RelativeFM.SpacesVerified.ratPoint B).hom =
+    CategoryTheory.CategoryStruct.id (RelativeFM.SpacesVerified.ratPoint B).space
+RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Elliptic.IsEllipticFibration hZ (RelativeFM.SpacesVerified.ellipticFibrationXCubedMinusX B)
+RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity : ∀ (B : AlgebraicGeometry.BigFppfSite),
+  ∃ S,
+    ∃ (hS : B.Contains S),
+      ∃ X Y f, Nonempty (RelativeFM.Spaces.Statements.Pts X) ∧ RelativeFM.Spaces.Elliptic.IsEllipticFibration ⋯ f
 @RelativeFM.SpacesVerified.lemma_11_1_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
   {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X)
   (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
@@ -6361,6 +6376,13 @@ RelativeFM.SpacesVerified.structureEndPullback : ∀ (B : AlgebraicGeometry.BigF
  Quot.sound]
 'RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isGenusOneCurve_curveXCubedMinusX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.ellipticFibrationXCubedMinusX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.ratPoint_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.lemma_11_1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv' depends on axioms: [propext,
  Classical.choice,
