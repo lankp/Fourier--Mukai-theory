@@ -1,0 +1,12 @@
+\begin{proof}
+	We claim that $\mathbf{L}(t^\prime)^\ast K\cong 0$ for all such $p$ and all representatives $t$ of $p$.
+	Every point of $\operatorname{Spec}(k)$ is sent by $|t|$ to $p$, because $t$ composed with any morphism from the spectrum of a field to $\operatorname{Spec}(k)$ again represents $p$ \cite[\href{https://stacks.math.columbia.edu/tag/03BT}{Tag 03BT}]{StacksProject}.
+	Since $f_1 \circ f^\prime_2 \circ t^\prime = t\circ g_1 \circ g^\prime_2$, it follows that
+	\begin{displaymath}
+		|f_1 \circ f^\prime_2| (|t^\prime| (q)) = p \quad \textrm{for all } q\in |Y_1 \times_S Y_2 \times_S \operatorname{Spec}(k)|.
+	\end{displaymath}
+	As $p\not\in (f_1 \circ f^\prime_2)(\operatorname{Supp}(K))$, the image of $|t^\prime|$ is disjoint from $\operatorname{Supp}(K)$.
+	The cohomology sheaves of $K$ are supported on $\operatorname{Supp}(K)$, so the derived pullback of $K$ along a morphism whose image is disjoint from $\operatorname{Supp}(K)$ vanishes \cite[\href{https://stacks.math.columbia.edu/tag/08GF}{Tag 08GF} and \href{https://stacks.math.columbia.edu/tag/04K5}{04K5}]{StacksProject}.
+	Therefore, $\mathbf{L}(t^\prime)^\ast K\cong 0$ for all $p\not\in (f_1 \circ f^\prime_2)(\operatorname{Supp}(K))$.
+	In fact, the last claim becomes clear.
+\end{proof}

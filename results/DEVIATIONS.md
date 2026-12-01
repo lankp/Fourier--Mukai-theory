@@ -1716,11 +1716,11 @@ Replacement proof:
 	Since $\Phi_K$ and $\Phi_{K^\prime}$ restrict to an adjoint pair on $D^b_{\operatorname{coh}}$, each $C_1$ and $C_2$ are bounded pseudocoherent.
 	Thus, as each $f_i$ is a closed morphism, the desired claim would follow.
 
-
 	We prove the desired claim. Let $p\in |S|$ and let $t\colon \operatorname{Spec}(k)\to S$ be any representative of $p$.
 	Denote by $\epsilon^\prime\colon \Phi_{\mathbf{L} (t^\prime)^\ast K} \circ \Phi_{\mathbf{L} (t^\prime)^\ast K^\prime}\to 1$ the counit and $\eta^\prime\colon 1 \to \Phi_{\mathbf{L} (t^\prime)^\ast K^\prime} \circ \Phi_{\mathbf{L} (t^\prime)^\ast K}$ the unit for the adjoint pair $\Phi_{\mathbf{L} (t^\prime)^\ast K}$ and $\Phi_{\mathbf{L} (t^\prime)^\ast K^\prime}$.
 	See \Cref{prop:right_adjoint_pullback}.
 	Since $\lambda^K$ and $\alpha^{K^\prime}$ are isomorphisms, \eqref{eq:ff_descent1} and \eqref{eq:ff_descent2} imply that $\mathbf{L} t_1^\ast (\eta_{G_1})$ is an isomorphism if, and only if, $\eta^\prime_{\mathbf{L} t_1^\ast G_1}$ is, and that $\mathbf{L} t_2^\ast (\epsilon_{G_2})$ is an isomorphism if, and only if, $\epsilon^\prime_{\mathbf{L} t_2^\ast G_2}$ is.
+	As $\mathbf{L} t_1^\ast C_1$ and $\mathbf{L} t_2^\ast C_2$ are cones of $\mathbf{L} t_1^\ast (\eta_{G_1})$ and $\mathbf{L} t_2^\ast (\epsilon_{G_2})$, it follows that $\mathbf{L} t_1^\ast C_1\cong 0$ if, and only if, $\eta^\prime_{\mathbf{L} t_1^\ast G_1}$ is an isomorphism, and $\mathbf{L} t_2^\ast C_2\cong 0$ if, and only if, $\epsilon^\prime_{\mathbf{L} t_2^\ast G_2}$ is an isomorphism.
 	Since $\mathbf{L}t_i^\ast G_i$ are compact generators of $D_{\operatorname{qc}}(Y_i \times_S \operatorname{Spec}(k))$, \Cref{lem:equivalences_induced} gives
 	\begin{displaymath}
 		\mathbf{L} t_1^\ast C_1 \cong 0 \iff \Phi_{\mathbf{L} (t^\prime)^\ast K} \textrm{ is fully faithful}
@@ -1751,6 +1751,25 @@ Replacement proof:
 ### Cor 12.4 (`cor:deform`)
 
 * **proof** — GL26 argues with the residue fields `κ(q) ⟶ κ(t(q))` (Stacks 0EMV), Theorem 10.13 (`thm:descent_ascent`) and Proposition 10.11 (`prop:descent`); here Lemma 12.2 (`lem:independence_for_rep_with_ff_or_eq`) for the representative `t ∘ z` of `t(q)` is used, and the residue fields, Corollary 6.18 (`cor:noetherian_base_change_for_relative_perfectness`), Theorem 10.13 and Proposition 10.11 are not used beyond their use in Lemma 12.2.  (`Spaces/Openness/Corollary124.lean`)
+
+Replacement proof:
+
+```latex
+\begin{proof}
+	Let $q\in |T|$ and let $z\colon \operatorname{Spec}(k)\to T$ be a representative of $q$.
+	Then $t\circ z$ is a representative of $t(q)$.
+	For $i=1,2$, there are canonical isomorphisms $(Y_i\times_S T)\times_T \operatorname{Spec}(k)\cong Y_i\times_S \operatorname{Spec}(k)$, under which the cube of \Cref{setup:fm_cube_pullback} for $\mathbf{L}(t^\prime)^\ast K$ and the base change along $z$ is identified with the cube for $K$ and the base change along $t\circ z$, and, by pseudofunctoriality, the derived pullback of $\mathbf{L}(t^\prime)^\ast K$ along the base change of $z$ is identified with the derived pullback of $K$ along the base change of $t\circ z$.
+	Hence, the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful (resp.\ an equivalence) on $D_{\operatorname{qc}}$ if, and only if, the integral transform of $K$ at $t\circ z$ is.
+
+	Suppose $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$, and choose $z$ such that the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful on $D_{\operatorname{qc}}$.
+	Then the integral transform of $K$ at the representative $t\circ z$ of $t(q)$ is fully faithful on $D_{\operatorname{qc}}$, and so $t(q)\in \operatorname{fm}(K)$.
+	Conversely, suppose $t(q)\in \operatorname{fm}(K)$, and let $z$ be any representative of $q$.
+	By \Cref{lem:independence_for_rep_with_ff_or_eq}, the integral transform of $K$ at the representative $t\circ z$ of $t(q)$ is fully faithful on $D_{\operatorname{qc}}$.
+	Hence, the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful on $D_{\operatorname{qc}}$, and so $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$.
+	Thus, the claim follows for full faithfulness.
+	The proof for equivalences is similar.
+\end{proof}
+```
 
 ### Prop 12.8 (`prop:relatively_perfect_locus`)
 
