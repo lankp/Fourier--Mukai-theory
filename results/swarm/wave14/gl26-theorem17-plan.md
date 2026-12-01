@@ -18,7 +18,7 @@ Gorenstein curve with `H⁰(𝒪_C) = k̄`, of genus one, with `ω_C ≅ 𝒪_C`
 
 | item | content | status | estimate |
 |---|---|---|---|
-| A1 | `Spec k̄ ⟶ Spec k ⟶ X` represents the same point; `Spec k̄` in the site | open | ~100 |
+| A1 | `Spec k̄ ⟶ Spec k ⟶ X` represents the same point, `Spec k̄` in the site with no hypothesis on `B` (`Elliptic.Representative.algClosure`, `algClosure_point`, `extend_represents`; Stacks 03BU) | done | — |
 | A2 | the base change `Z_K` of the fibre `Z ⟶ Spec k` to a field extension `K` (e.g. `k̄`) is proper, geometrically integral, integral, of dimension 1 and of genus one (`Elliptic.IsGenusOneCurve.of_isPullback`, `isProper_of_isPullback`, `IsGenusOneCurve.isIntegral`; Stacks 0BY9). Remaining: `Z_K` as an algebraic space over `Spec K` (needs A1) | done (scheme level) | — |
 | A3 | `H⁰(Z, 𝒪_Z) = k` for `Z` proper geometrically integral (`Elliptic.IsGenusOneCurve.isIso_globalSections`, Stacks 0BUG (7)); applied to `Z_K` by A2 | done (scheme level) | — |
 | A4 | `Z` proper (`Elliptic.isProper_of_fibre`, `IsEllipticFibration.exists_fibre`) and Gorenstein (`Elliptic.isGorenstein_of_fibre`, from Stacks 0E19 `isGorensteinAt_pullback_locus`: the Gorenstein locus of a flat morphism locally of finite presentation commutes with arbitrary base change); Gorenstein local rings pass to `Z_K` (`Elliptic.isGorensteinLocalRing_stalk_baseChange`, Stacks 0C03) | done (scheme level) | — |
@@ -69,7 +69,7 @@ A1, and from E at the fibres of A. About 200 lines.
 
 | block | estimate |
 |---|---|
-| A1 (one lemma), A6 | ~450–650 |
+| A6 | ~400–600 |
 | B1' | 800–1 200 |
 | D2, assembly | ~250 |
 | E1–E3 | ~1 000–1 200 |
@@ -209,7 +209,7 @@ stated in that linear structure, not only as finrank statements.  Only the dimen
 - No hypothesis on `B` is needed.
 - `B.Contains X` is `X.size < B.cutoff`, the cutoff being an uncountable strong limit cardinal.
 - AxiomMath's `BigFppfSite.contains_spec_algebraicClosure (B) (hK : B.Contains (Spec (.of K))) : B.Contains (Spec (.of (AlgebraicClosure K)))` (`Spaces/PrimeResidueFieldSite`, in the `Spaces` closure, +1 module) gives `Spec k̄` from the `Spec k` of any representative.
-- The representative over `k̄` is the composite `Spec k̄ ⟶ Spec k ⟶ X`. It represents the same point, because points are classes of field-valued points under field extension. The lemma to write is that a field extension of a representative represents the same point: ~30 lines.
+- The representative over `k̄` is the composite `Spec k̄ ⟶ Spec k ⟶ X`. It represents the same point, because points are classes of field-valued points under field extension. Done: `Elliptic.Representative.extend`, `extend_point`, `algClosure` (`Spaces/Elliptic/RepresentativeExtension.lean`).
 
 **Tensor square for 071Q.**
 - The 071Q equivalence for a represented space, `Space.representedDualityQuasicoherentDerivedEquivalence T` (`Spaces/RepresentedQuasicoherentDerivedSquare`), is the model comparison `Stacks.Duality.quasiCoherentDerivedCategoryModelEquiv` composed with `representedZariskiQuasicoherentDerivedEquivalence`. The latter is built from the derived pullback `Lε^*` along `ε = representedSchemeRepresentedZariskiRingedToposHom`, the morphism of ringed topoi `(h_T)_ét ⟶ T_Zar`.
