@@ -13,7 +13,7 @@ proof of **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`) for the tria
 `K ↦ Φ_K F = Rq_*(Lp^*F ⊗^L K)` of the kernel is triangulated.
 
 * `kernelFunctor p q F`: this functor, the composite of `Lp^*F ⊗^L -` and `Rq_*`;
-* `spanTransformShiftIso p q K : Φ_{K[1]} ≅ Φ_K[1]`, natural in the argument of the transform (the
+* `spanTransformShiftIso p q K n : Φ_{K[n]} ≅ Φ_K[n]`, natural in the argument of the transform (the
   two-variable shift structure of `⊗^L`);
 * `spanTransform_distinguished`: a distinguished triangle `T` of kernels gives distinguished
   triangles `Φ_{T₁}F ⟶ Φ_{T₂}F ⟶ Φ_{T₃}F ⟶ (Φ_{T₁}F)[1]`, the maps being `Φ` of the maps of `T`
@@ -60,12 +60,12 @@ instance kernelFunctorMap_commShift {F F' : D B S hS Y₁} (a : F ⟶ F') :
   exact inferInstanceAs (NatTrans.CommShift
     (Functor.whiskerRight ((tensor W).map ((pull p).map a)) (push q)) ℤ)
 
-/-- `Φ_{K[1]} ≅ Φ_K[1]`, naturally: the kernel variable of `Rq_*(Lp^*(-) ⊗^L K)` commutes with the
-shift. -/
-def spanTransformShiftIso (K : D B S hS W) :
-    spanTransform p q (K⟦(1 : ℤ)⟧) ≅ spanTransform p q K ⋙ shiftFunctor (D B S hS Y₂) (1 : ℤ) :=
-  NatIso.ofComponents (fun F => ((kernelFunctor p q F).commShiftIso (1 : ℤ)).app K)
-    (fun a => (NatTrans.shift_app_comm (kernelFunctorMap p q a) (1 : ℤ) K).symm)
+/-- `Φ_{K[n]} ≅ Φ_K[n]`, naturally: the kernel variable of `Rq_*(Lp^*(-) ⊗^L K)` commutes with the
+shifts. -/
+def spanTransformShiftIso (K : D B S hS W) (n : ℤ) :
+    spanTransform p q (K⟦n⟧) ≅ spanTransform p q K ⋙ shiftFunctor (D B S hS Y₂) n :=
+  NatIso.ofComponents (fun F => ((kernelFunctor p q F).commShiftIso n).app K)
+    (fun a => (NatTrans.shift_app_comm (kernelFunctorMap p q a) n K).symm)
 
 /-- **A distinguished triangle of kernels gives distinguished triangles of transforms**: for
 `T` distinguished in `D(𝒪_W)` and `F ∈ D(𝒪_{Y₁})`, the triangle
@@ -73,7 +73,7 @@ def spanTransformShiftIso (K : D B S hS W) :
 theorem spanTransform_distinguished (T : Triangle (D B S hS W))
     (hT : T ∈ distTriang (D B S hS W)) (F : D B S hS Y₁) :
     Triangle.mk ((spanTransformMap p q T.mor₁).app F) ((spanTransformMap p q T.mor₂).app F)
-        ((spanTransformMap p q T.mor₃).app F ≫ (spanTransformShiftIso p q T.obj₁).hom.app F) ∈
+        ((spanTransformMap p q T.mor₃).app F ≫ (spanTransformShiftIso p q T.obj₁ 1).hom.app F) ∈
       distTriang (D B S hS Y₂) :=
   (kernelFunctor p q F).map_distinguished T hT
 
