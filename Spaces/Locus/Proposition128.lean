@@ -70,7 +70,7 @@ Statements of GL26 results proved in `SpacesVerified` (hypotheses in `Spaces`):
 (`Properness.proposition_6_2`).  AxiomMath inputs: those of `Spaces/Dbcoh/Reflecting.lean`, of
 `QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`, of
 `BoxGeneration.exists_isCompactGeneratorQc`, `LP26.OpenSubspaceQuasiCompactInput`,
-`Conservative.QuasiAffineCompInput`, `Conservative.FlatPullbackExactInput`.
+`Conservative.FlatPullbackExactInput`.
 
 ## Non-vacuity
 
@@ -154,7 +154,6 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hZ : B.Contains (⊤_ Scheme.{u}))
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   (hqcO : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (h06 : Tag06UQInput B S hS) (h09M8 : LP26.Tag09M8Input B S hS)
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
@@ -213,7 +212,7 @@ theorem mem_perfectFibreLocus_of_isRelativelyPerfect (hf : IsProperHom f)
   exact ⟨y, hy.trans hy₀, h₂⟩
 
 include h312c h62 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 hPq hO hGEt hLEt hF hpp h08H4 hN
-  hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AED h0GFD in
+  hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AED h0GFD in
 /-- **Proposition 12.8, "⇐"**: let `f : Y ⟶ S'` be proper with `S'` Noetherian, `g : W ⟶ Y`
 proper and flat, `K ∈ D^b_coh(W)` and `G` a compact generator of `D_qc(W)`, such that the set
 `U ⊆ |Y|` of points at which the derived fibre of `M = Rg_*(K ⊗^L G)` is perfect is open.  Let
@@ -293,7 +292,7 @@ theorem isRelativelyPerfect_of_forall_mem_perfectFibreLocus (hS' : IsNoetherianS
     IsQuasiAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom B S hS sq.flip)
       (IsQuasiAffineHom.of_isPullback
         (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f x.hom).flip)
-        (isQuasiAffineHom_hom hZ hcomp hS'.2.1 x))
+        (isQuasiAffineHom_hom hZ hS'.2.1 x))
   obtain ⟨hGq', hG'⟩ := isCompactGeneratorQc_pull h32 hZ h08F4 h08FA h09M8 hpp h073B h073B2 c'
     hc' hW'.1 hW'.2.1 hW.1 hW.2.1 G hG
   have hq : IsQuasiPerfect γ ((pull c').obj K) :=
@@ -304,7 +303,7 @@ theorem isRelativelyPerfect_of_forall_mem_perfectFibreLocus (hS' : IsNoetherianS
     (dminusCoh_of_isPseudoCoherent h08IK hZ hW' (h08F4 c' K hKq) (h08H4 c' K hK.2))).1.2 hq
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **The criterion behind Proposition 12.8** (`prop:relatively_perfect_locus`): let
 `f : Y ⟶ S'` be proper with `S'` Noetherian, `g : W ⟶ Y` proper and flat and `K ∈ D^b_coh(W)`.
@@ -335,7 +334,7 @@ theorem isRelativelyPerfect_baseChange_iff (hS' : IsNoetherianSpace hZ S') (hf :
       hK.2 hGp x sq h hq)
   · intro hx
     refine isRelativelyPerfect_of_forall_mem_perfectFibreLocus h312c h62 h32 h08IK h08GK hps hft
-      hpct h08F4 h08FA h08F5 hPq hO hGEt hLEt hF hpp h08H4 hZ hN hqs hex hcomp hqcO h06 h09M8
+      hpct h08F4 h08FA h08F5 hPq hO hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06 h09M8
       h073B h073B2 hsuppT h08F3 h0AED h0GFD f g hS' hf hg hgfl hK G hG hU x sq fun q hq => ?_
     by_contra hqU
     exact hx ⟨q, hqU, hq⟩
@@ -363,7 +362,6 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hZ : B.Contains (⊤_ Scheme.{u}))
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   (hqcO : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (h06 : Tag06UQInput B S hS) (h09M8 : LP26.Tag09M8Input B S hS)
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
@@ -372,7 +370,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **Proposition 12.8 over `Y₁`, pointwise**: for `S'` Noetherian, `f₁` proper, `f₂` proper and
 flat and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, there is a closed `C ⊆ |S'|` such that for every
@@ -385,13 +383,13 @@ theorem isRelPerfOverFst_baseChangeKernel_iff (hS' : IsNoetherianSpace hZ S')
         (baseChangeKernel f₁ f₂ x.hom K) ↔ x.point ∉ C) := by
   obtain ⟨C, hC, h⟩ := isRelativelyPerfect_baseChange_iff h312 h312c h62 h67 h32 h08IK h08GK hps
     hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex
-    hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ (pullback.fst f₁ f₂) hS'
+    hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ (pullback.fst f₁ f₂) hS'
     hf₁ (isProperHom_fst hf₂)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ f₂).flip hfl₂) hK
   exact ⟨C, hC, fun x => h x (isPullback_cubeMap_fst f₁ f₂ x.hom)⟩
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **Proposition 12.8 over `Y₂`, pointwise**: for `S'` Noetherian, `f₁` proper and flat, `f₂`
 proper and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, there is a closed `C ⊆ |S'|` such that for every
@@ -404,7 +402,7 @@ theorem isRelPerfOverSnd_baseChangeKernel_iff (hS' : IsNoetherianSpace hZ S')
         (baseChangeKernel f₁ f₂ x.hom K) ↔ x.point ∉ C) := by
   obtain ⟨C, hC, h⟩ := isRelativelyPerfect_baseChange_iff h312 h312c h62 h67 h32 h08IK h08GK hps
     hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex
-    hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₂ (pullback.snd f₁ f₂) hS'
+    hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₂ (pullback.snd f₁ f₂) hS'
     hf₂ (isProperHom_snd hf₁)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ f₂) hfl₁) hK
   exact ⟨C, hC, fun x => h x (isPullback_cubeMap_snd f₁ f₂ x.hom)⟩
@@ -427,7 +425,7 @@ theorem locus_eq_compl {P : Representative S' → Prop} {C : Set (Pts S')}
     exact (h x).2 hp
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **Proposition 12.8, over `Y₁`** (`prop:relatively_perfect_locus`): let `S'` be a Noetherian
 algebraic space, `f₁ : Y₁ ⟶ S'` proper, `f₂ : Y₂ ⟶ S'` proper and flat and
@@ -439,12 +437,12 @@ theorem isOpen_relPerfLocusFst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProper
     (hK : DbCoh _ K) : IsOpen (relPerfLocusFst f₁ f₂ K) := by
   obtain ⟨C, hC, h⟩ := isRelPerfOverFst_baseChangeKernel_iff h312 h312c h62 h67 h32 h08IK h08GK
     hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs
-    hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
+    hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
   rw [relPerfLocusFst, (locus_eq_compl h).1]
   exact hC.isOpen_compl
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **Proposition 12.8, over `Y₂`** (`prop:relatively_perfect_locus`): let `S'` be a Noetherian
 algebraic space, `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper and
@@ -455,12 +453,12 @@ theorem isOpen_relPerfLocusSnd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProper
     (hK : DbCoh _ K) : IsOpen (relPerfLocusSnd f₁ f₂ K) := by
   obtain ⟨C, hC, h⟩ := isRelPerfOverSnd_baseChangeKernel_iff h312 h312c h62 h67 h32 h08IK h08GK
     hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs
-    hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
+    hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
   rw [relPerfLocusSnd, (locus_eq_compl h).1]
   exact hC.isOpen_compl
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **The relatively perfect locus over `Y₁` does not depend on the representative**: `L(t')^*K`
 is relatively perfect over `Y₁ ×_{S'} Spec k` for some representative `t` of `p` iff for every
@@ -474,11 +472,11 @@ theorem relPerfLocusFst_eq_forall (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPro
         (baseChangeKernel f₁ f₂ x.hom K)} := by
   obtain ⟨C, -, h⟩ := isRelPerfOverFst_baseChangeKernel_iff h312 h312c h62 h67 h32 h08IK h08GK
     hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs
-    hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
+    hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
   rw [relPerfLocusFst, (locus_eq_compl h).1, (locus_eq_compl h).2]
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **The relatively perfect locus over `Y₂` does not depend on the representative**; as
 `relPerfLocusFst_eq_forall`. -/
@@ -490,11 +488,11 @@ theorem relPerfLocusSnd_eq_forall (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPro
         (baseChangeKernel f₁ f₂ x.hom K)} := by
   obtain ⟨C, -, h⟩ := isRelPerfOverSnd_baseChangeKernel_iff h312 h312c h62 h67 h32 h08IK h08GK
     hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs
-    hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
+    hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
   rw [relPerfLocusSnd, (locus_eq_compl h).1, (locus_eq_compl h).2]
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
-  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
+  hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **Proposition 12.8** (`prop:relatively_perfect_locus`): let `S'` be a Noetherian algebraic
 space, `f_i : Y_i ⟶ S'` proper flat morphisms and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then the collection
@@ -506,10 +504,10 @@ theorem proposition_12_8 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f�
     {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
     IsOpen (relPerfLocusFst f₁ f₂ K) ∧ IsOpen (relPerfLocusSnd f₁ f₂ K) :=
   ⟨isOpen_relPerfLocusFst h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
-      hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2
+      hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06 h09M8 h073B h073B2
       hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hK,
     isOpen_relPerfLocusSnd h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
-      hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hcomp hqcO h06 h09M8 h073B h073B2
+      hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06 h09M8 h073B h073B2
       hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hK⟩
 
 end Proposition

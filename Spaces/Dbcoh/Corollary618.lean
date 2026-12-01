@@ -55,8 +55,8 @@ cube of `s ≫ t` over `S`.
 
 `h44 : RelPerfect.Lemma44Statement` (GL26 Lemma 4.4 for quasi-affine morphisms) is proved in
 `SpacesVerified`; in `Spaces` it is a hypothesis.  AxiomMath inputs: those of
-`Spaces/Dbcoh/Lemma614.lean` and of `RelPerfect.prop_4_6`, `Conservative.QuasiAffineCompInput`
-(Stacks 03WN, for Lemma 2.19) and `Supported.AffineQuasiSeparatedInput`.
+`Spaces/Dbcoh/Lemma614.lean` and of `RelPerfect.prop_4_6`, and
+`Supported.AffineQuasiSeparatedInput`.
 
 ## Non-vacuity
 
@@ -196,12 +196,11 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS)
-  (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
-  hcomp hqs in
+  hqs in
 /-- **Corollary 6.18, over `Y₁`** (`cor:noetherian_base_change_for_relative_perfectness`): let
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and
 `f₂ : Y₂ ⟶ S'` proper and flat.  If `K` is relatively perfect over `Y₁`, then `L(t')^*K` is
@@ -223,7 +222,7 @@ theorem corollary_6_18_fst (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
       (Points.lemma_2_19 hZ hS'.2.1 U hqa (s ≫ t)) hK)
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
-  hcomp hqs in
+  hqs in
 /-- **Corollary 6.18, over `Y₂`** (`cor:noetherian_base_change_for_relative_perfectness`): let
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and flat and
 `f₂ : Y₂ ⟶ S'` proper.  If `K` is relatively perfect over `Y₂`, then `L(t')^*K` is relatively
@@ -244,7 +243,7 @@ theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
       (Points.lemma_2_19 hZ hS'.2.1 U hqa (s ≫ t)) hK)
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
-  hcomp hqs in
+  hqs in
 /-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated in
 `Spaces/Statements/Main.lean`: in Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic
 spaces, `f_i : Y_i ⟶ S'` proper flat), if `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` is relatively perfect over
@@ -253,9 +252,9 @@ spaces, `f_i : Y_i ⟶ S'` proper flat), if `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` i
 theorem corollary_6_18 : corollary_6_18Statement B S hS :=
   fun _ _ _ _ _ f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ _ _ =>
     ⟨corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44 htor hsymm hN
-        hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂,
+        hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂,
       corollary_6_18_snd h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44 htor hsymm hN
-        hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂⟩
+        hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂⟩
 
 end Corollary
 
