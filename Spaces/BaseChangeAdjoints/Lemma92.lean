@@ -266,7 +266,10 @@ a compact generator of `D_qc(Y')` (Lemma A.7, `isCompactGeneratorQc_pullQc`), an
 `Rf'_*(- ⊗ L(g')^*P₀)` reflects isomorphisms (Lemma 5.13, `isIso_of_isIso_pushTensor`).
 
 **The proof does not use Lemma 9.1**: `β_□` is not assumed invertible.  The flatness of `f` is not
-used beyond the hypothesis `hθ` (GL26 uses it for `θ_□` invertible, Lemma 2.21). -/
+used beyond the hypothesis `hθ` (GL26 uses it for `θ_□` invertible, Stacks 08IR).  Deviation in
+the twist: GL26 twists `θ_E` by `𝐑𝓗om(L(g')^*P, 𝒪)` and uses `Rf_*(P ⊗ E)` perfect; here `θ_E` is
+twisted by `L(g')^*P₀` itself (a compact generator by Lemma A.7, so Lemma 5.13 applies to it
+directly) and `Rf_*(P₀^∨ ⊗ E)` is perfect: GL26's argument with `P₀^∨` in place of `P`. -/
 theorem lemma_9_2_of (hA7 : LemmaA7Statement h08F4 hpb)
     (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS)) :
     Lemma92Statement h08F4 h08FA h0E55 := by
