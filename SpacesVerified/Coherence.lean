@@ -100,8 +100,8 @@ theorem corollary_1_2_coherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag08FABound B S hS)
     (edsOfComplSubset B S hS) (supportEmpty B S hS) (openSubspaceQuasiCompact B S hS)
     (tag09IT B S hS) (affineQuasiSeparatedYoneda B S hS) (tag06Z0Exact B S hS)
-    (tag06Z0Qcoh B S hS) (tag06Z0 B S hS) (tag07TY B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+    (tag06Z0Qcoh B S hS) (tag06Z0 B S hS) (tag07TY B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag08IK B S hS) (coherentOfIso B S hS) (coherentOfIsZero B S hS) hZ X hN T
     hT hTc
 
@@ -133,8 +133,8 @@ theorem corollary_1_2_coherent_nonVacuity_unconditional (hZ : B.Contains (⊤_ S
     (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag08FABound B S hS)
     (edsOfComplSubset B S hS) (supportEmpty B S hS) (openSubspaceQuasiCompact B S hS)
     (tag09IT B S hS) (affineQuasiSeparatedYoneda B S hS) (tag06Z0Exact B S hS)
-    (tag06Z0Qcoh B S hS) (tag06Z0 B S hS) (tag07TY B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+    (tag06Z0Qcoh B S hS) (tag06Z0 B S hS) (tag07TY B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag08IK B S hS) (coherentOfIso B S hS) (coherentOfIsZero B S hS)
     (affineQuasiSeparated B S hS) hZ
 

@@ -54,12 +54,14 @@ import SpacesVerified.Lemma720Affine
 import SpacesVerified.Lemma720Charts
 import SpacesVerified.LocallySmall
 import SpacesVerified.Mates
+import SpacesVerified.Openness
 import SpacesVerified.PerfectFibres
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Perfectness
 import SpacesVerified.PointHom
 import SpacesVerified.PerfectLocus.Affine
 import SpacesVerified.PerfectLocus.Ring
+import SpacesVerified.PerfectLocus.Space
 import SpacesVerified.PointsSupport
 import SpacesVerified.Properness
 import SpacesVerified.PullbackHom
@@ -91,7 +93,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `QuasiPerfectNonVacuity.lean`, `PointHom.lean`, `Lemma36Point.lean`, `Lemma36.lean`,
 `QuasiPerfectRest.lean`, `Mates.lean`, `PointsSupport.lean`, `Lemma39.lean`, `Lemma102.lean`, `Lemma720Affine.lean`,
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
-`Section6Rest.lean`, `ReflexiveLocus.lean`, `Theorem518.lean`; GL26 Lemmas
+`Section6Rest.lean`, `ReflexiveLocus.lean`, `Theorem518.lean`, `Openness.lean`; GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
 GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Lemma 8.3 in `Reflexive/Lemma83.lean`; GL26 Proposition 9.3 ("in particular") and
 Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 9.5 in

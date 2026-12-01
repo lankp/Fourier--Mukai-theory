@@ -74,13 +74,13 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : Supported.SupportTriangulatedInput B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
-  (h0CR4 : Tag0CR4Input B S hS) (h08G8 : LP26.PerfectPseudoCoherentInput B S hS)
+  (h0CR4 : Tag0CR4Input B S hS)
   (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
   (hPq : LP26.PerfectQcohInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS) (hN : ProperNoetherianInput B S hS)
@@ -103,8 +103,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hcomp : Conservative.QuasiAffineCompInput B (⊤_ Scheme.{u}) hZ)
   {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
-include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4 h08IK h08IKp hPq
-  h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
+  h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp
   h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hcomp in
 /-- **Corollary 12.5 (1), "in particular"** (`cor:FM_partners_detects_surjectivity`): in
 Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic spaces, `f_i : Y_i ⟶ S'` proper
@@ -129,18 +129,18 @@ theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   -- Remark 2.7: `K` is relatively perfect over each `Y_i`
   obtain ⟨h1, h2⟩ := remark_2_7_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h4 h5 hFA h08H4
-    h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂
+    h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂
     (Properness.dminusCoh_of_isPseudoCoherent h08IKp hZ hW hK.1.2 hK.2) hKe
   -- `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9)
-  have hL := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5
-    h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
+  have hL := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
+    h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
     hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ hK.1.2 hK.2 h1 h2
   have hKb : IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) :=
     ((hL.2.2 h94).out 1 2).1 hKe
   -- so is `Φ_{L(t')^*K}` (Corollary 12.5 (1))
   have hKtb : IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) :=
-    (corollary_12_5 h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5 h08H4 h08IK
-      h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
+    (corollary_12_5 h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK
+      h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
       hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hZ hcomp f₁ f₂ t h1012
       h1013 h124 hS' hT hf₁ hfl₁ hf₂ hfl₂ hK.1.2 hK.2 h1 h2 true (fun _ => h94)).1 hKb
   -- `L(t')^*K` over `T` satisfies the hypotheses of Lemma 10.9 (Corollary 6.18)
@@ -150,8 +150,8 @@ theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
     hN hex hsupp hempty hcomp hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hKtq : Dqc _ (baseChangeKernel f₁ f₂ t K) := h4 (cubeMap f₁ f₂ t) K hK.1.2
   have hKtpc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 (cubeMap f₁ f₂ t) K hK.2
-  have hLT := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h08G8 h312 h4 h5
-    h08H4 h08IK h08IKp hPq h08HP h08FU h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
+  have hLT := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
+    h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
     hLE hGE hGEt hLEt hpp hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hT
     (isNoetherianSpace_of_isProperHom hN hZ _ hT (isProperHom_snd hf₁))
     (isNoetherianSpace_of_isProperHom hN hZ _ hT (isProperHom_snd hf₂)) (isProperHom_snd hf₁)

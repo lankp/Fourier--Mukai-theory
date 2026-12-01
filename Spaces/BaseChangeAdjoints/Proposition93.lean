@@ -143,12 +143,12 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS) (hbraid : Mates.PullTensor
   (hGEt : Perfectness.PerfectTensorGEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
-  (h08HP : LP26.Tag08HPInput B S hS) (h08FU : LP26.Tag08FU2Input B S hS)
+  (h08HP : LP26.Tag08HPInput B S hS)
   (hosqc : LP26.OpenSubspaceQuasiCompactInput B S hS) (hle : TensorIsLEInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
   (hft : Properness.CoherentFiniteTypeInput B S hS)
 
-include hassoc hbraid h08IN hT h06 h08F3 h0AEC h0AED h0CR4 h09JB hGEt hpt h08IK h08H4 h08HP h08FU
+include hassoc hbraid h08IN hT h06 h08F3 h0AEC h0AED h0CR4 h09JB hGEt hpt h08IK h08H4 h08HP
   hosqc hle h08GK hps hft h08F4 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8
   h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`) from
@@ -165,7 +165,7 @@ theorem corollary_9_4_of_lemma_5_15
     (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC) (h0AED := h0AED)
     (hPq := hPq) (h0CR4 := h0CR4) (h08FAb := h08FAb) (htr := htr) (h09JB := h09JB) (hGEt := hGEt)
     (hpt := hpt) (h08IK := h08IK) (h08IKp := h08IKp) (h08H4 := h08H4) (h08HP := h08HP)
-    (h08FU := h08FU) (h073B := h073B) (hqcs := hosqc) (hiso := hcoi) (hle := hle) (h08GK := h08GK)
+    (h073B := h073B) (hqcs := hosqc) (hiso := hcoi) (hle := hle) (h08GK := h08GK)
     (hps := hps) (hft := hft) (hN := hN) (h62 := h62)
     (proposition93KernelStatement_of h08FA h08F4 h0E55 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A
       h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj

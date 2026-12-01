@@ -4411,6 +4411,40 @@ RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional : ∀ (
       RelativeFM.Spaces.DbCoh (RelativeFM.Spaces.baseSpace B S hS) 0 ∧
         RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent 0 ∧
           RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent (RelativeFM.Spaces.sheafHomObj 0 0)
+RelativeFM.SpacesVerified.exists_representative_isClosedImmersion : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X : AlgebraicGeometry.AlgebraicSpaces B S hS},
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    ∀ (p : RelativeFM.Spaces.Statements.Pts X),
+      RelativeFM.Spaces.Statements.IsClosedPt p →
+        ∃ x,
+          x.Represents p ∧
+            AlgebraicGeometry.Space.IsClosedImmersion B S hS (AlgebraicGeometry.Space.fieldMorphism B S hS X.obj x)
+RelativeFM.SpacesVerified.closedPointFiniteType : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Points.ClosedPointFiniteTypeStatement B S hS
+RelativeFM.SpacesVerified.properPushforwardMinusCoh : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Openness.ProperPushforwardMinusCohInput B S hS
+@RelativeFM.SpacesVerified.isPseudoCoherent_push_of_isProper_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    RelativeFM.Spaces.Statements.IsProperHom f →
+      ∀ {E : RelativeFM.Spaces.D B S hS Y},
+        RelativeFM.Spaces.Dqc Y E →
+          RelativeFM.Spaces.IsPseudoCoherent Y E →
+            RelativeFM.Spaces.IsPseudoCoherent X ((RelativeFM.Spaces.push f).obj E)
+@RelativeFM.SpacesVerified.remark_2_7_dqc_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsProperHom f₂ →
+        ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+          RelativeFM.Spaces.DminusCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+            RelativeFM.Spaces.Statements.IsEquivalenceOn (RelativeFM.Spaces.Dqc Y₁) (RelativeFM.Spaces.Dqc Y₂)
+                (RelativeFM.Spaces.transformOver f₁ f₂ K) →
+              RelativeFM.Spaces.Statements.IsRelPerfOverFst f₁ f₂ K ∧
+                RelativeFM.Spaces.Statements.IsRelPerfOverSnd f₁ f₂ K
 @RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect : ∀ {B : AlgebraicGeometry.BigFppfSite}
   {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
   {W X Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS} {u : W ⟶ X} {f : W ⟶ Y} {g : X ⟶ Z} {v : Y ⟶ Z},
@@ -4579,6 +4613,58 @@ RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE : ∀ 
               PseudoCoherence.IsPseudoCoherent
                   ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E) ∧
                 ((AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj E).IsGE c
+@RelativeFM.SpacesVerified.PerfectLocus.mem_basicOpen_of_notMem_comap_primeIdealOf : ∀ {X Y : AlgebraicGeometry.Scheme}
+  [inst : AlgebraicGeometry.IsAffine X] (f : X ⟶ Y) (x : ↥X),
+  ∀ t ∉ Ideal.comap (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop f)) (⋯.primeIdealOf ⟨x, trivial⟩).asIdeal,
+    f x ∈ Y.basicOpen t
+@RelativeFM.SpacesVerified.PerfectLocus.isOpen_perfectLocus : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {Z : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (C : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS Z.obj ⋯)),
+  IsOpen (RelativeFM.SpacesVerified.PerfectLocus.perfectLocus C)
+@RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_perfectLocusι : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {Z : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (C : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS Z.obj ⋯)),
+  (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (RelativeFM.SpacesVerified.PerfectLocus.perfectLocusSpace C).obj
+        ⋯).IsPerfect
+    ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS
+          (RelativeFM.SpacesVerified.PerfectLocus.perfectLocusι C)).obj
+      C)
+@RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {Z : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (C : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS Z.obj ⋯)),
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z.obj fun T => AlgebraicGeometry.IsLocallyNoetherian T) →
+      AlgebraicGeometry.Space.QcohDerived B S hS Z C →
+        (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj ⋯).IsPseudoCoherent C →
+          ∀ (c : ℤ),
+            C.IsGE c →
+              ∀ {Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (v : Y ⟶ Z),
+                (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj ⋯).IsPerfect
+                    ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS v).obj C) →
+                  Set.range (AlgebraicGeometry.Space.pointsMap B S hS Y.obj v.hom) ⊆
+                    RelativeFM.SpacesVerified.PerfectLocus.perfectLocus C
+@RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {Z : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (C : DerivedCategory (AlgebraicGeometry.Space.Modules B S hS Z.obj ⋯)),
+  B.Contains (⊤_ AlgebraicGeometry.Scheme) →
+    (AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z.obj fun T => AlgebraicGeometry.IsLocallyNoetherian T) →
+      AlgebraicGeometry.Space.QcohDerived B S hS Z C →
+        (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj ⋯).IsPseudoCoherent C →
+          ∀ (c : ℤ),
+            C.IsGE c →
+              ∀ {Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (v : Y ⟶ Z),
+                (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj ⋯).IsPerfect
+                    ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS v).obj C) →
+                  ∃ v',
+                    CategoryTheory.CategoryStruct.comp v' (RelativeFM.SpacesVerified.PerfectLocus.perfectLocusι C) = v
+@RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity : ∀
+  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
+  {Z Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (v : Y ⟶ Z),
+  AlgebraicGeometry.Space.QcohDerived B S hS Z 0 ∧
+    (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj ⋯).IsPseudoCoherent 0 ∧
+      DerivedCategory.IsGE 0 0 ∧
+        (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj ⋯).IsPerfect
+          ((AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS v).obj 0)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5445,6 +5531,15 @@ RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE : ∀ 
 'RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.exists_representative_isClosedImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.closedPointFiniteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.properPushforwardMinusCoh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isPseudoCoherent_push_of_isProper_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.remark_2_7_dqc_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isPerfect' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -5482,5 +5577,21 @@ RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE : ∀ 
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.mem_basicOpen_of_notMem_comap_primeIdealOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.isOpen_perfectLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_perfectLocusι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
