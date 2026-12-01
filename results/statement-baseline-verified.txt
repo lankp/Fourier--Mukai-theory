@@ -3933,6 +3933,8 @@ RelativeFM.SpacesVerified.theorem_1_3_unconditional : ∀ (B : AlgebraicGeometry
                   RelativeFM.Spaces.DbCoh Y₁ A →
                     RelativeFM.Spaces.DbCoh Y₂ ((RelativeFM.Spaces.transformOver f₁ f₂ E).obj A)) →
                 RelativeFM.Spaces.IsRelativelyPerfect (CategoryTheory.Limits.pullback.fst f₁ f₂) E
+@RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}, RelativeFM.Spaces.Dbcoh.Proposition68Statement B S hS
 RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom : ∀ (B : AlgebraicGeometry.BigFppfSite)
   (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Reflexive.EtalePullbackSheafHomInput B S hS
 RelativeFM.SpacesVerified.Section6.lemma67Statement : ∀ (B : AlgebraicGeometry.BigFppfSite)
@@ -5116,6 +5118,28 @@ RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity : ∃ k x Z π,
       g = 0
 @RelativeFM.SpacesVerified.structureExtVanishing : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
   {hS : B.Contains S}, RelativeFM.Spaces.Elliptic.StructureExtVanishingStatement B S hS
+RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_3_as_stated_unconditional : ∀
+  (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme) (hS : B.Contains S),
+  RelativeFM.Spaces.BaseChangeAdjoints.Proposition93Statement ⋯ ⋯
+RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_6_as_stated_unconditional : ∀
+  (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme) (hS : B.Contains S),
+  RelativeFM.Spaces.BaseChangeAdjoints.Proposition96Statement ⋯ ⋯
+RelativeFM.SpacesVerified.affineEtaleVanishing : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Elliptic.AffineEtaleVanishingInput B S hS
+RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (U : AlgebraicGeometry.BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)],
+  IsField ↑(((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).presheaf.obj (Opposite.op ⊤)) →
+    ∀ (M : AlgebraicGeometry.Space.Modules B S hS (CategoryTheory.yoneda.obj U) ⋯),
+      SheafOfModules.IsQuasicoherentOnSite M →
+        ∀ [SheafOfModules.IsCoherentOnSite M],
+          RelativeFM.Spaces.Elliptic.DerivedSplitting.IsFiniteSumOf
+            (SheafOfModules.unit
+              (Stacks.SheafOfModules.Tensor.ringSheaf
+                (AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (CategoryTheory.yoneda.obj U) ⋯).O))
+            M
+RelativeFM.SpacesVerified.fieldPointCoherentFree : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Elliptic.FieldPointCoherentFreeStatement B S hS
 RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.PullUnitCompInput B S hS
 @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
@@ -5898,6 +5922,9 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
 'RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Section6.lemma67Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Section6.lemma32Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6149,6 +6176,15 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
  Classical.choice,
  Quot.sound]
 'RelativeFM.SpacesVerified.structureExtVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_3_as_stated_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_6_as_stated_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.affineEtaleVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.fieldPointCoherentFree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.pullUnitComp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional' depends on axioms: [propext,
  Classical.choice,

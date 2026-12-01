@@ -450,6 +450,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
 #check @RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
 #check @RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#check @RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional
 #check @RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
 #check @RelativeFM.SpacesVerified.Section6.lemma67Statement
 #check @RelativeFM.SpacesVerified.Section6.lemma32Statement
@@ -571,6 +572,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le
 #check @RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg
 #check @RelativeFM.SpacesVerified.structureExtVanishing
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_3_as_stated_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_6_as_stated_unconditional
+#check @RelativeFM.SpacesVerified.affineEtaleVanishing
+#check @RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField
+#check @RelativeFM.SpacesVerified.fieldPointCoherentFree
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
@@ -1010,6 +1016,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
 #print axioms RelativeFM.SpacesVerified.Section6.lemma67Statement
 #print axioms RelativeFM.SpacesVerified.Section6.lemma32Statement
@@ -1131,6 +1138,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le
 #print axioms RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg
 #print axioms RelativeFM.SpacesVerified.structureExtVanishing
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_3_as_stated_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition_9_6_as_stated_unconditional
+#print axioms RelativeFM.SpacesVerified.affineEtaleVanishing
+#print axioms RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField
+#print axioms RelativeFM.SpacesVerified.fieldPointCoherentFree
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional
