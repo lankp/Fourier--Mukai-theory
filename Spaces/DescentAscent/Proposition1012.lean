@@ -38,8 +38,8 @@ GL26: by Lemma 10.9, full faithfulness of `Φ_K` is `η_{G₁}` invertible; `eq:
 gives `Φ_K` fully faithful on `D_qc`; the ascent (`Spaces/DescentAscent/Ascent.lean`) uses only
 `α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2 for `K` itself) and Lemma 3.2 for `t₁`, `t₂` (the essential
 image of `Lt₁^*` detects zero, which is the content of Lemma A.7 used by GL26); then Lemma 10.9
-over `T`.  Proposition 9.3 at `t` (hence Lemma 9.2, open for `K` relatively perfect) is **not
-needed**; nor is Proposition 10.5.  For equivalences, Lemma 10.9 over `T` ((1) ⇒ (2)) needs
+over `T`.  Proposition 9.3 at `t` (hence Lemma 9.2, `lemma_9_2_of` from Lemma A.7 and Lemma 5.7) is
+**not needed**; nor is Proposition 10.5.  For equivalences, Lemma 10.9 over `T` ((1) ⇒ (2)) needs
 Corollary 9.4, as in GL26.
 
 ## Hypotheses and differences from GL26

@@ -49,10 +49,10 @@ is the integral transform `Φ_K` of GL26 Setup 2.20 (`setup:fm_cube_pullback`: `
 
 ## Premises, and what remains
 
-The premises are conclusions of GL26 results not yet available in the generality needed:
+The premises are conclusions of GL26 results:
 
-* `h92`: Lemma 9.2 (`lem:base_change_relative_dualizing_complex`); proved for `K` perfect
-  (`lemma_9_2_perfect_of`), open for `K ∈ D^b_coh` relatively perfect and `t` quasi-affine.
+* `h92`: Lemma 9.2 (`lem:base_change_relative_dualizing_complex`) for `K`; proved as
+  `lemma_9_2_of` (`Lemma92.lean`), from Lemma A.7 and Lemma 5.7.
 * `h512`: Proposition 5.12 at `G = 𝒪` for all `B`; proved for `B` perfect
   (`QuasiPerfectRest.prop_5_12_perfect`); the general case is its part (II), which needs
   `L(t')^*K` to be `g'₁`-quasi-perfect (GL26:
@@ -84,9 +84,10 @@ for `lemma_9_5` and `prop_9_6_of_lemma_9_2`, those of `QuasiPerfectRest.theorem_
 ## Non-vacuity
 
 `transformAdj` has no premise beyond data that exist for quasi-compact quasi-separated spaces
-(`Spaces/BaseChangeAdjoints/NonVacuity.lean`).  The premises `h92`, `h512` are open statements
-of GL26; their instances proved so far are listed above.  The hypotheses of `lemma_9_5` are those
-of Theorem 5.18 (`QuasiPerfectRest.lemma_5_10_nonVacuity`: `p₁ = 𝟙`, `K = 0`).
+(`Spaces/BaseChangeAdjoints/NonVacuity.lean`).  The premises `h92`, `h512` are statements of
+GL26; `h92` is `lemma_9_2_of`, and the instances of `h512` proved so far are listed above.  The
+hypotheses of `lemma_9_5` are those of Theorem 5.18 (`QuasiPerfectRest.lemma_5_10_nonVacuity`:
+`p₁ = 𝟙`, `K = 0`).
 -/
 
 noncomputable section

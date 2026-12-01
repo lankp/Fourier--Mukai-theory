@@ -15,8 +15,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 ## What is proved
 
 * `prop_9_3_of_lemma_9_2`: **Proposition 9.3** (`prop:right_adjoint_pullback`) on the fibered
-  square `(t', g'₁, f'₁, t₂)` of Setup 2.20, from **Lemma 9.2** (`Lemma92Statement`, open: see
-  `RelativeDual.lean`) and the proved **Proposition 5.12** (`QuasiPerfectRest.proposition_5_12`):
+  square `(t', g'₁, f'₁, t₂)` of Setup 2.20, from **Lemma 9.2** (`Lemma92Statement`, proved as
+  `lemma_9_2_of` from Lemma A.7 and Lemma 5.7, `Lemma92.lean`) and the proved **Proposition 5.12**
+  (`QuasiPerfectRest.proposition_5_12`):
   `prop_9_3_of` with both premises discharged.  The geometric hypotheses are those under which
   Lemma 9.2 applies, together with `L(t')^*K` being `g'₁`-quasi-perfect (GL26: from Theorem 6.16,
   `thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`, and Proposition 6.2,

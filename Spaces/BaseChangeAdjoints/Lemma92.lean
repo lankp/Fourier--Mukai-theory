@@ -259,8 +259,12 @@ invertible base change map `θ_□`, and `E ∈ D^b_coh(Y)` `f`-perfect, the mor
 (`Lemma92Statement`).
 
 GL26's proof.  Let `P₀` be a compact generator of `D_qc(Y)` (`exists_isCompactGeneratorQc`); it is
-perfect (Stacks 09M8).  `E` is `f`-quasi-perfect (Lemma 5.7), so `Rf_*(P₀^∨ ⊗ E)` is perfect, and
-`Rf'_*(θ_E ⊗ L(g')^*P₀)` is invertible (`isIso_pushQc_map_whiskerRight_relativeDualBaseChange`).
+perfect (compact objects of `D_qc(Y)` are the perfect ones, Stacks 09M8), hence so is its dual
+`P₀^∨` (Stacks 08JJ, `perf_dual`).  `E ∈ D^b_coh(Y)` is pseudo-coherent and `f`-perfect, so it is
+`f`-quasi-perfect (Lemma 5.7, `f` proper and the spaces Noetherian), so `Rf_*(E ⊗ P₀^∨)` is
+perfect, and `Rf_*(P₀^∨ ⊗ E)` by the symmetry of `⊗^L`.  Hence `Rf_*(P₀^∨ ⊗ E)` is dualizable
+(Stacks 0FPV) and `Rf'_*(θ_E ⊗ L(g')^*P₀)` is invertible
+(`isIso_pushQc_map_whiskerRight_relativeDualBaseChange`).
 `g'` is quasi-affine (Stacks 03WO, AxiomMath's `IsQuasiAffineHom.of_isPullback`), so `L(g')^*P₀` is
 a compact generator of `D_qc(Y')` (Lemma A.7, `isCompactGeneratorQc_pullQc`), and
 `Rf'_*(- ⊗ L(g')^*P₀)` reflects isomorphisms (Lemma 5.13, `isIso_of_isIso_pushTensor`).
