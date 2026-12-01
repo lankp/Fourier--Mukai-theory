@@ -20,6 +20,20 @@ proof concerned and the route taken instead, with the results and Stacks tags it
 **stronger**, the hypothesis that is not needed.  Cite results by number and TeX label.  The
 wording stays neutral: describe the two versions, do not assess the paper's.
 
+## Format (maintainer, 1 December)
+
+Two sections, GL26 and LP26.  One entry per result: its number and TeX label, how it differs, and
+replacement LaTeX to copy and paste.  The LaTeX is a file of `results/deviations/`, named after
+the label with `:` written `__`: `<label>.statement.tex` (the statement environment as it would
+read in the paper, when the statement differs or is stronger and the Lean form is the one to
+offer) and `<label>.proof.tex` (a `proof` environment following the Lean argument, when the proof
+differs).  Write it in the manuscript's own macros, labels and citation keys (check them in
+`main.tex` and `mainbib.bib`), with tabs as the manuscript uses; cite only results that exist in
+the manuscript.  Two files are there as models: `prop__relatively_perfect_locus.proof.tex`,
+`rmk__equivalences_induced.statement.tex` (their docstring entries are still to add).  A
+deviation that is only a rendering in Lean with no change to make in the paper (for instance
+"finite Tor dimension" rendered as perfectness of the morphism) gets its entry but no LaTeX.
+
 ## Task
 
 1. Find every recorded deviation: docstrings (module and declaration) of `FourierMukai/`,
