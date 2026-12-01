@@ -2,6 +2,7 @@
 import Spaces.Dbcoh.Reflecting
 import Spaces.Dbcoh.Lemma614
 import Spaces.Points.QuasiAffine
+import Spaces.Points.ClosedPoints
 import Spaces.Conservative.NonVacuity
 
 /-!
@@ -37,8 +38,8 @@ Setup 2.20 (`setup:fm_cube_pullback`: `S` Noetherian, `f_i : Y_i ⟶ S` proper a
   (`thm_6_16_fst_of_one`, `thm_6_16_snd_of_one`, `thm_6_16_fst_one_iff_six`,
   `thm_6_16_snd_one_iff_six`), from tagged AxiomMath inputs and the statements `h44` (GL26
   Lemma 4.4), proved in `SpacesVerified`.
-* `isQuasiAffineHom_hom`: a morphism `Spec k ⟶ X` from a field to a quasi-separated algebraic
-  space is quasi-affine (GL26 Lemma 2.19, `Points.lemma_2_19`; GL26 cites Stacks 09TF here).
+* A morphism `Spec k ⟶ X` from a field to a quasi-separated algebraic space is quasi-affine
+  (Stacks 09TF, as GL26 cites here: `Points.Representative.isQuasiAffineHom_hom`).
 
 ## Proof, and the differences from GL26's
 
@@ -86,15 +87,6 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **A morphism from a field to a quasi-separated algebraic space is quasi-affine** (GL26
-Lemma 2.19, `lem:quasi_affine_diagonal`, for the affine scheme `Spec k`; Stacks 09TF in GL26's
-proof of Theorem 6.16). -/
-theorem isQuasiAffineHom_hom (hZ : B.Contains (⊤_ Scheme.{u}))
-    {X : AlgebraicSpaces B S hS} (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (x : Representative X) : IsQuasiAffineHom x.hom :=
-  Points.lemma_2_19 hZ hX (x.siteObject B S hS X.1)
-    (inferInstanceAs (Scheme.IsQuasiAffine (Spec (.of x.carrier)))) x.hom
-
 section Theorem
 
 variable (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -133,7 +125,7 @@ theorem thm_6_16_fst_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
     fun _ t hT ht => isRelPerfOverFst_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B
       h073B2 hsrc h44 htor hsymm hN f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ ht hK
   exact ⟨h₂, fun x => h₂ _ x.hom (isNoetherianSpace_space hqs hZ x)
-    (isQuasiAffineHom_hom hZ hS'.2.1 x)⟩
+    (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)⟩
 
 include h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN hqs in
 /-- **Theorem 6.16, (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5), over `Y₂`**, without Proposition 6.2: as
@@ -151,7 +143,7 @@ theorem thm_6_16_snd_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
     fun _ t hT ht => isRelPerfOverSnd_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B
       h073B2 hsrc h44 htor hsymm hN f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ ht hK
   exact ⟨h₂, fun x => h₂ _ x.hom (isNoetherianSpace_space hqs hZ x)
-    (isQuasiAffineHom_hom hZ hS'.2.1 x)⟩
+    (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)⟩
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm
   hN in
@@ -237,7 +229,8 @@ theorem thm_6_16_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (thm_6_16_fst_of_one hZ h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
       hqs f₁ f₂ hS' hf₁ hf₂ hfl₂ h).1
   tfae_have 2 → 3 := fun h x =>
-    h _ x.hom (isNoetherianSpace_space hqs hZ x) (isQuasiAffineHom_hom hZ hS'.2.1 x)
+    h _ x.hom (isNoetherianSpace_space hqs hZ x)
+      (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)
   tfae_have 3 → 4 := fun h _ _ x _ => h x
   tfae_have 4 → 5 := fun h p hp => (exists_represents p).imp fun x hx => ⟨hx, h p hp x hx⟩
   tfae_have 5 → 1 := prop_6_15_3_fst h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
@@ -276,7 +269,8 @@ theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (thm_6_16_snd_of_one hZ h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
       hqs f₁ f₂ hS' hf₁ hfl₁ hf₂ h).1
   tfae_have 2 → 3 := fun h x =>
-    h _ x.hom (isNoetherianSpace_space hqs hZ x) (isQuasiAffineHom_hom hZ hS'.2.1 x)
+    h _ x.hom (isNoetherianSpace_space hqs hZ x)
+      (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)
   tfae_have 3 → 4 := fun h _ _ x _ => h x
   tfae_have 4 → 5 := fun h p hp => (exists_represents p).imp fun x hx => ⟨hx, h p hp x hx⟩
   tfae_have 5 → 1 := prop_6_15_3_snd h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq

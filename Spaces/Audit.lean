@@ -824,7 +824,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverFst_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.isRelPerfOverSnd_baseChangeKernel
 #print axioms RelativeFM.Spaces.Dbcoh.lemma_6_14
-#print axioms RelativeFM.Spaces.Dbcoh.isQuasiAffineHom_hom
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_of_one
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_of_one
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst_one_iff_six
