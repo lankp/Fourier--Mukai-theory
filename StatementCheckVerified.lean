@@ -528,6 +528,17 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
 #check @RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
 #check @RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity
+#check @RelativeFM.SpacesVerified.fieldDual
+#check @RelativeFM.SpacesVerified.lemma61Statement
+#check @RelativeFM.SpacesVerified.remark_2_6_unconditional
+#check @RelativeFM.SpacesVerified.remark_2_7_unconditional
+#check @RelativeFM.SpacesVerified.lemma_12_2_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_12_9_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_2_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_12_3_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.proposition_10_11_two_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_10_13_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_6_of_lemma_9_2_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1042,3 +1053,14 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.fieldDual
+#print axioms RelativeFM.SpacesVerified.lemma61Statement
+#print axioms RelativeFM.SpacesVerified.remark_2_6_unconditional
+#print axioms RelativeFM.SpacesVerified.remark_2_7_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_12_2_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_12_9_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_2_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_12_3_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_10_11_two_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_10_13_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_6_of_lemma_9_2_unconditional
