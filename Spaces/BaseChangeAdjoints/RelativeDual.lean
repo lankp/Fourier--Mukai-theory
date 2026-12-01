@@ -32,13 +32,12 @@ canonical morphism
   Lemma 2.16 (1); `lemma_9_2_perfect_of`: the same with Lemma 9.1 replaced by the hypotheses of
   `lemma_9_1_of`.
 
-## What is not proved
+## The general case
 
-Lemma 9.2 for `E ∈ D^b_coh` `f`-perfect and `g` quasi-affine.  By `isIso_relativeDualBaseChange_iff`
-it is equivalent (given Lemma 9.1) to the invertibility of the pullback–Hom morphism at
-`(E, f^×𝒪_S)`; GL26 Lemma 2.16 gives this only for `E` perfect or `g'` of finite Tor dimension,
-and GL26's proof for `f`-perfect `E` goes through the duality isomorphisms of Stacks 0GG5 and
-their compatibility with base change (0H9A, 0E5L), which are not formalized here.
+Lemma 9.2 for `E ∈ D^b_coh` `f`-perfect and `g` quasi-affine is `Lemma92Statement`, proved in
+`Lemma92.lean` (`lemma_9_2_of`) from Lemma A.7 and Lemma 5.7, by GL26's argument through the
+duality of Stacks 0GG5 and the compatibilities of `θ_□`, `β_□` with the cup products and the traces
+(Stacks 0H9A, 0E5L).  That proof does not use Lemma 9.1.
 
 ## Inputs
 
@@ -178,8 +177,8 @@ canonical morphism `θ_E : L(g')^* 𝐑𝓗om(E, f^!𝒪_X) ⟶ 𝐑𝓗om(L(g')
 (`relativeDualBaseChange`) is an isomorphism.  The spaces are named as in this file (GL26:
 `X ⟶ S`, `S' ⟶ S`); `f^! = f^×` (Lemma 2.22); the morphism is defined for every invertible `θ_□`
 (flat base change, which holds here since `f` is flat) and every pair of coherators, and the
-statement quantifies over them.  Proved for `E` perfect (`lemma_9_2_perfect_of`); open in
-general (module docstring).  A premise of GL26 Proposition 10.11
+statement quantifies over them.  Proved from Lemmas A.7 and 5.7, without Lemma 9.1
+(`lemma_9_2_of`, `Lemma92.lean`); for `E` perfect also from Lemma 9.1 (`lemma_9_2_perfect_of`).  A premise of GL26 Proposition 10.11
 (`DescentAscent.proposition_10_11_one_fullyFaithful`). -/
 def Lemma92Statement (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
     (h0E55 : Duality.Tag0E55Input B S hS) : Prop :=

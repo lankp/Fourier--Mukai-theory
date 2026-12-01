@@ -1416,6 +1416,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.adj_eq_pullQcPushQcAdj
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_pushQc_map_whiskerRight_relativeDualBaseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.LemmaA7Statement
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isCompactGeneratorQc_pullQc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.bijective_map_evaluation
