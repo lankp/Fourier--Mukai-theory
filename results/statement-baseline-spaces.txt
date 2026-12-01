@@ -178,6 +178,47 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                         RelativeFM.Spaces.BaseChangeAdjoints.LemmaA7Statement ⋯ ⋯ →
                                           RelativeFM.Spaces.Properness.Lemma57Statement →
                                             RelativeFM.Spaces.BaseChangeAdjoints.Lemma92Statement ⋯ ⋯ h0E55
+@RelativeFM.Spaces.Elliptic.theorem_1_7_of : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S},
+  RelativeFM.Spaces.Tag06UQInput B S hS →
+    RelativeFM.Spaces.Tag08F4Input B S hS →
+      RelativeFM.Spaces.Tag08F5Input B S hS →
+        RelativeFM.Spaces.Tag08FAInput B S hS →
+          RelativeFM.Spaces.Duality.Tag0E55Input B S hS →
+            RelativeFM.Spaces.Tag0CR4Input B S hS →
+              RelativeFM.Spaces.BaseChange.Tag08INInput B S hS →
+                RelativeFM.Spaces.Conservative.FlatPullbackExactInput B S hS →
+                  RelativeFM.Spaces.RelPerfect.AffinePushIsLEInput B S hS →
+                    RelativeFM.Spaces.LP26.Tag08IKInput B S hS →
+                      RelativeFM.Spaces.Properness.Tag08GKInput B S hS →
+                        RelativeFM.Spaces.Properness.ProperFiniteTypeSupportInput B S hS →
+                          RelativeFM.Spaces.Properness.CoherentFiniteTypeInput B S hS →
+                            RelativeFM.Spaces.Dbcoh.ProperNoetherianInput B S hS →
+                              RelativeFM.Spaces.PerfectLocality.PseudoCoherentPullbackInput B S hS →
+                                RelativeFM.Spaces.LP26.PerfectQcohInput B S hS →
+                                  RelativeFM.Spaces.LP26.Tag08HPInput B S hS →
+                                    RelativeFM.Spaces.LP26.Tag073BInput B S hS →
+                                      RelativeFM.Spaces.LP26.OpenSubspaceQuasiCompactInput B S hS →
+                                        RelativeFM.Spaces.LP26.CoherentOfIsoInput B S hS →
+                                          RelativeFM.Spaces.Dbcoh.TensorIsLEInput B S hS →
+                                            RelativeFM.Spaces.Properness.PerfectTensorPseudoCoherentInput B S hS →
+                                              RelativeFM.Spaces.BaseChange.FlatBaseChangeInput B S hS →
+                                                RelativeFM.Spaces.BaseChangeAdjoints.Corollary94Statement B S hS →
+                                                  RelativeFM.Spaces.Supported.AffineQuasiSeparatedInput B S hS →
+                                                    RelativeFM.Spaces.Elliptic.FieldPointExtStatement B S hS →
+                                                      RelativeFM.Spaces.Elliptic.FieldPointSplitStatement B S hS →
+                                                        RelativeFM.Spaces.Mates.Tag08IRInput B S hS →
+                                                          RelativeFM.Spaces.Elliptic.PullUnitCompInput B S hS →
+                                                            RelativeFM.Spaces.Mates.TorIndependentSymmInput B S hS →
+                                                              RelativeFM.Spaces.Statements.IsFlatIdInput B S hS →
+                                                                RelativeFM.Spaces.Mates.TorIndependentOfFlatInput B S
+                                                                    hS →
+                                                                  RelativeFM.Spaces.Statements.theorem_10_13Statement B
+                                                                      S hS →
+                                                                    RelativeFM.Spaces.Elliptic.EllipticFibreStatement B
+                                                                        S hS →
+                                                                      RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement
+                                                                        B S hS
 'RelativeFM.Spaces.Stacks.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Stacks.lemma_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Stacks.lemma_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -190,3 +231,4 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
 'RelativeFM.Spaces.LP26.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.LP26.corollary_1_2_dqc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Spaces.Elliptic.theorem_1_7_of' depends on axioms: [propext, Classical.choice, Quot.sound]

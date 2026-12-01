@@ -24,12 +24,10 @@ separated), i.e. the kernel of the surjection `𝒪_{Y ×_X Y} ⟶ (Δ_f)_*𝒪_
 diagonal `Δ_f` is a closed immersion.  Hence, `𝓘_{Δ_f}` is the negative shift of the cone of the
 unit `𝒪_{Y ×_X Y} → R(Δ_f)_*𝒪_Y`" (proof of Theorem 1.7), and the proof of Proposition 11.4
 works with the triangle `𝓘_{Δ_f} ⟶ 𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y ⟶`.  The two agree for `f`
-separated: `R(Δ_f)_*𝒪_Y = (Δ_f)_*𝒪_Y` (`Δ_f` is affine) and `𝒪 ⟶ (Δ_f)_*𝒪_Y` is surjective
-(`Δ_f` is a closed immersion), so `C_f[-1]` has a single cohomology sheaf, the ideal sheaf, in
-degree zero.  The identification is an open item.  Its categorical half is
-`nonempty_shift_obj₃_iso_single_kernel` (`Spaces/Elliptic/ConeKernel.lean`); the geometric half
-(the unit identified with the structure map in degree zero, an epimorphism) is described in
-`results/swarm/wave14/gl26-theorem17-plan.md`.
+separated: `R(Δ_f)_*𝒪_Y = (Δ_f)_*𝒪_Y` and `𝒪 ⟶ (Δ_f)_*𝒪_Y` is surjective (`Δ_f` is a closed
+immersion), so `C_f[-1]` is the ideal sheaf placed in degree zero: for `f` proper,
+`diagIdeal f ≅ (ker(Δ_f^♯ : 𝒪_{Y ×_X Y} ⟶ (Δ_f)_*𝒪_Y))[0]` (`Elliptic.nonempty_diagIdeal_iso`,
+`Spaces/Elliptic/IdealSheaf.lean`).
 Every statement about `diagIdeal f` is invariant under isomorphism, and for every `f` the triangle
 `𝓘_{Δ_f} ⟶ 𝒪 ⟶ R(Δ_f)_*𝒪_Y ⟶ 𝓘_{Δ_f}[1]` is distinguished.
 -/

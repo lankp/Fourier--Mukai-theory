@@ -9,6 +9,11 @@ is not listed is formalized as stated, by the argument of the paper.
 
 ## GL26
 
+### Thm 1.7 (`thm:elliptic_fibration_autoequivalence`)
+
+* **proof** — GL26 passes to an algebraic closure `k̄` of `k` (to have `H⁰ = k̄`, projectivity and a trivial dualizing sheaf). Here the representative of Reminder 11.2 is used as it is: a geometrically integral proper curve over `k` has `H⁰ = k`, and S1, S2, S4 are stated over any field.  (`Spaces/Elliptic/EllipticFibre.lean`)
+* **proof** — The fibre statement is proved by the twist theorem of Seidel–Thomas for the spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de Salas 2009, Proposition 2.16; no algebraically closed field is needed here, only `EllipticFibreStatement` (`ellipticFibreStatement_of`, `Spaces/Elliptic/EllipticFibre.lean`). Theorem 10.13 is applied to the kernel `C_f`, and the shift to `𝓘_{Δ_f} = C_f[-1]` is made at the end (`isEquivalenceOn_transformOver_shift`); GL26 applies it to `𝓘_{Δ_f}`.  (`Spaces/Elliptic/Theorem17.lean`)
+
 ### Lem 2.4 (`lem:localizing_iff_cpt_gen`)
 
 * **stronger** — The hypothesis that `𝒯` is compactly generated is not assumed: only small coproducts in `𝒯` and compactness of `G` are used.  (`Spaces/Stacks/Corollaries.lean`)
@@ -183,6 +188,7 @@ Replacement statement:
 ### Lem 2.13 (`lem:spacey_Lipman_Hashimoto`)
 
 * **statement** — GL26 asks for a closed `Δ`-category in Lipman's sense; here the compatibility of the constraints with the shifts is rendered one variable at a time (each constraint, read as a natural isomorphism in one variable, is a morphism of `Δ`-functors), not as a single coherence of trifunctors, which Mathlib does not define.  (`Spaces/Mates/DeltaMonoidal.lean`)
+* **statement** — of "an adjoint pair of monoidal `Δ`-pseudofunctors" with values the closed `Δ`-categories `D_qc(X)`, everything is proved (this theorem; `lemma_2_13`; `DeltaQc`; `monoidalClosedDqc`; `pullQcBraided`; `DeltaMonoidal`: `⊗` and `𝐑𝓗om` are `Δ`-functors in each variable and the tensor–Hom adjunction is compatible with the shifts) except that the associativity, unit and symmetry constraints of `D(𝒪_X)` commute with the shifts. That clause is stated, one variable at a time (`MonoidalShiftStatement`), checked at the level of total complexes (`Spaces/Mates/ComplexTensorShift.lean`), and not used elsewhere in GL26; it seems obtainable by the K-flat descent and the transfer through AxiomMath's `reseat` (docstring of `MonoidalShiftStatement`), but was not pursued.  (`Spaces/Mates/MonoidalPseudofunctor.lean`)
 
 ### Lem 2.15 (`lem:zero_object_via_covers`)
 
@@ -242,7 +248,7 @@ Replacement statement:
 
 ### Lem 2.23 (`lem:neeman188`)
 
-* **statement** — GL26 states case (1) with `f`, the base change of `g` along `v`, of finite Tor dimension. Here `g` is assumed perfect (then so is `f`, Stacks 0E4R for flat `v`). This is the form used for GL26 Lemma 9.1, where `g` is flat.  (`SpacesVerified/Duality/PerfectBaseChange.lean`)
+* **statement** — In case (1), `f` is assumed perfect where GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but that equivalence is not proved here.  (`SpacesVerified/Duality/FlatPerfectBaseChange.lean`)
 
 ### Lem 2.24 (`lem:neeman189`)
 
@@ -855,6 +861,10 @@ Replacement proof:
 \end{proof}
 ```
 
+### Lem 6.7 (`lem:perfect_locus_open`)
+
+* **proof** — The proof works with the derived fibres at residue-field points of an affine étale chart and Stacks 0BYP (Letz, Proposition 2.5) to find `D(f) ∋ z` on which every fibre is perfect; GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W. The two conditions are equivalent by 068W.  (`SpacesVerified/Lemma67.lean`)
+
 ### Lem 6.10 (`lem:fm_cube_locally_finite_tor_dimension`)
 
 * **stronger** — `lemma_6_10` assumes only that `f₁` and `f₂` are flat (flatness of `f_i'`, `g_i`, `g_i'` follows by base change, Stacks 03MO); the Noetherian and properness hypotheses of Setup 2.20 are not used.  (`Spaces/Dbcoh/TorIndependent.lean`)
@@ -1183,6 +1193,11 @@ Replacement proof:
 \end{proof}
 ```
 
+### Cor 6.18 (`cor:noetherian_base_change_for_relative_perfectness`)
+
+* **proof** — After the quasi-affine case for `s ≫ t`, GL26 shows that `L(t')^*K` is bounded and pseudo-coherent and applies Theorem 6.16 (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), (6) ⇒ (1), over `T`; here Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`) is applied to the cartesian square between the cubes of `s ≫ t` and of `t`, whose lower arrow is flat and surjective.  (`Spaces/Dbcoh/Corollary618.lean`)
+* **stronger** — No hypothesis on `K` is needed (GL26: `K ∈ D^b_coh`), and `f₁` need not be flat (over `Y₂` symmetrically, `corollary_6_18_snd`).  (`Spaces/Dbcoh/Corollary618.lean`)
+
 ### Lem 7.12 (`lem:pseudofunctoriality_isos_are_conjugate`)
 
 * **stronger** — The square is any commutative square of algebraic spaces and the functors are on `D(𝒪)`; GL26 fixes a square of quasi-compact quasi-separated algebraic spaces (diagram `diag:abstract_base_change`) and works on `D_qc`.  (`Spaces/BaseChange/PullPush.lean`)
@@ -1435,6 +1450,10 @@ Replacement proof:
 ### Lem 9.1 (`lem:base_change_relative_formula`)
 
 * **stronger** — "`f` proper and of finite presentation" enters only through the two premises; the proof uses that `f` is flat and that `S`, `S'` are Noetherian (to apply the first premise), and `Y`, `Y'` are quasi-compact and quasi-separated (objects of `Sp`), not assumed Noetherian.  (`Spaces/BaseChangeAdjoints/UpperTimes.lean`)
+
+### Lem 9.2 (`lem:base_change_relative_dualizing_complex`)
+
+* **proof** — Lemma 9.1 (`lem:base_change_relative_formula`) is not used: the base change map `β_□` is not assumed invertible, and the compact generator is twisted as `L(g')^*P₀` with `Rf_*(P₀^∨ ⊗^L E)` perfect (Lemma 5.7, `lem:f_perf_implies_perf_preserved`), in place of GL26's `Rf_*(P ⊗^L E)`, before Lemma 5.13 (`lem:zero_iff_pushforward_zero`) is applied.  (`Spaces/BaseChangeAdjoints/Lemma92.lean`)
 
 ### Lem 9.5 (`lem:left_adjoint`)
 
@@ -2129,10 +2148,10 @@ Replacement statement:
 
 ```latex
 \begin{lemma}
-    \label{lem:perf_vanishing}
-    Let $X$ be a quasi-compact quasi-separated algebraic space. 
-    Choose $S\subseteq |X|$ closed with quasi-compact complement.
-    If $G^\prime$ is a compact object of $D_{\operatorname{qc},S}(X)$, then $\operatorname{Hom}(G^\prime,G^\prime[n])=0$ for $n\gg 0$.
+	\label{lem:perf_vanishing}
+	Let $X$ be a quasi-compact quasi-separated algebraic space.
+	Choose $S\subseteq |X|$ closed with quasi-compact complement.
+	If $G^\prime$ is a compact object of $D_{\operatorname{qc},S}(X)$, then $\operatorname{Hom}(G^\prime,G^\prime[n])=0$ for $n\gg 0$.
 \end{lemma}
 ```
 

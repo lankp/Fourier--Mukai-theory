@@ -23,26 +23,26 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-7 items are still to do, six results and the paper's open Question 1.1
+5 items are still to do, four results and the paper's open Question 1.1
 ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
 |---|---|
-| §2 Preliminaries | done, except: the finite Tor dimension clauses of Lemmas 2.21, 2.23, 2.24 (Lemma 2.23 is proved for the base change of `f^×`; the rest needs Neeman's localized flat base change, in progress) and, in Lemma 2.13, the compatibility of `⊗`, `R𝓗om` and the monoidal constraints with shifts (the pseudofunctors, the adjunction, the monoidal and closed structures are proved) |
+| §2 Preliminaries | done, except the finite Tor dimension clauses of Lemmas 2.21, 2.23, 2.24, formalized only as far as GL26 uses them (being recorded).  In Lemma 2.13 the compatibility of the monoidal constraints with shifts is stated and checked on complexes, not proved ([`results/DEVIATIONS.md`](results/DEVIATIONS.md)) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | **done**; Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories |
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
-| §9 Base change for adjoints | done (unconditional): Lemma 9.2, Propositions 9.3, 9.6, Corollary 9.4, Lemma 9.5.  Lemma 9.1 is proved (for the base change map of Stacks 0E5D, as stated) and is being merged |
+| §9 Base change for adjoints | **done** (unconditional): Lemmas 9.1, 9.2, 9.5, Propositions 9.3, 9.6, Corollary 9.4 |
 | §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
-| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4; the spherical-twist theorem used by Theorem 1.7.  Open: Theorem 1.7 (the fibre computations and the assembly) |
+| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4.  Theorem 1.7 is proved as stated from three statements on the fibres (the fibre at a closed point is spherical; `D^b_coh` of the spectrum of a field), which are being discharged |
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
 | Appendix A | **done** |
 | Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 open (stated; the spherical-twist theorem it uses is proved) |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 proved from three statements on the fibres, being discharged |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
 a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
@@ -89,6 +89,9 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   field, the twist given with its triangles and a right adjoint, their condition (K4) replaced
   by its consequence `E^⊥ ⊆ ^⊥E`, and of (K2) only the part on `Hom^*(E, F)`; proved through the
   spanning class `{E[n]} ∪ E^⊥` (Bridgeland); their `k`-linear form is a corollary.
+* The splitting of a bounded complex over a semisimple heart: in `D(𝒜)`, a bounded object whose
+  cohomology objects are finite sums of `O` is a finite sum of shifts of `O` when
+  `Hom(O, O[k]) = 0` for `k ≥ 2` (`Spaces/Elliptic/DerivedSplitting.lean`, Mathlib only).
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.
@@ -101,8 +104,8 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 
 ```bash
 scripts/check_statements.sh              # 23 results (Mathlib only)
-scripts/check_statements.sh --spaces     # 10 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 545 results (unconditional)
+scripts/check_statements.sh --spaces     # 11 results (algebraic spaces)
+scripts/check_statements.sh --verified   # 548 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).

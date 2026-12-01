@@ -15,9 +15,8 @@ if a distinguished triangle `X ⟶ Y ⟶ C ⟶ X[1]` of `D(A)` has its first mor
 isomorphisms `X ≅ M[0]` and `Y ≅ N[0]`, with `v[0]` for an epimorphism `v : M ⟶ N` of `A`, then
 `C[-1] ≅ (ker v)[0]` (`nonempty_shift_obj₃_iso_single_kernel`).  Mathlib only.
 
-The geometric half (for `Δ_f` a closed immersion, the unit `𝒪 ⟶ R(Δ_f)_*𝒪_Y` is identified with
-the structure map `𝒪 ⟶ (Δ_f)_*𝒪_Y` in degree zero, an epimorphism) is an open item; see
-`Spaces/Elliptic/DiagonalIdeal.lean` and `results/swarm/wave14/gl26-theorem17-plan.md`.
+The geometric half (for a closed immersion `g`, the unit `𝒪 ⟶ Rg_*𝒪` is `w[0]` for an
+epimorphism `w` with the kernel of the structure map) is `Spaces/Elliptic/IdealSheaf.lean`.
 
 ## Proof
 
