@@ -60,7 +60,9 @@ attribute [local instance] isGrothendieckAbelian_modules
 /-- **`Rf_*` carries `D^-_Coh(𝒪_X)` into `D^-_Coh(𝒪_Y)`** for a proper morphism `f : X ⟶ Y` to a
 Noetherian algebraic space (Stacks 08GK with the way-out argument, cf. 0GG5).  AxiomMath:
 `AlgebraicGeometry.Space.derivedCategoryBMinus_derivedModulePushforward hZ f hf hY E hE`
-(`Spaces/DualityPushforwardTraceProper.lean`), verbatim. -/
+(`Spaces/DualityPushforwardTraceProper.lean`), stated there for `derivedModulePushforward` and
+transported along `derivedModulePushforwardIsoTotalRightDerived`
+(`Spaces/DerivedModulePushforwardLeftTExact.lean`) to `totalRightDerived (modulePushforward f)`. -/
 def ProperPushforwardMinusCohInput : Prop :=
   ∀ {X Y : AlgebraicSpaces B S hS} (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
     (_hf : IsProper B S hS f.hom) (_hY : IsNoetherian B S hS hZ Y.1)
