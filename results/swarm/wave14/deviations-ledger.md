@@ -11,6 +11,15 @@ docstring for the convention), lists every place where a Lean statement or proof
 papers.  The docstrings are the only source.  The file must be simple and clean: one short row per
 deviation.
 
+## Use
+
+The maintainer will use the file to revise the manuscripts by hand.  So each row must be enough to
+act on without opening the Lean file: for **statement**, the exact hypothesis or conclusion that
+differs (what the paper has, what the Lean statement has); for **proof**, the step of the paper's
+proof concerned and the route taken instead, with the results and Stacks tags it uses; for
+**stronger**, the hypothesis that is not needed.  Cite results by number and TeX label.  The
+wording stays neutral: describe the two versions, do not assess the paper's.
+
 ## Task
 
 1. Find every recorded deviation: docstrings (module and declaration) of `FourierMukai/`,
