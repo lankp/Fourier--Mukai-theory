@@ -1345,8 +1345,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_fullyFaithful
 #print axioms RelativeFM.Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4
-#print axioms RelativeFM.Spaces.DescentAscent.Tag08FVOneInput
-#print axioms RelativeFM.Spaces.DescentAscent.dbCoh_obj₃
 #print axioms RelativeFM.Spaces.DescentAscent.fullyFaithfulOn_of_isIso_unit_app
 #print axioms RelativeFM.Spaces.DescentAscent.isIso_of_isIso_pull_closedPt
 #print axioms RelativeFM.Spaces.DescentAscent.Proposition1011TwoStatement
@@ -1398,7 +1396,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_cone_of
 #print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_of
 #print axioms RelativeFM.Spaces.Elliptic.proposition_11_4
-#print axioms RelativeFM.Spaces.Elliptic.dbqc_obj₃
+#print axioms RelativeFM.Spaces.Dbcoh.dbqc_obj₃
 #print axioms RelativeFM.Spaces.Elliptic.isAffineHom_diagonal
 #print axioms RelativeFM.Spaces.Elliptic.dqc_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_diagCone
@@ -1413,8 +1411,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.isClosedImmersion_diagonal
 #print axioms RelativeFM.Spaces.Elliptic.isProperHom_diagonal
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_structureObj
-#print axioms RelativeFM.Spaces.Elliptic.dbCoh_obj₃
-#print axioms RelativeFM.Spaces.Elliptic.dbCoh_shift
+#print axioms RelativeFM.Spaces.Dbcoh.dbCoh_obj₃
+#print axioms RelativeFM.Spaces.Dbcoh.dbCoh_shift
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.dbCoh_diagIdeal
 -- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
