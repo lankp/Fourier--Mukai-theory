@@ -70,14 +70,11 @@ for the cartesian face of the cube over `Y_i`, with Lemma 2.15 (`L(t')^*` reflec
 `D_qc`); GL26 goes through Corollary 1.4 (`cor:preservation`) and Lemma 6.11
 (`lem:fm_cube_flat_base_change_natural_isomorphism`).
 
-Deviation (proof): In parts (2), (3), `M = R(f₂')_*(K ⊗^L P)` is formed for every perfect `P`, not
-only for a compact generator `G` (GL26 concludes with `⟨G⟩ = Perf`), and the points are not
-restricted to `Supp(M)` (Lemma 6.12 is not used).  In (3) a common extension of the given
-representative `t̃` of `f₁(p)` and of `f₁ ∘ h₁` is itself used as the representative of `p`
-(Proposition 3.12, `prop:perfectness`, needs only some representative of each closed point), so
-Lemma 6.14 (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`) and part (1) are not
-used, and (2) is a special case of (3).  The final step "`K` is relatively perfect over `Y₁`" uses
-Proposition 6.2 (`prop:stacky_all_coincide`), "⇐", in place of Corollary 1.4.
+Deviation (proof): In parts (2), (3), `M = R(f₂')_*(K ⊗^L P)` is formed for every perfect `P`
+(no compact generator, and Lemma 6.12 is not used), and in (3) a common extension of the given
+representative of `f₁(p)` with `f₁ ∘ h₁` serves as the representative of `p`, so Lemma 6.14
+(`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`) and part (1) are not used.  The
+last step uses Proposition 6.2 (`prop:stacky_all_coincide`), "⇐", in place of Corollary 1.4.
 
 ## Inputs
 

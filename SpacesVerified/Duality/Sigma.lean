@@ -29,7 +29,7 @@ the inverse of `Lj^*(A ⊗ B) ≅ Lj^*A ⊗ Lj^*B` (Stacks 07A4, AxiomMath's
   0E5Q);
 * `lemma_2_24_perfect`: the two perfect clauses of Lemma 2.24 together, in the paper's setting.
 
-## Differences from GL26, and what is open
+## Rendering, and what is open
 
 * `f^!` and `σ` are those of the chosen compactification `c`; the statements hold for every
   compactification.  `f^!` itself does not depend on `c` up to isomorphism

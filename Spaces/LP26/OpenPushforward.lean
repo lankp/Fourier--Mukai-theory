@@ -41,8 +41,6 @@ closure.  An open immersion is a monomorphism, hence quasi-separated
   subcategories is not written out.
 * `D^{≤ n}` is `E.IsLE n` (Mathlib's standard `t`-structure on `D(𝒪)`).
 * `j(V)` is the image of `V` under the points map of `j`, and `|X| ∖ V` is `(j '' V)ᶜ`.
-* **Weaker hypotheses than LP26** (so the statement is stronger): `U` and `X` need not be
-  quasi-separated, `U` need not be quasi-compact, and `V` need only be open.
 
 ## Assumptions
 
@@ -136,8 +134,11 @@ immersion of algebraic spaces with `X` quasi-compact.  Then
 3. there is `r ≥ 0` with `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)`;
 4. for every open `V ⊆ |U|`, `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into `D_{qc,|X| ∖ j(V)}(X)`.
 
-LP26 assumes moreover `U`, `X` quasi-separated, `U` quasi-compact and `V` quasi-compact; these are
-not needed.  The restricted functor of LP26's last clause is `lemma_5_7_supported`. -/
+The restricted functor of LP26's last clause is `lemma_5_7_supported`.
+
+Deviation (stronger): `U` and `X` are not assumed quasi-separated, `U` is not assumed
+quasi-compact, and `V` is any open subset; LP26 assumes `U`, `X` quasi-compact quasi-separated and
+`V` quasi-compact. -/
 theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h0AFJ : Tag0AFJInput B S hS)
     {U X : AlgebraicSpaces B S hS} (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom)

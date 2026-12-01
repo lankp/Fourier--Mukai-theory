@@ -173,7 +173,17 @@ include hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h
 Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, if `E` is `f`-quasi-perfect then `E` is
 `f`-perfect.  From tagged AxiomMath inputs only.  The proof is
 `isRelativelyPerfect_of_isQuasiPerfect`: GL26's ingredients (Theorem 5.18, Lemma 5.10,
-Lemma 6.1) without the étale localization of GL26's proof (module docstring). -/
+Lemma 6.1) without the étale localization of GL26's proof (module docstring).
+
+Deviation (proof): The bound `Hom(G[t], Rf_*(A ⊗^L K₀)) = 0` for `t ≫ 0` is obtained on `f`
+itself, a perfect object being bounded above; GL26 first passes to an étale presentation
+`s : U ⟶ X` by an affine scheme, shows that `L(s')^*E` is `f'`-quasi-perfect (Lemma A.7,
+`lem:pullback_compact_generator`, and flat base change) and applies Lemma 6.1
+(`lem:boundedness_via_coaisle`) on `U` with the compact generator `Rf'_*(G ⊗^L K₀) ⊕ 𝒪_U`, and
+says "a similar argument" for `D^-`.  Lemma A.7 and Lemma 2.19 are not used.
+
+Deviation (stronger): Properness and Noetherianity are not used in "⇐" (Theorem 5.18 holds for
+`f` as in Stacks 0E55); `D^-_coh` enters as "pseudo-coherent and bounded above" (Stacks 08IK). -/
 theorem proposition_6_2_mpr (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
     {E : D B S hS Y} (hE : DminusCoh Y E) (hq : IsQuasiPerfect f E) :

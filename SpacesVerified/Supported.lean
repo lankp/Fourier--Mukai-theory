@@ -32,8 +32,8 @@ with nothing assumed: `lemma_A_9_unconditional`, with the non-vacuity witness
 
 The instance context is AxiomMath's, as in `Spaces/Supported/Inputs.lean`.
 
-**Difference from the paper** (as for `Spaces.Supported.lemma_A_9`): the clause of Lemma A.9 on
-the preferred equivalence class of `t`-structures is not part of the statement.
+The clause of Lemma A.9 on the preferred equivalence class of `t`-structures is
+`Spaces.Supported.lemma_A_9_preferred`, whose docstring records the comparison with the paper.
 -/
 
 noncomputable section
@@ -112,8 +112,8 @@ quasi-compact.  Then `D_{qc,T}(X)` has small direct sums, a single compact gener
 is a perfect complex and whose thick envelope is the subcategory of compact objects, and its
 compact objects are exactly the perfect complexes.  `Spaces.Supported.lemma_A_9` with its tagged
 inputs (08F3, 0AEC, 0AED, 0GFD and the direct-sum remark) and its two instance arguments
-(06UQ, `SupportTriangulatedInput`) proved.  **Difference from the paper**: the
-preferred-equivalence-class clause is not included (`Spaces/Supported/CompactGeneration.lean`). -/
+(06UQ, `SupportTriangulatedInput`) proved.  The preferred-equivalence-class clause is
+`Spaces.Supported.lemma_A_9_preferred`. -/
 theorem lemma_A_9_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))

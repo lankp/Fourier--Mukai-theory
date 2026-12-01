@@ -58,8 +58,9 @@ left adjoint `Φ_{K''}`; Lemma 9.5 (`lem:left_adjoint`), Theorem 5.18
 (`thm:adjoint_dqc_for_f-quasi-perfect`) and Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`) are
 not used.
 
-Deviation (stronger): Flatness of `f₁`, `f₂` is not used (GL26 needs it for Proposition 9.3,
-`prop:right_adjoint_pullback`, in Setup 2.20; here `t = 1`).
+The statements carry the hypotheses of Setup 2.20; flatness of `f₁`, `f₂` is not used in the
+fully faithful case (GL26 needs it for Proposition 9.3, `prop:right_adjoint_pullback`; here
+`t = 1`).
 
 ## Inputs
 

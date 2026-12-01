@@ -10,7 +10,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 * **Lemma 2.8** (`lem:factor_residual_gerbes`): for a decent algebraic space `X` and a morphism
   `t : Spec k ⟶ X` from the spectrum of a field with `t(Spec k) = p`, `t` represents `p`
-  (`lemma_2_8`).  Proved, as stated; decency is not used (`lemma_2_8_of_mem_range`).
+  (`lemma_2_8`).  Proved, as stated.
 
 Also, for later use: the space `Spec k` has exactly one point (`pts_fieldSpace_eq`), and every
 morphism between spectra of fields is surjective on points (`ptsMap_fieldSpace_surjective`).
@@ -26,11 +26,15 @@ algebraic spaces is turned into the representative `ofHom t` by the Yoneda lemma
 `𝟙 : Spec k ⟶ Spec k` under `|t|` is the class of `t` itself (`ptsMap_tautological`), so
 `t(Spec k) = p` gives `[t] = p`: this is the statement, and no residual space is needed.
 
-GL26's proof goes through the residual space `Z_p` (Stacks 06QZ, 06R0, 0H1T) to produce a
-common extension of `t` with a representative `h` of `p`; in AxiomMath's model this common
-extension is the definition of `[t] = [h]`, and `[t] ∈ t(Spec k)` holds by the definition of
-`|t|`.  So the hypothesis that `X` is decent, which GL26 needs for the residual space, is not
-needed here; `lemma_2_8` keeps it to state GL26's lemma as written.
+## Deviations
+
+Deviation (proof): GL26's proof goes through the residual space `Z_p` (Stacks 06QZ, 06R0, 0H1T)
+to produce a common extension of `t` with a representative `h` of `p`; here, with `|X|` the
+field-valued points modulo common extension (Stacks 03BT, 03BU), `[t] ∈ t(Spec k)` holds by the
+definition of `|t|`, so `t(Spec k) = p` gives `[t] = p` directly.
+
+Deviation (stronger): The hypothesis that `X` is decent, which GL26 needs for the residual space,
+is not used (`lemma_2_8_of_mem_range`); `lemma_2_8` keeps it to state GL26's lemma as written.
 
 ## Rendering
 

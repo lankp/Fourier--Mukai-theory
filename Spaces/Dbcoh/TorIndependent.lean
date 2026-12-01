@@ -31,19 +31,21 @@ square.
   of pullbacks); no input.
 * `lemma_6_10`: all six faces are tor-independent squares.
 
-## Hypotheses
+## Deviations
 
-GL26's proof uses only that `f_i`, `f_i'`, `g_i`, `g_i'` are flat.  `lemma_6_10` assumes only
-that `f₁` and `f₂` are flat (flatness of the others follows by base change, Stacks 03MO, which is
-in the import closure): no Noetherian or properness hypothesis is needed, so the Lean statement
-is the paper's with the unused hypotheses of Setup 2.20 dropped.
+Deviation (stronger): `lemma_6_10` assumes only that `f₁` and `f₂` are flat (flatness of `f_i'`,
+`g_i`, `g_i'` follows by base change, Stacks 03MO); the Noetherian and properness hypotheses of
+Setup 2.20 are not used.
+
+Deviation (proof): Tor independence is AxiomMath's (Stacks 08IP on the étale local rings at
+compatible geometric points), for which a flat morphism is Tor independent of every morphism into
+its target directly; GL26 cites Stacks 08IQ and Görtz–Wedhorn to reduce to schemes.
 
 ## Input
 
 `Mates.TorIndependentOfFlatInput` (a flat morphism is Tor independent of every morphism into its
 target; AxiomMath's `torIndependent_of_isFlat_left`, where Stacks 08IP is applied to the flat
-étale local ring maps).  GL26 cites Stacks 08IQ and Görtz–Wedhorn to reduce to schemes; with
-AxiomMath's definition of Tor independence on étale local rings no reduction is needed.
+étale local ring maps).
 -/
 
 noncomputable section

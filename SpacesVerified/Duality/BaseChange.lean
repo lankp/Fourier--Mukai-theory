@@ -45,7 +45,7 @@ isomorphism (1) if `f` is of finite tor-dimension and `E ∈ D_qc(Z)`, or (2) on
   compactification (or the induced compactification of the base change) and, for its
   isomorphism, the same localization.
 
-## Differences from GL26
+## Scope
 
 The base `Z` and `Y` of `lemma_2_23_times_affine` are AxiomMath's represented affine schemes
 `yoneda.obj U` (`U` an object of the big fppf site whose underlying scheme is affine), the form

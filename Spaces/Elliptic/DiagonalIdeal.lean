@@ -15,7 +15,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   Theorem 1.7 (`thm:elliptic_fibration_autoequivalence`) and Proposition 11.4
   (`prop:derived_pullback_ideal_sheaf`).
 
-## Difference from GL26: the ideal sheaf as an object of `D(Y ×_X Y)`
+## The ideal sheaf as an object of `D(Y ×_X Y)`
 
 GL26 defines `𝓘_{Δ_f}` as the ideal sheaf of the closed immersion `Δ_f` (for `f` proper, hence
 separated), i.e. the kernel of the surjection `𝒪_{Y ×_X Y} ⟶ (Δ_f)_*𝒪_Y`, an object of

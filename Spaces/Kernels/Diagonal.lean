@@ -205,9 +205,8 @@ def lemma_2_25IsoQc (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf :
 /-- **Lemma 2.25** (`lem:funct_on_kernel`) with only the hypothesis its proof uses: for a proper
 morphism `f : Y ⟶ S'` of algebraic spaces, `Φ_{RΔ_*𝒪_Y} ≅ id` on `D_qc(Y)`.
 
-Deviation (stronger): The proof uses only that `f` is separated (part of proper),
-`lemma_2_25_of_isProper`; GL26 assumes `S`, `Y` Noetherian and `f` proper and flat, as
-`lemma_2_25` does. -/
+Deviation (stronger): Only `f` proper is assumed (the proof uses that `f` is separated); GL26
+assumes moreover `S`, `Y` Noetherian and `f` flat, as `lemma_2_25` does. -/
 theorem lemma_2_25_of_isProper (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
     (hf : IsProperHom f) :
     Nonempty ((Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι) :=

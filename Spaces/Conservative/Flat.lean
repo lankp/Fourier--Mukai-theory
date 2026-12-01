@@ -29,20 +29,17 @@ from the input).  For quasi-coherent `F`, `Supp(f^*F) = |f|⁻¹ Supp(F)`
 (Stacks 04K5, `LP26.SupportEmptyInput`).  An object of `D(𝒪_X)` with vanishing cohomology is
 zero.
 
-GL26 deduces (4) ⇒ (1) of Lemma 2.15 by composing with an étale presentation; here "faithfully
-flat" is "flat and surjective" (Stacks 03ME, 03MK, AxiomMath's `IsFlat` and `IsSurjective`), so
-(4) ⇒ (1) is Lemma 2.14 itself.  (1) ⇒ (2) is trivial; (2) ⇒ (3) takes `f = 𝟙 X`, smooth by
+Here "faithfully flat" is "flat and surjective" (Stacks 03ME, 03MK, AxiomMath's `IsFlat` and
+`IsSurjective`), so (4) ⇒ (1) of Lemma 2.15 is Lemma 2.14 itself.  (1) ⇒ (2) is trivial;
+(2) ⇒ (3) takes `f = 𝟙 X`, smooth by
 AxiomMath's `isSmooth_id` and surjective since `|𝟙 X| = id`; (3) ⇒ (4) is "smooth ⇒ flat"
 (`FlatOfSmoothInput`).
 
-## Rendering and differences from GL26
+## Rendering
 
 * `Lf^*` is `Spaces.pull f` on all of `D(𝒪_X)`; "conservative on `D_qc(X)`" is stated without
   the (true, Stacks 08F4) fact that `Lf^*` lands in `D_qc(Y)`, which is not needed.
 * "Faithfully flat" is `IsFlatHom f ∧ IsSurjective B S hS f.hom`.
-* **Weaker hypotheses than GL26** (so the statements are stronger): Lemma 2.15 does not need
-  `X` quasi-compact and quasi-separated, and its last clause only needs `Hʲ(E)` quasi-coherent.
-  The paper's form, with the hypothesis, is the special case.
 * `lemma_2_14_isIso` takes `D_qc(X)` triangulated (`Spaces.Tag06UQInput`) to put the cone of a
   morphism of `D_qc(X)` in `D_qc(X)`.
 
@@ -203,8 +200,14 @@ equivalent:
 3. `Lf^*E ≅ 0` for some smooth surjective morphism `f : Y ⟶ X`;
 4. `Lf^*E ≅ 0` for some flat surjective morphism `f : Y ⟶ X`.
 
-GL26 assumes `X` quasi-compact and quasi-separated; the equivalence holds without it.  The last
-clause of the lemma is `lemma_2_15_homology`. -/
+The last clause of the lemma is `lemma_2_15_homology`.
+
+Deviation (stronger): `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it), and
+the last clause needs only `Hʲ(E)` quasi-coherent.
+
+Deviation (proof): "Faithfully flat" being "flat and surjective", (4) ⇒ (1) is Lemma 2.14
+(`lem:faithfully_flat_is_conservative`) itself; GL26 deduces it by composing with an étale
+presentation. -/
 theorem lemma_2_15 {X : AlgebraicSpaces B S hS} (E : D B S hS X) (hE : Dqc X E) :
     List.TFAE
       [IsZero E,
