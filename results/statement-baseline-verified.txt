@@ -5364,6 +5364,12 @@ RelativeFM.SpacesVerified.structureEndPullback : ∀ (B : AlgebraicGeometry.BigF
                                   (RelativeFM.Spaces.Kernels.structureObj (AlgebraicGeometry.schemeSpace W))
 @RelativeFM.SpacesVerified.serreVanishing : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
   {hS : B.Contains S}, RelativeFM.Spaces.Elliptic.SerreVanishingStatement B S hS
+@RelativeFM.SpacesVerified.structureExtOne : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S}, RelativeFM.Spaces.Elliptic.StructureExtOneStatement B S hS
+RelativeFM.SpacesVerified.ellipticFibreStatement : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Elliptic.EllipticFibreStatement B S hS
+RelativeFM.SpacesVerified.theorem_1_7_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement B S hS
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6441,3 +6447,6 @@ RelativeFM.SpacesVerified.structureEndPullback : ∀ (B : AlgebraicGeometry.BigF
 'RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.rightAdjointStructureSheafIso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.serreVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.structureExtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.ellipticFibreStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.theorem_1_7_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

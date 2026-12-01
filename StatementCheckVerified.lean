@@ -605,6 +605,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero
 #check @RelativeFM.SpacesVerified.rightAdjointStructureSheafIso
 #check @RelativeFM.SpacesVerified.serreVanishing
+#check @RelativeFM.SpacesVerified.structureExtOne
+#check @RelativeFM.SpacesVerified.ellipticFibreStatement
+#check @RelativeFM.SpacesVerified.theorem_1_7_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1196,3 +1199,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero
 #print axioms RelativeFM.SpacesVerified.rightAdjointStructureSheafIso
 #print axioms RelativeFM.SpacesVerified.serreVanishing
+#print axioms RelativeFM.SpacesVerified.structureExtOne
+#print axioms RelativeFM.SpacesVerified.ellipticFibreStatement
+#print axioms RelativeFM.SpacesVerified.theorem_1_7_unconditional
