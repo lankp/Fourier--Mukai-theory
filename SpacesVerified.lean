@@ -50,6 +50,7 @@ import SpacesVerified.EllipticFibre
 import SpacesVerified.EllipticFibreCohomology
 import SpacesVerified.EllipticFibreStatements
 import SpacesVerified.EllipticFieldPoint
+import SpacesVerified.EllipticFibreEnd
 import SpacesVerified.Equivalences.FieldDual
 import SpacesVerified.Equivalences.Remark26
 import SpacesVerified.Duality.UnboundedRestriction
@@ -110,7 +111,7 @@ theorem it names (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.le
 `Lemma720Charts.lean`, `Lemma65.lean`, `Lemma67.lean`, `Dualizable.lean`, `CoherenceEtaleLocal.lean`, `Section6.lean`, `Theorem13.lean`,
 `Section6Rest.lean`, `ReflexiveLocus.lean`, `Theorem518.lean`, `Openness.lean`,
 `FromLemma92.lean`, `Elliptic.lean`, `EllipticNonVacuity.lean`, `EllipticFibre.lean`, `EllipticFibreCohomology.lean`,
-`EllipticFibreStatements.lean`, `EllipticFieldPoint.lean`; GL26 Remarks 2.6 and 2.7 and duality over a field in `Equivalences/`;
+`EllipticFibreStatements.lean`, `EllipticFieldPoint.lean`, `EllipticFibreEnd.lean`; GL26 Remarks 2.6 and 2.7 and duality over a field in `Equivalences/`;
 GL26 Lemmas
 2.21, 2.23, 2.24 and 5.15 in `Duality/`, which imports the AxiomMath duality modules directly;
 GL26 Lemma 8.5 in `Reflexive/Involution.lean`; GL26 Lemma 8.3 in `Reflexive/Lemma83.lean`; GL26 Proposition 9.3 ("in particular") and

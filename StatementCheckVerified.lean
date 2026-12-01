@@ -588,6 +588,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
+#check @RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
+#check @RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
+#check @RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
+#check @RelativeFM.SpacesVerified.surjective_fSharp_app
+#check @RelativeFM.SpacesVerified.structureMapGenerates
+#check @RelativeFM.SpacesVerified.structureEndPullback
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1162,3 +1168,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional
+#print axioms RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
+#print axioms RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
+#print axioms RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
+#print axioms RelativeFM.SpacesVerified.surjective_fSharp_app
+#print axioms RelativeFM.SpacesVerified.structureMapGenerates
+#print axioms RelativeFM.SpacesVerified.structureEndPullback
