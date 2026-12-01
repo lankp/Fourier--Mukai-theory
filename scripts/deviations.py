@@ -72,6 +72,22 @@ def collect():
     return found, sorted(set(orphans))
 
 
+OLD = re.compile(r'^##+ *(?:Deviation|Difference)|\b(?:Deviations?|Differences?)(?: from [^:\n]*)?:', re.M)
+
+
+def unconverted():
+    """Files whose docstrings still record differences outside the convention."""
+    out = []
+    for d in DIRS:
+        for base, _, files in os.walk(os.path.join(ROOT, d)):
+            for f in sorted(files):
+                if f.endswith('.lean'):
+                    path = os.path.join(base, f)
+                    if any(OLD.search(doc) for doc in DOC.findall(open(path, encoding='utf8').read())):
+                        out.append(os.path.relpath(path, ROOT))
+    return sorted(out)
+
+
 def latex(label):
     """The replacement LaTeX offered for a label: [(part, text)]."""
     out = []
@@ -91,6 +107,10 @@ def render():
            'into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof** (the',
            'argument differs), **stronger** (the Lean statement is more general).  A result that',
            'is not listed is formalized as stated, by the argument of the paper.', '']
+    todo = unconverted()
+    if todo:
+        out += [f'**Being completed**: {len(todo)} files still record differences in free-form',
+                'docstring sections that are not yet entries here.', '']
     for paper in ('GL26', 'LP26'):
         labels = sorted({l for l, _, _, _ in found if l in cov and cov[l][0] == paper},
                         key=lambda l: cov[l][2])
