@@ -114,7 +114,7 @@ theorem theorem_12_9_unconditional :
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (h312c := Section6.proposition312SomeClosed B S hS) (h67 := Section6.lemma67Statement B S hS)
-    (hcomp := fun _ => Spaces.Conservative.quasiAffineComp) (h0GFD := tag0GFD B S hS)
+    (h0GFD := tag0GFD B S hS)
     (h14 := Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
     (h61 := lemma61Statement B S hS) (hpush := properPushforwardMinusCoh B S hS)
 
@@ -149,7 +149,7 @@ theorem theorem_1_2_unconditional :
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (h312c := Section6.proposition312SomeClosed B S hS) (h67 := Section6.lemma67Statement B S hS)
-    (hcomp := fun _ => Spaces.Conservative.quasiAffineComp) (h0GFD := tag0GFD B S hS)
+    (h0GFD := tag0GFD B S hS)
     (h14 := Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
     (h61 := lemma61Statement B S hS) (hpush := properPushforwardMinusCoh B S hS)
 
@@ -328,7 +328,7 @@ theorem corollary_12_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
     (h44 := fun hZ => lemma_4_4_unconditional hZ) (hqs := affineQuasiSeparatedYoneda B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
-    (hempty := supportEmpty B S hS) (hZ := hZ) (hcomp := Spaces.Conservative.quasiAffineComp)
+    (hempty := supportEmpty B S hS) (hZ := hZ)
     f₁ f₂ t (DescentAscent.proposition_10_12_unconditional B S hS)
     (theorem_10_13_unconditional B S hS) (corollary_12_4_unconditional B S hS) hS' hT hf₁ hfl₁
     hf₂ hfl₂ hKq hKpc h1 h2 equiv
@@ -363,7 +363,7 @@ theorem areFourierMukaiPartners_baseChange_unconditional (hZ : B.Contains (⊤_ 
     (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
     (h44 := fun hZ => lemma_4_4_unconditional hZ) (hqs := affineQuasiSeparatedYoneda B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
-    (hempty := supportEmpty B S hS) (hZ := hZ) (hcomp := Spaces.Conservative.quasiAffineComp)
+    (hempty := supportEmpty B S hS) (hZ := hZ)
     f₁ f₂ t (Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
     (lemma61Statement B S hS) (properPushforwardMinusCoh B S hS)
     (DescentAscent.proposition_10_12_unconditional B S hS) (theorem_10_13_unconditional B S hS)
