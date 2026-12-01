@@ -183,6 +183,7 @@ Replacement statement:
 ### Lem 2.13 (`lem:spacey_Lipman_Hashimoto`)
 
 * **statement** — GL26 asks for a closed `Δ`-category in Lipman's sense; here the compatibility of the constraints with the shifts is rendered one variable at a time (each constraint, read as a natural isomorphism in one variable, is a morphism of `Δ`-functors), not as a single coherence of trifunctors, which Mathlib does not define.  (`Spaces/Mates/DeltaMonoidal.lean`)
+* **statement** — of "an adjoint pair of monoidal `Δ`-pseudofunctors" with values the closed `Δ`-categories `D_qc(X)`, everything is proved (this theorem; `lemma_2_13`; `DeltaQc`; `monoidalClosedDqc`; `pullQcBraided`; `DeltaMonoidal`: `⊗` and `𝐑𝓗om` are `Δ`-functors in each variable and the tensor–Hom adjunction is compatible with the shifts) except that the associativity, unit and symmetry constraints of `D(𝒪_X)` commute with the shifts. That clause is stated, one variable at a time (`MonoidalShiftStatement`), checked at the level of total complexes (`Spaces/Mates/ComplexTensorShift.lean`), and not used elsewhere in GL26; it seems obtainable by the K-flat descent and the transfer through AxiomMath's `reseat` (docstring of `MonoidalShiftStatement`), but was not pursued.  (`Spaces/Mates/MonoidalPseudofunctor.lean`)
 
 ### Lem 2.15 (`lem:zero_object_via_covers`)
 

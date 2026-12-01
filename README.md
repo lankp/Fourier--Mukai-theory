@@ -23,13 +23,13 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-6 items are still to do, five results and the paper's open Question 1.1
+5 items are still to do, four results and the paper's open Question 1.1
 ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
 |---|---|
-| §2 Preliminaries | done, except: the finite Tor dimension clauses of Lemmas 2.21, 2.23, 2.24 (Lemma 2.23 is proved for the base change of `f^×`; the rest needs Neeman's localized flat base change, in progress) and, in Lemma 2.13, the compatibility of `⊗`, `R𝓗om` and the monoidal constraints with shifts (the pseudofunctors, the adjunction, the monoidal and closed structures are proved) |
+| §2 Preliminaries | done, except the finite Tor dimension clauses of Lemmas 2.21, 2.23, 2.24, formalized only as far as GL26 uses them (being recorded).  In Lemma 2.13 the compatibility of the monoidal constraints with shifts is stated and checked on complexes, not proved ([`results/DEVIATIONS.md`](results/DEVIATIONS.md)) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
