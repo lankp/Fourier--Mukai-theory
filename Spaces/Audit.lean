@@ -68,6 +68,7 @@ import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.KernelTriangle
 import Spaces.Elliptic.IdealSheaf
+import Spaces.Elliptic.FieldPoint
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -1544,6 +1545,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point
+#print axioms RelativeFM.Spaces.Elliptic.DerivedSplitting.isSumOfShifts_of_isGE_of_isLE
+#print axioms RelativeFM.Spaces.Elliptic.DerivedSplitting.exists_isColimit_cofan_shift
+#print axioms RelativeFM.Spaces.Elliptic.homStructureObj_shift_eq_zero
+#print axioms RelativeFM.Spaces.Elliptic.exists_isColimit_cofan_of_dbCoh
+#print axioms RelativeFM.Spaces.Elliptic.fieldPointCoherentFree_of_isZero
+#print axioms RelativeFM.Spaces.Elliptic.fieldPointExt_of
+#print axioms RelativeFM.Spaces.Elliptic.fieldPointSplit_of
 -- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
 #print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf

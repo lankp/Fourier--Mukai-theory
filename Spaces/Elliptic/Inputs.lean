@@ -1,6 +1,8 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.BaseChange.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackLocallyFree
+import StacksFrontier.AlgebraicGeometry.Spaces.ModuleHigherPushforwardEtaleBaseChange
+import StacksFrontier.AlgebraicGeometry.Spaces.SchemeAsSpace
 
 /-!
 # Tagged AxiomMath inputs of `Spaces/Elliptic/` (GL26 §11)
@@ -13,6 +15,9 @@ verbatim, discharged in `SpacesVerified` by the AxiomMath declaration named in i
 * `PullUnitCompInput` (Stacks 0D6D at `𝒪[0]`): AxiomMath's
   `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_unit_comp`, in
   `Spaces/SmallEtaleDerivedPullbackUnitComp.lean`.
+* `AffineEtaleVanishingInput` (Stacks 03DW, with 01XB): AxiomMath's
+  `AlgebraicGeometry.Space.isZero_rightDerived_globalSectionsFunctor_of_isAffine`, in
+  `Spaces/AffineMorphismCohomologyIso.lean`.
 
 (path relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
@@ -26,7 +31,10 @@ with `MilnorPatching.Relative`).  Its statement mentions only `smallEtaleDerived
 `smallEtaleDerivedModulePullbackUnitIso` (both in the closure; the second in
 `Spaces/SmallEtaleDerivedPullbackLocallyFree.lean`, imported here) and
 `smallEtaleDerivedModulePullbackCompIso`, written out by its body `BaseChange.moduleCompIso`
-(`Spaces/BaseChange/Inputs.lean`).
+(`Spaces/BaseChange/Inputs.lean`).  The module of `AffineEtaleVanishingInput` is outside the
+closure as well (340 modules more); its statement mentions only `schemeSpace`,
+`smallEtaleRingedSite`, `globalSectionsFunctor` and `hasInjectiveResolutions_modules`, all in the
+closure.
 
 **Spelling.**  As in `Spaces/BaseChange/Inputs.lean`: the statement is elaborated in the instance
 environment of `Spaces` (`SheafOfModules.instAbelian`), and `pull` stands for
@@ -65,5 +73,19 @@ def PullUnitCompInput : Prop :=
       (smallEtaleDerivedModulePullbackUnitIso (f ≫ g)).hom =
     (smallEtaleDerivedModulePullback B S hS f).map (smallEtaleDerivedModulePullbackUnitIso g).hom ≫
       (smallEtaleDerivedModulePullbackUnitIso f).hom
+
+attribute [local instance] hasInjectiveResolutions_modules in
+/-- **The higher étale cohomology of a quasi-coherent module on an affine scheme vanishes**
+(Stacks 03DW, with 01XB): for an affine scheme `T` of the site and a quasi-coherent module `M` on
+the small étale site of the algebraic space `T`, `Hⁿ(T, M) = 0` for `n > 0`.  AxiomMath:
+`AlgebraicGeometry.Space.isZero_rightDerived_globalSectionsFunctor_of_isAffine`
+(`Spaces/AffineMorphismCohomologyIso.lean`), verbatim. -/
+def AffineEtaleVanishingInput : Prop :=
+  ∀ (T : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (M : Modules.{u, u} B S hS (schemeSpace T).1 (schemeSpace T).2)
+    (_ : M.IsQuasicoherentOnSite) (n : ℕ) (_ : 0 < n),
+    IsZero (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (schemeSpace T).1
+        (schemeSpace T).2).O)).rightDerived n).obj M)
 
 end RelativeFM.Spaces.Elliptic
