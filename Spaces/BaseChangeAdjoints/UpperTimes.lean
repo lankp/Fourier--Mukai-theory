@@ -57,12 +57,13 @@ Stacks 0E5I for those base changes.  Neither is available in the import closure 
   `Spaces/DualityRightAdjointBaseChangeAffineIso.lean`), for its own base change map
   `quasicoherentDerivedRightAdjointBaseChangeMap`, in modules whose closure contains
   `MilnorPatching.Relative`;
-* Lemma 2.23 is proved in `SpacesVerified/Duality/` for that map, on `D^+_qc` and for étale
-  quasi-affine or open base change; case (1) (all of `D_qc`, `f` of finite Tor dimension) is
-  open.
+* Lemma 2.23, second part, case (1) is proved in `SpacesVerified/Duality/` for that map, for `f`
+  perfect and flat base change (`isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect`).
 
-To discharge the premises in `SpacesVerified` one needs these two results and the identification
-of `upperTimesBeta` with AxiomMath's map (both are mates of `θ⁻¹`).
+The premises are discharged in `SpacesVerified/BaseChangeAdjoints/BetaBaseChangeMap.lean`, for `f`
+proper, flat and of finite presentation, with the identification of `upperTimesBeta` with
+AxiomMath's map (both are mates of `θ⁻¹`); the result is
+`SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional`.
 
 ## Proof
 
