@@ -89,6 +89,9 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   field, the twist given with its triangles and a right adjoint, their condition (K4) replaced
   by its consequence `E^⊥ ⊆ ^⊥E`, and of (K2) only the part on `Hom^*(E, F)`; proved through the
   spanning class `{E[n]} ∪ E^⊥` (Bridgeland); their `k`-linear form is a corollary.
+* The splitting of a bounded complex over a semisimple heart: in `D(𝒜)`, a bounded object whose
+  cohomology objects are finite sums of `O` is a finite sum of shifts of `O` when
+  `Hom(O, O[k]) = 0` for `k ≥ 2` (`Spaces/Elliptic/DerivedSplitting.lean`, Mathlib only).
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.
