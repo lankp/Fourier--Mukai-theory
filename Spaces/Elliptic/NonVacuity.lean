@@ -19,14 +19,11 @@ CLAUDE.md, verification step 5: the hypotheses of Proposition 11.4, Lemma 11.1 a
   Gorenstein and fibre conditions hold vacuously; Noetherianity and properness are those of the
   identity above.  The example takes `S = Spec 0`.
 
-## What is not shown
+## Nonempty base
 
-An elliptic fibration with *nonempty* base, i.e. that `FibreIsScheme IsGenusOneCurve f x` is
-satisfiable.  It needs a genus-one curve over a field as an algebraic space, proper and Gorenstein
-over `Spec k`: AxiomMath's `AlgebraicGeometry.GenusOne.exists_smooth_projective_curve_genus_one`
-(`Curves/GenusOne/WeierstrassCurveExists.lean`, 1 639 modules beyond the `Spaces` closure, free of
-`MilnorPatching.Relative`), together with smooth ⟹ Gorenstein and the comparison of scheme and
-space properness.  Open point.
+An elliptic fibration with *nonempty* base is in
+`SpacesVerified/EllipticFibrationNonVacuity.lean`: `y² = x³ − x` over `Spec ℚ`
+(`isEllipticFibration_nonVacuity`; it needs AxiomMath modules outside the `Spaces` closure).
 
 ## Inputs
 
