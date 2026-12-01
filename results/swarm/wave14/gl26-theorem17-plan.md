@@ -67,7 +67,7 @@ A1, and from E at the fibres of A. About 200 lines.
 
 | block | estimate |
 |---|---|
-| A6 | ~400–600 |
+| A6 | ~100 (scheme level, from 0B40 (4) and the duality inputs) + the `π^×` comparison |
 | B1' | 800–1 200 |
 | D2, assembly | ~250 |
 | E1–E3 | ~1 000–1 200 |
@@ -223,7 +223,13 @@ For `C` a proper Gorenstein integral curve over `K` with `H⁰(C, 𝒪_C) = K` a
 - `DualizingDegree` has `MilnorPatching.Relative` in its closure (+4 390), so these enter as tagged inputs.
 - In the closure: `Stacks.Duality.isIso_of_epi_structureModule_to_dualizingModule` (`Duality/DualizingModuleEpiFromUnit`, +74): on an integral locally Noetherian scheme, an epimorphism `𝒪 ⟶ ω` onto a dualizing module is an isomorphism.
 
-Still to prove (not found in AxiomMath): a nonzero section of an invertible module of degree 0 on an integral proper curve has no zero, so `𝒪 ⟶ ω_C` is an epimorphism. The route is the degree of the zero scheme of the section, which equals the degree of the module. `Curves/GenusZeroPositiveDegree/BasePointFree` has the zero-scheme machinery (`surjective_unit_app_top_zeroScheme`, +977, in the closure). Estimate 200–400 lines; the duality inputs are fixed by the E4 interface (Serre duality is used there too).
+The last step is in AxiomMath, in the `Spaces` closure: Stacks 0B40 (4), `isTrivial_of_invertibleCurveDegree_nonpos` (`Variety/Curve/SectionDegree`, +967 modules). On an integral proper curve, an invertible module of degree `≤ 0` with a nonzero global section is trivial, and `isIso_unitHomEquiv_symm_of_invertibleCurveDegree_nonpos` says the section itself trivializes it.
+
+So A6 at scheme level is assembled from three pieces, ~100 lines once the inputs are fixed:
+- `ω_W` invertible and `deg ω_W = 0`: `DualizingDegree`, MILNOR, tagged inputs.
+- a nonzero section of `ω_W`: `h⁰(ω_W) = h¹(𝒪_W) = 1`, duality 0BS2 (5), MILNOR, tagged input.
+- 0B40 (4).
+A6 on the space side (`π^×𝒪_{Spec K} ≅ 𝒪_C[1]`) additionally needs the one comparison of `π^×` with the scheme's dualizing complex (see "The fibre: space or scheme").
 
 ## The fibre: space or scheme (decision for E1/E2, after the E4 statement)
 
