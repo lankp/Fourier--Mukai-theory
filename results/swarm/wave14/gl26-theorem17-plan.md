@@ -216,3 +216,13 @@ stated in that linear structure, not only as finrank statements.  Only the dimen
 - Derived pullback along any morphism of ringed topoi commutes with the derived tensor product. This is AxiomMath's `derivedPullbackTensorIso` (`CategoryTheory/Sites/Cohomology/DerivedPullback/DerivedPullbackTensorOfToposHom`, natural in both variables, in the `Spaces` closure, 0 new modules).
 - So the tensor square for 071Q is that isomorphism at `f = ε`, transported across the model comparison `StacksDraft.DerivedModel.schemeModulesComparison`. The transport is the step to check: the model comparison must be compatible with the two derived tensor products. The 08GH squares (`representedDerivedPullbackSquareIso` and its pushforward companion) are stated with the same model comparison, so the tensor square would be stated the same way.
 - Everything in `Spaces/RepresentedQuasicoherentDerivedSquare` has `MilnorPatching.Relative` in its closure (+3 345 modules), so the 071Q package would enter as tagged inputs.
+
+## A6 on the scheme route: what AxiomMath has
+
+For `C` a proper Gorenstein integral curve over `K` with `H⁰(C, 𝒪_C) = K` and `g = 1`:
+- `ω_C` is invertible: `isInvertible_homology_neg_one_of_isGorenstein_of_connectedSpace` (`Curves/GenusCurve/DualizingDegree`).
+- `deg ω_C = 2g − 2 = 0`: `invertibleCurveDegree_eq_two_mul_genus_sub_two`, same file, given `h⁰(ω) = g` and `h¹(ω) = 1`, which is duality 0BS2 (5).
+- `DualizingDegree` has `MilnorPatching.Relative` in its closure (+4 390), so these enter as tagged inputs.
+- In the closure: `Stacks.Duality.isIso_of_epi_structureModule_to_dualizingModule` (`Duality/DualizingModuleEpiFromUnit`, +74): on an integral locally Noetherian scheme, an epimorphism `𝒪 ⟶ ω` onto a dualizing module is an isomorphism.
+
+Still to prove (not found in AxiomMath): a nonzero section of an invertible module of degree 0 on an integral proper curve has no zero, so `𝒪 ⟶ ω_C` is an epimorphism. The route is the degree of the zero scheme of the section, which equals the degree of the module. `Curves/GenusZeroPositiveDegree/BasePointFree` has the zero-scheme machinery (`surjective_unit_app_top_zeroScheme`, +977, in the closure). Estimate 200–400 lines; the duality inputs are fixed by the E4 interface (Serre duality is used there too).
