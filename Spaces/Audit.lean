@@ -31,6 +31,7 @@ import Spaces.Properness.Theorem13
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.EssentiallyDense
+import Spaces.Mates.DeltaMonoidal
 import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPseudofunctor
 import Spaces.Mates.MonoidalPull
@@ -1173,6 +1174,20 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.isMonoidal_pushId_qc
 #print axioms RelativeFM.Spaces.Mates.isMonoidal_pushComp_qc
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_monoidal
+#print axioms RelativeFM.Spaces.Mates.tensorCommShift₂
+#print axioms RelativeFM.Spaces.Mates.tensorCommShift₂_commShiftObj
+#print axioms RelativeFM.Spaces.Mates.tensorCommShift₂_commShiftFlipObj
+#print axioms RelativeFM.Spaces.Mates.sheafHomCommShift
+#print axioms RelativeFM.Spaces.Mates.tensorSheafHomAdj_commShift
+#print axioms RelativeFM.Spaces.Mates.sheafHom_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.sheafHom_flip_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.qcHomCommShift
+#print axioms RelativeFM.Spaces.Mates.tensorQcRightQcHomAdj_commShift
+#print axioms RelativeFM.Spaces.Mates.qcHomFlip
+#print axioms RelativeFM.Spaces.Mates.qcHomFlip_obj
+#print axioms RelativeFM.Spaces.Mates.qcHomFlipCommShift
+#print axioms RelativeFM.Spaces.Mates.qcHomFlip_isTriangulated
+#print axioms RelativeFM.Spaces.Mates.MonoidalShiftStatement
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom

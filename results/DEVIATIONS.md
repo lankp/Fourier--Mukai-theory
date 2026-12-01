@@ -180,6 +180,10 @@ Replacement statement:
 \end{lemma}
 ```
 
+### Lem 2.13 (`lem:spacey_Lipman_Hashimoto`)
+
+* **statement** — GL26 asks for a closed `Δ`-category in Lipman's sense; here the compatibility of the constraints with the shifts is rendered one variable at a time (each constraint, read as a natural isomorphism in one variable, is a morphism of `Δ`-functors), not as a single coherence of trifunctors, which Mathlib does not define.  (`Spaces/Mates/DeltaMonoidal.lean`)
+
 ### Lem 2.15 (`lem:zero_object_via_covers`)
 
 * **stronger** — `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it), and the last clause needs only `Hʲ(E)` quasi-coherent.  (`Spaces/Conservative/Flat.lean`)
@@ -2129,23 +2133,6 @@ Replacement statement:
 ```
 
 ## LP26
-
-### Cor 1.2 (`cor:weak_approx_spaces`)
-
-* **stronger** — `X` is not assumed to have quasi-finite separated diagonal (LP26 assumes it): the induction starts at the empty open subspace rather than at the schematic locus, so only affine spaces enter and no hypothesis on the diagonal is used.  (`Spaces/LP26/Corollary12.lean`)
-
-Replacement statement:
-
-```latex
-\begin{corollary}
-    \label{cor:weak_approx_spaces}
-    Let $X$ be a quasi-compact quasi-separated algebraic space.
-    Suppose $S\subseteq |X|$ is a closed subset with quasi-compact complement.
-    Then $D_{\operatorname{qc},S}(X)$ is weakly approximable. 
-    In particular, $D_{\operatorname{qc}}(X)$ is weakly approximable.
-    If $X$ is Noetherian, then $D_{\operatorname{qc},S}(X)$ is coherent.
-\end{corollary}
-```
 
 ### Lem 5.6 (`lem:perf_vanishing`)
 
