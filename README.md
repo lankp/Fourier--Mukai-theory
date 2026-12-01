@@ -37,7 +37,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
 | §9 Base change for adjoints | done: Lemma 9.5, Corollary 9.4 (unconditional); Lemma 9.2 (as stated, from Lemmas A.7 and 5.7); Propositions 9.3, 9.6 from Lemma 9.2.  Open: Lemma 9.1 |
 | §10 Full faithfulness and equivalences | done (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.12; Proposition 10.11, Theorem 10.13 and Theorem 1.6 are proved from Lemma 9.2 and a few facts on closed points being discharged |
-| §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (unconditional); Theorem 1.7 is stated.  Open: Theorem 1.7 |
+| §11 Elliptic fibrations | done: Lemma 11.1, Proposition 11.4 (unconditional); the spherical-twist theorem used by Theorem 1.7; Theorem 1.7 is stated.  Open: Theorem 1.7 (the fibre computations) |
 | §12 Openness of loci | done: Proposition 12.8 (unconditional); Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Theorem 12.9 and Theorem 1.2 are proved from Lemma 9.2 |
 | Appendix A | **done** |
 | Appendices B, C | proved in categorical form |
@@ -81,6 +81,12 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   in the form GL26 Lemma 8.3 uses it, on a Noetherian algebraic space: an isomorphism
   `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive
   (`SpacesVerified/Reflexive/Lemma83.lean`).
+* **Seidel–Thomas**, *Braid group actions on derived categories of coherent sheaves*,
+  Definition 2.9 and Proposition 2.10: the twist along a spherical object is an equivalence
+  (`FourierMukai/SphericalTwist/`, Mathlib only), for a pretriangulated category without a ground
+  field, the twist given with its triangles and a right adjoint, their condition (K4) replaced
+  by its consequence `E^⊥ ⊆ ^⊥E`, and of (K2) only the part on `Hom^*(E, F)`; proved through the
+  spanning class `{E[n]} ∪ E^⊥` (Bridgeland); their `k`-linear form is a corollary.
 * A derived Nakayama lemma for complexes with finitely generated, possibly unbounded
   cohomology (the lemma GL26 cites from Iyengar–Lipman–Neeman).
 * Kelly–Street: the double categories of adjunctions and their isomorphism by mates.

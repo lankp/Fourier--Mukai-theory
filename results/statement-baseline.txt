@@ -160,6 +160,66 @@ RelativeFM.AffineSupportedSchemeBaseM1.neemanSupportedWeakApproximability_of_isA
         RelativeFM.SchemeWeakApproxStatementM1.NeemanSupportedWeakApproximability X Z
 RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg : ∀ (A : Type u_1) [inst : CommRing A] (I : Ideal A),
   I.FG → RelativeWeakApprox.PaperM2.SatisfiesPaperWA (RelativeFM.NeemanFiniteSupportM4.AffineDZIdeal A I)
+@RelativeFM.SphericalTwist.isEquivalence_twist : ∀ {C : Type u_1} [inst : CategoryTheory.Category.{u_2, u_1} C]
+  [inst_1 : CategoryTheory.Preadditive C] [inst_2 : CategoryTheory.Limits.HasZeroObject C]
+  [inst_3 : CategoryTheory.HasShift C ℤ] [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [inst_5 : CategoryTheory.Pretriangulated C] (E : C) (d : ℤ),
+  d ≠ 0 →
+    (∀ (t : E ⟶ E), t ≠ 0 → CategoryTheory.IsIso t) →
+      ∀ (θ : E ⟶ (CategoryTheory.shiftFunctor C d).obj E),
+        θ ≠ 0 →
+          (∀ (g : E ⟶ (CategoryTheory.shiftFunctor C d).obj E), ∃ t, g = CategoryTheory.CategoryStruct.comp t θ) →
+            (∀ (g : E ⟶ (CategoryTheory.shiftFunctor C d).obj E),
+                ∃ t, g = CategoryTheory.CategoryStruct.comp θ ((CategoryTheory.shiftFunctor C d).map t)) →
+              (∀ (n : ℤ), n ≠ 0 → n ≠ d → ∀ (g : E ⟶ (CategoryTheory.shiftFunctor C n).obj E), g = 0) →
+                (∀ (F : C) (n : ℤ),
+                    ∃ s,
+                      ∀ (b : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                        ∃ c,
+                          b =
+                            ∑ a ∈ s,
+                              CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map (c a)) a) →
+                  (∀ (F : C), {n | ∃ b, b ≠ 0}.Finite) →
+                    (∀ (F : C),
+                        (∀ (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F), a = 0) →
+                          ∀ (n : ℤ) (b : F ⟶ (CategoryTheory.shiftFunctor C n).obj E), b = 0) →
+                      ∀ (G : CategoryTheory.Functor C C) (ev : G ⟶ CategoryTheory.Functor.id C)
+                        (coev :
+                          (F : C) →
+                            (n : ℤ) →
+                              ((CategoryTheory.shiftFunctor C n).obj E ⟶ F) →+
+                                ((CategoryTheory.shiftFunctor C n).obj E ⟶ G.obj F)),
+                        (∀ (F : C) (n : ℤ) (t : E ⟶ E) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                            (coev F n)
+                                (CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t) a) =
+                              CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t)
+                                ((coev F n) a)) →
+                          (∀ (F : C) (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                              CategoryTheory.CategoryStruct.comp ((coev F n) a) (ev.app F) = a) →
+                            (∀ {F F' : C} (φ : F ⟶ F') (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                                CategoryTheory.CategoryStruct.comp ((coev F n) a) (G.map φ) =
+                                  (coev F' n) (CategoryTheory.CategoryStruct.comp a φ)) →
+                              (∀ (F X : C)
+                                  (f :
+                                    (n : ℤ) →
+                                      ((CategoryTheory.shiftFunctor C n).obj E ⟶ F) →+
+                                        ((CategoryTheory.shiftFunctor C n).obj E ⟶ X)),
+                                  (∀ (n : ℤ) (t : E ⟶ E) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                                      (f n)
+                                          (CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t)
+                                            a) =
+                                        CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C n).map t)
+                                          ((f n) a)) →
+                                    ∃! ψ,
+                                      ∀ (n : ℤ) (a : (CategoryTheory.shiftFunctor C n).obj E ⟶ F),
+                                        CategoryTheory.CategoryStruct.comp ((coev F n) a) ψ = (f n) a) →
+                                ∀ (T : CategoryTheory.Functor C C) [T.IsLeftAdjoint]
+                                  (ι : CategoryTheory.Functor.id C ⟶ T)
+                                  (δ : T ⟶ G.comp (CategoryTheory.shiftFunctor C 1)),
+                                  (∀ (F : C),
+                                      CategoryTheory.Pretriangulated.Triangle.mk (ev.app F) (ι.app F) (δ.app F) ∈
+                                        CategoryTheory.Pretriangulated.distinguishedTriangles) →
+                                    T.IsEquivalence
 'RelativeFM.PrincipalNeemanM1.satisfiesPaperWA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.AffineSupportedSchemeBaseM1.neemanSupported_of_qc_closedComplement' depends on axioms: [propext,
@@ -169,3 +229,4 @@ RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg : ∀ (A : Type u_1) [inst
  Classical.choice,
  Quot.sound]
 'RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SphericalTwist.isEquivalence_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
