@@ -25,9 +25,7 @@ Gorenstein curve with `H⁰(𝒪_C) = k̄`, of genus one, with `ω_C ≅ 𝒪_C`
 | A5 | `C` projective (Stacks 0A26; AxiomMath, closure +1 208). Not needed on the twist route | — | — |
 | A6 | `ω_C ≅ 𝒪_C` (Stacks 0FW1; not in AxiomMath; AxiomMath's 0E3K, `Quot/C1764Prereq/GenusOneFibreTrivial.lean`, is for genus-one fibres of prestable, i.e. at-worst-nodal, families and is a private lemma; it does not cover the cuspidal fibres that Reminder 11.2 allows, so it is not used): `ω_C` invertible of degree 0 with `h⁰(ω_C) = h¹(𝒪_C) = 1`, and a nonzero section of a degree-0 invertible sheaf on an integral proper curve has no zero | open (literature) | ~400–600 |
 
-Non-vacuity of `IsGenusOneCurve`: AxiomMath gives `genus = 1` and `H⁰ = k` for a Weierstrass cubic
-(`Stacks/WeierstrassFamilyFibres`, +387 modules); geometric integrality and dimension one of a
-smooth Weierstrass cubic are not in AxiomMath (~300 lines).
+Non-vacuity of `IsGenusOneCurve`: in `SpacesVerified`, not in `Spaces` (orchestrator, 1 December 2026); brief in the section "Brief: non-vacuity of `IsGenusOneCurve`" below.
 
 ## B. The kernel
 
@@ -256,3 +254,31 @@ So the `K`-linear structure is not needed.
   - tagged inputs for the étale/Zariski statements in 2 and for the comparison in 4;
   - no transport of functors;
   - E1 stays on the space side: the triangle of kernels and `Φ_{Δ_*𝒪} = id` (Lemma 2.25, done).
+
+## Brief: non-vacuity of `IsGenusOneCurve` (for `SpacesVerified`)
+
+Target, in `SpacesVerified` (the full AxiomMath build has the files below):
+
+```lean
+theorem isGenusOneCurve_nonVacuity :
+    ∃ (k : Type) (_ : Field k) (Z : Scheme.{0}) (π : Z ⟶ Spec (.of k)),
+      IsProper π ∧ RelativeFM.Spaces.Elliptic.IsGenusOneCurve π
+```
+
+Witness: the Weierstrass curve `C : WeierstrassCurve ℚ` with `a₁ = a₂ = a₃ = a₆ = 0`, `a₄ = -1` (`y² = x³ - x`,
+`Δ = 64`), `π := ModuliEllipticCurves.Weierstrass.projectionOf C`. Steps (AxiomMath, `StacksFrontier/AlgebraicGeometry/`):
+1. `IsUnit C.Δ`: compute `Δ = 64` (`norm_num [WeierstrassCurve.Δ, WeierstrassCurve.b₂, b₄, b₆, b₈]`).
+2. Proper: `Weierstrass.isProper_projectionOf` (`Stacks/WeierstrassFamilyProper`).
+3. Smooth of relative dimension 1: `Weierstrass.smoothOfRelativeDimension_projectionOf hΔ` (`Stacks/WeierstrassFamilySmooth`).
+4. `genus π = 1`: `Weierstrass.genus_projectionOf`; `finrank ℚ (structureSheafCohomology π 0) = 1`:
+   `Weierstrass.finrank_structureSheafCohomology_projectionOf_zero` (`Stacks/WeierstrassFamilyFibres`).
+5. `H⁰ = k`: `isIso_globalSections_of_finrank_eq_one` (`Curves/GenusZeroPositiveDegree/ProjectiveLineCharacterization`)
+   from `finrank ℚ Γ(Z, ⊤) = 1`. The small step: relate `structureSheafCohomology π 0` to `Γ(Z, ⊤)` as `ℚ`-modules
+   (`structureSheafCohomologyIsoCohomologyOverField`, `Curves/GenusCurve/CohomologyComparison`, and the degree-zero
+   identification of `cohomologyOverField … 0` with global sections, `Variety/EulerChar/Cohomology`).
+6. Geometrically normal: `isGeometricallyNormal_of_smooth` (`Variety/Smooth/GeometricallyRegularNormal`).
+7. Geometrically integral: Stacks 0FD3, `isIso_globalSections_tfae_geometricallyConnected_irreducible_integral`
+   (`Variety/Geometrically/ProperGlobalSections`), item 1 ⇒ item 4, from 2, 5, 6.
+8. `topologicalKrullDim Z = 1`: `topologicalKrullDim_eq_of_smoothOfRelativeDimension π 1`
+   (`Variety/Curve/SmoothRelativeDimension`), `IrreducibleSpace Z` from 7 (`GeometricallyIntegral.isIntegral_of_subsingleton`).
+Estimate ~150 lines.
