@@ -270,3 +270,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionStructureSharpInverseImag
 StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionModulePushforwardRightExact
 StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposPullbackUnitValue
 StacksFrontier.Algebra.Homology.DerivedCategory.RightDerivedOfExactFunctor
+# AxiomMath's base change map of Stacks 07A7 (`smallEtaleDerivedModuleBaseChangeMap`,
+# `smallEtaleDerivedBaseChangeSquare`), for Spaces/BaseChange/ThetaSquare.lean.  Already in the
+# closure (1 880 modules on its own); adds no module to it.
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModuleAdjunction

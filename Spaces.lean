@@ -8,6 +8,7 @@ import Spaces.Audit
 import Spaces.AxiomMathInputs
 import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
+import Spaces.BaseChange.ThetaSquare
 import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.BaseChangeAdjoints.BetaIso
 import Spaces.BaseChangeAdjoints.Corollary94
@@ -152,6 +153,8 @@ import Spaces.Mates.MonoidalRestrict
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.Qcqs
 import Spaces.Mates.Restrict
+import Spaces.Mates.RestrictTheta
+import Spaces.Mates.ThetaBaseChange
 import Spaces.Mates.ThetaPasting
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ShiftLemmas

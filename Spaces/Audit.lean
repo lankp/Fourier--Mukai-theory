@@ -8,6 +8,7 @@ import Spaces.Supported.CompactGeneration
 import Spaces.Supported.Preferred
 import Spaces.BaseChange.Cube
 import Spaces.BaseChange.Lemma102
+import Spaces.BaseChange.ThetaSquare
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Conservative.NonVacuity
 import Spaces.Dbcoh.Converse
@@ -41,6 +42,8 @@ import Spaces.Mates.NonVacuity
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ThetaPasting
 import Spaces.Mates.TorConverse
+import Spaces.Mates.RestrictTheta
+import Spaces.Mates.ThetaBaseChange
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
@@ -1642,3 +1645,21 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
 #print axioms RelativeFM.Spaces.Elliptic.isSphericalFibre_schemeSpaceMap
 #print axioms RelativeFM.Spaces.Elliptic.ellipticFibreStatement_of
+
+-- GL26 Lemma-Definition 7.13: θ_□ is AxiomMath's base change map (Stacks 07A7), on D(𝒪) and on D_qc
+#print axioms RelativeFM.Spaces.BaseChange.twoSquare_eq_smallEtaleDerivedBaseChangeSquare
+#print axioms RelativeFM.Spaces.BaseChange.baseChangeMap_eq_smallEtaleDerivedModuleBaseChangeMap
+#print axioms RelativeFM.Spaces.BaseChange.theta_eq_twoSquare
+#print axioms RelativeFM.Spaces.BaseChange.theta_eq_smallEtaleDerivedBaseChangeSquare
+#print axioms RelativeFM.Spaces.BaseChange.theta_app_eq_smallEtaleDerivedModuleBaseChangeMap
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.thetaLift
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.thetaLift_app_hom
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_eq_thetaLift
+#print axioms RelativeFM.Spaces.BaseChange.PullPseudofunctor.Restriction.theta_eq_of_app
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_thetaLift
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_app_hom
+#print axioms RelativeFM.Spaces.Mates.dqcBaseChange
+#print axioms RelativeFM.Spaces.Mates.dqcBaseChange_app_hom
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_dqcBaseChange
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_dqcBaseChange_of_isPullback
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_app_hom_eq_baseChangeMap
