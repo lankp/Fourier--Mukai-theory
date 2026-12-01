@@ -560,6 +560,13 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
 #check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
 #check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve
+#check @RelativeFM.SpacesVerified.representedBaseRingHom
+#check @RelativeFM.SpacesVerified.representedCohomologyIsoCohomologyOverField
+#check @RelativeFM.SpacesVerified.finrank_representedCohomology_eq
+#check @RelativeFM.SpacesVerified.finrank_representedCohomology_one_unit_eq_genus
+#check @RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le
+#check @RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg
+#check @RelativeFM.SpacesVerified.structureExtVanishing
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
@@ -1109,6 +1116,13 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
 #print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
 #print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve
+#print axioms RelativeFM.SpacesVerified.representedBaseRingHom
+#print axioms RelativeFM.SpacesVerified.representedCohomologyIsoCohomologyOverField
+#print axioms RelativeFM.SpacesVerified.finrank_representedCohomology_eq
+#print axioms RelativeFM.SpacesVerified.finrank_representedCohomology_one_unit_eq_genus
+#print axioms RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le
+#print axioms RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg
+#print axioms RelativeFM.SpacesVerified.structureExtVanishing
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional

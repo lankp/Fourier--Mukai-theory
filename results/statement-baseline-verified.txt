@@ -4968,6 +4968,93 @@ RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity : ∃ k x Z π,
   [AlgebraicGeometry.IsProper π],
   RelativeFM.Spaces.Elliptic.IsGenusOneCurve π →
     RelativeFM.Spaces.Elliptic.GlobalFunctionsIsField { obj := CategoryTheory.yoneda.obj U, property := ⋯ }
+@RelativeFM.SpacesVerified.representedBaseRingHom : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      (U : AlgebraicGeometry.BigFppfOver B S hS) →
+        {k : Type u_1} →
+          [inst : Field k] →
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec ↧k) →
+              k →+*
+                ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
+                    (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U))
+@RelativeFM.SpacesVerified.representedCohomologyIsoCohomologyOverField : {B : AlgebraicGeometry.BigFppfSite} →
+  {S : AlgebraicGeometry.Scheme} →
+    {hS : B.Contains S} →
+      (U : AlgebraicGeometry.BigFppfOver B S hS) →
+        {k : Type u_1} →
+          [inst : Field k] →
+            (π : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec ↧k) →
+              (F : SheafOfModules ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf) →
+                F.IsQuasicoherent →
+                  (n : ℕ) →
+                    (ModuleCat.restrictScalars (RelativeFM.SpacesVerified.representedBaseRingHom U π)).obj
+                        (((Stacks.Cohomology.SiteModules.globalSectionsFunctor
+                                  (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)).rightDerived
+                              n).obj
+                          ((AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).functor.obj
+                            ((AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf
+                                  (AlgebraicGeometry.associatedBigEtaleSite B)
+                                  ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) ⋯).obj
+                              F))) ≅
+                      (ModuleCat.uliftFunctor.{u_1 + 1, u_1, u_1} k).obj (AlgebraicGeometry.cohomologyOverField k π F n)
+@RelativeFM.SpacesVerified.finrank_representedCohomology_eq : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (U : AlgebraicGeometry.BigFppfOver B S hS) {k : Type u_1}
+  [inst : Field k] (π : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec ↧k)
+  (F : SheafOfModules ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf),
+  F.IsQuasicoherent →
+    ∀ (n : ℕ),
+      Module.finrank k
+          ↑((ModuleCat.restrictScalars (RelativeFM.SpacesVerified.representedBaseRingHom U π)).obj
+              (((Stacks.Cohomology.SiteModules.globalSectionsFunctor
+                        (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)).rightDerived
+                    n).obj
+                ((AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).functor.obj
+                  ((AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (AlgebraicGeometry.associatedBigEtaleSite B)
+                        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) ⋯).obj
+                    F)))) =
+        Module.finrank k ↑(AlgebraicGeometry.cohomologyOverField k π F n)
+@RelativeFM.SpacesVerified.finrank_representedCohomology_one_unit_eq_genus : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (U : AlgebraicGeometry.BigFppfOver B S hS) {k : Type u_1}
+  [inst : Field k] (π : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec ↧k),
+  Module.finrank k
+      ↑((ModuleCat.restrictScalars (RelativeFM.SpacesVerified.representedBaseRingHom U π)).obj
+          (((Stacks.Cohomology.SiteModules.globalSectionsFunctor
+                    (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)).rightDerived
+                1).obj
+            ((AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).functor.obj
+              ((AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (AlgebraicGeometry.associatedBigEtaleSite B)
+                    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) ⋯).obj
+                (SheafOfModules.unit ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf))))) =
+    AlgebraicGeometry.genus π
+@RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le : ∀
+  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
+  (U : AlgebraicGeometry.BigFppfOver B S hS) {k : Type u_1} [inst : Field k]
+  (π : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec ↧k) [AlgebraicGeometry.IsProper π]
+  (F : SheafOfModules ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf),
+  F.IsQuasicoherent →
+    ∀ {d i : ℕ},
+      topologicalKrullDim ↥((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) ≤ ↑d →
+        d < i →
+          CategoryTheory.Limits.IsZero
+            (((Stacks.Cohomology.SiteModules.globalSectionsFunctor
+                      (AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U)).rightDerived
+                  i).obj
+              ((AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS U).functor.obj
+                ((AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (AlgebraicGeometry.associatedBigEtaleSite B)
+                      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) ⋯).obj
+                  F)))
+@RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (X : AlgebraicGeometry.AlgebraicSpaces B S hS) {n : ℤ},
+  n < 0 →
+    ∀
+      (g :
+        RelativeFM.Spaces.Kernels.structureObj X ⟶
+          (CategoryTheory.shiftFunctor (RelativeFM.Spaces.D B S hS X) n).obj
+            (RelativeFM.Spaces.Kernels.structureObj X)),
+      g = 0
+@RelativeFM.SpacesVerified.structureExtVanishing : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S}, RelativeFM.Spaces.Elliptic.StructureExtVanishingStatement B S hS
 RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
   (hS : B.Contains S), RelativeFM.Spaces.Elliptic.PullUnitCompInput B S hS
 @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
@@ -5976,6 +6063,21 @@ RelativeFM.SpacesVerified.pullUnitComp : ∀ (B : AlgebraicGeometry.BigFppfSite)
 'RelativeFM.SpacesVerified.globalFunctionsIsField_of_isGenusOneCurve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.representedBaseRingHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.representedCohomologyIsoCohomologyOverField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.finrank_representedCohomology_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.finrank_representedCohomology_one_unit_eq_genus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.isZero_representedCohomology_of_topologicalKrullDim_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.structureObj_hom_shift_eq_zero_of_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.structureExtVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.pullUnitComp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional' depends on axioms: [propext,
  Classical.choice,
