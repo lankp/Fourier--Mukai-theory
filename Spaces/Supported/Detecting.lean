@@ -40,7 +40,7 @@ their written-out definitions (`koszulSp`, `VanishesWhereUnitSp`, `unitLocusSiev
 theorems of the AxiomMath modules imported by `DetectingInputs` (elementary distinguished squares,
 support under étale restriction, `qcqs_induction_on_self`, …) are used directly.
 
-## Differences from Stacks 0GFI
+## Relation to Stacks 0GFI
 
 The hypothesis is asked of the perfect objects of `D(𝒪_X)` supported on `T`, which are the
 compact objects of `D_{QCoh,T}(𝒪_X)` (Stacks 0AED; the repository's

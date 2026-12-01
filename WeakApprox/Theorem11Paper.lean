@@ -62,9 +62,9 @@ LP26 §2.1.2 cites the same tag.  No other input: the existence of compactly
 generated `t`-structures, BNP Corollary 3.10(1), the preferred-class statement and
 the normalization `m` are proved.
 
-## Deviations
+## Relation to LP26
 
-None in the statement: the hypotheses are exactly those of LP26 Theorem 1.1,
+The statement is the paper's: the hypotheses are exactly those of LP26 Theorem 1.1,
 rendered as above, plus Stacks 09SR.
 -/
 

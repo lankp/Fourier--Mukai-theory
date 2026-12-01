@@ -72,7 +72,9 @@ def collect():
     return found, sorted(set(orphans))
 
 
-OLD = re.compile(r'^##+ *(?:Deviation|Difference)|\b(?:Deviations?|Differences?)(?: from [^:\n]*)?:', re.M)
+# A heading `## Deviations` followed by an entry in the convention is allowed.
+OLD = re.compile(r'^##+ *(?:Deviation|Difference)(?![^\n]*\n\s*(?:[*-] )?Deviation \()'
+                 r'|\b(?:Deviations?|Differences?)(?: from [^:\n]*)?:', re.M)
 
 
 def unconverted():

@@ -77,15 +77,11 @@ Lemma A.6: the unit and the counit are those of `(f^*)_D ⊣ Rf_*` up to the ide
 `Lf^*` is `t`-exact since `f` is étale (cohomology commutes with the exact `f^*`), and `Rf_*` is
 then `t`-exact by orthogonality (`isLE_isGE_rightAdjoint_of_equivalence`), as in GL26.
 
-## Differences from the paper
+## Rendering
 
-* Lemma A.6 is proved for every closed `W ⊆ Z`, not only `W = Z` (a generalization, used by LP26).
-  GL26's "of quasi-compact quasi-separated algebraic spaces" is used as: `X` quasi-separated and
-  `V` quasi-compact quasi-separated, so that `f` is quasi-compact and quasi-separated (Stacks
-  073B) and `Rf_*` preserves `D_qc` (Stacks 08FA).
-* Lemma A.4 records the identification of `i^*`, `i_*`, `j_!` of the recollement with `Lj^*`,
-  `Rj_*` and the inclusion (isomorphisms after the inclusions into `D(𝒪)`); the right adjoints are
-  existential (unique up to isomorphism).
+Lemma A.4 records the identification of `i^*`, `i_*`, `j_!` of the recollement with `Lj^*`,
+`Rj_*` and the inclusion (isomorphisms after the inclusions into `D(𝒪)`); the right adjoints are
+existential (unique up to isomorphism).
 
 ## Assumptions
 
@@ -1140,11 +1136,11 @@ the restrictions of `Lf^*` and `Rf_*` are inverse equivalences between `D_{qc,W}
 (`Functor.TExact`): `Lf^*` because `f` is étale, `Rf_*` because it is an inverse of a `t`-exact
 equivalence.
 
-GL26 states the lemma for `W = Z`; it is applied (LP26, proof of Proposition 5.8) to
-`W = T ∩ S ⊆ Z`, which is the generality here.  GL26's hypothesis "of quasi-compact
-quasi-separated algebraic spaces" is used in the form: `X` quasi-separated, `V` quasi-compact and
-quasi-separated (so that `f` is quasi-compact and quasi-separated, Stacks 073B, and `Rf_*`
-preserves `D_qc`). -/
+Deviation (stronger): The lemma is proved for every closed `W ⊆ Z`, not only `W = Z` (it is
+applied so in LP26, proof of Proposition 5.8, to `W = T ∩ S`), and GL26's hypothesis "of
+quasi-compact quasi-separated algebraic spaces" is used only in the form: `X` quasi-separated,
+`V` quasi-compact and quasi-separated (so that `f` is quasi-compact and quasi-separated, Stacks
+073B, and `Rf_*` preserves `D_qc`). -/
 theorem lemma_A_6 (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
     IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).unit ∧
       IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).counit ∧

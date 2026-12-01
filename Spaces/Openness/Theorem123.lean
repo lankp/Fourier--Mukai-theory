@@ -46,13 +46,13 @@ back the triangles defining `C_i`, and Lemma 2.9 is applied to `C_i ∈ D^b_coh(
 pseudo-coherent object which is relatively perfect over `Y₂ ×_{S'} Spec k`
 (`Dbcoh.isRelPerfOverSnd_baseChangeKernel`, `t` quasi-affine).
 
-## Differences from GL26
+## Deviations
 
-* GL26 identifies `Lt_i^*C_i` with the cones of `η'`, `ε'`; here the arrows are compared
-  (`eq_ff_descent`), which gives the same equivalences.
-* GL26 quotes Lemma 12.2 to pass from one representative to all; here step 2 holds for every
-  representative, and the independence is that of `Lt_i^*C_i ≅ 0` (`isZero_pull_fst_iff`).
-  Lemma 12.2 is not used.
+Deviation (proof): GL26 identifies `Lt_i^*C_i` with the cones of `η'`, `ε'`; here the arrows are
+compared (`eq_ff_descent`), which gives the same equivalences.  GL26 quotes Lemma 12.2
+(`lem:independence_for_rep_with_ff_or_eq`) to pass from one representative to all; here step 2
+holds for every representative, and the independence is that of `Lt_i^*C_i ≅ 0`
+(`isZero_pull_fst_iff`), so Lemma 12.2 is not used.
 
 ## Assumptions
 

@@ -35,7 +35,7 @@ P. Lank, *Relative Fourier--Mukai theory for algebraic spaces* (GL26).
 
 Nothing is assumed: everything is proved from Mathlib.
 
-## Deviations from the paper
+## Rendering
 
 * The paper states these results in an arbitrary 2-category `𝒯`; here they are
   stated and proved for the 2-category of categories (Mathlib categories,

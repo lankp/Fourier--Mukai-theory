@@ -31,7 +31,7 @@ This file formalizes, from
 
 Nothing is assumed.
 
-## Deviations
+## Rendering
 
 * Bicategories are Mathlib's (weak) bicategories; the paper's strict 2-categories are a special
   case, and the coherence isomorphisms are handled by the `bicategory` tactic.

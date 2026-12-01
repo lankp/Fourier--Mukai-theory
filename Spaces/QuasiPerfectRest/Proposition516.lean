@@ -36,14 +36,15 @@ definition: tensor/hom, the switch, tensor/hom).  `𝐑𝓗om` is the internal H
   It replaces GL26's two identifications (`ν_E ⊗ P ≅ ν_{E ⊗ P}`, and `Rf_*ν_{E ⊗ P}` as the
   biduality morphism of `Rf_*(E ⊗ P)` up to Lemma 5.9) by the universal property of internal Homs.
 
-## Differences from GL26
+## Deviations
 
-The theorem `proposition_5_16` needs only that `f` is a morphism of quasi-compact quasi-separated
-algebraic spaces (`IsQcqsHom`) and that `E` is `f`-quasi-perfect.  GL26's further hypotheses (`f`
-proper, the spaces Noetherian, `E` pseudo-coherent) and Lemmas 5.15 and 2.21 serve, in its proof,
-to identify the internal Hom of `D_qc` with the derived sheaf Hom; with `𝐑𝓗om` the internal Hom of
-`D_qc` throughout (GL26's bold `𝐑𝓗om`), they are not needed.  `Proposition516Statement` is the
-statement with GL26's hypotheses.
+Deviation (stronger): `proposition_5_16` needs only that `f` is a morphism of quasi-compact
+quasi-separated algebraic spaces (`IsQcqsHom`) and that `E` is `f`-quasi-perfect.  GL26's further
+hypotheses (`f` proper, the spaces Noetherian, `E` pseudo-coherent) and Lemmas 5.15
+(`lem:upper_shriek_coherent_cohomology`) and 2.21 serve, in its proof, to identify the internal
+Hom of `D_qc` with the derived sheaf Hom; with `𝐑𝓗om` the internal Hom of `D_qc` throughout
+(GL26's bold `𝐑𝓗om`), they are not needed.  `Proposition516Statement` is the statement with
+GL26's hypotheses.
 
 ## Inputs
 
@@ -327,7 +328,7 @@ include h08F4 h08IN hassoc hbraid hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hP
 of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect.  Then the
 canonical morphism `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of
 `D_qc(Y)` for any coherator `adjY`) is an isomorphism.  GL26 assumes moreover `f` proper, the spaces
-Noetherian and `E` pseudo-coherent; these are not needed (module docstring), and GL26's form is
+Noetherian and `E` pseudo-coherent (module docstring); GL26's form is
 `proposition516Statement_holds`. -/
 theorem proposition_5_16 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)

@@ -38,7 +38,7 @@ used, as in `Spaces/BaseChange/Cube.lean`, to identify AxiomMath's base change m
 `Tag08INInput` (Stacks 08IN), all of `Spaces/BaseChange/Inputs.lean`, and `Tag08F4Input`,
 `Tag08F5Input` (Stacks 08F4, 08F5) of `Spaces/AxiomMathInputs.lean`; no new input.
 
-## Differences from GL26
+## Rendering
 
 * The isomorphism "on `D_qc`" is an isomorphism of functors `D_qc(Y₁) ⥤ D(𝒪_{Y₃})`,
   `(Dqc Y₁).ι ⋙ Φ_{K₁} ⋙ Φ_{K₂} ≅ (Dqc Y₁).ι ⋙ Φ_{K₂⋆K₁}` (Mathlib's diagrammatic order: `Φ_{K₁}`
@@ -48,9 +48,6 @@ used, as in `Spaces/BaseChange/Cube.lean`, to identify AxiomMath's base change m
   `pullback f_i f_j`, and `Y₁ ×_{S'} Y₂ ×_{S'} Y₃` is modelled as `(Y₁ ×_{S'} Y₂) ×_{Y₂}
   (Y₂ ×_{S'} Y₃)`, with `p₁₂`, `p₂₃` its projections and `p₁₃` the induced map (any two models are
   canonically isomorphic).
-* The proof uses that `f₁` is proper and flat and that `f₂` is proper.  `lemma_2_26` carries the
-  paper's hypotheses (all three `f_i` proper flat, all spaces Noetherian); `lemma_2_26_of` the
-  ones used.
 -/
 
 noncomputable section
@@ -291,7 +288,11 @@ flat, `f₂` proper, `K₁`, `K₂` in `D_qc`.  The isomorphism is the composite
 left comparison `Φ_{K₂} ∘ Φ_{K₁} ⟶ N` (base change for `Y₁₂₃`, the projection formula for `p₂₃`,
 07A4, associativity, 0D6D, 0D6E) and the inverse of the right comparison `Φ_{K₂⋆K₁} ⟶ N`
 (`convRight`).  Inputs: Stacks 0A1K/08IR (`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08IN,
-08F4, 08F5. -/
+08F4, 08F5.
+
+Deviation (stronger): The proof uses only that `f₁` is proper and flat and that `f₂` is
+proper (`lemma_2_26_of`); GL26 assumes all three `f_i` proper and flat and all spaces
+Noetherian, as `lemma_2_26` does. -/
 theorem lemma_2_26_of (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (hIN : Tag08INInput B S hS) (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hK₁ : Dqc _ K₁)

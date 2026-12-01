@@ -43,9 +43,10 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | Appendices B, C | proved in categorical form |
 | Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 open (stated; the spherical-twist theorem it uses is proved) |
 
-"Done" means: proved over algebraic spaces from the two dependencies only.  Where a Lean
-statement differs from the paper's (for example a hypothesis that turned out not to be needed),
-`COVERAGE.md` says how.
+"Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
+a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
+to be needed) is listed in [`results/DEVIATIONS.md`](results/DEVIATIONS.md), generated from the
+docstrings, with replacement LaTeX where one is offered.
 
 ## Also formalized along the way
 
