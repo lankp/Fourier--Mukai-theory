@@ -63,13 +63,13 @@ the content is that the conjugate composition law is coherent (`PullPseudofuncto
   `𝐑𝓗om(E, -)` of Lemma 2.11 (`monoidalClosedDqc`, `monoidalClosedDqcOfQcqs` with Stacks 0CR4);
   `Spaces/Mates/MonoidalPull.lean`, `Spaces/Mates/BraidedPull.lean`: `Lf^*` is a symmetric monoidal
   functor (Stacks 07A4, tagged inputs); `Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`:
-  `d_{f,g}` is monoidal (`isMonoidal_pullComp_qc`), and so is `c_{f,g}` (`isMonoidal_pushComp_qc`)
+  `d_{f,g}` is monoidal (`isMonoidal_pullComp_qc`); `Spaces/Mates/MonoidalPseudofunctor.lean`:
+  so are `L(𝟙)^* ≅ 𝟭`, `R(𝟙)_* ≅ 𝟭` and `c_{f,g}` (`lemma_2_13_monoidal`)
   for the lax monoidal structure of `Rf_*` as right adjoint of `Lf^*`
   (`Adjunction.rightAdjointLaxMonoidal`), whose tensorator is the relative cup product (Stacks
   0B6C, `BaseChangeAdjoints.pushPairing_eq_μ`); the projection maps are invertible (Stacks 08IN,
   `BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13`).
-  Not rendered: that `L(𝟙)^* ≅ 𝟭` (`pullId`) is monoidal, and the `Δ`-compatibility of `⊗` and
-  `𝐑𝓗om` (Stacks 0FPK–0FPN).
+  Not rendered: the `Δ`-compatibility of `⊗` and `𝐑𝓗om` (Stacks 0FPK–0FPN).
 
 So this file proves the part of Lemma 2.13 that GL26 §7 uses (footnote `fn:lipman_is_formal`:
 Lemmas 7.12, 7.13, 7.17, 7.21 are formal consequences of it): an adjoint pair of pseudofunctors

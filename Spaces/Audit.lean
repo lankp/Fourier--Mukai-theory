@@ -31,6 +31,8 @@ import Spaces.Properness.Theorem13
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.EssentiallyDense
+import Spaces.Mates.MonoidalClosed
+import Spaces.Mates.MonoidalPseudofunctor
 import Spaces.Mates.MonoidalPull
 import Spaces.Mates.NonVacuity
 import Spaces.Mates.TorCharts
@@ -1162,6 +1164,12 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.monoidalClosedDqc
 #print axioms RelativeFM.Spaces.Mates.ihom_monoidalClosedDqc
 #print axioms RelativeFM.Spaces.Mates.monoidalClosedDqcOfQcqs
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_of_whiskerRight
+#print axioms RelativeFM.Spaces.Mates.adjQc
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_pullId_qc
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_pushId_qc
+#print axioms RelativeFM.Spaces.Mates.isMonoidal_pushComp_qc
+#print axioms RelativeFM.Spaces.Mates.lemma_2_13_monoidal
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom
@@ -1411,8 +1419,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullComp_hom_eq
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_hom
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_qc
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.adjQc
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pushComp_qc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_eqToHom_pullQc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_lam_qc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_theta_qc
