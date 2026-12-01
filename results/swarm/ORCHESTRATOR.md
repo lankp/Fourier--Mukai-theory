@@ -164,6 +164,17 @@ to you.
    re-proved on it, and nothing downstream is merged until the pins of the results that cite
    the section are identical or deliberately re-recorded.
 
+16. **Mathlib standards** (maintainer, 1 December 2026; `CLAUDE.md`, principle 7).  After the
+   manuscript round trip, and before the publication pass, the formalizations are brought to
+   Mathlib's standards of naming, generality and style.  Organize it as direct tasks, one
+   directory per task (`Spaces/<topic>/` with its `SpacesVerified` counterpart), each with:
+   the list of declarations to rename (old → new), the hypotheses to drop or weaken, the
+   general lemmas to move out, and the linter to pass (`lake build` without warnings in the
+   files of the task).  Renames go through the whole tree in one commit per directory
+   (`COVERAGE.md`, pins, docstrings, audits); merge one directory at a time through
+   `staging/orchestrator`, and rerun `scripts/verify_all.sh` at the end.  New code written
+   during the round trip follows the standards from the start.
+
 ## Infrastructure
 
 * Repository: `lankp/Fourier--Mukai-theory` (lower-case alias

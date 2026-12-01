@@ -27,7 +27,8 @@ is recorded as such.
 **Stage** (1 December 2026): every numbered result of GL26 is proved, and the whole tree passed
 the end-to-end verification (`results/VERIFICATION_RUN.md`).  What follows, in order: the
 maintainer revises the manuscripts from `results/SUGGESTIONS.md`; the formalization is adapted to
-the new versions; then reading and publication (`results/SWARM.md`, "State on 1 December 2026").
+the new versions and brought to Mathlib's standards (principle 7); then reading and publication
+(`results/SWARM.md`, "State on 1 December 2026").
 
 ## Working principles (maintainer, 30 November 2026)
 
@@ -57,6 +58,24 @@ the new versions; then reading and publication (`results/SWARM.md`, "State on 1 
    and TeX label in its docstring, checked against the manuscript), docstrings read as
    mathematics for a human reader, names are descriptive, and `COVERAGE.md` stays an exact map
    from results to declarations.
+7. **Mathlib standards** (maintainer, 1 December 2026).  In the steps after the manuscript
+   revision, the formalizations are brought to Mathlib's standards of naming, generality and
+   style, and new code is written to them from the start:
+   * *naming*: Mathlib's naming conventions (descriptive `snake_case` theorem names built from
+     the statement, `UpperCamelCase` structures and classes, `lowerCamelCase` definitions); a
+     name that only carries a paper number (`lemma_9_1`, `theorem_1_7_unconditional`) is
+     replaced by a descriptive one, and the paper number and TeX label stay in the docstring
+     and in `COVERAGE.md`;
+   * *generality*: each result is stated in the generality its proof gives (no unused
+     hypothesis, the weakest typeclass assumptions, explicit universe levels where Mathlib has
+     them), general lemmas are separated from their use in the paper and placed where Mathlib
+     would have them, and what duplicates Mathlib or AxiomMath is replaced by it;
+   * *style*: Mathlib's style guide (line length 100, module docstrings with the standard
+     sections, `variable` blocks, focused tactic proofs, no non-terminal `simp`, no linter
+     warnings, `simp`/`ext`/`reassoc` attributes where Mathlib would put them).
+   A rename or a generalization of a pinned declaration is re-pinned by the orchestrator in the
+   same merge, with the old and new names in the commit message; statements stay faithful to the
+   paper (hard rule 3), a more general form being recorded as `Deviation (stronger):`.
 
 ## Manuscripts
 

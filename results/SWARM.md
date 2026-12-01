@@ -184,7 +184,9 @@ End game, in this order (maintainer, 1 December 2026):
    orchestrator installs the new versions, re-checks `COVERAGE.md` against the numbering,
    removes resolved entries, and adapts the formalization where a statement or a section
    changes (the maintainer mentioned a possible revision of §7, Mates in geometry);
-3. pruning of the older layers (`FourierMukai/Paper/`, `FourierMukai/Scheme/`,
+3. the formalizations are brought to Mathlib's standards of naming, generality and style
+   (`CLAUDE.md`, principle 7; `results/swarm/ORCHESTRATOR.md`, procedure 16);
+4. pruning of the older layers (`FourierMukai/Paper/`, `FourierMukai/Scheme/`,
    `results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`), publication.
 
 No session is working; the verifier and the full-build session keep their builds.
