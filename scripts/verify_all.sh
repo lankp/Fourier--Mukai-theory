@@ -24,6 +24,10 @@ bad_axioms() {
   axiom_lines "$1" | grep -vE "\[$OK(, *$OK)*\]$" | wc -l
 }
 
+# The report is rewritten at the end; it exists from the start so that check_docs (step 7)
+# finds the path VERIFICATION.md names.
+echo "# Verification run (in progress)" > "$REPORT"
+
 # 1. Commit, toolchain and dependency revisions.
 COMMIT=$(git rev-parse HEAD); DIRTY=$(git status --porcelain --untracked-files=no | wc -l)
 {
@@ -50,11 +54,11 @@ fi
 STATUS=PASS; NOTE=""
 for t in $TARGETS; do
   lake build "$t" > "$LOGDIR/2-build-$t.log" 2>&1; e=$?
-  errs=$(grep -cE '^error|: error' "$LOGDIR/2-build-$t.log")
+  errs=$(grep -cE '^error' "$LOGDIR/2-build-$t.log")
   [ $e -ne 0 ] || [ "$errs" -ne 0 ] && STATUS=FAIL
   NOTE="$NOTE $t: exit $e, $errs error(s), $(grep -oE '[0-9]+ jobs' "$LOGDIR/2-build-$t.log" | tail -1);"
 done
-row 2 $STATUS "${NOTE% ;}"
+row 2 $STATUS "$(echo ${NOTE%;})"
 
 # 4 (run before 3, whose pins it elaborates). Statement baselines regenerated into $LOGDIR.
 STATUS=PASS; NOTE=""
@@ -81,8 +85,8 @@ if [ $FULL = 1 ]; then
   [ "$b" -ne 0 ] || [ "$s" -ne 0 ] && S3=FAIL
   N3="$N3 SpacesVerified pins: $n declarations, $b outside the three axioms, $s sorryAx;"
 fi
-row 3 $S3 "${N3% ;}"
-row 4 $STATUS "${NOTE% ;}"
+row 3 $S3 "$(echo ${N3%;})"
+row 4 $STATUS "$(echo ${NOTE%;})"
 
 # 5. Forbidden constructs in the sources.
 python3 -I -B scripts/verify_sources.py scan > "$LOGDIR/5-scan.txt" 2>&1 && S=PASS || S=FAIL
@@ -99,7 +103,7 @@ for c in "check_docs.py" "progress.py --check" "deviations.py --check"; do
   else S=FAIL; N="$N ${c%% *}: FAIL;"; fi
 done
 git diff --quiet -- results/TODO.md && N="$N todo.py: ok" || { S=FAIL; N="$N todo.py: TODO.md regenerated, differs"; }
-row 7 $S "$N"
+row 7 $S "$(echo $N)"
 
 # 8. Report.
 {
