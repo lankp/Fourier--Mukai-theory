@@ -52,6 +52,7 @@ import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Lemma111
@@ -1469,6 +1470,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.centralNatTrans_app_structureObj
 #print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
+#print axioms RelativeFM.Spaces.Elliptic.globalFunctionsIsField_of_isIso
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point

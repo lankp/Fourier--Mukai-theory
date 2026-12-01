@@ -66,6 +66,7 @@ import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Fibration

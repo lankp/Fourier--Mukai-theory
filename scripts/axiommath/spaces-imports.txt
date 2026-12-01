@@ -252,3 +252,8 @@ StacksFrontier.AlgebraicGeometry.Spaces.PrimeResidueFieldSite
 # is quasi-affine (`IsQuasiAffineHom.comp`, discharging `Conservative.QuasiAffineCompInput`).
 # 1 module beyond the list above (total closure 5 568), free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineComposition
+# wave14/gl26-section11 (Spaces/Elliptic/FibreGlobalFunctions.lean, proof of GL26 Theorem 1.7):
+# the global functions of a represented space are those of the scheme
+# (`globalFunctionsYonedaRingEquiv`).  141 modules beyond the list above (total closure 6 713),
+# free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.SpacesEtaleChartGlobalFunctions
