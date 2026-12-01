@@ -7,7 +7,7 @@ into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof
 argument differs), **stronger** (the Lean statement is more general).  A result that
 is not listed is formalized as stated, by the argument of the paper.
 
-**Being completed**: 65 files still record differences in free-form
+**Being completed**: 69 files still record differences in free-form
 docstring sections that are not yet entries here.
 
 ## GL26
