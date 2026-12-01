@@ -39,7 +39,7 @@ argument of `FlatBaseChange.lean`, the open-immersion case of `UnboundedRestrict
 étale case of `PerfectBaseChange.lean`, and AxiomMath's Stacks 0E5F
 (`quasicoherentDerivedRightAdjointBaseChangeMap_horizontal`).
 
-**Deviation.**  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally
+**Finite Tor dimension.**  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally
 Noetherian target this is perfectness (Stacks 068B), which is the hypothesis here (the
 equivalence is not proved).  Boundedness: none is assumed of `E`; the only bounded object is
 `Rg_*M ∈ D^{≥ a}` for the perfect generator `M ∈ D^{≥ a}` (pushforward is left t-exact), which
@@ -181,9 +181,9 @@ maps are invertible (Stacks 0GG4 (1)), `R𝓗om` out of a perfect object commute
 `Ru'_*` reflects zero (`v'`, hence its base change `u'`, is quasi-affine, GL26 Lemmas 2.19, 3.2),
 so `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects` applies.
 
-GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally Noetherian
-target this is perfectness (Stacks 068B), which is the hypothesis here (the equivalence is not
-proved). -/
+Deviation (statement): `f` is assumed perfect where GL26 asks it to be of finite Tor dimension;
+for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but the
+equivalence is not proved here. -/
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
     (sq : IsPullback u f g v) (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom)
     (hXN : IsNoetherian B S hS hZ X.1) (hZN : IsNoetherian B S hS hZ Z.1)
@@ -311,9 +311,9 @@ the first is invertible by
 (`isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`), and `L(t')^*` reflects isomorphisms,
 `t'` being flat and surjective (GL26 Lemma 2.14).
 
-GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally Noetherian
-target this is perfectness (Stacks 068B), which is the hypothesis here (the equivalence is not
-proved). -/
+Deviation (statement): `f` is assumed perfect where GL26 asks it to be of finite Tor dimension;
+for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but the
+equivalence is not proved here. -/
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

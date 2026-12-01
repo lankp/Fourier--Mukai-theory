@@ -22,7 +22,7 @@ equivalence is not proved).  Proof: Neeman's Lemma 5.20 (i) for open immersions
 `Lv^*Rg_*c ≅ Rf_*Lu^*c` perfect holds by Stacks 0E4U for `f` (`isPerfect_pull_push_of_isPerfect`,
 Neeman's Corollary 5.18 (i)).
 
-Deviation: GL26 states case (1) with `f`, the base change of `g` along `v`, of finite Tor
+Hypothesis: GL26 states case (1) with `f`, the base change of `g` along `v`, of finite Tor
 dimension.  Here `g` is assumed perfect (then so is `f`, Stacks 0E4R for flat `v`).  This is the
 form used for GL26 Lemma 9.1, where `g` is flat.
 
@@ -69,8 +69,10 @@ variable {W X Y Z : AlgebraicSpaces B S hS} {u : W ⟶ X} {f : W ⟶ Y} {g : X �
 perfect** (`lem:neeman188`; Stacks 0E5I's argument with Stacks 0GG4 (1)): in a cartesian square
 `W = X ×_Z Y` of Noetherian algebraic spaces with `g : X ⟶ Z` proper and perfect and
 `v : Y ⟶ Z` étale and quasi-affine, the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is
-an isomorphism for **every** `E ∈ D_qc(Z)`.  GL26 assumes instead that `f` has finite Tor
-dimension (module docstring). -/
+an isomorphism for **every** `E ∈ D_qc(Z)`.
+
+Deviation (statement): `g` is assumed perfect, where GL26 asks `f`, the base change of `g` along
+`v`, to be of finite Tor dimension (module docstring). -/
 theorem isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hgperf : Space.IsPerfect B S hS g.hom)
     (hXN : IsNoetherian B S hS hZ X.1) (hZN : IsNoetherian B S hS hZ Z.1)
@@ -136,9 +138,11 @@ theorem isPerfect_pull_push_of_isPerfect (sq : IsPullback u f g v) (hg : IsQcqsH
 Neeman, arXiv:1406.7599, Lemma 5.20 (i)): in a cartesian square `W = X ×_Z Y` of Noetherian
 algebraic spaces with `g : X ⟶ Z` proper, `v : Y ⟶ Z` a quasi-compact open immersion and
 `f : W ⟶ Y` perfect, the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is an isomorphism
-for **every** `E ∈ D_qc(Z)`.  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type
-with locally Noetherian target this is perfectness (Stacks 068B), which is the hypothesis here
-(the equivalence is not proved). -/
+for **every** `E ∈ D_qc(Z)`.
+
+Deviation (statement): `f` is assumed perfect where GL26 asks it to be of finite Tor dimension;
+for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but the
+equivalence is not proved here. -/
 theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

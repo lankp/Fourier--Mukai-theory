@@ -21,8 +21,14 @@ with `f` proper, flat and of finite presentation, the base change morphism of St
 `L(g')^* f^× E ⟶ (f')^× Lg^* E`, is an isomorphism for every `E ∈ D_qc(X)` (`lemma_9_1`).
 (GL26 writes `S` for `X`; for `f` proper, `f^! ≅ f^×`, GL26 Lemma 2.22.)
 
+## Rendering
+
 The map is AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap` (Stacks 0E5D), for the Tor
-independence of `X'` and `Y` over `X` given by the flatness of `f`; `g` is arbitrary.
+independence of `X'` and `Y` over `X` given by the flatness of `f`; `g` is arbitrary.  This is the
+map GL26 states: GL26 defines the base change morphisms of upper shriek functors as those of
+Stacks 0E5D, through `f^× ≅ f^!` for proper `f` (Lemma 2.22).  Its agreement with
+`Spaces.BaseChangeAdjoints.upperTimesBeta` (the mate of `θ⁻¹`, GL26 Lemma-Definition 7.15, used
+by `Spaces.BaseChangeAdjoints.lemma_9_1_of`) is not proved here.
 
 **Proof** (GL26's, with the two étale charts composed): choose an affine étale surjective chart
 `s : U ⟶ X` and an affine étale surjective chart `r : W ⟶ X' ×_X U`, and put `t = r ≫ pr₁ : W ⟶ X'`,
@@ -83,10 +89,7 @@ change map of Stacks 0E5D: in a fibered square of Noetherian algebraic spaces wi
 proper, flat and of finite presentation, `L(g')^* f^× E ⟶ (f')^× Lg^* E` is an isomorphism for
 every `E ∈ D_qc(X)`.  Proof: module docstring.
 
-Rendering: the map is AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap` (Stacks 0E5D,
-the map GL26 cites), for `f^×`; for proper `f`, `f^! ≅ f^×` (GL26 Lemma 2.22).  Its identification
-with `Spaces.BaseChangeAdjoints.upperTimesBeta` (the mate of `θ⁻¹`, GL26 Lemma-Definition 7.15) is
-not proved here. -/
+Rendering: module docstring (the map of Stacks 0E5D, for `f^×`). -/
 theorem lemma_9_1 {X Y X' Y' : AlgebraicSpaces B S hS} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'}
     {g' : Y' ⟶ Y} (sq : IsPullback g' f' f g) (hXN : IsNoetherian B S hS hZ X.1)
     (hX'N : IsNoetherian B S hS hZ X'.1) (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
