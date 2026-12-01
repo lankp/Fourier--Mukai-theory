@@ -517,6 +517,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension
 #check @RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect
 #check @RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE
+#check @RelativeFM.SpacesVerified.PerfectLocus.mem_basicOpen_of_notMem_comap_primeIdealOf
+#check @RelativeFM.SpacesVerified.PerfectLocus.isOpen_perfectLocus
+#check @RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_perfectLocusι
+#check @RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
+#check @RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
+#check @RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1020,3 +1026,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.mem_basicOpen_of_notMem_comap_primeIdealOf
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.isOpen_perfectLocus
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_perfectLocusι
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity

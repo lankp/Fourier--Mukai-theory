@@ -60,6 +60,7 @@ import SpacesVerified.Perfectness
 import SpacesVerified.PointHom
 import SpacesVerified.PerfectLocus.Affine
 import SpacesVerified.PerfectLocus.Ring
+import SpacesVerified.PerfectLocus.Space
 import SpacesVerified.PointsSupport
 import SpacesVerified.Properness
 import SpacesVerified.PullbackHom
