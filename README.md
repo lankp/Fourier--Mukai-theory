@@ -23,7 +23,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-29 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+27 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
@@ -94,7 +94,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 15 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 521 results (unconditional)
+scripts/check_statements.sh --verified   # 532 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
