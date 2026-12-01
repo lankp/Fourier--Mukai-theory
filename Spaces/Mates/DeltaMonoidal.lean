@@ -190,7 +190,11 @@ unit and symmetry constraints of the symmetric monoidal category `D(𝒪_X)` (`m
 2. `λ : 𝒪 ⊗ - ≅ -` and `ρ : - ⊗ 𝒪 ≅ -` (`leftUnitorNatIso`, `rightUnitorNatIso`);
 3. `β_{E,-} : E ⊗ - ≅ - ⊗ E` (`BraidedCategory.tensorLeftIsoTensorRight`).
 
-**Not proved.**  What AxiomMath has: the shifted unitors on a ringed site
+**Not proved.**  The per-variable form is the right one, with the Koszul convention of
+`Functor.CommShift₂Int` and without a sign correction: on the models (total complexes) the symmetry
+and the associator commute with the shifts in exactly this form
+(`Spaces/Mates/ComplexTensorShift.lean`: `commShift_mapBifunctorFlipNatIso`,
+`mapBifunctorAssociator_shift₃`, `mapBifunctorAssociator_shift₁`).  What AxiomMath has: the shifted unitors on a ringed site
 (`Stacks.../DerivedTensor/ShiftedUnitorNaturality`, `RightUnitTransCommShift`) and, for derived
 categories of abelian categories, `TensorCommShift`, `CurriedTensorTensorCommShift`,
 `DerivedTensorIsoCommShift` (`StacksFrontier/Homology/DerivedCategory/Monoidal/`,
