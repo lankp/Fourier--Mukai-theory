@@ -462,6 +462,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Points.lemma_2_8
 #print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_diagonal_overIntegers
 #print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine
+#print axioms RelativeFM.Spaces.Conservative.quasiAffineComp
 #print axioms RelativeFM.Spaces.Points.lemma_2_19
 #print axioms RelativeFM.Spaces.Points.hom_eq_siteMap_comp
 #print axioms RelativeFM.Spaces.Points.isFlatHom_siteMap
