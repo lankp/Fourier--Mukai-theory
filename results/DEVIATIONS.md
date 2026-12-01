@@ -7,9 +7,6 @@ into the manuscript.  Kinds: **statement** (the Lean statement differs), **proof
 argument differs), **stronger** (the Lean statement is more general).  A result that
 is not listed is formalized as stated, by the argument of the paper.
 
-**Being completed**: 1 files still record differences in free-form
-docstring sections that are not yet entries here.
-
 ## GL26
 
 ### Lem 2.4 (`lem:localizing_iff_cpt_gen`)
@@ -182,6 +179,10 @@ Replacement statement:
 	This happens if $E$ is pseudocoherent and $L\in D^+_{\operatorname{qc}}(X)$, see \cite[\href{https://stacks.math.columbia.edu/tag/0A8A}{Tag 0A8A}]{StacksProject}.
 \end{lemma}
 ```
+
+### Lem 2.13 (`lem:spacey_Lipman_Hashimoto`)
+
+* **statement** — GL26 asks for a closed `Δ`-category in Lipman's sense; here the compatibility of the constraints with the shifts is rendered one variable at a time (each constraint, read as a natural isomorphism in one variable, is a morphism of `Δ`-functors), not as a single coherence of trifunctors, which Mathlib does not define.  (`Spaces/Mates/DeltaMonoidal.lean`)
 
 ### Lem 2.15 (`lem:zero_object_via_covers`)
 

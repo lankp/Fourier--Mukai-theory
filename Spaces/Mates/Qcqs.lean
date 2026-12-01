@@ -69,7 +69,10 @@ the content is that the conjugate composition law is coherent (`PullPseudofuncto
   (`Adjunction.rightAdjointLaxMonoidal`), whose tensorator is the relative cup product (Stacks
   0B6C, `BaseChangeAdjoints.pushPairing_eq_μ`); the projection maps are invertible (Stacks 08IN,
   `BaseChangeAdjoints.isIso_projectionFormulaMap_lemma_2_13`).
-  Not rendered: the `Δ`-compatibility of `⊗` and `𝐑𝓗om` (Stacks 0FPK–0FPN).
+  `Spaces/Mates/DeltaMonoidal.lean`: `⊗^L` and `𝐑𝓗om` are `Δ`-functors in each variable and the
+  tensor–Hom adjunction is compatible with the shifts; the compatibility of the associativity,
+  unit and symmetry constraints with the shifts (Stacks 0FPK–0FPN) is `MonoidalShiftStatement`,
+  not proved.
 
 So this file proves the part of Lemma 2.13 that GL26 §7 uses (footnote `fn:lipman_is_formal`:
 Lemmas 7.12, 7.13, 7.17, 7.21 are formal consequences of it): an adjoint pair of pseudofunctors
