@@ -14,6 +14,7 @@ import Spaces.Dbcoh.Converse
 import Spaces.Dbcoh.Corollary14
 import Spaces.Dbcoh.Theorem15
 import Spaces.Locus.NonVacuity
+import Spaces.Locus.Lemma127
 import Spaces.Equivalences.NonVacuity
 import Spaces.Openness.NonVacuity
 import Spaces.Dbcoh.NonVacuity
@@ -58,6 +59,7 @@ import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
+import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -1498,6 +1500,14 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.fibre_finite
 #print axioms RelativeFM.Spaces.Elliptic.fibre_bounded
 #print axioms RelativeFM.Spaces.Elliptic.fibre_serre
+#print axioms RelativeFM.Spaces.Elliptic.exists_eq_transpose_comp
+#print axioms RelativeFM.Spaces.Elliptic.eq_id_of_transpose_comp
+#print axioms RelativeFM.Spaces.Elliptic.exists_iso_map_comp_eq
+#print axioms RelativeFM.Spaces.Elliptic.epi_structureMap
+#print axioms RelativeFM.Spaces.Elliptic.exists_structureUnit_eq
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_structureCone_iso
+#print axioms RelativeFM.Spaces.Elliptic.nonempty_diagIdeal_iso
+#print axioms RelativeFM.Spaces.Locus.lemma_12_7
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point

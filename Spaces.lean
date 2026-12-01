@@ -71,6 +71,7 @@ import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
+import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.Lemma111
@@ -113,6 +114,7 @@ import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
 import Spaces.LP26.StandardWA
 import Spaces.Locus.CompactGenerator
+import Spaces.Locus.Lemma127
 import Spaces.Locus.NonVacuity
 import Spaces.Locus.OpenSubspace
 import Spaces.Locus.Proposition128
