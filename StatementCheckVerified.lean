@@ -166,7 +166,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.flatPullbackExact
 #check @RelativeFM.SpacesVerified.flatPullbackSupport
 #check @RelativeFM.SpacesVerified.flatOfSmooth
-#check @RelativeFM.SpacesVerified.quasiAffineComp
 #check @RelativeFM.SpacesVerified.affinePushforwardConservative
 #check @RelativeFM.SpacesVerified.lemma_2_14_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_14_isIso_unconditional
@@ -489,8 +488,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.corollary_9_4_unconditional
 #check @RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
 #check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
-#check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
-#check @RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
+#check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_unconditional
 #check @RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
@@ -539,13 +538,21 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma61Statement
 #check @RelativeFM.SpacesVerified.remark_2_6_unconditional
 #check @RelativeFM.SpacesVerified.remark_2_7_unconditional
-#check @RelativeFM.SpacesVerified.lemma_12_2_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_12_9_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_1_2_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_12_3_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.proposition_10_11_two_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_10_13_of_lemma_9_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_1_6_of_lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.lemma_12_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_12_9_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_2_unconditional
+#check @RelativeFM.SpacesVerified.theorem_12_3_unconditional
+#check @RelativeFM.SpacesVerified.proposition_10_11_two_unconditional
+#check @RelativeFM.SpacesVerified.theorem_10_13_unconditional
+#check @RelativeFM.SpacesVerified.theorem_1_6_unconditional
+#check @RelativeFM.SpacesVerified.lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.pullTensorComp
+#check @RelativeFM.SpacesVerified.lemmaA7Statement
+#check @RelativeFM.SpacesVerified.proposition_9_3_unconditional
+#check @RelativeFM.SpacesVerified.proposition_9_6_unconditional
+#check @RelativeFM.SpacesVerified.corollary_12_4_unconditional
+#check @RelativeFM.SpacesVerified.corollary_12_5_unconditional
+#check @RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.proposition_11_4_unconditional
@@ -701,7 +708,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.flatPullbackExact
 #print axioms RelativeFM.SpacesVerified.flatPullbackSupport
 #print axioms RelativeFM.SpacesVerified.flatOfSmooth
-#print axioms RelativeFM.SpacesVerified.quasiAffineComp
 #print axioms RelativeFM.SpacesVerified.affinePushforwardConservative
 #print axioms RelativeFM.SpacesVerified.lemma_2_14_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_14_isIso_unconditional
@@ -1024,8 +1030,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.corollary_9_4_unconditional
 #print axioms RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
 #print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_of_lemma_9_2
-#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2
+#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_unconditional
 #print axioms RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
@@ -1074,13 +1080,21 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma61Statement
 #print axioms RelativeFM.SpacesVerified.remark_2_6_unconditional
 #print axioms RelativeFM.SpacesVerified.remark_2_7_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_12_2_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_12_9_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_2_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_12_3_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.proposition_10_11_two_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_10_13_of_lemma_9_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_6_of_lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_12_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_12_9_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_2_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_12_3_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_10_11_two_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_10_13_unconditional
+#print axioms RelativeFM.SpacesVerified.theorem_1_6_unconditional
+#print axioms RelativeFM.SpacesVerified.lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.pullTensorComp
+#print axioms RelativeFM.SpacesVerified.lemmaA7Statement
+#print axioms RelativeFM.SpacesVerified.proposition_9_3_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_9_6_unconditional
+#print axioms RelativeFM.SpacesVerified.corollary_12_4_unconditional
+#print axioms RelativeFM.SpacesVerified.corollary_12_5_unconditional
+#print axioms RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_unconditional
