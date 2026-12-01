@@ -1701,6 +1701,7 @@ Replacement proof:
 
 ### Lem 11.1 (`lem:ideal_sheaf_relatively_perfect`)
 
+* **stronger** — as `lemma_11_1_of`, `f` is not assumed to be a morphism of Noetherian spaces.  (`Spaces/Elliptic/IdealSheafResults.lean`)
 * **stronger** — `f` is assumed proper and flat, not between Noetherian spaces (the proof uses that `f` is separated and flat); GL26 assumes `f` a proper flat morphism of Noetherian algebraic spaces, as `lemma_11_1` does.  (`Spaces/Elliptic/Lemma111.lean`)
 
 Replacement statement:
@@ -1714,6 +1715,10 @@ Replacement statement:
 	Then $C_f$ is relatively perfect for $p$ and $q$.
 \end{lemma}
 ```
+
+### Prop 11.4 (`prop:derived_pullback_ideal_sheaf`)
+
+* **stronger** — as `proposition_11_4_of`, no Noetherian hypothesis and `t` arbitrary (GL26: `X`, `T`, `Y` Noetherian, `t` affine).  (`Spaces/Elliptic/IdealSheafResults.lean`)
 
 ### Thm 12.3 (`thm:openness_for_equivalence_fullfaithful_dbcoh`)
 
@@ -1793,6 +1798,10 @@ Replacement proof:
 	The proof for equivalences is similar.
 \end{proof}
 ```
+
+### Lem 12.7 (no TeX label)
+
+* **stronger** — every representative of a point, not only the residue-field morphism `t_p`; `f_i` flat only (GL26 also assumes `S` Noetherian and `f_i` proper, unused by the proof).  (`Spaces/Locus/Lemma127.lean`)
 
 ### Prop 12.8 (`prop:relatively_perfect_locus`)
 

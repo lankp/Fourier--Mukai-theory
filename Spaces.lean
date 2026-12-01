@@ -70,7 +70,6 @@ import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
-import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreCohomology
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
@@ -79,6 +78,7 @@ import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.FieldPoint
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.KernelTriangle

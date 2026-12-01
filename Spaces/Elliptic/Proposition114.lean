@@ -19,8 +19,9 @@ flat morphism from a Noetherian algebraic space.  Then `L(t')^*𝓘_{Δ_f} ≅ �
 `Y ×_X Y ×_X T` is `(Y ×_X T) ×_T (Y ×_X T)` = `pullback (pullback.snd f t) (pullback.snd f t)`,
 `t'` is `Statements.cubeMap f f t` (Setup 2.20 with `Y₁ = Y₂ = Y`), and `L(t')^*K` is
 `Statements.baseChangeKernel f f t K`; `𝓘_{Δ_f}` is `diagIdeal f = C_f[-1]`
-(`Spaces/Elliptic/DiagonalIdeal.lean`, where the identification with the ideal sheaf is
-discussed).  The statement is an isomorphism `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` (`Nonempty`), as in
+(`Spaces/Elliptic/DiagonalIdeal.lean`), isomorphic for `f` proper to the ideal sheaf of `Δ_f` in
+degree zero (`nonempty_diagIdeal_iso`); `proposition_11_4_idealSheaf` is the statement for the
+ideal sheaf itself.  The statement is an isomorphism `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` (`Nonempty`), as in
 the paper; `proposition_11_4_cone_of` is the same for `C_f`.
 
 ## Proof (differs from GL26's)

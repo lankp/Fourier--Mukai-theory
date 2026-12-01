@@ -60,7 +60,6 @@ import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
-import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
@@ -69,6 +68,7 @@ import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.KernelTriangle
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.FieldPoint
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
@@ -1520,18 +1520,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
 #print axioms RelativeFM.Spaces.Elliptic.globalFunctionsIsField_of_isIso
-#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.exists_generator_of_map
-#print axioms RelativeFM.Spaces.Elliptic.exists_finset_of_map
-#print axioms RelativeFM.Spaces.Elliptic.finite_of_map
-#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_eq_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.fibre_isIso_of_ne_zero
-#print axioms RelativeFM.Spaces.Elliptic.fibre_exists_generator
-#print axioms RelativeFM.Spaces.Elliptic.fibre_ext_eq_zero
-#print axioms RelativeFM.Spaces.Elliptic.fibre_finite
-#print axioms RelativeFM.Spaces.Elliptic.fibre_bounded
-#print axioms RelativeFM.Spaces.Elliptic.fibre_serre
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_transpose_comp
 #print axioms RelativeFM.Spaces.Elliptic.eq_id_of_transpose_comp
 #print axioms RelativeFM.Spaces.Elliptic.exists_iso_map_comp_eq
@@ -1539,6 +1527,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.exists_structureUnit_eq
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_shift_structureCone_iso
 #print axioms RelativeFM.Spaces.Elliptic.nonempty_diagIdeal_iso
+#print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_of_iso
+#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_idealSheaf
+#print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_idealSheaf
 #print axioms RelativeFM.Spaces.Locus.lemma_12_7
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_shift
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.theorem_10_13_premises
