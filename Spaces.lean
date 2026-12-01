@@ -68,6 +68,7 @@ import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
 import Spaces.Equivalences.Approximable

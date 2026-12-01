@@ -241,3 +241,7 @@ StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Gorenstein.Invariance
 StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
 StacksFrontier.AlgebraicGeometry.Duality.GorensteinMorphisms.OverAField
 StacksFrontier.AlgebraicGeometry.Variety.Defs.Fibre
+# wave14/gl26-section11 (Spaces/Elliptic/RepresentativeExtension.lean): Spec of an algebraic
+# closure lies in the site (`BigFppfSite.contains_spec_algebraicClosure`).  1 module beyond the
+# list above (total closure 6 570), free of MilnorPatching.Relative.
+StacksFrontier.AlgebraicGeometry.Spaces.PrimeResidueFieldSite

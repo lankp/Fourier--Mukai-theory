@@ -55,6 +55,7 @@ import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
+import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.Statement
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
@@ -1432,6 +1433,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.exists_fibre
 #print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv
 #print axioms RelativeFM.Spaces.Elliptic.isGorenstein_of_fibre
+#print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
+#print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
+#print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point
 -- GL26 Remark 2.6 (`Spaces/Equivalences/`), and its statement
 #print axioms RelativeFM.Spaces.Statements.remark_2_6Statement
 #print axioms RelativeFM.Spaces.Equivalences.isEquivalenceOn_inf
