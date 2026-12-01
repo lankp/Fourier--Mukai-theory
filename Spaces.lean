@@ -79,6 +79,7 @@ import Spaces.Elliptic.RepresentativeExtension
 import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.Statement
 import Spaces.Elliptic.StructureCone
+import Spaces.Elliptic.StructureTransform
 import Spaces.Equivalences.Approximable
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.Compact

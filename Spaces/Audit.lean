@@ -49,7 +49,9 @@ import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
+import Spaces.Elliptic.CounitComparison
 import Spaces.Elliptic.EndUnit
+import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGorenstein
@@ -58,7 +60,9 @@ import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114
 import Spaces.Elliptic.RepresentativeExtension
+import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.Statement
+import Spaces.Elliptic.StructureTransform
 import Spaces.Points.NonVacuity
 import Spaces.QuasiPerfectRest.NonVacuity
 import Spaces.Reflexive.NonVacuity
@@ -1534,3 +1538,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.existsUnique_desc_of_isColimit
 #print axioms RelativeFM.Spaces.Elliptic.finite_of_adjunction
 #print axioms RelativeFM.Spaces.Elliptic.bounded_of_adjunction
+#print axioms RelativeFM.Spaces.Elliptic.pull_structureUnit_counit
+#print axioms RelativeFM.Spaces.Elliptic.structureUnit_projectionFormulaMap
+#print axioms RelativeFM.Spaces.Elliptic.structureEval_eq
+#print axioms RelativeFM.Spaces.Elliptic.homEquiv_symm_structureBaseChange
+#print axioms RelativeFM.Spaces.Elliptic.exists_structureCounitLift
