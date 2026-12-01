@@ -44,13 +44,12 @@ import Spaces.Dbcoh.Proposition68
 import Spaces.Dbcoh.Reflecting
 import Spaces.Dbcoh.Theorem15
 import Spaces.Dbcoh.Theorem616
+import Spaces.Dbcoh.Triangulated
 import Spaces.Dbcoh.TorIndependent
 import Spaces.Dbcoh.TrivialFibre
 import Spaces.DescentAscent.Ascent
 import Spaces.DescentAscent.Generation
 import Spaces.DescentAscent.Lemma109
-import Spaces.DescentAscent.Cone
-import Spaces.DescentAscent.Inputs
 import Spaces.DescentAscent.Proposition1011
 import Spaces.DescentAscent.Proposition1011Two
 import Spaces.DescentAscent.Theorem1013
