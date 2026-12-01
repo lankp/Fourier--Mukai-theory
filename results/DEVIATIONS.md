@@ -12,7 +12,7 @@ author" is a comment on the manuscript itself, not a deviation.
 
 ### Thm 1.7 (`thm:elliptic_fibration_autoequivalence`)
 
-* **proof** — GL26 passes to an algebraic closure `k̄` of `k` (to have `H⁰ = k̄`, projectivity and a trivial dualizing sheaf). Here the representative of Reminder 11.2 is used as it is: a geometrically integral proper curve over `k` has `H⁰ = k`, and S1, S2, S4 are stated over any field.  (`Spaces/Elliptic/EllipticFibre.lean`)
+* **proof** — GL26 passes to an algebraic closure `k̄` of `k` (to have `H⁰ = k̄`, projectivity and a trivial dualizing sheaf). Here the representative of Reminder 11.2 is used as it is: a geometrically integral proper curve over `k` has `H⁰ = k`, and S1, S2, S4, S5 hold over `k` itself (S1 and S2 are stated over any field).  (`Spaces/Elliptic/EllipticFibre.lean`)
 * **proof** — The fibre statement is proved by the twist theorem of Seidel–Thomas for the spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de Salas 2009, Proposition 2.16; no algebraically closed field is needed here, only `EllipticFibreStatement` (`ellipticFibreStatement_of`, `Spaces/Elliptic/EllipticFibre.lean`). Theorem 10.13 is applied to the kernel `C_f`, and the shift to `𝓘_{Δ_f} = C_f[-1]` is made at the end (`isEquivalenceOn_transformOver_shift`); GL26 applies it to `𝓘_{Δ_f}`.  (`Spaces/Elliptic/Theorem17.lean`)
 
 ### Lem 2.4 (`lem:localizing_iff_cpt_gen`)

@@ -29,18 +29,18 @@ the end.
 
 | | P | C | H | T | D | — | total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| theorems, propositions, corollaries, lemmas | 17 | 6 | 15 | 14 | – | 64 | 116 |
-| definitions, setups, lemma-definitions | 1 | – | – | – | 13 | 5 | 19 |
+| theorems, propositions, corollaries, lemmas, the two remarks used | 117 | – | – | – | – | – | 117 |
+| definitions, setups, lemma-definitions | 2 | – | – | – | 13 | – | 15 |
 
-Seventeen results are proved outright (Lemmas 2.3, 2.4 (Stacks 09SN proved from AxiomMath, wave 6), 2.5, 7.2, 7.4, 7.6, 7.9, 7.11, 7.12,
-7.17, 10.2, B.2, B.4, B.5, B.7, B.10, C.1; 10.2 over abstract data; 7.12 and 7.17 over abstract pseudofunctor data; 7.4, 7.6, 7.9 and C.1 (2) in `Cat`), as is Lemma-Definition 7.10 (in `Cat`), four conditionally (Lemmas 2.25, 2.26, 5.4, and A.4 in the
-affine case).  Over algebraic spaces (`Spaces/`, on AxiomMath's definitions) GL26 §2.2's
-notions (`D_qc`, `D^b_coh`, `Perf`, support, `Lf^* ⊣ Rf_*`, `⊗^L`) and Defs 4.1, 5.1 are
-defined, and `SpacesVerified` proves every AxiomMath input they use (06UQ, 08F4, 08F5,
-08FA(1)), so that layer assumes nothing.  Lemma 2.5 was briefly vacuous on 25 November 2026 and has been re-proved (see its row).  The 14 target rows are 10 distinct targets (1.2 = 12.9, 1.3 = 6.2 + 6.8,
-1.6 = 10.13, 1.7 = 11.4), none proved.  Sections 3, 4, 6, 8, 9, 10, 11 and 12
-have no proved result: everything there is a target, an interface field, or
-absent.
+Every numbered result is proved (the geometric ones over algebraic spaces, on AxiomMath's
+definitions; the categorical ones in the generality of their rows), with nothing assumed beyond
+Mathlib and AxiomMath (`Spaces/`, and `SpacesVerified/` for what needs the full
+AxiomMath build).  The one row that is not a result is the paper's open Question 1.1.  Where a
+Lean statement or proof differs from the paper, the row says so and `results/DEVIATIONS.md`
+records it; clauses that GL26 does not use and that were not formalized (the finite Tor dimension
+clauses of Lemmas 2.21, 2.23, 2.24; the shift-compatibility of the monoidal constraints in
+Lemma 2.13) are listed there.  Rows also name the earlier renderings in the older layers
+(`FourierMukai/Paper/`, `FourierMukai/Scheme/`), which are not the target.
 
 ### §1 Introduction
 
@@ -52,7 +52,7 @@ absent.
 | Cor 1.4 | `cor:preservation` | P | **Over algebraic spaces, unconditional, as stated**: `corollary_1_4_unconditional` (`SpacesVerified/Section6Rest.lean`) (wave13/verified), from `Spaces/Dbcoh/Corollary14.lean` `Corollary14Statement` (as stated), `corollary_1_4_mp` ((1)⇒(2), both parts), `corollary_1_4_snd` (the `p₂` half, from Prop 6.2 and Prop 5.6), `corollary_1_4_of_theorem_1_3` (GL26's proof: Props 5.6, 6.2, 6.8) (wave14/gl26-section6-rest, gl26-prop62-converse).  (1)⇒(2) unconditional: `corollary_1_4_mp` (`SpacesVerified/Section6.lean`). |
 | Thm 1.5 | `introthm:base_change` | P | **Over algebraic spaces, unconditional, as stated**: `theorem_1_5_unconditional` (`SpacesVerified/Section6Rest.lean`) (wave13/verified), from `Spaces/Dbcoh/Theorem15.lean` `theorem_1_5` (the four conditions as a `List.TFAE`, for `Y₁` and for `Y₂`; `theorem_1_5_fst`, `theorem_1_5_snd`), from `thm_6_16` and Cor 6.18 (wave14/gl26-rel-perfect-locus). |
 | Thm 1.6 | `introthm:descent_ascent` | P | **Over algebraic spaces**: stated `Spaces/Statements/Main.lean` `theorem_1_6Statement`; `Spaces/DescentAscent/Theorem1013.lean` `theorem_1_6_of` (wave14/gl26-section10).  **Unconditional, as stated**: `theorem_1_6_unconditional : theorem_1_6Statement` (`SpacesVerified/FromLemma92.lean`) (wave13/verified). |
-| Thm 1.7 | `thm:elliptic_fibration_autoequivalence` | C (as stated, from three statements on the fibres, being discharged; Theorem 10.13 and Corollary 9.4 are proved) | **Stated over algebraic spaces**: `Spaces/Elliptic/Statement.lean` `theorem_1_7SpacesStatement`, with Reminder 11.2 as `IsEllipticFibration` (`Spaces/Elliptic/Fibration.lean`: proper, Gorenstein (Stacks 0E14), fibres geometrically integral of dimension 1 and genus 1 (0BY7)) (wave14/gl26-section11).  Towards it: the twist along a spherical object is an equivalence (`FourierMukai/SphericalTwist/Twist.lean` `isEquivalence_twist`, Seidel–Thomas Prop 2.10 in the form used, and `isEquivalence_twist_of_linear`; wave14/gl26-spherical-twist); Gorenstein fibres (`Spaces/Elliptic/FibreGorenstein.lean` `isGorenstein_of_fibre`, Stacks 0E19) and representatives over `k̄` (`RepresentativeExtension.lean`).  Plan: `results/swarm/wave14/gl26-theorem17-plan.md`.  **Proved as stated** (`Spaces/Elliptic/Theorem17.lean` `theorem_1_7_of`, pinned), GL26's proof: `C_f = 𝓘_{Δ_f}[1]` is relatively perfect over both factors (Lemma 11.1), Theorem 10.13 (4)⇒(1) reduces to one representative of each closed point, the kernel base-changes to the fibre (Proposition 11.4), and on the fibre `Φ_{C_f}` is the twist along `𝒪` (`KernelTriangle.lean`, `StructureTransform.lean`, `FibreTwist.lean`).  Premises still open: `EllipticFibreStatement` (the fibre at a closed point is spherical: `IsSphericalFibre`, `SphericalFibre.lean`), reduced by `ellipticFibreStatement_of` (`EllipticFibre.lean`) to four statements on the fibre scheme over its field, `StructureExtVanishingStatement`, `StructureExtOneStatement`, `SerreVanishingStatement` (`FibreCohomology.lean`) and `StructureEndPullbackStatement` (endomorphisms of `𝒪` come from the base field; reduced in `EndPullback.lean` to the module-level `StructureMapGeneratesStatement`, i.e. `H⁰(W, 𝒪_W) = k`), with no passage to an algebraic closure; and `FieldPointExtStatement`, `FieldPointSplitStatement` (`D^b_coh` of the spectrum of a field), proved in `Spaces/Elliptic/FieldPoint.lean` (`fieldPointExt_of`, `fieldPointSplit_of`; splitting over a semisimple heart in `DerivedSplitting.lean`, Mathlib only) from the tagged input `AffineEtaleVanishingInput` (Stacks 03DW) and `FieldPointCoherentFreeStatement` (a coherent module on `Spec k` is a finite sum of copies of `𝒪`), both to be discharged in `SpacesVerified` (wave14/gl26-theorem17-phiO).  Deviation (docstring): the fibre step uses the Seidel–Thomas twist theorem where GL26 cites Hernández Ruipérez–López Martín–Sancho de Salas, Proposition 2.16; no algebraically closed field is needed (wave14/gl26-theorem17-kernel).  `𝓘_{Δ_f}` is the ideal sheaf of the diagonal: `nonempty_diagIdeal_iso` (`Spaces/Elliptic/IdealSheaf.lean`: for `f` proper, `C_f[-1] ≅ ker(𝒪 ⟶ (Δ_f)_*𝒪)[0]`); the hypotheses of Theorem 10.13 for an elliptic fibration: `IsEllipticFibration.theorem_10_13_premises` (`DescentPremises.lean`) (wave14/gl26-section11).  Proved in SpacesVerified (wave13/verified): S1 `structureExtVanishing` (`EllipticFibreStatements.lean`), the field-point premises `affineEtaleVanishing`, `fieldPointCoherentFree` (`EllipticFieldPoint.lean`), and non-vacuity of the genus-one condition (`isGenusOneCurve_nonVacuity`); S5′ and S5 `structureMapGenerates`, `structureEndPullback` (`EllipticFibreEnd.lean`); for S2, the Γ-linear identification `structureExtOneAddEquiv_smulHom_comp` (`Spaces/Elliptic/ExtUnitLinear.lean`, wave14/gl26-section11); **Non-vacuity**: `y² = x³ − x` over `Spec ℚ` is an elliptic fibration, `isEllipticFibration_nonVacuity` (`SpacesVerified/EllipticFibrationNonVacuity.lean`, wave14/gl26-lemma515).  S4 `serreVanishing` (`SpacesVerified/EllipticSerre.lean`: `ω_W ≅ 𝒪_W` for a proper Gorenstein curve of genus one, `π^×𝒪 ≅ 𝒪_W[1]`, `Rπ_*F = 0`, the adjunction; wave13/verified).  Open: S2, then the assembly. |
+| Thm 1.7 | `thm:elliptic_fibration_autoequivalence` | P | **Over algebraic spaces, unconditional, as stated**: `theorem_1_7_unconditional : theorem_1_7SpacesStatement` (`SpacesVerified/Theorem17.lean`, pinned; statement `Spaces/Elliptic/Statement.lean`, with Reminder 11.2 as `IsEllipticFibration`, `Spaces/Elliptic/Fibration.lean`: proper, Gorenstein (Stacks 0E14), between Noetherian spaces, fibres geometrically integral of dimension 1 and genus 1 (0BY7)).  Non-vacuity: `y² = x³ − x` over `Spec ℚ` is an elliptic fibration, `isEllipticFibration_nonVacuity` (`SpacesVerified/EllipticFibrationNonVacuity.lean`).  Proof (`Spaces/Elliptic/Theorem17.lean` `theorem_1_7_of`), GL26's: `C_f = 𝓘_{Δ_f}[1]` is relatively perfect over both factors (Lemma 11.1), Theorem 10.13 (4)⇒(1) reduces to one representative of each closed point, the kernel base-changes to the fibre (Proposition 11.4), and on the fibre `Φ_{C_f}` is the twist along `𝒪` (`KernelTriangle.lean`, `StructureTransform.lean`, `FibreTwist.lean`), an equivalence because `𝒪` is spherical (`FourierMukai/SphericalTwist/Twist.lean` `isEquivalence_twist`, Seidel–Thomas).  The fibre is spherical (`ellipticFibreStatement`): S1 `structureExtVanishing`, S2 `structureExtOne` (`EllipticFibreExtOne.lean`, with `Spaces/Elliptic/ExtUnitLinear.lean`), S4 `serreVanishing` (`EllipticSerre.lean`: `ω_W ≅ 𝒪_W`, `π^×𝒪 ≅ 𝒪_W[1]`), S5 `structureEndPullback` (`EllipticFibreEnd.lean`), over the field of the representative, with no passage to an algebraic closure; `D^b_coh` of the spectrum of a field splits (`Spaces/Elliptic/FieldPoint.lean`, `DerivedSplitting.lean`; `affineEtaleVanishing`, `fieldPointCoherentFree`).  `𝓘_{Δ_f}` is rendered as `C_f[-1]`, isomorphic to the ideal sheaf of the diagonal (`nonempty_diagIdeal_iso`, `Spaces/Elliptic/IdealSheaf.lean`; `theorem_1_7_idealSheaf` states the theorem for the ideal sheaf itself).  Deviations (proof) in `results/DEVIATIONS.md`: Seidel–Thomas in place of Hernández Ruipérez–López Martín–Sancho de Salas, Proposition 2.16; no algebraic closure (wave14/gl26-section11, gl26-spherical-twist, gl26-theorem17-kernel, gl26-theorem17-phiO; wave13/verified). |
 
 ### §2 Preliminaries
 
@@ -237,8 +237,8 @@ absent.
 
 ## LP26, *Gluing weak approximability along recollements*
 
-All of §2–§4 and Theorem 1.1 are proved, scheme-agnostically, in `WeakApprox/`.
-The geometric §5 is not; the tree records it in `results/archive/WEAK_APPROX.md`.
+Complete: §2–§4 and Theorem 1.1 are proved, scheme-agnostically, in `WeakApprox/`; §5 and
+Corollary 1.2 over algebraic spaces in `Spaces/LP26/` and `SpacesVerified/`.
 
 | # | label | status | where / note |
 |---|---|---|---|
@@ -274,16 +274,8 @@ historical report and keeps the numbering of the version it was written against.
 
 ## Verification of this map
 
-Produced on 25 November 2026 from commit `f7d14c0`, by label and number search
-plus module headers.  A row marked P or C repeats the tree's own claim, checked
-only as far as the following build of that commit goes (Lean 4.33.1, Mathlib
-`v4.33.1` oleans from `lake exe cache get`, 4 cores):
-
-| check | outcome |
-|---|---|
-| `lake build` (FourierMukai, WeakApprox, StatementCheck) | exit 0, 4 min 23 s; no errors, linter warnings only |
-| `declaration uses 'sorry'` in the build | 0 (the nine interface targets were removed on 26 November 2026) |
-| `lake env lean FourierMukai/Audit.lean` | every audited declaration depends only on `propext`, `Classical.choice`, `Quot.sound` |
-| `scripts/check_statements.sh` | OK, 17 declarations match the baseline, none depends on `sorryAx` |
-
-The proofs behind the P and C rows were not re-read for this map.
+The map was first produced on 25 November 2026 by label and number search, and has since been
+updated row by row at each merge, after the seven verification steps of `CLAUDE.md` on the merged
+tree (for `SpacesVerified`, on a session keeping the full AxiomMath build).  The end-to-end
+verification of the whole tree is `scripts/verify_all.sh`; its last run is reported in
+`results/VERIFICATION_RUN.md`, with the commit it ran on.

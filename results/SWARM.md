@@ -161,11 +161,12 @@ the tasks of wave 14 listed above are merged, and later tasks of 30 Nov – 1 De
 the assembly of Theorem 1.7, the deviations ledger) are recorded in the commit history and in
 `results/swarm/wave14/`.
 
-Open (`results/TODO.md`): Theorem 1.7 and the paper's Question 1.1.  Two sessions work on them:
+Open (`results/TODO.md`): the paper's Question 1.1 only; Theorem 1.7 is proved
+(`theorem_1_7_unconditional`, merged 1 Dec).  Last tasks of the sessions:
 
 | session | task |
 |---|---|
-| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | merged 1 Dec: unconditional Props 9.3, 9.6 (as stated) and 6.8, `AffineEtaleVanishingInput`, `FieldPointCoherentFreeStatement`, S1, S4, S5′, S5; now the fibre statement S2 of `Spaces/Elliptic/`; `theorem_1_7_unconditional` with a non-vacuity instance |
+| `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, persistent verifier, full build) | merged 1 Dec: unconditional Props 9.3, 9.6 (as stated) and 6.8; S1, S2, S4, S5′, S5 and the field-point premises; `theorem_1_7_unconditional`; next: the end-to-end verification |
 | `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, full build) | merged 1 Dec: `upperTimesBeta` = the base change map of Tag 0E5D, `lemma_9_1_of_unconditional`; an elliptic fibration with nonempty base (`isEllipticFibration_nonVacuity`) |
 | `wave14/gl26-section11` (`session_0111iGd5nb7MnPH6FhAQCYb3`) | merged 1 Dec: for S2, naturality and Γ-linearity of `Elliptic.homStructureObjAddEquiv` (`Spaces/Elliptic/ExtUnitLinear.lean`); free |
 

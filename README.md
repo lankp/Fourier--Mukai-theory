@@ -23,7 +23,9 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-2 items are still to do: Theorem 1.7 (proved from statements on the fibres that are being discharged) and the paper's open Question 1.1
+Every numbered result of GL26 is formalized; the one item left on the to-do list is the paper's
+open Question 1.1.  Where a Lean statement or proof differs from the paper, the difference is
+recorded in [`results/DEVIATIONS.md`](results/DEVIATIONS.md)
 ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
@@ -38,7 +40,7 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
 | §9 Base change for adjoints | done: Lemmas 9.1, 9.2, 9.5, Corollary 9.4, and Propositions 9.3, 9.6 with the paper's hypotheses (unconditional) |
 | §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
-| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4.  Theorem 1.7 is proved as stated from three statements on the fibres (the fibre at a closed point is spherical; `D^b_coh` of the spectrum of a field), which are being discharged |
+| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4, Theorem 1.7 (with an example: `y² = x³ − x` over `Spec ℚ`) |
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
 | Appendix A | **done** |
 | Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
@@ -105,7 +107,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 ```bash
 scripts/check_statements.sh              # 23 results (Mathlib only)
 scripts/check_statements.sh --spaces     # 13 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 591 results (unconditional)
+scripts/check_statements.sh --verified   # 594 results (unconditional)
 ```
 
 Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
