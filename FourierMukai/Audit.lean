@@ -130,6 +130,49 @@ open RelativeFM
 #print axioms RelativeFM.Trans.lemma_B5_existsUnique
 #print axioms RelativeFM.Trans.lemma_B5_iff
 #print axioms RelativeFM.Trans.lemma_B5_equivalence
+-- GL26 Definitions B.8, B.9, the 2-category `Triang` (`Prelim/TriangTwoCategory.lean`):
+#print axioms RelativeFM.Triang.instBicategory
+#print axioms RelativeFM.Triang.forget
+#print axioms RelativeFM.Triang.forget_faithful
+#print axioms RelativeFM.Triang.adjunctionOfCommShift
+#print axioms RelativeFM.Triang.Adjunction.toCat
+#print axioms RelativeFM.Triang.isAdjunctionInTriang_iff
+#print axioms RelativeFM.Triang.nonempty_triangCat
+#print axioms RelativeFM.Triang.nonempty_adjunction
+-- GL26 Lemma C.1 in a bicategory and in `Triang` (`Prelim/AdjunctionUnitsBicategory.lean`):
+#print axioms RelativeFM.Bicategorical.unitsComparison_eq_conjugateEquiv
+#print axioms RelativeFM.Bicategorical.unit_eq_iff
+#print axioms RelativeFM.Bicategorical.counit_eq_iff
+#print axioms RelativeFM.Bicategorical.unit_comp_whiskerLeft_unitsComparison
+#print axioms RelativeFM.Bicategorical.unitsComparison_whiskerRight_comp_counit
+#print axioms RelativeFM.Bicategorical.lemma_C_1
+#print axioms RelativeFM.Triang.lemma_C_1
+#print axioms RelativeFM.Triang.unitsComparison_τ
+#print axioms RelativeFM.Adjunction.twist_commShift
+#print axioms RelativeFM.Adjunction.unitsComparison_commShift
+-- GL26 Lemmas 7.4, 7.6, 7.9 in a bicategory and in `Triang` (`Prelim/MatesBicategory.lean`):
+#print axioms RelativeFM.Bicategorical.mateEquiv_eq_iff_unitSquare
+#print axioms RelativeFM.Bicategorical.mateEquiv_eq_iff_counitSquare
+#print axioms RelativeFM.Bicategorical.lemma_7_4
+#print axioms RelativeFM.Bicategorical.lemma_7_6
+#print axioms RelativeFM.Bicategorical.lemma_7_9_id
+#print axioms RelativeFM.Bicategorical.lemma_7_9_comp
+#print axioms RelativeFM.Triang.mateEquiv_τ
+#print axioms RelativeFM.Triang.conjugateEquiv_τ
+#print axioms RelativeFM.Triang.lemma_7_4
+#print axioms RelativeFM.Triang.lemma_7_6
+#print axioms RelativeFM.Triang.lemma_7_9_id
+#print axioms RelativeFM.Triang.lemma_7_9_comp
+-- GL26 Lemma-Definition 7.10 in a bicategory and in `Triang`
+-- (`Prelim/AdjointEquivalenceBicategory.lean`):
+#print axioms RelativeFM.Bicategorical.postcompAdjunction
+#print axioms RelativeFM.Bicategorical.representablyFullyFaithful_left_iff_isIso_unit
+#print axioms RelativeFM.Bicategorical.representablyFullyFaithful_right_iff_isIso_counit
+#print axioms RelativeFM.Bicategorical.leftComparison_eq_conjugateEquiv_symm
+#print axioms RelativeFM.Bicategorical.unit_comp_leftComparison_whiskerRight
+#print axioms RelativeFM.Bicategorical.whiskerLeft_leftComparison_comp_counit
+#print axioms RelativeFM.Bicategorical.lemmaDef_7_10
+#print axioms RelativeFM.Triang.lemmaDef_7_10
 #print axioms RelativeFM.lemma_B7
 #print axioms RelativeFM.lemma_B7_natTrans
 #print axioms RelativeFM.natTransCommShift_of_one

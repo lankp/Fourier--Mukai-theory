@@ -292,7 +292,7 @@ theorem isRelativelyPerfect_of_forall_mem_perfectFibreLocus (hS' : IsNoetherianS
     IsQuasiAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom B S hS sq.flip)
       (IsQuasiAffineHom.of_isPullback
         (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f x.hom).flip)
-        (isQuasiAffineHom_hom hZ hS'.2.1 x))
+        (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x))
   obtain ⟨hGq', hG'⟩ := isCompactGeneratorQc_pull h32 hZ h08F4 h08FA h09M8 hpp h073B h073B2 c'
     hc' hW'.1 hW'.2.1 hW.1 hW.2.1 G hG
   have hq : IsQuasiPerfect γ ((pull c').obj K) :=
