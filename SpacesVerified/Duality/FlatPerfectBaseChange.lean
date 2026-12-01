@@ -312,7 +312,21 @@ the first is invertible by
 
 Deviation (statement): In case (1), `f` is assumed perfect where GL26 asks `f` to be of finite
 Tor dimension; for `f` of finite type with locally Noetherian target the two agree (Stacks 068B),
-but that equivalence is not proved here. -/
+but that equivalence is not proved here.
+
+Deviation (statement): of Lemma 2.23, the second part, case (1), is proved for flat `v` (this
+theorem); the second part, case (2) (`D^+_qc`), for `v` étale quasi-affine or a quasi-compact open
+immersion (`isIso_upperTimesBaseChange_app_of_isEtale`,
+`isIso_upperTimesBaseChange_app_of_isOpenImmersion`); the first part, case (2), for `v` étale
+quasi-affine or open (`lemma_2_23_shriek_etale`, `lemma_2_23_shriek_open`).  Not formalized: the
+first part, case (1) (`Lu^*g^! ⟶ f^!Lv^*` on all of `D_qc` for `f` of finite tor-dimension), and
+case (2) of either part for flat `v` that is neither étale nor an open immersion.  GL26 does not
+use them: Lemma 2.23 is applied in the proof of Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,
+first part on `D^+_qc` along étale morphisms from affine schemes, quasi-affine by Lemma 2.19) and
+in the proof of Lemma 9.1 (`lem:base_change_relative_formula`, second part, case (1), along étale
+morphisms; `BaseChangeAdjoints.lemma_9_1` uses this theorem).  The first part, case (1), seems
+obtainable from Neeman, arXiv:1406.7599, Proposition 11.13 (i), through his Theorem 6.10, by the
+route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

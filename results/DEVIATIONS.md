@@ -247,13 +247,19 @@ Replacement statement:
 \end{lemma}
 ```
 
+### Lem 2.21 (`lem:neeman186`)
+
+* **statement** — of the four cases of Lemma 2.21, cases (2), (3), (4) are proved (`lemma_2_21_proper_g_exists`, `lemma_2_21_proper_comp_exists`, this theorem); case (1) (`ρ(f,g)` invertible on all of `D_qc(X)` for `f` of finite tor-dimension) is not formalized. GL26 does not use case (1): Lemma 2.21 is applied in the proof of Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`) and in the example-claim `cmp:ex:unit`, both times to objects of `D^+_qc` (case (4); the second use is also covered by cases (2) and (3)). Case (1) seems obtainable from Neeman, arXiv:1406.7599, Proposition 9.12 (i), through his Theorem 6.10, by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued.  (`SpacesVerified/Duality/Nagata.lean`)
+
 ### Lem 2.23 (`lem:neeman188`)
 
 * **statement** — In case (1), `f` is assumed perfect where GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally Noetherian target the two agree (Stacks 068B), but that equivalence is not proved here.  (`SpacesVerified/Duality/FlatPerfectBaseChange.lean`)
+* **statement** — of Lemma 2.23, the second part, case (1), is proved for flat `v` (this theorem); the second part, case (2) (`D^+_qc`), for `v` étale quasi-affine or a quasi-compact open immersion (`isIso_upperTimesBaseChange_app_of_isEtale`, `isIso_upperTimesBaseChange_app_of_isOpenImmersion`); the first part, case (2), for `v` étale quasi-affine or open (`lemma_2_23_shriek_etale`, `lemma_2_23_shriek_open`). Not formalized: the first part, case (1) (`Lu^*g^! ⟶ f^!Lv^*` on all of `D_qc` for `f` of finite tor-dimension), and case (2) of either part for flat `v` that is neither étale nor an open immersion. GL26 does not use them: Lemma 2.23 is applied in the proof of Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`, first part on `D^+_qc` along étale morphisms from affine schemes, quasi-affine by Lemma 2.19) and in the proof of Lemma 9.1 (`lem:base_change_relative_formula`, second part, case (1), along étale morphisms; `BaseChangeAdjoints.lemma_9_1` uses this theorem). The first part, case (1), seems obtainable from Neeman, arXiv:1406.7599, Proposition 11.13 (i), through his Theorem 6.10, by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued.  (`SpacesVerified/Duality/FlatPerfectBaseChange.lean`)
 
 ### Lem 2.24 (`lem:neeman189`)
 
 * **stronger** — GL26 states the lemma for `f` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`. Here `f` is any morphism satisfying the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact and quasi-separated, `X` quasi-separated); a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is one (`IsNoethSepFpHom.isQcqsHom`), and `lemma_2_24_chi_noeth` states the paper's case.  (`SpacesVerified/Duality/Chi.lean`)
+* **statement** — the last clause of Lemma 2.24 (`σ(f,E,G)` invertible for all `E, G ∈ D_qc(X)` when `f` is of finite tor-dimension) is not formalized. GL26 does not cite Lemma 2.24 elsewhere. The clause seems obtainable from Neeman, arXiv:1406.7599, Proposition 13.11, through his Theorem 6.10, by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued.  (`SpacesVerified/Duality/Sigma.lean`)
 
 Replacement statement:
 
