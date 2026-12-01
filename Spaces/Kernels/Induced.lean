@@ -21,19 +21,18 @@ kernels** if it is of the form `Φ_w`.
   components `Rq_*(Lp^*A ⊗^L w)` (`transformOverMap_app`).  It is functorial in `w`
   (`transformOverMap_id`, `transformOverMap_comp`).
 * `IsInducedByKernelMorphism α`: `α = Φ_w` for some `w`.
-* `spanTransform_commShift`: `Φ_K` commutes with the shifts (from `Lp^*`, `- ⊗^L K`, `Rq_*`).
-* `InducedCommShiftStatement` (statement only): `Φ_w` commutes with the shifts, i.e. is a
-  2-morphism of `Triang` (Definition B.6, `def:trinat_trans`; Mathlib's `NatTrans.CommShift`), for
-  the shift structures `spanTransform_commShift` of `Φ_M`, `Φ_N`.
+* `spanTransform_commShift`, `transformOver_commShift`: `Φ_K` commutes with the shifts (from
+  `Lp^*`, `- ⊗^L K`, `Rq_*`).
+* `spanTransformMap_commShift`, `transformOverMap_commShift`: `Φ_w` commutes with the shifts, i.e.
+  is a 2-morphism of `Triang` (Definition B.6, `def:trinat_trans`; Mathlib's `NatTrans.CommShift`),
+  from the two-variable shift structure `commShift₂` of AxiomMath's derived tensor product.
 
 ## Deviations
 
 * `Φ_w` is defined on all of `D(𝒪_{Y₁})` and for any kernels (GL26: `A ∈ D_qc(Y₁)`, `M, N` in
   `D_qc`, `f_i` proper flat between Noetherian spaces); the hypotheses are not needed to define it.
-* GL26 calls `Φ_w` a 2-morphism in `Triang`.  That it commutes with the shifts is
-  `InducedCommShiftStatement`, not proved here: AxiomMath's derived tensor product gives the
-  compatibility of `- ⊗^L L` with the shifts for each `L` separately
-  (`DerivedTensorProduct.commShift_left`), not its naturality in `L`.
+* `Triang` is rendered as triangulated categories with functors and natural transformations that
+  commute with the shifts (Mathlib's `Functor.CommShift`, `NatTrans.CommShift`).
 -/
 
 noncomputable section
@@ -120,13 +119,30 @@ instance spanTransform_commShift {Y₁ Y₂ W : AlgebraicSpaces B S hS} (p : W �
     (K : D B S hS W) : (spanTransform p q K).CommShift ℤ :=
   inferInstanceAs ((pull p ⋙ (tensor W).flip.obj K ⋙ push q).CommShift ℤ)
 
-/-- **Definition C.3** (`cmp:def:induced`), the clause "`Φ_w` is a 2-morphism in `Triang`"
-(statement only; module docstring): for a span `Y₁ ←p− W −q→ Y₂` and `w : M ⟶ N` in `D(𝒪_W)`,
-`Φ_w` commutes with the shifts (Mathlib's `NatTrans.CommShift`, GL26 Definition B.6), `Φ_M` and
-`Φ_N` carrying the shift structures of `Lp^*` (`LP26.pull_commShift`), `- ⊗^L M`
-(`QuasiPerfectRest.tensorFlipObj_commShift`) and `Rq_*` (`Mates.push_commShift`). -/
-def InducedCommShiftStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
-  ∀ {Y₁ Y₂ W : AlgebraicSpaces B S hS} (p : W ⟶ Y₁) (q : W ⟶ Y₂) {M N : D B S hS W}
-    (w : M ⟶ N), NatTrans.CommShift (spanTransformMap p q w) ℤ
+/-- **Definition C.3** (`cmp:def:induced`), the clause "`Φ_w` is a 2-morphism in `Triang`": for a
+span `Y₁ ←p− W −q→ Y₂` and `w : M ⟶ N` in `D(𝒪_W)`, `Φ_w` commutes with the shifts (Mathlib's
+`NatTrans.CommShift`, GL26 Definition B.6), `Φ_M`, `Φ_N` carrying `spanTransform_commShift`.
+`- ⊗^L w` commutes with the shifts by the two-variable shift structure `commShift₂` of AxiomMath's
+derived tensor product (`Functor.CommShift₂.commShift_flip_map`); whiskering by `Lp^*` and `Rq_*`
+preserves this. -/
+instance spanTransformMap_commShift {Y₁ Y₂ W : AlgebraicSpaces B S hS} (p : W ⟶ Y₁)
+    (q : W ⟶ Y₂) {M N : D B S hS W} (w : M ⟶ N) :
+    NatTrans.CommShift (spanTransformMap p q w) ℤ := by
+  have : NatTrans.CommShift ((tensor W).flip.map w) ℤ :=
+    (smallEtaleDerivedTensorProduct B S hS W).commShift₂.commShift_flip_map w
+  exact inferInstanceAs (NatTrans.CommShift (Functor.whiskerLeft (pull p)
+    (Functor.whiskerRight ((tensor W).flip.map w) (push q))) ℤ)
+
+/-- `Φ_K` over `Z` commutes with the shifts (`spanTransform_commShift`). -/
+instance transformOver_commShift {Y₁ Y₂ Z : AlgebraicSpaces B S hS} (g₁ : Y₁ ⟶ Z) (g₂ : Y₂ ⟶ Z)
+    (K : D B S hS (pullback g₁ g₂)) : (transformOver g₁ g₂ K).CommShift ℤ :=
+  spanTransform_commShift _ _ K
+
+/-- **Definition C.3** (`cmp:def:induced`): `Φ_w : Φ_M ⇒ Φ_N` is a 2-morphism of `Triang`
+(`spanTransformMap_commShift` for the span of `Y₁ ×_Z Y₂`). -/
+instance transformOverMap_commShift {Y₁ Y₂ Z : AlgebraicSpaces B S hS} (g₁ : Y₁ ⟶ Z)
+    (g₂ : Y₂ ⟶ Z) {M N : D B S hS (pullback g₁ g₂)} (w : M ⟶ N) :
+    NatTrans.CommShift (transformOverMap g₁ g₂ w) ℤ :=
+  spanTransformMap_commShift _ _ w
 
 end RelativeFM.Spaces.Kernels

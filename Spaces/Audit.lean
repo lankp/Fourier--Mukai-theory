@@ -1483,4 +1483,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Kernels.transformOverMap_comp
 #print axioms RelativeFM.Spaces.Kernels.IsInducedByKernelMorphism
 #print axioms RelativeFM.Spaces.Kernels.spanTransform_commShift
-#print axioms RelativeFM.Spaces.Kernels.InducedCommShiftStatement
+#print axioms RelativeFM.Spaces.Kernels.transformOver_commShift
+#print axioms RelativeFM.Spaces.Kernels.spanTransformMap_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOverMap_commShift
