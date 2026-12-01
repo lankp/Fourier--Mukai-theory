@@ -22,9 +22,9 @@ equivalence is not proved).  Proof: Neeman's Lemma 5.20 (i) for open immersions
 `Lv^*Rg_*c ≅ Rf_*Lu^*c` perfect holds by Stacks 0E4U for `f` (`isPerfect_pull_push_of_isPerfect`,
 Neeman's Corollary 5.18 (i)).
 
-Deviation (statement): GL26 states case (1) with `f`, the base change of `g` along `v`, of finite
-Tor dimension.  Here `g` is assumed perfect (then so is `f`, Stacks 0E4R for flat `v`).  This is
-the form used for GL26 Lemma 9.1, where `g` is flat.
+This is the étale case of `isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect`
+(`FlatPerfectBaseChange.lean`), with `g` perfect (then so is `f`, Stacks 0E4R for flat `v`), the
+form used for GL26 Lemma 9.1, where `g` is flat.
 
 Proof: the argument of `isIso_upperTimesBaseChange_app_of_isEtale` (Stacks 0E5I; Neeman,
 arXiv:1406.7599, Lemma 5.20 (ii)), with the trace maps at a perfect generator `M` of `D_qc(X)`
