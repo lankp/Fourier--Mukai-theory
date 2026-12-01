@@ -20,6 +20,10 @@ import StacksFrontier.AlgebraicGeometry.Spaces.OpenSubspaceCorrespondence
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.EtaleLocalProperty
 import StacksFrontier.AlgebraicGeometry.FormalSpace.ModificationCompletionDescent
 import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.Summands
+import StacksFrontier.AlgebraicGeometry.Spaces.StrictTransformIsoNearClosure
+import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactFpqcLocalAtTarget
+import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactPointSpace
+import StacksFrontier.AlgebraicGeometry.Spaces.PointsTopology
 
 /-!
 # The perfect locus of a pseudo-coherent object of an algebraic space
@@ -304,6 +308,90 @@ theorem exists_lift_perfectLocusι (hZ : B.Contains (⊤_ Scheme.{u}))
   ⟨ObjectProperty.homMk (Subfunctor.lift v.hom h),
     ObjectProperty.hom_ext _ (Subfunctor.lift_ι v.hom h)⟩
 
+/-- **Compact open neighbourhoods inside the perfect locus**: if `v : Y ⟶ Z` maps the points of a
+quasi-compact `Y` into the perfect locus of `C`, then the image of `|Y|` lies in a compact open
+subset of the perfect locus: a finite union of images of étale morphisms from affine objects
+along which `C` is perfect (Stacks 03FX at a point; the images are open, Stacks 03IR). -/
+theorem exists_isCompact_isOpen_subset_perfectLocus {Y : AlgebraicSpaces B S hS} (v : Y ⟶ Z)
+    (hYqc : IsQuasiCompactSpace B S hS Y.1)
+    (hv : Set.range (pointsMap B S hS Y.1 v.hom) ⊆ perfectLocus C) :
+    ∃ T : Set (points B S hS Z.1), IsOpen T ∧ IsCompact T ∧ T ⊆ perfectLocus C ∧
+      Set.range (pointsMap B S hS Y.1 v.hom) ⊆ T := by
+  have key : ∀ z ∈ perfectLocus C, ∃ U : Set (points B S hS Z.1),
+      IsOpen U ∧ IsCompact U ∧ U ⊆ perfectLocus C ∧ z ∈ U := by
+    rintro z ⟨T, e, he, ⟨t, rfl⟩, hC⟩
+    obtain ⟨W, b, hWa, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS (yoneda.obj T)
+      (isAlgebraicSpace_yoneda B S hS T) t
+    have := isMultiplicative_presheaf_etale B S hS
+    have he' := MorphismProperty.comp_mem _ b e hb he
+    let bS : (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS) ⟶
+        ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ := ObjectProperty.homMk b
+    let eS : (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶
+        Z :=
+      ObjectProperty.homMk e
+    have hC' : (smallEtaleRingedSite B S hS (yoneda.obj W)
+        (isAlgebraicSpace_yoneda B S hS W)).IsPerfect
+        ((smallEtaleDerivedModulePullback B S hS
+          (ObjectProperty.homMk (b ≫ e) : (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ :
+            AlgebraicSpaces B S hS) ⟶ Z)).obj C) :=
+      RingedSite.IsPerfect.of_iso _ (isPerfect_smallEtaleDerivedModulePullback bS _ hC)
+        ((smallEtaleDerivedModulePullbackCompIso B S hS bS eS).app C ≪≫
+          (smallEtaleDerivedModulePullbackCongr B S hS (ObjectProperty.hom_ext _ rfl)).app C)
+    have : CompactSpace (points B S hS (yoneda.obj W)) :=
+      (isQuasiCompactSpace_iff_compactSpace_points B S hS _
+        (isAlgebraicSpace_yoneda B S hS W)).1
+        (isQuasiCompactSpace_yoneda_of_isAffine B S hS W hWa)
+    exact ⟨_, isOpen_range_pointsMap_of_isEtale B S hS (b ≫ e)
+      (isAlgebraicSpace_yoneda B S hS W) Z.2 (isEtale_of_presheaf_etale B S hS he'),
+      isCompact_range (continuous_pointsMap B S hS (b ≫ e)),
+      fun z' hz' => ⟨W, b ≫ e, he', hz', hC'⟩, ⟨w, by rw [pointsMap_comp_apply, hw]⟩⟩
+  choose U hUo hUc hUsub hzU using key
+  have : CompactSpace (points B S hS Y.1) :=
+    (isQuasiCompactSpace_iff_compactSpace_points B S hS _ Y.2).1 hYqc
+  have hK : IsCompact (Set.range (pointsMap B S hS Y.1 v.hom)) :=
+    isCompact_range (continuous_pointsMap B S hS v.hom)
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover
+    (fun y : points B S hS Y.1 => U (pointsMap B S hS Y.1 v.hom y) (hv ⟨y, rfl⟩))
+    (fun y => hUo _ _) (by
+      rintro _ ⟨y, rfl⟩
+      exact Set.mem_iUnion.2 ⟨y, hzU _ _⟩)
+  exact ⟨_, isOpen_biUnion fun y _ => hUo _ _, t.isCompact_biUnion fun y _ => hUc _ _,
+    Set.iUnion₂_subset fun y _ => hUsub _ _, ht⟩
+
+/-- **A quasi-compact open subspace on which `C` is perfect, through which `v` factors** (Neeman,
+arXiv:1406.7599, Lemma 5.14, in the form used for Lemma 5.20 (i)): under the hypotheses of
+`range_pointsMap_subset_perfectLocus`, with `Y` quasi-compact, `v` factors through a
+quasi-compact open subspace `j : V ⟶ Z` with `Lj^*C` perfect. -/
+theorem exists_isQuasiCompactSpace_lift_isPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZN : HasEtaleLocalProperty B S hS Z.1 (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hCq : QcohDerived B S hS Z C)
+    (hCpc : (smallEtaleRingedSite B S hS Z.1 Z.2).IsPseudoCoherent C) (c : ℤ) (hCc : C.IsGE c)
+    {Y : AlgebraicSpaces B S hS} (v : Y ⟶ Z) (hYqc : IsQuasiCompactSpace B S hS Y.1)
+    (hv : (smallEtaleRingedSite B S hS Y.1 Y.2).IsPerfect
+      ((smallEtaleDerivedModulePullback B S hS v).obj C)) :
+    ∃ (V : AlgebraicSpaces B S hS) (j : V ⟶ Z) (v' : Y ⟶ V), IsOpenImmersion B S hS j.hom ∧
+      IsQuasiCompactSpace B S hS V.1 ∧ v' ≫ j = v ∧
+      (smallEtaleRingedSite B S hS V.1 V.2).IsPerfect
+        ((smallEtaleDerivedModulePullback B S hS j).obj C) := by
+  obtain ⟨T, hTo, hTc, hTsub, hvT⟩ := exists_isCompact_isOpen_subset_perfectLocus C v hYqc
+    (range_pointsMap_subset_perfectLocus C hZ hZN hCq hCpc c hCc v hv)
+  have hT := isOpenSubspace_openSubspaceOfPoints B S hS Z.2 T hTo
+  let V : AlgebraicSpaces B S hS := ⟨(openSubspaceOfPoints B S hS Z.1 T).toFunctor, hT.1⟩
+  let j : V ⟶ Z := ObjectProperty.homMk (openSubspaceOfPoints B S hS Z.1 T).ι
+  have hle : openSubspaceOfPoints B S hS Z.1 T ≤ perfectLocusSubfunctor C :=
+    openSubspaceOfPoints_mono B S hS hTsub
+  let k : V ⟶ perfectLocusSpace C := ObjectProperty.homMk (Subfunctor.homOfLe hle)
+  have hk : k ≫ perfectLocusι C = j := ObjectProperty.hom_ext _ (Subfunctor.homOfLe_ι hle)
+  have hvle := range_le_openSubspaceOfPoints_of_range_subset B S hS v.hom T hvT
+  refine ⟨V, j, ObjectProperty.homMk (Subfunctor.lift v.hom hvle), hT.2,
+    isQuasiCompactSpace_of_isOpenImmersion_of_isCompact hT.1 _ hT.2
+      (by rw [range_pointsMap_ι_openSubspaceOfPoints]; exact hTc),
+    ObjectProperty.hom_ext _ (Subfunctor.lift_ι v.hom hvle), ?_⟩
+  exact RingedSite.IsPerfect.of_iso _
+    (isPerfect_smallEtaleDerivedModulePullback k _ (isPerfect_pull_perfectLocusι C))
+    ((smallEtaleDerivedModulePullbackCompIso B S hS k (perfectLocusι C)).app C ≪≫
+      (smallEtaleDerivedModulePullbackCongr B S hS hk).app C)
+
 open ZeroObject in
 /-- **Non-vacuity** of the hypotheses of `range_pointsMap_subset_perfectLocus` and
 `exists_lift_perfectLocusι`: the zero object of `D(𝒪_Z)` is quasi-coherent, pseudo-coherent and
@@ -332,3 +420,5 @@ end RelativeFM.SpacesVerified.PerfectLocus
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_lift_perfectLocusι
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.range_pointsMap_subset_perfectLocus_nonVacuity
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_isCompact_isOpen_subset_perfectLocus
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_isQuasiCompactSpace_lift_isPerfect

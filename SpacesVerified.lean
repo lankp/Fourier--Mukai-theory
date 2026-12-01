@@ -27,6 +27,7 @@ import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.PerfectBaseChange
+import SpacesVerified.Duality.FlatPerfectBaseChange
 import SpacesVerified.Duality.Projective
 import SpacesVerified.Duality.ProperRestriction
 import SpacesVerified.Duality.RepresentedCoherent
