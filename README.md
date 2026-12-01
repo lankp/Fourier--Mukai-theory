@@ -38,11 +38,11 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
 | §9 Base change for adjoints | **done** (unconditional): Lemmas 9.1, 9.2, 9.5, Propositions 9.3, 9.6, Corollary 9.4 |
 | §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
-| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4; the spherical-twist theorem used by Theorem 1.7.  Open: Theorem 1.7 (the fibre computations and the assembly) |
+| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4.  Theorem 1.7 is proved as stated from three statements on the fibres (the fibre at a closed point is spherical; `D^b_coh` of the spectrum of a field), which are being discharged |
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
 | Appendix A | **done** |
 | Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 open (stated; the spherical-twist theorem it uses is proved) |
+| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | 1.2, 1.3, 1.5 and 1.6 done (unconditional); 1.7 proved from three statements on the fibres, being discharged |
 
 "Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
 a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
@@ -101,7 +101,7 @@ project builds.  Headline statements are pinned, so a weakened statement fails:
 
 ```bash
 scripts/check_statements.sh              # 23 results (Mathlib only)
-scripts/check_statements.sh --spaces     # 10 results (algebraic spaces)
+scripts/check_statements.sh --spaces     # 11 results (algebraic spaces)
 scripts/check_statements.sh --verified   # 548 results (unconditional)
 ```
 

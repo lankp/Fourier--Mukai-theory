@@ -9,6 +9,10 @@ is not listed is formalized as stated, by the argument of the paper.
 
 ## GL26
 
+### Thm 1.7 (`thm:elliptic_fibration_autoequivalence`)
+
+* **proof** — The fibre statement is proved by the twist theorem of Seidel–Thomas for the spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de Salas 2009, Proposition 2.16; no algebraically closed field is needed here, only `EllipticFibreStatement`.  (`Spaces/Elliptic/Theorem17.lean`)
+
 ### Lem 2.4 (`lem:localizing_iff_cpt_gen`)
 
 * **stronger** — The hypothesis that `𝒯` is compactly generated is not assumed: only small coproducts in `𝒯` and compactness of `G` are used.  (`Spaces/Stacks/Corollaries.lean`)

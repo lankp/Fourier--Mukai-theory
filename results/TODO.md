@@ -16,8 +16,8 @@ list (GL26 is the goal; LP26 is complete).  Status codes as in `COVERAGE.md`.
 
 | # | label | status | where / note |
 |---|---|---|---|
+| Thm 1.7 | `thm:elliptic_fibration_autoequivalence` | C (as stated, from three statements on the fibres, being discharged; Theorem 10.13 and Corollary 9.4 are proved) | **Stated over algebraic spaces**: `Spaces/Elliptic/Statement.lean` `theorem_1_7SpacesStatement`, with Reminder 11.2 as `IsEllipticFibration` (`Spaces/Elliptic/F |
 | Lem 2.21 | `lem:neeman186` | C (cases (2), (3), (4) proved, unconditional; case (1) open: it needs Neeman's localized flat base change) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Rho.lean` `rho`, `lemma_2_21_dplus` (case (4)); `RhoProper.lean` `lemma_2_21_proper_g` (case ( |
 | Lem 2.23 | `lem:neeman188` | C (second part, case (1) proved as stated up to the rendering of finite Tor dimension; case (2) proved for étale quasi-affine or open `v`; open: case (2) for flat `v` in general, first part case (1)) | **Over algebraic spaces, unconditional**: `f^×` base change `upperTimesBaseChange` (0E5D) iso on `D^+_qc` for `v` open (`isIso_upperTimesBaseChange_app_of_isOpe |
 | Lem 2.24 | `lem:neeman189` | C (both perfect clauses proved, unconditional; finite tor-dimension clause open) | **Over algebraic spaces, unconditional**: `SpacesVerified/Duality/Chi.lean`, `Sigma.lean` (wave11/gl26-shriek-calculus): `chi` (AxiomMath's 0E5P map for the tre |
-| Thm 1.7 | `thm:elliptic_fibration_autoequivalence` | T | **Stated over algebraic spaces**: `Spaces/Elliptic/Statement.lean` `theorem_1_7SpacesStatement`, with Reminder 11.2 as `IsEllipticFibration` (`Spaces/Elliptic/F |
 | Question 1.1 | `question:main` | – |  |
