@@ -102,7 +102,8 @@ point `Spec k` of an algebraic space, every object of `D^b_coh(Spec k)` is a fin
 `D(𝒪_{Spec k})`, of shifts of the structure sheaf (a bounded complex of `k`-vector spaces with
 finite-dimensional cohomology is the sum of its shifted cohomology spaces). -/
 def FieldPointSplitStatement : Prop :=
-  ∀ {X : AlgebraicSpaces B S hS} (x : Representative X) (V : D B S hS x.space),
+  ∀ (_hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS} (x : Representative X)
+    (V : D B S hS x.space),
     DbCoh x.space V →
       ∃ (ι : Type) (_ : Finite ι) (n : ι → ℤ) (a : ∀ i, (structureObj x.space)⟦n i⟧ ⟶ V),
         Nonempty (IsColimit (Cofan.mk V a))

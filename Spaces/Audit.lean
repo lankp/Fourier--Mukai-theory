@@ -54,9 +54,9 @@ import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
-import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.CounitComparison
 import Spaces.Elliptic.EllipticFibre
+import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
@@ -64,10 +64,10 @@ import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
-import Spaces.Elliptic.IdealSheaf
-import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.KernelTriangle
+import Spaces.Elliptic.IdealSheaf
+import Spaces.Elliptic.IdealSheafResults
 import Spaces.Elliptic.Lemma111
 import Spaces.Elliptic.NonVacuity
 import Spaces.Elliptic.Proposition114

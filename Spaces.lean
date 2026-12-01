@@ -62,8 +62,8 @@ import Spaces.Duality.ProperShriek
 import Spaces.Elliptic.Central
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
-import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.CounitComparison
+import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
@@ -74,9 +74,9 @@ import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
+import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.IdealSheafResults
-import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.Fibration
 import Spaces.Elliptic.Inputs
 import Spaces.Elliptic.KernelTriangle
