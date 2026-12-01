@@ -198,7 +198,7 @@ include hex hsupp hempty hsm h08F4 h08H4 h08JL in
 1. `Li^*E ∈ D^b_coh(k)` for some `i : Spec(k) ⟶ X` representing `p`;
 2. `Lt^*E ∈ D^b_coh(L)` for every `t : Spec(L) ⟶ X` representing `p`.
 
-GL26 assumes `X` quasi-compact and quasi-separated; it is not needed. -/
+Deviation (stronger): `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it). -/
 theorem lemma_3_8 {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D B S hS X)
     (hE : IsPseudoCoherent X E) :
     (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔

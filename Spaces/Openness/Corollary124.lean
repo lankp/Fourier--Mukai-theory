@@ -33,9 +33,11 @@ A representative `z : Spec k ⟶ T` of `q` gives the representative `t ∘ z` of
 `q ∈ fm(L(t')^*K)` implies `t(q) ∈ fm(K)`; conversely, if `t(q) ∈ fm(K)` then full faithfulness
 holds at the representative `t ∘ z` of `t(q)` by Lemma 12.2, hence `q ∈ fm(L(t')^*K)`.
 
-GL26 argues with the residue fields `κ(q) ⟶ κ(t(q))` (Stacks 0EMV), Theorem 10.13 and
-Proposition 10.11; with Lemma 12.2 the residue fields are not needed, and neither are
-Corollary 6.18, Theorem 10.13 and Proposition 10.11 (beyond their use in Lemma 12.2).
+Deviation (proof): GL26 argues with the residue fields `κ(q) ⟶ κ(t(q))` (Stacks 0EMV),
+Theorem 10.13 (`thm:descent_ascent`) and Proposition 10.11 (`prop:descent`); here Lemma 12.2
+(`lem:independence_for_rep_with_ff_or_eq`) for the representative `t ∘ z` of `t(q)` is used, and
+the residue fields, Corollary 6.18 (`cor:noetherian_base_change_for_relative_perfectness`),
+Theorem 10.13 and Proposition 10.11 are not used beyond their use in Lemma 12.2.
 
 ## Non-vacuity
 

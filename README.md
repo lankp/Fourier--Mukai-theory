@@ -7,7 +7,7 @@
 
 as stated, over algebraic spaces.
 
-403 Lean modules, about 96 000 lines, no `sorry`.  Every result depends only on the axioms
+561 Lean modules, about 128 000 lines, no `sorry`.  Every result depends only on the axioms
 `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Dependencies
@@ -23,19 +23,20 @@ a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-7 results are still to do ([`results/TODO.md`](results/TODO.md)); the result-by-result table is
+7 items are still to do, six results and the paper's open Question 1.1
+([`results/TODO.md`](results/TODO.md)); the result-by-result table is
 [`results/COVERAGE.md`](results/COVERAGE.md).
 
 | Section | Status |
 |---|---|
-| §2 Preliminaries | done (Remarks 2.6, 2.7 and Lemma 2.19 unconditional), except parts of Lemmas 2.13, 2.21, 2.23, 2.24 (in progress) |
+| §2 Preliminaries | done, except: the finite Tor dimension clauses of Lemmas 2.21, 2.23, 2.24 (Lemma 2.23 is proved for the base change of `f^×`; the rest needs Neeman's localized flat base change, in progress) and, in Lemma 2.13, the compatibility of `⊗`, `R𝓗om` and the monoidal constraints with shifts (the pseudofunctors, the adjunction, the monoidal and closed structures are proved) |
 | §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
 | §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
 | §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
 | §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
 | §7 Mates in geometry | **done**; Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories |
 | §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
-| §9 Base change for adjoints | done: Lemma 9.2, Propositions 9.3, 9.6, Corollary 9.4, Lemma 9.5 (unconditional).  Open: Lemma 9.1 (in progress) |
+| §9 Base change for adjoints | done (unconditional): Lemma 9.2, Propositions 9.3, 9.6, Corollary 9.4, Lemma 9.5.  Lemma 9.1 is proved (for the base change map of Stacks 0E5D, as stated) and is being merged |
 | §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
 | §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4; the spherical-twist theorem used by Theorem 1.7.  Open: Theorem 1.7 (the fibre computations and the assembly) |
 | §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
@@ -99,8 +100,8 @@ three axioms above, the proof is read, its hypotheses are shown satisfiable, and
 project builds.  Headline statements are pinned, so a weakened statement fails:
 
 ```bash
-scripts/check_statements.sh              # 15 results (Mathlib only)
-scripts/check_statements.sh --spaces     # 9 results (algebraic spaces)
+scripts/check_statements.sh              # 23 results (Mathlib only)
+scripts/check_statements.sh --spaces     # 10 results (algebraic spaces)
 scripts/check_statements.sh --verified   # 545 results (unconditional)
 ```
 
@@ -113,7 +114,7 @@ Lean and Mathlib `v4.35.0`; AxiomMath/Stacks at `f56a316`.
 ```bash
 lake exe cache get          # Mathlib
 lake build                  # FourierMukai, WeakApprox (no AxiomMath)
-lake build Spaces           # algebraic spaces (~4 700 AxiomMath modules, ~1 h the first time)
+lake build Spaces           # algebraic spaces (~6 700 AxiomMath modules, more than an hour the first time)
 lake build SpacesVerified   # unconditional forms (~14 700 AxiomMath modules, ~12 h, 16 GB + 16 GB swap)
 ```
 
@@ -122,18 +123,19 @@ lake build SpacesVerified   # unconditional forms (~14 700 AxiomMath modules, ~1
 | path | contents |
 |---|---|
 | `WeakApprox/` | LP26 §§2–4 and Theorem 1.1 |
-| `Spaces/` | algebraic spaces on AxiomMath's definitions: LP26 (`LP26/`); GL26 statements (`Statements/`), §2 (`Conservative/`, `InternalHom/`, `Duality/`, `Kernels/`), §3 (`Perfectness/`, `PerfectLocality/`), §4 (`RelPerfect/`), §5 (`QuasiPerfect/`, `BoxGeneration/`), §6 (`Properness/`, `Dbcoh/`), Appendix A (`Supported/`, `AppendixA/`), base change |
-| `SpacesVerified/` | the `Spaces` results with every AxiomMath input discharged |
-| `FourierMukai/` | categorical results (`Prelim/`) and the older affine and interface layers |
+| `Spaces/` | algebraic spaces on AxiomMath's definitions: LP26 (`LP26/`); GL26 statements (`Statements/`), §2 (`Conservative/`, `Points/`, `InternalHom/`, `Mates/`, `Duality/`, `Kernels/`, `Equivalences/`), §3 (`Perfectness/`, `PerfectLocality/`), §4 (`RelPerfect/`), §5 (`QuasiPerfect/`, `QuasiPerfectRest/`, `BoxGeneration/`), §6 (`Properness/`, `Dbcoh/`), §8 (`Reflexive/`), §9 (`BaseChange/`, `BaseChangeAdjoints/`), §10 (`DescentAscent/`), §11 (`Elliptic/`), §12 (`Openness/`, `Locus/`), Appendix A (`Supported/`, `AppendixA/`) |
+| `SpacesVerified/` | the `Spaces` results with every AxiomMath input discharged, and what needs the full AxiomMath build (duality: `Duality/`, `PerfectLocus/`) |
+| `FourierMukai/` | categorical results (`Prelim/`: mates, the 2-category of triangulated categories, Appendices B and C; `SphericalTwist/`) and the older affine and interface layers |
 | `manuscripts/` | the current manuscripts (TeX and PDF) |
-| `results/` | coverage, to-dos, verification; `archive/` holds earlier reports |
+| `results/` | coverage, to-dos, deviations from the papers (`DEVIATIONS.md`, with replacement LaTeX in `deviations/`), verification; `archive/` holds earlier reports |
 
 ## How the work is produced
 
 By AI agents, checked before anything is merged: a coordinating Claude Code session splits the
 work into waves, worker sessions prove each task on its own branch, and the coordinator
 re-runs the checks and reads each statement against the paper before merging into
-`formalization` ([`results/SWARM.md`](results/SWARM.md)).  Mistakes, including the agents',
+`formalization` ([`results/SWARM.md`](results/SWARM.md)).  Each difference from the paper is recorded
+in the docstring of the result and collected in [`results/DEVIATIONS.md`](results/DEVIATIONS.md).  Mistakes, including the agents',
 are recorded in the commit messages.
 
 ## Licence

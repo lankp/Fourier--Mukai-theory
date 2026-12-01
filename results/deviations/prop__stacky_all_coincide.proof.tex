@@ -1,0 +1,26 @@
+\begin{proof}
+	The last claim follows from the fact $E$ is pseudocoherent and $f$-perfect. Moreover, \Cref{lem:f_perf_implies_perf_preserved} shows $f$-perfectness implies $f$-quasi-perfectness.
+	We check the converse.
+	Assume $E$ is $f$-quasi-perfect, and fix $A\in D^b_{\operatorname{qc}}(X)$.
+	We show $E\otimes^{\mathbf{L}} \mathbf{L}f^\ast A \in D^b_{\operatorname{qc}}(Y)$.
+
+	As $E\in D^-_{\operatorname{qc}}(Y)$ and $A\in D^-_{\operatorname{qc}}(X)$, we have $\mathbf{L}f^\ast A\in D^-_{\operatorname{qc}}(Y)$, and so $E\otimes^{\mathbf{L}} \mathbf{L}f^\ast A\in D^-_{\operatorname{qc}}(Y)$.
+
+	Let $G$ be a compact generator for $D_{\operatorname{qc}}(Y)$ \cite[\href{https://stacks.math.columbia.edu/tag/09IY}{Tag 09IY}]{StacksProject}, and set $K_0 := \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(E, f^\times \mathcal{O}_X)$.
+	Since $E$ is pseudocoherent, \Cref{thm:adjoint_dqc_for_f-quasi-perfect} gives for all $t\in \mathbb{Z}$
+	\begin{displaymath}
+		\operatorname{Hom} (G [t] , E \otimes^{\mathbf{L}} \mathbf{L}f^\ast A)
+		\cong \operatorname{Hom}(\mathbf{R}f_\ast ( G [t] \otimes^{\mathbf{L}} K_0 ) , A)
+		\cong \operatorname{Hom}(\mathbf{R}f_\ast ( G \otimes^{\mathbf{L}} K_0 ) [t] , A).
+	\end{displaymath}
+	By \Cref{lem:Ballard_relative_perf_implies_dual_is_such}, $K_0$ is $f$-quasi-perfect.
+	As $G$ is perfect \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, it follows that $\mathbf{R}f_\ast ( G \otimes^{\mathbf{L}} K_0 )\in \operatorname{Perf}(X)$.
+	Since $X$ is quasi-compact, this perfect complex has bounded cohomology; choose $c\in \mathbb{Z}$ with $\mathbf{R}f_\ast ( G \otimes^{\mathbf{L}} K_0 ) \in D^{\leq c}_{\operatorname{qc}}(X)$.
+	Choose $a\in \mathbb{Z}$ with $A\in D^{\geq a}_{\operatorname{qc}}(X)$.
+	For $t > c-a$, we have $\mathbf{R}f_\ast ( G \otimes^{\mathbf{L}} K_0 ) [t]\in D^{\leq c-t}_{\operatorname{qc}}(X)$ with $c-t<a$, and so
+	\begin{displaymath}
+		\operatorname{Hom} (G [t] , E \otimes^{\mathbf{L}} \mathbf{L}f^\ast A) \cong 0.
+	\end{displaymath}
+	Then \Cref{lem:boundedness_via_coaisle} shows that $E \otimes^{\mathbf{L}} \mathbf{L}f^\ast A\in D^+_{\operatorname{qc}}(Y)$.
+	Therefore, $E \otimes^{\mathbf{L}} \mathbf{L}f^\ast A\in D^b_{\operatorname{qc}}(Y)$, which completes the proof.
+\end{proof}

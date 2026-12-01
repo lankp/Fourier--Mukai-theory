@@ -38,13 +38,10 @@ definition: tensor/hom, the switch, tensor/hom).  `𝐑𝓗om` is the internal H
 
 ## Deviations
 
-Deviation (stronger): `proposition_5_16` needs only that `f` is a morphism of quasi-compact
-quasi-separated algebraic spaces (`IsQcqsHom`) and that `E` is `f`-quasi-perfect.  GL26's further
-hypotheses (`f` proper, the spaces Noetherian, `E` pseudo-coherent) and Lemmas 5.15
-(`lem:upper_shriek_coherent_cohomology`) and 2.21 serve, in its proof, to identify the internal
-Hom of `D_qc` with the derived sheaf Hom; with `𝐑𝓗om` the internal Hom of `D_qc` throughout
-(GL26's bold `𝐑𝓗om`), they are not needed.  `Proposition516Statement` is the statement with
-GL26's hypotheses.
+Deviation (stronger): `f` is a morphism of quasi-compact quasi-separated algebraic spaces and
+`E` is `f`-quasi-perfect; GL26 assumes moreover `f` proper, the spaces Noetherian and `E`
+pseudo-coherent, which its proof uses (with Lemmas 5.15 and 2.21) only to identify the internal
+Hom of `D_qc` with the derived sheaf Hom.
 
 ## Inputs
 

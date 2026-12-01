@@ -10,9 +10,10 @@ import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
 # GL26 Lemma 8.5 (`lem:involution_for_f_perfect`), with Lemma 5.15 as a premise
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §8,
-**Lemma 8.5**: let `f : Y ⟶ X` be a proper flat morphism of Noetherian algebraic spaces.  If `E` is
-an `f`-perfect pseudo-coherent complex on `Y`, there is a canonical isomorphism
-`E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived `f^!𝒪_X`-reflexive.
+**Lemma 8.5** (`lem:involution_for_f_perfect`): let `f : Y ⟶ X` be a proper flat morphism of
+Noetherian algebraic spaces.  If `E` is an `f`-perfect pseudo-coherent complex on `Y`, there is a
+canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived
+`f^!𝒪_X`-reflexive.
 
 ## What is proved
 
@@ -31,8 +32,8 @@ their unconditional versions, which therefore discharge them verbatim:
 
 ## Proof
 
-GL26's, with one change.  `E` is `f`-quasi-perfect (Lemma 5.7, the forward implication of
-Proposition 6.2) and bounded (Remark 4.2 (1)).  By Lemma 2.22 there is an isomorphism
+GL26's, with the change recorded below.  `E` is `f`-quasi-perfect (Lemma 5.7, the forward
+implication of Proposition 6.2) and bounded (Remark 4.2 (1)).  By Lemma 2.22 there is an isomorphism
 `f^×𝒪_X ≅ f^!𝒪_X`; by Lemma 5.15, `f^!𝒪_X`, hence `f^×𝒪_X`, lies in `D^+_coh(Y)` (`𝒪_X` is
 coherent on a Noetherian space: AxiomMath's `isCoherent_structureSheaf`, Stacks 07UB).  Lemma 5.3
 (claims (2) and (3)) gives `R𝓗om(E, f^×𝒪_X) ∈ D^b_coh(Y)`, and Stacks 0A8A gives quasi-coherent
@@ -42,19 +43,24 @@ cohomology for `R𝓗om(R𝓗om(E, f^×𝒪_X), f^×𝒪_X)`.  Proposition 5.16 
 derived `f^×𝒪_X`-reflexive, hence derived `f^!𝒪_X`-reflexive (Lemma 8.3, last claim,
 `isDerivedReflexive_iff_of_iso`).
 
-The change: GL26 passes from "an isomorphism" to the canonical one through Lemma 8.3, (2) ⇒ (1);
-here the canonical morphisms are compared directly, so (2) ⇒ (1) is not used.  GL26 also uses
-Example 8.4 (`ex:relative_dualizing_is_bounded`, `f^!𝒪_X ∈ D^b_coh(Y)`); only `f^!𝒪_X ∈ D^+_coh(Y)`
-is needed, and that is Lemma 5.15.
+## Deviations
 
-## Rendering and differences from GL26
+Deviation (proof): GL26 passes from "an isomorphism" to the canonical one through Lemma 8.3
+(`lem:derived_reflexive_by_covers`), (2) ⇒ (1); here the canonical morphisms are compared
+directly, so (2) ⇒ (1) is not used.  GL26 also uses Example 8.4
+(`ex:relative_dualizing_is_bounded`, `f^!𝒪_X ∈ D^b_coh(Y)`); only `f^!𝒪_X ∈ D^+_coh(Y)` is used,
+which is Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`).
+
+Deviation (stronger): `f` is not assumed flat (GL26 uses flatness only through Example 8.4); it is
+taken proper, separated and of finite presentation between Noetherian spaces, as GL26's use of
+`f^!` requires.
+
+## Rendering
 
 * `f^!` is `Duality.upperShriek c` for a Nagata compactification `c` of `f`; the statement is made
   for every `c` (it does not depend on `c`: `nonempty_upperShriek_iso` in `SpacesVerified`).
   `f^!` is defined on `(Sp/S)_{Noeth,sep,fp}` (GL26 §2.4), so `f` is taken separated of finite
   presentation (`Duality.IsNoethSepFpHom`), as GL26's use of `f^!` requires.
-* **Flatness of `f` is not assumed** (GL26 uses it only through Example 8.4, not needed here), so
-  the statement is stronger than GL26's.
 * `𝒪_X` is `QuasiPerfectRest.structureQcObj X` (`𝒪_X[0]` in `D_qc(X)`).
 * `D^+_coh` is `Coherence.DplusCoh`.
 
