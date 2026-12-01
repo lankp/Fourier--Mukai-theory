@@ -18,7 +18,7 @@ declare -a ROWS; FAILED=0
 row() { ROWS+=("| $1 | $2 | $3 |"); [ "$2" = FAIL ] && FAILED=1; echo "== step $1: $2 — $3"; }
 
 # Flattened `#print axioms` lines of a Lean output: one "'decl' depends on axioms: [...]" per line.
-axiom_lines() { tr '\n' ' ' < "$1" | grep -oE "'[^']+' depends on axioms: \[[^]]*\]"; }
+axiom_lines() { tr '\n' ' ' < "$1" | grep -oE "'[^[]+' depends on axioms: \[[^]]*\]"; }
 # Number of audited declarations whose axioms leave the allowed three (or include sorryAx).
 bad_axioms() {
   axiom_lines "$1" | grep -vE "\[$OK(, *$OK)*\]$" | wc -l
@@ -26,10 +26,10 @@ bad_axioms() {
 
 # The report is rewritten at the end; it exists from the start so that check_docs (step 7)
 # finds the path VERIFICATION.md names.
+COMMIT=$(git rev-parse HEAD); DIRTY=$(git status --porcelain --untracked-files=no | wc -l)
 echo "# Verification run (in progress)" > "$REPORT"
 
 # 1. Commit, toolchain and dependency revisions.
-COMMIT=$(git rev-parse HEAD); DIRTY=$(git status --porcelain --untracked-files=no | wc -l)
 {
   echo "commit $COMMIT (tracked files modified: $DIRTY)"
   echo "date $(date -u +%Y-%m-%dT%H:%M:%SZ)"
