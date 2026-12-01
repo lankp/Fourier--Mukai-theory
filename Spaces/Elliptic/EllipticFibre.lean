@@ -1,6 +1,9 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Elliptic.SphericalFibre
-import Spaces.Elliptic.FibreCategory
+import Spaces.Elliptic.FibreCohomology
+import Spaces.Elliptic.Central
+import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 
 /-!
@@ -23,8 +26,8 @@ a proper curve of genus one over a field.
   algebraic space of the scheme `W` of Reminder 11.2 (`IsEllipticFibration.exists_fibre`), which is
   Gorenstein (`isGorenstein_of_fibre`), with its isomorphism to `Y ×_X Spec k`.
 
-S3 (`FiniteCohomologyStatement`) is not used: finiteness of `Hom(𝒪[n], F)` follows from Stacks 08GK
-and `FieldPointSplitStatement` (`Spaces/Elliptic/FibreTwist.lean`).
+No finiteness statement on the fibre is needed: finiteness of `Hom(𝒪[n], F)` follows from Stacks
+08GK and `FieldPointSplitStatement` (`Spaces/Elliptic/FibreTwist.lean`).
 
 Deviation (proof): GL26 passes to an algebraic closure `k̄` of `k` (to have `H⁰ = k̄`, projectivity
 and a trivial dualizing sheaf).  Here the representative of Reminder 11.2 is used as it is: a

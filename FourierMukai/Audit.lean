@@ -126,6 +126,7 @@ open RelativeFM
 #print axioms RelativeFM.Trans.lemma_B4
 #print axioms RelativeFM.Trans.lemma_B5_existsUnique_bicategory
 #print axioms RelativeFM.Trans.isAdjunctionInTrans_id
+#print axioms RelativeFM.Trans.nonempty_transadjunction_transequivalence_id
 #print axioms RelativeFM.Trans.isAdjunctionInTrans_ofId
 #print axioms RelativeFM.Trans.lemma_B5_existsUnique
 #print axioms RelativeFM.Trans.lemma_B5_iff

@@ -60,7 +60,6 @@ import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
-import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
@@ -1519,18 +1518,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.comp_eq_comp_shift
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_comp_shift_of_exists_eq_comp
 #print axioms RelativeFM.Spaces.Elliptic.globalFunctionsIsField_of_isIso
-#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.exists_generator_of_map
-#print axioms RelativeFM.Spaces.Elliptic.exists_finset_of_map
-#print axioms RelativeFM.Spaces.Elliptic.finite_of_map
-#print axioms RelativeFM.Spaces.Elliptic.eq_zero_of_eq_zero_of_map
-#print axioms RelativeFM.Spaces.Elliptic.fibre_isIso_of_ne_zero
-#print axioms RelativeFM.Spaces.Elliptic.fibre_exists_generator
-#print axioms RelativeFM.Spaces.Elliptic.fibre_ext_eq_zero
-#print axioms RelativeFM.Spaces.Elliptic.fibre_finite
-#print axioms RelativeFM.Spaces.Elliptic.fibre_bounded
-#print axioms RelativeFM.Spaces.Elliptic.fibre_serre
 #print axioms RelativeFM.Spaces.Elliptic.exists_eq_transpose_comp
 #print axioms RelativeFM.Spaces.Elliptic.eq_id_of_transpose_comp
 #print axioms RelativeFM.Spaces.Elliptic.exists_iso_map_comp_eq

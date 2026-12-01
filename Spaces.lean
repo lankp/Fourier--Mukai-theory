@@ -69,7 +69,6 @@ import Spaces.Elliptic.EllipticFibre
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Spaces.Elliptic.ExtUnit
-import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreCohomology
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions

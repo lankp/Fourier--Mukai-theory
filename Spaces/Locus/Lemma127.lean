@@ -41,10 +41,8 @@ and `t' = cubeMap f₁ f₂ t`, the faces are, in this order: `Y₁ ×_S Y₂` o
 face over `g₁`, `g₂`; `Y₁ ×_S Spec k` over `f₁`, `t`; `Y₂ ×_S Spec k` over `f₂`, `t`; the face
 over `Y₁` through `t'`; the face over `Y₂` through `t'`.
 
-The Lean statement is stronger than GL26's: it holds for every representative of a point, not
-only the residue-field morphism `t_p`, and assumes only that `f_i` is flat (GL26 also assumes `S`
-Noetherian and `f_i` proper, unused by the proof).  (The lemma has no TeX label, so this is not
-in the `Deviation (…)` form that `scripts/deviations.py` keys by label.) -/
+Deviation (stronger): every representative of a point, not only the residue-field morphism `t_p`;
+`f_i` flat only (GL26 also assumes `S` Noetherian and `f_i` proper, unused by the proof). -/
 theorem lemma_12_7 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (x : Representative S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧

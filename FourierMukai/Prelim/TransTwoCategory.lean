@@ -418,6 +418,20 @@ and counit `ε` of the given adjunction `adj : F ⊣ G` in `Cat`. -/
 def IsAdjunctionInTrans (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) : Prop :=
   ∃ A : Bicategory.Adjunction f g, A.unit.τ = adj.unit ∧ A.counit.τ = adj.counit
 
+/-- **Definition B.3** (1) (no TeX label; `main.tex`, Appendix B, before `lem:equiv_transadj`): a
+**transadjunction** `f ⊣ g` is an adjunction in the 2-category `Trans` (Mathlib's
+`Bicategory.Adjunction` in `Trans.instBicategory`).  `IsAdjunctionInTrans` asks moreover that its
+unit and counit be those of a given adjunction in `Cat`. -/
+abbrev Transadjunction (f : X ⟶ Y) (g : Y ⟶ X) :=
+  Bicategory.Adjunction f g
+
+/-- **Definition B.3** (2) (no TeX label; `main.tex`, Appendix B, before `lem:equiv_transadj`): a
+**transequivalence** between `X` and `Y` is an equivalence in the 2-category `Trans` (Mathlib's
+`Bicategory.Equivalence` in `Trans.instBicategory`: 1-morphisms both ways with invertible unit and
+counit satisfying a triangle identity). -/
+abbrev Transequivalence (X Y : TransCat.{v, u}) :=
+  Bicategory.Equivalence X Y
+
 /-- The unit/counit rendering `IsTransAdjunction` (`Prelim/AppendixB.lean`) of an adjunction
 in `Trans` is equivalent to being an adjunction in the bicategory `Trans`. -/
 theorem isTransAdjunction_iff (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) :
@@ -505,6 +519,12 @@ those of `Adjunction.id`. -/
 theorem isAdjunctionInTrans_id (X : TransCat.{v, u}) :
     IsAdjunctionInTrans (𝟙 X) (𝟙 X) Adjunction.id :=
   ⟨Bicategory.Adjunction.id X, rfl, rfl⟩
+
+/-- Non-vacuity of Definition B.3: the identity of any object of `Trans` is a transadjunction
+and a transequivalence. -/
+theorem nonempty_transadjunction_transequivalence_id (X : TransCat.{v, u}) :
+    Nonempty (Transadjunction (𝟙 X) (𝟙 X)) ∧ Nonempty (Transequivalence X X) :=
+  ⟨⟨Bicategory.Adjunction.id X⟩, ⟨Bicategory.Equivalence.id X⟩⟩
 
 /-- Non-vacuity of the hypotheses of Lemma B.4 in a non-trivial case: any adjunction
 between categories with the identity translation, with the trivial `ξ`, `ζ`, is an
