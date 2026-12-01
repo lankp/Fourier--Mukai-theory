@@ -48,6 +48,7 @@ import Spaces.Points.ClosedPoints
 import Spaces.Points.DerivedNakayama
 import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
+import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGorenstein
@@ -1457,6 +1458,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.exists_fibre
 #print axioms RelativeFM.Spaces.Elliptic.homStructureObjAddEquiv
 #print axioms RelativeFM.Spaces.Elliptic.isGorenstein_of_fibre
+#print axioms RelativeFM.Spaces.Elliptic.endUnitSection_comp
+#print axioms RelativeFM.Spaces.Elliptic.isIso_endUnit_of_ne_zero
+#print axioms RelativeFM.Spaces.Elliptic.not_isZero_unit
+#print axioms RelativeFM.Spaces.Elliptic.isIso_of_ne_zero
+#print axioms RelativeFM.Spaces.Elliptic.not_isZero_structureObj
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_represents
 #print axioms RelativeFM.Spaces.Elliptic.Representative.algClosure_point
