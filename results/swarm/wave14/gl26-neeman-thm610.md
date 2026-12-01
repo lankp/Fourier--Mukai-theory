@@ -56,7 +56,7 @@ Dependencies: N1 → N2 → N3; N4, N5 independent of N1–N3; N6 needs N2–N5;
 | piece | content ([N]) | statement for algebraic spaces (Noetherian, `Sp/S`) | estimate |
 |---|---|---|---|
 | N0 | Stacks 068B bridge (optional) | `f` of finite type, target locally Noetherian: `HasFiniteTorDimension f ↔ Space.IsPerfect f.hom` | 200–400 |
-| N1 | Lemma 5.14 | for `C ∈ D^b_qc(X)` pseudo-coherent, the set of points where `C` is perfect is open, and `C` restricted to it is perfect | 300–500 |
+| N1 | Lemma 5.14 | **done** (`SpacesVerified/PerfectLocus/`): for `Z` locally Noetherian and `C ∈ D_qc(Z)` pseudo-coherent in `D^{≥ c}`, the perfect locus (points with an étale neighbourhood on which `C` is perfect) is open, `C` is perfect on it, and every `v : Y ⟶ Z` with `Lv^*C` perfect factors through it (`exists_lift_perfectLocusι`; no flatness needed) | 300–500 |
 | N2 | Lemma 5.19 (i) | `v : Y ⟶ Z` flat, `C'' ∈ D_qc(Z)` pseudo-coherent with `Lv^*C''` perfect: `Lv^*R𝓗om(C'', E) ⟶ R𝓗om(Lv^*C'', Lv^*E)` invertible for every `E ∈ D_qc(Z)` (factor `v` through the open of N1; the open-immersion step is the argument of `annihilates_of_isPerfect_pull`) | 400–700 |
 | N3 | Lemma 5.20 (i) | T3 for `v` flat: `g` proper, `f` perfect ⇒ `Lu^*g^×E ⟶ f^×Lv^*E` iso for all `E` (route below) | 500–800 |
 | N4 | Lemma 6.9 | a finite-type morphism `α : V ⟶ X` from an affine (quasi-affine) scheme to a space with quasi-affine diagonal factors as a locally closed immersion `V ⟶ P(S)` followed by `P(S) ⟶ X`, `S` coherent | 600–1 000 |
@@ -82,12 +82,13 @@ for unbounded `E` only when `Rg_*M` is perfect (Stacks 0GG4 (1)); [N] avoids thi
 * Step B: `Y` affine, so `v` is quasi-affine (GL26 Lemma 2.19, `Points.lemma_2_19` with
   `quasiAffineComp`) and `Ru_*` reflects zero (Lemma 3.2).
 * Step C: `Lv^*Rg_*M ≅ Rf_*Lu^*M` is perfect (0E4U for `f`), so `v` factors through the open
-  `V ⊂ Z` where `Rg_*M` is perfect (N1, with Stacks 068T for the descent of perfectness along the
-  flat `v`).  On `V`, `Rg_*` of every compact object is perfect, and the traces are invertible by
+  `V ⊂ Z` where `Rg_*M` is perfect (N1, `exists_lift_perfectLocusι`).  On `V`, `Rg_*` of every compact object is perfect, and the traces are invertible by
   0GG4 (1); `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects` gives the map for
   `Y ⟶ V`.
-* Step D: the map for the open immersion `V ⟶ Z` is `isIso_upperTimesBaseChange_app_of_isPerfect_pull`
-  (its hypothesis holds on `V` by construction); paste C and D.
+* Step D: the map for the open immersion `V ⟶ Z` is `isIso_upperTimesBaseChange_app_of_isPerfect_pull`;
+  its hypothesis (`Lj^*Rg_*c` perfect for every compact `c`) follows from the case `c = M`, the
+  compact objects being the triangulated envelope of `M` (AxiomMath's
+  `triangEnvelope_eq_isCompactObject_of_isWeakTriangulatedGenerator`); paste C and D.
 
 AxiomMath ring-level anchors for N1: `StacksDraft.Perfect.isPerfect_of_localizationSpan` (066Y),
 `isPerfect_of_faithfullyFlat_baseChange` (068T), `isPerfect_iff_isPerfect_at_primes_...` (068W),
