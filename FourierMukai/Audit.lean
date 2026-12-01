@@ -130,6 +130,24 @@ open RelativeFM
 #print axioms RelativeFM.Trans.lemma_B5_existsUnique
 #print axioms RelativeFM.Trans.lemma_B5_iff
 #print axioms RelativeFM.Trans.lemma_B5_equivalence
+-- GL26 Definitions B.8, B.9, the 2-category `Triang` (`Prelim/TriangTwoCategory.lean`):
+#print axioms RelativeFM.Triang.instBicategory
+#print axioms RelativeFM.Triang.forget
+#print axioms RelativeFM.Triang.forget_faithful
+#print axioms RelativeFM.Triang.adjunctionOfCommShift
+#print axioms RelativeFM.Triang.Adjunction.toCat
+#print axioms RelativeFM.Triang.isAdjunctionInTriang_iff
+#print axioms RelativeFM.Triang.nonempty_triangCat
+#print axioms RelativeFM.Triang.nonempty_adjunction
+-- GL26 Lemma C.1 in a bicategory and in `Triang` (`Prelim/AdjunctionUnitsBicategory.lean`):
+#print axioms RelativeFM.Bicategorical.unitsComparison_eq_conjugateEquiv
+#print axioms RelativeFM.Bicategorical.unit_eq_iff
+#print axioms RelativeFM.Bicategorical.counit_eq_iff
+#print axioms RelativeFM.Bicategorical.lemma_C_1
+#print axioms RelativeFM.Triang.lemma_C_1
+#print axioms RelativeFM.Triang.unitsComparison_τ
+#print axioms RelativeFM.Adjunction.twist_commShift
+#print axioms RelativeFM.Adjunction.unitsComparison_commShift
 #print axioms RelativeFM.lemma_B7
 #print axioms RelativeFM.lemma_B7_natTrans
 #print axioms RelativeFM.natTransCommShift_of_one

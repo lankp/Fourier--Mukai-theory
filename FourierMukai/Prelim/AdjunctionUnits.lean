@@ -58,19 +58,13 @@ For Lemma-Definition 7.10:
 ## Deviations from the paper
 
 * **Ambient 2-category.**  The paper states both results in an arbitrary 2-category `𝒯`.
-  Part (1) of Lemma C.1 is proved in that generality, for an arbitrary Mathlib bicategory
-  (`RelativeFM.Bicategorical.twist`; a strict 2-category is a special case).  Part (2) of
-  Lemma C.1, the torsor remark and Lemma-Definition 7.10 are proved for `𝒯 = Cat` only, with
-  Mathlib functors and natural transformations: Mathlib's `Bicategory.Adjunction` lacks
-  the conjugate calculus used for (2) and the representable 2-functors `𝒯(D, -)` and
-  2-Yoneda argument the paper uses for 7.10 (3) ⇔ (4).
-* **Triang.**  Lemma C.1 says "in particular this holds in `Triang`".  The `Cat` version
-  applies verbatim to the underlying functors of a triangulated adjunction.  It
-  transfers to `Triang` once `β` is compatible with the shift data
-  (`NatTrans.CommShift`); then the twisted unit and counit are composites of
-  shift-compatible transformations.  That compatibility, and the fact that the comparison
-  `β` of two triangulated adjunction structures is shift-compatible, are **not** proved
-  here.
+  Part (1) of Lemma C.1 is proved in that generality here, for an arbitrary Mathlib
+  bicategory (`RelativeFM.Bicategorical.twist`; a strict 2-category is a special case), and
+  part (2) in `Prelim/AdjunctionUnitsBicategory.lean` (`RelativeFM.Bicategorical.lemma_C_1`),
+  with the instance `𝒯 = Triang` ("in particular this holds in `Triang`") there as
+  `RelativeFM.Triang.lemma_C_1`.  The torsor remark and Lemma-Definition 7.10 are proved
+  here for `𝒯 = Cat` only, with Mathlib functors and natural transformations: the paper
+  uses the representable 2-functors `𝒯(D, -)` and a 2-Yoneda argument for 7.10 (3) ⇔ (4).
 * In 7.10 "representably fully faithful" quantifies over categories `D` in one pair of
   universes `(w, w')`; the equivalence with full faithfulness holds for every choice.
 
