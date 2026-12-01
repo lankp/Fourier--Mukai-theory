@@ -4390,6 +4390,104 @@ RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2 :
                                       (RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₁ t))
                                       (RelativeFM.Spaces.DbCoh (CategoryTheory.Limits.pullback f₂ t))
                                       (RelativeFM.Spaces.Statements.fibreTransform f₁ f₂ t K)
+@RelativeFM.SpacesVerified.braid_hom_braid_hom : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS} (E F : RelativeFM.Spaces.D B S hS X),
+  CategoryTheory.CategoryStruct.comp (RelativeFM.Spaces.Reflexive.braid E F).hom
+      (RelativeFM.Spaces.Reflexive.braid F E).hom =
+    CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.tensorObj E F)
+@RelativeFM.SpacesVerified.reflexMap_comp_map_reflexMap : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (E A : RelativeFM.Spaces.D B S hS X),
+  CategoryTheory.CategoryStruct.comp (RelativeFM.Spaces.Reflexive.reflexMap (RelativeFM.Spaces.sheafHomObj E A) A)
+      (((RelativeFM.Spaces.sheafHom X).map (RelativeFM.Spaces.Reflexive.reflexMap E A).op).app A) =
+    CategoryTheory.CategoryStruct.id (RelativeFM.Spaces.sheafHomObj E A)
+@RelativeFM.SpacesVerified.comp_reflexMap : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS} {E E' : RelativeFM.Spaces.D B S hS X} (g : E ⟶ E')
+  (A : RelativeFM.Spaces.D B S hS X),
+  CategoryTheory.CategoryStruct.comp g (RelativeFM.Spaces.Reflexive.reflexMap E' A) =
+    CategoryTheory.CategoryStruct.comp (RelativeFM.Spaces.Reflexive.reflexMap E A)
+      (((RelativeFM.Spaces.sheafHom X).map (((RelativeFM.Spaces.sheafHom X).map g.op).app A).op).app A)
+@RelativeFM.SpacesVerified.isZero_of_iso_biprod : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+  {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  {M N : AlgebraicGeometry.Space.Modules B S hS X.obj ⋯},
+  SheafOfModules.IsQuasicoherentOnSite M →
+    SheafOfModules.IsFiniteTypeOnSite M → ∀ (e : M ≅ M ⊞ N), CategoryTheory.Limits.IsZero N
+@RelativeFM.SpacesVerified.isIso_of_isSplitMono_of_iso : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  {P Q : RelativeFM.Spaces.D B S hS X} (i : P ⟶ Q) [CategoryTheory.IsSplitMono i] (e : Q ≅ P),
+  (∀ (n : ℤ),
+      ((DerivedCategory.homologyFunctor
+                (SheafOfModules (AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) n).obj
+            P).IsQuasicoherentOnSite ∧
+        ((DerivedCategory.homologyFunctor
+                (SheafOfModules (AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) n).obj
+            P).IsFiniteTypeOnSite) →
+    CategoryTheory.IsIso i
+RelativeFM.SpacesVerified.lemma_8_3_twoImpOne : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  RelativeFM.Spaces.Reflexive.lemma_8_3_twoImpOneStatement hZ
+@RelativeFM.SpacesVerified.lemma_8_3_full_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {X : AlgebraicGeometry.AlgebraicSpaces B S hS},
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    ∀ {E A : RelativeFM.Spaces.D B S hS X},
+      RelativeFM.Spaces.DbCoh X E →
+        RelativeFM.Spaces.DbCoh X A →
+          RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent E →
+            RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent (RelativeFM.Spaces.sheafHomObj E A) →
+              [RelativeFM.Spaces.Reflexive.IsDerivedReflexive E A,
+                  Nonempty (E ≅ RelativeFM.Spaces.sheafHomObj (RelativeFM.Spaces.sheafHomObj E A) A),
+                  ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (s : AlgebraicGeometry.yonedaSpace B S hS U ⟶ X),
+                    AlgebraicGeometry.Space.IsEtale B S hS s.hom →
+                      RelativeFM.Spaces.Reflexive.IsDerivedReflexive ((RelativeFM.Spaces.pull s).obj E)
+                        ((RelativeFM.Spaces.pull s).obj A),
+                  ∃ U s,
+                    AlgebraicGeometry.Space.IsEtale B S hS s.hom ∧
+                      AlgebraicGeometry.Space.IsSurjective B S hS s.hom ∧
+                        RelativeFM.Spaces.Reflexive.IsDerivedReflexive ((RelativeFM.Spaces.pull s).obj E)
+                          ((RelativeFM.Spaces.pull s).obj A)].TFAE
+RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S],
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ (RelativeFM.Spaces.baseSpace B S hS) ∧
+    RelativeFM.Spaces.DbCoh (RelativeFM.Spaces.baseSpace B S hS) 0 ∧
+      RelativeFM.Spaces.DbCoh (RelativeFM.Spaces.baseSpace B S hS) 0 ∧
+        RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent 0 ∧
+          RelativeFM.Spaces.Reflexive.IsBoundedPseudoCoherent (RelativeFM.Spaces.sheafHomObj 0 0)
+RelativeFM.SpacesVerified.exists_representative_isClosedImmersion : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S) {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)}
+  {X : AlgebraicGeometry.AlgebraicSpaces B S hS},
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    ∀ (p : RelativeFM.Spaces.Statements.Pts X),
+      RelativeFM.Spaces.Statements.IsClosedPt p →
+        ∃ x,
+          x.Represents p ∧
+            AlgebraicGeometry.Space.IsClosedImmersion B S hS (AlgebraicGeometry.Space.fieldMorphism B S hS X.obj x)
+RelativeFM.SpacesVerified.closedPointFiniteType : ∀ (B : AlgebraicGeometry.BigFppfSite) (S : AlgebraicGeometry.Scheme)
+  (hS : B.Contains S), RelativeFM.Spaces.Points.ClosedPointFiniteTypeStatement B S hS
+RelativeFM.SpacesVerified.properPushforwardMinusCoh : ∀ (B : AlgebraicGeometry.BigFppfSite)
+  (S : AlgebraicGeometry.Scheme) (hS : B.Contains S), RelativeFM.Spaces.Openness.ProperPushforwardMinusCohInput B S hS
+@RelativeFM.SpacesVerified.isPseudoCoherent_push_of_isProper_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X →
+    RelativeFM.Spaces.Statements.IsProperHom f →
+      ∀ {E : RelativeFM.Spaces.D B S hS Y},
+        RelativeFM.Spaces.Dqc Y E →
+          RelativeFM.Spaces.IsPseudoCoherent Y E →
+            RelativeFM.Spaces.IsPseudoCoherent X ((RelativeFM.Spaces.push f).obj E)
+@RelativeFM.SpacesVerified.remark_2_7_dqc_unconditional : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
+  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ S' →
+    RelativeFM.Spaces.Statements.IsProperHom f₁ →
+      RelativeFM.Spaces.Statements.IsProperHom f₂ →
+        ∀ {K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)},
+          RelativeFM.Spaces.DminusCoh (CategoryTheory.Limits.pullback f₁ f₂) K →
+            RelativeFM.Spaces.Statements.IsEquivalenceOn (RelativeFM.Spaces.Dqc Y₁) (RelativeFM.Spaces.Dqc Y₂)
+                (RelativeFM.Spaces.transformOver f₁ f₂ K) →
+              RelativeFM.Spaces.Statements.IsRelPerfOverFst f₁ f₂ K ∧
+                RelativeFM.Spaces.Statements.IsRelPerfOverSnd f₁ f₂ K
 @RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation : ∀
   {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
   {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (g : X ⟶ Y),
@@ -5306,6 +5404,25 @@ RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity 
 'RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_of_lemma_9_2' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.braid_hom_braid_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.reflexMap_comp_map_reflexMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.comp_reflexMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isZero_of_iso_biprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isIso_of_isSplitMono_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_8_3_twoImpOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_8_3_full_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.lemma_8_3_hypotheses_satisfiable_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.exists_representative_isClosedImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.closedPointFiniteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.properPushforwardMinusCoh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isPseudoCoherent_push_of_isProper_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.remark_2_7_dqc_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
