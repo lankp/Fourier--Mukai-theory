@@ -181,7 +181,7 @@ For Theorem 1.7: `C = D^b_coh` of the fibre `h_W` over `k̄` (a space; see "The 
 
 | E4 hypothesis | geometric content | where it is proved |
 |---|---|---|
-| `E ≠ 0`, nonzero endomorphisms invertible | `End(𝒪) = Γ(h_W, 𝒪)` (composition = multiplication), `Γ(h_W, 𝒪) ≃+* Γ(W, 𝒪_W) = k̄` (A3) | Spaces, done for any `X` with `Γ(X, 𝒪)` a field: `Elliptic.isIso_of_ne_zero`, `not_isZero_structureObj` (`EndUnit.lean`). Open: `GlobalFunctionsIsField h_W` from A3 through `globalFunctionsYonedaRingEquiv` |
+| `E ≠ 0`, nonzero endomorphisms invertible | `End(𝒪) = Γ(h_W, 𝒪)` (composition = multiplication), `Γ(h_W, 𝒪) ≃+* Γ(W, 𝒪_W) = k̄` (A3) | Spaces, done for any `X` with `Γ(X, 𝒪)` a field: `Elliptic.isIso_of_ne_zero`, `not_isZero_structureObj` (`EndUnit.lean`). `GlobalFunctionsIsField` of a represented space from `K ≅ Γ(W, 𝒪_W)` (A3): `Elliptic.globalFunctionsIsField_of_isIso` (`FibreGlobalFunctions.lean`), done |
 | `θ`, `hθr`, `hθl` | `Hom(𝒪, 𝒪[1]) ≃ H¹`, of dimension 1 over `Γ` (genus 1); `hθl` from `hθr` by centrality of the `Γ(𝒪)`-action on `D(𝒪)`, which commutes with shifts | dimension: Statement S1, discharged in SpacesVerified (étale/Zariski `Along` comparison, MILNOR); centrality and `hθl` from `hθr`: Spaces, done (`Elliptic.comp_eq_comp_shift`, `exists_eq_comp_shift_of_exists_eq_comp`, `Central.lean`) |
 | vanishing for `n ≠ 0, 1` | `Hⁿ(h_W, 𝒪) = 0` for `n ≥ 2` (and `n < 0`) | Statement S1 (02UZ plus the comparison), SpacesVerified |
 | `hfin`, `hbdd` | `Hom(𝒪[n], F) ≃ H^{-n}(h_W, F)` (`homStructureObjAddEquiv`, done), finite-dimensional over `k̄` and bounded for `F ∈ D^b_coh` (08GK plus "coherent on `Spec k̄` ⇒ finite-dimensional") | Statement S3, SpacesVerified (affine comparison) |
