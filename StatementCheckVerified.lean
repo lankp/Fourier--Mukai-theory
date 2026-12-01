@@ -599,6 +599,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.surjective_fSharp_app
 #check @RelativeFM.SpacesVerified.structureMapGenerates
 #check @RelativeFM.SpacesVerified.structureEndPullback
+#check @RelativeFM.SpacesVerified.isoShiftSingleOfHomology
+#check @RelativeFM.SpacesVerified.isTrivial_dualizingSheafOverField
+#check @RelativeFM.SpacesVerified.isZero_homology_dualizingComplexOverField_of_ne
+#check @RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero
+#check @RelativeFM.SpacesVerified.rightAdjointStructureSheafIso
+#check @RelativeFM.SpacesVerified.serreVanishing
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1184,3 +1190,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.surjective_fSharp_app
 #print axioms RelativeFM.SpacesVerified.structureMapGenerates
 #print axioms RelativeFM.SpacesVerified.structureEndPullback
+#print axioms RelativeFM.SpacesVerified.isoShiftSingleOfHomology
+#print axioms RelativeFM.SpacesVerified.isTrivial_dualizingSheafOverField
+#print axioms RelativeFM.SpacesVerified.isZero_homology_dualizingComplexOverField_of_ne
+#print axioms RelativeFM.SpacesVerified.isZero_push_of_forall_hom_eq_zero
+#print axioms RelativeFM.SpacesVerified.rightAdjointStructureSheafIso
+#print axioms RelativeFM.SpacesVerified.serreVanishing
