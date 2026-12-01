@@ -233,7 +233,7 @@ absent.
 | Def B.9 | | D | `Prelim/Triangulated.lean` cites "B.9" and "B.11" |
 | Lem B.10 | `lem:triadjoint_iff_adjoint` | P | `lemma_B10_exists`, `lemma_B10_unique` (stronger: uniqueness of the whole `CommShift ℤ` from trinaturality of the unit), `lemma_B10_equivalence`; the manuscript's "(G,ζ) ⊣ (F,ξ)" is a typo for (F,ξ) ⊣ (G,ζ), confirmed by the author |
 | Lem C.1 | `cmp:lem:units` | P | `Prelim/AdjunctionUnits.lean` (`lemma_C_1`, `Adjunction.twist`): (1) in any bicategory (`Bicategorical.twist`), (2) in `Cat`; the Aut(G)-torsor half of the remark after it is proved; transfer to `Triang` not proved |
-| Def C.3 | `cmp:def:induced` | — | |
+| Def C.3 | `cmp:def:induced` | D | **Over algebraic spaces**: `Spaces/Kernels/Induced.lean` `spanTransformMap`, `transformOverMap` (`Φ_w`, with components `R(f'₁)_*(L(f'₂)^*A ⊗^L w)`, `transformOverMap_app`; functorial in `w`), `IsInducedByKernelMorphism`; `Φ_K` and `Φ_w` commute with the shifts (`transformOver_commShift`, `transformOverMap_commShift`: `Φ_w` is a 2-morphism of `Triang`, Definition B.6, from AxiomMath's `DerivedTensorProduct.commShift₂`).  Deviation (docstring): `Φ_w` is defined on all of `D(𝒪)` and for any kernels; GL26's hypotheses on `f_i` are not needed for the definition (wave14/gl26-section2-rest). |
 
 ## LP26, *Gluing weak approximability along recollements*
 

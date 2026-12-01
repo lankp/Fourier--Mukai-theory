@@ -94,6 +94,7 @@ import Spaces.InternalHom.TensorHomNatural
 import Spaces.Kernels.Basic
 import Spaces.Kernels.Convolution
 import Spaces.Kernels.Diagonal
+import Spaces.Kernels.Induced
 import Spaces.Kernels.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
