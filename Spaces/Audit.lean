@@ -53,6 +53,7 @@ import Spaces.Elliptic.Coherence
 import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
+import Spaces.Elliptic.FibreCategory
 import Spaces.Elliptic.FibreField
 import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
