@@ -114,6 +114,60 @@ variable {C : Type*} [Category C] [Preadditive C] [HasShift C ℤ]
 def shiftHom (E : C) {d : ℤ} (θ : E ⟶ E⟦d⟧) (j : ℤ) : E⟦j⟧ ⟶ E⟦j + d⟧ :=
   θ⟦j⟧' ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E
 
+/-- Every nonzero endomorphism of `E[n]` is invertible, if every nonzero endomorphism of `E`
+is. -/
+theorem isIso_shift_of_ne_zero (E : C) (hE₀ : ∀ t : E ⟶ E, t ≠ 0 → IsIso t) (n : ℤ)
+    (t : E⟦n⟧ ⟶ E⟦n⟧) (ht : t ≠ 0) : IsIso t := by
+  obtain ⟨t₀, rfl⟩ := (shiftFunctor C n).map_surjective t
+  have := hE₀ t₀ fun h => ht (by rw [h, Functor.map_zero])
+  infer_instance
+
+/-- `shiftHom E θ j ≠ 0` if `θ ≠ 0`. -/
+theorem shiftHom_ne_zero (E : C) {d : ℤ} (θ : E ⟶ E⟦d⟧) (hθ : θ ≠ 0) (j : ℤ) :
+    shiftHom E θ j ≠ 0 := fun h =>
+  hθ <| (shiftFunctor C j).map_injective <| by
+    rw [Functor.map_zero,
+      ← cancel_mono ((shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E), zero_comp]
+    exact h
+
+omit [∀ n : ℤ, (shiftFunctor C n).Additive] in
+/-- Every morphism `E[j] ⟶ E[j + d]` is `t ≫ shiftHom E θ j`, if every morphism `E ⟶ E[d]` is
+`t ≫ θ`. -/
+theorem exists_comp_shiftHom (E : C) {d : ℤ} (θ : E ⟶ E⟦d⟧)
+    (hθr : ∀ g : E ⟶ E⟦d⟧, ∃ t : E ⟶ E, g = t ≫ θ) (j : ℤ) (g : E⟦j⟧ ⟶ E⟦j + d⟧) :
+    ∃ t : E⟦j⟧ ⟶ E⟦j⟧, g = t ≫ shiftHom E θ j := by
+  obtain ⟨g₀, hg₀⟩ := (shiftFunctor C j).map_surjective
+    (g ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).hom.app E)
+  obtain ⟨t, rfl⟩ := hθr g₀
+  refine ⟨t⟦j⟧', ?_⟩
+  rw [shiftHom, ← Category.assoc, ← Functor.map_comp, hg₀, Category.assoc,
+    Iso.hom_inv_id_app, Category.comp_id]
+
+omit [∀ n : ℤ, (shiftFunctor C n).Additive] in
+/-- Every morphism `E[j] ⟶ E[j + d]` is `shiftHom E θ j ≫ t`, if every morphism `E ⟶ E[d]` is
+`θ ≫ t[d]`. -/
+theorem exists_shiftHom_comp (E : C) {d : ℤ} (θ : E ⟶ E⟦d⟧)
+    (hθl : ∀ g : E ⟶ E⟦d⟧, ∃ t : E ⟶ E, g = θ ≫ t⟦d⟧') (j : ℤ) (g : E⟦j⟧ ⟶ E⟦j + d⟧) :
+    ∃ t : E⟦j + d⟧ ⟶ E⟦j + d⟧, g = shiftHom E θ j ≫ t := by
+  obtain ⟨g₀, hg₀⟩ := (shiftFunctor C j).map_surjective
+    (g ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).hom.app E)
+  obtain ⟨t, rfl⟩ := hθl g₀
+  refine ⟨t⟦j + d⟧', ?_⟩
+  have hnat : (t⟦d⟧')⟦j⟧' ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E =
+      (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E ≫ t⟦j + d⟧' :=
+    (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.naturality t
+  rw [shiftHom, Category.assoc, ← hnat, ← Category.assoc, ← Functor.map_comp, hg₀,
+    Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
+
+/-- `Hom(E[j], E[n]) = 0` for `n ≠ j, j + d`, if `Hom(E, E[n]) = 0` for `n ≠ 0, d`. -/
+theorem shift_hom_eq_zero (E : C) (d : ℤ)
+    (hEn : ∀ n : ℤ, n ≠ 0 → n ≠ d → ∀ g : E ⟶ E⟦n⟧, g = 0) (j n : ℤ) (hn : n ≠ j)
+    (hn' : n ≠ j + d) (g : E⟦j⟧ ⟶ E⟦n⟧) : g = 0 := by
+  let e := (shiftFunctorAdd' C (n - j) j n (by omega)).app E
+  obtain ⟨g₀, hg₀⟩ := (shiftFunctor C j).map_surjective (g ≫ e.hom)
+  rw [hEn (n - j) (by omega) (by omega) g₀, Functor.map_zero] at hg₀
+  rw [← cancel_mono e.hom, ← hg₀, zero_comp]
+
 /-- The shifts `E[n]` of a spherical object `E` form a spherical family. -/
 theorem isSphericalFamily_shift (E : C) (d : ℤ) (hd : d ≠ 0)
     (hE₀ : ∀ t : E ⟶ E, t ≠ 0 → IsIso t) (θ : E ⟶ E⟦d⟧) (hθ : θ ≠ 0)
@@ -126,36 +180,11 @@ theorem isSphericalFamily_shift (E : C) (d : ℤ) (hd : d ≠ 0)
     (hS : ∀ F : C, (∀ (n : ℤ) (a : E⟦n⟧ ⟶ F), a = 0) → ∀ (n : ℤ) (b : F ⟶ E⟦n⟧), b = 0) :
     IsSphericalFamily (fun n : ℤ => E⟦n⟧) d (shiftHom E θ) where
   d_ne_zero := hd
-  isIso_of_ne_zero n t ht := by
-    obtain ⟨t₀, rfl⟩ := (shiftFunctor C n).map_surjective t
-    have := hE₀ t₀ fun h => ht (by rw [h, Functor.map_zero])
-    infer_instance
-  θ_ne_zero j h := hθ <| (shiftFunctor C j).map_injective <| by
-    rw [Functor.map_zero,
-      ← cancel_mono ((shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E), zero_comp]
-    exact h
-  exists_comp_θ j g := by
-    obtain ⟨g₀, hg₀⟩ := (shiftFunctor C j).map_surjective
-      (g ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).hom.app E)
-    obtain ⟨t, rfl⟩ := hθr g₀
-    refine ⟨t⟦j⟧', ?_⟩
-    rw [shiftHom, ← Category.assoc, ← Functor.map_comp, hg₀, Category.assoc,
-      Iso.hom_inv_id_app, Category.comp_id]
-  exists_θ_comp j g := by
-    obtain ⟨g₀, hg₀⟩ := (shiftFunctor C j).map_surjective
-      (g ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).hom.app E)
-    obtain ⟨t, rfl⟩ := hθl g₀
-    refine ⟨t⟦j + d⟧', ?_⟩
-    have hnat : (t⟦d⟧')⟦j⟧' ≫ (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E =
-        (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.app E ≫ t⟦j + d⟧' :=
-      (shiftFunctorAdd' C d j (j + d) (add_comm d j)).inv.naturality t
-    rw [shiftHom, Category.assoc, ← hnat, ← Category.assoc, ← Functor.map_comp, hg₀,
-      Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
-  eq_zero j n hn hn' g := by
-    let e := (shiftFunctorAdd' C (n - j) j n (by omega)).app E
-    obtain ⟨g₀, hg₀⟩ := (shiftFunctor C j).map_surjective (g ≫ e.hom)
-    rw [hEn (n - j) (by omega) (by omega) g₀, Functor.map_zero] at hg₀
-    rw [← cancel_mono e.hom, ← hg₀, zero_comp]
+  isIso_of_ne_zero := isIso_shift_of_ne_zero E hE₀
+  θ_ne_zero := shiftHom_ne_zero E θ hθ
+  exists_comp_θ := exists_comp_shiftHom E θ hθr
+  exists_θ_comp := exists_shiftHom_comp E θ hθl
+  eq_zero := shift_hom_eq_zero E d hEn
   finite F n := by
     obtain ⟨s, hs⟩ := hfin F n
     refine ⟨s, fun b => ?_⟩

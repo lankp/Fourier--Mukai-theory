@@ -275,6 +275,11 @@ open RelativeFM
 #print axioms RelativeFM.SphericalTwist.isEquivalence_of_spanning
 #print axioms RelativeFM.SphericalTwist.EvaluationData.exists_iso_twist
 #print axioms RelativeFM.SphericalTwist.EvaluationData.isEquivalence_of_family
+#print axioms RelativeFM.SphericalTwist.isIso_shift_of_ne_zero
+#print axioms RelativeFM.SphericalTwist.shiftHom_ne_zero
+#print axioms RelativeFM.SphericalTwist.exists_comp_shiftHom
+#print axioms RelativeFM.SphericalTwist.exists_shiftHom_comp
+#print axioms RelativeFM.SphericalTwist.shift_hom_eq_zero
 #print axioms RelativeFM.SphericalTwist.isSphericalFamily_shift
 #print axioms RelativeFM.SphericalTwist.isEquivalence_twist
 #print axioms RelativeFM.SphericalTwist.isEquivalence_twist_of_linear
