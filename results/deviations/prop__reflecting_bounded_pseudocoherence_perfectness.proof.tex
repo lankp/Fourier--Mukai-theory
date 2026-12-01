@@ -1,0 +1,83 @@
+\begin{proof}
+	We prove the case $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over $Y_1\times_{S} T$.
+	The other case is argued similarly.
+
+	We check the first claim.
+	Consider the fibered square
+	\begin{displaymath}
+		\begin{tikzcd}
+			{Y_1\times_{S} Y_2\times_{S} T} & {Y_1\times_{S} T} \\
+			{Y_1\times_{S} Y_2} & {Y_1.}
+			\arrow["{g_2^\prime}", from=1-1, to=1-2]
+			\arrow["{t^\prime}"', from=1-1, to=2-1]
+			\arrow["{t_1}", from=1-2, to=2-2]
+			\arrow["{f^\prime_2}"', from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{displaymath}
+	Since $t$ is faithfully flat, so is its base change $t_1$.
+	By hypothesis, $\mathbf{L}(t^\prime)^\ast K$ is $g^\prime_2$-perfect.
+	Hence, \Cref{prop:relative_perfect_smooth_locality_descent} (whose proof uses that $\mathbf{L}(t^\prime)^\ast$ reflects boundedness on $D_{\operatorname{qc}}$, see \Cref{lem:zero_object_via_covers}) shows $K$ is $f^\prime_2$-perfect, i.e.\ $K$ is relatively perfect over $Y_1$.
+
+	Next, we check the third claim.
+	Assume for every closed point $p\in |S|$ there exists a representative $t\colon \operatorname{Spec}(k)\to S$ of $p$ such that $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over $Y_1\times_{S} \operatorname{Spec}(k)$.
+	Let $P\in \operatorname{Perf}(Y_1\times_S Y_2)$.
+	Since $K\otimes^{\mathbf{L}} P$ is a bounded pseudocoherent complex and $f^\prime_2$ is proper,
+	\begin{displaymath}
+		M := \mathbf{R}(f^\prime_2)_\ast (K\otimes^{\mathbf{L}} P) \in D^b_{\operatorname{coh}}(Y_1).
+	\end{displaymath}
+	We show that $M$ is perfect.
+	By \Cref{prop:perfectness} (specifically, $\eqref{prop:perfectness4_some_closed} \implies \eqref{prop:perfectness1}$), it suffices to show that every closed point of $|Y_1|$ has a representative $y\colon \operatorname{Spec}(\ell)\to Y_1$ such that $\mathbf{L}y^\ast M\in D^b_{\operatorname{qc}}(\operatorname{Spec}(\ell))$.
+	Choose a closed point $p\in |Y_1|$.
+	Since $f_1$ is closed, $f_1 (p) \in |S|$ is closed.
+	By the hypotheses, there exists a representative $t\colon \operatorname{Spec}(k)\to S$ of $f_1 (p)$ such that $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over $Y_1\times_{S} \operatorname{Spec}(k)$.
+	Let $h_1\colon \operatorname{Spec}(k_0)\to Y_1$ be a representative of $p$.
+	Then $f_1\circ h_1$ and $t$ both represent $f_1(p)$, so there exist a field $\ell$ and a commutative diagram
+	\begin{displaymath}
+		\begin{tikzcd}
+			{\operatorname{Spec}(\ell)} & {\operatorname{Spec}(k)} \\
+			{\operatorname{Spec}(k_0)} & {S}
+			\arrow["a", from=1-1, to=1-2]
+			\arrow["b"', from=1-1, to=2-1]
+			\arrow["t", from=1-2, to=2-2]
+			\arrow["{f_1\circ h_1}"', from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{displaymath}
+	\cite[\href{https://stacks.math.columbia.edu/tag/03BT}{Tag 03BT} and \href{https://stacks.math.columbia.edu/tag/03BU}{03BU}]{StacksProject}.
+	The composition $y := h_1\circ b\colon \operatorname{Spec}(\ell)\to Y_1$ is a representative of $p$, and $f_1\circ y = t\circ a$.
+	Hence, $y$ factors as $y = t_1\circ h$ for a morphism $h\colon \operatorname{Spec}(\ell)\to Y_1\times_S \operatorname{Spec}(k)$.
+	There is a fibered square
+	\begin{displaymath}
+		\begin{tikzcd}
+			{Y_1\times_{S} Y_2\times_{S} \operatorname{Spec}(k)} & {Y_1\times_{S} \operatorname{Spec}(k)} \\
+			{Y_1\times_{S} Y_2} & {Y_1}
+			\arrow["{g_2^\prime}"', from=1-1, to=1-2]
+			\arrow["{t^\prime}"', from=1-1, to=2-1]
+			\arrow["{t_1}", from=1-2, to=2-2]
+			\arrow["{f^\prime_2}"', from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{displaymath}
+	in which $g^\prime_2$ is a proper morphism of Noetherian algebraic spaces.
+	The complex $\mathbf{L}(t^\prime)^\ast K$ is pseudocoherent and $g^\prime_2$-perfect, so it is $g^\prime_2$-quasi-perfect by \Cref{lem:f_perf_implies_perf_preserved}.
+	By flat base change,
+	\begin{displaymath}
+		\begin{aligned}
+			\mathbf{L}t_1^\ast M
+			&\cong \mathbf{R}(g^\prime_2)_\ast \mathbf{L}(t^\prime)^\ast ( K \otimes^{\mathbf{L}} P)
+			\\&\cong \mathbf{R}(g^\prime_2)_\ast (\mathbf{L}(t^\prime)^\ast K \otimes^{\mathbf{L}} \mathbf{L}(t^\prime)^\ast P)
+			\\&\in \operatorname{Perf}(Y_1\times_{S} \operatorname{Spec}(k)),
+		\end{aligned}
+	\end{displaymath}
+	because $\mathbf{L}(t^\prime)^\ast P$ is perfect.
+	This implies that
+	\begin{displaymath}
+		\mathbf{L}y^\ast M
+		\cong \mathbf{L}h^\ast \mathbf{L}t_1^\ast M
+		\in D^b_{\operatorname{coh}}(\ell),
+	\end{displaymath}
+	because the derived pullback of perfect complexes remains perfect.
+	Thus, $M$ is perfect.
+	As $P$ was arbitrary, $K$ is $f^\prime_2$-quasi-perfect.
+	Since $K\in D^b_{\operatorname{coh}}(Y_1\times_S Y_2)$ and $f^\prime_2$ is a proper morphism of Noetherian algebraic spaces, \Cref{prop:stacky_all_coincide} shows $K$ is $f^\prime_2$-perfect, i.e.\ $K$ is relatively perfect over $Y_1$.
+
+	Lastly, the second claim is a special case of the third, as every closed point of $|S|$ has a representative.
+\end{proof}

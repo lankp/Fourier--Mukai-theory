@@ -65,7 +65,10 @@ import Spaces.Elliptic.ConeKernel
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.ExtUnit
+import Spaces.Elliptic.FibreCategory
+import Spaces.Elliptic.FibreCohomology
 import Spaces.Elliptic.FibreField
+import Spaces.Elliptic.FibreGlobalFunctions
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Elliptic.FibreScheme
 import Spaces.Elliptic.Fibration
@@ -124,6 +127,9 @@ import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
 import Spaces.Mates.Monoidal
+import Spaces.Mates.DeltaMonoidal
+import Spaces.Mates.MonoidalClosed
+import Spaces.Mates.MonoidalPseudofunctor
 import Spaces.Mates.MonoidalPull
 import Spaces.Mates.MonoidalRestrict
 import Spaces.Mates.NonVacuity

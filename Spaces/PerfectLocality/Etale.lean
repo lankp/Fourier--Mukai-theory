@@ -27,11 +27,16 @@ presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
 * Conversely, if `s : U ⟶ X` is étale and surjective and `Ls^*E` is perfect, `{s}` is an étale
   covering of `X`, `Ls^*E ≅ (s^*)_D E` (AxiomMath's `smallEtaleDerivedModulePullbackIsoEtale`),
   and perfectness descends along étale coverings (`PerfectEtaleCoveringInput`, AxiomMath's
-  `isPerfect_of_isEtaleCovering`).  GL26's proof reaches the same conclusion by passing through
-  `V ×_X U` for each étale `V ⟶ X` and Stacks 04LX, 08G5; AxiomMath's descent theorem is that
-  argument.
+  `isPerfect_of_isEtaleCovering`), which is GL26's argument through `V ×_X U` for each étale
+  `V ⟶ X` and Stacks 04LX, 08G5.
 
-## Rendering and differences from GL26
+## Deviations
+
+Deviation (stronger): The implication "`Ls^*E` perfect ⇒ `E` perfect" holds for every étale
+surjective `s` and every algebraic space `X` (`perf_of_perf_pull_of_isEtale_of_isSurjective`);
+quasi-compactness and quasi-separatedness of `X` are used only to produce an étale presentation.
+
+## Rendering
 
 * `D(X)` is `D B S hS X` (`Spaces/Categories.lean`), `Perf` AxiomMath's perfectness on the small
   étale ringed site (Stacks 08G5), `Ls^*` is `pull s`.  `D(U)` for the scheme `U` is `D(𝒪_U)` on
@@ -40,10 +45,6 @@ presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
   an object `T` of the big fppf site.  "Finitely presented" is AxiomMath's
   `IsFinitePresentation` (locally of finite presentation, quasi-compact, quasi-separated,
   Stacks 06G4/03XF).
-* **Weaker hypotheses than GL26 for one direction**: the implication "`Ls^*E` perfect ⇒ `E`
-  perfect" holds for every étale surjective `s` and every algebraic space `X`
-  (`perf_of_perf_pull_of_isEtale_of_isSurjective`); quasi-compactness and quasi-separatedness
-  are used only to produce an étale presentation.
 
 ## Assumptions
 

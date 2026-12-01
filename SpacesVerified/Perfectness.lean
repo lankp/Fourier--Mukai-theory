@@ -179,12 +179,15 @@ theorem lemma_3_4_of_fibreUniformlyBoundedBelow_unconditional
 
 /-! ### Proposition 3.12, (4) ⇒ (1), and Lemma 3.4 as stated -/
 
-/-- **Proposition 3.12, (4) ⇒ (1)** (`prop:perfectness4` ⇒ `prop:perfectness1`), unconditional,
-as stated: on a quasi-compact `X`, a pseudo-coherent `E ∈ D^b_qc(X)` with
-`Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every point is perfect.  The bounds may
-depend on `i`; the proof is Stacks 068W on `X`
+/-- **Proposition 3.12** (`prop:perfectness`), (4) ⇒ (1) (`prop:perfectness4` ⇒
+`prop:perfectness1`), unconditional, as stated: on a quasi-compact `X`, a pseudo-coherent
+`E ∈ D^b_qc(X)` with `Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every point is
+perfect.  The bounds may depend on `i`; the proof is Stacks 068W on `X`
 (`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint`,
-`SpacesVerified/PerfectFibres.lean`).  GL26 also assumes `X` quasi-separated; it is not used. -/
+`SpacesVerified/PerfectFibres.lean`).
+
+Deviation (stronger): `X` is assumed quasi-compact only; GL26 assumes `X` quasi-compact and
+quasi-separated. -/
 theorem proposition_3_12_4_1_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hE : Dbqc X E) (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : Spaces.Perf X E := by
   obtain ⟨⟨a, -, ha, -⟩, -⟩ := (dbqc_iff E).1 hE
@@ -217,8 +220,12 @@ theorem proposition_3_12_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Lemma 3.4** (`lem:45`), unconditional, as stated: on a quasi-compact quasi-separated `X`, a
 pseudo-coherent `E ∈ D^b_qc(X)` with `Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every
 point satisfies `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`.  The proof goes through
-perfectness (Proposition 3.12 (4) ⇒ (1), then (1) ⇒ (5)) instead of GL26's affine-local argument;
-quasi-separatedness is not used. -/
+perfectness.
+
+Deviation (proof): The proof goes through perfectness (Proposition 3.12, `prop:perfectness`,
+(4) ⇒ (1), then (1) ⇒ (5)) instead of GL26's affine-local argument.
+
+Deviation (stronger): `X` is not assumed quasi-separated. -/
 theorem lemma_3_4_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : HomBounded X E :=
   proposition_3_12_1_5_unconditional hXqc (proposition_3_12_4_1_unconditional hXqc hE hpc h)

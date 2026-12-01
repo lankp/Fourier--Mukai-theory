@@ -1,0 +1,185 @@
+\begin{proof}
+	The proof of \ref{lem:lower_star_upper_cross_pastes_horizontally}
+	will leverage \ref{lem:upper_star_lower_star_pastes_horizontally}.
+	Throughout the proof, we will write several mate diagrams.
+	When doing so, in such diagrams we will follow the following conventions (see e.g.\ \eqref{eq:pseudofunct_of_lower_star_and_upper_star_upper_cross_vert_paste}):
+	\begin{itemize}
+		\item Every functor is assumed to be derived.
+		\item We will simply write $Z$ instead of $D_{\operatorname{qc}}(Z)$, for $Z\in\{X,X^\prime,Y^\prime,Y^{\prime\prime}\}$.
+	\end{itemize}
+
+	Let us show \ref{lem:upper_star_lower_star_pastes_horizontally}.
+	By \Cref{def:right_upper_star_lower_star_bc} of this base change morphism, we have the following mate diagrams:
+	\begin{equation}
+		\label{eq:pseudofunct_of_lower_star_and_upper_star_upper_cross_vert_paste}
+		\begin{tikzcd}[column sep=large]
+			Y & {Y^\prime} & {Y^{\prime\prime}} && Y & {Y^\prime} & {Y^{\prime\prime}} \\
+			X & {X^\prime} & {X^{\prime\prime}} && X & {X^\prime} & {X^{\prime\prime}}
+			\arrow["{h^\ast}", from=1-1, to=1-2]
+			\arrow["{f^\ast}"', from=1-1, to=2-1]
+			\arrow["{h^{\prime\ast}}", from=1-2, to=1-3]
+			\arrow["{\lambda_r}"',  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-2, to=2-1]
+			\arrow["{f^{\prime\ast}}"{description}, from=1-2, to=2-2]
+			\arrow["{\lambda_l}"',  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-3, to=2-2]
+			\arrow[""{name=0, anchor=center, inner sep=0}, "{f^{\prime\prime\ast}}", from=1-3, to=2-3]
+			\arrow["{h^\ast}", from=1-5, to=1-6]
+			\arrow["{\vartheta_r}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-5, to=2-6]
+			\arrow["{h^{\prime\ast}}", from=1-6, to=1-7]
+			\arrow["{\vartheta_l}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-6, to=2-7]
+			\arrow["{g^\ast}"', from=2-1, to=2-2]
+			\arrow["{g^{\prime\ast}}"', from=2-2, to=2-3]
+			\arrow[""{name=1, anchor=center, inner sep=0}, "{f_\ast}", from=2-5, to=1-5]
+			\arrow["{g^\ast}"', from=2-5, to=2-6]
+			\arrow["{f^\prime_\ast}"{description}, from=2-6, to=1-6]
+			\arrow["{g^{\prime\ast}}"', from=2-6, to=2-7]
+			\arrow["{f^{\prime\prime}_\ast}"', from=2-7, to=1-7]
+			\arrow["\leftrightsquigarrow"{description}, draw=none, from=0, to=1]
+		\end{tikzcd}
+	\end{equation}
+	Here, in the left mate, $\lambda_r\colon \mathbf{L}(f^\prime)^\ast\mathbf{L}h^\ast \xrightarrow{\cong} \mathbf{L}g^\ast\mathbf{L}f^\ast$ and $\lambda_l\colon \mathbf{L}(f^{\prime\prime})^\ast\mathbf{L}(h^\prime)^\ast \xrightarrow{\cong} \mathbf{L}(g^\prime)^\ast\mathbf{L}(f^\prime)^\ast$ are the $\mathbf{L}(-)^\ast$-pseudofunctoriality isomorphisms of the right and left squares of \eqref{eq:horizontal_cart_rect}.
+	The resulting pasted right mate in \eqref{eq:pseudofunct_of_lower_star_and_upper_star_upper_cross_vert_paste} is \eqref{eq:upper_star_lower_star_hor_paste}.
+	The pseudofunctoriality isomorphisms $\mathbf{L}(h\circ h^\prime)^\ast \cong \mathbf{L}(h^\prime)^\ast\mathbf{L}h^\ast$ and $\mathbf{L}(g\circ g^\prime)^\ast \cong \mathbf{L}(g^\prime)^\ast\mathbf{L}g^\ast$ are squares whose vertical adjunctions are identities, and such a square is its own mate.
+	Hence, by \Cref{lem:mates_double_cat_iso}, it suffices to show that, under these identifications, the pasted left mate in \eqref{eq:pseudofunct_of_lower_star_and_upper_star_upper_cross_vert_paste},
+	\begin{displaymath}
+		\mathbf{L}(f^{\prime\prime})^\ast\mathbf{L}(h^\prime)^\ast\mathbf{L}h^\ast
+		\xrightarrow{\lambda_l\mathbf{L}h^\ast}
+		\mathbf{L}(g^\prime)^\ast\mathbf{L}(f^\prime)^\ast\mathbf{L}h^\ast
+		\xrightarrow{\mathbf{L}(g^\prime)^\ast\lambda_r}
+		\mathbf{L}(g^\prime)^\ast\mathbf{L}g^\ast\mathbf{L}f^\ast
+	\end{displaymath}
+	identifies with the pseudofunctoriality isomorphism $\mathbf{L}(f^{\prime\prime})^\ast\mathbf{L}(h\circ h^\prime)^\ast\cong\mathbf{L}(g\circ g^\prime)^\ast\mathbf{L}f^\ast$ of the outer rectangle of \eqref{eq:horizontal_cart_rect}.
+	This follows from the fact that $\mathbf{L}(-)^\ast$ is a pseudofunctor (this is one of the numerous claims contained in \Cref{lem:spacey_Lipman_Hashimoto}), so in particular,
+	the pseudofunctoriality isomorphism is associative, i.e.\ \cite[(3.6.5.2)]{Lipman:2009} holds for $\mathbf{L}(-)^\ast$; it is applied three times, to the triple composites $h\circ h^\prime\circ f^{\prime\prime}$, $h\circ f^\prime\circ g^\prime$ and $f\circ g\circ g^\prime$.
+	This finishes the proof of the claim for $^\ast$-$_\ast$ base change morphism.
+
+	We next show \ref{lem:lower_star_upper_cross_pastes_horizontally}.
+	This is the claim made at the end in the proof of \cite[\href{https://stacks.math.columbia.edu/tag/0E5F}{Tag 0E5F}]{StacksProject},
+	where it is said that the argument is `dual' to \ref{lem:upper_star_lower_star_pastes_horizontally}.
+	We develop this idea.
+	Consider the following diagram of natural transformations:
+	\begin{equation}
+		\label{eq:upper_star_lower_star_left_mates}
+		% https://q.uiver.app/#q=WzAsMTIsWzAsMCwiWCJdLFsxLDAsIlgiXSxbMiwwLCJYIl0sWzMsMCwiWCJdLFswLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFsxLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFsyLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFszLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFswLDEsIlheXFxwcmltZSJdLFsxLDEsIlheXFxwcmltZSJdLFsyLDEsIlleXFxwcmltZSJdLFszLDEsIlleXFxwcmltZSJdLFs5LDEwLCJmX1xcYXN0XlxccHJpbWUiLDFdLFswLDEsIiIsMix7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMiwiIiwyLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMiwzLCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4LDksIiIsMix7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEwLDExLCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDUsIiIsMix7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzUsNiwiIiwyLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNiw3LCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFswLDgsImdeXFxhc3QiLDJdLFsxLDksImdeXFxhc3QiLDFdLFsyLDEwLCJmX1xcYXN0XlxccHJpbWUgZ15cXGFzdCIsMV0sWzMsMTEsImheXFxhc3QgZl9cXGFzdCJdLFsxMSw3LCJoXntcXHByaW1lXFxhc3R9Il0sWzEwLDYsImhee1xccHJpbWVcXGFzdH0iLDFdLFs5LDUsImhee1xccHJpbWUqfWZfKl5cXHByaW1lIiwxXSxbOCw0LCJmX1xcYXN0XntcXHByaW1lXFxwcmltZX1nXlxccHJpbWVfXFxhc3QiLDJdLFsxLDgsIiIsMSx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzksNCwiXFx2YXJ0aGV0YV9sIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjJ9XSxbMTAsNSwiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTEsNiwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMywxMCwiXFx2YXJ0aGV0YV9yIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjJ9XSxbMiw5LCIiLDIseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dXQ==
+		\begin{tikzcd}[sep=large]
+			X & X & X & X \\
+			{X^\prime} & {X^\prime} & {Y^\prime} & {Y^\prime} \\
+			{Y^{\prime\prime}} & {Y^{\prime\prime}} & {Y^{\prime\prime}} & {Y^{\prime\prime}.}
+			\arrow[equals,  from=1-1, to=1-2]
+			\arrow["{g^\ast}"', from=1-1, to=2-1]
+			\arrow[equals,  from=1-2, to=1-3]
+			\arrow[ equals,  from=1-2, to=2-1]
+			\arrow["{g^\ast}"{description}, from=1-2, to=2-2]
+			\arrow[equals,  from=1-3, to=1-4]
+			\arrow[ equals,  from=1-3, to=2-2]
+			\arrow["{f_\ast^\prime g^\ast}"{description}, from=1-3, to=2-3]
+			\arrow["{\vartheta_r}"',  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-4, to=2-3]
+			\arrow["{h^\ast f_\ast}", from=1-4, to=2-4]
+			\arrow[equals,  from=2-1, to=2-2]
+			\arrow["{f_\ast^{\prime\prime}g^\prime_\ast}"', from=2-1, to=3-1]
+			\arrow["{f_\ast^\prime}"{description}, from=2-2, to=2-3]
+			\arrow["{\vartheta_l}"',  shorten <=2pt, shorten >=2pt, Rightarrow,  from=2-2, to=3-1]
+			\arrow["{h^{\prime \ast}f_\ast^\prime}"{description}, from=2-2, to=3-2]
+			\arrow[equals,  from=2-3, to=2-4]
+			\arrow[ equals,  from=2-3, to=3-2]
+			\arrow["{h^{\prime\ast}}"{description}, from=2-3, to=3-3]
+			\arrow[ equals,  from=2-4, to=3-3]
+			\arrow["{h^{\prime\ast}}", from=2-4, to=3-4]
+			\arrow[equals,  from=3-1, to=3-2]
+			\arrow[equals,  from=3-2, to=3-3]
+			\arrow[equals,  from=3-3, to=3-4]
+		\end{tikzcd}
+	\end{equation}
+	The resulting pasted $2$-cell equals \eqref{eq:upper_star_lower_star_hor_paste}, which we know identifies with
+	\begin{displaymath}
+		\vartheta_{\textrm{rect}}\colon
+		\mathbf{L}(h\circ h^\prime)^\ast
+		\mathbf{R}f_\ast
+		\xrightarrow{\cong}
+		\mathbf{R}f^{\prime\prime}_\ast
+		\mathbf{L}(g\circ g^\prime)^\ast,
+	\end{displaymath}
+	the $^\ast$-$_\ast$ base change morphism for the outer rectangle in \eqref{eq:horizontal_cart_rect}.
+	By definition, the right conjugate of $\vartheta_{\textrm{rect}}$ is
+	\begin{displaymath}
+		\xi_{\textrm{rect}}\colon
+		\mathbf{R}(g\circ g^\prime)_\ast (f^{\prime\prime})^\times
+		\to f^\times \mathbf{R}(h\circ h^\prime)_\ast,
+	\end{displaymath}
+	the $_\ast$-$^\times$ base change morphism for the outer rectangle.
+	Taking mates in \eqref{eq:upper_star_lower_star_left_mates}, it follows from \Cref{lem:mates_double_cat_iso} that $\xi_{\textrm{rect}}$ identifies with the resulting pasted $2$-cell of:
+	\begin{equation}
+		\label{eq:lower_star_upper_cross_right_mates}
+		% https://q.uiver.app/#q=WzAsMTIsWzAsMCwiWCJdLFsxLDAsIlgiXSxbMiwwLCJYIl0sWzMsMCwiWCJdLFswLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFsxLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFsyLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFszLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFswLDEsIlheXFxwcmltZSJdLFsxLDEsIlheXFxwcmltZSJdLFsyLDEsIlleXFxwcmltZSJdLFszLDEsIlleXFxwcmltZSJdLFs5LDEwLCJmX1xcYXN0XlxccHJpbWUiLDFdLFswLDEsIiIsMix7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMiwiIiwyLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMiwzLCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4LDksIiIsMix7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEwLDExLCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDUsIiIsMix7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzUsNiwiIiwyLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNiw3LCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4LDAsImdfXFxhc3QiXSxbOSwxLCJnX1xcYXN0IiwxXSxbMTAsMiwiZ19cXGFzdCBmXntcXHByaW1lXFx0aW1lc30iLDFdLFsxMSwzLCJmXlxcdGltZXMgaF9cXGFzdCIsMl0sWzcsMTEsImhfXFxhc3ReXFxwcmltZSIsMl0sWzYsMTAsImheXFxwcmltZV9cXGFzdCIsMV0sWzUsOSwiZl57XFxwcmltZVxcdGltZXN9aF8qXlxccHJpbWUiLDFdLFs0LDgsImdfXFxhc3ReXFxwcmltZSBmXntcXHByaW1lXFxwcmltZVxcdGltZXN9Il0sWzEsMTAsImdfKlxcZXRhIiwwLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwibGV2ZWwiOjJ9XSxbMCw5LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxMCw3LCIiLDEseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDExLCJcXHhpX3IiLDAseyJzaG9ydGVuIjp7InNvdXJjZSI6MjAsInRhcmdldCI6MjB9LCJsZXZlbCI6Mn1dLFs4LDUsIlxceGlfbCIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoyfV0sWzksNiwiXFxlcHNpbG9uIGheXFxwcmltZV9cXGFzdCIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoyfV1d
+		\begin{tikzcd}[sep=large]
+			X & X & X & X \\
+			{X^\prime} & {X^\prime} & {Y^\prime} & {Y^\prime} \\
+			{Y^{\prime\prime}} & {Y^{\prime\prime}} & {Y^{\prime\prime}} & {Y^{\prime\prime},   }
+			\arrow[equals,  from=1-1, to=1-2]
+			\arrow[ equals,  from=1-1, to=2-2]
+			\arrow[equals,  from=1-2, to=1-3]
+			\arrow["{g_\ast \eta}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-2, to=2-3]
+			\arrow[equals,  from=1-3, to=1-4]
+			\arrow["{\xi_r}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-3, to=2-4]
+			\arrow["{g_\ast}", from=2-1, to=1-1]
+			\arrow[equals,  from=2-1, to=2-2]
+			\arrow["{\xi_l}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=2-1, to=3-2]
+			\arrow["{g_\ast}"{description}, from=2-2, to=1-2]
+			\arrow["{f_\ast^\prime}"{description}, from=2-2, to=2-3]
+			\arrow["{\epsilon h^\prime_\ast}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=2-2, to=3-3]
+			\arrow["{g_\ast f^{\prime\times}}"{description}, from=2-3, to=1-3]
+			\arrow[equals,  from=2-3, to=2-4]
+			\arrow[ equals,  from=2-3, to=3-4]
+			\arrow["{f^\times h_\ast}"', from=2-4, to=1-4]
+			\arrow["{g_\ast^\prime f^{\prime\prime\times}}", from=3-1, to=2-1]
+			\arrow[equals,  from=3-1, to=3-2]
+			\arrow["{f^{\prime\times}h_\ast^\prime}"{description}, from=3-2, to=2-2]
+			\arrow[equals,  from=3-2, to=3-3]
+			\arrow["{h^\prime_\ast}"{description}, from=3-3, to=2-3]
+			\arrow[equals,  from=3-3, to=3-4]
+			\arrow["{h_\ast^\prime}"', from=3-4, to=2-4]
+		\end{tikzcd}
+	\end{equation}
+	where $\eta$, $\epsilon$ are the unit and counit of the adjunction $\mathbf{R}f_\ast^\prime\dashv (f^\prime)^\times$.
+	It suffices to show that the vertically composed central $2$-cell
+	\begin{equation}
+		\label{eq:vert_2_cell_will_be_id}
+		% https://q.uiver.app/#q=WzAsNixbMCwwLCJYIl0sWzEsMCwiWCJdLFswLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFsxLDIsIllee1xccHJpbWVcXHByaW1lfSJdLFswLDEsIlheXFxwcmltZSJdLFsxLDEsIlleXFxwcmltZSJdLFs0LDUsImZfXFxhc3ReXFxwcmltZSIsMV0sWzAsMSwiIiwyLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMiwzLCIiLDIseyJsZXZlbCI6Miwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDAsImdfXFxhc3QiLDFdLFs1LDEsImdfXFxhc3QgZl57XFxwcmltZVxcdGltZXN9IiwxXSxbMyw1LCJoXlxccHJpbWVfXFxhc3QiLDFdLFsyLDQsImZee1xccHJpbWVcXHRpbWVzfWhfKl5cXHByaW1lIiwxXSxbMCw1LCJnXypcXGV0YSIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoyfV0sWzQsMywiXFxlcHNpbG9uIGheXFxwcmltZV9cXGFzdCIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sImxldmVsIjoyfV1d
+		\begin{tikzcd}[sep=large]
+			X & X \\
+			{X^\prime} & {Y^\prime} \\
+			{Y^{\prime\prime}} & {Y^{\prime\prime}}
+			\arrow[equals,  from=1-1, to=1-2]
+			\arrow["{g_\ast \eta}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=1-1, to=2-2]
+			\arrow["{g_\ast}"{description}, from=2-1, to=1-1]
+			\arrow["{f_\ast^\prime}"{description}, from=2-1, to=2-2]
+			\arrow["{\epsilon h^\prime_\ast}",  shorten <=2pt, shorten >=2pt, Rightarrow,  from=2-1, to=3-2]
+			\arrow["{g_\ast f^{\prime\times}}"{description}, from=2-2, to=1-2]
+			\arrow["{f^{\prime\times}h_\ast^\prime}"{description}, from=3-1, to=2-1]
+			\arrow[equals,  from=3-1, to=3-2]
+			\arrow["{h^\prime_\ast}"{description}, from=3-2, to=2-2]
+		\end{tikzcd}
+	\end{equation}
+	is the identity $2$-cell of $\mathbf{R}g_\ast (f^\prime)^\times\mathbf{R}h^\prime_\ast$ (indeed, the pasted $2$-cell \eqref{eq:lower_star_upper_cross_right_mates} will thus equal \eqref{eq:lower_star_upper_cross_hor_paste}, as desired).
+	Writing every functor implicitly as derived and using `$\star$' for whiskering \cite[Remark 1.7.6]{Riehl:26}, the pasted $2$-cell \eqref{eq:vert_2_cell_will_be_id} equals:
+	\begin{displaymath}
+		\begin{aligned}
+			&[(g_\ast f^{\prime\times})\star(\epsilon\star h_\ast^\prime)]
+			\circ[(g_\ast\star\eta)\star(f^{\prime\times}h_\ast^\prime)]\\
+			&=[g_\ast \star(f^{\prime\times}\star\epsilon\star h_\ast^\prime)]
+			\circ[(g_\ast\star\eta\star f^{\prime\times})\star h_\ast^\prime]
+			&\textrm{(\cite[Appendix, \S 1, (I),(II),(III)]{Godement:1958})}\\
+			&=[g_\ast \star(f^{\prime\times}\star\epsilon)\star h_\ast^\prime]
+			\circ[g_\ast\star(\eta\star f^{\prime\times})\star h_\ast^\prime]
+			&\textrm{(\cite[Appendix, \S 1, (III)]{Godement:1958})}\\
+			&=g_\ast\star
+			[(f^{\prime\times}\star\epsilon)\circ(\eta\star f^{\prime\times})]
+			\star h^\prime_\ast
+			&\textrm{(\cite[Appendix, \S 1, (IV)]{Godement:1958})}\\
+			&=g_\ast \star\operatorname{id}_{f^{\prime\times}}\star h^\prime_\ast
+			&\textrm{(triangle identity)}\\
+			&=\operatorname{id}_{g_\ast f^{\prime\times}h_\ast^\prime},
+		\end{aligned}
+	\end{displaymath}
+	since whiskering an identity $2$-cell gives an identity $2$-cell.
+	This finishes the proof of \ref{lem:lower_star_upper_cross_pastes_horizontally}.
+\end{proof}

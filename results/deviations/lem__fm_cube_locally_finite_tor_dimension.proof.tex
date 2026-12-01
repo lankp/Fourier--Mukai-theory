@@ -1,0 +1,11 @@
+\begin{proof}
+	Each face of \eqref{diag:fm_cube_pullback} is a fibered square, and $f_i$, $f^\prime_i$, $g_i$, and $g^\prime_i$ are flat by base change.
+	In each face, one of the two morphisms to the corner of the square is among these: $f_1$ and $f_2$ for the bottom face, $g_1$ and $g_2$ for the top face, $f_1$ and $f_2$ for the two faces containing $t$, and $f^\prime_2$, respectively $f^\prime_1$, for the face containing $t_1$, respectively $t_2$.
+	Hence, it suffices to show that a fibered square of algebraic spaces with a flat morphism $a\colon P\to B$ and any morphism $b\colon Q\to B$ to its corner is tor-independent.
+	Let $\overline{p}$ and $\overline{q}$ be geometric points of $P$ and $Q$ with the same image $\overline{s}$ in $B$.
+	As $a$ is flat, $\mathcal{O}_{P,\overline{p}}$ is a flat $\mathcal{O}_{B,\overline{s}}$-module, and so
+	\begin{displaymath}
+		\operatorname{Tor}_i^{\mathcal{O}_{B,\overline{s}}}(\mathcal{O}_{P,\overline{p}}, \mathcal{O}_{Q,\overline{q}}) = 0 \quad \textrm{for all } i>0.
+	\end{displaymath}
+	That is, $P$ and $Q$ are tor-independent over $B$ \cite[\href{https://stacks.math.columbia.edu/tag/08IP}{Tag 08IP}]{StacksProject}.
+\end{proof}

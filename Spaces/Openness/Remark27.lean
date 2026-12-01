@@ -43,6 +43,11 @@ Corollary 1.4 (`cor:preservation`, `h14`) it suffices that `Φ_K(Perf(Y₁)) ⊆
   So Remark 2.6 is not used: `Φ_K` has a kernel in `D^-_coh`, and only boundedness below has to
   be transported along the equivalence.
 
+Deviation (proof): For `D^b_coh`, GL26 quotes Remark 2.6 (`rmk:equivalences_induced`), (1) ⇒ (3);
+here `Φ_K(A)` is pseudo-coherent (Stacks 09J9, `R(p₂)_*` proper) and bounded below by Lemma 6.1
+(`lem:boundedness_via_coaisle`) applied to a compact generator of `D_qc(Y₂)`, so Remark 2.6 is not
+used.
+
 ## Premises and inputs
 
 `h14 : Dbcoh.Corollary14Statement` (GL26 Corollary 1.4), `h61 : Dbcoh.Lemma61Statement` (GL26

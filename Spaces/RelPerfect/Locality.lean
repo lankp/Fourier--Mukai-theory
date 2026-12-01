@@ -71,18 +71,17 @@ morphism `k = (v ≫ q, g') : V' ⟶ Y ×_X U'` is étale (Stacks 05W3), hence f
 `Lk^*L(pr₁)^*E ≅ Lv^*Lq^*E` is `g'`-perfect (`isRelativelyPerfect_pull_comp`); and `v` is étale
 surjective, so `Lq^*E` is `g`-perfect by `isRelativelyPerfect_of_pull`.
 
-## Rendering and differences from GL26
+## Rendering
 
 * **Schemes.**  A "quasi-compact quasi-separated scheme" is an object `U` of the site
   (`BigFppfOver B S hS`) whose underlying scheme is quasi-compact and quasi-separated
   (`IsQcqsScheme U`), with its representable algebraic space `yonedaSpace B S hS U` (Stacks 025Z).
   The conditions of Corollary 4.7 and Theorem 4.8 are `FlatLocallyRelativelyPerfect f E` and
   `EtaleLocallyRelativelyPerfect f E`.
-* **Weaker hypotheses** (stronger statements): Propositions 4.5 and 4.6 do not need `Y` (nor,
-  for 4.6, `X`) quasi-compact quasi-separated; 4.5 needs `s` quasi-compact quasi-separated and `X`
-  quasi-compact (GL26: `U`, `X` quasi-compact quasi-separated).  Corollary 4.7 and Theorem 4.8 "⇐"
-  need `X` quasi-compact quasi-separated and `Y` quasi-compact.  In a tor-independent square with
-  `s` flat the tor-independence is automatic and is not a hypothesis.
+* In a tor-independent square with `s` flat the tor-independence is automatic and is not a
+  hypothesis.  The variants of Proposition 4.5 with weaker hypotheses
+  (`prop_4_5_of_pushReflectsBounded`, `prop_4_5_of_factorization`) are steps; Proposition 4.5 is
+  proved as stated (`prop_4_5_of_lemma_4_4`).
 * GL26's Definition 4.1 is stated for morphisms of qcqs spaces; `f'` in Proposition 4.6 and the
   `g` of the squares need not be such, and `IsRelativelyPerfect` imposes the same condition on
   every morphism (`Spaces/RelativePerfect.lean`).
@@ -164,7 +163,10 @@ include h08F4 h08F5 hex hsupp hempty in
 /-- **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`): let `f : Y ⟶ X` and
 `s : U ⟶ X` be morphisms of algebraic spaces with `s` flat and surjective, and
 `s' : W ⟶ Y`, `f' : W ⟶ U` the fibered square.  If `E ∈ D_qc(Y)` and `L(s')^*E` is `f'`-perfect,
-then `E` is `f`-perfect.  GL26 assumes `Y`, `X` quasi-compact quasi-separated; not needed. -/
+then `E` is `f`-perfect.
+
+Deviation (stronger): `Y` and `X` are not assumed quasi-compact quasi-separated (GL26 assumes
+it). -/
 theorem prop_4_6 {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) (s : U ⟶ X) {s' : W ⟶ Y}
     {f' : W ⟶ U} (sq : IsPullback s' f' f s) (hsfl : IsFlatHom s)
     (hssurj : IsSurjective B S hS s.hom) {E : D B S hS Y} (hE : Dqc Y E)
@@ -360,7 +362,14 @@ include hZ h08F4 h08F5 hex hsupp hempty h073B in
 morphism of algebraic spaces with `X` quasi-compact quasi-separated and `Y` quasi-compact, and
 `E ∈ D_qc(Y)`.  If `Lq^*E` is `g`-perfect for every commutative square `q ≫ f = g ≫ p` with `p`,
 `q` étale surjective morphisms from quasi-compact quasi-separated schemes, then `E` is
-`f`-perfect.  (The proof of GL26 Corollary 4.7, which only uses étale presentations.) -/
+`f`-perfect.  (The proof of GL26 Corollary 4.7, which only uses étale presentations.)
+
+Deviation (stronger): `Y` is assumed quasi-compact only; GL26 assumes `f` a morphism of
+quasi-compact quasi-separated algebraic spaces.
+
+Deviation (proof): "⇒" takes an affine étale chart `s : U' ⟶ U`, applies Proposition 4.5 to
+`u = s ≫ p` and descends along the étale surjection `V ×_U U' ⟶ V`
+(`etaleLocally_of_isRelativelyPerfect`), without GL26's intermediate space `Y ×_X U`. -/
 theorem isRelativelyPerfect_of_etaleLocally (hsrc : LP26.QuasiCompactSourceInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)
@@ -394,7 +403,9 @@ include hZ h08F4 h08F5 hex hsupp hempty h073B in
 morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`.  If `Lq^*E` is
 `g`-perfect for every commutative square `q ≫ f = g ≫ p` where `p : U ⟶ X` and `q : V ⟶ Y` are flat
 surjective morphisms from quasi-compact quasi-separated schemes, then `E` is `f`-perfect.
-(`Y` quasi-separated is not needed.) -/
+
+Deviation (stronger): `Y` is assumed quasi-compact only; GL26 assumes `Y` quasi-compact and
+quasi-separated. -/
 theorem cor_4_7 (hsrc : LP26.QuasiCompactSourceInput B S hS) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)

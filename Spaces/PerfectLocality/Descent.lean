@@ -44,18 +44,26 @@ Stacks 03MQ); `m`-pseudo-coherence descends along fpqc coverings for objects of 
 (`Tag0DL1Input`, Stacks 0DL1), and pseudo-coherence is `m`-pseudo-coherence for every `m`
 (`LP26.tag08FU2`, Stacks 08FU (2)).  For Noetherian `X`, `Y`, the morphism `f` is
 quasi-compact because `Y` is quasi-compact and `X` quasi-separated (Stacks 073B,
-`LP26.Tag073BInput`).  GL26's proof reduces to schemes through an étale chart and Görtz–Wedhorn
-22.52 and then uses Stacks 08FU; AxiomMath's 0DL1 contains that reduction.
+`LP26.Tag073BInput`).
 
-## Rendering and differences from GL26
+## Deviations
+
+Deviation (stronger): The first claim holds for every morphism `f` of algebraic spaces and every
+`E ∈ D(𝒪_X)` (Stacks 08H4 for spaces, 08H6); GL26 assumes `X`, `Y` Noetherian and
+`E ∈ D_qc(X)`.  The converse for pseudo-coherence needs only `f` flat, surjective and
+quasi-compact (`isPseudoCoherent_of_isPseudoCoherent_pull`).
+
+Deviation (proof): The converse for pseudo-coherence is fpqc descent of `m`-pseudo-coherence
+(Stacks 0DL1, along the one-member fpqc covering `f`, Stacks 03MQ) with Stacks 08FU (2); GL26's
+proof reduces to schemes through an étale chart and Görtz–Wedhorn, Proposition 22.52, and then
+uses Stacks 08FU.
+
+## Rendering
 
 * "Faithfully flat" is flat and surjective (`IsFlatHom f ∧ IsSurjective B S hS f.hom`, Stacks
   03MK, 03ME), as in `Spaces/Conservative/Flat.lean`.  "Pseudo-coherent" is
   `IsPseudoCoherent X` (AxiomMath's pseudo-coherence on the small étale ringed site, Stacks 08FT),
   "perfect" is `Perf X`.
-* **Weaker hypotheses than GL26** (so the statements are stronger): the first claim needs neither
-  the Noetherian hypotheses nor `E ∈ D_qc(X)`; the converse needs only that `f` be quasi-compact.
-  The paper's forms are the special cases `lemma_3_7_*`.
 
 ## Assumptions
 
@@ -81,8 +89,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lemma 3.7**, first claim, pseudo-coherent reading
 (`lem:pseudocoherence_affine_faithfully_flat_cover`): `Lf^*` preserves pseudo-coherence, for
-every morphism `f : Y ⟶ X` of algebraic spaces (Stacks 08H4 for spaces).  GL26 assumes `X`, `Y`
-Noetherian and `E ∈ D_qc(X)`; neither is needed. -/
+every morphism `f : Y ⟶ X` of algebraic spaces (Stacks 08H4 for spaces). -/
 theorem lemma_3_7_pseudoCoherent (h08H4 : PseudoCoherentPullbackInput B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X} (hE : IsPseudoCoherent X E) :
     IsPseudoCoherent Y ((pull f).obj E) :=
@@ -90,8 +97,7 @@ theorem lemma_3_7_pseudoCoherent (h08H4 : PseudoCoherentPullbackInput B S hS)
 
 /-- **Lemma 3.7**, first claim, perfect reading
 (`lem:pseudocoherence_affine_faithfully_flat_cover`): `Lf^*` preserves perfectness, for every
-morphism `f : Y ⟶ X` of algebraic spaces (Stacks 08H6).  GL26 assumes `X`, `Y` Noetherian and
-`E ∈ D_qc(X)`; neither is needed. -/
+morphism `f : Y ⟶ X` of algebraic spaces (Stacks 08H6). -/
 theorem lemma_3_7_perf (h08H6 : LP26.PerfectPullbackInput B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X} (hE : Perf X E) :
     Perf Y ((pull f).obj E) :=

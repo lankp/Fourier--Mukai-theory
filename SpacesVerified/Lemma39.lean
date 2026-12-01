@@ -365,8 +365,8 @@ pseudo-coherent.  Then the following are equivalent:
 2. `Lt^*E ∈ D^b_coh(L)` for every representative `t : Spec L ⟶ X` of every generalization `q`
    of `p` (`p ∈ closure {q}`).
 
-The closedness of `p` is not used by the argument: (2) ⇒ (1) is trivial and (1) ⇒ (2) holds for
-every `p`; closedness matters only in Proposition 3.12.
+Deviation (stronger): The closedness of `p` is not used: (2) ⇒ (1) is trivial and (1) ⇒ (2) holds
+for every `p ∈ |X|`; closedness matters only in Proposition 3.12 (`prop:perfectness`).
 
 Proof (GL26's, steps 1–7):
 1. an étale presentation `s : U = Spec R ⟶ X` (AxiomMath's

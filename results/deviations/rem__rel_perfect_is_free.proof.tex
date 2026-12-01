@@ -1,0 +1,23 @@
+\begin{proof}
+	If $\Phi_K$ induces an equivalence on $D_{\operatorname{coh}}^-$, $D_{\operatorname{coh}}^b$ or $\operatorname{Perf}$, then $\Phi_K\colon D_{\operatorname{qc}}(Y_1)\to D_{\operatorname{qc}}(Y_2)$ is an equivalence by \Cref{rmk:equivalences_induced}.
+	So we may assume $\Phi_K\colon D_{\operatorname{qc}}(Y_1)\to D_{\operatorname{qc}}(Y_2)$ is an equivalence, with quasi-inverse $\Psi$.
+	Denote by $p_i\colon Y_1 \times_{S} Y_2 \to Y_i$ the natural projections.
+	By \Cref{cor:preservation}, it suffices to show $\Phi_K (\operatorname{Perf}(Y_1))\subseteq \operatorname{Perf}(Y_2)$ and $\Phi_K (D^b_{\operatorname{coh}}(Y_1))\subseteq D^b_{\operatorname{coh}}(Y_2)$.
+
+	An equivalence preserves compact objects, which on $Y_i$ coincide with the perfect complexes \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}.
+	Hence, $\Phi_K (\operatorname{Perf}(Y_1))\subseteq \operatorname{Perf}(Y_2)$.
+
+	Let $A\in D^b_{\operatorname{coh}}(Y_1)$ and set $B := \Phi_K(A) = \mathbf{R}(p_2)_\ast (\mathbf{L}p_1^\ast A \otimes^{\mathbf{L}} K)$.
+	Since $A$ and $K$ are pseudocoherent and $p_2$ is proper, $B$ is pseudocoherent by \cite[\href{https://stacks.math.columbia.edu/tag/08H4}{Tags 08H4}, \href{https://stacks.math.columbia.edu/tag/09J9}{09J9}, and \href{https://stacks.math.columbia.edu/tag/0D0R}{0D0R}]{StacksProject}; in particular, $B\in D^-_{\operatorname{coh}}(Y_2)$.
+	It remains to show $B$ is bounded below.
+	Let $G_2$ be a compact generator for $D_{\operatorname{qc}}(Y_2)$.
+	For all $t\in \mathbb{Z}$,
+	\begin{displaymath}
+		\operatorname{Hom}(G_2[t], B) \cong \operatorname{Hom}(\Psi(G_2)[t], A).
+	\end{displaymath}
+	As $\Psi$ is an equivalence, $\Psi(G_2)$ is compact, hence perfect \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, and so bounded above as $Y_1$ is quasi-compact.
+	Since $A$ is bounded below, it follows that $\operatorname{Hom}(\Psi(G_2)[t], A)\cong 0$ for $t\gg 0$.
+	Thus, $\operatorname{Hom}(G_2[t], B)\cong 0$ for $t\gg 0$, and \Cref{lem:boundedness_via_coaisle} implies $B\in D^+_{\operatorname{qc}}(Y_2)$.
+	Therefore, $B\in D^b_{\operatorname{coh}}(Y_2)$, and so $\Phi_K (D^b_{\operatorname{coh}}(Y_1))\subseteq D^b_{\operatorname{coh}}(Y_2)$.
+	Hence, \Cref{cor:preservation} implies that $K$ is relatively perfect over each $Y_i$.
+\end{proof}

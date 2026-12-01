@@ -133,8 +133,10 @@ theorem lemma_5_6_of_isCompactObject (h09M8 : Tag09M8Input B S hS)
 /-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms in `D(𝒪_X)`: for `X` a
 quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement and
 `G'` a compact generator of `D_{qc,T}(X)` (compact, `IsCompactObject.{u}`, and generating,
-`IsPaperGenerator`), `Hom(G', G'[n]) = 0` for `n ≫ 0`.  The generation hypothesis is LP26's and
-is not used (`lemma_5_6_of_isCompactObject`). -/
+`IsPaperGenerator`), `Hom(G', G'[n]) = 0` for `n ≫ 0`.
+
+Deviation (stronger): The generation hypothesis on `G'` is not used: the vanishing holds for every
+compact object of `D_{qc,T}(X)` (`lemma_5_6_of_isCompactObject`). -/
 theorem lemma_5_6 (h09M8 : Tag09M8Input B S hS)
     (hbd : PerfectBoundedAboveInput B S hS) (h09MB : Tag09MBInput B S hS)
     (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))

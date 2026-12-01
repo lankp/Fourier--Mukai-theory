@@ -1,0 +1,14 @@
+\begin{proof}
+	Let $q\in |T|$ and let $z\colon \operatorname{Spec}(k)\to T$ be a representative of $q$.
+	Then $t\circ z$ is a representative of $t(q)$.
+	For $i=1,2$, there are canonical isomorphisms $(Y_i\times_S T)\times_T \operatorname{Spec}(k)\cong Y_i\times_S \operatorname{Spec}(k)$, under which the cube of \Cref{setup:fm_cube_pullback} for $\mathbf{L}(t^\prime)^\ast K$ and the base change along $z$ is identified with the cube for $K$ and the base change along $t\circ z$, and, by pseudofunctoriality, the derived pullback of $\mathbf{L}(t^\prime)^\ast K$ along the base change of $z$ is identified with the derived pullback of $K$ along the base change of $t\circ z$.
+	Hence, the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful (resp.\ an equivalence) on $D_{\operatorname{qc}}$ if, and only if, the integral transform of $K$ at $t\circ z$ is.
+
+	Suppose $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$, and choose $z$ such that the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful on $D_{\operatorname{qc}}$.
+	Then the integral transform of $K$ at the representative $t\circ z$ of $t(q)$ is fully faithful on $D_{\operatorname{qc}}$, and so $t(q)\in \operatorname{fm}(K)$.
+	Conversely, suppose $t(q)\in \operatorname{fm}(K)$, and let $z$ be any representative of $q$.
+	By \Cref{lem:independence_for_rep_with_ff_or_eq}, the integral transform of $K$ at the representative $t\circ z$ of $t(q)$ is fully faithful on $D_{\operatorname{qc}}$.
+	Hence, the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful on $D_{\operatorname{qc}}$, and so $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$.
+	Thus, the claim follows for full faithfulness.
+	The proof for equivalences is similar.
+\end{proof}

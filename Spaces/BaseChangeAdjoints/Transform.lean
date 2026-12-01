@@ -67,7 +67,7 @@ quasi-affine, `K` pseudo-coherent and relatively perfect) enter only through the
 The "in particular" clauses (`K'` is bounded and pseudo-coherent, resp. in `D^b_coh`) need
 Lemma 5.15 and are not rendered.
 
-## Differences from GL26
+## Rendering
 
 * `f^×` is written for `f^!` (`f` proper, Lemma 2.22).
 * The order of the factors of `⊗^L` is the one of GL26's displayed formulas in each proof:
@@ -209,10 +209,12 @@ variable (h0CR4 : Tag0CR4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
 `(E ↦ R(p₁)_*(L(p₂)^*E ⊗^L K')) ⊣ (G ↦ R(p₂)_*(K ⊗^L L(p₁)^*G))`.
 
 `lemma_9_5_of` with the adjunction of Theorem 5.18 (`QuasiPerfectRest.theorem_5_18`).  GL26
-assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces that `K` is
-`p₁`-quasi-perfect (Corollary 1.4; GL26 Lemma 5.7, `Properness.lemma_5_7_of_proposition_3_12`,
-`p₁` being proper between Noetherian spaces); the hypothesis here is that conclusion.  GL26 writes
-`p₁^!` for `p₁^×` (Lemma 2.22, `p₁` proper). -/
+writes `p₁^!` for `p₁^×` (Lemma 2.22, `p₁` proper).
+
+Deviation (stronger): GL26 assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces
+that `K` is `p₁`-quasi-perfect (Corollary 1.4, `cor:preservation`; Lemma 5.7,
+`lem:f_perf_implies_perf_preserved`, `p₁` being proper between Noetherian spaces); the hypothesis
+here is that conclusion, with `p₁` as in Stacks 0E55 and `Y₁` quasi-compact. -/
 def lemma_9_5 (hp₁ : IsQcqsHom hZ p₁) (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1)
     (hp₂qc : IsQuasiCompact B S hS p₂.hom) (hp₂qs : IsQuasiSeparated B S hS p₂.hom)
     (hK : IsQuasiPerfect p₁ K.obj) (hKpc : IsPseudoCoherent Z K.obj) :

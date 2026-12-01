@@ -42,7 +42,7 @@ Definition 2.1 and Theorem 2.3; Huybrechts, *Fourier–Mukai transforms in algeb
 Proposition 8.6): `FourierMukai/SphericalTwist/Family.lean` (the argument, for a family `X n` in
 place of `E[n]`) and `FourierMukai/SphericalTwist/Spanning.lean` (the criterion).
 
-## Deviations from Seidel–Thomas
+## Relation to Seidel–Thomas
 
 * Seidel–Thomas work with complexes of injectives, where `T_E` is defined as a functorial cone
   (Definition 2.5) and its adjoint is constructed (Definition 2.7, Lemma 2.8).  Here `T` is given
@@ -191,7 +191,7 @@ and natural in `F`, such that morphisms `G F ⟶ X` correspond to families of `E
 distinguished triangles `G F ⟶ F ⟶ T F ⟶ (G F)[1]`, natural in `F` (`ι`, `δ`, `hT`).  Then `T` is an
 equivalence.
 
-Deviations from Seidel–Thomas: `T` is given with its triangles and a right adjoint (they construct
+Compared with Seidel–Thomas, `T` is given with its triangles and a right adjoint (they construct
 both, for complexes); of their condition (K2) only the part on `Hom^*(E, F)` is used; their
 condition (K4) is replaced by its consequence `hS`; there is no ground field (see
 `isEquivalence_twist_of_linear` for their form); `d ≠ 0` instead of `d > 0`.  The proof is the one
@@ -248,7 +248,7 @@ maps `coev F n` such that morphisms `G F ⟶ X` correspond to families of `k`-li
 `Hom(E[n], F) ⟶ Hom(E[n], X)`, and let `T` have a right adjoint and sit in distinguished triangles
 `G F ⟶ F ⟶ T F ⟶ (G F)[1]`, natural in `F`.  Then `T` is an equivalence.
 
-Deviations from Seidel–Thomas: as for `isEquivalence_twist`. -/
+The comparison with Seidel–Thomas is as for `isEquivalence_twist`. -/
 theorem isEquivalence_twist_of_linear (E : C) (d : ℤ) (hd : d ≠ 0)
     (hE₁ : Module.finrank k (E ⟶ E) = 1) (hEd : Module.finrank k (E ⟶ E⟦d⟧) = 1)
     (hEn : ∀ n : ℤ, n ≠ 0 → n ≠ d → ∀ g : E ⟶ E⟦n⟧, g = 0)
