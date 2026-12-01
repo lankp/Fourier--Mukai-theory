@@ -146,25 +146,21 @@ theorem tag0AFJ : Tag0AFJInput B S hS := fun f _ _ T hT Rf αf _ E hE =>
   AlgebraicGeometry.Space.derivedCategoryB_supportedModules_derivedPushforward B S hS f T hT Rf
     αf E hE
 
-/-- **Stacks 08G8**, perfect ⇒ pseudo-coherent, proved (at the small étale site). -/
-theorem perfectPseudoCoherent : PerfectPseudoCoherentInput B S hS := fun X {_} hE =>
-  AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general
-    (smallEtaleRingedSite B S hS X.1 X.2) hE
+/-- **Stacks 08G8**, perfect ⇒ pseudo-coherent: proved in `Spaces`
+(`Spaces.LP26.perfectPseudoCoherent`). -/
+theorem perfectPseudoCoherent : PerfectPseudoCoherentInput B S hS :=
+  RelativeFM.Spaces.LP26.perfectPseudoCoherent
 
-/-- **Stacks 08FV (2)**, proved (at the small étale site). -/
-theorem tag08FVTwo : Tag08FVTwoInput B S hS := fun X m T hT hK hM =>
-  AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_distinguished_two_general
-    (smallEtaleRingedSite B S hS X.1 X.2) m T hT hK hM
+/-- **Stacks 08FV (2)**: proved in `Spaces` (`Spaces.LP26.tag08FVTwo`). -/
+theorem tag08FVTwo : Tag08FVTwoInput B S hS := RelativeFM.Spaces.LP26.tag08FVTwo
 
-/-- An object of `D^{≤ t - 1}` is `t`-pseudo-coherent, proved (at the small étale site). -/
-theorem pseudoCoherentFromOfIsLE : PseudoCoherentFromOfIsLEInput B S hS := fun X E t hE =>
-  AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isLE_sub_one
-    (smallEtaleRingedSite B S hS X.1 X.2) E t hE
+/-- An object of `D^{≤ t - 1}` is `t`-pseudo-coherent: proved in `Spaces`
+(`Spaces.LP26.pseudoCoherentFromOfIsLE`). -/
+theorem pseudoCoherentFromOfIsLE : PseudoCoherentFromOfIsLEInput B S hS :=
+  RelativeFM.Spaces.LP26.pseudoCoherentFromOfIsLE
 
-/-- **Stacks 08FU (2)**, proved (at the small étale site). -/
-theorem tag08FU2 : Tag08FU2Input B S hS := fun X E =>
-  AlgebraicGeometry.RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom
-    (smallEtaleRingedSite B S hS X.1 X.2) E
+/-- **Stacks 08FU (2)**: proved in `Spaces` (`Spaces.LP26.tag08FU2`). -/
+theorem tag08FU2 : Tag08FU2Input B S hS := RelativeFM.Spaces.LP26.tag08FU2
 
 /-- A perfect object lies in `D_QCoh`, proved. -/
 theorem perfectQcoh : PerfectQcohInput B S hS := fun X E hE =>

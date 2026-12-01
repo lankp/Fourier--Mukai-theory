@@ -28,8 +28,8 @@ pseudo-coherent.  GL26's argument:
 * `p` being closed and `X` locally Noetherian, `i` is a closed immersion (Stacks 0H1U; AxiomMath's
   `IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`);
 * `i` is affine, so `Ri_*𝒪 ≅ (i_*𝒪)[0]` (AxiomMath's `derivedModulePushforwardStructureModuleIso`),
-  pseudo-coherent by Stacks 0CTR (5) (AxiomMath's `isPseudoCoherent_single_structureSheafPushforward`),
-  as in `Lemma65.isPseudoCoherent_push_unit`.
+  pseudo-coherent by Stacks 0CTR (5) (AxiomMath's
+  `isPseudoCoherent_single_structureSheafPushforward`), as in `Lemma65.isPseudoCoherent_push_unit`.
 
 Then `theorem_1_3_unconditional` is `Properness.theorem_1_3_of` with every input proved.  The same
 closed-immersion representative (`exists_representative_isClosedImmersion`) proves
@@ -76,8 +76,9 @@ theorem exists_representative_isClosedImmersion {hZ : B.Contains (⊤_ Scheme.{u
   exact ⟨x, hpx, (hres.isClosed_singleton_iff_isClosedImmersion B S hS X.2 hN.2.2).1 hp⟩
 
 /-- **The open step of Theorem 1.3**, proved: every closed point of a Noetherian algebraic space
-has a representative `i : Spec k ⟶ X` (the residual space, `exists_representative_isClosedImmersion`)
-with `Ri_*𝒪_{Spec k}` pseudo-coherent (`i` a closed immersion, Stacks 0CTR (5)). -/
+has a representative `i : Spec k ⟶ X` (the residual space,
+`exists_representative_isClosedImmersion`) with `Ri_*𝒪_{Spec k}` pseudo-coherent (`i` a closed
+immersion, Stacks 0CTR (5)). -/
 theorem closedPointResidue : Properness.ClosedPointResidueStatement B S hS := by
   intro hZ X hN p hp
   obtain ⟨x, hpx, hci⟩ := exists_representative_isClosedImmersion B S hS hN p hp
@@ -134,8 +135,8 @@ theorem theorem_1_3_unconditional : theorem_1_3Statement B S hS :=
     (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
     (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
     (hLEt := perfectTensorLE B S hS) (hcons := affinePushforwardConservative B S hS)
-    (h08G8 := perfectPseudoCoherent B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h08HP := tag08HP B S hS) (h08FU := tag08FU2 B S hS) (h073B := tag073B B S hS)
+    (h08H4 := pseudoCoherentPullback B S hS)
+    (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
     (hqcs := openSubspaceQuasiCompact B S hS) (hiso := coherentOfIso B S hS)
     (hle := tensorIsLE B S hS)
 

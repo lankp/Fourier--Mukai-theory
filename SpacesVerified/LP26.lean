@@ -189,8 +189,8 @@ theorem lemma_5_9_unconditional (X : AlgebraicSpaces B S hS) (hZ : B.Contains (�
     (hqc : IsQuasiCompactSpace B S hS X.1) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ) (E : DqcZ X T) :
     standardMinusC X T E ↔ (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E.obj.obj :=
-  lemma_5_9 X (tag0AED B S hS) (perfectPseudoCoherent B S hS) (tag08FVTwo B S hS)
-    (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS) (tag08HP B S hS)
+  lemma_5_9 X (tag0AED B S hS)
+    (perfectQcoh B S hS) (tag08HP B S hS)
     (tag073B B S hS) (openSubspaceQuasiCompact B S hS) hZ hqc hqs T hT hTc E
 
 /-- **LP26 Lemma 5.9** (`lem:characterize_T-_c`), Noetherian form, unconditional
@@ -202,8 +202,8 @@ theorem lemma_5_9_minus_noetherian_unconditional (X : AlgebraicSpaces B S hS)
       DerivedCategoryB.IsBoundedAbove E.obj.obj ∧
         ∀ i : ℤ, SheafOfModules.IsCoherentOnSite
           ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) i).obj E.obj.obj) :=
-  lemma_5_9_minus_noetherian X (tag0AED B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+  lemma_5_9_minus_noetherian X (tag0AED B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag073B B S hS) (openSubspaceQuasiCompact B S hS) (tag08IK B S hS) hZ hN T
     hT hTc E
 
@@ -216,8 +216,8 @@ theorem lemma_5_9_bounded_noetherian_unconditional (X : AlgebraicSpaces B S hS)
       DerivedCategoryB.IsBounded E.obj.obj ∧
         ∀ i : ℤ, SheafOfModules.IsCoherentOnSite
           ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) i).obj E.obj.obj) :=
-  lemma_5_9_bounded_noetherian X (tag0AED B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+  lemma_5_9_bounded_noetherian X (tag0AED B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag073B B S hS) (openSubspaceQuasiCompact B S hS) (tag08IK B S hS) hZ hN T
     hT hTc E
 
@@ -230,8 +230,8 @@ theorem lemma_5_9_minus_eq_unconditional (X : AlgebraicSpaces B S hS)
     (∃ E' : DqcZ X T, (ιZ X T).obj E' = E ∧ standardMinusC X T E') ↔
       DerivedCategoryB.derivedCategoryBMinus (coh X) E ∧
         CohomologySupportedOn B S hS X.1 X.2 T E :=
-  lemma_5_9_minus_eq X (tag0AED B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+  lemma_5_9_minus_eq X (tag0AED B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag073B B S hS) (openSubspaceQuasiCompact B S hS) (tag08IK B S hS) hZ hN T
     hT hTc E
 
@@ -244,8 +244,8 @@ theorem lemma_5_9_bounded_eq_unconditional (X : AlgebraicSpaces B S hS)
     (∃ E' : DqcZ X T, (ιZ X T).obj E' = E ∧ standardBoundedC X T E') ↔
       DerivedCategoryB.derivedCategoryBBounded (coh X) E ∧
         CohomologySupportedOn B S hS X.1 X.2 T E :=
-  lemma_5_9_bounded_eq X (tag0AED B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+  lemma_5_9_bounded_eq X (tag0AED B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag073B B S hS) (openSubspaceQuasiCompact B S hS) (tag08IK B S hS) hZ hN T
     hT hTc E
 
@@ -457,8 +457,8 @@ theorem nonVacuity_lemma_5_9_unconditional (X : AlgebraicSpaces B S hS)
       _root_.IsCompact (Set.univ : Set (points B S hS X.1))ᶜ ∧
       ∃ E : DqcZ X Set.univ, standardMinusC X Set.univ E ∧
         (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E.obj.obj :=
-  nonVacuity_lemma_5_9 X (tag0AEC B S hS) (tag0AED B S hS) (perfectPseudoCoherent B S hS)
-    (tag08FVTwo B S hS) (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS)
+  nonVacuity_lemma_5_9 X (tag0AEC B S hS) (tag0AED B S hS)
+    (perfectQcoh B S hS)
     (tag08HP B S hS) (tag073B B S hS) (openSubspaceQuasiCompact B S hS) hZ hqc hqs
 
 /-- Non-vacuity of the Noetherian forms of LP26 Lemma 5.9, unconditional: an affine locally
@@ -474,8 +474,8 @@ theorem nonVacuity_lemma_5_9_noetherian_unconditional (hZ : B.Contains (⊤_ Sch
             (AlgebraicGeometry.Space.Modules.{u, u} B S hS (baseSpace B S hS).1 (baseSpace B S hS).2) i).obj
               E.obj.obj) :=
   nonVacuity_lemma_5_9_noetherian (affineQuasiSeparated B S hS) (tag0AEC B S hS)
-    (tag0AED B S hS) (perfectPseudoCoherent B S hS) (tag08FVTwo B S hS)
-    (pseudoCoherentFromOfIsLE B S hS) (tag08FU2 B S hS) (perfectQcoh B S hS) (tag08HP B S hS)
+    (tag0AED B S hS)
+    (perfectQcoh B S hS) (tag08HP B S hS)
     (tag073B B S hS) (openSubspaceQuasiCompact B S hS) (tag08IK B S hS) hZ
 
 /-- Non-vacuity of LP26 Proposition 5.8, unconditional (`Spaces.LP26.proposition_5_8_nonVacuity`):
