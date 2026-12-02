@@ -22,8 +22,9 @@ the base change morphism (`shriekBaseChange`) is
   `lem:upper_shriek_coherent_cohomology`), from `isIso_upperTimesBaseChange_app_of_isEtale`;
 * `lemma_2_23_shriek_open`: case (2) for `v` a quasi-compact open immersion.
 
-Nothing is assumed: every input is an AxiomMath theorem.  Not covered: flat `v` that is neither,
-and case (1).
+Nothing is assumed: every input is an AxiomMath theorem.  Case (2) for any flat `v` is
+`isIso_shriekBaseChange_app_of_isFlat` (`SpacesVerified/Duality/FlatBoundedBaseChange.lean`);
+case (1) is open (`results/swarm/wave15/neeman-thm610.md`).
 -/
 
 noncomputable section
