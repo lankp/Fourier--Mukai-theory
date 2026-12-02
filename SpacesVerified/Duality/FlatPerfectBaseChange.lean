@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import SpacesVerified.Duality.UnboundedRestriction
+import SpacesVerified.Duality.FiniteTorDimension
 import SpacesVerified.Duality.PerfectBaseChange
 import SpacesVerified.Duality.Lemma515
 import SpacesVerified.Duality.NonVacuity
@@ -18,6 +19,8 @@ import Spaces.Points.QuasiAffine
 GL26 Lemma 2.23 (`lem:neeman188`), second part, case (1); Neeman, *An improvement on the
 base-change theorem and the functor f^!*, arXiv:1406.7599, Lemma 5.20 (i).
 
+* `isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension`: the statement as printed,
+  with `f` of finite Tor dimension, from the next item and Stacks 068B / 069C.
 * `isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect`: in a cartesian square
   `W = X ×_Z Y` of Noetherian algebraic spaces with `g : X ⟶ Z` proper, `v : Y ⟶ Z` flat and
   `f : W ⟶ Y` perfect, the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is an
@@ -39,11 +42,11 @@ argument of `FlatBaseChange.lean`, the open-immersion case of `UnboundedRestrict
 étale case of `PerfectBaseChange.lean`, and AxiomMath's Stacks 0E5F
 (`quasicoherentDerivedRightAdjointBaseChangeMap_horizontal`).
 
-**Deviation.**  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally
-Noetherian target this is perfectness (Stacks 069C, with 06BX), which is the hypothesis here (the
-equivalence is not proved).  Boundedness: none is assumed of `E`; the only bounded object is
-`Rg_*M ∈ D^{≥ a}` for the perfect generator `M ∈ D^{≥ a}` (pushforward is left t-exact), which
-is what Lemma 5.14 needs.
+The proof works with `f` perfect; GL26's hypothesis, `f` of finite Tor dimension, gives it for
+`f` of finite type with Noetherian target (Stacks 068B / 069C, `FiniteTorDimension.lean`), and
+`isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension` is the statement as printed.
+Boundedness: none is assumed of `E`; the only bounded object is `Rg_*M ∈ D^{≥ a}` for the perfect
+generator `M ∈ D^{≥ a}` (pushforward is left t-exact), which is what Lemma 5.14 needs.
 -/
 
 noncomputable section
@@ -310,25 +313,10 @@ the first is invertible by
 (`isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`), and `L(t')^*` reflects isomorphisms,
 `t'` being flat and surjective (GL26 Lemma 2.14).
 
-Deviation (statement): In case (1), `f` is assumed perfect (`Space.IsPerfect`, Stacks 06BZ) where
-GL26 asks `f` to be of finite Tor dimension.  Here `f` is proper (a base change of `g`) with
-Noetherian target, hence pseudo-coherent (Stacks 06BX), and a pseudo-coherent morphism is perfect
-iff it locally has finite Tor dimension (Stacks 069C; for schemes AxiomMath's
-`AlgebraicGeometry.perfect_tfae`).  That equivalence for algebraic spaces is not proved here.
-
-Deviation (statement): of Lemma 2.23, the second part, case (1), is proved for flat `v` (this
-theorem); the second part, case (2) (`D^+_qc`), for `v` étale quasi-affine or a quasi-compact open
-immersion (`isIso_upperTimesBaseChange_app_of_isEtale`,
-`isIso_upperTimesBaseChange_app_of_isOpenImmersion`); the first part, case (2), for `v` étale
-quasi-affine or open (`lemma_2_23_shriek_etale`, `lemma_2_23_shriek_open`).  Not formalized: the
-first part, case (1) (`Lu^*g^! ⟶ f^!Lv^*` on all of `D_qc` for `f` of finite tor-dimension), and
-case (2) of either part for flat `v` that is neither étale nor an open immersion.  GL26 does not
-use them: Lemma 2.23 is applied in the proof of Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,
-first part on `D^+_qc` along étale morphisms from affine schemes, quasi-affine by Lemma 2.19) and
-in the proof of Lemma 9.1 (`lem:base_change_relative_formula`, second part, case (1), along étale
-morphisms; `BaseChangeAdjoints.lemma_9_1` uses this theorem).  The first part, case (1), seems
-obtainable from Neeman, arXiv:1406.7599, Proposition 11.13 (i), through his Theorem 6.10, by the
-route of `results/swarm/archive/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+The statement as printed, with `f` of finite Tor dimension, is
+`isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension`: `f` is proper with Noetherian
+target, so it is perfect iff it has finite Tor dimension (Stacks 068B / 069C,
+`isPerfect_iff_hasFiniteTorDimension`). -/
 @[paper GL26 "lem:neeman188" "second part (1), f perfect"]
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
@@ -385,6 +373,32 @@ theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u
     ((pullQc v ⋙ upperTimes f (isQcqsHom_of_isPullback sq hg hYN.1 hYN.2.1)).obj E).property hφ
   have : IsIso ((ObjectProperty.ι (Spaces.Dqc W)).map φ) := this
   exact isIso_of_reflects_iso φ (ObjectProperty.ι _)
+
+/-- **GL26 Lemma 2.23** (`lem:neeman188`), second part, case (1), unconditional, as stated: in a
+cartesian square `W = X ×_Z Y` of Noetherian algebraic spaces with `g : X ⟶ Z` proper,
+`v : Y ⟶ Z` flat and `f : W ⟶ Y` of finite Tor dimension, the base change map
+`Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is an isomorphism for every `E ∈ D_qc(Z)`.
+
+`f` is proper (a base change of `g`), in particular locally of finite type, with Noetherian
+target, so it is perfect (Stacks 068B / 069C, `isPerfect_of_hasFiniteTorDimension`), and
+`isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect` applies.
+
+The other cases of Lemma 2.23 (the first part, case (1); case (2) for a flat `v` that is neither
+étale nor an open immersion) go through Neeman, arXiv:1406.7599, Theorem 6.10
+(`results/swarm/wave15/neeman-thm610.md`); proved here: the first part, case (2), for `v` étale
+quasi-affine or open (`lemma_2_23_shriek_etale`, `lemma_2_23_shriek_open`), the second part,
+case (2), for the same `v` (`isIso_upperTimesBaseChange_app_of_isEtale`,
+`isIso_upperTimesBaseChange_app_of_isOpenImmersion`). -/
+@[paper GL26 "lem:neeman188" "(second part, (1))"]
+theorem isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension
+    (sq : IsPullback u f g v) (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom)
+    (hXN : IsNoetherian B S hS hZ X.1) (hZN : IsNoetherian B S hS hZ Z.1)
+    (hYN : IsNoetherian B S hS hZ Y.1) (hvf : IsFlat B S hS v.hom)
+    (hftd : HasFiniteTorDimension f) (E : (Spaces.Dqc Z).FullSubcategory) :
+    IsIso ((upperTimesBaseChange sq hg hYN.1 hYN.2.1 hvf).app E) := by
+  have hfp : IsProper B S hS f.hom := (isProper_isStableUnderBaseChange B S hS).of_isPullback sq hgp
+  exact isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect hZ sq hg hgp hXN hZN hYN hvf
+    (isPerfect_of_hasFiniteTorDimension hZ f hYN hfp.2.1.1 hftd) E
 
 end General
 
