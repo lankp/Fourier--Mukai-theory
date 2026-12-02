@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
@@ -170,6 +170,8 @@ variable [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]
 variable {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
   [F.IsTriangulated] [G.IsTriangulated]
 
+omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D] [F.IsTriangulated] [G.IsTriangulated] in
 /-- **Lemma 2.3(2), localizing part.**  The iso-locus of a trinatural
 transformation is closed under coproducts that the two functors preserve; since it
 is triangulated (`isoLocus_isTriangulated`) and thick
@@ -181,7 +183,7 @@ lemma isIso_app_coprod (η : Trinatural F G) {I : Type w} (A : I → C)
     [PreservesColimit (Discrete.functor A) G]
     (h : ∀ i, IsIso (η.toNatTrans.app (A i))) :
     IsIso (η.toNatTrans.app (∐ A)) := by
-  haveI : ∀ i, IsIso (η.toNatTrans.app (A i)) := h
+  have : ∀ i, IsIso (η.toNatTrans.app (A i)) := h
   exact isIso_app_coproduct η.toNatTrans A
 
 end Trinatural

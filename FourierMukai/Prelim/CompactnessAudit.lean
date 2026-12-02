@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.Lemma24
 import FourierMukai.Scheme.AffineCompactness
 import FourierMukai.Scheme.AffineSpaltenstein
@@ -76,7 +79,9 @@ theorem not_isCompact_of_hasZeroObject {C : Type u} [Category.{v} C] [HasZeroMor
   have hfac := fun j : Discrete J => ConcreteCategory.congr_hom (hc'.fac s j) (0 : X ⟶ K.obj j)
   have h0 := hfac ⟨ULift.up false⟩
   have h1 := hfac ⟨ULift.up true⟩
-  simp [s, c] at h0 h1
+  simp only [Functor.comp_obj, Functor.flip_obj_obj, yoneda_obj_obj, Functor.const_obj_obj,
+    Functor.mapCocone_pt, Functor.mapCocone_ι_app, Discrete.natTrans_app, Functor.flip_obj_map,
+    yoneda_map_app, comp_zero, comp_apply, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, s, c] at h0 h1
   exact Bool.false_ne_true (congrArg ULift.down (h0.symm.trans h1))
 
 open RelativeWeakApprox ZeroObject in

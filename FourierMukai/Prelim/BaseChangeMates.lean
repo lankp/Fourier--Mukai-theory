@@ -1,5 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as
-described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.MatesCalculus
 import Mathlib.CategoryTheory.CommSq
 
@@ -61,7 +63,8 @@ Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
 The formulas match that file's definitions literally: `theta` is `BaseChangeSquare.theta` (the right
 mate of `BaseChangeSquare.pullComp`, which plays the role of `(lam sq).hom`), `xi` is
 `BaseChangeSquare.lowerStarUpperCross`, and `beta` is `BaseChangeSquare.beta`.  Once
-`Scheme/Duality.lean` is given a `PullPushData` (wave 3), `lemma_7_13` discharges the coherence field
+`Scheme/Duality.lean` is given a `PullPushData` (wave 3), `lemma_7_13` discharges the coherence
+field
 `BaseChangeCoherenceData.pushConjugate` (with `pushComp := (rho sq)`), which records Lemma 7.12
 there; `lemma_7_15` shows that `BaseChangeSquare.beta` also has the second description of 7.15;
 and `lemma_7_17_theta`/`lemma_7_17_xi` are the pasting facts.  `DerivedMorphismData` in that file
@@ -313,7 +316,8 @@ noncomputable def betaLeftMate (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp)
     (cp' : P.push p' ⊣ Cp') [IsIso (P.theta sq)] : Cp ⋙ P.pull q' ⟶ P.pull q ⋙ Cp' :=
   (mateEquiv (P.adj q) (P.adj q')).symm (inv (P.xi sq cp cp'))
 
-/-- **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`): the two descriptions of `β_□` agree.
+/-- **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`): the two descriptions of `β_□`
+agree.
 Proof as in the paper: Lemma 7.11(1) (`conjugateEquiv_inv_eq_inv`) and Lemma 7.6 (Mathlib
 `iterated_mateEquiv_conjugateEquiv`) for the square with sides `Rq_*`, `(p')^×`, `p^×`, `Rq'_*`. -/
 theorem lemma_7_15 (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp')
@@ -415,7 +419,7 @@ theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
             whiskerRight (P.pullComp g' g).inv (P.push f'') := by
   have hA : (P.lam (sl.vert_comp sr)).hom =
       whiskerRight (P.pullComp h' h).hom (P.pull f'') ≫
-        (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom).natTrans ≫
+        TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom ≫
           whiskerLeft (P.pull f) (P.pullComp g' g).inv := by
     ext x
     rw [P.lam_vert_comp_app sl sr x]
@@ -424,7 +428,7 @@ theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
   unfold theta
   rw [hA, mateEquiv_whisker]
   change _ ≫ (mateEquiv (P.adj f) (P.adj f'')
-    (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom)).natTrans ≫ _ = _
+    (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom)) ≫ _ = _
   rw [hV]
   ext x
   simp [TwoSquare.vComp]

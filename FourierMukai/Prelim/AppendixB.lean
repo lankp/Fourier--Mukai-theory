@@ -1,5 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as
-described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.Triangulated
 import FourierMukai.Prelim.Mates
 import FourierMukai.Prelim.Lemma25
@@ -553,13 +555,15 @@ lemma IsTrinatural.inv (e : F ≅ G) (h : IsTrinatural F G e.hom.app) :
 variable [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
   [Pretriangulated D]
 
+omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
+  [Preadditive D] in
 /-- **Lemma B.7** (`lem:transnat_is_trinat`) for a natural transformation `α : F ⟶ G` of
 triangulated functors, compared with the other renderings in the repository and Mathlib:
 (1) `α` is trinatural (Definition B.9); (2) `α` is transnatural for the degree-1
 translation isomorphisms (Definition B.1(5)); (3) Mathlib's `NatTrans.CommShift α ℤ`
 (compatibility with the shift in every degree); (4) `α` underlies a
 `RelativeFM.Trinatural F G`.  (3) ⇒ (4) is `Trinatural.ofNatTrans`. -/
-theorem lemma_B7_natTrans [F.IsTriangulated] [G.IsTriangulated] (α : F ⟶ G) :
+theorem lemma_B7_natTrans (α : F ⟶ G) :
     List.TFAE [IsTrinatural F G α.app,
       Trans.IsTransnatural (F.commShiftIso (1 : ℤ)) (G.commShiftIso (1 : ℤ)) α,
       NatTrans.CommShift α ℤ, ∃ t : Trinatural F G, t.toNatTrans = α] := by

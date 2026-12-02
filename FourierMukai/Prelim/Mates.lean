@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Adjunction.Mates
@@ -157,7 +157,8 @@ theorem mate_eq_iff (adj : F ⊣ G) (adj' : F' ⊣ G')
 
 /-! ### Lemma 7.11: mates of isomorphisms -/
 
-/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`), forward direction: if the unit of `adj'` and the counit of
+/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`), forward direction: if the unit
+of `adj'` and the counit of
 `adj` are isomorphisms, then the mate of an isomorphism is an isomorphism.  (Only
 these two of the four unit/counit 2-cells occur in the formula for `mate`.) -/
 theorem isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) [IsIso α]
@@ -165,7 +166,8 @@ theorem isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K
   unfold mate
   infer_instance
 
-/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`), converse direction: if the unit of `adj` and the counit of
+/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`), converse direction: if the unit
+of `adj` and the counit of
 `adj'` are isomorphisms, then `α` is an isomorphism as soon as its mate is.  (Only
 these two occur in the formula for `mateInv`.) -/
 theorem isIso_of_isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
@@ -178,7 +180,8 @@ theorem isIso_of_isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' �
     infer_instance
   exact NatIso.isIso_of_isIso_app _
 
-/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`): if both adjunctions are adjoint equivalences, the mate
+/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`): if both adjunctions are adjoint
+equivalences, the mate
 correspondence preserves and reflects isomorphisms. -/
 theorem isIso_mate_iff (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
     [IsIso adj.unit] [IsIso adj.counit] [IsIso adj'.unit] [IsIso adj'.counit] :

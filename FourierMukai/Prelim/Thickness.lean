@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourierMukai.Prelim.Triangulated
@@ -57,13 +57,15 @@ variable [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]
 variable {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
   [F.IsTriangulated] [G.IsTriangulated]
 
+omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D] [F.IsTriangulated] [G.IsTriangulated] in
 /-- **Lemma 2.3(2), binary direct-summand part.** If a trinatural
 transformation is an isomorphism at `X ⊞ Y`, then it is an isomorphism at `X`.
 The proof uses only naturality and the retract `X ⇄ X ⊞ Y`. -/
 lemma isIso_app_of_isIso_app_biprod_left (η : Trinatural F G) (X Y : C)
     [HasBinaryBiproduct X Y] (h : IsIso (η.toNatTrans.app (X ⊞ Y))) :
     IsIso (η.toNatTrans.app X) := by
-  letI : IsIso (η.toNatTrans.app (X ⊞ Y)) := h
+  have : IsIso (η.toNatTrans.app (X ⊞ Y)) := h
   exact isIso_app_of_retract η.toNatTrans (BinaryBiproduct.bicone X Y).retract_left
 
 /-- The iso-locus of a trinatural transformation is stable under arbitrary
@@ -71,7 +73,7 @@ retracts.  This is the thickness assertion of Lemma 2.3(2). -/
 instance isoLocus_isStableUnderRetracts (η : Trinatural F G) :
     η.isoLocus.IsStableUnderRetracts where
   of_retract h hY := by
-    letI : IsIso (η.toNatTrans.app _) := hY
+    have : IsIso (η.toNatTrans.app _) := hY
     exact isIso_app_of_retract η.toNatTrans h
 
 /-- If a trinatural transformation is an isomorphism on a classical generator,

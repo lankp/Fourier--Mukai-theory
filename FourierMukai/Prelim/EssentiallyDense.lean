@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourierMukai.Prelim.Generation
@@ -92,7 +92,7 @@ itself an isomorphism. -/
 theorem isIso_of_precomp_essentiallyDense (η : Trinatural F G) (L : C ⥤ D)
     (hL : EssentiallyDense L) (hη : ∀ X : C, IsIso (η.toNatTrans.app (L.obj X))) :
     IsIso (show F ⟶ G from η.toNatTrans) := by
-  haveI : ∀ Y : D, IsIso (η.toNatTrans.app Y) :=
+  have : ∀ Y : D, IsIso (η.toNatTrans.app Y) :=
     η.isIso_app_of_precomp_essentiallyDense L hL hη
   exact NatIso.isIso_of_isIso_app η.toNatTrans
 
@@ -102,7 +102,7 @@ the essential image's envelope is all of `D`, which is the paper's hypothesis
 theorem isIso_of_precomp_essentiallyDense₀ (η : Trinatural F G) (L : C ⥤ D)
     (hL : EssentiallyDense₀ L) (hη : ∀ X : C, IsIso (η.toNatTrans.app (L.obj X))) :
     IsIso (show F ⟶ G from η.toNatTrans) := by
-  haveI : ∀ Y : D, IsIso (η.toNatTrans.app Y) :=
+  have : ∀ Y : D, IsIso (η.toNatTrans.app Y) :=
     η.isIso_app_of_precomp_triangEnvelopeIter L 0 hL hη
   exact NatIso.isIso_of_isIso_app η.toNatTrans
 
@@ -112,7 +112,7 @@ theorem isIso_iff_of_precomp_essentiallyDense₀ (η : Trinatural F G) (L : C �
     IsIso (show F ⟶ G from η.toNatTrans) ↔
       ∀ X : C, IsIso (η.toNatTrans.app (L.obj X)) := by
   refine ⟨fun h X => ?_, η.isIso_of_precomp_essentiallyDense₀ L hL⟩
-  haveI := h
+  have := h
   infer_instance
 
 end Trinatural
