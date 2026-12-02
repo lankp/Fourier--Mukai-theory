@@ -48,6 +48,10 @@ import SpacesVerified.Duality.TorLocus.ProjectiveCoproducts
 import SpacesVerified.Duality.TorLocus.Closure
 import SpacesVerified.Duality.TorLocus.Localizing
 import SpacesVerified.Duality.TorLocus.EtaleUpperShriek
+import SpacesVerified.Duality.TorLocus.EtaleCoproducts
+import SpacesVerified.Duality.TorLocus.PerfectCancellation
+import SpacesVerified.Duality.TorLocus.LocallyClosedEmbedding
+import SpacesVerified.Duality.TorLocus.AffineEmbedding
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
 import SpacesVerified.EllipticFibrationNonVacuity

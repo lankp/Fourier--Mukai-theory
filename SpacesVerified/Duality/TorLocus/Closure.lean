@@ -5,21 +5,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import SpacesVerified.Duality.Domination
 
 /-!
-# The closure of a graph in a fibre product of proper spaces (Neeman, proof of Theorem 6.10)
+# The closure of a locally closed subspace (Neeman, proof of Theorem 6.10)
 
 Neeman, *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599
-([Nee23]), proof of **Theorem 6.10**: given `f : T ⟶ X`, an open immersion `j₁ : T ⟶ X₁` and
-any `j₂ : T ⟶ X₂` with `pᵢ ∘ jᵢ = f` for proper `pᵢ : Xᵢ ⟶ X`, the closure `Z̄` of `T` in
-`X₁ ×_X X₂` (the scheme-theoretic image of `(j₁, j₂)`, Stacks 082X) contains `T` as an open
-subspace (Stacks 088G: `(j₁, j₂)` is a quasi-compact immersion, the graph of `j₂` being closed by
-Stacks 03KP and the rest a base change of `j₁`), and the square `(k, 𝟙_T, q₁, j₁)` is cartesian:
-`q₁⁻¹(j₁(T)) = T` (`isPullback_of_isOpenImmersion_of_denseRange`).  In [Nee23] this is the
-construction of `X''` as the closure of `V` in `P(S') ×_X P(g^*T')`; here `j₂` need not be an open
-immersion (in [Nee23] it is the smooth or étale `V ⟶ X`).
+([Nee23]), proof of **Theorem 6.10**: the stack-theoretic closure `X''` of `V` in a space `P`
+(there `P(S') ×_X P(g^*T')`), when `V ⟶ P` is a locally closed immersion.  For a closed immersion
+`t : T ⟶ P₀` into an open subspace `s : P₀ ⟶ P` with `s ∘ t` quasi-compact, the scheme-theoretic
+image `Z̄` of `s ∘ t` (Stacks 082X) is a closed subspace `ι : Z̄ ⟶ P`, `T ⟶ Z̄` is an open
+immersion (Stacks 088G), and `Z̄ ×_P P₀ = T`: the canonical `T ⟶ Z̄ ×_P P₀` is an open immersion
+with dense image which is also a closed immersion, hence an isomorphism
+(`exists_isPullback_closure`).
 
-This is `exists_closure_fibreProduct` (`SpacesVerified/Duality/Domination.lean`) without the
-hypothesis that `j₂` is an open immersion, and with the closed immersion `Z̄ ⟶ X₁ ×_X X₂` kept.
-
+The argument is that of `isPullback_of_isOpenImmersion_of_denseRange`
+(`SpacesVerified/Duality/Domination.lean`), with the closed immersion `t` in place of a section.
 Nothing is assumed: every input is an AxiomMath theorem.
 -/
 
@@ -31,79 +29,77 @@ namespace RelativeFM.SpacesVerified.Duality
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {T X X₁ X₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+attribute [local instance] pointTopology
 
-/-- **The closure of `T` in `X₁ ×_X X₂`** ([Nee23], proof of Theorem 6.10): for `f : T ⟶ X`
-quasi-compact, an open immersion `j₁ : T ⟶ X₁`, any `j₂ : T ⟶ X₂` and proper `pᵢ : Xᵢ ⟶ X`
-with `pᵢ ∘ jᵢ = f`, there are an algebraic space `Z̄`, an open immersion `k : T ⟶ Z̄` and a
-closed immersion `ι : Z̄ ⟶ X₁ ×_X X₂` with `ι ∘ k = (j₁, j₂)`, such that the square
-`(k, 𝟙_T, q₁, j₁)` is cartesian, `q₁ = pr₁ ∘ ι`. -/
-theorem exists_closure_fibreProduct_of_isOpenImmersion (hT : IsAlgebraicSpace B S hS T)
-    (hX : IsAlgebraicSpace B S hS X) (hX₁ : IsAlgebraicSpace B S hS X₁)
-    (hX₂ : IsAlgebraicSpace B S hS X₂) {f : T ⟶ X} {j₁ : T ⟶ X₁} {j₂ : T ⟶ X₂} {p₁ : X₁ ⟶ X}
-    {p₂ : X₂ ⟶ X} (hj₁ : IsOpenImmersion B S hS j₁) (hp₁ : IsProper B S hS p₁)
-    (hp₂ : IsProper B S hS p₂) (h₁ : j₁ ≫ p₁ = f) (h₂ : j₂ ≫ p₂ = f)
-    (hfqc : IsQuasiCompact B S hS f) :
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {T P₀ P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+
+/-- **The closure of a locally closed subspace** ([Nee23], proof of Theorem 6.10): for a closed
+immersion `t : T ⟶ P₀` and an open immersion `s : P₀ ⟶ P` with `s ∘ t` quasi-compact, there are
+an algebraic space `Z̄`, an open immersion `k : T ⟶ Z̄` and a closed immersion `ι : Z̄ ⟶ P` with
+`ι ∘ k = s ∘ t` and the square `(k, t, ι, s)` cartesian: `Z̄ ×_P P₀ = T`. -/
+theorem exists_isPullback_closure (hT : IsAlgebraicSpace B S hS T)
+    (hP₀ : IsAlgebraicSpace B S hS P₀) (hP : IsAlgebraicSpace B S hS P) {t : T ⟶ P₀} {s : P₀ ⟶ P}
+    (ht : IsClosedImmersion B S hS t) (hs : IsOpenImmersion B S hS s)
+    (hqc : IsQuasiCompact B S hS (t ≫ s)) :
     ∃ (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS Z) (k : T ⟶ Z)
-      (ι : Z ⟶ pullback p₁ p₂), IsOpenImmersion B S hS k ∧ IsClosedImmersion B S hS ι ∧
-        k ≫ ι = pullback.lift j₁ j₂ (h₁.trans h₂.symm) ∧
-          IsPullback k (𝟙 T) (ι ≫ pullback.fst p₁ p₂) j₁ := by
-  have hP : IsAlgebraicSpace B S hS (pullback p₁ p₂) :=
-    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS p₁ p₂ hX₁ hX₂ hX
-  have w : j₁ ≫ p₁ = j₂ ≫ p₂ := h₁.trans h₂.symm
-  let k₀ : T ⟶ pullback p₁ p₂ := pullback.lift j₁ j₂ w
-  -- `k₀` is an immersion: the graph of `j₂` followed by a base change of `j₁`
-  have hΓw : 𝟙 T ≫ j₁ ≫ p₁ = j₂ ≫ p₂ := by rw [Category.id_comp, w]
-  have hΓ : IsClosedImmersion B S hS (pullback.lift (𝟙 T) j₂ hΓw) :=
-    isClosedImmersion_of_isSeparated_of_section B S hS (pullback.fst (j₁ ≫ p₁) p₂)
-      (isSeparated_pullbackFst B S hS (j₁ ≫ p₁) hp₂.1) _ (pullback.lift_fst _ _ _)
-  let m : pullback (j₁ ≫ p₁) p₂ ⟶ pullback p₁ p₂ :=
-    pullback.lift (pullback.fst (j₁ ≫ p₁) p₂ ≫ j₁) (pullback.snd (j₁ ≫ p₁) p₂)
-      (by rw [Category.assoc, pullback.condition])
-  have hm₁ : m ≫ pullback.fst p₁ p₂ = pullback.fst (j₁ ≫ p₁) p₂ ≫ j₁ := pullback.lift_fst _ _ _
-  have hm₂ : m ≫ pullback.snd p₁ p₂ = pullback.snd (j₁ ≫ p₁) p₂ := pullback.lift_snd _ _ _
-  have hmpb : IsPullback m (pullback.fst (j₁ ≫ p₁) p₂) (pullback.fst p₁ p₂) j₁ := by
-    refine IsPullback.of_right (h₁₂ := pullback.snd p₁ p₂) (h₂₂ := p₁) (v₁₃ := p₂) ?_ hm₁
-      (IsPullback.of_hasPullback p₁ p₂).flip
-    rw [hm₂]
-    exact (IsPullback.of_hasPullback (j₁ ≫ p₁) p₂).flip
-  have hmo : IsOpenImmersion B S hS m :=
+      (ι : Z ⟶ P), IsOpenImmersion B S hS k ∧ IsClosedImmersion B S hS ι ∧ IsPullback k t ι s := by
+  have himm : IsImmersion B S hS (t ≫ s) :=
+    isImmersion_comp B S hS _ _ (isImmersion_of_isClosedImmersion B S hS ht)
+      (isImmersion_of_isOpenImmersion B S hS hs)
+  obtain ⟨hopen, -, -, -, hdense⟩ :=
+    isOpenImmersion_and_dense_toSchemeTheoreticImage_of_qc_or_reduced B S hS hT hP (t ≫ s) himm
+      (Or.inl hqc)
+  have hG := isClosedSubspace_schemeTheoreticImageSubfunctor B S hS (t ≫ s) hP
+  have hk := toSchemeTheoreticImage_ι B S hS (t ≫ s)
+  set k := toSchemeTheoreticImage B S hS (t ≫ s)
+  set ι := (schemeTheoreticImageSubfunctor B S hS (t ≫ s)).ι
+  have hZ := hG.1
+  have hPb : IsAlgebraicSpace B S hS (pullback ι s) :=
+    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS ι s hZ hP₀ hP
+  let φ : T ⟶ pullback ι s := pullback.lift k t hk
+  have hφ₁ : φ ≫ pullback.fst ι s = k := pullback.lift_fst _ _ _
+  have hφ₂ : φ ≫ pullback.snd ι s = t := pullback.lift_snd _ _ _
+  have hfst : IsOpenImmersion B S hS (pullback.fst ι s) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
         (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))).of_isPullback hmpb.flip hj₁
-  have heq : k₀ = pullback.lift (𝟙 T) j₂ hΓw ≫ m := by
-    refine pullback.hom_ext ?_ ?_
-    · rw [pullback.lift_fst, Category.assoc, hm₁, pullback.lift_fst_assoc, Category.id_comp]
-    · rw [pullback.lift_snd, Category.assoc, hm₂, pullback.lift_snd]
-  have himm : IsImmersion B S hS k₀ := by
-    rw [heq]
-    exact isImmersion_comp B S hS _ _ (isImmersion_of_isClosedImmersion B S hS hΓ)
-      (isImmersion_of_isOpenImmersion B S hS hmo)
-  -- `k₀` is quasi-compact
-  have hqc₀ : IsQuasiCompact B S hS k₀ := by
-    refine isQuasiCompact_of_comp_of_isQuasiSeparated B S hS k₀ (pullback.fst p₁ p₂ ≫ p₁) hT hX
-      ?_ (isQuasiSeparated_of_isSeparated B S hS
-        (isSeparated_comp B S hS _ _ (isSeparated_pullbackFst B S hS p₁ hp₂.1) hp₁.1))
-    rw [pullback.lift_fst_assoc, h₁]
-    exact hfqc
-  -- the scheme-theoretic closure (Stacks 088G)
-  obtain ⟨hopen, -, -, -, hdense⟩ :=
-    isOpenImmersion_and_dense_toSchemeTheoreticImage_of_qc_or_reduced B S hS hT hP k₀ himm
-      (Or.inl hqc₀)
-  have hG := isClosedSubspace_schemeTheoreticImageSubfunctor B S hS k₀ hP
-  have hk := toSchemeTheoreticImage_ι B S hS k₀
-  have hιp : IsProper B S hS (schemeTheoreticImageSubfunctor B S hS k₀).ι :=
-    isProper_of_isClosedImmersion B S hS hG.1 hP _ hG.2
-  have hfst : IsProper B S hS (pullback.fst p₁ p₂) :=
-    isProper_pullback_fst B S hS hX₂ hX hX₁ p₂ p₁ hp₂
-  have hq₁ := isProper_comp' B S hS _ _ hP hX₁ hιp hfst
-  refine ⟨_, hG.1, toSchemeTheoreticImage B S hS k₀,
-    (schemeTheoreticImageSubfunctor B S hS k₀).ι, hopen, hG.2, hk, ?_⟩
-  exact isPullback_of_isOpenImmersion_of_denseRange hT hG.1 hX₁ _ _ j₁
-    (by rw [← Category.assoc, hk, pullback.lift_fst]) hopen hdense hq₁.1 hj₁
+        (BigFppfOver.toScheme B S hS))).of_isPullback (IsPullback.of_hasPullback ι s).flip hs
+  have : Mono (pullback.fst ι s) := mono_of_isOpenImmersion B S hS _ hfst
+  have hφo : IsOpenImmersion B S hS φ := isOpenImmersion_of_comp_mono B S hS φ (pullback.fst ι s)
+    (by rw [hφ₁]; exact hopen)
+  -- `φ` has dense image
+  have hφd : Dense (Set.range (pointsMap B S hS T φ)) := by
+    rw [dense_iff_inter_open]
+    intro U hU hne
+    obtain ⟨x, hx⟩ := hne
+    have hU' : IsOpen ((pointsMap B S hS _ (pullback.fst ι s)) '' U) :=
+      isOpenMap_pointsMap_of_isOpenImmersion B S hS _ hfst U hU
+    obtain ⟨_, ⟨u, hu, rfl⟩, ⟨y, hy⟩⟩ :=
+      (dense_iff_inter_open.1 hdense) _ hU' ⟨_, ⟨x, hx, rfl⟩⟩
+    refine ⟨u, hu, y, ?_⟩
+    apply pointsMap_injective_of_mono B S hS (pullback.fst ι s)
+    rw [← pointsMap_comp_apply, hφ₁, hy]
+  -- `φ ∘ pr₂ = t` is a closed immersion and `pr₂` is separated, so `φ` is a closed immersion
+  have hsndc : IsClosedImmersion B S hS (pullback.snd ι s) :=
+    (MorphismProperty.relative_isStableUnderBaseChange
+      (MorphismProperty.inverseImage
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (BigFppfOver.toScheme B S hS))).of_isPullback (IsPullback.of_hasPullback ι s) hG.2
+  have hφc : IsClosedImmersion B S hS φ :=
+    isClosedImmersion_of_comp_of_isSeparated B S hS φ (pullback.snd ι s) (by rw [hφ₂]; exact ht)
+      (isSeparated_of_isClosedImmersion B S hS _ hsndc)
+  have hcl : IsClosed (Set.range (pointsMap B S hS T φ)) :=
+    (isClosedImmersion_iff_isClosed_range_pointsMap B S hS hPb φ
+      (isImmersion_of_isClosedImmersion B S hS hφc)).1 hφc
+  have hsurj : Function.Surjective (pointsMap B S hS T φ) := by
+    rw [← Set.range_eq_univ, ← hcl.closure_eq]
+    exact hφd.closure_eq
+  have : IsIso φ := isIso_of_isOpenImmersion_of_surjective_pointsMap B S hS φ hφo hsurj
+  refine ⟨_, hZ, k, ι, hopen, hG.2, ?_⟩
+  exact IsPullback.of_iso (IsPullback.of_hasPullback ι s) (asIso φ).symm (Iso.refl _)
+    (Iso.refl _) (Iso.refl _) (by simp [← hφ₁]) (by simp [← hφ₂]) (by simp) (by simp)
 
 end RelativeFM.SpacesVerified.Duality
 
-#print axioms RelativeFM.SpacesVerified.Duality.exists_closure_fibreProduct_of_isOpenImmersion
+#print axioms RelativeFM.SpacesVerified.Duality.exists_isPullback_closure
