@@ -102,6 +102,28 @@ theorem flatBaseChangeLeftQc_of_isFlat (C : FMCube (AlgebraicSpaces B S hS))
   (congrArg IsIso (theta_app_eq_baseChangeMap (compIsoAgree B S hS) C.sq₁ C.isPullback₁.flip.w
     E)).mpr (flatBaseChangePulled B S hS C.isPullback₁.flip hqc hqs hfl E hE)
 
+/-- **Setup 2.20** (`setup:fm_cube_pullback`) for algebraic spaces: a cube `C` of fibre products
+of algebraic spaces (`FMCube`, the diagram `diag:fm_cube_pullback`) in which `t : T ⟶ S` is a
+morphism of Noetherian algebraic spaces and `f₁ : Y₁ ⟶ S`, `f₂ : Y₂ ⟶ S` are proper and flat.
+The results stated in this setup take the properties of the cube that their proofs use (for
+instance `lemma_6_11_unconditional`: `f'₁` flat, quasi-compact and quasi-separated), which follow
+from these by base change. -/
+@[paper GL26 "setup:fm_cube_pullback"]
+structure IsFMCubeSetup (hZ : B.Contains (⊤_ Scheme.{u})) (C : FMCube (AlgebraicSpaces B S hS)) :
+    Prop where
+  /-- `T` is Noetherian. -/
+  isNoetherianSpace_T : Spaces.Statements.IsNoetherianSpace hZ C.T
+  /-- `S` is Noetherian. -/
+  isNoetherianSpace_S₀ : Spaces.Statements.IsNoetherianSpace hZ C.S₀
+  /-- `f₁` is proper. -/
+  isProperHom_f₁ : Spaces.Statements.IsProperHom C.f₁
+  /-- `f₁` is flat. -/
+  isFlatHom_f₁ : Spaces.Statements.IsFlatHom C.f₁
+  /-- `f₂` is proper. -/
+  isProperHom_f₂ : Spaces.Statements.IsProperHom C.f₂
+  /-- `f₂` is flat. -/
+  isFlatHom_f₂ : Spaces.Statements.IsFlatHom C.f₂
+
 /-- **GL26 Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces,
 unconditional: in a cube of algebraic spaces (Setup 2.20, `FMCube`) with
 `f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` flat, quasi-compact and quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)` the

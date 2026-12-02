@@ -84,6 +84,49 @@ theorem lemma_8_5_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (h57 := gl26_lemma_5_7_unconditional) (h515 := lemma_5_15 hZ)
     (h53 := lemma_5_3_pseudoCoherentStatement_unconditional hZ) hf hfp c hrp hpc
 
+/-- **Lemma 8.5** (`lem:involution_for_f_perfect`), unconditional, as stated: let `f : Y ⟶ X`
+be a proper morphism of Noetherian algebraic spaces, `f^!` defined by a Nagata compactification
+`c`, and `E` an `f`-perfect pseudo-coherent complex on `Y`.  Then the canonical morphism
+`E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism, for `𝐑𝓗om` the internal Hom of
+`D_qc(Y)` given by a coherator `adj` (Lemma 2.11), and `E` is derived `f^!𝒪_X`-reflexive.
+
+As in GL26: `f` is a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` (`isNoethSepFpHom_of_isProperHom`),
+`lemma_8_5_unconditional` gives the isomorphism for the derived sheaf Hom `ℝ𝓗om` and the
+reflexivity, and Lemma 2.11 with Stacks 0A8A passes to `𝐑𝓗om`: `f^!𝒪_X ∈ D^+_coh(Y)` (Lemma
+5.15), so `ℝ𝓗om(E, f^!𝒪_X)` and `ℝ𝓗om(𝐑𝓗om(E, f^!𝒪_X), f^!𝒪_X)` have quasi-coherent cohomology,
+and the two canonical morphisms correspond (`isIso_qcReflexMap_iff`). -/
+@[paper GL26 "lem:involution_for_f_perfect"]
+theorem isIso_qcReflexMap_upperShriek_of_isRelativelyPerfect
+    {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
+    (hY : IsNoetherianSpace hZ Y) (hX : IsNoetherianSpace hZ X) (hfp : IsProperHom f)
+    (c : Compactification f) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
+    (adj : (Spaces.Dqc Y).ι ⊣ Q) {E : D B S hS Y} (hrp : IsRelativelyPerfect f E)
+    (hpc : IsPseudoCoherent Y E) :
+    IsIso (qcReflexMap (tag08F5 B S hS) adj ⟨E, hrp.1⟩
+        ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+          (quasiCompactSource B S hS) c hX.1 hX.2.1).obj (QuasiPerfectRest.structureQcObj X))) ∧
+      IsDerivedReflexive E ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+        (quasiCompactSource B S hS) c hX.1 hX.2.1).obj
+          (QuasiPerfectRest.structureQcObj X)).obj := by
+  have hf := BaseChangeAdjoints.isNoethSepFpHom_of_isProperHom hZ hY hX hfp
+  obtain ⟨hδ, hrefl⟩ := lemma_8_5_unconditional hf hfp c hrp hpc
+  refine ⟨?_, hrefl⟩
+  set A := (upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+    (quasiCompactSource B S hS) c hX.1 hX.2.1).obj (QuasiPerfectRest.structureQcObj X)
+  have hA : Coherence.DplusCoh Y A.obj := Duality.lemma_5_15 hZ hf c _
+    (structureQcObj_mem_dplusCoh (hcoi := coherentOfIso B S hS) (hcoz := coherentOfIsZero B S hS)
+      hZ hX)
+  have hAqc : DplusQc Y A.obj := ⟨hA.1, fun n => (hA.2 n).1⟩
+  have hD : Spaces.Dqc Y (sheafHomObj E A.obj) :=
+    sheafHomObj_mem_Dqc_of_isPseudoCoherent (tag0A8A B S hS) hpc hAqc
+  have := isIso_counit_app_of_mem adj hD
+  have hDD : Spaces.Dqc Y (sheafHomObj ((Spaces.Dqc Y).ι.obj ((qcHom adj ⟨E, hrp.1⟩).obj A))
+      A.obj) :=
+    sheafHomObj_mem_Dqc_of_isPseudoCoherent (tag0A8A B S hS)
+      (Properness.isPseudoCoherent_of_iso (asIso (adj.counit.app (sheafHomObj E A.obj))).symm
+        hrefl.boundedPseudoCoherent_sheafHom.2) hAqc
+  exact (isIso_qcReflexMap_iff (tag08F5 B S hS) adj ⟨E, hrp.1⟩ A hD hDD).2 hδ
+
 open ZeroObject in
 /-- **Non-vacuity of Lemma 8.5**, unconditional: over an affine Noetherian base `S`, `f = 𝟙_{h_S}`
 is a proper 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a Nagata compactification `c`, `E = 0` is
@@ -110,3 +153,4 @@ end RelativeFM.SpacesVerified.Reflexive
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Reflexive.isIso_qcReflexMap_upperShriek_of_isRelativelyPerfect
