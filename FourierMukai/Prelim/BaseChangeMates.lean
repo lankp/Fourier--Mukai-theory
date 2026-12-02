@@ -1,5 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as
-described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.MatesCalculus
 import Mathlib.CategoryTheory.CommSq
 
@@ -9,8 +11,7 @@ import Mathlib.CategoryTheory.CommSq
 E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for algebraic spaces* (GL26),
 §7.2, in abstract form.
 
-## Setting
-
+## Main definitions
 `PullPushData S`: a category of spaces `S`, a category `obj X` for every space, a contravariant
 pseudofunctor `pull` (`L(-)^*`) and a covariant pseudofunctor `push` (`R(-)_*`) given by values,
 composition and unit isomorphisms with the pseudofunctor axioms, adjunctions `Lf^* ⊣ Rf_*`, and
@@ -20,19 +21,20 @@ Lemma 2.13, `lem:spacey_Lipman_Hashimoto`).  A commutative square of GL26 (diagr
 `p ∘ q' = q ∘ p'`) is Mathlib's `CommSq p' q' q p`, i.e. `p' ≫ q = q' ≫ p`, the orientation of
 `SchemePullbackSquare` in `Scheme/Duality.lean`.
 
-## Results
-
-* **Lemma 7.12** (`lem:pseudofunctoriality_isos_are_conjugate`): `lemma_7_12`, the isomorphisms
+## Main results
+* **Lemma 7.12** (`lem:pseudofunctoriality_isos_are_conjugate`): `conjugateEquiv_lam`, the
+isomorphisms
   `λ_□` (`lam`) and `ρ_□` (`rho`) are conjugate.
 * **Lemma-Definition 7.13** (`def:upper_star_lower_star_bc`): `theta` (right mate of `λ_□`),
-  `thetaLeftMate` (left mate of `ρ_□`), and `lemma_7_13`: they agree.
+  `thetaLeftMate` (left mate of `ρ_□`), and `thetaLeftMate_eq_theta`: they agree.
 * **Definition 7.14** (`def:lower_star_upper_cross_bc`): `xi`, the right conjugate of `θ_□` for
   given right adjoints `Rp_* ⊣ p^×`, `Rp'_* ⊣ (p')^×`; `isIso_xi`, `isIso_theta_of_isIso_xi`.
 * **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`): `beta` (right mate of `θ_□⁻¹`),
-  `betaLeftMate` (left mate of `ξ_□⁻¹`), and `lemma_7_15`: they agree.
-* **Lemma 7.17** (`lem:base_change_mates_pasting`): `lemma_7_17_theta` (item (1), the `^*`-`_*`
-  maps) and `lemma_7_17_xi` (item (2), the `_*`-`^×` maps): compatibility with horizontal pasting.
-* Lemma 7.11(1), inverse formula: `conjugateEquiv_inv_eq_inv`.
+  `betaLeftMate` (left mate of `ξ_□⁻¹`), and `betaLeftMate_eq_beta`: they agree.
+* **Lemma 7.17** (`lem:base_change_mates_pasting`): `theta_vert_comp` (item (1), the `^*`-`_*`
+  maps) and `xi_vert_comp` (item (2), the `_*`-`^×` maps): compatibility with horizontal pasting.
+* Lemma 7.11(1), inverse formula: `RelativeFM.conjugateEquiv_inv_eq_inv`
+  (`Prelim/MatesCalculus.lean`).
 
 Non-vacuity: `constPullPushData S C` (every space ↦ a fixed category `C`, `pull = push = 𝟭`,
 identity adjunctions) satisfies all axioms, for an arbitrary `S`, and has invertible `θ_□` for every
@@ -41,13 +43,12 @@ square (`constPullPushData_isIso_theta`); `Adjunction.id` supplies the right adj
 Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
 `Prelim/MatesCalculus.lean`.
 
-## Rendering
-
+## Implementation notes
 * Abstract setting: the derived categories, the functors and Lemma 2.13 are replaced by the data
   and the axiom `conj_comp` of `PullPushData`; the results are the categorical content of §7.2.
   Mathlib's `Pseudofunctor (LocallyDiscrete S) Cat` is not used (see `PullPushData`).
 * The right adjoints `f^×` exist only for some `f` in the paper (proper ones); here they are
-  arguments of `xi`, `beta` and `lemma_7_17_xi` rather than part of `PullPushData`.
+  arguments of `xi`, `beta` and `xi_vert_comp` rather than part of `PullPushData`.
 * Mathlib composes functors diagrammatically and writes the associators of `Cat` explicitly: the
   paper's `L(p')^*Lq^*` is `pull q ⋙ pull p'`, etc.  "Under the canonical pseudofunctorial
   identifications" in 7.17 is made explicit by whiskering with `pullComp`/`pushComp`.
@@ -61,10 +62,13 @@ Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
 The formulas match that file's definitions literally: `theta` is `BaseChangeSquare.theta` (the right
 mate of `BaseChangeSquare.pullComp`, which plays the role of `(lam sq).hom`), `xi` is
 `BaseChangeSquare.lowerStarUpperCross`, and `beta` is `BaseChangeSquare.beta`.  Once
-`Scheme/Duality.lean` is given a `PullPushData` (wave 3), `lemma_7_13` discharges the coherence field
+`Scheme/Duality.lean` is given a `PullPushData` (wave 3), `thetaLeftMate_eq_theta` discharges the
+coherence
+field
 `BaseChangeCoherenceData.pushConjugate` (with `pushComp := (rho sq)`), which records Lemma 7.12
-there; `lemma_7_15` shows that `BaseChangeSquare.beta` also has the second description of 7.15;
-and `lemma_7_17_theta`/`lemma_7_17_xi` are the pasting facts.  `DerivedMorphismData` in that file
+there; `betaLeftMate_eq_beta` shows that `BaseChangeSquare.beta` also has the second description of
+7.15;
+and `theta_vert_comp`/`xi_vert_comp` are the pasting facts.  `DerivedMorphismData` in that file
 has no composition data, so it does not yet determine a `PullPushData`; `CompositeDualityData`
 (`pullComp`, `pushComp`) carries the composition isomorphisms but not their conjugacy or coherence.
 -/
@@ -77,24 +81,15 @@ namespace BaseChangeMates
 
 open CategoryTheory CategoryTheory.Functor
 
-universe v u v₁ u₁
-
-/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos`), the formula
-`\overline{α⁻¹} = \overline{α}⁻¹`: the conjugate of the inverse of an isomorphism is the inverse of
-its conjugate.  (`Prelim/Mates.lean` has the invertibility statements of 7.11; this is the
-inverse formula, deduced from Mathlib's `conjugateEquiv_comp` and `conjugateEquiv_id`.) -/
-lemma conjugateEquiv_inv_eq_inv {C : Type*} {D : Type*} [Category C] [Category D]
-    {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁) [IsIso α] :
-    conjugateEquiv adj₂ adj₁ (inv α) = inv (conjugateEquiv adj₁ adj₂ α) := by
-  apply IsIso.eq_inv_of_hom_inv_id
-  rw [conjugateEquiv_comp, IsIso.inv_hom_id, conjugateEquiv_id]
+universe v u v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
 /-- Naturality of the right mate in the two vertical functors: whiskering the left 2-cell by
 `a : G' ⟶ G` on top and `b : H ⟶ H'` at the bottom whiskers its right mate by `a` and `b`.
 (A special case of Mathlib's `mateEquiv_vcomp` with identity adjunctions; proved directly from the
 componentwise formula `mate_app` of `Prelim/Mates.lean`.) -/
-lemma mateEquiv_whisker {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Category A]
-    [Category B] [Category C] [Category D] {G G' : A ⥤ C} {H H' : B ⥤ D}
+lemma mateEquiv_whisker {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
+    [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
+    {G G' : A ⥤ C} {H H' : B ⥤ D}
     {L₁ : A ⥤ B} {R₁ : B ⥤ A} {L₂ : C ⥤ D} {R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (a : G' ⟶ G) (α : G ⋙ L₂ ⟶ L₁ ⋙ H) (b : H ⟶ H') :
     (mateEquiv adj₁ adj₂ (whiskerRight a L₂ ≫ α ≫ whiskerLeft L₁ b) : R₁ ⋙ G' ⟶ H' ⋙ R₂) =
@@ -111,8 +106,8 @@ lemma mateEquiv_whisker {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Categor
 
 /-- The conjugate of the inverse associator is the inverse associator; the companion of
 Mathlib's `conjugateEquiv_associator_hom`, from which it is deduced. -/
-lemma conjugateEquiv_associator_inv {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Category A]
-    [Category B] [Category C] [Category D]
+lemma conjugateEquiv_associator_inv {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
+    [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
     {L₀₁ : A ⥤ B} {R₁₀ : B ⥤ A} {L₁₂ : B ⥤ C} {R₂₁ : C ⥤ B}
     {L₂₃ : C ⥤ D} {R₃₂ : D ⥤ C} (adj₀₁ : L₀₁ ⊣ R₁₀) (adj₁₂ : L₁₂ ⊣ R₂₁)
     (adj₂₃ : L₂₃ ⊣ R₃₂) :
@@ -239,7 +234,8 @@ Proof as in the paper: `λ_□` is the composite `L(p')^*Lq^* ≅ L(p' ≫ q)^* 
 L(q')^*Lp^*`; the outer factors are conjugate to the corresponding factors of `ρ_□` by `conj_comp`
 (Lipman (3.6.2)) and its inverse form (Lemma 7.11(1)), the middle `eqToHom` is self-conjugate, and
 conjugates of composites compose (Lemma 7.9, Mathlib `conjugateEquiv_comp`). -/
-theorem lemma_7_12 (sq : CommSq p' q' q p) :
+@[paper GL26 "lem:pseudofunctoriality_isos_are_conjugate" "abstract setting"]
+theorem conjugateEquiv_lam (sq : CommSq p' q' q p) :
     conjugateEquiv ((P.adj p).comp (P.adj q')) ((P.adj q).comp (P.adj p')) (P.lam sq).hom =
       (P.rho sq).hom := by
   simp only [lam, rho, Iso.trans_hom, Iso.symm_hom, eqToIso.hom]
@@ -263,10 +259,11 @@ Proof as in the paper: Lemma 7.12 and Lemma 7.6 (Mathlib `iterated_mateEquiv_con
 
 This is exactly the field `BaseChangeCoherenceData.pushConjugate` of `Scheme/Duality.lean` for
 `pushComp := ρ_□`. -/
-theorem lemma_7_13 (sq : CommSq p' q' q p) : P.thetaLeftMate sq = P.theta sq := by
+@[paper GL26 "def:upper_star_lower_star_bc" "abstract setting"]
+theorem thetaLeftMate_eq_theta (sq : CommSq p' q' q p) : P.thetaLeftMate sq = P.theta sq := by
   have h := iterated_mateEquiv_conjugateEquiv (P.adj p) (P.adj p') (P.adj q) (P.adj q')
     (P.lam sq).hom
-  rw [P.lemma_7_12 sq] at h
+  rw [P.conjugateEquiv_lam sq] at h
   unfold thetaLeftMate theta
   rw [← h]
   exact (mateEquiv (P.adj q') (P.adj q)).symm_apply_apply _
@@ -282,6 +279,7 @@ variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' 
 `Rp'_* ⊣ (p')^×`, the `_*`-`^×` base change morphism `ξ_□ : Rq'_*(p')^× ⟶ p^× Rq_*` is the right
 conjugate of `θ_□`.  Same formula as `BaseChangeSquare.lowerStarUpperCross` in
 `Scheme/Duality.lean`. -/
+@[paper GL26 "def:lower_star_upper_cross_bc" "abstract setting"]
 def xi (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp') :
     Cp' ⋙ P.push q' ⟶ P.push q ⋙ Cp :=
   conjugateEquiv ((P.adj q').comp cp') (cp.comp (P.adj q)) (P.theta sq)
@@ -313,10 +311,12 @@ noncomputable def betaLeftMate (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp)
     (cp' : P.push p' ⊣ Cp') [IsIso (P.theta sq)] : Cp ⋙ P.pull q' ⟶ P.pull q ⋙ Cp' :=
   (mateEquiv (P.adj q) (P.adj q')).symm (inv (P.xi sq cp cp'))
 
-/-- **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`): the two descriptions of `β_□` agree.
+/-- **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`): the two descriptions of `β_□`
+agree.
 Proof as in the paper: Lemma 7.11(1) (`conjugateEquiv_inv_eq_inv`) and Lemma 7.6 (Mathlib
 `iterated_mateEquiv_conjugateEquiv`) for the square with sides `Rq_*`, `(p')^×`, `p^×`, `Rq'_*`. -/
-theorem lemma_7_15 (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp')
+@[paper GL26 "def:upper_star_upper_cross_bc" "abstract setting"]
+theorem betaLeftMate_eq_beta (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp')
     [IsIso (P.theta sq)] : P.betaLeftMate sq cp cp' = P.beta sq cp cp' := by
   have h := iterated_mateEquiv_conjugateEquiv cp cp' (P.adj q') (P.adj q) (inv (P.theta sq))
   rw [conjugateEquiv_inv_eq_inv] at h
@@ -407,7 +407,8 @@ Lemma 7.8 used), naturality of mates in the vertical functors (`mateEquiv_whiske
 identification of `λ` of the rectangle with the pasting of the `λ`s of the squares, which uses the
 associativity of `pull` three times (`lam_vert_comp_app`).  The paper uses 7.13(1) and the
 associativity of `push` instead; the two routes are equivalent by Lemma 7.13. -/
-theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
+@[paper GL26 "lem:base_change_mates_pasting" "abstract setting, (1)"]
+theorem theta_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
     P.theta (sl.vert_comp sr) =
       whiskerLeft (P.push f) (P.pullComp h' h).hom ≫ (Functor.associator _ _ _).inv ≫
         whiskerRight (P.theta sr) (P.pull h') ≫ (Functor.associator _ _ _).hom ≫
@@ -415,7 +416,7 @@ theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
             whiskerRight (P.pullComp g' g).inv (P.push f'') := by
   have hA : (P.lam (sl.vert_comp sr)).hom =
       whiskerRight (P.pullComp h' h).hom (P.pull f'') ≫
-        (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom).natTrans ≫
+        TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom ≫
           whiskerLeft (P.pull f) (P.pullComp g' g).inv := by
     ext x
     rw [P.lam_vert_comp_app sl sr x]
@@ -424,7 +425,7 @@ theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
   unfold theta
   rw [hA, mateEquiv_whisker]
   change _ ≫ (mateEquiv (P.adj f) (P.adj f'')
-    (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom)).natTrans ≫ _ = _
+    (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom)) ≫ _ = _
   rw [hV]
   ext x
   simp [TwoSquare.vComp]
@@ -438,7 +439,8 @@ Proof: `ξ` is the conjugate of `θ` (Definition 7.14); conjugate the formula of
 factor (Mathlib `conjugateEquiv_comp`, `conjugateEquiv_whiskerLeft`, `conjugateEquiv_whiskerRight`,
 `conjugateEquiv_associator_hom`), using `conj_comp` for the two pseudofunctoriality factors.  The
 triangle-identity computation of the paper's proof is contained in Mathlib's whiskering lemmas. -/
-theorem lemma_7_17_xi (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
+@[paper GL26 "lem:base_change_mates_pasting" "abstract setting, (2)"]
+theorem xi_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
     {Cf : P.obj Y ⥤ P.obj X} {Cf' : P.obj Y' ⥤ P.obj X'} {Cf'' : P.obj Y'' ⥤ P.obj X''}
     (cf : P.push f ⊣ Cf) (cf' : P.push f' ⊣ Cf') (cf'' : P.push f'' ⊣ Cf'') :
     P.xi (sl.vert_comp sr) cf cf'' =
@@ -447,7 +449,7 @@ theorem lemma_7_17_xi (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
           whiskerLeft (P.push h') (P.xi sr cf cf') ≫ (Functor.associator _ _ _).inv ≫
             whiskerRight (P.pushComp h' h).inv Cf := by
   unfold xi
-  rw [P.lemma_7_17_theta sl sr,
+  rw [P.theta_vert_comp sl sr,
     ← conjugateEquiv_comp _ (cf.comp ((P.adj h).comp (P.adj h'))) _,
     ← conjugateEquiv_comp _ ((cf.comp (P.adj h)).comp (P.adj h')) _,
     ← conjugateEquiv_comp _ (((P.adj g).comp cf').comp (P.adj h')) _,

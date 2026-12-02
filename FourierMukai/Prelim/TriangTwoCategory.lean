@@ -1,5 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as
-described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.AppendixB
 import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
@@ -36,7 +38,7 @@ Nothing is assumed: no Stacks field, no hypothesis beyond the paper's.
 object of `Triang` (Mathlib's `HomotopyCategory` is triangulated); `Triang.nonempty_adjunction`:
 every object carries the identity triadjunction.
 
-## Rendering
+## Implementation notes
 
 * A triangulated category is a Mathlib pretriangulated category with shift by `ℤ` satisfying
   the octahedral axiom (`IsTriangulated`); the paper's translation `T` is
@@ -47,13 +49,11 @@ every object carries the identity triadjunction.
   already used in `Prelim/AppendixB.lean` (COVERAGE: Def B.8).
 * A trinatural transformation (Definition B.6, `def:trinat_trans`) is a natural
   transformation with Mathlib's `NatTrans.CommShift τ ℤ`.  By Lemma B.7
-  (`RelativeFM.lemma_B7_natTrans`) this is equivalent to the paper's trinaturality
+  (`RelativeFM.isTrinatural_tfae`) this is equivalent to the paper's trinaturality
   (`RelativeFM.IsTrinatural`) and to transnaturality for `ξ`.
 
-## Rendering
-
-Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying category in
-`Cat.{v, u}`.
+* Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying category in
+  `Cat.{v, u}`.
 
 ## Deviations
 
@@ -104,7 +104,7 @@ attribute [instance] Hom.commShift Hom.isTriangulated
 /-- A 2-morphism of `Triang` (GL26, Definition B.8): a trinatural transformation
 (Definition B.6, `def:trinat_trans`), rendered as a natural transformation compatible with
 the shifts (Mathlib's `NatTrans.CommShift`; equivalent to trinaturality by Lemma B.7,
-`RelativeFM.lemma_B7_natTrans`). -/
+`RelativeFM.isTrinatural_tfae`). -/
 @[ext]
 structure Hom₂ {X Y : TriangCat.{v, u}} (f g : Hom X Y) : Type (max u v) where
   /-- The underlying natural transformation. -/
@@ -170,6 +170,7 @@ def isoMk {X Y : TriangCat.{v, u}} {f g : X ⟶ Y} (e : f.F ≅ g.F)
 functors and 2-cells trinatural transformations; all 2-cell operations (identities, vertical
 composition, whiskerings, associators, unitors) are computed in `Cat`, and they preserve
 compatibility with the shifts (Mathlib's `NatTrans.CommShift` instances). -/
+@[paper GL26 "def:triang"]
 instance instBicategory : Bicategory.{max u v, max u v} TriangCat.{v, u} where
   homCategory := homCategory
   whiskerLeft f _ _ η := ⟨Functor.whiskerLeft f.F η.τ⟩
@@ -286,15 +287,31 @@ instance Adjunction.toCat_commShift {f : X ⟶ Y} {g : Y ⟶ X} (A : Bicategory.
     (Adjunction.toCat A).CommShift ℤ :=
   CategoryTheory.Adjunction.CommShift.mk' _ ℤ (inferInstanceAs (NatTrans.CommShift A.unit.τ ℤ))
 
+/-- **Definition B.9(1)** (`def:triadjunction`): a **triadjunction** `f ⊣ g` is an adjunction in
+the 2-category `Triang` (Mathlib's `Bicategory.Adjunction` in `Triang.instBicategory`); `f` is
+left triadjoint to `g` and `g` right triadjoint to `f`. -/
+@[paper GL26 "def:triadjunction" "(1)"]
+abbrev Triadjunction (f : X ⟶ Y) (g : Y ⟶ X) :=
+  Bicategory.Adjunction f g
+
+/-- **Definition B.9(2)** (`def:triadjunction`): a **triequivalence** (triangulated equivalence)
+between `X` and `Y` is an equivalence in the 2-category `Triang` (Mathlib's
+`Bicategory.Equivalence` in `Triang.instBicategory`). -/
+@[paper GL26 "def:triadjunction" "(2)"]
+abbrev Triequivalence (X Y : TriangCat.{v, u}) :=
+  Bicategory.Equivalence X Y
+
 /-- An adjunction `adj : F ⊣ G` in `Cat` between triangulated functors **underlies an
 adjunction in `Triang`** (Definition B.9) if some `Bicategory.Adjunction f g` in `Triang` has
 unit and counit those of `adj`. -/
 def IsAdjunctionInTriang (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) : Prop :=
   ∃ A : Bicategory.Adjunction f g, A.unit.τ = adj.unit ∧ A.counit.τ = adj.counit
 
-/-- **Definition B.9**: an adjunction in `Cat` between triangulated functors underlies an
+/-- **Definition B.9** (`def:triadjunction`): an adjunction in `Cat` between triangulated functors
+underlies an
 adjunction in `Triang` if and only if its unit and counit commute with the shifts (Mathlib's
 `Adjunction.CommShift`; trinatural by Lemma B.7). -/
+@[paper GL26 "def:triadjunction" "triadjunctions with given unit and counit in Cat"]
 theorem isAdjunctionInTriang_iff (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) :
     IsAdjunctionInTriang f g adj ↔ adj.CommShift ℤ := by
   constructor

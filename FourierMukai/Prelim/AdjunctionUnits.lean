@@ -1,9 +1,11 @@
 /-
-Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as
-described in the file LICENSE.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import FourierMukai.Tags.Attribute
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import Mathlib.CategoryTheory.Adjunction.Mates
+import Mathlib.CategoryTheory.Adjunction.Unique
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 import Mathlib.CategoryTheory.Whiskering
 import Mathlib.Tactic.TFAE
@@ -19,8 +21,7 @@ E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for algebrai
 * **Lemma-Definition 7.10** (`def:adj_equiv`), the equivalence of the four conditions
   defining an adjoint equivalence.
 
-## What is proved
-
+## Main results
 For Lemma C.1, with `adj : F ⊣ G` (in `Cat`, except where stated):
 
 * (1) `Adjunction.twist adj β`: for `β : G ≅ G` the pair
@@ -35,7 +36,7 @@ For Lemma C.1, with `adj : F ⊣ G` (in `Cat`, except where stated):
   `η' = (γF) ∘ η` and `ε' = ε ∘ (Fγ⁻¹)` are each equivalent to `γ = β`
   (`unit_eq_iff`, `counit_eq_iff`), so they are equivalent to each other
   and `β` is the unique automorphism satisfying them.  The headline statement is
-  `RelativeFM.lemma_C_1`.
+  `RelativeFM.unitsComparisonIso_spec`.
 * The torsor remark (only the `Aut(G)` half): `twist` is an action of `Aut(G)`
   (`twist_refl`, `twist_trans`), and it is simply transitive
   (`existsUnique_twist_eq`).  The dual `Aut(F)`-torsor and the non-commutation of the
@@ -50,19 +51,20 @@ For Lemma-Definition 7.10:
   assuming it.
 * `representablyFullyFaithful_left_iff_isIso_unit`,
   `representablyFullyFaithful_right_iff_isIso_counit`: the key step of the paper's proof.
-* `RelativeFM.lemmaDef_7_10`: for `adj : F ⊣ G` the four conditions
+* `RelativeFM.adjunction_isEquivalence_tfae`: for `adj : F ⊣ G` the four conditions
   `F.IsEquivalence`, `G.IsEquivalence`,
   `RepresentablyFullyFaithful F ∧ RepresentablyFullyFaithful G`,
   `IsIso adj.unit ∧ IsIso adj.counit` are equivalent (`List.TFAE`).
 
-## Rendering
-
+## Implementation notes
 * **Ambient 2-category.**  The paper states both results in an arbitrary 2-category `𝒯`.
   Part (1) of Lemma C.1 is proved in that generality here, for an arbitrary Mathlib
   bicategory (`RelativeFM.Bicategorical.twist`; a strict 2-category is a special case), and
-  part (2) in `Prelim/AdjunctionUnitsBicategory.lean` (`RelativeFM.Bicategorical.lemma_C_1`),
+  part (2) in `Prelim/AdjunctionUnitsBicategory.lean`
+  (`RelativeFM.Bicategorical.unitsComparisonIso_spec`),
   with the instance `𝒯 = Triang` ("in particular this holds in `Triang`") there as
-  `RelativeFM.Triang.lemma_C_1`.  The torsor remark and Lemma-Definition 7.10 are proved
+  `RelativeFM.Triang.twist_and_unitsComparisonIso_spec`.  The torsor remark and Lemma-Definition
+  7.10 are proved
   here for `𝒯 = Cat`, with Mathlib functors and natural transformations;
   Lemma-Definition 7.10 in an arbitrary bicategory (with the representable 2-functors
   `𝒯(D, -)` of the paper's proof) and in `Triang` is in
@@ -86,7 +88,7 @@ namespace RelativeFM
 
 open CategoryTheory CategoryTheory.Functor
 
-universe w w' v₁ v₂ u₁ u₂
+universe w w' v₁ v₂ v₃ u₁ u₂ u₃
 
 variable {C : Type u₁} {C' : Type u₂} [Category.{v₁} C] [Category.{v₂} C']
 
@@ -100,7 +102,7 @@ variable {F : C ⥤ C'} {G : C' ⥤ C}
 `β : G ≅ G`, then `F ⊣ G` with unit `(βF) ∘ η` and counit `ε ∘ (Fβ⁻¹)`.  In Mathlib's
 diagrammatic notation the unit is `η ≫ whiskerLeft F β.hom` and the counit is
 `whiskerRight β.inv F ≫ ε`. -/
-@[simps]
+@[simps, paper GL26 "cmp:lem:units" "for functors, (1)"]
 def twist (adj : F ⊣ G) (β : G ≅ G) : F ⊣ G where
   unit := adj.unit ≫ whiskerLeft F β.hom
   counit := whiskerRight β.inv F ≫ adj.counit
@@ -229,12 +231,71 @@ theorem twist_trans (adj : F ⊣ G) (γ δ : G ≅ G) :
 /-- **Remark after Lemma C.1** (`cmp:lem:units`), `Aut(G)` half: the adjunction structures
 on `F ⊣ G` form a torsor under `Aut(G)`; given `adj` and `adj'`, exactly one `γ : G ≅ G`
 twists `adj` into `adj'`. -/
+@[paper GL26 "cmp:lem:units" "remark after it, for functors: torsor under Aut(G)"]
 theorem existsUnique_twist_eq (adj adj' : F ⊣ G) :
     ∃! γ : G ≅ G, twist adj γ = adj' := by
   refine ⟨unitsComparisonIso adj adj', twist_unitsComparisonIso adj adj', ?_⟩
   intro γ hγ
   ext1
   rw [unitsComparisonIso_hom, ← unit_eq_iff, ← hγ, twist_unit]
+
+/-! ### The remark after Lemma C.1: the action of `Aut(F)` -/
+
+/-- **Remark after Lemma C.1** (`cmp:lem:units`), the action of `Aut(F)`: if `F ⊣ G` with unit
+`η` and counit `ε`, and `α : F ≅ F`, then `F ⊣ G` with unit `(Gα⁻¹) ∘ η` and counit `ε ∘ (αG)`.
+In Mathlib's diagrammatic notation the unit is `η ≫ whiskerRight α.inv G` and the counit is
+`whiskerLeft G α.hom ≫ ε`. -/
+@[simps]
+def twistLeft (adj : F ⊣ G) (α : F ≅ F) : F ⊣ G where
+  unit := adj.unit ≫ whiskerRight α.inv G
+  counit := whiskerLeft G α.hom ≫ adj.counit
+  left_triangle_components X := by
+    have h := α.hom.naturality (adj.unit.app X)
+    have h' := adj.counit.naturality (α.inv.app X)
+    simp only [Functor.comp_obj, Functor.id_obj, Functor.id_map, Functor.comp_map] at h h'
+    simp only [Functor.comp_obj, Functor.id_obj, NatTrans.comp_app, whiskerLeft_app,
+      whiskerRight_app, Functor.map_comp, Category.assoc]
+    rw [reassoc_of% (α.hom.naturality (G.map (α.inv.app X))), reassoc_of% h, h',
+      adj.left_triangle_components_assoc, Iso.hom_inv_id_app]
+  right_triangle_components Y := by
+    simp only [Functor.comp_obj, Functor.id_obj, NatTrans.comp_app, whiskerLeft_app,
+      whiskerRight_app, Functor.map_comp, Category.assoc]
+    rw [← G.map_comp_assoc (α.inv.app _), Iso.inv_hom_id_app, G.map_id, Category.id_comp,
+      adj.right_triangle_components]
+
+/-- Twisting on the left is an action of `Aut(F)`: twisting by `α` and then by `α'` is twisting
+by the composite `α' ≪≫ α` (the paper's `α ∘ α'`). -/
+theorem twistLeft_trans (adj : F ⊣ G) (α α' : F ≅ F) :
+    twistLeft (twistLeft adj α) α' = twistLeft adj (α' ≪≫ α) := by
+  apply Adjunction.ext
+  ext X; simp
+
+/-- **Remark after Lemma C.1** (`cmp:lem:units`), `Aut(F)` half: the adjunction structures on
+`F ⊣ G` form a torsor under `Aut(F)`; given `adj` and `adj'`, exactly one `α : F ≅ F` twists
+`adj` into `adj'` (Mathlib's `Adjunction.leftAdjointUniq`). -/
+@[paper GL26 "cmp:lem:units" "remark after it, for functors: torsor under Aut(F)"]
+theorem existsUnique_twistLeft_eq (adj adj' : F ⊣ G) :
+    ∃! α : F ≅ F, twistLeft adj α = adj' := by
+  have h₀ : twistLeft adj (adj.leftAdjointUniq adj').symm = adj' := by
+    apply Adjunction.ext
+    ext X
+    simp
+  refine ⟨(adj.leftAdjointUniq adj').symm, h₀, fun α hα => ?_⟩
+  ext1
+  rw [← Iso.inv_eq_inv]
+  ext X
+  apply (adj.homEquiv _ _).injective
+  have := congrArg (fun a : F ⊣ G => a.unit.app X) (hα.trans h₀.symm)
+  simpa [Adjunction.homEquiv_unit] using this
+
+/-- **Remark after Lemma C.1** (`cmp:lem:units`): the actions of `Aut(G)` and of `Aut(F)` on the
+adjunction structures on `F ⊣ G` commute, by the naturality of `β` (the interchange law).  See
+`Bicategorical.twist_twistLeft` for the statement in a 2-category and the deviation. -/
+theorem twist_twistLeft (adj : F ⊣ G) (β : G ≅ G) (α : F ≅ F) :
+    twist (twistLeft adj α) β = twistLeft (twist adj β) α := by
+  apply Adjunction.ext
+  ext X
+  simp
 
 end Adjunction
 
@@ -244,7 +305,7 @@ namespace Bicategorical
 
 open CategoryTheory.Bicategory
 
-variable {B : Type*} [CategoryTheory.Bicategory B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+variable {B : Type u₁} [CategoryTheory.Bicategory.{w, v₁} B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
 
 /-- **Lemma C.1 (1)** (`cmp:lem:units`), in an arbitrary bicategory `B` (in particular in a
 strict 2-category).  If `f ⊣ g` with unit `η : 𝟙 a ⟶ f ≫ g` and counit `ε : g ≫ f ⟶ 𝟙 b`
@@ -252,7 +313,7 @@ strict 2-category).  If `f ⊣ g` with unit `η : 𝟙 a ⟶ f ≫ g` and counit
 `η ≫ f ◁ β.hom` (the paper's `(βF) ∘ η`) and counit `β.inv ▷ f ≫ ε` (the paper's
 `ε ∘ (Fβ⁻¹)`).  The proof is the paper's whiskering computation, with the interchange law
 `whisker_exchange` and the coherence tactic `bicategory`. -/
-@[simps]
+@[simps, paper GL26 "cmp:lem:units" "(1)"]
 def twist (adj : CategoryTheory.Bicategory.Adjunction f g) (β : g ≅ g) :
     CategoryTheory.Bicategory.Adjunction f g where
   unit := adj.unit ≫ f ◁ β.hom
@@ -280,6 +341,52 @@ def twist (adj : CategoryTheory.Bicategory.Adjunction f g) (β : g ≅ g) :
           rw [adj.right_triangle]; bicategory
       _ = (ρ_ g).hom ≫ (λ_ g).inv := by simp
 
+/-- **Remark after Lemma C.1** (`cmp:lem:units`), the action of `Aut(F)`, in an arbitrary
+bicategory: if `f ⊣ g` with unit `η` and counit `ε`, and `α : f ≅ f`, then `f ⊣ g` with unit
+`η ≫ α.inv ▷ g` (the paper's `(Gα⁻¹) ∘ η`) and counit `g ◁ α.hom ≫ ε` (the paper's
+`ε ∘ (αG)`). -/
+@[simps]
+def twistLeft (adj : CategoryTheory.Bicategory.Adjunction f g) (α : f ≅ f) :
+    CategoryTheory.Bicategory.Adjunction f g where
+  unit := adj.unit ≫ α.inv ▷ g
+  counit := g ◁ α.hom ≫ adj.counit
+  left_triangle := by
+    calc leftZigzag (adj.unit ≫ α.inv ▷ g) (g ◁ α.hom ≫ adj.counit)
+        = adj.unit ▷ f ⊗≫ (α.inv ▷ (g ≫ f) ≫ f ◁ (g ◁ α.hom)) ⊗≫ f ◁ adj.counit := by
+          bicategory
+      _ = adj.unit ▷ f ⊗≫ (f ◁ (g ◁ α.hom) ≫ α.inv ▷ (g ≫ f)) ⊗≫ f ◁ adj.counit := by
+          rw [← whisker_exchange]
+      _ = (adj.unit ▷ f ≫ (f ≫ g) ◁ α.hom) ⊗≫ (α.inv ▷ (g ≫ f) ≫ f ◁ adj.counit) := by
+          bicategory
+      _ = (𝟙 a ◁ α.hom ≫ adj.unit ▷ f) ⊗≫ (f ◁ adj.counit ≫ α.inv ▷ 𝟙 b) := by
+          rw [← whisker_exchange, ← whisker_exchange]
+      _ = 𝟙 a ◁ α.hom ⊗≫ leftZigzag adj.unit adj.counit ⊗≫ α.inv ▷ 𝟙 b := by
+          bicategory
+      _ = (λ_ f).hom ≫ (α.hom ≫ α.inv) ≫ (ρ_ f).inv := by
+          rw [adj.left_triangle]; bicategory
+      _ = (λ_ f).hom ≫ (ρ_ f).inv := by simp
+  right_triangle := by
+    calc rightZigzag (adj.unit ≫ α.inv ▷ g) (g ◁ α.hom ≫ adj.counit)
+        = g ◁ adj.unit ⊗≫ g ◁ ((α.inv ≫ α.hom) ▷ g) ⊗≫ adj.counit ▷ g := by
+          simp only [Bicategory.comp_whiskerRight, Bicategory.whiskerLeft_comp]; bicategory
+      _ = rightZigzag adj.unit adj.counit := by
+          rw [Iso.inv_hom_id, Bicategory.id_whiskerRight, Bicategory.whiskerLeft_id]; bicategory
+      _ = _ := adj.right_triangle
+
+/-- **Remark after Lemma C.1** (`cmp:lem:units`), in an arbitrary bicategory: the actions of
+`Aut(G)` (`twist`) and of `Aut(F)` (`twistLeft`) on the pairs (unit, counit) of adjunction
+structures on `f ⊣ g` commute.  Both sides have unit `(βF) ∘ (Gα⁻¹) ∘ η = (Gα⁻¹) ∘ (βF) ∘ η` and
+counit `ε ∘ (αG) ∘ (Fβ⁻¹) = ε ∘ (Fβ⁻¹) ∘ (αG)`, by the interchange law (`whisker_exchange`).
+
+Deviation (statement): GL26 ends the remark after Lemma C.1 with "These two actions do not
+commute."  They commute in every 2-category, by the interchange law; this is what is proved. -/
+@[paper GL26 "cmp:lem:units" "remark after it: the two actions commute"]
+theorem twist_twistLeft (adj : CategoryTheory.Bicategory.Adjunction f g) (β : g ≅ g)
+    (α : f ≅ f) : twist (twistLeft adj α) β = twistLeft (twist adj β) α :=
+  CategoryTheory.Bicategory.Adjunction.ext
+    (by simp only [twist_unit, twistLeft_unit, Category.assoc, whisker_exchange])
+    (by simp only [twist_counit, twistLeft_counit, ← Category.assoc, whisker_exchange])
+
 end Bicategorical
 
 open Adjunction in
@@ -288,7 +395,8 @@ adjunction structures on `F ⊣ G`, and `β = (Gε) ∘ (η'G)` (`unitsCompariso
 Then `β` is invertible, and an automorphism `γ` of `G` satisfies `η' = (γF) ∘ η` iff it
 satisfies `ε' = ε ∘ (Fγ⁻¹)` iff `γ = β`; `β` satisfies both.  Part (1) of the lemma is
 `RelativeFM.Adjunction.twist`. -/
-theorem lemma_C_1 {F : C ⥤ C'} {G : C' ⥤ C} (adj adj' : F ⊣ G) :
+@[paper GL26 "cmp:lem:units" "for functors"]
+theorem unitsComparisonIso_spec {F : C ⥤ C'} {G : C' ⥤ C} (adj adj' : F ⊣ G) :
     IsIso (unitsComparison adj adj') ∧
     adj'.unit = adj.unit ≫ whiskerLeft F (unitsComparisonIso adj adj').hom ∧
     adj'.counit = whiskerRight (unitsComparisonIso adj adj').inv F ≫ adj.counit ∧
@@ -322,7 +430,7 @@ instance PointCat.category : Category.{w'} PointCat.{w} where
 
 /-- If postcomposition with `F` is full and faithful on functors out of a category `D` with an
 object, then `F` is full and faithful (evaluate at constant functors). -/
-theorem full_faithful_of_whiskeringRight (F : C ⥤ C') {D : Type*} [Category* D] (d : D)
+theorem full_faithful_of_whiskeringRight (F : C ⥤ C') {D : Type u₃} [Category.{v₃} D] (d : D)
     [((whiskeringRight D C C').obj F).Full] [((whiskeringRight D C C').obj F).Faithful] :
     F.Full ∧ F.Faithful := by
   refine ⟨⟨fun {X Y} f => ?_⟩, ⟨fun {X Y} f g hfg => ?_⟩⟩
@@ -374,7 +482,8 @@ theorem representablyFullyFaithful_right_iff_isIso_counit (adj : F ⊣ G) :
 `η` and counit `ε`, the following are equivalent:
 (1) `F` is an equivalence; (2) `G` is an equivalence; (3) `F` and `G` are representably
 fully faithful; (4) `η` and `ε` are isomorphisms. -/
-theorem lemmaDef_7_10 (adj : F ⊣ G) :
+@[paper GL26 "def:adj_equiv" "for functors"]
+theorem adjunction_isEquivalence_tfae (adj : F ⊣ G) :
     List.TFAE [F.IsEquivalence, G.IsEquivalence,
       RepresentablyFullyFaithful.{w, w'} F ∧ RepresentablyFullyFaithful.{w, w'} G,
       IsIso adj.unit ∧ IsIso adj.counit] := by

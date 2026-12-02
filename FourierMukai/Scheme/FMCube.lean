@@ -51,7 +51,7 @@ Lemma 6.11 uses only `FlatBaseChangeRight`; Lemma 10.1 uses `FlatBaseChangeLeft`
 transformations, before invertibility is known.  No coherence between flat base change and the
 projection formula is needed: because the base change maps and the projection map are *defined*
 as mates (Lemma-Definition 7.13), the mate of the pasting `α^K` is the pasting of the mates
-(Mathlib `mateEquiv_vcomp`), which is `β^K` by Lemma 7.13 (`PullPushData.lemma_7_13`).
+(Mathlib `mateEquiv_vcomp`), which is `β^K` by Lemma 7.13 (`PullPushData.thetaLeftMate_eq_theta`).
 
 ## Rendering
 
@@ -272,7 +272,7 @@ theorem lemma_10_1 (h : C.FlatBaseChangeLeft P) (hp : C.ProjectionFormula P)
 /-- The mate of `θ₂` is the pseudofunctoriality isomorphism `ρ_{sq₂}` (Lemma 7.13). -/
 lemma mateEquiv_theta_sq₂ :
     mateEquiv (P.adj C.t') (P.adj C.t₂) (P.theta C.sq₂) = (P.rho C.sq₂).hom := by
-  rw [← P.lemma_7_13 C.sq₂]
+  rw [← P.thetaLeftMate_eq_theta C.sq₂]
   exact Equiv.apply_symm_apply _ _
 
 /-- **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`): `β^K` is the right mate of
@@ -283,7 +283,7 @@ Holds for the natural transformations, without any input.  Proof: mates of horiz
 are vertical pastings of mates (Mathlib `mateEquiv_vcomp`, the part of GL26 Lemma 7.8 used);
 the mate of `λ_{sq₁}` is `θ₁` by Lemma-Definition 7.13(2) (definition of `theta`), the mate of
 monoidality is the projection map (definition of `projMap`), and the mate of `θ₂` is `ρ_{sq₂}`
-by Lemma 7.13 (`lemma_7_13`). -/
+by Lemma 7.13 (`PullPushData.thetaLeftMate_eq_theta`). -/
 theorem lemma_10_2 (K : P.obj C.Y₁₂) :
     mateEquiv (P.adj C.t₁) (P.adj C.t₂) (C.alpha P K) = C.beta P K := by
   have h₁ := mateEquiv_vcomp (P.adj C.t₁) (P.adj C.t') (P.adj C.t₂) (P.lam C.sq₁).hom

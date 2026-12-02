@@ -43,7 +43,8 @@ For a commutative square `sq : CommSq p' q' q p` in `S` (`p' ≫ q = q' ≫ p`, 
   `Duality.lean` are, definitionally, `θ_□`, `ξ_□`, `β_□` of `BaseChangeMates`.
 * **Lemma 7.12** `lemma_7_12`: `λ_□` and `ρ_□` are conjugate.
 * **Lemma-Definition 7.13** `coherence sq : BaseChangeCoherenceData (square sq)`: the field
-  `pushConjugate` of `Duality.lean` is proved (from `BaseChangeMates.PullPushData.lemma_7_13`),
+  `pushConjugate` of `Duality.lean` is proved (from
+  `BaseChangeMates.PullPushData.thetaLeftMate_eq_theta`),
   with `pushComp := ρ_□`.  Moreover, for an *arbitrary* square, `BaseChangeCoherenceData` has at
   most one element (`BaseChangeCoherenceData.pushComp_hom_eq`, `subsingleton`): `pushConjugate`
   forces `pushComp.hom` to be the right mate of `theta`.  So the field is not a free choice of an
@@ -246,14 +247,14 @@ theorem lemma_7_12 (sq : CommSq p' q' q p) :
     conjugateEquiv ((I.mor p).pullPushAdj.comp (I.mor q').pullPushAdj)
         ((I.mor q).pullPushAdj.comp (I.mor p').pullPushAdj) (I.square sq).pullComp.hom =
       (I.toPullPushData.rho sq).hom :=
-  I.toPullPushData.lemma_7_12 sq
+  I.toPullPushData.conjugateEquiv_lam sq
 
 /-- **Lemma-Definition 7.13** (`def:upper_star_lower_star_bc`) as the coherence data of
 `Duality.lean`: `pushComp := ρ_□`, and the field `pushConjugate` (the two descriptions of `θ_□`
-agree) is `BaseChangeMates.PullPushData.lemma_7_13`. -/
+agree) is `BaseChangeMates.PullPushData.thetaLeftMate_eq_theta`. -/
 def coherence (sq : CommSq p' q' q p) : BaseChangeCoherenceData (I.square sq) where
   pushComp := I.toPullPushData.rho sq
-  pushConjugate := I.toPullPushData.lemma_7_13 sq
+  pushConjugate := I.toPullPushData.thetaLeftMate_eq_theta sq
 
 /-- Any coherence data on `square sq` is `coherence sq`. -/
 theorem coherence_eq (sq : CommSq p' q' q p) (C : BaseChangeCoherenceData (I.square sq)) :
@@ -268,7 +269,8 @@ theorem lemma_7_15 (sq : CommSq p' q' q p) [IsIso (I.square sq).theta] :
       (mateEquiv (I.mor q).pullPushAdj (I.mor q').pullPushAdj).symm
         (inv (I.square sq).lowerStarUpperCross) := by
   have : IsIso (I.toPullPushData.theta sq) := ‹IsIso (I.square sq).theta›
-  exact (I.toPullPushData.lemma_7_15 sq (I.mor p).pushCrossAdj (I.mor p').pushCrossAdj).symm
+  exact (I.toPullPushData.betaLeftMate_eq_beta sq (I.mor p).pushCrossAdj (I.mor
+  p').pushCrossAdj).symm
 
 variable {X'' X' X Y'' Y' Y : S} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'} {h : Y' ⟶ Y}
   {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y}
@@ -283,7 +285,7 @@ theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
         whiskerRight (I.square sr).theta (I.mor h').pull ≫ (Functor.associator _ _ _).hom ≫
           whiskerLeft (I.mor g).pull (I.square sl).theta ≫ (Functor.associator _ _ _).inv ≫
             whiskerRight (I.pullComp g' g).inv (I.mor f'').push :=
-  I.toPullPushData.lemma_7_17_theta sl sr
+  I.toPullPushData.theta_vert_comp sl sr
 
 /-- **Lemma 7.17(2)** (`lem:base_change_mates_pasting`) for
 `BaseChangeSquare.lowerStarUpperCross`: the `_*`-`^×` base-change map of the outer rectangle is,
@@ -297,7 +299,7 @@ theorem lemma_7_17_lowerStarUpperCross (sl : CommSq f'' g' h' f') (sr : CommSq f
             whiskerLeft (I.mor h').push (I.square sr).lowerStarUpperCross ≫
               (Functor.associator _ _ _).inv ≫
                 whiskerRight (I.pushComp h' h).inv (I.mor f).upperCross :=
-  I.toPullPushData.lemma_7_17_xi sl sr (I.mor f).pushCrossAdj (I.mor f').pushCrossAdj
+  I.toPullPushData.xi_vert_comp sl sr (I.mor f).pushCrossAdj (I.mor f').pushCrossAdj
     (I.mor f'').pushCrossAdj
 
 end DerivedPseudofunctorInput

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourierMukai.Prelim.Generation
@@ -32,7 +32,8 @@ category with a zero object satisfies, so the lemma was vacuous; see
 small coproducts (`ObjectProperty.IsLocalizingGenerator`).  The paper's definition ("`G`
 compact and detects zero through its shifts") is equivalent to it under Stacks 09SN
 (`RelativeFM.singlyCompactlyGenerated_iff`, `Prelim/Lemma24.lean`), and
-`RelativeFM.lemma_2_5_of_tag09SN` states the lemma with the paper's definition; every
+`RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN` states the lemma with
+the paper's definition; every
 other hypothesis is the paper's.
 
 **Proof** (the paper's): `F` preserves compacts by Neeman 1996 Thm 5.1
@@ -44,8 +45,6 @@ equivalence restricts to compacts; conversely the unit and counit are trinatural
 Besides the main theorem the file provides, and these are used elsewhere in the
 development: `Trinatural.ofNatTrans`, `NatTrans.isIso_app_of_isColimit`, and the criterion
 `ObjectProperty.isIso_of_localizingGenerator_postcomp_bijective`.
-
-Found by a member of the Ultramath run `smwufdjq4` (direction D8).
 -/
 
 @[expose] public section
@@ -122,7 +121,7 @@ lemma isIso_app_of_isColimit {J : Type w} [Category.{w} J] {K : J ⥤ C}
       inv (η.app (K.obj j)) ≫ F.map (c.ι.app j) := hcG.fac t j
   have hn (j : J) : F.map (c.ι.app j) ≫ η.app c.pt =
       η.app (K.obj j) ≫ G.map (c.ι.app j) := by
-    simpa using η.naturality (c.ι.app j)
+    simp
   have h₁ : u ≫ η.app c.pt = 𝟙 _ := by
     apply hcG.hom_ext
     intro j
@@ -159,6 +158,8 @@ lemma IsLocalizingGenerator.mono {P Q : ObjectProperty C}
   intro R hR hRiso hRcolim hQR X
   exact hP R hR hRiso hRcolim (hPQ.trans hQR) X
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [HasShift C ℤ] in
 lemma leftOrthogonal_isClosedUnderColimitsOfShape (R : ObjectProperty C)
     (J : Type w) [Category.{w} J] :
     R.leftOrthogonal.IsClosedUnderColimitsOfShape J := by
@@ -191,6 +192,8 @@ lemma IsLocalizingGenerator.isZero_of_rightOrthogonal
   change ∃ (Z : C) (n : ℤ) (_ : Y ≅ Z⟦n⟧), ObjectProperty.singleton Y Z
   exact ⟨Y, 0, (shiftFunctorZero C ℤ).symm.app Y, by simp⟩
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [Preadditive C] in
 lemma bijective_postcomp_shift {P : ObjectProperty C} [P.IsStableUnderShift ℤ]
     {X Y : C} (f : X ⟶ Y)
     (hf : ∀ (A : C), P A → Function.Bijective (fun (a : A ⟶ X) => a ≫ f))
@@ -248,6 +251,8 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
   [F.IsTriangulated] [G.IsTriangulated]
 
+omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
+  [F.IsTriangulated] [G.IsTriangulated] [Preadditive D] in
 /-- The iso-locus is closed under every colimit shape preserved by both
 functors.  In particular, it is localizing when both functors preserve small
 coproducts. -/
@@ -287,11 +292,11 @@ theorem isEquivalence_of_unit_counit_on_localizingGenerators
     [∀ (J : Type w), PreservesColimitsOfShape (Discrete J) G]
     (hunit : ∀ X, P X → IsIso (adj.unit.app X))
     (hcounit : ∀ Y, Q Y → IsIso (adj.counit.app Y)) : F.IsEquivalence := by
-  letI := adj.rightAdjointCommShift ℤ
-  letI := adj.commShift_of_leftAdjoint ℤ
-  letI : G.IsTriangulated := adj.isTriangulated_rightAdjoint
-  letI : adj.IsTriangulated := Adjunction.IsTriangulated.mk' adj
-  letI := adj.isLeftAdjoint
+  let := adj.rightAdjointCommShift ℤ
+  let := adj.commShift_of_leftAdjoint ℤ
+  let : G.IsTriangulated := adj.isTriangulated_rightAdjoint
+  let : adj.IsTriangulated := Adjunction.IsTriangulated.mk' adj
+  let := adj.isLeftAdjoint
   let η := Trinatural.ofNatTrans adj.unit
   let ε := Trinatural.ofNatTrans adj.counit
   have hη : ∀ X, IsIso (adj.unit.app X) := by
@@ -304,8 +309,8 @@ theorem isEquivalence_of_unit_counit_on_localizingGenerators
     exact hQ ε.isoLocus inferInstance inferInstance
       (fun J => Trinatural.isoLocus_isClosedUnderColimitsOfShape ε (Discrete J))
       hcounit Y
-  letI : ∀ X, IsIso (adj.unit.app X) := hη
-  letI : ∀ Y, IsIso (adj.counit.app Y) := hε
+  let : ∀ X, IsIso (adj.unit.app X) := hη
+  let : ∀ Y, IsIso (adj.counit.app Y) := hε
   exact adj.toEquivalence.isEquivalence_functor
 
 end Adjunction
@@ -414,7 +419,8 @@ coproducts and containing `G` holds everywhere.
 The paper's definition is "`G` is compact and `Hom(G⟦n⟧, E) = 0` for all `n` implies
 `E ≅ 0`".  Under Stacks 09SN the two agree:
 `RelativeFM.singlyCompactlyGenerated_iff` (`Prelim/Lemma24.lean`), and
-`RelativeFM.lemma_2_5_of_tag09SN` states Lemma 2.5 with the paper's definition. -/
+`RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN` states Lemma 2.5 with
+the paper's definition. -/
 def SinglyCompactlyGenerated (C : Type u₁) [Category.{v₁} C]
     [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
     [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] (G : C) : Prop :=
@@ -444,6 +450,9 @@ variable [F.Additive] [∀ (J : Type v₁), PreservesColimitsOfShape (Discrete J
 
 include adj
 
+omit [HasZeroObject C] [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated C] [Pretriangulated D]
+  [HasShift C ℤ] [HasShift D ℤ] in
 /-- Full faithfulness on compact Hom-sets follows from equivalence of the
 compact restriction. -/
 lemma compact_map_bijective {X Y : C} (hX : IsCompactAb X) (hY : IsCompactAb Y) :
@@ -467,6 +476,9 @@ lemma compact_map_bijective {X Y : C} (hX : IsCompactAb X) (hY : IsCompactAb Y) 
     have hf'' := congrArg (fun k : K.obj A ⟶ K.obj B => k.hom) hf'
     simpa [K, compactRestriction, A, B, ObjectProperty.lift, ObjectProperty.ι] using hf''
 
+omit [HasZeroObject C] [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated C] [Pretriangulated D]
+  [HasShift C ℤ] [HasShift D ℤ] in
 /-- Essential surjectivity of the compact restriction, stated with ambient
 objects and ambient isomorphisms. -/
 lemma exists_compact_iso (Y : D) (hY : IsCompactAb Y) :
@@ -476,6 +488,8 @@ lemma exists_compact_iso (Y : D) (hY : IsCompactAb Y) :
     (⟨Y, hY⟩ : (compactObjects (C := D)).FullSubcategory)
   exact ⟨X.obj, X.property, ⟨(compactObjects (C := D)).ι.mapIso e⟩⟩
 
+omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
+  [HasShift D ℤ] in
 /-- The unit is an isomorphism at each compact object when the adjunction's
 left adjoint is an equivalence on compact objects and the compact objects
 localizing generate. -/
@@ -501,20 +515,20 @@ theorem isEquivalence_of_compactRestriction
   have hunitCompact : ∀ X, IsCompactAb X → IsIso (adj.unit.app X) :=
     fun X hX => isIso_unit_app_of_compactRestriction adj hP hX
   have hunit : ∀ X, IsIso (adj.unit.app X) := by
-    letI := adj.rightAdjointCommShift ℤ
-    letI := adj.commShift_of_leftAdjoint ℤ
-    letI : G.IsTriangulated := adj.isTriangulated_rightAdjoint
-    letI : adj.IsTriangulated := Adjunction.IsTriangulated.mk' adj
-    letI := adj.isLeftAdjoint
+    let := adj.rightAdjointCommShift ℤ
+    let := adj.commShift_of_leftAdjoint ℤ
+    let : G.IsTriangulated := adj.isTriangulated_rightAdjoint
+    let : adj.IsTriangulated := Adjunction.IsTriangulated.mk' adj
+    let := adj.isLeftAdjoint
     let η := Trinatural.ofNatTrans adj.unit
     intro X
     exact hP η.isoLocus inferInstance inferInstance
       (fun J => Trinatural.isoLocus_isClosedUnderColimitsOfShape η (Discrete J))
       hunitCompact X
-  letI : ∀ X, IsIso (adj.unit.app X) := hunit
-  letI : IsIso adj.unit := NatIso.isIso_of_isIso_app _
-  letI : F.Faithful := adj.fullyFaithfulLOfIsIsoUnit.faithful
-  letI : F.Full := adj.fullyFaithfulLOfIsIsoUnit.full
+  let : ∀ X, IsIso (adj.unit.app X) := hunit
+  let : IsIso adj.unit := NatIso.isIso_of_isIso_app _
+  let : F.Faithful := adj.fullyFaithfulLOfIsIsoUnit.faithful
+  let : F.Full := adj.fullyFaithfulLOfIsIsoUnit.full
   have hcounitCompact : ∀ Y, IsCompactAb Y → IsIso (adj.counit.app Y) := by
     intro Y hY
     obtain ⟨X, hX, ⟨e⟩⟩ := exists_compact_iso (adj := adj) Y hY
@@ -534,10 +548,12 @@ Compactness is the paper's additive one (`RelativeWeakApprox.IsCompactAb`), with
 `Type v₁`-small coproducts.  "Compactly generated by `G`" is rendered as `G` compact and
 `⟨G⟩‾ = C` (`SinglyCompactlyGenerated`); the paper's zero-detection form is equivalent to
 it under Stacks 09SN (`RelativeFM.singlyCompactlyGenerated_iff`), and
-`RelativeFM.lemma_2_5_of_tag09SN` (`Prelim/Lemma24.lean`) states the lemma in that form.
+`RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN` (`Prelim/Lemma24.lean`)
+states the lemma in that form.
 The paper's restriction to compacts lands in `D^c` by Neeman's Theorem 5.1
 (`Adjunction.isCompactAb_leftAdjoint_obj`), which is how `compactRestriction` is built. -/
-theorem lemma_2_5 {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
+@[paper GL26 "lem:equivalence_or_fully_faithful_via_compacts"]
+theorem isEquivalence_iff_compactRestriction_isEquivalence {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
     (GT : C) (hT : SinglyCompactlyGenerated C GT)
     (GS : D) (hS : SinglyCompactlyGenerated D GS)
     [∀ (J : Type v₁), PreservesColimitsOfShape (Discrete J) G]
@@ -547,10 +563,10 @@ theorem lemma_2_5 {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
   let hQ := compactObjects_isLocalizingGenerator hS
   constructor
   · intro hF
-    letI : F.IsEquivalence := hF
+    let : F.IsEquivalence := hF
     exact (compactRestrictionEquivalence F).isEquivalence_functor
   · intro h
-    letI : (Adjunction.compactRestriction adj).IsEquivalence := h
+    let : (Adjunction.compactRestriction adj).IsEquivalence := h
     exact Adjunction.isEquivalence_of_compactRestriction (adj := adj) hP hQ
 
 end Lemma25

@@ -111,6 +111,13 @@ jobs:
       - name: Check statements against the baseline
         run: ./scripts/check_statements.sh
 
+      # The self-tests of the scripts that guard renames (pins modulo a rename table) and
+      # tags (the numbers and labels of the manuscripts).
+      - name: Self-tests of the rename and tag scripts
+        run: |
+          python3 scripts/check_renames.py --self-test
+          python3 scripts/tags.py --self-test
+
       # Advisory while the tree is brought up to Mathlib's linter standard; the
       # statement check above is the blocking quality gate.
       - name: Declaration and style linters (advisory)

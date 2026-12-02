@@ -1,40 +1,46 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import FourierMukai.Tags.Attribute
 import Mathlib.CategoryTheory.Adjunction.Mates
 
 /-!
-# The mate bijection
+# The right mate of a natural transformation
 
-This file formalizes the mate bijection used in Section 7 of
-E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for
-algebraic spaces*.
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §7.1
+(`sec:mates`), for functors between categories: the right mate of **Lemma 7.2(2)**
+(`lem:mates_bijection`, Definition 7.3) as a function, and **Lemma 7.11(2)**
+(`lem:when_mate_correspondence_preserves_isos`).  The statements of §7.1 in an arbitrary
+2-category are in `FourierMukai/Prelim/MatesBicategory.lean`.
 
 For adjunctions `adj : F ⊣ G` and `adj' : F' ⊣ G'`, a natural transformation
-`α : H ⋙ F' ⟶ F ⋙ K` has right mate `mate adj adj' α : G ⋙ H ⟶ K ⋙ G'`.
-This is the paper's `α : F' H ⟶ K F` and `β : H G ⟶ G' K`, translated into
-Mathlib's diagrammatic composition notation.  In particular, this spelling is
-the well-typed version of the formulas in the task (which reverses the order
-of the functor composites).
+`α : H ⋙ F' ⟶ F ⋙ K` (the paper's `α : F'H ⟶ KF`) has the right mate
+`mate adj adj' α : G ⋙ H ⟶ K ⋙ G'` (the paper's `β : HG ⟶ G'K`).
 
-The definitions below use precisely the unit/counit whiskering formula from
-the paper.  The inverse identities are obtained from Mathlib's general
-`CategoryTheory.mateEquiv`; thus no special assumptions on the four
-categories or functors are needed.
+## Main definitions
 
-Mathlib already contains the mate bijection for 2-cells of the shape of a square
-(`CategoryTheory.mateEquiv` in `Mathlib.CategoryTheory.Adjunction.Mates`).  What
-this file adds is the paper's formula spelled out as a natural transformation
-between `NatTrans` types, the proof that it is *definitionally* Mathlib's
-`mateEquiv` (so the paper's formula and Mathlib's agree), the componentwise
-formulas `mate_app` and `mateInv_app`, and the packaged bijection `matesEquiv`.
+* `RelativeFM.mate`: the right mate, by the unit-counit formula of Lemma 7.2(2).
 
-The commutativity of the Hom-set square (paper Lemma 7.2(1)) is proved in
-`Prelim/MatesCalculus.lean` (`mates_hom_square`).  Result numbers here follow the
-current GL26 manuscript; earlier versions of this file used 7.1 for 7.2 and 7.8 for 7.11.
+## Main results
 
-The file was produced by a member of the Ultramath run `smwufdjq4` (direction D1).
+* `RelativeFM.mate_eq_mateEquiv`: `mate adj adj' α` is Mathlib's `mateEquiv adj adj' α`.
+* `RelativeFM.mate_app`: its components, `η' ≫ G'(α) ≫ G'K(ε)`.
+* `RelativeFM.isIso_mate`, `RelativeFM.isIso_of_isIso_mate`, `RelativeFM.isIso_mate_iff`:
+  Lemma 7.11(2) for functors: the mate of an isomorphism is an isomorphism when the unit of
+  `adj'` and the counit of `adj` are, and conversely when the unit of `adj` and the counit of
+  `adj'` are.
+
+## Implementation notes
+
+The bijection of Lemma 7.2(2) is Mathlib's `CategoryTheory.mateEquiv adj adj'`, and the left
+mate is its inverse `(mateEquiv adj adj').symm`.  `mate` is the function underlying it, kept as a
+definition because the base change maps of §7.2 (`BaseChangeMates.PullPushData.theta`, …) and
+their uses for algebraic spaces are written with it.
+
+## Tags
+
+mate, adjunction, base change
 -/
 
 @[expose] public section
@@ -50,14 +56,11 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {B : Type u₄}
   {F : C ⥤ D} {G : D ⥤ C} {F' : E ⥤ B} {G' : B ⥤ E}
   {H : C ⥤ E} {K : D ⥤ B}
 
-/-- The **right mate** of `α` with respect to `adj : F ⊣ G` and
-`adj' : F' ⊣ G'` (paper Lemma 7.2; the bijection requested in the task).
-
-Explicitly, after inserting the identity and associativity isomorphisms, it is
-`(G ⋙ H) ◁ adj'.unit`, followed by `G ◁ (α ▷ G')`, followed by
-`adj.counit ▷ (K ⋙ G')`.  At components this is the familiar formula
-`η' ≫ G'.map α ≫ G'.map (K.map ε)`; see `mate_app`.
--/
+/-- The **right mate** of `α : H ⋙ F' ⟶ F ⋙ K` with respect to `adj : F ⊣ G` and
+`adj' : F' ⊣ G'` (GL26 **Lemma 7.2(2)**, `lem:mates_bijection`; Definition 7.3):
+`(G ⋙ H) ◁ adj'.unit`, then `G ◁ (α ▷ G')`, then `adj.counit ▷ (K ⋙ G')`, with the associators and
+unitors inserted.  It is the function underlying Mathlib's `mateEquiv` (`mate_eq_mateEquiv`). -/
+@[paper GL26 "lem:mates_bijection2" "for functors, the right mate"]
 def mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) :
     G ⋙ H ⟶ K ⋙ G' :=
   (rightUnitor _).inv ≫
@@ -68,37 +71,12 @@ def mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) :
   whiskerRight adj.counit (K ⋙ G') ≫
   (leftUnitor _).hom
 
-/-- The **left mate**, given by the dual unit/counit formula.  It is the
-inverse of `mate` by `mateInv_mate` and `mate_mateInv`.
--/
-def mateInv (adj : F ⊣ G) (adj' : F' ⊣ G') (β : G ⋙ H ⟶ K ⋙ G') :
-    H ⋙ F' ⟶ F ⋙ K :=
-  (leftUnitor _).inv ≫
-  whiskerRight adj.unit (H ⋙ F') ≫
-  (associator _ _ _).inv ≫ whiskerRight (associator _ _ _).hom _ ≫
-  whiskerRight (whiskerLeft F β) F' ≫
-  whiskerRight (associator _ _ _).inv _ ≫ (associator _ _ _).hom ≫
-  whiskerLeft (F ⋙ K) adj'.counit ≫
-  (rightUnitor _).hom
+/-- `mate` is the function underlying Mathlib's mate bijection `mateEquiv`. -/
+theorem mate_eq_mateEquiv (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) :
+    mate adj adj' α = mateEquiv adj adj' α := rfl
 
-/-- `mate` is the natural-transformation form of Mathlib's two-square mate
-correspondence.  This is definitional: the preceding formula is exactly the
-unit/counit formula used there.
--/
-theorem mate_eq_categoryTheory_mateEquiv (adj : F ⊣ G) (adj' : F' ⊣ G')
-    (α : H ⋙ F' ⟶ F ⋙ K) :
-    mate adj adj' α = CategoryTheory.mateEquiv adj adj' α := rfl
-
-/-- The inverse formula agrees with the inverse of Mathlib's mate
-correspondence, again by definition.
--/
-theorem mateInv_eq_categoryTheory_mateEquiv_symm (adj : F ⊣ G) (adj' : F' ⊣ G')
-    (β : G ⋙ H ⟶ K ⋙ G') :
-    mateInv adj adj' β = (CategoryTheory.mateEquiv adj adj').symm β := rfl
-
-/-- Componentwise formula for the right mate: precompose with the unit of
-`adj'`, apply `G'` to `α`, and then to the counit of `adj` under `K`.
--/
+/-- The components of the right mate: the unit of `adj'`, then `G'` of `α`, then `G' K` of the
+counit of `adj`. -/
 @[simp]
 theorem mate_app (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) (d : D) :
     (mate adj adj' α).app d =
@@ -106,80 +84,29 @@ theorem mate_app (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) 
         G'.map (α.app (G.obj d)) ≫ G'.map (K.map (adj.counit.app d)) := by
   simp [mate]
 
-/-- Componentwise formula for the inverse, or left-mate, construction. -/
-@[simp]
-theorem mateInv_app (adj : F ⊣ G) (adj' : F' ⊣ G') (β : G ⋙ H ⟶ K ⋙ G') (c : C) :
-    (mateInv adj adj' β).app c =
-      F'.map (H.map (adj.unit.app c)) ≫ F'.map (β.app (F.obj c)) ≫
-        adj'.counit.app (K.obj (F.obj c)) := by
-  simp [mateInv]
+/-! ### Lemma 7.11(2): mates of isomorphisms -/
 
-/-- Taking the left mate of the right mate recovers the original 2-cell. -/
-@[simp]
-theorem mateInv_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) :
-    mateInv adj adj' (mate adj adj' α) = α :=
-  (CategoryTheory.mateEquiv adj adj').left_inv α
-
-/-- Taking the right mate of the left mate recovers the original 2-cell. -/
-@[simp]
-theorem mate_mateInv (adj : F ⊣ G) (adj' : F' ⊣ G') (β : G ⋙ H ⟶ K ⋙ G') :
-    mate adj adj' (mateInv adj adj' β) = β :=
-  (CategoryTheory.mateEquiv adj adj').right_inv β
-
-/-- **The mate bijection.**  Natural transformations `H ⋙ F' ⟶ F ⋙ K` and
-`G ⋙ H ⟶ K ⋙ G'` are in canonical bijection, with the two displayed
-unit/counit formulas as mutually inverse maps.
--/
-def matesEquiv (adj : F ⊣ G) (adj' : F' ⊣ G') :
-    (H ⋙ F' ⟶ F ⋙ K) ≃ (G ⋙ H ⟶ K ⋙ G') where
-  toFun := mate adj adj'
-  invFun := mateInv adj adj'
-  left_inv := mateInv_mate adj adj'
-  right_inv := mate_mateInv adj adj'
-
-/-- Function form of the mate bijection (Lemma 7.2(2) of the paper).
--/
-theorem mate_bijective (adj : F ⊣ G) (adj' : F' ⊣ G') :
-    Function.Bijective (mate (H := H) (K := K) adj adj') :=
-  (matesEquiv adj adj').bijective
-
-/-- Two 2-cells are mates precisely when applying the right-mate map to the
-first gives the second.
--/
-theorem mate_eq_iff (adj : F ⊣ G) (adj' : F' ⊣ G')
-    (α : H ⋙ F' ⟶ F ⋙ K) (β : G ⋙ H ⟶ K ⋙ G') :
-    mate adj adj' α = β ↔ mateInv adj adj' β = α := by
-  constructor
-  · rintro rfl
-    exact mateInv_mate adj adj' α
-  · intro h
-    rw [← h, mate_mateInv]
-
-/-! ### Lemma 7.11: mates of isomorphisms -/
-
-/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`), forward direction: if the unit of `adj'` and the counit of
-`adj` are isomorphisms, then the mate of an isomorphism is an isomorphism.  (Only
-these two of the four unit/counit 2-cells occur in the formula for `mate`.) -/
+/-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos`) for functors, from `α` to
+its mate: if the unit of `adj'` and the counit of `adj` are isomorphisms, then the mate of an
+isomorphism is an isomorphism.  (Only these two of the four units and counits occur in the
+formula for the right mate.) -/
 theorem isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) [IsIso α]
     [IsIso adj'.unit] [IsIso adj.counit] : IsIso (mate adj adj' α) := by
   unfold mate
   infer_instance
 
-/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`), converse direction: if the unit of `adj` and the counit of
-`adj'` are isomorphisms, then `α` is an isomorphism as soon as its mate is.  (Only
-these two occur in the formula for `mateInv`.) -/
+/-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos`) for functors, from the mate
+to `α`: if the unit of `adj` and the counit of `adj'` are isomorphisms, then `α` is an isomorphism
+as soon as its mate is.  (Only these two occur in the formula for the left mate.) -/
 theorem isIso_of_isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
     [IsIso adj.unit] [IsIso adj'.counit] [IsIso (mate adj adj' α)] : IsIso α := by
-  have h := mateInv_mate adj adj' α
-  rw [← h]
-  have hcomp : ∀ c, IsIso ((mateInv adj adj' (mate adj adj' α)).app c) := by
-    intro c
-    rw [mateInv_app]
-    infer_instance
-  exact NatIso.isIso_of_isIso_app _
+  rw [← (mateEquiv adj adj').symm_apply_apply α, ← mate_eq_mateEquiv, mateEquiv_symm_apply]
+  infer_instance
 
-/-- **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`): if both adjunctions are adjoint equivalences, the mate
-correspondence preserves and reflects isomorphisms. -/
+/-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos`) for functors: if both
+adjunctions are adjoint equivalences, the mate correspondence preserves and reflects
+isomorphisms. -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos2" "for functors"]
 theorem isIso_mate_iff (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
     [IsIso adj.unit] [IsIso adj.counit] [IsIso adj'.unit] [IsIso adj'.counit] :
     IsIso (mate adj adj' α) ↔ IsIso α :=
