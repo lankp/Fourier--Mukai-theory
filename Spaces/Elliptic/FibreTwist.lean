@@ -14,7 +14,8 @@ import Mathlib.CategoryTheory.Adjunction.Restrict
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26),
 **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`), the fibre statement (in GL26 by
 Hernández Ruipérez–López Martín–Sancho de Salas 2009, Proposition 2.16), by the twist theorem of
-Seidel–Thomas (`SphericalTwist.EvaluationData.isEquivalence_of_family`).  For `π : C ⟶ P`:
+Seidel–Thomas (`SphericalTwist.EvaluationData.isEquivalence_of_isSphericalFamily`).  For
+`π : C ⟶ P`:
 
 * `pullPushDbAdj`: the adjunction `Lπ^* ⊣ Rπ_*` between `D^b_coh(P)` and `D^b_coh(C)`, when both
   functors preserve `D^b_coh` (`π` flat; `π` proper, Stacks 08GK);
@@ -197,7 +198,7 @@ theorem isSphericalFamily_structureShiftDb
       exact ht⟩
   eq_zero j n hn hn' g := by
     ext
-    exact shift_hom_eq_zero (structureObj C) 1 hEn j n hn hn' g.hom
+    exact hom_shift_eq_zero (structureObj C) 1 hEn j n hn hn' g.hom
   finite := hfin
   bounded := hbdd
   orth F h n b := by

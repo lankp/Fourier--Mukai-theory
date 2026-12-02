@@ -184,6 +184,9 @@ import FourierMukai.Scheme.RefuteLargeCoproducts
 import FourierMukai.Scheme.RefuteIntGenerator
 import FourierMukai.Scheme.RefuteIntGeneratorSmall
 import FourierMukai.Scheme.RefuteQCohSerre
+import FourierMukai.Index.GL26
+import FourierMukai.Index.LP26
+import FourierMukai.Index.Literature
 import FourierMukai.SphericalTwist.EndLinear
 import FourierMukai.SphericalTwist.Spanning
 import FourierMukai.SphericalTwist.Family
