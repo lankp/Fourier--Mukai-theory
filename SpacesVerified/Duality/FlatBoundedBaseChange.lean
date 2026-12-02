@@ -312,9 +312,28 @@ theorem isIso_shriekBaseChange_app_of_isFlat (E : (Spaces.Dqc X).FullSubcategory
 
 end Shriek
 
+/-- **Non-vacuity of Lemma 2.23, case (2), for a flat base change** (`lem:neeman188`),
+unconditionally: over an affine, locally Noetherian base `S`, the square of identities of `h_S`
+over `v = h(𝟙_S)` (flat) has `g = 𝟙_{h_S}` proper and `h_S` Noetherian, the zero object lies in
+`D^+_qc(h_S)`, and `isIso_upperTimesBaseChange_app_of_isFlat` applies to it. -/
+theorem upperTimesBaseChange_flat_nonVacuity (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsLocallyNoetherian S] :
+    ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
+        (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
+      (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
+      (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
+      (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
+      Statements.IsProperHom (𝟙 (baseSpace B S hS)) ∧
+        DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
+        IsIso ((upperTimesBaseChange sq hg hN.1 hN.2.1 hv).app (zeroQc _)) := by
+  obtain ⟨sq, hg, hN, hv, hp, -, -, hE, -⟩ := upperTimesBaseChange_etale_nonVacuity B S hS hZ
+  exact ⟨sq, hg, hN, hv, hp, hE,
+    isIso_upperTimesBaseChange_app_of_isFlat hZ sq hg hp hN hN hN hv _ hE⟩
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_comp
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_comp
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_nonVacuity
