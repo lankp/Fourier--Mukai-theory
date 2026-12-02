@@ -9,22 +9,24 @@ import Spaces.QuasiPerfectRest.Theorem518
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §6
 (`sec:properness`), **Proposition 6.2** (`prop:stacky_all_coincide`): let `f : Y ⟶ X` be a proper
 morphism of Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`.  Then `E` is `f`-perfect if and only
-if it is `f`-quasi-perfect; in such a case `E` has bounded cohomology.
+if it is `f`-quasi-perfect; in such a case `E` has bounded cohomology.  Moreover, if `f : Y ⟶ X` is
+any morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` is
+pseudo-coherent, bounded above and `f`-quasi-perfect, then `E` is `f`-perfect.
 
 ## What is proved
 
-* `isRelativelyPerfect_of_isQuasiPerfect`: the converse, in the generality of the proof: `f` as
-  in Stacks 0E55 (`IsQcqsHom`) with `X` quasi-compact, `E ∈ D_qc(Y)` pseudo-coherent, bounded
-  above and `f`-quasi-perfect.  Then `E` is `f`-perfect.
+* `isRelativelyPerfect_of_isQuasiPerfect`: the last claim of Proposition 6.2: `f` a morphism of
+  quasi-compact quasi-separated algebraic spaces (`IsQcqsHom` with `X` quasi-compact) and
+  `E ∈ D_qc(Y)` pseudo-coherent, bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect.
 * `proposition_6_2_mpr`: **Proposition 6.2, "⇐"**, as in GL26 (`f` proper, `X`, `Y` Noetherian,
   `E ∈ D^-_coh(Y)`).
-* `proposition_6_2`: **Proposition 6.2** (`Proposition62Statement`), with
+* `proposition_6_2`: **Proposition 6.2**, first part (`Proposition62Statement`), with
   `proposition_6_2_mp_of_proposition_3_12` for "⇒" and the boundedness.
 
 Everything is from tagged AxiomMath inputs, and, for "⇒", the statement
 `Proposition312_3_1Statement` (GL26 Proposition 3.12 (3) ⇒ (1), proved in `SpacesVerified`).
 
-## Proof of "⇐", and the difference from GL26's
+## Proof of the last claim (GL26's)
 
 Let `A ∈ D^b_qc(X)` and `M = E ⊗^L Lf^*A ∈ D_qc(Y)`.
 
@@ -36,15 +38,7 @@ Let `A ∈ D^b_qc(X)` and `M = E ⊗^L Lf^*A ∈ D_qc(Y)`.
   and `Rf_*(G ⊗^L K₀)` is perfect (`K₀` is `f`-quasi-perfect, Lemma 5.10), hence in `D^{≤ c}` for
   some `c`, while `A ∈ D^{≥ a}`: the group vanishes for `t > c - a`.
 
-GL26 first passes to an étale presentation `s : U ⟶ X` by an affine scheme: it shows that
-`L(s')^*E` is `f'`-quasi-perfect (Lemma A.7, flat base change), and uses that
-`Rf'_*(G ⊗^L K₀) ⊕ 𝒪_U` is a compact generator of `D_qc(U)` to apply Lemma 6.1 on `U`; for `D^-`
-it says "a similar argument".  The vanishing on the base is the elementary fact above (a perfect
-object is bounded above), which needs no generator, so the argument runs on `f` itself:
-Lemma A.7, Lemma 2.19 and flat base change are not used, and the bound above is direct.  The
-ingredients are otherwise GL26's (Theorem 5.18, Lemma 5.10, Lemma 6.1).
-
-Properness and Noetherianity are not used in "⇐" (Theorem 5.18 holds for `f` as in Stacks 0E55);
+The "⇐" of the first part is the special case `E ∈ D^-_coh(Y)` (`proposition_6_2_mpr`):
 `D^-_coh` enters as "pseudo-coherent and bounded above" (Stacks 08IK).
 
 ## Non-vacuity
@@ -93,9 +87,10 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
 
 include hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt hT
   h08F3 h09M8 hsuppT h0AEC h0GFD hsum I hPQs hle in
-/-- **`f`-quasi-perfect ⇒ `f`-perfect** (GL26 Proposition 6.2, `prop:stacky_all_coincide`, "⇐"),
-in the generality of the proof: let `f : Y ⟶ X` satisfy the hypotheses of Stacks 0E55
-(`IsQcqsHom`: `Y` quasi-compact quasi-separated, `X` quasi-separated), `X` quasi-compact, and let
+/-- **`f`-quasi-perfect ⇒ `f`-perfect** (GL26 Proposition 6.2, `prop:stacky_all_coincide`, last
+claim): let `f : Y ⟶ X` be a morphism of quasi-compact quasi-separated algebraic spaces
+(`IsQcqsHom`: `Y` quasi-compact quasi-separated, `X` quasi-separated, `f` quasi-compact and
+quasi-separated; and `X` quasi-compact), and let
 `E ∈ D_qc(Y)` be pseudo-coherent, bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect:
 `E ⊗^L Lf^*A ∈ D^b_qc(Y)` for every `A ∈ D^b_qc(X)`.
 
@@ -171,19 +166,9 @@ include hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h
   h08F3 h09M8 hsuppT h0AEC h0GFD hsum I hPQs hle h08IK in
 /-- **Proposition 6.2, "⇐"** (`prop:stacky_all_coincide`): for a proper morphism `f : Y ⟶ X` of
 Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, if `E` is `f`-quasi-perfect then `E` is
-`f`-perfect.  From tagged AxiomMath inputs only.  The proof is
-`isRelativelyPerfect_of_isQuasiPerfect`: GL26's ingredients (Theorem 5.18, Lemma 5.10,
-Lemma 6.1) without the étale localization of GL26's proof (module docstring).
-
-Deviation (proof): The bound `Hom(G[t], Rf_*(A ⊗^L K₀)) = 0` for `t ≫ 0` is obtained on `f`
-itself, a perfect object being bounded above; GL26 first passes to an étale presentation
-`s : U ⟶ X` by an affine scheme, shows that `L(s')^*E` is `f'`-quasi-perfect (Lemma A.7,
-`lem:pullback_compact_generator`, and flat base change) and applies Lemma 6.1
-(`lem:boundedness_via_coaisle`) on `U` with the compact generator `Rf'_*(G ⊗^L K₀) ⊕ 𝒪_U`, and
-says "a similar argument" for `D^-`.  Lemma A.7 and Lemma 2.19 are not used.
-
-Deviation (stronger): Properness and Noetherianity are not used in "⇐" (Theorem 5.18 holds for
-`f` as in Stacks 0E55); `D^-_coh` enters as "pseudo-coherent and bounded above" (Stacks 08IK). -/
+`f`-perfect.  From tagged AxiomMath inputs only.  As in GL26, this is the special case of the
+last claim (`isRelativelyPerfect_of_isQuasiPerfect`); `D^-_coh` enters as "pseudo-coherent and
+bounded above" (Stacks 08IK). -/
 theorem proposition_6_2_mpr (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
     {E : D B S hS Y} (hE : DminusCoh Y E) (hq : IsQuasiPerfect f E) :
@@ -202,8 +187,9 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
 
 include hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt hT
   h08F3 h09M8 hsuppT h0AEC h0GFD hsum I hPQs hle h08IK h312 h08GK hps hft hO hLE hGE hLEt in
-/-- **Proposition 6.2** (`prop:stacky_all_coincide`), as stated in GL26
-(`Proposition62Statement`): for a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
+/-- **Proposition 6.2** (`prop:stacky_all_coincide`), first part, as stated in GL26
+(`Proposition62Statement`; the last claim is `isRelativelyPerfect_of_isQuasiPerfect`): for a
+proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`.
 "⇒" and the boundedness: `proposition_6_2_mp_of_proposition_3_12` (Lemma 5.7; `h312`, GL26
 Proposition 3.12 (3) ⇒ (1), is proved in `SpacesVerified`).  "⇐": `proposition_6_2_mpr`.

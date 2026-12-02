@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Functors
+import FourierMukai.Tags.Attribute
 
 /-!
 # `f`-perfect and `f`-quasi-perfect objects over algebraic spaces
@@ -20,9 +21,10 @@ does not prove (`AXIOMMATH_MAP.md`, A.6).  Nothing of 0DKN is used here.
 
 ## Rendering
 
-GL26 states both definitions for a morphism of quasi-compact quasi-separated algebraic
-spaces.  The Lean `Prop`s impose the same condition on every morphism `f`; for qcqs `f`
-they are GL26's definitions verbatim.  No hypothesis is added or dropped otherwise.
+GL26 states Definition 4.1 for any morphism of algebraic spaces and Definition 5.1 for a
+morphism of quasi-compact quasi-separated algebraic spaces.  The Lean `Prop`s impose the same
+condition on every morphism `f`; for Definition 5.1 and quasi-compact quasi-separated `X`, `Y`
+it is GL26's definition verbatim.  No hypothesis is added or dropped otherwise.
 Nothing here needs a tagged input: the definitions use only `D(𝒪)`-level functors.
 -/
 
@@ -41,14 +43,15 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **Definition 4.1** (`def:relative_perf_stacks`): `E ∈ D_qc(Y)` is *`f`-perfect*
-(perfect relative to `f : Y ⟶ X`) if `E ⊗^L Lf^*A ∈ D^b_qc(Y)` for every `A ∈ D^b_qc(X)`.
-GL26 states it for `f` a morphism of qcqs algebraic spaces; the condition is the same. -/
+(perfect relative to `f : Y ⟶ X`) if `E ⊗^L Lf^*A ∈ D^b_qc(Y)` for every `A ∈ D^b_qc(X)`. -/
+@[paper GL26 "def:relative_perf_stacks"]
 def IsRelativelyPerfect (f : Y ⟶ X) (E : D B S hS Y) : Prop :=
   Dqc Y E ∧ ∀ A : D B S hS X, Dbqc X A → Dbqc Y (tensorObj E ((pull f).obj A))
 
 /-- **Definition 5.1** (`def:quasi_perf`): `E ∈ D_qc(Y)` is *`f`-quasi-perfect* if
 `Rf_*(E ⊗^L P) ∈ Perf(X)` for every `P ∈ Perf(Y)`.  GL26 states it for `f` a morphism of
 qcqs algebraic spaces; the condition is the same. -/
+@[paper GL26 "def:quasi_perf"]
 def IsQuasiPerfect (f : Y ⟶ X) (E : D B S hS Y) : Prop :=
   Dqc Y E ∧ ∀ P : D B S hS Y, Perf Y P → Perf X ((push f).obj (tensorObj E P))
 

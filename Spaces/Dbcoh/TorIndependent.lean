@@ -8,9 +8,11 @@ import Spaces.Kernels.Basic
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §6
 (`sec:properness`), over algebraic spaces.
 
-**Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`): in Setup 2.20
-(`setup:fm_cube_pullback`), each face of the cube (`diag:fm_cube_pullback`) is a tor-independent
-square.
+**Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`): a fibered square of algebraic spaces
+in which one of the two morphisms to its corner is flat is tor-independent.  In particular, for
+`t : T ⟶ S` any morphism and `f₁ : Y₁ ⟶ S`, `f₂ : Y₂ ⟶ S` flat morphisms of algebraic spaces,
+each face of the cube (`diag:fm_cube_pullback`) obtained by base change along `t` is a
+tor-independent square.
 
 ## The rendering
 
@@ -22,24 +24,20 @@ square.
   base change, Stacks 08IR, as GL26 uses the term.
 * The cube is that of `Spaces/Statements/Notions.lean`: with `g_i = pullback.snd f_i t` and
   `t_i = pullback.fst f_i t`, its vertex `Y₁ ×_S Y₂ ×_S T` is `pullback g₁ g₂` and
-  `t' = cubeMap f₁ f₂ t`.  The six faces are listed in `lemma_6_10`.
+  `t' = cubeMap f₁ f₂ t`; GL26's `p₁`, `p₂` are `pullback.fst f₁ f₂`, `pullback.snd f₁ f₂`, and
+  its `q₁`, `q₂` are `pullback.fst g₁ g₂`, `pullback.snd g₁ g₂`.  The six faces are listed in
+  `lemma_6_10`.
 
 ## What is proved
 
 * `isPullback_cubeMap_fst`, `isPullback_cubeMap_snd`: the two faces of the cube through `t'` are
   cartesian (the other four are fibre products by construction).  Pure category theory (pasting
   of pullbacks); no input.
-* `lemma_6_10`: all six faces are tor-independent squares.
-
-## Deviations
-
-Deviation (stronger): `lemma_6_10` assumes only that `f₁` and `f₂` are flat (flatness of `f_i'`,
-`g_i`, `g_i'` follows by base change, Stacks 03MO); the Noetherian and properness hypotheses of
-Setup 2.20 are not used.
-
-Deviation (proof): Tor independence is AxiomMath's (Stacks 08IP on the étale local rings at
-compatible geometric points), for which a flat morphism is Tor independent of every morphism into
-its target directly; GL26 cites Stacks 08IQ and Görtz–Wedhorn to reduce to schemes.
+* The first claim is AxiomMath's `torIndependent_of_isFlat_left` (Stacks 08IP on the flat étale
+  local ring maps), the input `Mates.TorIndependentOfFlatInput`, with the flat morphism as the
+  first leg (the other case by the symmetry of 08IP); it is not restated here.
+* `lemma_6_10`: the second claim, all six faces are tor-independent squares (flatness of `p_i`,
+  `g_i`, `q_i` by base change, Stacks 03MO).
 
 ## Input
 
@@ -96,7 +94,7 @@ lemma cubeMap_snd :
   simp [cubeMap, pullback.map]
 
 /-- **The face of the cube over `Y₁`** is cartesian:
-`Y₁ ×_S Y₂ ×_S T = (Y₁ ×_S Y₂) ×_{Y₁} (Y₁ ×_S T)`, with projections `t'` and `g₂'`.  Pasting of
+`Y₁ ×_S Y₂ ×_S T = (Y₁ ×_S Y₂) ×_{Y₁} (Y₁ ×_S T)`, with projections `t'` and `q₁`.  Pasting of
 pullbacks. -/
 theorem isPullback_cubeMap_fst :
     IsPullback (cubeMap f₁ f₂ t) (pullback.fst (pullback.snd f₁ t) (pullback.snd f₂ t))
@@ -111,7 +109,7 @@ theorem isPullback_cubeMap_fst :
   exact IsPullback.of_right h₃ (cubeMap_fst f₁ f₂ t) (IsPullback.of_hasPullback f₁ f₂).flip
 
 /-- **The face of the cube over `Y₂`** is cartesian:
-`Y₁ ×_S Y₂ ×_S T = (Y₁ ×_S Y₂) ×_{Y₂} (Y₂ ×_S T)`, with projections `t'` and `g₁'`.  Pasting of
+`Y₁ ×_S Y₂ ×_S T = (Y₁ ×_S Y₂) ×_{Y₂} (Y₂ ×_S T)`, with projections `t'` and `q₂`.  Pasting of
 pullbacks. -/
 theorem isPullback_cubeMap_snd :
     IsPullback (cubeMap f₁ f₂ t) (pullback.snd (pullback.snd f₁ t) (pullback.snd f₂ t))
@@ -127,20 +125,19 @@ theorem isPullback_cubeMap_snd :
 
 variable {f₁ f₂}
 
-/-- **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`).  In the cube of Setup 2.20
-(`setup:fm_cube_pullback`) with `f₁`, `f₂` flat, each of the six faces is a tor-independent
-square.  With `g_i = pullback.snd f_i t`, `t_i = pullback.fst f_i t`, `t' = cubeMap f₁ f₂ t`, in
-this order:
+/-- **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`), second claim.  For `t : T ⟶ S'` any
+morphism and `f₁`, `f₂` flat, each of the six faces of the cube (`diag:fm_cube_pullback`) is a
+tor-independent square.  With `g_i = pullback.snd f_i t`, `t_i = pullback.fst f_i t`,
+`t' = cubeMap f₁ f₂ t`, in this order:
 
 1. the bottom face `Y₁ ×_S Y₂` over `f₁`, `f₂`;
 2. the top face `(Y₁ ×_S T) ×_T (Y₂ ×_S T)` over `g₁`, `g₂`;
 3. the face `Y₁ ×_S T` over `f₁`, `t`;
 4. the face `Y₂ ×_S T` over `f₂`, `t`;
-5. the face over `Y₁`: `t'`, `g₂'` over `f₂' = pullback.fst f₁ f₂` and `t₁`;
-6. the face over `Y₂`: `t'`, `g₁'` over `f₁' = pullback.snd f₁ f₂` and `t₂`.
+5. the face over `Y₁`: `t'`, `q₁` over `p₁ = pullback.fst f₁ f₂` and `t₁`;
+6. the face over `Y₂`: `t'`, `q₂` over `p₂ = pullback.snd f₁ f₂` and `t₂`.
 
-GL26 states the lemma in Setup 2.20 (Noetherian spaces, `f_i` proper and flat); only flatness
-of `f₁`, `f₂` is used, as in the paper's proof.  Input: `Mates.TorIndependentOfFlatInput`. -/
+As stated in GL26 (second claim).  Input: `Mates.TorIndependentOfFlatInput`. -/
 theorem lemma_6_10 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (t : T ⟶ S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧

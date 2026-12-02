@@ -401,6 +401,7 @@ through `p` at the prime `𝔮` (`exists_chart_at`); `R` is Noetherian, and
 Nakayama lemma for complexes with finitely generated cohomology
 (`Points.DerivedNakayama.isZero_extendScalars_residueField_iff`, after Iyengar–Lipman–Neeman,
 Lemma A.1, as in GL26) says `K ⊗ᴸ_R κ(𝔮) ≅ 0` iff every `Hⁱ(K)` vanishes at `𝔮`. -/
+@[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(main claim)"]
 theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
   intro hZ X hN E hE hcoh
   ext p
@@ -444,6 +445,7 @@ theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
 /-- **Lemma 2.9, independence of the representative** (`Spaces.Points.lemma_2_9_independent`),
 unconditional: its inputs (flat pullback exact, flat pullback and supports, empty support) are
 proved in `SpacesVerified`. -/
+@[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(last claim)"]
 theorem lemma_2_9_independent_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS X)
     (hE : Spaces.Dqc X E) {x y : Spaces.Statements.Representative X} (hxy : x.point = y.point) :
     IsZero ((Spaces.pull x.hom).obj E) ↔ IsZero ((Spaces.pull y.hom).obj E) :=

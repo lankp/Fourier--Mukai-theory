@@ -1,0 +1,34 @@
+--- a/results/statement-baseline-verified.txt
++++ b/results/statement-baseline-verified.txt
+@@ -5511,6 +5511,24 @@
+           AlgebraicGeometry.Space.HasFiniteTorDimension f →
+             ∀ (E : (RelativeFM.Spaces.Dqc Z).FullSubcategory),
+               CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg ⋯ ⋯ hvf).app E)
++@RelativeFM.SpacesVerified.Reflexive.isIso_qcReflexMap_upperShriek_of_isRelativelyPerfect : ∀
++  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
++  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)} {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X},
++  RelativeFM.Spaces.Statements.IsNoetherianSpace hZ Y →
++    ∀ (hX : RelativeFM.Spaces.Statements.IsNoetherianSpace hZ X),
++      RelativeFM.Spaces.Statements.IsProperHom f →
++        ∀ (c : RelativeFM.Spaces.Duality.Compactification f)
++          {Q : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS Y) (RelativeFM.Spaces.Dqc Y).FullSubcategory}
++          (adj : (RelativeFM.Spaces.Dqc Y).ι ⊣ Q) {E : RelativeFM.Spaces.D B S hS Y}
++          (hrp : RelativeFM.Spaces.IsRelativelyPerfect f E),
++          RelativeFM.Spaces.IsPseudoCoherent Y E →
++            CategoryTheory.IsIso
++                (RelativeFM.Spaces.Reflexive.qcReflexMap ⋯ adj { obj := E, property := ⋯ }
++                  ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
++                    (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X))) ∧
++              RelativeFM.Spaces.Reflexive.IsDerivedReflexive E
++                ((RelativeFM.Spaces.Duality.upperShriek ⋯ ⋯ ⋯ ⋯ c ⋯ ⋯).obj
++                    (RelativeFM.Spaces.QuasiPerfectRest.structureQcObj X)).obj
+ 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@ -6640,3 +6658,6 @@
+ 'RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound]
++'RelativeFM.SpacesVerified.Reflexive.isIso_qcReflexMap_upperShriek_of_isRelativelyPerfect' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]

@@ -1,0 +1,38 @@
+--- a/results/statement-baseline-verified.txt
++++ b/results/statement-baseline-verified.txt
+@@ -5492,6 +5492,25 @@
+               RelativeFM.Spaces.IsQuasiPerfect f
+                 ((RelativeFM.Spaces.Dqc Y).ι.obj
+                   ((RelativeFM.Spaces.qcHom adjY E).obj ((RelativeFM.Spaces.Duality.upperTimes ⋯ ⋯ f hf).obj P)))
++@RelativeFM.SpacesVerified.isPerfect_iff_hasFiniteTorDimension : ∀ {B : AlgebraicGeometry.BigFppfSite}
++  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
++  {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y),
++  AlgebraicGeometry.Space.IsNoetherian B S hS hZ Y.obj →
++    AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS f.hom →
++      (AlgebraicGeometry.Space.IsPerfect B S hS f.hom ↔ AlgebraicGeometry.Space.HasFiniteTorDimension f)
++@RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension : ∀
++  {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
++  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)) {W X Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS} {u : W ⟶ X}
++  {f : W ⟶ Y} {g : X ⟶ Z} {v : Y ⟶ Z} (sq : CategoryTheory.IsPullback u f g v)
++  (hg : RelativeFM.Spaces.Duality.IsQcqsHom hZ g),
++  AlgebraicGeometry.Space.IsProper B S hS g.hom →
++    AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj →
++      AlgebraicGeometry.Space.IsNoetherian B S hS hZ Z.obj →
++        ∀ (hYN : AlgebraicGeometry.Space.IsNoetherian B S hS hZ Y.obj)
++          (hvf : AlgebraicGeometry.Space.IsFlat B S hS v.hom),
++          AlgebraicGeometry.Space.HasFiniteTorDimension f →
++            ∀ (E : (RelativeFM.Spaces.Dqc Z).FullSubcategory),
++              CategoryTheory.IsIso ((RelativeFM.SpacesVerified.Duality.upperTimesBaseChange sq hg ⋯ ⋯ hvf).app E)
+ 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@ -6615,3 +6634,9 @@
+  Classical.choice,
+  Quot.sound]
+ 'RelativeFM.SpacesVerified.isQuasiPerfect_qcHom_upperTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
++'RelativeFM.SpacesVerified.isPerfect_iff_hasFiniteTorDimension' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]
++'RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension' depends on axioms: [propext,
++ Classical.choice,
++ Quot.sound]

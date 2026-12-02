@@ -8,32 +8,28 @@ import Spaces.NonVacuity
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §6
 (`sec:properness`), over algebraic spaces.
 
-**Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`): in Setup 2.20
-(`setup:fm_cube_pullback`) let `K ∈ D^b_coh(Y₁ ×_S Y₂)`.  For `p ∉ (f₁ ∘ f₂')(Supp(K))` and any
-representative `t : Spec(k) ⟶ S` of `p`, `L(t')^*K` is relatively perfect over
-`Y₁ ×_S Spec(k)` (resp. `Y₂ ×_S Spec(k)`); moreover `Φ_{L(t')^*K}(E) ≅ 0` for every `E`.
+**Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`): let
+`f₁ : Y₁ ⟶ S` and `f₂ : Y₂ ⟶ S` be morphisms of algebraic spaces and `K ∈ D_qc(Y₁ ×_S Y₂)`.  For
+`p ∉ (f₁ ∘ p₁)(Supp(K))` and any representative `t : Spec(k) ⟶ S` of `p`, with the cube
+(`diag:fm_cube_pullback`) obtained by base change along `t`, `L(t')^*K` is relatively perfect over
+`Y₁ ×_S Spec(k)` (resp. `Y₂ ×_S Spec(k)`).  Moreover `L(t')^*K ≅ 0`; in particular
+`Φ_{L(t')^*K}(E) ≅ 0` for all `E ∈ D_qc(Y₁ ×_S Spec(k))`.  Here `p₁ = pullback.fst f₁ f₂`.
 
 ## What is proved
 
 * `ptsMap_hom_eq`: a representative `x : Spec(k) ⟶ X` of a point sends every point of `Spec(k)`
   to `[x] ∈ |X|` (a field-valued point of `Spec(k)` composed with `x` dominates `x`; Stacks
   03BT).  No input.
-* `isZero_baseChangeKernel`: GL26's claim "`L(t')^*K ≅ 0`": the image of `|t'|` is disjoint from
-  `Supp(K)`, since `f₁ ∘ f₂' ∘ t'` factors through `t`, whose image is `{p}`.
-* `lemma_6_13`: the three conclusions of the lemma.
+* `isZero_baseChangeKernel`: the claim "`L(t')^*K ≅ 0`": the image of `|t'|` is disjoint from
+  `Supp(K)`, since `f₁ ∘ p₁ ∘ t'` factors through `t`, whose image is `{p}`; then Stacks 08GF and
+  04K5 (AxiomMath's `isZero_smallEtaleDerivedModulePullback_of_disjoint`, the tagged input
+  `LP26.PullbackDisjointInput`), as in GL26's proof.
+* `lemma_6_13`: the relative perfectness over both factors and the vanishing of `Φ_{L(t')^*K}`.
 
 ## Deviations
 
-Deviation (stronger): The Lean statement assumes only `p ∉ (f₁ ∘ f₂')(Supp(K))`: none of the
-hypotheses of Setup 2.20 (Noetherian spaces, `f_i` proper and flat) nor `K ∈ D^b_coh` is used
-(GL26 uses them to know that `(f₁ ∘ f₂')(Supp(K))` is closed, which the statement does not
-need), and `Φ_{L(t')^*K}(E) ≅ 0` is proved for every `E ∈ D(𝒪)`, not only `E ∈ D_qc`.
-
-Deviation (proof): The vanishing is Stacks 08GF and 04K5 (AxiomMath's
-`isZero_smallEtaleDerivedModulePullback_of_disjoint`, the tagged input
-`LP26.PullbackDisjointInput`); GL26's proof goes through Lemma 2.9
-(`lem:support_is_cohomological_for_finite_type_cohomology`) and Lemma 2.8
-(`lem:factor_residual_gerbes`).
+Deviation (stronger): `K` is any object of `D(𝒪)` (GL26: `K ∈ D_qc`), and `Φ_{L(t')^*K}(E) ≅ 0`
+is proved for every `E ∈ D(𝒪)` (GL26: `E ∈ D_qc`).
 -/
 
 noncomputable section
@@ -73,8 +69,8 @@ section Cube
 
 variable {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
-/-- **`L(t')^*K ≅ 0`** for a representative `t = x.hom` of a point `p ∉ (f₁ ∘ f₂')(Supp(K))`:
-the claim in the proof of Lemma 6.13
+/-- **`L(t')^*K ≅ 0`** for a representative `t = x.hom` of a point `p ∉ (f₁ ∘ p₁)(Supp(K))`:
+the second sentence of Lemma 6.13
 (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`). -/
 theorem isZero_baseChangeKernel (hdisj : LP26.PullbackDisjointInput B S hS)
     (K : D B S hS (pullback f₁ f₂)) (x : Representative S')
@@ -94,12 +90,13 @@ theorem isZero_baseChangeKernel (hdisj : LP26.PullbackDisjointInput B S hS)
   exact h.symm
 
 /-- **Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`).  Let
-`K ∈ D(Y₁ ×_{S'} Y₂)`, `p ∉ (f₁ ∘ f₂')(Supp(K))` and `x` a representative of `p`, `t = x.hom`.
-Then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} Spec(k)` and over `Y₂ ×_{S'} Spec(k)`, and
-`Φ_{L(t')^*K}(E) ≅ 0` for every `E ∈ D(Y₁ ×_{S'} Spec(k))`.
+`f₁`, `f₂` be morphisms, `K ∈ D(Y₁ ×_{S'} Y₂)`, `p ∉ (f₁ ∘ p₁)(Supp(K))` (`p₁ = pullback.fst f₁ f₂`)
+and `x` a representative of `p`, `t = x.hom`.  Then `L(t')^*K` is relatively perfect over
+`Y₁ ×_{S'} Spec(k)` and over `Y₂ ×_{S'} Spec(k)`, and `Φ_{L(t')^*K}(E) ≅ 0` for every
+`E ∈ D(Y₁ ×_{S'} Spec(k))`.  The vanishing `L(t')^*K ≅ 0` is `isZero_baseChangeKernel`.
 
-GL26 states it in Setup 2.20 for `K ∈ D^b_coh`; those hypotheses are not used (module
-docstring).  Input: `LP26.PullbackDisjointInput` (Stacks 08GF, 04K5). -/
+`K` and `E` range over `D(𝒪)`, not only `D_qc` (module docstring, "Deviations").  Input:
+`LP26.PullbackDisjointInput` (Stacks 08GF, 04K5). -/
 theorem lemma_6_13 (hdisj : LP26.PullbackDisjointInput B S hS)
     (K : D B S hS (pullback f₁ f₂)) (p : Pts S')
     (hp : p ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K) (x : Representative S')

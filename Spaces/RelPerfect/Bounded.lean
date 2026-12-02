@@ -13,9 +13,10 @@ import Spaces.RelativePerfect
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §4
 (`sec:relative_perfect`).
 
-* **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`): for a morphism
-  `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces, `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)`
-  (`lemma_4_3`, and `lemma_4_3_of_isQcqsHom` in the paper's form).
+* **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`): for a quasi-compact
+  quasi-separated morphism `f : Y ⟶ X` of algebraic spaces with `X` quasi-compact,
+  `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` (`lemma_4_3`; `lemma_4_3_of_isQcqsHom` is the special case of a
+  morphism of quasi-compact quasi-separated algebraic spaces).
 * **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object lies in `D^b_qc(Y)`
   (`remark_4_2_1`).
 * The tools the rest of §4 uses: `D^b_qc` as "`D_qc`, in `D^{≥ a} ∩ D^{≤ b}` for some `a`, `b`"
@@ -165,11 +166,7 @@ end LeftTExact
 
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`):
 `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` for `f : Y ⟶ X` quasi-compact and quasi-separated with `X`
-quasi-compact.
-
-Deviation (stronger): `f` is assumed quasi-compact and quasi-separated and `X` quasi-compact;
-GL26 states the lemma for a morphism of quasi-compact quasi-separated algebraic spaces
-(`lemma_4_3_of_isQcqsHom`), a special case (Stacks 073B). -/
+quasi-compact. -/
 theorem lemma_4_3 (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
@@ -180,9 +177,9 @@ theorem lemma_4_3 (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput
   exact (Perfectness.dbqc_iff _).2
     ⟨⟨a, b + N, isGE_push f E a ha, hN E hq b hb⟩, h08FA f hfqc hfqs E hq⟩
 
-/-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), as stated in GL26: for a
+/-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), the special case of a
 morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces
-(`Duality.IsQcqsHom hZ f` and `X` quasi-compact), `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)`. -/
+(`Duality.IsQcqsHom hZ f` and `X` quasi-compact): `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)`. -/
 theorem lemma_4_3_of_isQcqsHom (h08FA : Tag08FAInput B S hS)
     (h08FAb : LP26.Tag08FABoundInput B S hS)
     {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
@@ -254,8 +251,8 @@ def pullTensorSquareIso {V U Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} {p : U 
 /-! ### Remark 4.2 (1) -/
 
 /-- **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object of `D_qc(Y)` lies in
-`D^b_qc(Y)` (take `A = 𝒪_X`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`).  For every morphism `f`, the
-Lean `IsRelativelyPerfect` being defined for every morphism. -/
+`D^b_qc(Y)` (take `A = 𝒪_X`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`).  For every morphism `f`
+(Definition 4.1). -/
 theorem remark_4_2_1 (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS Y}
     (hE : IsRelativelyPerfect f E) : Dbqc Y E :=

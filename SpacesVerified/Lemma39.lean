@@ -22,10 +22,10 @@ import StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
 Guisado Villalgordo–Lank (GL26), §3:
 
 * **Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`): for `X` quasi-compact
-  quasi-separated, `p ∈ |X|` closed and `E ∈ D^b_qc(X)` pseudo-coherent, `Li^*E ∈ D^b_coh(k)` for
+  quasi-separated, `p ∈ |X|` and `E ∈ D^b_qc(X)` pseudo-coherent, `Li^*E ∈ D^b_coh(k)` for
   some representative `i` of `p` iff `Lt^*E ∈ D^b_coh(L)` for every representative `t` of every
   generalization of `p` (`lemma_3_9_unconditional`, by GL26's own argument, steps 1–7 in its
-  docstring; the closedness of `p` is not used);
+  docstring);
 * **Proposition 3.12** (`prop:perfectness`), the closed-point variants ⇒ (1)
   (`prop:perfectness4_some_closed`, `prop:perfectness4_any_closed` ⇒ `prop:perfectness1`):
   `proposition_3_12_4someclosed_1_unconditional`, `proposition_3_12_4closed_1_unconditional`,
@@ -359,14 +359,11 @@ attribute [local instance] pointTopology
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`), unconditional, as stated: let `X` be
-a quasi-compact quasi-separated algebraic space, `p ∈ |X|` a closed point and `E ∈ D^b_qc(X)`
-pseudo-coherent.  Then the following are equivalent:
+a quasi-compact quasi-separated algebraic space, `p ∈ |X|` and `E ∈ D^b_qc(X)` pseudo-coherent.
+Then the following are equivalent:
 1. `Li^*E ∈ D^b_coh(k)` for some representative `i : Spec k ⟶ X` of `p`;
 2. `Lt^*E ∈ D^b_coh(L)` for every representative `t : Spec L ⟶ X` of every generalization `q`
    of `p` (`p ∈ closure {q}`).
-
-Deviation (stronger): The closedness of `p` is not used: (2) ⇒ (1) is trivial and (1) ⇒ (2) holds
-for every `p ∈ |X|`; closedness matters only in Proposition 3.12 (`prop:perfectness`).
 
 Proof (GL26's, steps 1–7):
 1. an étale presentation `s : U = Spec R ⟶ X` (AxiomMath's
@@ -385,9 +382,10 @@ Proof (GL26's, steps 1–7):
 
 Steps 4–6 are carried out on the rings `R → R_u → R_v → κ(v)` of the chart rather than on the
 spaces `Spec 𝒪_{U,u}`, `Spec 𝒪_{U,v}`, `Spec κ(v)`; they are the same derived base changes. -/
+@[paper GL26 "lem:pullback_is_perfect_iff_closed_pt"]
 theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (p : Pts X) (_hp : IsClosedPt p) (E : D B S hS X) (hE : Dbqc X E)
+    (p : Pts X) (E : D B S hS X) (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) :
     (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔
       ∀ q : Pts X, p ∈ closure ({q} : Set (Pts X)) → ∀ t : Representative X, t.Represents q →
@@ -493,7 +491,7 @@ theorem proposition_3_12_4someclosed_1_unconditional (hZ : B.Contains (⊤_ Sche
   obtain ⟨p, hp, hpq⟩ := exists_isClosedPt_mem_closure hZ hXqc hXqs x.point
   obtain ⟨i, hi, hib⟩ := h p hp
   have hic : DbCoh i.space ((pull i.hom).obj E) := ⟨hib, pseudoCoherentPullback B S hS i.hom E hpc⟩
-  exact ((lemma_3_9_unconditional hZ hXqc hXqs p hp E hE hpc).1 ⟨i, hi, hic⟩ x.point hpq x
+  exact ((lemma_3_9_unconditional hZ hXqc hXqs p E hE hpc).1 ⟨i, hi, hic⟩ x.point hpq x
     rfl).1
 
 /-- **Proposition 3.12, the other closed-point variant ⇒ (1)** (`prop:perfectness4_any_closed` ⇒

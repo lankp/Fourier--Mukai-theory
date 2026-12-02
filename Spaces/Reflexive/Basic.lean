@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.InternalHom.TensorHom
 import Spaces.Properness.Lemma57
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Definition 8.1 (`def:homologically_reflexive`): derived reflexivity
@@ -117,6 +118,7 @@ theorem IsBoundedPseudoCoherent.of_iso {E F : D B S hS X} (e : E ≅ F)
 `E, A ∈ D(X)`.  `E` is **derived `A`-reflexive** if
 1. the canonical morphism `E ⟶ R𝓗om(R𝓗om(E, A), A)` is an isomorphism, and
 2. `E` and `R𝓗om(E, A)` are bounded pseudo-coherent complexes. -/
+@[paper GL26 "def:homologically_reflexive"]
 structure IsDerivedReflexive (E A : D B S hS X) : Prop where
   isIso_reflexMap : IsIso (reflexMap E A)
   boundedPseudoCoherent : IsBoundedPseudoCoherent E
@@ -155,6 +157,7 @@ theorem reflexMap_comp_doubleDualIsoOfIso (E : D B S hS X) {A A' : D B S hS X} (
 /-- **Lemma 8.3, last claim** (`lem:derived_reflexive_by_covers`): if `A ≅ A'` in `D(X)`, then
 `E` is derived `A`-reflexive iff it is derived `A'`-reflexive.  Holds for every algebraic space
 `X` and every `E ∈ D(X)`; GL26 states it under the standing hypotheses of Lemma 8.3. -/
+@[paper GL26 "lem:derived_reflexive_by_covers" "(last claim)"]
 theorem isDerivedReflexive_iff_of_iso (E : D B S hS X) {A A' : D B S hS X} (α : A ≅ A') :
     IsDerivedReflexive E A ↔ IsDerivedReflexive E A' := by
   have key : ∀ {A A' : D B S hS X} (α : A ≅ A'),

@@ -10,7 +10,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
 # GL26 Lemma 8.5 (`lem:involution_for_f_perfect`), with Lemma 5.15 as a premise
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §8,
-**Lemma 8.5** (`lem:involution_for_f_perfect`): let `f : Y ⟶ X` be a proper flat morphism of
+**Lemma 8.5** (`lem:involution_for_f_perfect`): let `f : Y ⟶ X` be a proper morphism of
 Noetherian algebraic spaces.  If `E` is an `f`-perfect pseudo-coherent complex on `Y`, there is a
 canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact `E` is derived
 `f^!𝒪_X`-reflexive.
@@ -19,9 +19,10 @@ canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact
 
 `lemma_8_5`: the lemma, **given** the statement of **Lemma 5.15**
 (`lem:upper_shriek_coherent_cohomology`, `Lemma515Statement`: `f^!` preserves `D^+_coh` for `f`
-separated of finite presentation between Noetherian spaces; in progress, wave 14), and of two
-results of the tree proved in `SpacesVerified` but not in `Spaces`, stated with the binders of
-their unconditional versions, which therefore discharge them verbatim:
+separated of finite presentation between Noetherian spaces; proved in `SpacesVerified`,
+`SpacesVerified.Duality.lemma_5_15`), and of two results of the tree proved in `SpacesVerified`
+but not in `Spaces`, stated with the binders of their unconditional versions, which therefore
+discharge them verbatim:
 * **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`, `Properness.Lemma57Statement`; the part of
   Proposition 6.2, ⇒, that GL26's proof uses): `SpacesVerified.gl26_lemma_5_7_unconditional`;
 * **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`, `lemma_5_3_pseudoCoherentStatement`):
@@ -32,35 +33,25 @@ their unconditional versions, which therefore discharge them verbatim:
 
 ## Proof
 
-GL26's, with the change recorded below.  `E` is `f`-quasi-perfect (Lemma 5.7, the forward
-implication of Proposition 6.2) and bounded (Remark 4.2 (1)).  By Lemma 2.22 there is an isomorphism
-`f^×𝒪_X ≅ f^!𝒪_X`; by Lemma 5.15, `f^!𝒪_X`, hence `f^×𝒪_X`, lies in `D^+_coh(Y)` (`𝒪_X` is
-coherent on a Noetherian space: AxiomMath's `isCoherent_structureSheaf`, Stacks 07UB).  Lemma 5.3
-(claims (2) and (3)) gives `R𝓗om(E, f^×𝒪_X) ∈ D^b_coh(Y)`, and Stacks 0A8A gives quasi-coherent
-cohomology for `R𝓗om(R𝓗om(E, f^×𝒪_X), f^×𝒪_X)`.  Proposition 5.16 makes the canonical morphism
-`ν` of `D_qc(Y)` invertible; under Lemma 2.11 it corresponds to the canonical morphism of `D(Y)`
+GL26's.  `E` is `f`-quasi-perfect (Lemma 5.7, the forward implication of Proposition 6.2) and
+bounded (Remark 4.2 (1)).  By Lemma 2.22 there is an isomorphism `f^×𝒪_X ≅ f^!𝒪_X`; by Lemma 5.15,
+`f^!𝒪_X`, hence `f^×𝒪_X`, lies in `D^+_coh(Y)` (`𝒪_X` is coherent on a Noetherian space: AxiomMath's
+`isCoherent_structureSheaf`, Stacks 07UB).  Lemma 5.3 (claims (2) and (3)) gives
+`R𝓗om(E, f^×𝒪_X) ∈ D^b_coh(Y)`, and Stacks 0A8A gives quasi-coherent cohomology for
+`R𝓗om(R𝓗om(E, f^×𝒪_X), f^×𝒪_X)`.  Proposition 5.16 makes the canonical morphism `ν` of `D_qc(Y)`
+invertible; under Lemma 2.11 it corresponds to the canonical morphism of `D(Y)`
 (`isIso_qcReflexMap_iff`, `bidualNu_eq_qcReflexMap`, `Spaces/Reflexive/QcBridge.lean`).  So `E` is
 derived `f^×𝒪_X`-reflexive, hence derived `f^!𝒪_X`-reflexive (Lemma 8.3, last claim,
 `isDerivedReflexive_iff_of_iso`).
-
-## Deviations
-
-Deviation (proof): GL26 passes from "an isomorphism" to the canonical one through Lemma 8.3
-(`lem:derived_reflexive_by_covers`), (2) ⇒ (1); here the canonical morphisms are compared
-directly, so (2) ⇒ (1) is not used.  GL26 also uses Example 8.4
-(`ex:relative_dualizing_is_bounded`, `f^!𝒪_X ∈ D^b_coh(Y)`); only `f^!𝒪_X ∈ D^+_coh(Y)` is used,
-which is Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`).
-
-Deviation (stronger): `f` is not assumed flat (GL26 uses flatness only through Example 8.4); it is
-taken proper, separated and of finite presentation between Noetherian spaces, as GL26's use of
-`f^!` requires.
 
 ## Rendering
 
 * `f^!` is `Duality.upperShriek c` for a Nagata compactification `c` of `f`; the statement is made
   for every `c` (it does not depend on `c`: `nonempty_upperShriek_iso` in `SpacesVerified`).
   `f^!` is defined on `(Sp/S)_{Noeth,sep,fp}` (GL26 §2.4), so `f` is taken separated of finite
-  presentation (`Duality.IsNoethSepFpHom`), as GL26's use of `f^!` requires.
+  presentation (`Duality.IsNoethSepFpHom`), as GL26's use of `f^!` requires.  This follows from
+  `f` proper between Noetherian spaces: a proper morphism is separated and of finite type, and a
+  morphism of finite type to a Noetherian space is of finite presentation.
 * `𝒪_X` is `QuasiPerfectRest.structureQcObj X` (`𝒪_X[0]` in `D_qc(X)`).
 * `D^+_coh` is `Coherence.DplusCoh`.
 
@@ -181,14 +172,13 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 include hcoi hcoz h08F5 h0A8A h0CR4 h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres
   hsuppT hEDS h08GGu hdisj h0AFJ h08IN hassoc hbraid hT h06 h0AEC h0AED h0GFD in
 /-- **Lemma 8.5** (`lem:involution_for_f_perfect`).  Let `f : Y ⟶ X` be a proper morphism of
-Noetherian algebraic spaces, separated of finite presentation (GL26: proper flat; flatness is not
-needed, see the module docstring), and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E`
-is an `f`-perfect pseudo-coherent complex on `Y`, then the canonical morphism
-`E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism; in fact `E` is derived
-`f^!𝒪_X`-reflexive.
+Noetherian algebraic spaces, taken separated of finite presentation (`IsNoethSepFpHom`, which
+follows; module docstring, "Rendering"), and `f = p ∘ j` a Nagata compactification defining `f^!`.
+If `E` is an `f`-perfect pseudo-coherent complex on `Y`, then the canonical morphism
+`E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism; in fact `E` is derived `f^!𝒪_X`-reflexive.
 
-Premises: Lemma 5.15 (in progress), Lemma 5.7 and Lemma 5.3 (3) (proved in `SpacesVerified`);
-see the module docstring. -/
+Premises: Lemma 5.15, Lemma 5.7 and Lemma 5.3 (3), proved in `SpacesVerified`; see the module
+docstring. -/
 theorem lemma_8_5 (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS))
     (h515 : Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
     (h53 : lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)

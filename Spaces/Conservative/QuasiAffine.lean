@@ -10,7 +10,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `h : Z ⟶ X` of algebraic spaces with `g ≫ f = h`, if `h` and the diagonal `Δ_f` are
   quasi-affine then so is `g` (`lemma_2_18`).  Proved, as stated.
 * **Lemma 3.2** (`lem:quasi-affine_is_conservative`): for a quasi-affine morphism `f : Y ⟶ X`
-  of quasi-compact quasi-separated algebraic spaces, `Rf_*` is conservative on `D_qc(Y)`
+  with `Y` quasi-compact quasi-separated and `X` quasi-separated, `Rf_*` is conservative on `D_qc(Y)`
   (`Rf_*E ≅ 0 ⇒ E ≅ 0`).  **Proved only for a morphism given with a factorization**
   `f = j ≫ p`, `j` a quasi-compact open immersion and `p` affine
   (`lemma_3_2_of_factorization`); see "What is missing".
@@ -138,10 +138,7 @@ theorem lemma_3_2_of_factorization (h08FA : Tag08FAInput B S hS)
 conservative on `D_qc(Y)`: `Rf_*E ≅ 0` implies `E ≅ 0`.  Stated as
 `SpacesVerified.lemma_3_2_unconditional` proves it (Stacks 081X and 086S are available there; see
 "What is missing").  A premise of GL26 Proposition 10.12 in `Spaces`
-(`DescentAscent.proposition_10_12_fullyFaithful`).
-
-Deviation (stronger): `X` is assumed quasi-separated only; GL26 assumes `X` quasi-compact and
-quasi-separated. -/
+(`DescentAscent.proposition_10_12_fullyFaithful`). -/
 def Lemma32Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
     Statements.IsQuasiAffineHom f → IsQuasiCompactSpace B S hS Y.1 →

@@ -117,6 +117,7 @@ theorem isPseudoCoherent_push_unit (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : B
 scheme (an object `T₀` of the site, seen as the algebraic space `h_{T₀}`).  Then
 `E ∈ D^b_coh(X)` is perfect iff `E ⊗^L Ri_*𝒪_{Spec κ(p)} ∈ D^b_coh(X)` for every closed point
 `p ∈ X`, where `i : Spec κ(p) ⟶ X` is the canonical morphism (module docstring). -/
+@[paper GL26 "lem:perfectness_via_coherence"]
 theorem lemma_6_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
     [IsNoetherian ((BigFppfOver.toScheme B S hS).obj T₀)]
     {E : D B S hS (Supported.representedSpace T₀)}

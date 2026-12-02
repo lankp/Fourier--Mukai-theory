@@ -102,6 +102,7 @@ variable {B S hS}
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and a pseudo-coherent `E ∈ D_qc(Y)`, if `E`
 is `f`-perfect then `E` is `f`-quasi-perfect (`Spaces.Properness.lemma_5_7_statement` with
 Proposition 3.12, (3) ⇒ (1) and every input proved). -/
+@[paper GL26 "lem:f_perf_implies_perf_preserved"]
 theorem gl26_lemma_5_7_unconditional : Lemma57Statement (B := B) (S := S) (hS := hS) :=
   lemma_5_7_statement (@proposition_3_12_3_1_unconditional B S hS) (properness08IK B S hS)
     (properness08GK B S hS) (properFiniteTypeSupport B S hS) (coherentFiniteType B S hS)
@@ -123,6 +124,7 @@ quasi-separated, `T ⊆ |X|` closed with quasi-compact complement, `G` a compact
 `D_{qc,T}(X)` and `E ∈ D_{qc,T}(X)`, `E` is bounded below iff `Hom(G[t], E) = 0` for all
 `t ≫ 0` (`Spaces.Properness.lemma_6_1` with every input proved; the triangulated-subcategory
 instances are those of `SpacesVerified/Supported.lean`). -/
+@[paper GL26 "lem:boundedness_via_coaisle" "(main claim)"]
 theorem lemma_6_1_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {T : Set (points B S hS X.1)}
@@ -137,6 +139,7 @@ theorem lemma_6_1_unconditional (X : AlgebraicSpaces B S hS)
 quasi-compact quasi-separated, `G` a compact generator of `D_qc(X)` and `E ∈ D_qc(X)`, `E` is
 bounded above iff `Hom(G[-t], E) = 0` for all `t ≫ 0` (`Spaces.Properness.lemma_6_1_minus` with
 every input proved). -/
+@[paper GL26 "lem:boundedness_via_coaisle" "(last claim)"]
 theorem lemma_6_1_minus_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
