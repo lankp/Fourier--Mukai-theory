@@ -77,6 +77,7 @@ open RelativeFM
 #print axioms RelativeFM.BaseChangeMates.PullPushData.thetaLeftMate_eq_theta
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_of_isIso_xi
 #print axioms RelativeFM.BaseChangeMates.PullPushData.betaLeftMate_eq_beta
+#print axioms RelativeFM.BaseChangeMates.PullPushData.rho_vert_comp_app
 #print axioms RelativeFM.BaseChangeMates.PullPushData.theta_vert_comp
 #print axioms RelativeFM.BaseChangeMates.PullPushData.xi_vert_comp
 #print axioms RelativeFM.BaseChangeMates.constPullPushData
