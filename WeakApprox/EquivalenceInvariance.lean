@@ -2,7 +2,6 @@
 Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import WeakApprox.WeakApproximable
 import WeakApprox.Functoriality
 import WeakApprox.CompactAb
 import WeakApprox.Lemma4323
@@ -10,18 +9,13 @@ import Mathlib.CategoryTheory.Triangulated.Adjunction
 import Mathlib.CategoryTheory.Shift.Adjunction
 
 /-!
-# Weak approximability is invariant under triangulated equivalences
+# Transport of a `t`-structure along an equivalence
 
-`WeakApprox/WeakApproximable.lean` defines weak and standard weak
-approximability.  This file shows that both are invariant under a triangulated
-equivalence of triangulated categories that commutes with shifts and preserves
-small coproducts: the t-structure is transported along the quasi-inverse, and
-weak approximation data are transported by Neeman's adjoint criterion for
-compactness, the corresponding statement for generation, and Lemma 3.1(3) for
-the approximation envelopes.
-
-Both directions are given, hence an `Iff`.  This is the invariance used when
-moving between equivalent models of `D_qc`; the two categories must share the
+A `t`-structure on `C` is transported along a triangulated equivalence `F : C ⥤ D` that commutes
+with shifts (`transportTStructure`); an object lies in its aisle or co-aisle exactly when its
+image under the quasi-inverse lies in that of `C` (`transportTStructure_le`,
+`transportTStructure_ge`).  This is the step used when
+moving weak approximation data between equivalent models of `D_qc`; the two categories share the
 hom universe `v`, because `IsCompactAb` and `Coprod` are indexed by it.
 
 Found by a member of the Ultramath run `smwur4wqg` (direction D5).

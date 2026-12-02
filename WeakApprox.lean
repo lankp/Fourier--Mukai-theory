@@ -18,14 +18,7 @@ import WeakApprox.Lemma42
 import WeakApprox.Recollement
 import WeakApprox.Lemma35
 import WeakApprox.Octahedron
-import WeakApprox.WeakApproximable
-import WeakApprox.EventualVanishing
-import WeakApprox.BoundedVanishing
-import WeakApprox.ShiftAudit
-import WeakApprox.TStructureConvention
-import WeakApprox.StatementAudit
 import WeakApprox.CompactVanishing
-import WeakApprox.NineSR
 import WeakApprox.GeneratorBridge
 import WeakApprox.Lemma433TStructure
 import WeakApprox.Setup44Vanishing
@@ -36,7 +29,6 @@ import WeakApprox.PaperSetup44M2
 import WeakApprox.PaperLemma46M2
 import WeakApprox.PaperTwoStageM2
 import WeakApprox.PaperMainMinimalM2
-import WeakApprox.PaperLemma43M2
 import WeakApprox.CompactlyGeneratedTStructure
 import WeakApprox.WeakApproxBounds
 import WeakApprox.Theorem11Paper

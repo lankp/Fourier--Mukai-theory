@@ -5,7 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import WeakApprox.PaperSetup44M2
 import WeakApprox.PaperLemma46M2
 import WeakApprox.Proposition48
-import WeakApprox.WeakApproximable
 import Mathlib.Tactic
 
 /-!

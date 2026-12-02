@@ -6,8 +6,6 @@ import WeakApprox.Setup44
 import WeakApprox.Setup44Vanishing
 import WeakApprox.Lemma4323
 import WeakApprox.Proposition48
-import WeakApprox.WeakApproximable
-import WeakApprox.EventualVanishing
 import WeakApprox.PLift
 import WeakApprox.Functoriality
 import WeakApprox.Shift
@@ -59,7 +57,14 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- Definition 2.1 with the paper's actual zero-detection condition.
 The approximation, compactness, aisle-bound and Hom-vanishing fields are
-literally those of `WeakApproximationData`. -/
+literally those of `WeakApproximationData`.
+
+The `t`-structure is Mathlib's `TStructure`, read with the paper's shift `[n]` as Mathlib's
+`⟦n⟧`: then `t.le n = (t.le 0)⟦-n⟧` and `t.ge n = (t.ge 0)⟦-n⟧` are the paper's
+`T^{≤ n} := T^{≤ 0}[-n]`, `T^{≥ n} := T^{≥ 0}[-n]` (§2.1.3); Mathlib's rotation of triangles
+(third map `-f⟦1⟧`) is the paper's TR2, its truncation triangle `τ^{≤ 0}A ⟶ A ⟶ τ^{≥ 1}A ⟶` is
+the paper's, and `truncLE n = truncLT (n + 1)`.  So the statements in `le`/`ge` and in shifts are
+the paper's under the single identification `[n] = ⟦n⟧`. -/
 @[paper LP26 "def:weak_approx" "(weak approximation data)"]
 structure PaperWeakApproximationData (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]

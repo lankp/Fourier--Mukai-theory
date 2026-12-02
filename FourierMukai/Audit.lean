@@ -254,7 +254,6 @@ open RelativeFM
 #print axioms RelativeWeakApprox.WABoundsW6.le_of_forall_hom_shift_neg_eq_zero
 #print axioms RelativeWeakApprox.WABoundsW6.ge_of_hom_vanishing
 #print axioms RelativeWeakApprox.PaperHypothesesW6.inPreferredClass_of_paperData
-#print axioms RelativeWeakApprox.PaperHypothesesW6.bnp310Input_of_tag09SR
 #print axioms RelativeWeakApprox.PaperHypothesesW6.exists_paperSetupMainMinimal
 #print axioms RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_zeroSub

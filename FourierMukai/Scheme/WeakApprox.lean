@@ -3,8 +3,6 @@ import WeakApprox.Setup44
 import WeakApprox.Setup44Vanishing
 import WeakApprox.Lemma4323
 import WeakApprox.Proposition48
-import WeakApprox.WeakApproximable
-import WeakApprox.EventualVanishing
 import WeakApprox.PLift
 import WeakApprox.Functoriality
 import WeakApprox.Shift
