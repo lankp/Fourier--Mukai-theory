@@ -6,13 +6,23 @@ If they disagree, fix the one that is out of date and say so in the commit messa
 
 ## What the project is
 
-**Goal: formalize GL26 in Lean 4**, as stated, over algebraic spaces: Guisado Villalgordo–Lank,
+**Goal now: formalize GL26 in Lean 4**, as stated, over algebraic spaces: Guisado Villalgordo–Lank,
 *Relative Fourier–Mukai theory for algebraic spaces* (arXiv:2609.01298; the target is the current
-manuscript in `manuscripts/GL26/`).  Beyond GL26 (maintainer, 2 December 2026): the repository is
-to grow into a formalization of the literature on Fourier–Mukai theory, published online with a
-structure like that of the Stacks Project; whether parts go to Mathlib is open.  So every result
-of a source carries a tag (principle 7), and the site, `COVERAGE.md` and `TODO.md` are generated
-from the tags.
+manuscript in `manuscripts/GL26/`).
+
+**Long-term nature of the repository** (maintainer, 2 December 2026): an open-source textbook on
+Fourier–Mukai theory and its applications, in the manner of the Stacks Project and Kerodon, at
+`fouriermukai.github.io`.  Its parts:
+* chapters (to be decided) whose results are text and LaTeX, each linked to its Lean code;
+* a public Lean package (dependencies: Mathlib and AxiomMath's Stacks Project only) that others
+  can use to formalize and verify their own work;
+* verification pages for preprints (GL26, LP26, ...), and a record of what of the literature is
+  formalized (past, present and future);
+* feedback by a blueprint (as AxiomMath's), pull requests, or an e-mail link, not by comments on
+  the site.
+So every result of a source carries a tag (principle 7), and the site, `COVERAGE.md` and
+`TODO.md` are generated from the tags.  Whether parts go to Mathlib is open.  The design of the
+textbook is in progress; until it is recorded here, work continues on GL26 as below.
 
 **Dependencies: only Mathlib and AxiomMath's Stacks Project** (`results/STACKS_POLICY.md`).
 Everything else GL26 needs is proved here.  Results formalized along the way (LP26, which is
