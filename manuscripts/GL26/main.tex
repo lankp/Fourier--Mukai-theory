@@ -6326,7 +6326,7 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 \begin{proposition}
 	\label{prop:derived_pullback_ideal_sheaf}
 	Let $X$ be an algebraic space.
-	Let $t\colon T\to X$ be an affine morphism of algebraic spaces and $f\colon Y \to X$ a proper flat morphism of algebraic spaces.
+	Let $t\colon T\to X$ be a morphism of algebraic spaces and $f\colon Y \to X$ a proper flat morphism of algebraic spaces.
 	Denote by $\mathcal{I}_{\Delta_f}$ (resp.\ $\mathcal{I}_{\Delta_f^\prime}$) the ideal sheaf of the diagonal morphism $\Delta_f\colon Y \to Y \times_X Y$ (resp.\ $\Delta_{f^\prime}\colon Y \times_X T \to Y \times_X Y\times_X T$).
 	Then $\mathbf{L}(t^\prime)^\ast \mathcal{I}_{\Delta_f}\cong \mathcal{I}_{\Delta_f^\prime}$ where $t^\prime\colon Y \times_X Y\times_X T \to Y \times_X Y$ is the canonical morphism.
 \end{proposition}
@@ -6374,7 +6374,7 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 	\end{displaymath}
 	The leftmost square occurs from the fact that $\Delta_{f^\prime}$ is the base change of $\Delta_f$ along $t^\prime$ (see e.g.\ proof of \cite[\href{https://stacks.math.columbia.edu/tag/03KL}{Tag 03KL}]{StacksProject}).
 	%%NOTE: See Lem 2 of 'Magic Squares' in note folder.
-	One can argue via affine base change \cite[\href{https://stacks.math.columbia.edu/tag/07U8}{Tag 07U8}]{StacksProject}, using that $t$ is affine, but we provide a different argument.
+	If $t$ is affine, one can argue via affine base change \cite[\href{https://stacks.math.columbia.edu/tag/07U8}{Tag 07U8}]{StacksProject}, but we provide a different argument, which works for any $t$.
 	We show that the base change morphism $\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y \to \mathbf{R} (\Delta_{f^\prime})_\ast \mathbf{L} s^\ast \mathcal{O}_Y \cong \mathbf{R} (\Delta_{f^\prime})_\ast \mathcal{O}_{Y\times_X T}$ of the leftmost square is an isomorphism.
 	Since $f$ and $1_Y$ are flat, $Y$ and $Y\times_X Y \times_X T$ are tor-independent over $Y \times_X Y$ by \cite[\href{https://stacks.math.columbia.edu/tag/0CTQ}{Tag 0CTQ}]{StacksProject}, applied to the commutative square formed by $1_Y$, $1_Y$, $f$, and $f$ (whose induced morphism to $Y\times_X Y$ is $\Delta_f$), and to the base change along $t$.
 	Since $f$ is proper, it is separated, and so $\Delta_f$ is quasi-compact and quasi-separated.
@@ -6919,6 +6919,7 @@ We prove versions of \cite[Proposition 6.6]{DeDeyn/Lank/ManaliRahul/Peng:2025}, 
 The difference is that loc.\ cit.\ takes place on the lisse-\'{e}tale site, and so we prove it on the small \'{e}tale site for the sake of completeness.
 This requires a placeholder:
 \begin{equation}
+	\label{def:pec}
 	\begin{minipage}{13cm}
 		An algebraic space $X$ satisfies \textbf{P.E.C.} if for any quasi-compact open immersion $U \to X$ with complement $Z$, the standard $t$-structure on $D_{\operatorname{qc},Z}(X)$ is in the preferred equivalence class.
 	\end{minipage}
@@ -7229,7 +7230,6 @@ This requires a placeholder:
 	Then \eqref{eq:i_shriek_right_amplitude} gives $i^!P\in D_{\operatorname{qc},Z\cap W}^{\leq a+1}(X)$.
 	By equivalence of the two $t$-structures, there exists $m>0$ such that
 	$i^!P\in D_{P_Z}^{\leq m}$.
-	Also, $\operatorname{Hom}(P[-n],P)=0$ for $n\gg0$.
 
 	Apply \Cref{lem:BNP_weak_version_for_glueing} to the recollement
 	above, viewed in the order

@@ -12,7 +12,8 @@ third string (`FourierMukai/Tags/Attribute.lean`).  This script
   `SpacesVerified`; `--libs` chooses) it runs `<Lib>/Tags.lean`, which imports the library and
   runs `#paper_tags`; `--tags-file F` reads that output from a file instead;
 * reads, for each source whose TeX is registered, the numbered environments of the TeX with
-  their numbers and labels (the numbers are computed from the TeX, never typed);
+  their numbers and labels (the numbers are computed from the TeX, never typed), and the
+  numbered equations whose label begins with `def:` (a definition displayed as an equation);
 
 and reports
 
@@ -49,7 +50,8 @@ import tomllib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBS = ["FourierMukai", "WeakApprox", "Spaces", "SpacesVerified"]
 FIELDS = ["authors", "title", "arxiv", "doi", "zbmath", "version"]
-RESULT_KINDS = {"theorem", "proposition", "lemma", "corollary", "definition", "lemma-definition"}
+RESULT_KINDS = {"theorem", "proposition", "lemma", "corollary", "definition", "lemma-definition",
+                "equation"}
 
 
 class InputError(Exception):
@@ -121,6 +123,7 @@ def tex_results(text):
     results, labels = [], set()
     section, appendix = 0, False
     current, depth, item = None, 0, 0
+    equation, in_equation = 0, None  # the equation counter; the line of an open `equation`
     begin = re.compile(r"\\begin\{([^}]+)\}")
     token = re.compile(r"\\appendix\b|\\section\{|\\begin\{([^}]+)\}|\\end\{([^}]+)\}|\\item\b"
                        r"|\\setcounter\{enumi\}\{(\d+)\}|" + LABEL.pattern)
@@ -134,6 +137,8 @@ def tex_results(text):
                 for counter in counters:
                     if within.get(counter) == "section":
                         counters[counter] = 0
+                if within.get("equation") == "section":
+                    equation = 0
             elif text_.startswith("\\begin"):
                 env = m.group(1)
                 if env in envs and current is None:
@@ -147,8 +152,13 @@ def tex_results(text):
                     depth, item = 0, 0
                 elif current is not None and env in ("enumerate", "itemize"):
                     depth += 1
+                elif env == "equation":
+                    equation += 1
+                    in_equation = number
             elif text_.startswith("\\end"):
                 env = m.group(2)
+                if env == "equation":
+                    in_equation = None
                 if current is not None and env == current.kind:
                     current = None
                 elif current is not None and env in ("enumerate", "itemize"):
@@ -162,6 +172,15 @@ def tex_results(text):
             else:
                 label = m.group(4)
                 labels.add(label)
+                if current is None and in_equation is not None and label.startswith("def:"):
+                    # a definition displayed as a numbered equation (GL26: `def:pec`)
+                    prefix = ""
+                    if within.get("equation") == "section":
+                        prefix = (chr(64 + section) if appendix else str(section)) + "."
+                    defined = Result("equation", "Equation", f"({prefix}{equation})", in_equation)
+                    defined.label = label
+                    results.append(defined)
+                    continue
                 if current is None or re.match(r"(eq|diag|cond|fig|tab|ft)[:_]", label):
                     continue
                 if depth == 0 and item == 0 and current.label is None:
