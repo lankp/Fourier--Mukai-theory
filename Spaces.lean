@@ -149,7 +149,7 @@ import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
 import Spaces.Mates.Monoidal
-import Spaces.Mates.ComplexTensorShift
+import Spaces.Mates.CommShiftTwoRestriction
 import Spaces.Mates.DeltaMonoidal
 import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPseudofunctor
