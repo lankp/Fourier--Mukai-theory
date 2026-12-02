@@ -80,8 +80,8 @@ Each of the following took `CompactPerfectInput A` or
   `affine_theorem_1_1_neeman_only` (pinned; LP26 Theorem 1.1,
   `thm:glueing_weak_approx`) → `affine_theorem_1_1_unconditional`;
   `satisfiesWA_of_neemanCompactPerfectInput` → `affine_satisfiesWA_of_setup` (both
-  deleted in wave 6: they took `AffineDerivedCoproducts`, which is uninhabited for
-  `A ≠ 0`, `Scheme/RefuteLargeCoproducts.lean`);
+  deleted in wave 6: they took a package of `Type (u+1)`-indexed coproducts on
+  `D(A-Mod)`, which is uninhabited for `A ≠ 0`);
   `affineCompactHomZeroAtTop_of_compactPerfectInput` → `affineCompactHomZeroAtTop`;
   `ringObject_isClassicalGeneratorOnCompacts_of_compactPerfectInput` →
   `ringObject_isClassicalGeneratorOnCompacts`;

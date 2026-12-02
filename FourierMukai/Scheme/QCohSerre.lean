@@ -22,9 +22,7 @@ affine global sections are exact when the outer two terms are quasicoherent; and
 a five-term weak-Serre lemma.  Consequently `QuasicoherentExtensionInput` **alone**
 makes `IsDQCoh X` triangulated (`isDQCohTriangulatedOfExtensionInput`) with direct
 mapping-cone closure — the strong subobject and quotient hypotheses used earlier
-are not needed for that consequence.  The strong interface
-`QuasicoherentStrongClosureInput` is false for `Spec ℤ` (`Scheme/RefuteQCohSerre.lean`);
-its assembly `quasicoherentSerreInputOfStrongClosure` was deleted in wave 6.
+are not needed for that consequence (arbitrary subobject closure fails for `Spec ℤ`).
 
 Not proved: extension closure itself, and arbitrary subobject or quotient
 closure.  No claim of full 01LA is made.  `QCohSerreExtension.lean` carries the
@@ -388,8 +386,7 @@ end WeakCohomologyWithin
 
 /-- The only geometric input still needed for the triangulated structure on
 `D_qc(X)`: extension closure of quasicoherent sheaves, Stacks Tag **01LA(6)**.
-Unlike `QuasicoherentSerreInput`, this does not ask for the stronger,
-unnecessary subobject and quotient fields. -/
+It does not ask for subobject and quotient closure. -/
 structure QuasicoherentExtensionInput (X : Scheme.{u}) : Prop where
   extensionClosed : (quasiCoherent X).IsClosedUnderExtensions
 
@@ -418,14 +415,6 @@ theorem isDQCoh_exists_coneOfExtensionInput (X : Scheme.{u})
   obtain ⟨Z, hZ, b, c, hT⟩ :=
     (IsDQCoh X).distinguished_cocone_triangle f hE hF
   exact ⟨Z, b, c, hZ, hT⟩
-
-/-- The three strong closure facts used only to build the pre-existing
-`QuasicoherentSerreInput`.  All are standard parts of Stacks Tag **01LA**;
-the first two are not needed for triangulatedness of `D_qc(X)`. -/
-structure QuasicoherentStrongClosureInput (X : Scheme.{u}) : Prop where
-  subobjects : (quasiCoherent X).IsClosedUnderSubobjects
-  quotients : (quasiCoherent X).IsClosedUnderQuotients
-  extensions : (quasiCoherent X).IsClosedUnderExtensions
 
 /-! ### Axiom audit -/
 

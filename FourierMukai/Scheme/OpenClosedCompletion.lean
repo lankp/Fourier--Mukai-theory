@@ -69,8 +69,8 @@ This module removes that dependence.
   with `IsCompactObject.{v}` rendered as `RelativeWeakApprox.IsCompactAb` and
   `IsWeakTriangulatedGenerator (singleton E)` as `IsPaperGenerator E`
   (both are "Hom from all shifts vanishes ⇒ zero").  It is taken as a named
-  hypothesis because `StacksInput.lean` is a shared file; see
-  `results/ASSUMPTIONS.md`.
+  hypothesis; it is discharged by AxiomMath in `Spaces/Stacks/Tags.lean`
+  (`RelativeFM.Spaces.Stacks.tag09SRPaper`).
 * `neeman_3_2_iii` field of `SupportedCategoryInput` -- Neeman 2024,
   Theorem 3.2(iii): the restricted standard `t`-structure on `D_qc,Z(X)` is in
   the preferred equivalence class.  Not a Stacks result and not the allowed

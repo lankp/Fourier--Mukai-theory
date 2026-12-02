@@ -33,9 +33,9 @@ for the derived categories, derived pullbacks and derived direct images of algeb
 * `pushComp f g : R(f ≫ g)_* ≅ Rg_* Rf_*` and `pushId`: the conjugates (Stacks 0D6E, uniqueness of
   adjoints), with their pseudofunctor axioms proved by conjugation (`Spaces/BaseChange/OfPull.lean`).
 
-So **no input** is used, Stacks or otherwise: in particular `DerivedPseudofunctorInput`
-(Lipman (3.6.2), GL26 Lemma 2.13 `lem:spacey_Lipman_Hashimoto`, `results/ASSUMPTIONS.md` §1b) is
-not needed for algebraic spaces.
+So **no input** is used, Stacks or otherwise: the conjugacy of the pseudofunctoriality
+isomorphisms (Lipman (3.6.2), GL26 Lemma 2.13 `lem:spacey_Lipman_Hashimoto`) is proved here for
+algebraic spaces.
 
 ## Rendering
 

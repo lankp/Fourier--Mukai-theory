@@ -18,8 +18,7 @@ composition and unit isomorphisms with the pseudofunctor axioms, adjunctions `Lf
 the conjugacy of the structure isomorphisms of `pull` and `push` (Lipman (3.6.2); in GL26 this is
 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`).  A commutative square of GL26 (diagram
 `diag:abstract_base_change`: `p : X ⟶ Z`, `q : Z' ⟶ Z`, `p' : X' ⟶ Z'`, `q' : X' ⟶ X`,
-`p ∘ q' = q ∘ p'`) is Mathlib's `CommSq p' q' q p`, i.e. `p' ≫ q = q' ≫ p`, the orientation of
-`SchemePullbackSquare` in `Scheme/Duality.lean`.
+`p ∘ q' = q ∘ p'`) is Mathlib's `CommSq p' q' q p`, i.e. `p' ≫ q = q' ≫ p`.
 
 ## Main results
 * **Lemma 7.12** (`lem:pseudofunctoriality_isos_are_conjugate`): `conjugateEquiv_lam`, the
@@ -59,21 +58,6 @@ Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
   the right mates) is Mathlib's `mateEquiv_hcomp`, `mateEquiv_vcomp`,
   `conjugateEquiv_mateEquiv_vcomp` and `mateEquiv_conjugateEquiv_vcomp`, which the proofs of
   Lemma 7.17 use.
-
-## Relation to `Scheme/Duality.lean`
-
-The formulas match that file's definitions literally: `theta` is `BaseChangeSquare.theta` (the right
-mate of `BaseChangeSquare.pullComp`, which plays the role of `(lam sq).hom`), `xi` is
-`BaseChangeSquare.lowerStarUpperCross`, and `beta` is `BaseChangeSquare.beta`.  Once
-`Scheme/Duality.lean` is given a `PullPushData` (wave 3), `thetaLeftMate_eq_theta` discharges the
-coherence
-field
-`BaseChangeCoherenceData.pushConjugate` (with `pushComp := (rho sq)`), which records Lemma 7.12
-there; `betaLeftMate_eq_beta` shows that `BaseChangeSquare.beta` also has the second description of
-7.15;
-and `theta_vert_comp`/`xi_vert_comp` are the pasting facts.  `DerivedMorphismData` in that file
-has no composition data, so it does not yet determine a `PullPushData`; `CompositeDualityData`
-(`pullComp`, `pushComp`) carries the composition isomorphisms but not their conjugacy or coherence.
 -/
 
 @[expose] public section
@@ -136,7 +120,7 @@ supplied by Lemma 2.13, `lem:spacey_Lipman_Hashimoto`).
 
 Mathlib's `Pseudofunctor (LocallyDiscrete S) Cat` is not used because the morphisms and
 2-morphisms of Mathlib's `Cat` are now wrapped in structures (`Cat.Hom`, `Cat.Hom₂`), which would
-put a coercion between every statement here and the functors of `Scheme/Duality.lean`. -/
+put a coercion between every statement here and the functors it is applied to. -/
 structure PullPushData (S : Type u) [Category.{v} S] where
   /-- The category attached to a space (in GL26, `D_qc(X)`). -/
   obj : S → Type u₁
@@ -219,14 +203,12 @@ section Square
 variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
 
 /-- The pseudofunctoriality isomorphism `λ_□ : L(p')^* Lq^* ≅ L(q')^* Lp^*` of the commutative
-square `p' ≫ q = q' ≫ p` (GL26 Lemma 7.12; Mathlib order `pull q ⋙ pull p' ≅ pull p ⋙ pull q'`,
-the orientation of `BaseChangeSquare.pullComp` in `Scheme/Duality.lean`). -/
+square `p' ≫ q = q' ≫ p` (GL26 Lemma 7.12; Mathlib order `pull q ⋙ pull p' ≅ pull p ⋙ pull q'`). -/
 def lam (sq : CommSq p' q' q p) : P.pull q ⋙ P.pull p' ≅ P.pull p ⋙ P.pull q' :=
   (P.pullComp p' q).symm ≪≫ eqToIso (by rw [sq.w]) ≪≫ P.pullComp q' p
 
 /-- The pseudofunctoriality isomorphism `ρ_□ : Rp_* Rq'_* ≅ Rq_* Rp'_*` of the commutative square
-(Mathlib order `push q' ⋙ push p ≅ push p' ⋙ push q`, the orientation of
-`BaseChangeCoherenceData.pushComp` in `Scheme/Duality.lean`). -/
+(Mathlib order `push q' ⋙ push p ≅ push p' ⋙ push q`). -/
 def rho (sq : CommSq p' q' q p) : P.push q' ⋙ P.push p ≅ P.push p' ⋙ P.push q :=
   (P.pushComp q' p).symm ≪≫ eqToIso (by rw [sq.w]) ≪≫ P.pushComp p' q
 
@@ -247,8 +229,7 @@ theorem conjugateEquiv_lam (sq : CommSq p' q' q p) :
 
 /-- **Lemma-Definition 7.13** (`def:upper_star_lower_star_bc`), description (2): the `^*`-`_*` base
 change morphism `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` as the right mate of `λ_□` with respect to
-`Lp^* ⊣ Rp_*` and `L(p')^* ⊣ Rp'_*`.  This is literally the formula of
-`BaseChangeSquare.theta` in `Scheme/Duality.lean`. -/
+`Lp^* ⊣ Rp_*` and `L(p')^* ⊣ Rp'_*`. -/
 def theta (sq : CommSq p' q' q p) : P.push p ⋙ P.pull q ⟶ P.pull q' ⋙ P.push p' :=
   mateEquiv (P.adj p) (P.adj p') (P.lam sq).hom
 
@@ -258,10 +239,7 @@ def thetaLeftMate (sq : CommSq p' q' q p) : P.push p ⋙ P.pull q ⟶ P.pull q' 
   (mateEquiv (P.adj q') (P.adj q)).symm (P.rho sq).hom
 
 /-- **Lemma-Definition 7.13** (`def:upper_star_lower_star_bc`): the two descriptions of `θ_□` agree.
-Proof as in the paper: Lemma 7.12 and Lemma 7.6 (Mathlib `iterated_mateEquiv_conjugateEquiv`).
-
-This is exactly the field `BaseChangeCoherenceData.pushConjugate` of `Scheme/Duality.lean` for
-`pushComp := ρ_□`. -/
+Proof as in the paper: Lemma 7.12 and Lemma 7.6 (Mathlib `iterated_mateEquiv_conjugateEquiv`). -/
 @[paper GL26 "def:upper_star_lower_star_bc" "abstract setting"]
 theorem thetaLeftMate_eq_theta (sq : CommSq p' q' q p) : P.thetaLeftMate sq = P.theta sq := by
   have h := iterated_mateEquiv_conjugateEquiv (P.adj p) (P.adj p') (P.adj q) (P.adj q')
@@ -280,8 +258,7 @@ variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' 
 
 /-- **Definition 7.14** (`def:lower_star_upper_cross_bc`): given right adjoints `Rp_* ⊣ p^×` and
 `Rp'_* ⊣ (p')^×`, the `_*`-`^×` base change morphism `ξ_□ : Rq'_*(p')^× ⟶ p^× Rq_*` is the right
-conjugate of `θ_□`.  Same formula as `BaseChangeSquare.lowerStarUpperCross` in
-`Scheme/Duality.lean`. -/
+conjugate of `θ_□`. -/
 @[paper GL26 "def:lower_star_upper_cross_bc" "abstract setting"]
 def xi (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp') :
     Cp' ⋙ P.push q' ⟶ P.push q ⋙ Cp :=
@@ -302,8 +279,7 @@ lemma isIso_theta_of_isIso_xi (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp)
 
 /-- **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`), description (1): for invertible
 `θ_□`, the `^*`-`^×` base change morphism `β_□ : L(q')^* p^× ⟶ (p')^× Lq^*` is the right mate of
-`θ_□⁻¹` with respect to `Rp_* ⊣ p^×` and `Rp'_* ⊣ (p')^×`.  Same formula as
-`BaseChangeSquare.beta` in `Scheme/Duality.lean`. -/
+`θ_□⁻¹` with respect to `Rp_* ⊣ p^×` and `Rp'_* ⊣ (p')^×`. -/
 noncomputable def beta (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp')
     [IsIso (P.theta sq)] : Cp ⋙ P.pull q' ⟶ P.pull q ⋙ Cp' :=
   mateEquiv cp cp' (inv (P.theta sq))
