@@ -1718,8 +1718,6 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 	Let $f\colon Y \to X$ be a morphism of algebraic spaces and $E\in D(X)$.
 	If $E$ is pseudocoherent (resp.\ $\operatorname{Perf}(X)$), then $\mathbf{L}f^\ast E$ is pseudocoherent (resp.\ $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$).
 	Additionally, if $E\in D_{\operatorname{qc}}(X)$ and $f$ is flat, surjective and quasi-compact, then $E$ is pseudocoherent whenever $\mathbf{L}f^\ast E$ is pseudocoherent.
-	%%NOTE: `If moreover' keeps the hypotheses of the previous sentence ($E\in D_{\operatorname{qc}}(X)$, $f$ flat, surjective and quasi-compact). Read alone, the claim fails, e.g. for $f$ not surjective. The proof uses them.
-	If moreover $X$ and $Y$ are Noetherian, then $E\in \operatorname{Perf}(X)$ whenever $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$.
 \end{lemma}
 
 \begin{proof}
@@ -1730,21 +1728,6 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 	Recall that an object is pseudocoherent if, and only if, the condition of \cite[\href{https://stacks.math.columbia.edu/tag/08FT}{Tag 08FT}]{StacksProject} holds for every integer $m$.
 	As $E\in D_{\operatorname{qc}}(X)$, \cite[\href{https://stacks.math.columbia.edu/tag/0DL1}{Tag 0DL1}]{StacksProject} shows that, for each integer $m$, this condition holds for $E$ whenever it holds for $\mathbf{L}f^\ast E$.
 	Hence, $E$ is pseudocoherent.
-
-	%%NOTE: The argument below is the one of the formalization. The earlier argument reduced to schemes and used faithfully flat descent of perfect complexes on Noetherian schemes \cite[Proposition 22.52]{Gortz/Wedhorn:2023}; in the formalization only the version for rings is available (Tag 068T).
-	%%NOTE: \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class} and \Cref{prop:perfectness} are stated after this lemma. Their proofs use the first two claims of this lemma only, so there is no circularity.
-	Assume moreover that $X$ and $Y$ are Noetherian and $\mathbf{L}f^\ast E$ is perfect.
-	One can reduce to schemes and use \cite[Proposition 22.52]{Gortz/Wedhorn:2023}, but we provide a different argument.
-	It uses \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class,prop:perfectness}, whose proofs do not rely on this claim.
-	Since a perfect complex is pseudocoherent, the previous claim shows that $E$ is pseudocoherent.
-	As $Y$ is quasi-compact, the perfect complex $\mathbf{L}f^\ast E$ has bounded cohomology.
-	Hence, $E\in D^b_{\operatorname{qc}}(X)$ by \Cref{lem:zero_object_via_covers}, because $f$ is flat and surjective.
-	Let $p\in |X|$.
-	Since $f$ is surjective, there is $q\in |Y|$ with $f(q)=p$.
-	Choose a representative $y\colon \operatorname{Spec}(k) \to Y$ of $q$.
-	Then $f\circ y$ is a representative of $p$, and $\mathbf{L}(f\circ y)^\ast E\cong \mathbf{L}y^\ast \mathbf{L}f^\ast E$ is perfect by the first claim; that is, $\mathbf{L}(f\circ y)^\ast E\in D^b_{\operatorname{coh}}(k)$.
-	By \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class}, $\mathbf{L}t^\ast E\in D^b_{\operatorname{coh}}(L)$ for every representative $t\colon \operatorname{Spec}(L) \to X$ of $p$.
-	As $p$ was arbitrary, \Cref{prop:perfectness} (specifically, $\eqref{prop:perfectness4} \implies \eqref{prop:perfectness1}$) shows that $E$ is perfect.
 \end{proof}
 
 \begin{lemma}
@@ -1842,6 +1825,8 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 		\item \label{prop:perfectness6} $\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(E, \mathbf{R} i_\ast \mathcal{O}_{\operatorname{Spec}(k)})\in D^b_{\operatorname{qc}}(X)$ for all $i\colon \operatorname{Spec}(k) \to X$ that represents any $p\in |X|$.
 	\end{enumerate}
 	Moreover, $\eqref{prop:perfectness4} \implies \eqref{prop:perfectness1}$ holds for every quasi-compact algebraic space $X$ and every pseudocoherent $E\in D^b_{\operatorname{qc}}(X)$.
+	Lastly, let $f\colon Y \to X$ be a flat surjective morphism of Noetherian algebraic spaces and $E\in D_{\operatorname{qc}}(X)$.
+	If $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$, then $E\in \operatorname{Perf}(X)$.
 \end{proposition}
 
 \begin{proof}
@@ -1859,7 +1844,20 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 
 	Lastly, \Cref{lem:pullback_is_perfect_iff_closed_pt,lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class} imply that $\eqref{prop:perfectness4} \iff \eqref{prop:perfectness4_some} \iff \eqref{prop:perfectness4_any_closed} \iff \eqref{prop:perfectness4_some_closed}$; see \cite[\href{https://stacks.math.columbia.edu/tag/08H4}{Tag 08H4}]{StacksProject} and \Cref{rmk:topological_fact_for_stacks}.
 
-	Finally, the first paragraph of the proof of \Cref{lem:45} shows $\eqref{prop:perfectness4} \implies \eqref{prop:perfectness1}$ and only uses that $X$ is quasi-compact, which proves the last claim.
+	Next, the first paragraph of the proof of \Cref{lem:45} shows $\eqref{prop:perfectness4} \implies \eqref{prop:perfectness1}$ and only uses that $X$ is quasi-compact.
+
+	Finally, we prove the last claim.
+	Let $f\colon Y \to X$ be a flat surjective morphism of Noetherian algebraic spaces, and let $E\in D_{\operatorname{qc}}(X)$ satisfy $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$.
+	One can reduce to schemes and use \cite[Proposition 22.52]{Gortz/Wedhorn:2023}, but we provide a different argument.
+	As $Y$ is quasi-compact and $X$ is quasi-separated, $f$ is quasi-compact \cite[\href{https://stacks.math.columbia.edu/tag/073B}{Tag 073B}]{StacksProject}.
+	Since a perfect complex is pseudocoherent, \Cref{lem:pseudocoherence_affine_faithfully_flat_cover} shows that $E$ is pseudocoherent.
+	As $Y$ is quasi-compact, the perfect complex $\mathbf{L}f^\ast E$ has bounded cohomology.
+	Hence, $E\in D^b_{\operatorname{qc}}(X)$ by \Cref{lem:zero_object_via_covers}, because $f$ is flat and surjective.
+	Let $p\in |X|$.
+	Since $f$ is surjective, there is $q\in |Y|$ with $f(q)=p$.
+	Choose a representative $y\colon \operatorname{Spec}(k) \to Y$ of $q$.
+	Then $f\circ y$ is a representative of $p$, and $\mathbf{L}(f\circ y)^\ast E\cong \mathbf{L}y^\ast \mathbf{L}f^\ast E$ is perfect; that is, $\mathbf{L}(f\circ y)^\ast E\in D^b_{\operatorname{qc}}(\operatorname{Spec}(k))$.
+	As $p$ was arbitrary, $\eqref{prop:perfectness4_some} \implies \eqref{prop:perfectness1}$ shows that $E$ is perfect.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4424,7 +4422,10 @@ Vertical pasting is obtained by a dual argument, see \Cref{rem:hor_pasting_bc2,r
 \end{lemma}
 
 \begin{proof}
-	See \cite[\href{https://stacks.math.columbia.edu/tag/0D6G}{Tags 0D6G}, \href{https://stacks.math.columbia.edu/tag/04LX}{04LX}, \href{https://stacks.math.columbia.edu/tag/03LV}{03LV}, \href{https://stacks.math.columbia.edu/tag/04JA}{04JA}, \href{https://stacks.math.columbia.edu/tag/03DH}{03DH}, \href{https://stacks.math.columbia.edu/tag/0735}{0735}, \href{https://stacks.math.columbia.edu/tag/015F}{015F}, \href{https://stacks.math.columbia.edu/tag/06YY}{06YY}, and \href{https://stacks.math.columbia.edu/tag/08FH}{08FH}]{StacksProject}.
+	One can deduce this from \cite[\href{https://stacks.math.columbia.edu/tag/0D6G}{Tags 0D6G}, \href{https://stacks.math.columbia.edu/tag/04LX}{04LX}, \href{https://stacks.math.columbia.edu/tag/03LV}{03LV}, \href{https://stacks.math.columbia.edu/tag/04JA}{04JA}, \href{https://stacks.math.columbia.edu/tag/03DH}{03DH}, \href{https://stacks.math.columbia.edu/tag/0735}{0735}, \href{https://stacks.math.columbia.edu/tag/015F}{015F}, \href{https://stacks.math.columbia.edu/tag/06YY}{06YY}, and \href{https://stacks.math.columbia.edu/tag/08FH}{08FH}]{StacksProject}, but we provide a different argument.
+	Since $q$ is \'{e}tale, it is flat.
+	Hence, the fibered square \eqref{diag:abstract_base_change} is tor-independent by \Cref{lem:fm_cube_locally_finite_tor_dimension}.
+	Therefore, $\vartheta_\square$ is an isomorphism \cite[\href{https://stacks.math.columbia.edu/tag/08IR}{Tag 08IR}]{StacksProject}.
 \end{proof}
 
 \begin{lemma}
