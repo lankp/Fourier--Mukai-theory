@@ -91,17 +91,6 @@ open RelativeFM
 #print axioms RelativeFM.FMCube.constFMCube_flatBaseChangeLeft
 #print axioms RelativeFM.FMCube.constFMCube_flatBaseChangeRight
 #print axioms RelativeFM.FMCube.constFMCube_projectionFormula
--- GL26 §7.2 wired into `Scheme/Duality.lean` (`Scheme/DualityMates.lean`):
-#print axioms RelativeFM.DualityMates.BaseChangeCoherenceData.pushComp_hom_eq
-#print axioms RelativeFM.DualityMates.BaseChangeCoherenceData.subsingleton
-#print axioms RelativeFM.DualityMates.DerivedPseudofunctorInput.lemma_7_12
-#print axioms RelativeFM.DualityMates.DerivedPseudofunctorInput.coherence
-#print axioms RelativeFM.DualityMates.DerivedPseudofunctorInput.coherence_eq
-#print axioms RelativeFM.DualityMates.DerivedPseudofunctorInput.lemma_7_15
-#print axioms RelativeFM.DualityMates.DerivedPseudofunctorInput.lemma_7_17_theta
-#print axioms RelativeFM.DualityMates.DerivedPseudofunctorInput.lemma_7_17_lowerStarUpperCross
-#print axioms RelativeFM.DualityMates.trivialInput
-#print axioms RelativeFM.DualityMates.trivialInput_isIso_theta
 #print axioms RelativeFM.mates_hom_square
 #print axioms RelativeFM.mates_hom_square_eq_mate
 #print axioms RelativeFM.mate_eq_tfae
@@ -230,21 +219,11 @@ open RelativeFM
 #print axioms RelativeFM.commShift_eq_rightAdjointCommShift_of_isTrinatural_unit
 #print axioms RelativeFM.commShiftIso_inv_eq_mate_of_isTrinatural_unit
 #print axioms RelativeFM.isEquivalence_iff_exists_isTrinatural
-#print axioms RelativeFM.lemma_2_25
-#print axioms RelativeFM.Noetherian.lemma_2_25Statement_proved
-#print axioms RelativeFM.AffineDiagonalContext.affine_lemma_2_25
-#print axioms RelativeFM.DerivedDiagonalInput.identityIso
-#print axioms RelativeFM.DiagonalFunctorialityInput.identityTransformIso
 
 #print axioms RelativeFM.RegularCompact.ringObject_isCompactAb
 #print axioms RelativeFM.RegularCompact.affine_satisfiesPaperWA
 #print axioms RelativeFM.RegularCompact.principalSupported_satisfiesPaperWA
 #print axioms RelativeFM.RegularCompact.neemanWeakApproximability_spec
-#print axioms RelativeFM.Recollement.JUpperConstruction.adjunction
-#print axioms RelativeFM.Recollement.JUpperConstruction.jStarAdjOfIShriek
-#print axioms RelativeFM.Recollement.JUpperConstruction.affineRecollementInputOfIShriek
-#print axioms RelativeFM.Recollement.JUpperConstruction.affineRecollementInputOfStacks0E55
-#print axioms RelativeFM.Recollement.JUpperConstruction.affineRecollementInputOfExactCoextension
 
 -- Wave 3: open/closed glue without per-package completion (`Scheme/OpenClosedCompletion.lean`)
 #print axioms RelativeFM.OpenClosedCompletionW3.exists_changeGenerator
@@ -252,7 +231,6 @@ open RelativeFM
 #print axioms RelativeFM.OpenClosedCompletionW3.OpenClosedFrame.exists_paperData
 #print axioms RelativeFM.OpenClosedCompletionW3.compact_open_closed_glue_of_frameInput
 #print axioms RelativeFM.OpenClosedCompletionW3.neemanSupported_of_qcqs_of_frameInput
-#print axioms RelativeFM.KoszulInputs.not_koszulScalarSupportInput
 #print axioms RelativeFM.KoszulInputs.scalarConeData_isSupported
 #print axioms RelativeFM.KoszulInputs.scalarConeData_le_zero
 #print axioms RelativeFM.KoszulInputs.idealSupportedCoproductInput
@@ -276,25 +254,6 @@ open RelativeFM
 #print axioms RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported
 #print axioms RelativeFM.NeemanAffineSupport.satisfiesPaperWA_idealSupported
 #print axioms RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg
--- Wave 6 (vacuity-refutations): F1--F3 of `results/OPEN_INPUTS.md` §0, proved false in the tree
-#print axioms RelativeFM.VacuityF1.not_hasCoproducts_affineD
-#print axioms RelativeFM.VacuityF1.isEmpty_affineDerivedCoproducts
-#print axioms RelativeFM.VacuityF1.affine_theorem_1_1_unconditional_hypotheses_false
-#print axioms RelativeFM.VacuityF1.affine_theorem_1_1_stacks07LT_hypotheses_false
-#print axioms RelativeFM.VacuityF2.not_isGenerator_of_isCompactAb_int
-#print axioms RelativeFM.VacuityF2.isEmpty_weakApproximationData_int
-#print axioms RelativeFM.VacuityF2.not_satisfiesWA_int
-#print axioms RelativeFM.VacuityF2.isEmpty_setupMainMinimal_int
-#print axioms RelativeFM.VacuityF2.isCompactAb_affineQhComparison_inverse
-#print axioms RelativeFM.VacuityF2.smallPerf_of_isCompactAb
-#print axioms RelativeFM.VacuityF2.not_isGenerator_of_isCompactAb_smallInt
-#print axioms RelativeFM.VacuityF2.isEmpty_weakApproximationData_smallInt
-#print axioms RelativeFM.VacuityF2.not_satisfiesWA_smallInt
-#print axioms RelativeFM.VacuityF2.isEmpty_setupMainMinimal_smallInt
-#print axioms RelativeFM.VacuityF2.affine_theorem_1_1_small_hypotheses_false_int
-#print axioms RelativeFM.VacuityF3.not_quasiCoherent_isClosedUnderSubobjects_spec_int
-#print axioms RelativeFM.VacuityF3.not_quasicoherentSerreInput_spec_int
-#print axioms RelativeFM.VacuityF3.not_quasicoherentStrongClosureInput_spec_int
 -- LP26 Theorem 1.1 with the paper's hypotheses (wave 6, `WeakApprox/Theorem11Paper.lean`):
 #print axioms RelativeWeakApprox.CompactTStructureW6.compactTStructure_le_zero
 #print axioms RelativeWeakApprox.WABoundsW6.bnp_3_10_1

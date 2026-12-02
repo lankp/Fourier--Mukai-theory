@@ -10,10 +10,7 @@ import Spaces.Statements.NonVacuity
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), current
 manuscript.  The headline results are stated as `Prop`s over the algebraic-space layer
 (`Spaces/`, on AxiomMath/Stacks' definitions), with the paper's hypotheses, in namespace
-`RelativeFM.Spaces.Statements`.  They are *targets*: nothing here proves them.  They supersede
-the interface targets of `FourierMukai/Paper/Statements.lean`, whose abstract `FMSetup` and
-`MorphismContext` do not tie the functors to any geometry (`Paper/InterfaceAudit.lean`) and
-several of which carry `True` placeholder hypotheses.
+`RelativeFM.Spaces.Statements`.  They are *targets*: nothing here proves them.
 
 * `Spaces/Statements/Notions.lean`: the vocabulary (Noetherian, proper, flat, finite type,
   quasi-affine; `|X|`, closed points, representatives; the cube of Setup 2.20, `L(t')^*K`,
@@ -28,18 +25,18 @@ by AxiomMath's notion of Noetherian algebraic space; always satisfied, AxiomMath
 
 ## The statements
 
-| GL26 result | TeX label | Lean name | supersedes (`Paper/Statements.lean`) | gap |
-|---|---|---|---|---|
-| Theorem 1.2 (= Thm 12.9; `fm` clause = Thm 12.3 + Cor 12.4) | `thm:fm_locus` | `theorem_1_2Statement` | `theorem_1_2_open`, `theorem_1_2_baseChange` | none |
-| Theorem 12.9 | `thm:fm_locus_weak_approx` | `theorem_12_9Statement` | `theorem_1_2_open`, `theorem_1_2_baseChange` | none |
-| Corollary 12.4 | `cor:deform` | `corollary_12_4Statement` | `theorem_1_2_baseChange` (relatively perfect case) | none |
-| Theorem 1.3 (= Props 6.2 + 6.8) | `thm:stacky_all_coincide` | `theorem_1_3Statement` | `theorem_1_3` | none |
-| Theorem 1.6 | `introthm:descent_ascent` | `theorem_1_6Statement` | `theorem_1_6` | none |
-| Theorem 10.13 | `thm:descent_ascent` | `theorem_10_13Statement` | `theorem_1_6` | none |
-| Corollary 6.18 | `cor:noetherian_base_change_for_relative_perfectness` | `corollary_6_18Statement` | `corollary_6_18` | none |
-| Lemma 12.2 | `lem:independence_for_rep_with_ff_or_eq` | `lemma_12_2Statement` | `lemma_12_2` | none |
-| Theorem 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | `theorem_12_3Statement` | `theorem_12_3` | none |
-| Theorem 1.7 (= Prop 11.4) | `thm:elliptic_fibration_autoequivalence` | **not stated** | `theorem_1_7` (not superseded) | needs AxiomMath definitions outside the import list (Gorenstein morphisms of spaces, genus, geometric integrality of fibres, the ideal sheaf of the diagonal) |
+| GL26 result | TeX label | Lean name | gap |
+|---|---|---|---|
+| Theorem 1.2 (= Thm 12.9; `fm` clause = Thm 12.3 + Cor 12.4) | `thm:fm_locus` | `theorem_1_2Statement` | none |
+| Theorem 12.9 | `thm:fm_locus_weak_approx` | `theorem_12_9Statement` | none |
+| Corollary 12.4 | `cor:deform` | `corollary_12_4Statement` | none |
+| Theorem 1.3 (= Props 6.2 + 6.8) | `thm:stacky_all_coincide` | `theorem_1_3Statement` | none |
+| Theorem 1.6 | `introthm:descent_ascent` | `theorem_1_6Statement` | none |
+| Theorem 10.13 | `thm:descent_ascent` | `theorem_10_13Statement` | none |
+| Corollary 6.18 | `cor:noetherian_base_change_for_relative_perfectness` | `corollary_6_18Statement` | none |
+| Lemma 12.2 | `lem:independence_for_rep_with_ff_or_eq` | `lemma_12_2Statement` | none |
+| Theorem 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | `theorem_12_3Statement` | none |
+| Theorem 1.7 (= Prop 11.4) | `thm:elliptic_fibration_autoequivalence` | `theorem_1_7SpacesStatement` (`Spaces/Elliptic/Statement.lean`) | none |
 
 "none" means: hypotheses and conclusion as in the manuscript, read through the conventions of
 `Notions.lean` (AxiomMath's model of `|X|` and of its representatives; "on `D_qc`" and "on

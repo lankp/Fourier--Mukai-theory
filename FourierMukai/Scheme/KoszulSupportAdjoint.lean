@@ -16,8 +16,7 @@ the principal local-cohomology adjoints `AffineLocalCohomology.jShriekAdj`
 ambient colimits and its inclusion preserves them
 (`isClosedUnderColimitsOfShape_of_adjunction`).
 
-These declarations were proved in wave 3 in `KoszulInputs.lean` and are moved
-here unchanged so that `IdealNeemanM1.lean` can use them.  Nothing is assumed.
+They are used by `IdealNeemanM1.lean`.  Nothing is assumed.
 -/
 
 @[expose] public section

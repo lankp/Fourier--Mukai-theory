@@ -15,8 +15,8 @@ import Mathlib.Tactic
 
 This file used to package LP26 Setup 4.4 (`setup:standing`) as the structure
 `Setup44`, with `IsGenerator` (morphism separation) for "compact generator".
-That form is vacuous at `D(ℤ)` (`RelativeFM.VacuityF2`), and `Setup44` with its
-lemmas was deleted in wave 8 together with the pinned endpoint
+That form is empty at `D(ℤ)` (no compact object of `D(ℤ)` separates morphisms), and `Setup44`
+with its lemmas was deleted in wave 8 together with the pinned endpoint
 `SetupMainMinimal.theorem_1_1` that used it (`results/OPEN_INPUTS.md` row 7.3).
 The paper's Setup 4.4 is `PaperM2.PaperSetup44M2` (`WeakApprox/PaperSetup44M2.lean`).
 

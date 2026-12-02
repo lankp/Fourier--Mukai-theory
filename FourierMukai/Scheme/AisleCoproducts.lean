@@ -7,7 +7,13 @@ after WeakApprox.Proposition48 and WeakApprox.CompactVanishing.
 import WeakApprox.Proposition48
 import WeakApprox.Setup44
 import WeakApprox.CompactVanishing
-import WeakApprox.MainMinimal
+import WeakApprox.Setup44Vanishing
+import WeakApprox.Lemma4323
+import WeakApprox.WeakApproximable
+import WeakApprox.EventualVanishing
+import WeakApprox.PLift
+import WeakApprox.Functoriality
+import WeakApprox.Shift
 import Mathlib.CategoryTheory.Monad.Limits
 import FourierMukai.Scheme.AffineBoundedAboveCoproducts
 import FourierMukai.Scheme.AffineUniverse

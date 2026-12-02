@@ -2,7 +2,15 @@
 Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import WeakApprox.MainMinimal
+import WeakApprox.Setup44
+import WeakApprox.Setup44Vanishing
+import WeakApprox.Lemma4323
+import WeakApprox.Proposition48
+import WeakApprox.WeakApproximable
+import WeakApprox.EventualVanishing
+import WeakApprox.PLift
+import WeakApprox.Functoriality
+import WeakApprox.Shift
 import WeakApprox.GeneratorBridge
 import FourierMukai.Tags.Attribute
 

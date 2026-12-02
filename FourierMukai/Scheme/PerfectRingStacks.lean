@@ -17,7 +17,8 @@ compact ⇔ perfect biconditional.  This file makes that precise.
   den Bergh/Neeman interface by this one directed Stacks input.  No Stacks 09SR or
   separate Hom-vanishing input is used.  (The affine Theorem 1.1 endpoints
   `affine_theorem_1_1_stacks07LT` and `..._of_compactToPerfectInput` were deleted in
-  wave 6: they took `AffineDerivedCoproducts`, uninhabited for `A ≠ 0`.)
+  wave 6: they took a package of `Type (u+1)`-indexed coproducts on `D(A-Mod)`, uninhabited
+  for `A ≠ 0`.)
 * `affine_perfectHomZero` is the affine form of Stacks Tag **09MB**
   (Lemma 75.17.2(2): `Ext^n(K,L) = 0` for all but finitely many `n` when `K` is
   perfect and `L` bounded); GL26 cites the same vanishing step to Tag **0GFH**.
