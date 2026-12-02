@@ -31,3 +31,22 @@ Known points (not exhaustive):
 Files: the `Spaces/` and `SpacesVerified/` modules of these sections, `results/SUGGESTIONS.md`
 (entries of these sections only).  Not `COVERAGE.md`.  Report a table: result, classification,
 what was done.
+
+## Addendum (maintainer, 2 December 2026): the Lean follows the manuscript
+
+For coherence, the Lean statements **and proofs** follow the manuscripts in `manuscripts/`:
+
+* *Statements.*  Each numbered result has a declaration whose statement is the manuscript's.
+  Where the tree has a more general form, keep it as the general lemma and state the
+  manuscript's result as a corollary of it (principle 7); the index entry points at the
+  manuscript's form.
+* *Proofs.*  Where the Lean proof takes another route than the manuscript's proof, re-prove the
+  result along the manuscript's route (same intermediate results, in the same order, citing the
+  same lemmas of the paper), and delete the `Deviation (proof):` paragraph.  Keep the old proof
+  only as the proof of a general lemma that is still used.
+* *What cannot be done in this task.*  If following the manuscript needs a result that is
+  missing (for example a Stacks tag absent from AxiomMath), do not work around it: report the
+  result, the step of the manuscript and what is missing, and go on to the next result.
+* `results/SUGGESTIONS.md` is read-only and will be deleted at the merge.  At the end no
+  `Deviation (statement):` or `Deviation (proof):` paragraph should remain in your sections
+  except those listed in your report with the reason.

@@ -162,21 +162,16 @@ to you.
    is formalized first, then the results that depend on it, and nothing downstream is merged
    until the pins of the results that cite the section are identical or deliberately re-recorded.
 
-16. **Mathlib standards** (maintainer, 2 December 2026; `CLAUDE.md`, principle 7).  Full standards for the Mathlib-only layers; naming and style for
-   the AxiomMath-based layers.  Organize it as direct tasks, one directory per task, each with:
-   the rename table `results/swarm/wave15/renames/<dir>.tsv` (old name, new name, one per
-   line), the hypotheses to drop or weaken, the general lemmas to move out, and the linter to
-   pass (`lake build` without warnings in the files of the task).  Each task adds the index
-   entries of its numbered results to `Index/GL26.lean` or `Index/LP26.lean`.  Renames go
-   through the whole tree in one commit per directory (`COVERAGE.md`, pins, docstrings,
-   audits).  Before re-recording a pin: `python3 scripts/check_renames.py <tsv> <old baseline>
-   <new baseline>` must report that the baselines agree modulo the table; a generalized
-   statement is listed by the worker and re-pinned by hand after reading.  Merge one directory
-   at a time through `staging/orchestrator`, and rerun `scripts/verify_all.sh` at the end.
-   Order: the pilot (`FourierMukai/SphericalTwist/`, which also writes the script and the
-   index scaffolding), then `FourierMukai/Prelim/`, the other Mathlib-only directories, and
-   last `Spaces/` and `SpacesVerified/` directory by directory, after the check of that
-   directory's statements against the manuscript (procedure 15 (d)–(e)) is merged.
+16. **Mathlib's conventions and tags** (maintainer, 2 December 2026; `CLAUDE.md`, principle 7).
+   One directory per task, each with: the rename table `results/swarm/wave15/renames/<dir>.tsv`
+   (applied through the whole tree with `scripts/apply_renames.py`, one commit per directory),
+   the `@[paper …]` tags of its results, and no linter warning in its files.  Before
+   re-recording a pin: `python3 scripts/check_renames.py <tsv> <old baseline> <new baseline>`
+   must report that the baselines agree modulo the table.  `scripts/tags.py` must pass on the
+   merged tree.  Merge one directory at a time through `staging/orchestrator`, and rerun
+   `scripts/verify_all.sh` at the end.  Order: `FourierMukai/Prelim/`, the other Mathlib-only
+   directories, then `Spaces/` and `SpacesVerified/` directory by directory, each after its
+   statements and proofs are in line with the manuscript (procedure 15 (d)–(e)).
 
 ## Infrastructure
 
