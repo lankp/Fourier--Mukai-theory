@@ -13,7 +13,8 @@ and now take Stacks 09SR.  They, `SetupMainMinimal.replaceMiddleTStructure` and
 `SetupMainMinimal.theorem_1_1_of_middleAisleCoproducts_of_compactHomZeroAtTop` were
 deleted in wave 7 (`results/OPEN_INPUTS.md` row 7.3: the `IsGenerator` form, F2).
 -/
-import FourierMukai.Scheme.AisleCoproducts
+import FourierMukai.Scheme.KProjectiveResolution
+import FourierMukai.Scheme.AffineUniverse
 import FourierMukai.Scheme.AffineMain
 
 @[expose] public section
