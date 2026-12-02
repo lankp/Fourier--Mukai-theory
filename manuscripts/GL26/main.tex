@@ -1718,7 +1718,8 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 	Let $f\colon Y \to X$ be a morphism of algebraic spaces and $E\in D(X)$.
 	If $E$ is pseudocoherent (resp.\ $\operatorname{Perf}(X)$), then $\mathbf{L}f^\ast E$ is pseudocoherent (resp.\ $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$).
 	Additionally, if $E\in D_{\operatorname{qc}}(X)$ and $f$ is flat, surjective and quasi-compact, then $E$ is pseudocoherent whenever $\mathbf{L}f^\ast E$ is pseudocoherent.
-	Moreover, if $X$ and $Y$ are Noetherian, then $E\in \operatorname{Perf}(X)$ whenever $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$.
+	%%NOTE: `If moreover' keeps the hypotheses of the previous sentence ($E\in D_{\operatorname{qc}}(X)$, $f$ flat, surjective and quasi-compact). Read alone, the claim fails, e.g. for $f$ not surjective. The proof uses them.
+	If moreover $X$ and $Y$ are Noetherian, then $E\in \operatorname{Perf}(X)$ whenever $\mathbf{L}f^\ast E\in \operatorname{Perf}(Y)$.
 \end{lemma}
 
 \begin{proof}
@@ -1730,24 +1731,20 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 	As $E\in D_{\operatorname{qc}}(X)$, \cite[\href{https://stacks.math.columbia.edu/tag/0DL1}{Tag 0DL1}]{StacksProject} shows that, for each integer $m$, this condition holds for $E$ whenever it holds for $\mathbf{L}f^\ast E$.
 	Hence, $E$ is pseudocoherent.
 
+	%%NOTE: The argument below is the one of the formalization. The earlier argument reduced to schemes and used faithfully flat descent of perfect complexes on Noetherian schemes \cite[Proposition 22.52]{Gortz/Wedhorn:2023}; in the formalization only the version for rings is available (Tag 068T).
+	%%NOTE: \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class} and \Cref{prop:perfectness} are stated after this lemma. Their proofs use the first two claims of this lemma only, so there is no circularity.
 	Assume moreover that $X$ and $Y$ are Noetherian and $\mathbf{L}f^\ast E$ is perfect.
-	Choose any \'{e}tale morphism $s\colon U \to X$ from a scheme.
-	Consider the fibered square
-	\begin{displaymath}
-		\begin{tikzcd}
-			{Y\times_X U} & U \\
-			Y & {X.}
-			\arrow["{f^\prime}", from=1-1, to=1-2]
-			\arrow["{s^\prime}"', from=1-1, to=2-1]
-			\arrow["s", from=1-2, to=2-2]
-			\arrow["f"', from=2-1, to=2-2]
-		\end{tikzcd}
-	\end{displaymath}
-	Let $t\colon V \to Y\times_X U$ be an \'{e}tale presentation.
-	By the first claim, $\mathbf{L}(f\circ s^\prime \circ t)^\ast E$ is perfect.
-	Hence, $\mathbf{L}(f^\prime \circ t)^\ast \mathbf{L}s^\ast E$ is perfect.
-	By \cite[Proposition 22.52]{Gortz/Wedhorn:2023}, $\mathbf{L}s^\ast E$ is perfect.
-	Then \cite[\href{https://stacks.math.columbia.edu/tag/08FU}{Tag 08FU}]{StacksProject} implies $E$ is perfect.
+	One can reduce to schemes and use \cite[Proposition 22.52]{Gortz/Wedhorn:2023}, but we provide a different argument.
+	It uses \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class,prop:perfectness}, whose proofs do not rely on this claim.
+	Since a perfect complex is pseudocoherent, the previous claim shows that $E$ is pseudocoherent.
+	As $Y$ is quasi-compact, the perfect complex $\mathbf{L}f^\ast E$ has bounded cohomology.
+	Hence, $E\in D^b_{\operatorname{qc}}(X)$ by \Cref{lem:zero_object_via_covers}, because $f$ is flat and surjective.
+	Let $p\in |X|$.
+	Since $f$ is surjective, there is $q\in |Y|$ with $f(q)=p$.
+	Choose a representative $y\colon \operatorname{Spec}(k) \to Y$ of $q$.
+	Then $f\circ y$ is a representative of $p$, and $\mathbf{L}(f\circ y)^\ast E\cong \mathbf{L}y^\ast \mathbf{L}f^\ast E$ is perfect by the first claim; that is, $\mathbf{L}(f\circ y)^\ast E\in D^b_{\operatorname{coh}}(k)$.
+	By \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class}, $\mathbf{L}t^\ast E\in D^b_{\operatorname{coh}}(L)$ for every representative $t\colon \operatorname{Spec}(L) \to X$ of $p$.
+	As $p$ was arbitrary, \Cref{prop:perfectness} (specifically, $\eqref{prop:perfectness4} \implies \eqref{prop:perfectness1}$) shows that $E$ is perfect.
 \end{proof}
 
 \begin{lemma}
@@ -1816,6 +1813,7 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 \end{proof}
 
 \begin{definition}
+	\label{def:finite_flat_dimension}
 	Let $X$ be an algebraic space.
 	An object $E\in D_{\operatorname{qc}}(X)$ is said to have \textbf{finite flat dimension} if $E\otimes^{\mathbf{L}} B\in D^b_{\operatorname{qc}}(X)$ for all $B\in D^b_{\operatorname{qc}}(X)$.
 \end{definition}
@@ -3456,6 +3454,7 @@ We also say `$F\dashv G$ in $\mathcal{T}$ with unit and counit $\eta$ and $\epsi
 \end{proof}
 
 \begin{definition}
+	\label{def:mates}
 	Consider \Cref{setup:mates}.
 	\begin{enumerate}
 		\item In \Cref{lem:mates_bijection}, if $\beta=\overline{\alpha}$ (equivalently, $\alpha=\overline{\beta}$), then we say that $(\alpha,\beta)$ are \textbf{mates} under the diagram \eqref{diag:morph_adj} (with respect to the adjunctions $(F^\prime,G^\prime,\eta^\prime,\epsilon^\prime)$ and $(F,G,\eta,\epsilon)$).
@@ -6760,6 +6759,7 @@ where $Y^p_i:= Y_i \times_S \operatorname{Spec}(\kappa(p))$ for each $i$.
 Given $E\in D_{\operatorname{qc}}(Y_1\times_S Y_2)$, let $E_p:= \mathbf{L}(t^\prime_p)^\ast E$.
 
 \begin{lemma}
+	\label{lem:residue_cube_tor_independent}
 	If $f_1$ and $f_2$ are flat, then each face of the cube above is a tor-independent square.
 	The same holds for the cube obtained by base change along any representative $\operatorname{Spec}(k)\to S$ of $p$.
 \end{lemma}
@@ -7537,6 +7537,7 @@ Categories with translation become a $2$-subcategory of $\mathbf{Cat}$ in a uniq
 \end{proof}
 
 \begin{definition}
+	\label{def:transadjunction}
 	\hfill
 	\begin{enumerate}
 		\item A \textbf{transadjunction} is an adjunction in the $2$-category $\mathbf{Trans}$.
@@ -7693,6 +7694,7 @@ The proof does not use that $(F,\xi)$ and $(G,\zeta)$ are triangulated: for $1$-
 \end{definition}
 
 \begin{definition}
+	\label{def:triadjunction}
 	\hfill
 	\begin{enumerate}
 		\item A \textbf{triadjunction} is an adjunction $F\dashv G$ in the $2$-category $\mathbf{Triang}$.
