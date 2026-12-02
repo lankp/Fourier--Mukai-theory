@@ -100,16 +100,18 @@ right adjoint `G` of `Φ_K` given by `exists_adjunction_rightAdjointKernel`). -/
 theorem dbCoh_obj_of_rightAdjointKernel (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) (K : (Dqc (pullback f₁ f₂)).FullSubcategory)
+    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) (K : (Spaces.Dqc (pullback f₁ f₂)).FullSubcategory)
     (hKpc : IsPseudoCoherent _ K.obj) (hK₁ : IsRelPerfOverFst f₁ f₂ K.obj)
     (hK₂ : IsRelPerfOverSnd f₁ f₂ K.obj) (hp : Spaces.Duality.IsQcqsHom hZ (pullback.snd f₁ f₂))
-    {Q : D B S hS (pullback f₁ f₂) ⥤ (Dqc (pullback f₁ f₂)).FullSubcategory}
-    (adjZ : (Dqc (pullback f₁ f₂)).ι ⊣ Q)
-    (G : (Dqc Y₂).FullSubcategory ⥤ (Dqc Y₁).FullSubcategory)
-    (eG : G ⋙ (Dqc _).ι ≅ (Dqc _).ι ⋙ spanTransform (pullback.snd f₁ f₂) (pullback.fst f₁ f₂)
-      (Spaces.BaseChangeAdjoints.rightAdjointKernel (tag08FA B S hS) (tag0E55 B S hS) f₁ f₂ hp adjZ
-        K).obj)
-    (A : (Dqc Y₂).FullSubcategory) (hA : DbCoh Y₂ A.obj) : DbCoh Y₁ (G.obj A).obj := by
+    {Q : D B S hS (pullback f₁ f₂) ⥤ (Spaces.Dqc (pullback f₁ f₂)).FullSubcategory}
+    (adjZ : (Spaces.Dqc (pullback f₁ f₂)).ι ⊣ Q)
+    (G : (Spaces.Dqc Y₂).FullSubcategory ⥤ (Spaces.Dqc Y₁).FullSubcategory)
+    (eG : G ⋙ (Spaces.Dqc _).ι ≅ (Spaces.Dqc _).ι ⋙
+      spanTransform (pullback.snd f₁ f₂) (pullback.fst f₁ f₂)
+        (Spaces.BaseChangeAdjoints.rightAdjointKernel (tag08FA B S hS) (tag0E55 B S hS) f₁ f₂ hp
+          adjZ K).obj)
+    (A : (Spaces.Dqc Y₂).FullSubcategory) (hA : Spaces.DbCoh Y₂ A.obj) :
+    Spaces.DbCoh Y₁ (G.obj A).obj := by
   obtain ⟨adj⟩ := (exists_adjunction_rightAdjointKernel B S hS hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K
     hKpc hK₂ hp adjZ).1 (Spaces.BaseChangeAdjoints.transform (tag08F4 B S hS) (tag08F5 B S hS)
       (tag08FA B S hS) (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) hp.qc hp.qs K) G (Iso.refl _) eG
@@ -124,17 +126,18 @@ Proposition 9.3 (1) restricted to the full subcategories `D^b_coh ⊆ D_qc`
 theorem exists_adjunction_dbCoh_rightAdjointKernel (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) (K : (Dqc (pullback f₁ f₂)).FullSubcategory)
+    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) (K : (Spaces.Dqc (pullback f₁ f₂)).FullSubcategory)
     (hKpc : IsPseudoCoherent _ K.obj) (hK₂ : IsRelPerfOverSnd f₁ f₂ K.obj)
     (hp : Spaces.Duality.IsQcqsHom hZ (pullback.snd f₁ f₂))
-    {Q : D B S hS (pullback f₁ f₂) ⥤ (Dqc (pullback f₁ f₂)).FullSubcategory}
-    (adjZ : (Dqc (pullback f₁ f₂)).ι ⊣ Q)
-    (F : (DbCoh Y₁).FullSubcategory ⥤ (DbCoh Y₂).FullSubcategory)
-    (G : (DbCoh Y₂).FullSubcategory ⥤ (DbCoh Y₁).FullSubcategory)
-    (eF : F ⋙ (DbCoh _).ι ≅ (DbCoh _).ι ⋙ transformOver f₁ f₂ K.obj)
-    (eG : G ⋙ (DbCoh _).ι ≅ (DbCoh _).ι ⋙ spanTransform (pullback.snd f₁ f₂) (pullback.fst f₁ f₂)
-      (Spaces.BaseChangeAdjoints.rightAdjointKernel (tag08FA B S hS) (tag0E55 B S hS) f₁ f₂ hp adjZ
-        K).obj) :
+    {Q : D B S hS (pullback f₁ f₂) ⥤ (Spaces.Dqc (pullback f₁ f₂)).FullSubcategory}
+    (adjZ : (Spaces.Dqc (pullback f₁ f₂)).ι ⊣ Q)
+    (F : (Spaces.DbCoh Y₁).FullSubcategory ⥤ (Spaces.DbCoh Y₂).FullSubcategory)
+    (G : (Spaces.DbCoh Y₂).FullSubcategory ⥤ (Spaces.DbCoh Y₁).FullSubcategory)
+    (eF : F ⋙ (Spaces.DbCoh _).ι ≅ (Spaces.DbCoh _).ι ⋙ transformOver f₁ f₂ K.obj)
+    (eG : G ⋙ (Spaces.DbCoh _).ι ≅ (Spaces.DbCoh _).ι ⋙
+      spanTransform (pullback.snd f₁ f₂) (pullback.fst f₁ f₂)
+        (Spaces.BaseChangeAdjoints.rightAdjointKernel (tag08FA B S hS) (tag0E55 B S hS) f₁ f₂ hp
+          adjZ K).obj) :
     Nonempty (F ⊣ G) := by
   have hY₁ := Spaces.Dbcoh.isNoetherianSpace_of_isProperHom (properNoetherian B S hS) hZ f₁ hS' hf₁
   have hW := Spaces.Dbcoh.isNoetherianSpace_of_isProperHom (properNoetherian B S hS) hZ
@@ -147,12 +150,12 @@ theorem exists_adjunction_dbCoh_rightAdjointKernel (hZ : B.Contains (⊤_ Scheme
     (Spaces.BaseChangeAdjoints.rightAdjointKernel (tag08FA B S hS) (tag0E55 B S hS) f₁ f₂ hp adjZ K)
   obtain ⟨adj₀⟩ := (exists_adjunction_rightAdjointKernel B S hS hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K
     hKpc hK₂ hp adjZ).1 F₀ G₀ (Iso.refl _) (Iso.refl _)
-  have h₁ : DbCoh Y₁ ≤ Dqc Y₁ := Spaces.BaseChangeAdjoints.dbCoh_le_dqc
-  have h₂ : DbCoh Y₂ ≤ Dqc Y₂ := Spaces.BaseChangeAdjoints.dbCoh_le_dqc
+  have h₁ : Spaces.DbCoh Y₁ ≤ Spaces.Dqc Y₁ := Spaces.BaseChangeAdjoints.dbCoh_le_dqc
+  have h₂ : Spaces.DbCoh Y₂ ≤ Spaces.Dqc Y₂ := Spaces.BaseChangeAdjoints.dbCoh_le_dqc
   exact ⟨adj₀.restrictFullyFaithful (ObjectProperty.fullyFaithfulιOfLE h₁)
     (ObjectProperty.fullyFaithfulιOfLE h₂)
-    (((Dqc Y₂).fullyFaithfulι.whiskeringRight _).preimageIso eF.symm)
-    (((Dqc Y₁).fullyFaithfulι.whiskeringRight _).preimageIso eG.symm)⟩
+    (((Spaces.Dqc Y₂).fullyFaithfulι.whiskeringRight _).preimageIso eF.symm)
+    (((Spaces.Dqc Y₁).fullyFaithfulι.whiskeringRight _).preimageIso eG.symm)⟩
 
 /-- **Lemma 9.5** (`lem:left_adjoint`), unconditional: for `f_i` proper flat over a Noetherian `S'`
 and `K` pseudo-coherent and relatively perfect over `Y₁`, `Φ_{K^ℓ} ⊣ Φ_K` on `D_qc` and
