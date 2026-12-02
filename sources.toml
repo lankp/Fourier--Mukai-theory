@@ -101,9 +101,9 @@ version = "Category seminar (Sydney, 1972/1973), Lect. Notes Math. 420 (1974)"
 authors = ["G. M. Kelly"]
 title = "Doctrinal adjunction"
 arxiv = ""
-doi = ""
-zbmath = ""
-version = "Category seminar (Sydney, 1972/1973), Lect. Notes Math. 420 (1974)"
+doi = "10.1007/bfb0063105"
+zbmath = "0334.18004"
+version = "Category Sem., Proc., Sydney 1972/1973, Lect. Notes Math. 420, 257-280 (1974)"
 
 [Stacks]
 authors = ["The Stacks Project Authors"]
