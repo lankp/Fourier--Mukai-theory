@@ -50,8 +50,8 @@ of the result says how (a paragraph starting `Deviation (statement):`, `Deviatio
 "Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
 a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
 to be needed) is stated in the docstring of that result, in a paragraph starting `Deviation (statement):`,
-`Deviation (proof):` or `Deviation (stronger):`, and collected, as suggestions for the papers
-with replacement LaTeX, in [`results/SUGGESTIONS.md`](results/SUGGESTIONS.md).
+`Deviation (proof):` or `Deviation (stronger):`, and collected, with LaTeX where it helps, in
+[`results/SUGGESTIONS.md`](results/SUGGESTIONS.md).
 
 ## Also formalized along the way
 
@@ -138,7 +138,7 @@ lake build SpacesVerified   # unconditional forms (~14 700 AxiomMath modules, ~1
 | `Spaces/` | algebraic spaces on AxiomMath's definitions: LP26 (`LP26/`); GL26 statements (`Statements/`), §2 (`Conservative/`, `Points/`, `InternalHom/`, `Mates/`, `Duality/`, `Kernels/`, `Equivalences/`), §3 (`Perfectness/`, `PerfectLocality/`), §4 (`RelPerfect/`), §5 (`QuasiPerfect/`, `QuasiPerfectRest/`, `BoxGeneration/`), §6 (`Properness/`, `Dbcoh/`), §8 (`Reflexive/`), §9 (`BaseChange/`, `BaseChangeAdjoints/`), §10 (`DescentAscent/`), §11 (`Elliptic/`), §12 (`Openness/`, `Locus/`), Appendix A (`Supported/`, `AppendixA/`) |
 | `SpacesVerified/` | the `Spaces` results with every AxiomMath input discharged, and what needs the full AxiomMath build (duality: `Duality/`, `PerfectLocus/`) |
 | `FourierMukai/` | categorical results (`Prelim/`: mates, the 2-category of triangulated categories, Appendices B and C; `SphericalTwist/`) and the older affine and interface layers |
-| `manuscripts/` | the current manuscripts (TeX and PDF) |
+| `manuscripts/` | the manuscripts of GL26 and LP26 (TeX), the reference for every statement |
 | `results/` | coverage, to-dos, deviations from the papers (`DEVIATIONS.md`, with replacement LaTeX in `deviations/`), verification; `archive/` holds earlier reports |
 
 ## How the work is produced

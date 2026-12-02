@@ -6,15 +6,14 @@ processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  P
 are never committed; they are passed to the successor by session message.  The manuscripts are
 in the repository (`manuscripts/`).
 
-Last updated: 2 December 2026 (revised GL26 installed; wave 15 running: the round-trip audit and
-the Mathlib-standards pilot, `results/SWARM.md`, "State on 2 December 2026").
+Last updated: 2 December 2026 (wave 15 running; `results/SWARM.md`, "Current state").
 
 ## Running in the background
 
 | what | where | how to redo it |
 |---|---|---|
 | two-hourly scheduled task "FM swarm: two-hourly wave check" | fires into the orchestrator session | its prompt is the orchestration loop of `ORCHESTRATOR.md` with the current state; a successor creates its own and deletes this one |
-| persistent verifier (`wave13/verified`) and full-build session (`wave14/gl26-lemma515`) | sessions named in `results/SWARM.md`, "State on 1 December 2026" | they keep the full AxiomMath build (`SpacesVerified`, `scripts/verify_all.sh`); never archive the verifier |
+| persistent verifier and second full-build session | sessions named in `results/SWARM.md`, "Current state" | they keep the full AxiomMath build (`SpacesVerified`, `scripts/verify_all.sh`); never archive the verifier |
 | idle workers with a warm `Spaces` build | `results/SWARM.md`, same section | reuse for `Spaces`-side tasks |
 
 ## Outside the repository, in the orchestrator's container

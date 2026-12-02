@@ -143,29 +143,26 @@ to you.
    `python3 scripts/progress.py` and `python3 scripts/todo.py` whenever a wave closes (and after any merge that
    changes `COVERAGE.md`, the baseline or the SWARM log); commit it with the docs.
 
-14. **Deviations** (maintainer, 1 December 2026): each deviation is a paragraph of the result's
-   docstring (`Deviation (statement|proof|stronger):`), named in the worker's report.  The
-   generated ledger `results/DEVIATIONS.md` (deleted) was replaced on 1 December 2026, at the
-   maintainer's request, by the hand-written `results/SUGGESTIONS.md` (what can be improved in
-   the manuscripts, with replacement LaTeX).  When a wave session ends, check that the docstrings
-   of its results are current and add what is new to that file.
+14. **Deviations**: each difference between a Lean statement or proof and the manuscripts in
+   `manuscripts/` is a paragraph of the result's docstring
+   (`Deviation (statement|proof|stronger):`), named in the worker's report, and an entry of the
+   hand-written `results/SUGGESTIONS.md`.  When a wave session ends, check that the docstrings
+   of its results are current, add what is new to that file, and remove what no longer holds.
 
-15. **Manuscript round trip** (maintainer, 1 December 2026).  When the maintainer sends a revised
-   manuscript: (a) replace `manuscripts/<paper>/` in one commit; (b) diff the labels and the
-   statements against the previous version (`git diff` on `main.tex`), and list every result
-   whose number, label, statement or proof route changed; (c) re-check `results/COVERAGE.md`
-   by label, renumber, and correct the numbers in docstrings (`scripts/check_docs.py`);
-   (d) for each changed statement, give a direct task: adapt the Lean statement and proof,
-   keep the old declaration only if another result still uses it, re-pin (the orchestrator
-   re-records a changed pin and says so in the commit); (e) remove the entries of `results/SUGGESTIONS.md` and the deviation paragraphs
-   the new version resolves;
-   (f) run `scripts/verify_all.sh` again on the result.  A revised section is treated the
-   same way: its new machinery is formalized first, then the results that depend on it are
-   re-proved on it, and nothing downstream is merged until the pins of the results that cite
-   the section are identical or deliberately re-recorded.
+15. **A new version of a manuscript.**  The manuscripts in `manuscripts/` are the reference.
+   When the maintainer sends a new version: (a) replace `manuscripts/<paper>/` in one commit;
+   (b) compare labels, numbers and statements with the previous commit and list every result
+   whose number, label, statement or proof route differs; (c) re-check `results/COVERAGE.md` by
+   label, renumber, and correct the numbers in docstrings (`scripts/check_docs.py`); (d) for
+   each statement that differs from its Lean rendering, give a direct task: adapt the Lean
+   statement and proof, keep the old declaration only if another result still uses it, re-pin
+   (the orchestrator re-records a changed pin and says so in the commit); (e) remove the entries
+   of `results/SUGGESTIONS.md` and the deviation paragraphs that no longer describe a
+   difference; (f) run `scripts/verify_all.sh` again on the result.  New machinery of a section
+   is formalized first, then the results that depend on it, and nothing downstream is merged
+   until the pins of the results that cite the section are identical or deliberately re-recorded.
 
-16. **Mathlib standards** (maintainer, 1 December 2026; scope settled 2 December 2026;
-   `CLAUDE.md`, principle 7).  Full standards for the Mathlib-only layers; naming and style for
+16. **Mathlib standards** (maintainer, 2 December 2026; `CLAUDE.md`, principle 7).  Full standards for the Mathlib-only layers; naming and style for
    the AxiomMath-based layers.  Organize it as direct tasks, one directory per task, each with:
    the rename table `results/swarm/wave15/renames/<dir>.tsv` (old name, new name, one per
    line), the hypotheses to drop or weaken, the general lemmas to move out, and the linter to
@@ -178,8 +175,8 @@ to you.
    at a time through `staging/orchestrator`, and rerun `scripts/verify_all.sh` at the end.
    Order: the pilot (`FourierMukai/SphericalTwist/`, which also writes the script and the
    index scaffolding), then `FourierMukai/Prelim/`, the other Mathlib-only directories, and
-   last `Spaces/` and `SpacesVerified/` directory by directory, after the round-trip audit
-   of that directory is merged.
+   last `Spaces/` and `SpacesVerified/` directory by directory, after the check of that
+   directory's statements against the manuscript (procedure 15 (d)–(e)) is merged.
 
 ## Infrastructure
 
@@ -235,11 +232,9 @@ clean the scratchpad (CLAUDE.md, "Scratchpad").
 
 ## Current state
 
-See [`HANDOFF.md`](HANDOFF.md) and `results/SWARM.md`, "State on 1 December 2026".  On
-1 December 2026: every numbered result of GL26 and LP26 is proved; the end-to-end verification
-passed on `f9422d0` (`results/VERIFICATION_RUN.md`).  On 2 December 2026 the maintainer's
-revised GL26 was installed (numbers and labels unchanged) and wave 15 started: the round-trip
-audit (procedure 15) and the Mathlib-standards pass (procedure 16); briefs in `wave15/`.
+See [`HANDOFF.md`](HANDOFF.md) and `results/SWARM.md`, "Current state": every numbered result of
+GL26 and LP26 is proved against the manuscripts in `manuscripts/`; wave 15 is running
+(procedures 15 (d)–(e) and 16; briefs in `wave15/`).
 
 **Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
 maintainer will split LP26 and GL26 into separate repositories once both are finished.

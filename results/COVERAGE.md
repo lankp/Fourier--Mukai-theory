@@ -2,8 +2,7 @@
 
 One row per numbered result (theorem, proposition, corollary, lemma, definition,
 setup) of each paper, with the two remarks that the tree uses.  Numbers are those
-of the **current manuscripts** (GL26 `main.tex` of 2 December 2026, the maintainer's revision, with the numbers and labels of the version of 25 November unchanged; LP26
-`main.tex`, neither yet on arXiv; both in `manuscripts/`), which LaTeX would print; TeX labels are given
+of the **current manuscripts** (`manuscripts/GL26/main.tex` and `manuscripts/LP26/main.tex`), which LaTeX would print; TeX labels are given
 because they are stable across versions.
 
 This map was produced by reading module headers, docstrings and the `results/`

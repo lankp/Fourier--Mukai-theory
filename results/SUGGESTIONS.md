@@ -1,120 +1,17 @@
-# Suggestions for the manuscripts
+# Differences between the formalization and the manuscripts
 
-What the formalization suggests changing in GL26 and LP26: one entry per result where the Lean
-statement or proof differs from the manuscript, by number and TeX label, in the order of the
-papers.  A result that is not listed was formalized as stated, by the paper's argument.  This
-file replaces the earlier ledger of deviations (removed on 1 December 2026); it is written by
-hand, not generated, and is the maintainer's working list for the revision.  The same
-differences are recorded in the Lean docstrings (`Deviation (statement):`, `Deviation (proof):`,
-`Deviation (stronger):`).
+Where the formalization differs from the manuscripts in `manuscripts/`: one entry per result
+whose Lean statement or proof is not the manuscript's, by number and TeX label, in the order of
+the papers.  A result that is not listed is formalized as stated, by the paper's argument.  The
+same differences are recorded in the Lean docstrings (`Deviation (statement):`,
+`Deviation (proof):`, `Deviation (stronger):`).  The file is written by hand.  Wave 15 checks
+every entry against the manuscripts and removes those that no longer describe a difference.
 
-The LaTeX blocks are in the manuscripts' macros, labels and citation keys and follow the
-maintainer's conventions (`manuscripts/LATEX_CONVENTIONS.md`), to be pasted in place
-of the current statement or proof (51 statements, 23 proofs).  They were written from the Lean
-statements and proofs and checked for syntax only: nobody has yet read them mathematically
-against the Lean code, so read each one before adopting it.  Where an entry says "No LaTeX
+The LaTeX blocks follow `manuscripts/LATEX_CONVENTIONS.md`.  Where an entry says "No LaTeX
 prepared", none was written.
 
 Each entry is marked **Please check**, **Hypotheses can be weakened**, **Alternative proof**
 (or both), or **Nothing to change**.
-
-## Overview
-
-### Please check (6)
-
-1. **Proposition 12.8** (`prop:relatively_perfect_locus`): a possible gap in the proof.  For
-   $|S|\setminus S_1\subseteq |f_1|(|Y_1|\setminus U)$ the paper applies Proposition 3.12 on the
-   fibre $Y_1^p$ to $\mathbf{L}(t_1^p)^\ast M$, which is pseudocoherent but need not be bounded
-   ($t_1^p$ is not flat), while Proposition 3.12 is for $D^b_{\operatorname{coh}}$.  A replacement
-   proof (by contrapositive, on $Y_1$) and a statement with explicit hypotheses are given.
-2. **Proposition 5.6** (`prop:preservation_of_perfect`): a hypothesis to add.  The paper assumes
-   only $S$ quasi-compact quasi-separated; Definition 5.1 and the proof need $Y_1$, $Y_2$
-   quasi-compact quasi-separated.
-3. **Proposition 9.3** (`prop:right_adjoint_pullback`): a sentence to settle.  "The kernel of the
-   right adjoint is a bounded pseudocoherent complex": literally that kernel is
-   $\mathbf{L}(t^\prime)^\ast K^\prime$, while the proof treats $K^\prime$; they agree for $t=1$.  Both are true and
-   formalized.
-4. **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`): a source comment.  "Use that t and t_i
-   are of finite tor-dimension" is not needed; case (2) of Lemma 2.23 applies.
-5. **Lemma 2.23** (`lem:neeman188`): wording.  "Perfect" (formalized) versus "of finite Tor
-   dimension" (paper) in the second part, case (1); they agree by Stacks 068B, not formalized.
-6. **Lemma 2.11** (`lem:internal_hom`): wording.  "Locally bounded below" versus
-   $L\in D^+_{\operatorname{qc}}(X)$.
-
-### Hypotheses that can be weakened (55; 17 also have a new proof)
-
-| Result | What can go |
-|---|---|
-| Lem 2.4 | "$\mathcal{T}$ compactly generated" |
-| Rmk 2.6 | coproduct-preservation in (1) ⇒ (2), (3) ⇒ (4) |
-| Lem 2.8 | "decent" |
-| Lem 2.15, 3.8, Prop 4.6 | "quasi-compact quasi-separated" on the spaces |
-| Lem 2.16 | quasi-compact quasi-separated; only existence of the coherators is used |
-| Lem 2.24 | holds for $f$ as in Stacks 0E55 |
-| Lem 2.25 | Noetherian, flat; only $f$ proper |
-| Lem 2.26 | only $f_1$ proper flat, $f_2$ proper; $f_3$ arbitrary |
-| Lem 3.1, 3.2, 3.3 | quasi-compactness of $X$ |
-| Lem 3.4 | quasi-separatedness |
-| Lem 3.5 | quasi-compact quasi-separated, for "$\mathbf{L}s^\ast E$ perfect ⇒ $E$ perfect" |
-| Lem 3.7 | Noetherian, $E\in D_{\operatorname{qc}}$ |
-| Lem 3.9 | closedness of $p$ |
-| Prop 3.12, Cor 4.7, Thm 4.8 | quasi-separatedness; quasi-compact suffices |
-| Lem 4.3 | $f$ quasi-compact quasi-separated and $X$ quasi-compact suffice |
-| Lem 5.3 | $\mathcal{O}_X$ can be any $P\in D^b_{\operatorname{qc}}(X)$ |
-| Prop 5.12 | the canonical map is an isomorphism, naturally in $B$ |
-| Prop 5.16 | proper, Noetherian, pseudo-coherent |
-| Thm 5.18, Prop 6.2 "⇐" | proper, Noetherian |
-| Lem 6.10 | only $f_1$, $f_2$ flat |
-| Lem 6.11, 10.1 | only the flat / quasi-compact quasi-separated properties the proof uses |
-| Lem 6.12 | "flat" |
-| Lem 6.13 | all of Setup 2.20 and $K\in D^b_{\operatorname{coh}}$ |
-| Prop 6.15, Thm 6.16 | over $Y_1$: only $f_1$ proper, $f_2$ proper flat |
-| Cor 6.18 | any hypothesis on $K$; flatness of $f_1$ |
-| Lem 7.12, 7.17 | quasi-compact quasi-separated and $D_{\operatorname{qc}}$: any commutative square, on $D(\mathcal{O})$ |
-| Lem 8.5 | "flat" |
-| Lem 9.1 | $Y$, $Y^\prime$ Noetherian (quasi-compact quasi-separated suffices) |
-| Lem 9.5 | holds under "$K$ is $p_1$-quasi-perfect" |
-| Prop 10.5 | holds for any $K$, $K^\prime$ and any pair of adjunctions |
-| Lem 11.1, Prop 11.4 | Noetherian; in 11.4 also "$t$ affine" |
-| Lem 12.7 | $S$ Noetherian, $f_i$ proper; any representative |
-| Thm 12.9 | "$T$ Noetherian" in (2) |
-| Lem A.1 | existence of the $t$-structure and two side hypotheses |
-| Lem A.2, A.3 | most hypotheses on $f$, $X$, $j$ |
-| Lem A.6 | holds for every closed $W\subseteq Z$ |
-| Lem B.2, B.4, B.5 | $T$ need not be an autoequivalence |
-| Lem B.7 | $F$, $G$ need not be triangulated |
-| Lem B.10 | uniqueness needs only $\eta$ trinatural |
-| LP26 Lem 5.6 | the generation hypothesis on $G^\prime$ |
-| LP26 Lem 5.7 | quasi-separatedness, quasi-compactness of $U$, $V$ |
-
-### Alternative proofs (28)
-
-With unchanged statements (11):
-
-* **Thm 1.7**: no algebraic closure; the Seidel–Thomas twist in place of the cited Prop. 2.16.
-* **Rmk 2.7**: without Remark 2.6.
-* **Lem 5.4**: without Lemma 2.19.
-* **Lem 6.7**: derived fibres and Stacks 0BYP in place of stalks.
-* **Lem 6.14**: without Corollary 1.4 or a classical generator.
-* **Lem 9.2**: without Lemma 9.1.
-* **Lem 10.9**: with the right adjoint; without Lemma 9.5, Theorem 5.18, Lemma 5.15.
-* **Prop 10.11**: unit and counit on $D_{\operatorname{qc}}$, then Lemma 10.9.
-* **Prop 10.12**: without Proposition 9.3 and Lemma 9.2.
-* **Thm 12.3**: without Lemma 12.2.
-* **Cor 12.4**: from Lemma 12.2 directly.
-
-Together with weakened hypotheses (17): Lem 2.4, Rmk 2.6, Lem 2.8, 2.15, 3.4, 3.7, Thm 4.8,
-Prop 6.2, Lem 6.10, 6.12, 6.13, Prop 6.15, Thm 6.16, Cor 6.18, Lem 7.17, 8.5, B.4.
-
-### Nothing to change (4)
-
-Lemma 2.13 (the shift clause is not formalized), Lemma 2.21 (case (1) is not formalized and not
-used), Lemma A.9 and Definition B.8 (rendered slightly differently in Lean).
-
-### If Section 7 is revised
-
-Lemmas 7.12 and 7.17 hold for arbitrary commutative squares on $D(\mathcal{O})$, and 7.17 (1) has
-a proof by vertical pasting of mates (below).
 
 ## GL26
 
