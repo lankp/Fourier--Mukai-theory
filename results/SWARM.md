@@ -73,14 +73,13 @@ Wave 15 (briefs in `results/swarm/wave15/`):
 | `wave15/roundtrip-2-6-8` | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) | every result of GL26 §§2–6, 8: Lean statement and docstring read against the manuscript; deviation paragraphs and `results/SUGGESTIONS.md` entries brought in line |
 | `wave15/roundtrip-7-12-app` | `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) | the same for GL26 §§1, 7, 9–12 and the appendices |
 | `wave15/roundtrip-lp26` | `session_0111iGd5nb7MnPH6FhAQCYb3` | the same for every numbered result of LP26 |
-| `wave15/mathlib-pilot` | `session_0111iGd9YcbdrvRtNqWY7qrE` | Mathlib standards (CLAUDE.md, principle 7): `scripts/check_renames.py`, the paper index, the pilot directory `FourierMukai/SphericalTwist/` |
+| `wave15/mathlib-prelim` | `session_0111iGd9YcbdrvRtNqWY7qrE` | Mathlib standards for `FourierMukai/Prelim/` (the pilot, `FourierMukai/SphericalTwist/` with `scripts/check_renames.py`, `scripts/apply_renames.py` and the index modules, is merged; notes in `wave15/STANDARDS_NOTES.md`) |
 
 Idle and available: `session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.
 
 Next, in this order:
 
-1. merge the pilot; then `FourierMukai/Prelim/` and the other Mathlib-only directories, one task
-   per directory (ORCHESTRATOR.md, procedure 16);
+1. `FourierMukai/Prelim/`, then the other Mathlib-only directories, one task per directory (ORCHESTRATOR.md, procedure 16);
 2. `Spaces/` and `SpacesVerified/`, directory by directory, each after the check of its
    statements against the manuscript is merged;
 3. `scripts/verify_all.sh` on the result;

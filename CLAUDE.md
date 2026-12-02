@@ -82,7 +82,8 @@ Then reading and publication (`results/SWARM.md`, "Current state").
      index modules `Index/GL26.lean` and `Index/LP26.lean` of its library
      (`alias GL26.lemma_9_1 := <descriptive name>`, docstring with number and TeX label; results
      taken from the literature are indexed the same way in `Index/Literature.lean`, one
-     namespace per source).
+     namespace per source).  A result has one entry in the whole tree, in the library that proves
+     it as stated.
      `COVERAGE.md` lists both names; the paper number and TeX label stay in the docstring of the
      descriptive declaration;
    * *pins modulo renaming*: a renamed pin is re-recorded by the orchestrator only after
@@ -166,8 +167,8 @@ Report the outcome of each step; say which were skipped.
 
 ## Conventions for new files
 
-* Header `/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0
-  license as described in the file LICENSE. -/`, imports, then a module docstring naming the
+* Header on four lines (`/-`, `Copyright (c) 2026 Formalization of Lank--Pauwels.`,
+  `Released under Apache 2.0 license as described in the file LICENSE.`, `-/`), imports, then a module docstring naming the
   paper, result number and TeX label, what is proved, what is used, and any deviation.
 * Namespace `RelativeFM` (sub-namespace per topic).  Each rendered result has a docstring
   beginning `**Lemma 7.4** (`lem:morph_adj`)`, with the label checked in the manuscript.
