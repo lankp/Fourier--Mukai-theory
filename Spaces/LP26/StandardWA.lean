@@ -56,8 +56,9 @@ Fix `S` closed with quasi-compact complement and the recollement
 weak approximation data (`U` satisfies standard W.A.); on `D_U` so does the transport of the
 standard `t`-structure of `D_{qc,f⁻¹(S ∩ T)}(Y)` along the `t`-exact equivalence `Lf^*` (GL26
 Lemma A.6, `lemma_A_6_aux`), which is the standard `t`-structure of `D_U`.  The comparison of LP26:
-there is `r ≥ 0` with `Rj_* D^{≤ n}_qc(U) ⊆ D^{≤ n + r}_qc(X)` (Stacks 08FA (2), the bound of
-LP26 Lemma 5.7, `Tag08FABoundInput`); from the first gluing triangle
+there is `r ≥ 0` with `Rj_* D^{≤ n}_qc(U) ⊆ D^{≤ n + r}_qc(X)` (Lipman's Proposition 3.9.2,
+`exists_nonneg_forall_isLE_push_obj`, from Stacks 08FA (2), `Tag08FABoundInput`; the bounds are
+`standardTStructure_le_iLower_of_le` and its companions); from the first gluing triangle
 `j_! j^* E → E → i_* i^* E → (j_! j^* E)[1]`:
 * `E ∈ D_gl^{≤ n}` gives `E ∈ D^{≤ n + r}` (extension of `D^{≤ n}` by `D^{≤ n + r}`);
 * `E ∈ D^{≤ n}` gives `Lj^* E ∈ D^{≤ n}(U)` (`j` is étale, `isZero_homology_pull_of_isEtale`) and
@@ -396,19 +397,6 @@ open Supported RelativeFM.NeemanPreferredM6
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- `E ∈ D^{≤ n}_{qc,T}(X)` iff its underlying object of `D(𝒪_X)` is in the standard
-`D^{≤ n}`. -/
-theorem standardTStructure_le_iff_ιZ (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
-    (T : Set (points B S hS X.1))
-    [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-    (E : DqcZ X T) (n : ℤ) :
-    (standardTStructure X T).le n E ↔
-      (DerivedCategory.TStructure.t (C := Modules.{u, u} B S hS X.1 X.2)).le n
-        ((ιZ X T).obj E) :=
-  ((standardTStructure X T).le_iff_isLE E n).trans
-    ((standardTStructure_isLE_iff X T E n).trans
-      ((DerivedCategory.TStructure.t.le_iff_isLE _ n).symm))
-
 /-- **An algebraic space with no points satisfies standard W.A.** (Definition 5.3): every
 `D_{qc,T}` is zero (Stacks 04K5), and in a zero category every `t`-structure, in particular the
 standard one, carries weak approximation data. -/
@@ -544,70 +532,50 @@ theorem proposition_5_8_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4I
     hasCoproducts h08F3 hsum _ _ hWU
   have : HasCoproducts.{u} (DqcZ X W) := hasCoproducts h08F3 hsum X W hW
   have : HasCoproducts.{u} (DqcZ X (W ∩ T)) := hasCoproducts h08F3 hsum X (W ∩ T) hWT
-  -- the bound of Lemma 5.7: `Rj_* D^{≤ c}_qc(U) ⊆ D^{≤ c + r}(X)` (Stacks 08FA (2))
-  obtain ⟨N₀, hN₀⟩ := h08FAb j hjqc hjqs hXqc
-  have hr0 : N₀ ≤ max N₀ 0 := le_max_left _ _
-  have hr1 : 0 ≤ max N₀ 0 := le_max_right _ _
+  -- the bound of Lemma 5.7: `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)` (Lipman, Proposition 3.9.2)
+  obtain ⟨r, hr1, hrb⟩ := exists_nonneg_forall_isLE_push_obj h08FAb j hjqc hjqs hXqc
   -- abbreviations
-  let tO := DerivedCategory.TStructure.t (C := Modules.{u, u} B S hS X.1 X.2)
   let tD := standardTStructure X W
   let tZ := standardTStructure (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)
   let tU := standardTStructure X (W ∩ T)
   -- `i_* = Rj_*` raises the degree by at most `r`
   have hL : ∀ (M : DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)) (n : ℤ),
-      tZ.le n M → tD.le (n + max N₀ 0) (R.iLower.obj M) := by
-    intro M n hM
-    rw [standardTStructure_le_iff_ιZ] at hM ⊢
-    have h₀ : ((push j).obj ((ιZ _ _).obj M)).IsLE (n + N₀) :=
-      hN₀ _ M.obj.property n ((DerivedCategory.TStructure.t.le_iff_isLE _ n).1 hM)
-    have h₁ : tO.le (n + max N₀ 0) ((push j).obj ((ιZ _ _).obj M)) :=
-      tO.le_monotone (by omega) _ ((tO.le_iff_isLE _ _).2 h₀)
-    exact (tO.le (n + max N₀ 0)).prop_of_iso (eL.app M).symm h₁
+      tZ.le n M → tD.le (n + r) (R.iLower.obj M) := fun M n hM =>
+    standardTStructure_le_iLower_of_le j W R hrb eL n M hM
   -- `j_!` is the inclusion: it preserves and reflects the standard aisles
-  have hJ : ∀ (M : DqcZ X (W ∩ T)) (n : ℤ), tD.le n (R.jShriek.obj M) ↔ tU.le n M := by
-    intro M n
-    rw [standardTStructure_le_iff_ιZ, standardTStructure_le_iff_ιZ]
-    exact ⟨fun h => (tO.le n).prop_of_iso (eJ.app M) h,
-      fun h => (tO.le n).prop_of_iso (eJ.app M).symm h⟩
+  have hJ : ∀ (M : DqcZ X (W ∩ T)) (n : ℤ), tD.le n (R.jShriek.obj M) ↔ tU.le n M := fun M n =>
+    standardTStructure_le_jShriek_iff j W R eJ n M
   -- `i^* = Lj^*` preserves the standard aisles (`j` is étale)
-  have hI : ∀ (E : DqcZ X W) (n : ℤ), tD.le n E → tZ.le n (R.iStar.obj E) := by
-    intro E n hE
-    rw [standardTStructure_le_iff_ιZ] at hE ⊢
-    refine (DerivedCategory.TStructure.t.le n).prop_of_iso (eS.app E).symm ?_
-    rw [TStructure.le_iff_isLE] at hE ⊢
-    change ((pull j).obj ((ιZ X W).obj E)).IsLE n
-    change ((ιZ X W).obj E).IsLE n at hE
-    rw [DerivedCategory.isLE_iff] at hE ⊢
-    exact fun i hi => isZero_homology_pull_of_isEtale j (isEtale_of_isOpenImmersion B S hS hj) _ i
-      (hE i hi)
+  have hI : ∀ (E : DqcZ X W) (n : ℤ), tD.le n E → tZ.le n (R.iStar.obj E) := fun E n hE =>
+    standardTStructure_le_iStar_of_le j W R hj eS n E hE
   -- the comparison of the standard and the glued `t`-structures
   have h₁ : ∀ (n : ℤ) (E : DqcZ X W), tD.le n E →
-      gluedLe R.iStar R.jStar tZ tU (n + (max N₀ 0 + 1)) E := by
+      gluedLe R.iStar R.jStar tZ tU (n + (r + 1)) E := by
     intro n E hE
     have hi := hI E n hE
     refine ⟨tZ.le_monotone (by omega) _ hi, ?_⟩
-    have h3 : tD.le (n + max N₀ 0 + 1) ((R.iLower.obj (R.iStar.obj E))⟦(-1 : ℤ)⟧) :=
-      tD.le_shift (n + max N₀ 0) (-1) (n + max N₀ 0 + 1) (by omega)
+    have h3 : tD.le (n + r + 1) ((R.iLower.obj (R.iStar.obj E))⟦(-1 : ℤ)⟧) :=
+      tD.le_shift (n + r) (-1) (n + r + 1) (by omega)
         (R.iLower.obj (R.iStar.obj E)) (hL _ n hi)
     have h2 := tD.isLE₂ _ (inv_rot_of_distTriang _ (R.first_distinguished E))
-      (n + max N₀ 0 + 1) ((tD.le_iff_isLE _ _).1 h3)
+      (n + r + 1) ((tD.le_iff_isLE _ _).1 h3)
       ((tD.le_iff_isLE _ _).1 (tD.le_monotone (by omega) _ hE))
-    have h2' : tD.le (n + (max N₀ 0 + 1)) (R.jShriek.obj (R.jStar.obj E)) :=
+    have h2' : tD.le (n + (r + 1)) (R.jShriek.obj (R.jStar.obj E)) :=
       tD.le_monotone (by omega) _ ((tD.le_iff_isLE _ _).2 h2)
     exact (hJ _ _).1 h2'
   have h₂ : ∀ (n : ℤ) (E : DqcZ X W), gluedLe R.iStar R.jStar tZ tU n E →
-      tD.le (n + (max N₀ 0 + 1)) E := by
+      tD.le (n + (r + 1)) E := by
     rintro n E ⟨hi, hj⟩
-    have h1 : tD.le (n + (max N₀ 0 + 1)) (R.jShriek.obj (R.jStar.obj E)) :=
+    have h1 : tD.le (n + (r + 1)) (R.jShriek.obj (R.jStar.obj E)) :=
       tD.le_monotone (by omega) _ ((hJ _ n).2 hj)
-    have h3 : tD.le (n + (max N₀ 0 + 1)) (R.iLower.obj (R.iStar.obj E)) :=
+    have h3 : tD.le (n + (r + 1)) (R.iLower.obj (R.iStar.obj E)) :=
       tD.le_monotone (by omega) _ (hL _ n hi)
     exact (tD.le_iff_isLE _ _).2 (tD.isLE₂ _ (R.first_distinguished E) _
       ((tD.le_iff_isLE _ _).1 h1) ((tD.le_iff_isLE _ _).1 h3))
   exact GluedPreferred.exists_paperData_of_gluedBounds_univ.{u} R WZ WU G'
     ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb G').1 hG'c) hG'g
     ⟨N + 1, fun n hn f => hN n (by omega) f⟩ tD tZ tU
-    (by rw [hWZ]; exact tStructureEquivalent_refl _) hWUt (max N₀ 0 + 1) (by omega) h₁ h₂
+    (by rw [hWZ]; exact tStructureEquivalent_refl _) hWUt (r + 1) (by omega) h₁ h₂
 
 end Proposition
 
@@ -787,8 +755,9 @@ set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1000000 in
 /-- **Corollary 1.2** (`cor:weak_approx_spaces`), affine base case, **standard W.A.** (Definition
 5.3; Neeman 2024, Theorem 3.2(iii,iv), for affine schemes, which LP26 cites for the affine `V` of
-the induction): an affine algebraic space `h_U` satisfies standard W.A.  For `T = V(I)`, `I` finitely
-generated (`exists_fg_eq_zeroLocusPoints`), the module model carries weak approximation data with
+the induction): an affine algebraic space `h_U` satisfies standard W.A.  For `T = V(I)`, `I`
+finitely generated (`exists_fg_eq_zeroLocusPoints`), the module model carries weak approximation
+data with
 the standard `t`-structure (`exists_affineData_standard`); they are transported to
 `D_{qc,V(I)}(h_U)` along `D_{V(I)}(R) ≌ D_{qc,V(I)}(h_U)` (`Affine.supportedComparison`), whose
 transported `t`-structure is the standard one (`isLE_derivedAssociated_iff`), and descended to
