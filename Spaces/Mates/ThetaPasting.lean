@@ -7,7 +7,7 @@ import FourierMukai.Prelim.Thickness
 
 Guisado Villalgordo–Lank (GL26), §7.2, proof of **Lemma 7.20**
 (`lem:characterize_tor-independence`), (1) ⟹ (3): the reduction to affine schemes uses
-Lemma 7.17 (`lem:base_change_mates_pasting`, `PullPushData.lemma_7_17_theta`) to compare the
+Lemma 7.17 (`lem:base_change_mates_pasting`, `PullPushData.theta_vert_comp`) to compare the
 base change maps `θ` of the squares of a cube.
 This file draws the objectwise consequences, for any `PullPushData`:
 
@@ -49,7 +49,7 @@ theorem theta_vert_comp_app (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) (E
     (P.theta (sl.vert_comp sr)).app E =
       (P.pullComp h' h).hom.app ((P.push f).obj E) ≫ (P.pull h').map ((P.theta sr).app E) ≫
         (P.theta sl).app ((P.pull g).obj E) ≫ (P.push f'').map ((P.pullComp g' g).inv.app E) := by
-  rw [P.lemma_7_17_theta sl sr]
+  rw [P.theta_vert_comp sl sr]
   simp
 
 /-- `θ_r(E)` and `θ_l(Lg^*E)` invertible ⟹ `θ_rect(E)` invertible. -/
@@ -190,11 +190,11 @@ theorem theta_horiz_comp (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q�
     P.theta (s.horiz_comp t) =
       whiskerRight (P.pushComp p₁ p₂).hom (P.pull q₂) ≫ (TwoSquare.hComp (P.theta s) (P.theta t)) ≫
         whiskerLeft (P.pull q'₁) (P.pushComp p'₁ p'₂).inv := by
-  rw [← P.lemma_7_13 (s.horiz_comp t)]
+  rw [← P.thetaLeftMate_eq_theta (s.horiz_comp t)]
   unfold thetaLeftMate
   apply (mateEquiv (P.adj q'₁) (P.adj q₂)).injective
-  rw [Equiv.apply_symm_apply, mateEquiv_whisker, mateEquiv_vcomp, ← P.lemma_7_13 s,
-    ← P.lemma_7_13 t]
+  rw [Equiv.apply_symm_apply, mateEquiv_whisker, mateEquiv_vcomp, ← P.thetaLeftMate_eq_theta s,
+    ← P.thetaLeftMate_eq_theta t]
   unfold thetaLeftMate
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
   ext x

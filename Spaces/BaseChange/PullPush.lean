@@ -233,13 +233,13 @@ theorem lemma_7_12 (sq : CommSq p' q' q p) :
     conjugateEquiv ((pullPushAdj p).comp (pullPushAdj q'))
         ((pullPushAdj q).comp (pullPushAdj p')) ((pullPushData B S hS).lam sq).hom =
       ((pullPushData B S hS).rho sq).hom :=
-  (pullPushData B S hS).lemma_7_12 sq
+  (pullPushData B S hS).conjugateEquiv_lam sq
 
 /-- **Lemma-Definition 7.13** (`def:upper_star_lower_star_bc`) for algebraic spaces: the two
 descriptions of `θ_□` agree (the left mate of `ρ_□` is the right mate of `λ_□`). -/
 theorem lemma_7_13 (sq : CommSq p' q' q p) :
     (pullPushData B S hS).thetaLeftMate sq = (pullPushData B S hS).theta sq :=
-  (pullPushData B S hS).lemma_7_13 sq
+  (pullPushData B S hS).thetaLeftMate_eq_theta sq
 
 end Square
 
@@ -268,7 +268,7 @@ theorem lemma_7_17_theta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
             whiskerLeft (pull g) ((pullPushData B S hS).theta sl) ≫
               (Functor.associator _ _ _).inv ≫
                 whiskerRight (pullComp B S hS g' g).inv (push f'') :=
-  (pullPushData B S hS).lemma_7_17_theta sl sr
+  (pullPushData B S hS).theta_vert_comp sl sr
 
 /-- **Lemma 7.17(2)** (`lem:base_change_mates_pasting`) for algebraic spaces: given right
 adjoints `Rf_* ⊣ f^×`, `Rf'_* ⊣ (f')^×`, `Rf''_* ⊣ (f'')^×`, the `_*`-`^×` base change map of the
@@ -286,7 +286,7 @@ theorem lemma_7_17_xi (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
               whiskerLeft (push h') ((pullPushData B S hS).xi sr cf cf') ≫
                 (Functor.associator _ _ _).inv ≫
                   whiskerRight ((pullPushData B S hS).pushComp h' h).inv Cf :=
-  (pullPushData B S hS).lemma_7_17_xi sl sr cf cf' cf''
+  (pullPushData B S hS).xi_vert_comp sl sr cf cf' cf''
 
 end Pasting
 
