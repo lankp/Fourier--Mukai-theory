@@ -8,7 +8,11 @@ If they disagree, fix the one that is out of date and say so in the commit messa
 
 **Goal: formalize GL26 in Lean 4**, as stated, over algebraic spaces: Guisado Villalgordo–Lank,
 *Relative Fourier–Mukai theory for algebraic spaces* (arXiv:2609.01298; the target is the current
-manuscript in `manuscripts/GL26/`).
+manuscript in `manuscripts/GL26/`).  Beyond GL26 (maintainer, 2 December 2026): the repository is
+to grow into a formalization of the literature on Fourier–Mukai theory, published online with a
+structure like that of the Stacks Project; whether parts go to Mathlib is open.  So every result
+of a source carries a tag (principle 7), and the site, `COVERAGE.md` and `TODO.md` are generated
+from the tags.
 
 **Dependencies: only Mathlib and AxiomMath's Stacks Project** (`results/STACKS_POLICY.md`).
 Everything else GL26 needs is proved here.  Results formalized along the way (LP26, which is
@@ -26,8 +30,9 @@ is recorded as such.
 
 **Stage** (2 December 2026): every numbered result of GL26 is proved, and the whole tree passed
 the end-to-end verification (`results/VERIFICATION_RUN.md`).  In progress, wave 15
-(`results/swarm/wave15/`): every Lean statement and docstring is read once more against the
-manuscripts in `manuscripts/`, and the code is brought to Mathlib's standards (principle 7).
+(`results/swarm/wave15/`): the Lean statements and proofs are brought in line with the
+manuscripts in `manuscripts/` (hard rule 3), and the code gets Mathlib's conventions and the
+tags of principle 7.
 Then reading and publication (`results/SWARM.md`, "Current state").
 
 ## Working principles (maintainer, 30 November 2026)
@@ -58,41 +63,34 @@ Then reading and publication (`results/SWARM.md`, "Current state").
    and TeX label in its docstring, checked against the manuscript), docstrings read as
    mathematics for a human reader, names are descriptive, and `COVERAGE.md` stays an exact map
    from results to declarations.
-7. **Mathlib standards** (maintainer, 2 December 2026).  The formalizations are brought to
-   Mathlib's standards, and new code is written to them from the start.  Scope:
-   * *Mathlib-only layers* (`FourierMukai/`, `WeakApprox/`, and what in `Spaces/` does not import
-     AxiomMath), the parts that could be contributed to Mathlib: the full standards of naming,
-     generality and style below.
-   * *AxiomMath-based layers* (`Spaces/`, `SpacesVerified/`): naming and style; generality only
-     where the general form already exists in the tree.
-   The standards:
+7. **Mathlib's conventions and tags** (maintainer, 2 December 2026).  The code keeps Mathlib's
+   conventions of naming and style, and new code is written to them from the start:
    * *naming*: Mathlib's naming conventions (descriptive `snake_case` theorem names built from
      the statement, `UpperCamelCase` structures and classes, `lowerCamelCase` definitions); a
      name that only carries a paper number (`lemma_9_1`, `theorem_1_7_unconditional`) is
      replaced by a descriptive one;
-   * *generality*: each result is stated in the generality its proof gives (no unused
-     hypothesis, the weakest typeclass assumptions, explicit universe levels where Mathlib has
-     them), general lemmas are separated from their use in the paper, and what duplicates
-     Mathlib or AxiomMath is replaced by it;
    * *style*: Mathlib's style guide (line length 100, module docstrings with the standard
      sections, `variable` blocks, focused tactic proofs, no non-terminal `simp`, no linter
-     warnings, `simp`/`ext`/`reassoc` attributes where Mathlib would put them).
-   Three safeguards:
-   * *paper index*: every numbered result keeps a stable entry point by paper number, in the
-     index modules `Index/GL26.lean` and `Index/LP26.lean` of its library
-     (`alias GL26.lemma_9_1 := <descriptive name>`, docstring with number and TeX label; results
-     taken from the literature are indexed the same way in `Index/Literature.lean`, one
-     namespace per source).  A result has one entry in the whole tree, in the library that proves
-     it as stated.
-     `COVERAGE.md` lists both names; the paper number and TeX label stay in the docstring of the
-     descriptive declaration;
-   * *pins modulo renaming*: a renamed pin is re-recorded by the orchestrator only after
-     `scripts/check_renames.py` shows that the new baseline equals the old one under the
-     old → new substitution of the task (statement and axioms identical); a generalization is
-     re-pinned separately and recorded as `Deviation (stronger):`;
-   * *namespace*: declarations stay in `RelativeFM` (and its sub-namespaces) until a lemma is
-     actually contributed to Mathlib.
-   Statements stay faithful to the paper (hard rule 3).
+     warnings, `simp`/`ext`/`reassoc` attributes where Mathlib would put them);
+   * *generality*: where it comes for free (no unused hypothesis; what duplicates Mathlib or
+     AxiomMath is replaced by it).  A statement is not generalized for its own sake, and hard
+     rule 3 decides the form of a numbered result.
+   **Tags.**  Every result of a source is tagged on its declaration, as Mathlib tags Stacks
+   results (`@[stacks 09IT]`):
+   * `@[paper GL26 "lem:left_adjoint"]`, optionally with a third string for a part or a variant
+     (`"(2)"`, `"general form"`).  The tag of a result is `<key>:<TeX label>`
+     (`GL26:lem:left_adjoint`); a source without TeX labels is tagged by number
+     (`@[paper ST01 "2.10"]`).  Exactly one declaration per tag (and part) is the statement as
+     printed; more general forms carry the same tag with the variant string;
+   * the sources are registered in `sources.toml` (key, authors, title, arXiv identifier, DOI,
+     zbMATH number, the version formalized, the path of its TeX if it is in `manuscripts/`);
+   * `scripts/tags.py` lists the tags of the built libraries, checks them against the labels of
+     the manuscripts (every numbered result has its declaration; no tag without a label), and
+     generates the tables; numbers are read from the manuscripts, never typed;
+   * there are no alias modules by paper number.
+   Safeguards: a renamed pin is re-recorded by the orchestrator only after
+   `scripts/check_renames.py` shows that the new baseline equals the old one under the old → new
+   substitution of the task; declarations stay in `RelativeFM` (and its sub-namespaces).
 
 ## Manuscripts
 

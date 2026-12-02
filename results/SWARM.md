@@ -73,7 +73,7 @@ Wave 15 (briefs in `results/swarm/wave15/`):
 | `wave15/roundtrip-2-6-8` | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) | every result of GL26 §§2–6, 8: Lean statement and docstring read against the manuscript; deviation paragraphs and `results/SUGGESTIONS.md` entries brought in line |
 | `wave15/roundtrip-7-12-app` | `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) | the same for GL26 §§1, 7, 9–12 and the appendices |
 | `wave15/roundtrip-lp26` | `session_0111iGd5nb7MnPH6FhAQCYb3` | the same for every numbered result of LP26 |
-| `wave15/mathlib-prelim` | `session_0111iGd9YcbdrvRtNqWY7qrE` | Mathlib standards for `FourierMukai/Prelim/` (the pilot, `FourierMukai/SphericalTwist/` with `scripts/check_renames.py`, `scripts/apply_renames.py` and the index modules, is merged; notes in `wave15/STANDARDS_NOTES.md`) |
+| `wave15/paper-tags`, then `wave15/mathlib-prelim` | `session_0111iGd9YcbdrvRtNqWY7qrE` | the `@[paper …]` attribute, `sources.toml`, `scripts/tags.py`; then Mathlib's conventions and tags for `FourierMukai/Prelim/` (the pilot, `FourierMukai/SphericalTwist/` with `scripts/check_renames.py`, `scripts/apply_renames.py` and the index modules, is merged; notes in `wave15/STANDARDS_NOTES.md`) |
 
 Idle and available: `session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.
 
