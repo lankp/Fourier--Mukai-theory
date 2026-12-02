@@ -118,7 +118,7 @@ pseudo-coherent and relatively perfect over each `Y_i`, `|t|⁻¹(fm(K)) = fm(L(
 `|t|⁻¹(FM(K)) = FM(L(t')^*K)`. -/
 theorem corollary_12_4_of (h08F4 : Tag08F4Input B S hS) (h122 : lemma_12_2Statement B S hS) :
     corollary_12_4Statement B S hS := by
-  intro hZ S' Y₁ Y₂ T f₁ f₂ t hS' _ hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2
+  intro hZ S' Y₁ Y₂ T f₁ f₂ t hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2
   have key : ∀ (equiv : Bool) (q : Pts T),
       (∃ x : Representative S', x.Represents (ptsMap t q) ∧
         FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) →

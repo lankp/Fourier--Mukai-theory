@@ -14,8 +14,8 @@ and `f₂ : Y₂ ⟶ S` of Noetherian algebraic spaces.  Let `E ∈ D^b_coh(Y₁
 (1) `FM(E)` is an open subset of `|S|`; (2) `FM(E)` commutes with arbitrary base change: for every
 morphism `t : T ⟶ S` of algebraic spaces, `|t|⁻¹(FM(E)) = FM(L(t')^*E)`.
 
-**Theorem 1.2** (`thm:fm_locus`): (1) and (2) for Noetherian `T`, and the same for `fm(E)` when `E`
-is relatively perfect over each `Y_i`.
+**Theorem 1.2** (`thm:fm_locus`): (1) and (2), and the same for `fm(E)` when `E` is relatively
+perfect over each `Y_i`.
 
 ## What is proved
 
@@ -25,7 +25,7 @@ is relatively perfect over each `Y_i`.
   that, for the open subspace `j : U ⟶ S`, `E_j = L(j')^*E` is relatively perfect over each
   `Y_i ×_S U` (Proposition 12.8 and Theorem 6.16).
 * `theorem_12_9` (Theorem 12.9 as stated), and `theorem_12_9_of :
-  Statements.theorem_12_9Statement` (its form for Noetherian `T`, which Theorem 1.2 uses), from
+  Statements.theorem_12_9Statement`, from
   the statements of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of
   Theorem 6.16 and of `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
 * `theorem_1_2_of : Statements.theorem_1_2Statement`, from the statements of Theorem 12.9,
@@ -377,21 +377,21 @@ theorem theorem_12_9_of (h122 : lemma_12_2Statement B S hS)
       h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD h09JB hsupp hempty h08IR hsrc (h44 hZ) htor
       hsymm h14
       h61 hpush h08IKl h08HP hiso hle h122 h123 f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
-    ⟨h.1, fun T t _ => h.2.1 T t⟩
+    ⟨h.1, fun T t => h.2.1 T t⟩
 
 end Statement
 
 /-- **Theorem 1.2** (`thm:fm_locus`), as stated in `Spaces/Statements/Main.lean`, from the
 statements of Theorem 12.9 (`h129`), Theorem 12.3 (`h123`) and Corollary 12.4 (`h124`): for proper
 flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`,
-`FM(K)` is open in `|S'|` and commutes with arbitrary Noetherian base change; if `K` is
-relatively perfect over each `Y_i`, the same holds for `fm(K)`.  GL26's proof. -/
+`FM(K)` is open in `|S'|` and commutes with arbitrary base change; if `K` is relatively perfect
+over each `Y_i`, the same holds for `fm(K)`.  GL26's proof. -/
 theorem theorem_1_2_of (h129 : theorem_12_9Statement B S hS)
     (h123 : theorem_12_3Statement B S hS) (h124 : corollary_12_4Statement B S hS) :
     theorem_1_2Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK =>
     ⟨h129 hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK, fun h1 h2 =>
-      ⟨(h123 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).2, fun _ t hT =>
-        (h124 hZ f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).1⟩⟩
+      ⟨(h123 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).2, fun _ t =>
+        (h124 hZ f₁ f₂ t hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).1⟩⟩
 
 end RelativeFM.Spaces.Openness

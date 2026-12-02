@@ -285,7 +285,7 @@ theorem corollary_12_5 (h1012 : Proposition1012Statement B S hS)
   -- Corollary 12.4
   have h124' : ptsMap t ⁻¹' ffLocus f₁ f₂ equiv K =
       ffLocus (pullback.snd f₁ t) (pullback.snd f₂ t) equiv (baseChangeKernel f₁ f₂ t K) := by
-    have h := h124 hZ f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2
+    have h := h124 hZ f₁ f₂ t hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2
     cases equiv
     · exact h.1
     · exact h.2

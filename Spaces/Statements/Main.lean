@@ -178,9 +178,10 @@ def theorem_12_3Statement : Prop :=
       IsRelPerfOverFst f₁ f₂ K → IsRelPerfOverSnd f₁ f₂ K →
       IsOpen (FMLocus f₁ f₂ K) ∧ IsOpen (fmLocus f₁ f₂ K)
 
-/-- **Corollary 12.4** (`cor:deform`).  In Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian
-algebraic spaces), let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudocoherent and relatively perfect over
-each `Y_i`.  Then `|t|⁻¹(fm(K)) = fm(L(t')^*K)` and `|t|⁻¹(FM(K)) = FM(L(t')^*K)`, the loci of
+/-- **Corollary 12.4** (`cor:deform`).  Let `S'` be a Noetherian algebraic space,
+`f_i : Y_i ⟶ S'` proper flat morphisms of algebraic spaces and `t : T ⟶ S'` a morphism of algebraic
+spaces, with induced `t'`.  Let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudocoherent and relatively perfect
+over each `Y_i`.  Then `|t|⁻¹(fm(K)) = fm(L(t')^*K)` and `|t|⁻¹(FM(K)) = FM(L(t')^*K)`, the loci of
 `L(t')^*K` being taken for `Y_i ×_{S'} T ⟶ T`.
 
 Supersedes `RelativeFM.theorem_1_2_baseChange` of `Paper/Statements.lean` in the relatively
@@ -188,7 +189,7 @@ perfect case.  No gap. -/
 def corollary_12_4Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),
-    IsNoetherianSpace hZ S' → IsNoetherianSpace hZ T →
+    IsNoetherianSpace hZ S' →
     IsProperHom f₁ → IsFlatHom f₁ → IsProperHom f₂ → IsFlatHom f₂ →
     ∀ K : D B S hS (pullback f₁ f₂), Dqc _ K → IsPseudoCoherent _ K →
       IsRelPerfOverFst f₁ f₂ K → IsRelPerfOverSnd f₁ f₂ K →
@@ -244,9 +245,8 @@ def remark_2_7Statement : Prop :=
 
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`).  Let `f_i : Y_i ⟶ S'` be proper flat
 morphisms of Noetherian algebraic spaces and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)` (no relative
-perfectness).  Then (1) `FM(E)` is open in `|S'|`; (2) `FM(E)` commutes with arbitrary
-Noetherian base change: `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'` of
-Noetherian algebraic spaces.
+perfectness).  Then (1) `FM(E)` is open in `|S'|`; (2) `FM(E)` commutes with arbitrary base
+change: `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'` of algebraic spaces.
 
 Supersedes `RelativeFM.theorem_1_2_open` and `RelativeFM.theorem_1_2_baseChange` of
 `Paper/Statements.lean`.  No gap. -/
@@ -257,14 +257,15 @@ def theorem_12_9Statement : Prop :=
     IsProperHom f₁ → IsFlatHom f₁ → IsProperHom f₂ → IsFlatHom f₂ →
     ∀ E : D B S hS (pullback f₁ f₂), DbCoh _ E →
       IsOpen (FMLocus f₁ f₂ E) ∧
-        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T →
+        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'),
           ptsMap t ⁻¹' FMLocus f₁ f₂ E =
             FMLocus (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t E)
 
 /-- **Theorem 1.2** (`thm:fm_locus`; the main theorem).  Let `f_i : Y_i ⟶ S'` be proper flat
 morphisms of Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then (1) `FM(K)`
-is open in `|S'|` and (2) commutes with arbitrary Noetherian base change; if moreover `K` is
-relatively perfect over both `Y_i`, the same holds for `fm(K)`.  GL26 proves (1)–(2) as
+is open in `|S'|` and (2) commutes with arbitrary base change; if moreover `K` is relatively
+perfect over both `Y_i`, then `fm(K)` is an open subset of `|S'|` and commutes with arbitrary base
+change.  GL26 proves (1)–(2) as
 Theorem 12.9 and the `fm` clause from Theorem 12.3 and Corollary 12.4.
 
 Supersedes `RelativeFM.theorem_1_2_open` and `RelativeFM.theorem_1_2_baseChange` of
@@ -276,13 +277,13 @@ def theorem_1_2Statement : Prop :=
     IsProperHom f₁ → IsFlatHom f₁ → IsProperHom f₂ → IsFlatHom f₂ →
     ∀ K : D B S hS (pullback f₁ f₂), DbCoh _ K →
       (IsOpen (FMLocus f₁ f₂ K) ∧
-        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T →
+        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'),
           ptsMap t ⁻¹' FMLocus f₁ f₂ K =
             FMLocus (pullback.snd f₁ t) (pullback.snd f₂ t)
               (baseChangeKernel f₁ f₂ t K)) ∧
       (IsRelPerfOverFst f₁ f₂ K → IsRelPerfOverSnd f₁ f₂ K →
         IsOpen (fmLocus f₁ f₂ K) ∧
-          ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T →
+          ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'),
             ptsMap t ⁻¹' fmLocus f₁ f₂ K =
               fmLocus (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K))
 

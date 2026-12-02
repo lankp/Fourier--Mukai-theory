@@ -75,9 +75,7 @@ theorem lemma_11_1_idealSheaf {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf :
 /-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) for the ideal sheaf: for
 `f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` with
 `f' : Y ×_X T ⟶ T`.  From `proposition_11_4_of` (for `diagIdeal`) and `nonempty_diagIdeal_iso`
-for `f` and for `f'` (proper by base change).
-
-Deviation (stronger): as `proposition_11_4_of`, `t` is any morphism (GL26: `t` affine). -/
+for `f` and for `f'` (proper by base change).  This is the statement as printed. -/
 theorem proposition_11_4_idealSheaf (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) {X Y T : AlgebraicSpaces B S hS} (f : Y ⟶ X) (t : T ⟶ X)

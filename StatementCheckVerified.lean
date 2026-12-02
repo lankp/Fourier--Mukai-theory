@@ -597,7 +597,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso
-#check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
 #check @RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
 #check @RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
 #check @RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
@@ -1197,7 +1196,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso
-#print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
 #print axioms RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
 #print axioms RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
 #print axioms RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap

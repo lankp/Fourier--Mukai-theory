@@ -9,8 +9,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §11,
 **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`).  Let `X` be an algebraic space,
-`t : T ⟶ X` an affine morphism of algebraic spaces and `f : Y ⟶ X` a proper flat morphism of
-algebraic spaces.  Then `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, where
+`t : T ⟶ X` a morphism of algebraic spaces and `f : Y ⟶ X` a proper flat morphism of algebraic
+spaces.  Then `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, where
 `f' : Y ×_X T ⟶ T` is the base change, `Δ_{f'} : Y ×_X T ⟶ Y ×_X Y ×_X T` its diagonal and
 `t' : Y ×_X Y ×_X T ⟶ Y ×_X Y` the canonical morphism.
 
@@ -36,12 +36,8 @@ separated); so the base change morphism `L(t')^*R(Δ_f)_*𝒪_Y ⟶ R(Δ_{f'})_*
 (`nonempty_pull_structureCone_iso`), the two inner morphisms are isomorphisms, hence so is
 `L(t')^*𝓘_{Δ_f} ⟶ 𝓘_{Δ_{f'}}`.
 
-The affineness of `t` is not used: `proposition_11_4_of` holds for any `t`, and the statement as
-printed (`t` affine) is `SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom`.
-
-## Deviations
-
-Deviation (stronger): `t` is any morphism; GL26 assumes `t` affine.
+The statement as printed is `proposition_11_4_idealSheaf` (for the ideal sheaf in degree zero);
+`proposition_11_4_of` is the same for `𝓘_{Δ_f} = C_f[-1]`.
 
 ## Inputs
 
@@ -124,9 +120,7 @@ theorem proposition_11_4_cone_of (hIR : Mates.Tag08IRInput B S hS)
 
 /-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) for `𝓘_{Δ_f} = C_f[-1]`: for
 `f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  Inputs: Stacks
-08IR, the symmetry of 08IP, flatness of identities, Stacks 0D6D at `𝒪`.
-
-Deviation (stronger): `t` is any morphism; GL26 assumes `t` affine. -/
+08IR, the symmetry of 08IP, flatness of identities, Stacks 0D6D at `𝒪`. -/
 theorem proposition_11_4_of (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) (hf : IsProperHom f) (hfl : IsFlatHom f) :

@@ -13,8 +13,8 @@ morphism.  If `f₁` and `f₂` are flat, then each face of the cube of `t_p` is
 square.  The same holds for the cube obtained by base change along any representative
 `Spec(k) ⟶ S` of `p`.
 
-This is Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`, `Dbcoh.lemma_6_10`) for the
-cube of `t = t_p`, as GL26's proof (flatness of `f_i` and `g_i`) is the proof of Lemma 6.10.
+GL26's proof: this is a special case of Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`,
+`Dbcoh.lemma_6_10`), for the cube of `t`.
 
 `lemma_12_7` is the second sentence (every representative of `p`), of which the first is the case
 of the representative `t_p`; neither `S` Noetherian nor `f_i` proper is used.

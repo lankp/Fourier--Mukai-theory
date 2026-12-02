@@ -25,9 +25,8 @@ and the ideal sheaf `𝓘_{Δ_f}` of the diagonal; statement of
 `proposition_11_4_cone_unconditional` (the same for the cone `C_f`).
 
 The manuscript's statements are `isRelativelyPerfect_fst_snd_diagCone_of_qcqs` (Lemma 11.1) and
-`nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom` (Proposition 11.4); the general forms
-(any `Y`, any `t`) are `isRelativelyPerfect_fst_snd_diagCone` and
-`nonempty_baseChangeKernel_idealSheaf_iso`.
+`nonempty_baseChangeKernel_idealSheaf_iso` (Proposition 11.4, any `t`); the general form of
+Lemma 11.1 (any `Y`) is `isRelativelyPerfect_fst_snd_diagCone`.
 
 Non-vacuity: `f = t = 𝟙` of the base space over an affine locally Noetherian `S`
 (`setup_hypotheses_satisfiable_unconditional`).
@@ -85,8 +84,9 @@ theorem proposition_11_4_cone_unconditional (hf : IsProperHom f) (hfl : IsFlatHo
   Elliptic.proposition_11_4_cone_of f t (tag08IR B S hS) (pullUnitComp B S hS)
     (torIndependentSymm B S hS) (isFlatId B S hS) hf hfl
 
-/-- **The derived pullback of the ideal sheaf of the diagonal** (the general form of Proposition
-11.4, for any `t`), unconditional: for `t : T ⟶ X` and `f : Y ⟶ X` proper and flat,
+/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`), unconditional: let `X` be an
+algebraic space, `t : T ⟶ X` a morphism and `f : Y ⟶ X` a proper flat morphism of algebraic
+spaces.  Then
 `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, with `𝓘_{Δ_f}` the ideal sheaf of the diagonal in degree zero,
 `f' : Y ×_X T ⟶ T` and `t' : Y ×_X Y ×_X T ⟶ Y ×_X Y` (`Elliptic.proposition_11_4_idealSheaf`
 with every input proved). -/
@@ -94,17 +94,5 @@ theorem nonempty_baseChangeKernel_idealSheaf_iso (hf : IsProperHom f) (hfl : IsF
     Nonempty (baseChangeKernel f f t (idealSheaf f) ≅ idealSheaf (pullback.snd f t)) :=
   Elliptic.proposition_11_4_idealSheaf (tag08IR B S hS) (pullUnitComp B S hS)
     (torIndependentSymm B S hS) (isFlatId B S hS) f t hf hfl
-
-/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`), unconditional.  Let `X` be an
-algebraic space, `t : T ⟶ X` an affine morphism and `f : Y ⟶ X` a proper flat morphism of
-algebraic spaces, and let `𝓘_{Δ_f}` (resp. `𝓘_{Δ_{f'}}`) be the ideal sheaf of the diagonal
-`Δ_f : Y ⟶ Y ×_X Y` (resp. `Δ_{f'} : Y ×_X T ⟶ Y ×_X Y ×_X T`), in degree zero.  Then
-`L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  The case of `nonempty_baseChangeKernel_idealSheaf_iso`, whose
-proof is GL26's (Stacks 0CTQ and 08IR, then the comparison of triangles); the affineness of `t` is
-not used. -/
-theorem nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
-    (_ht : IsAffineHom B S hS t.hom) (hf : IsProperHom f) (hfl : IsFlatHom f) :
-    Nonempty (baseChangeKernel f f t (idealSheaf f) ≅ idealSheaf (pullback.snd f t)) :=
-  nonempty_baseChangeKernel_idealSheaf_iso f t hf hfl
 
 end RelativeFM.SpacesVerified
