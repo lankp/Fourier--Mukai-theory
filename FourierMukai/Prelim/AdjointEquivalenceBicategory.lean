@@ -300,6 +300,27 @@ theorem conjugateEquiv_inv_eq_inv (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r�
     conjugateEquiv adj₂ adj₁ (inv α) = inv (conjugateEquiv adj₁ adj₂ α) :=
   IsIso.eq_inv_of_hom_inv_id (conjugateEquiv_comm adj₁ adj₂ (IsIso.inv_hom_id α))
 
+/-- **Remark after Lemma C.1** (`cmp:lem:units`): taking conjugates gives an anti-isomorphism
+`Aut(F) ≅ Aut(G)^op` for an adjunction `F ⊣ G` in a 2-category (Lemma 7.11(1),
+`lem:when_mate_correspondence_preserves_isos`: Mathlib's `Bicategory.conjugateIsoEquiv`, which
+reverses composition by Lemma 7.9). -/
+@[paper GL26 "cmp:lem:units" "remark after it: anti-isomorphism by conjugates"]
+def conjugateAutMulEquiv {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+    (adj : CategoryTheory.Bicategory.Adjunction f g) : Aut f ≃* (Aut g)ᵐᵒᵖ where
+  toFun α := MulOpposite.op (.of (Bicategory.conjugateIsoEquiv adj adj α.asIso))
+  invFun β := .of ((Bicategory.conjugateIsoEquiv adj adj).symm β.unop.asIso)
+  left_inv α := by
+    ext : 1
+    exact (Bicategory.conjugateIsoEquiv adj adj).symm_apply_apply α.asIso
+  right_inv β := by
+    apply MulOpposite.unop_injective
+    ext : 1
+    exact (Bicategory.conjugateIsoEquiv adj adj).apply_symm_apply β.unop.asIso
+  map_mul' α α' := by
+    apply MulOpposite.unop_injective
+    ext : 2
+    simp
+
 end Conjugacy
 
 variable {c d e f : B} {g : c ⟶ e} {h : d ⟶ f} {l₁ : c ⟶ d} {r₁ : d ⟶ c} {l₂ : e ⟶ f}
