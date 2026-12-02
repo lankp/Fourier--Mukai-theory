@@ -24,29 +24,24 @@ degree zero (`nonempty_diagIdeal_iso`); `proposition_11_4_idealSheaf` is the sta
 ideal sheaf itself.  The statement is an isomorphism `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`
 (`Nonempty`), as in the paper; `proposition_11_4_cone_of` is the same for `C_f`.
 
-## Proof (differs from GL26's)
+## Proof (GL26's)
 
-GL26 shows that `L(t')^*R(Δ_f)_*𝒪_Y` is concentrated in degree zero (projection formula, flat base
-change, `t` affine) and compares the triangles `𝓘 ⟶ 𝒪 ⟶ RΔ_*𝒪 ⟶` before and after `L(t')^*`.
-Here the comparison of triangles is the same (`nonempty_pull_structureCone_iso`), and the
-invertibility of `L(t')^*R(Δ_f)_*𝒪_Y ⟶ R(Δ_{f'})_*𝒪` comes from Tor independent base change
-(Stacks 08IR): `Y` and `Y ×_X Y ×_X T` are Tor independent over `Y ×_X Y` by Stacks 0CTQ
-(AxiomMath's `Space.torIndependent_baseChange_product_of_isFlat`, in the `Spaces` import closure),
-applied to the square `(𝟙_Y, 𝟙_Y; f, f)` and the base change `t : T ⟶ X` (`f` flat).  The square
-`Δ_{f'}`, `t'`, `Δ_f`, `Y ×_X T ⟶ Y` is cartesian (`isPullback_diagonal_cubeMap`, GL26: "`Δ_{f'}`
-is the base change of `Δ_f` along `t'`", Stacks 03KL), and `Δ_f` is quasi-compact and
-quasi-separated because `f` is separated.
+`Δ_f` is a closed immersion (`f` proper), and `Δ_{f'}` is the base change of `Δ_f` along `t'`
+(`isPullback_diagonal_cubeMap`, Stacks 03KL).  As `f` is flat, `Y` and `Y ×_X Y ×_X T` are Tor
+independent over `Y ×_X Y` (Stacks 0CTQ, AxiomMath's
+`Space.torIndependent_baseChange_product_of_isFlat`, for the square with sides `1_Y`, `1_Y`, `f`,
+`f` and the base change along `t`), and `Δ_f` is quasi-compact and quasi-separated (`f` is
+separated); so the base change morphism `L(t')^*R(Δ_f)_*𝒪_Y ⟶ R(Δ_{f'})_*𝒪` is an isomorphism
+(Stacks 08IR).  Comparing the triangles `𝓘 ⟶ 𝒪 ⟶ RΔ_*𝒪 ⟶` before and after `L(t')^*`
+(`nonempty_pull_structureCone_iso`), the two inner morphisms are isomorphisms, hence so is
+`L(t')^*𝓘_{Δ_f} ⟶ 𝓘_{Δ_{f'}}`.
 
-Only "`f` proper (separated suffices) and flat" is used (`proposition_11_4_of`): `t` need not be
-affine.
+The affineness of `t` is not used: `proposition_11_4_of` holds for any `t`, and the statement as
+printed (`t` affine) is `SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom`.
 
 ## Deviations
 
 Deviation (stronger): `t` is any morphism; GL26 assumes `t` affine.
-
-Deviation (proof): Tor independent base change (Stacks 0CTQ, 08IR) in place of GL26's argument
-that `L(t')^*R(Δ_f)_*𝒪_Y` is concentrated in degree zero (projection formula, flat base change,
-`t` affine).
 
 ## Inputs
 

@@ -111,6 +111,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hF : BaseChange.FlatBaseChangeInput B S hS) (hpp : LP26.PerfectPullbackInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
+  (h54 : BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hqcO : LP26.OpenSubspaceQuasiCompactInput B S hS)
@@ -118,6 +119,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsuppT : SupportTriangulatedInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+  (h09JB : QuasiPerfect.Tag09JBInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
@@ -164,7 +166,7 @@ theorem isFlatHom_cubeMap {T : AlgebraicSpaces B S hS} (t : T ⟶ S') (ht : IsFl
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
-  h0GFD hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
+  h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle in
 /-- **The open neighbourhood of `FM(E)` on which `E` is relatively perfect** (GL26's proof of
 Theorem 12.9, `thm:fm_locus_weak_approx`): let `f_i : Y_i ⟶ S'` be proper flat with `S'`
@@ -182,9 +184,13 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
         IsRelPerfOverSnd (pullback.snd f₁ (openSubspaceι W hW))
           (pullback.snd f₂ (openSubspaceι W hW))
           (baseChangeKernel f₁ f₂ (openSubspaceι W hW) E) := by
-  obtain ⟨hU₁, hU₂⟩ := proposition_12_8 h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4
-    h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06
-    h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
+  obtain ⟨hU₁, hU₂⟩ := proposition_12_8 (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+      (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
+      (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
+      (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
+      (hex := hex) (hqcO := hqcO) (h06 := h06) (h09M8 := h09M8) (h073B := h073B)
+      (h073B2 := h073B2) (hsuppT := hsuppT) (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED)
+      (h0GFD := h0GFD) (h09JB := h09JB) f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
   have hW : IsOpen (relPerfLocusFst f₁ f₂ E ∩ relPerfLocusSnd f₁ f₂ E) := hU₁.inter hU₂
   have hj := isNoetherianSpace_openSubspace _ hW hqcO hZ hS'
   have hEj : DbCoh _ (baseChangeKernel f₁ f₂ (openSubspaceι _ hW) E) :=
@@ -208,9 +214,13 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
       (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ _) hfl₂) hEj).out 3 1).1
       fun x' => ?_
     refine isRelPerfOverFst_baseChangeKernel_comp f₁ f₂ _ x'.hom h08F4 h08F5 hex hsupp hempty ?_
-    have h := (relPerfLocusFst_eq_forall h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4
-      h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06
-      h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hE).subset
+    have h := (relPerfLocusFst_eq_forall (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+      (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
+      (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
+      (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
+      (hex := hex) (hqcO := hqcO) (h06 := h06) (h09M8 := h09M8) (h073B := h073B)
+      (h073B2 := h073B2) (hsuppT := hsuppT) (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED)
+      (h0GFD := h0GFD) (h09JB := h09JB) f₁ f₂ hS' hf₁ hf₂ hfl₂ hE).subset
       (hmem x').1
     exact (isRelPerfOver_baseChangeKernel_congr f₁ f₂ (Points.hom_ofHom _) E).1.1
       (h (Points.ofHom (x'.hom ≫ openSubspaceι _ hW)) (point_ofHom_comp x' _))
@@ -220,16 +230,20 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
       (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ _) hfl₁)
       (isProperHom_snd hf₂) hEj).out 3 1).1 fun x' => ?_
     refine isRelPerfOverSnd_baseChangeKernel_comp f₁ f₂ _ x'.hom h08F4 h08F5 hex hsupp hempty ?_
-    have h := (relPerfLocusSnd_eq_forall h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4
-      h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06
-      h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hE).subset
+    have h := (relPerfLocusSnd_eq_forall (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+      (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
+      (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
+      (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
+      (hex := hex) (hqcO := hqcO) (h06 := h06) (h09M8 := h09M8) (h073B := h073B)
+      (h073B2 := h073B2) (hsuppT := hsuppT) (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED)
+      (h0GFD := h0GFD) (h09JB := h09JB) f₁ f₂ hS' hf₁ hfl₁ hf₂ hE).subset
       (hmem x').2
     exact (isRelPerfOver_baseChangeKernel_congr f₁ f₂ (Points.hom_ofHom _) E).2.1
       (h (Points.ofHom (x'.hom ≫ openSubspaceι _ hW)) (point_ofHom_comp x' _))
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
-  h0GFD hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
+  h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle h122 h123 in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), from the statements of Lemma 12.2 (`h122`)
 and Theorem 12.3 (`h123`), with Remark 2.7 in the case of `D_qc` (`remark_2_7_dqc`, from
@@ -250,7 +264,7 @@ theorem theorem_12_9 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
         IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ y.hom E) := by
   obtain ⟨W, hW, hsub, hr1, hr2⟩ := exists_isOpen_isRelPerf_baseChangeKernel h312 h312c h62 h67
     h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp
-    h08H4 hZ hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD hsupp
+    h08H4 hZ h54 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD h09JB hsupp
     hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle f₁ f₂ hS' hf₁ hfl₁
     hf₂ hfl₂ hE
   have hj := isNoetherianSpace_openSubspace W hW hqcO hZ hS'
@@ -333,6 +347,8 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsuppT : SupportTriangulatedInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+  (h09JB : QuasiPerfect.Tag09JBInput B S hS)
+  (h54 : ∀ hZ, BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : ∀ hZ, Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
@@ -345,7 +361,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
-  h0GFD hsupp hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle in
+  h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), as stated in `Spaces/Statements/Main.lean`,
 from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
 proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
@@ -357,8 +373,9 @@ theorem theorem_12_9_of (h122 : lemma_12_2Statement B S hS)
     (h123 : theorem_12_3Statement B S hS) : theorem_12_9Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' _ _ hf₁ hfl₁ hf₂ hfl₂ _ hE =>
     have h := theorem_12_9 h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5
-      h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06 h09M8
-      h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD hsupp hempty h08IR hsrc (h44 hZ) htor hsymm h14
+      h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ (h54 hZ) hN hqs hex hqcO h06 h09M8
+      h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD h09JB hsupp hempty h08IR hsrc (h44 hZ) htor
+      hsymm h14
       h61 hpush h08IKl h08HP hiso hle h122 h123 f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
     ⟨h.1, fun T t _ => h.2.1 T t⟩
 

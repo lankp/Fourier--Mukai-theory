@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import SpacesVerified.Section6Rest
 import SpacesVerified.Lemma67
+import SpacesVerified.BoxGeneration
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHomMapEtaleIso
 
 /-!
@@ -93,16 +94,15 @@ theorem isOpen_relPerfLocusFst (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
     (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
     IsOpen (relPerfLocusFst f₁ f₂ K) :=
-  Locus.isOpen_relPerfLocusFst (h312 := Section6.proposition312_3_1 B S hS)
-    (h312c := Section6.proposition312SomeClosed B S hS)
+  Locus.isOpen_relPerfLocusFst (h312c := Section6.proposition312SomeClosed B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h67 := lemma67Statement B S hS)
     (h32 := lemma32Statement B S hS) (h08IK := properness08IK B S hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
     (h08F4 := tag08F4 B S hS) (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS)
-    (h08FAb := tag08FABound B S hS) (hPq := perfectQcoh B S hS) (h08IN := tag08IN B S hS)
-    (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
-    (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
+    (hPq := perfectQcoh B S hS) 
+    (hO := structureSheafQcoh B S hS) 
+    (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
     (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
     (hqs := affineQuasiSeparatedYoneda B S hS) (hex := flatPullbackExact B S hS)
@@ -110,6 +110,7 @@ theorem isOpen_relPerfLocusFst (hZ : B.Contains (⊤_ Scheme.{u}))
     (h06 := tag06UQ B S hS) (h09M8 := tag09M8 B S hS) (h073B := tag073B B S hS)
     (h073B2 := tag073BTwo B S hS) (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
+    (h54 := lemma_5_4_unconditional hZ) (h09JB := tag09JB B S hS)
     (hZ := hZ) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁) (hf₂ := hf₂) (hfl₂ := hfl₂)
     (hK := hK)
 
@@ -123,16 +124,15 @@ theorem isOpen_relPerfLocusSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
     IsOpen (relPerfLocusSnd f₁ f₂ K) :=
-  Locus.isOpen_relPerfLocusSnd (h312 := Section6.proposition312_3_1 B S hS)
-    (h312c := Section6.proposition312SomeClosed B S hS)
+  Locus.isOpen_relPerfLocusSnd (h312c := Section6.proposition312SomeClosed B S hS)
     (h62 := proposition_6_2_unconditional B S hS) (h67 := lemma67Statement B S hS)
     (h32 := lemma32Statement B S hS) (h08IK := properness08IK B S hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
     (h08F4 := tag08F4 B S hS) (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS)
-    (h08FAb := tag08FABound B S hS) (hPq := perfectQcoh B S hS) (h08IN := tag08IN B S hS)
-    (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
-    (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
+    (hPq := perfectQcoh B S hS) 
+    (hO := structureSheafQcoh B S hS) 
+    (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
     (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
     (hqs := affineQuasiSeparatedYoneda B S hS) (hex := flatPullbackExact B S hS)
@@ -140,6 +140,7 @@ theorem isOpen_relPerfLocusSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     (h06 := tag06UQ B S hS) (h09M8 := tag09M8 B S hS) (h073B := tag073B B S hS)
     (h073B2 := tag073BTwo B S hS) (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
+    (h54 := lemma_5_4_unconditional hZ) (h09JB := tag09JB B S hS)
     (hZ := hZ) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁) (hfl₁ := hfl₁) (hf₂ := hf₂)
     (hK := hK)
 

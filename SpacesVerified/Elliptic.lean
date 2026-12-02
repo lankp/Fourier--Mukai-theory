@@ -99,10 +99,9 @@ theorem nonempty_baseChangeKernel_idealSheaf_iso (hf : IsProperHom f) (hfl : IsF
 algebraic space, `t : T ⟶ X` an affine morphism and `f : Y ⟶ X` a proper flat morphism of
 algebraic spaces, and let `𝓘_{Δ_f}` (resp. `𝓘_{Δ_{f'}}`) be the ideal sheaf of the diagonal
 `Δ_f : Y ⟶ Y ×_X Y` (resp. `Δ_{f'} : Y ×_X T ⟶ Y ×_X Y ×_X T`), in degree zero.  Then
-`L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  The case of `nonempty_baseChangeKernel_idealSheaf_iso`.
-
-Deviation (proof): Tor independent base change (Stacks 0CTQ, 08IR), not GL26's argument through
-the affineness of `t` (Stacks 07U8, `t'` affine). -/
+`L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  The case of `nonempty_baseChangeKernel_idealSheaf_iso`, whose
+proof is GL26's (Stacks 0CTQ and 08IR, then the comparison of triangles); the affineness of `t` is
+not used. -/
 theorem nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
     (_ht : IsAffineHom B S hS t.hom) (hf : IsProperHom f) (hfl : IsFlatHom f) :
     Nonempty (baseChangeKernel f f t (idealSheaf f) ≅ idealSheaf (pullback.snd f t)) :=

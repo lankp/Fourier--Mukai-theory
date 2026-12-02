@@ -172,11 +172,12 @@ theorem lemma_7_20_three_imp_one (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgre
 quasi-compact quasi-separated algebraic spaces with `q` étale, the `^*`-`_*` base change map
 `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an isomorphism.
 
-GL26 states it for the commutative square fixed in §7.2; the square has to be fibered (module
-docstring).  Proof: `q` étale is flat (AxiomMath's `isFlat_of_isEtale`), so the square is Tor
-independent, and Stacks 08IR applies; GL26 cites 0D6G and its ingredients instead.  The same
-holds for `q` flat (`isIso_theta_of_isFlat`).  Inputs: 08F4, 08FA (1), 08IR, 0D6D, "flat ⟹ Tor
-independent" and its symmetry. -/
+GL26's proof: `q` étale is flat (AxiomMath's `isFlat_of_isEtale`), so the fibered square is
+tor-independent by Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`, first claim: a fibered
+square with a flat leg; AxiomMath's `torIndependent_of_isFlat_left` and the symmetry of Tor
+independence), and `θ_□` is invertible by Stacks 08IR.  The same holds for `q` flat
+(`isIso_theta_of_isFlat`).  Inputs: 08F4, 08FA (1), 08IR, 0D6D, "flat ⟹ Tor independent" and its
+symmetry. -/
 theorem lemma_7_19 (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (hTF : TorIndependentOfFlatInput B S hS) (hTS : TorIndependentSymmInput B S hS)
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) (hq : IsEtale B S hS q.hom.hom) :
