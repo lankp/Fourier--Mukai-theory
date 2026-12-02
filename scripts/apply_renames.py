@@ -15,7 +15,8 @@ An identifier (code, docstrings and comments alike) is rewritten when it is
 
 With `--short`, one remaining component is enough (`exists_decomp`), and so is dot notation
 (`D.exists_decomp`): use it only on the files of the directory being renamed, and read the
-diff, since a short name can denote something else.
+diff, since a short name can denote something else.  A short name that the table renames
+differently in two namespaces is left alone.
 
 After applying a table, build: what the substitution missed is an unknown identifier.
 """
@@ -30,7 +31,7 @@ TOKEN = re.compile(r"(?<![\w.'!?✝@])(@?)(" + IDENT + r")", re.UNICODE)
 
 def short_forms(table, short):
     """`(old components, new components)` for the old names with leading namespaces dropped."""
-    forms = {}
+    forms, ambiguous = {}, set()
     for old, new in table.items():
         o, n = old.split("."), new.split(".")
         common = 0
@@ -38,7 +39,11 @@ def short_forms(table, short):
             common += 1
         for drop in range(1, common + 1):
             if len(o) - drop >= (1 if short else 2):
-                forms.setdefault(tuple(o[drop:]), tuple(n[drop:]))
+                key, value = tuple(o[drop:]), tuple(n[drop:])
+                if forms.setdefault(key, value) != value:
+                    ambiguous.add(key)
+    for key in ambiguous:  # the same short name in two namespaces, renamed differently
+        del forms[key]
     return forms
 
 
@@ -52,7 +57,10 @@ def rewrite(name, table, forms, short):
             return ".".join(forms[parts[:k]] + parts[k:])
     if short and len(parts) > 1:
         # dot notation: `x.old` for a renamed `Ns.old`
-        last = {o.split(".")[-1]: n.split(".")[-1] for o, n in table.items()}
+        last = {}
+        for o, n in table.items():
+            last.setdefault(o.split(".")[-1], set()).add(n.split(".")[-1])
+        last = {o: next(iter(ns)) for o, ns in last.items() if len(ns) == 1}
         if any(p in last for p in parts[1:]):
             return ".".join((parts[0],) + tuple(last.get(p, p) for p in parts[1:]))
     return name

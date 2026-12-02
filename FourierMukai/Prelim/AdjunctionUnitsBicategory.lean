@@ -14,22 +14,25 @@ This file formalizes, from
   E. Guisado Villalgordo, P. Lank, *Relative Fourier--Mukai theory for algebraic spaces*
   (GL26), Appendix C:
 
-* **Lemma C.1** (`cmp:lem:units`) in an arbitrary bicategory `𝒯` (`Bicategorical.lemma_C_1`):
+* **Lemma C.1** (`cmp:lem:units`) in an arbitrary bicategory `𝒯`
+(`Bicategorical.unitsComparisonIso_spec`):
   part (1) is `Bicategorical.twist` (`Prelim/AdjunctionUnits.lean`); for part (2),
   `Bicategorical.unitsComparison adj adj'` is the paper's `β = (Gε) ∘ (η'G)`, it is the
   conjugate of `𝟙 F` (`unitsComparison_eq_conjugateEquiv`, Mathlib's bicategorical
   `conjugateEquiv`), hence invertible, and an automorphism `γ` of `G` satisfies
   `η' = (γF) ∘ η` iff it satisfies `ε' = ε ∘ (Fγ⁻¹)` iff `γ = β` (`unit_eq_iff`,
   `counit_eq_iff`).
-* "In particular this holds in `𝒯 = Triang`": `Triang.lemma_C_1` is the instance
+* "In particular this holds in `𝒯 = Triang`": `Triang.twist_and_unitsComparisonIso_spec` is the
+instance
   `𝒯 = Triang` (Definition B.8, `Prelim/TriangTwoCategory.lean`).  In terms of functors:
   - `Adjunction.twist_commShift`: if `F ⊣ G` is a triadjunction (unit and counit commute with
     the shifts, Mathlib's `Adjunction.CommShift`; Definition B.9) and `β : G ≅ G` is
     trinatural, the twisted adjunction of part (1) is a triadjunction;
   - `Adjunction.unitsComparison_commShift`: the comparison `β` of two triadjunction structures
     on `F ⊣ G` is trinatural, so it is a 2-isomorphism of `Triang`, and it is the unique one
-    satisfying the formulas of part (2) (`Triang.lemma_C_1`; uniqueness among all
-    automorphisms of `G` in `Cat` is `RelativeFM.lemma_C_1`).
+    satisfying the formulas of part (2) (`Triang.twist_and_unitsComparisonIso_spec`; uniqueness
+    among all
+    automorphisms of `G` in `Cat` is `RelativeFM.unitsComparisonIso_spec`).
 
 Nothing is assumed.
 
@@ -169,7 +172,7 @@ theorem counit_eq_iff (adj adj' : CategoryTheory.Bicategory.Adjunction f g) (γ 
 `β = (Gε) ∘ (η'G)` (`unitsComparison adj adj'`).  Then `β` is invertible, and an automorphism
 `γ` of `g` satisfies `η' = (γF) ∘ η` iff it satisfies `ε' = ε ∘ (Fγ⁻¹)` iff `γ = β`; `β`
 satisfies both.  Part (1) is `Bicategorical.twist`. -/
-theorem lemma_C_1 (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
+theorem unitsComparisonIso_spec (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
     IsIso (unitsComparison adj adj') ∧
     adj'.unit = adj.unit ≫ f ◁ (unitsComparisonIso adj adj').hom ∧
     adj'.counit = (unitsComparisonIso adj adj').inv ▷ f ≫ adj.counit ∧
@@ -197,7 +200,7 @@ triadjunctions `adj, adj' : f ⊣ g` (adjunctions in the 2-category `Triang`, De
 `Bicategorical.twist adj β` is a triadjunction with unit `(βF) ∘ η` and counit `ε ∘ (Fβ⁻¹)`;
 (2) `β = (Gε) ∘ (η'G)` is an invertible 2-morphism of `Triang`, and it is the unique one with
 `η' = (βF) ∘ η`, equivalently `ε' = ε ∘ (Fβ⁻¹)`. -/
-theorem lemma_C_1 (adj adj' : Bicategory.Adjunction f g) :
+theorem twist_and_unitsComparisonIso_spec (adj adj' : Bicategory.Adjunction f g) :
     (∀ β : g ≅ g, (Bicategorical.twist adj β).unit = adj.unit ≫ f ◁ β.hom ∧
       (Bicategorical.twist adj β).counit = β.inv ▷ f ≫ adj.counit) ∧
     IsIso (Bicategorical.unitsComparison adj adj') ∧
@@ -207,7 +210,7 @@ theorem lemma_C_1 (adj adj' : Bicategory.Adjunction f g) :
       (adj'.unit = adj.unit ≫ f ◁ γ.hom ↔ γ.hom = Bicategorical.unitsComparison adj adj') ∧
       (adj'.counit = γ.inv ▷ f ≫ adj.counit ↔
         γ.hom = Bicategorical.unitsComparison adj adj') :=
-  ⟨fun _ => ⟨rfl, rfl⟩, Bicategorical.lemma_C_1 adj adj'⟩
+  ⟨fun _ => ⟨rfl, rfl⟩, Bicategorical.unitsComparisonIso_spec adj adj'⟩
 
 /-- The comparison `β` of two triadjunctions is, under the forgetful 2-functor to `Cat`, the
 comparison `RelativeFM.Adjunction.unitsComparison` of the underlying adjunctions. -/

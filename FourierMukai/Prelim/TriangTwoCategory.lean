@@ -49,7 +49,7 @@ every object carries the identity triadjunction.
   already used in `Prelim/AppendixB.lean` (COVERAGE: Def B.8).
 * A trinatural transformation (Definition B.6, `def:trinat_trans`) is a natural
   transformation with Mathlib's `NatTrans.CommShift τ ℤ`.  By Lemma B.7
-  (`RelativeFM.lemma_B7_natTrans`) this is equivalent to the paper's trinaturality
+  (`RelativeFM.isTrinatural_tfae`) this is equivalent to the paper's trinaturality
   (`RelativeFM.IsTrinatural`) and to transnaturality for `ξ`.
 
 ## Rendering
@@ -106,7 +106,7 @@ attribute [instance] Hom.commShift Hom.isTriangulated
 /-- A 2-morphism of `Triang` (GL26, Definition B.8): a trinatural transformation
 (Definition B.6, `def:trinat_trans`), rendered as a natural transformation compatible with
 the shifts (Mathlib's `NatTrans.CommShift`; equivalent to trinaturality by Lemma B.7,
-`RelativeFM.lemma_B7_natTrans`). -/
+`RelativeFM.isTrinatural_tfae`). -/
 @[ext]
 structure Hom₂ {X Y : TriangCat.{v, u}} (f g : Hom X Y) : Type (max u v) where
   /-- The underlying natural transformation. -/

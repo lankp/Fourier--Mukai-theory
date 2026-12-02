@@ -23,17 +23,21 @@ set, but `Hom(X, 0)` is a singleton (`not_isCompact_of_hasZeroObject`).
 ## History and fix (25 November 2026)
 
 Until this date, `SinglyCompactlyGenerated` (`Prelim/Lemma25.lean`) was stated with
-`IsCompact`, so it was never satisfied and `RelativeFM.lemma_2_5` (GL26 Lemma 2.5) held
+`IsCompact`, so it was never satisfied and
+`RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence` (GL26 Lemma 2.5) held
 vacuously; in `Prelim/Lemma24.lean` the input `CompactBousfieldLocalization` held
-trivially and `lemma_2_4`, `singlyCompactlyGenerated_iff` were vacuous.
+trivially and `isPaperGenerator_iff_localizingClosure_eq_top`, `singlyCompactlyGenerated_iff` were
+vacuous.
 
 The defect is fixed:
 
 * compactness in Lemmas 2.4 and 2.5 is now the paper's additive one,
   `RelativeWeakApprox.IsCompactAb` (the `AddCommGrpCat`-valued `Hom(X, -)` preserves
   `Type v`-small coproducts); `IsCompact` is kept only as the refuted notion;
-* `CompactBousfieldLocalization` and the old `lemma_2_4`/`singlyCompactlyGenerated_iff`
-  are deleted; the new `lemma_2_4` uses the tagged Stacks input `Tag09SN`
+* `CompactBousfieldLocalization` and the old
+`isPaperGenerator_iff_localizingClosure_eq_top`/`singlyCompactlyGenerated_iff`
+  are deleted; the new `isPaperGenerator_iff_localizingClosure_eq_top` uses the tagged Stacks input
+  `Tag09SN`
   (`Prelim/Stacks09SN.lean`).
 
 ## Non-vacuity of the new hypotheses
@@ -46,7 +50,8 @@ The defect is fixed:
   in the tree (`NeemanM1.smallRingObject_isCompactAb`,
   `NeemanGeneratorM5.Paper.smallRingObject_isPaperGenerator`).
 * `singlyCompactlyGenerated_smallRingObject`: hence, given Stacks 09SN for `D(A)`, the
-  hypothesis `SinglyCompactlyGenerated` of `lemma_2_5` holds for `A ∈ D(A)`.
+  hypothesis `SinglyCompactlyGenerated` of `isEquivalence_iff_compactRestriction_isEquivalence`
+  holds for `A ∈ D(A)`.
 -/
 
 @[expose] public section

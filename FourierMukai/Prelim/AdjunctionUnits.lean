@@ -35,7 +35,7 @@ For Lemma C.1, with `adj : F ⊣ G` (in `Cat`, except where stated):
   `η' = (γF) ∘ η` and `ε' = ε ∘ (Fγ⁻¹)` are each equivalent to `γ = β`
   (`unit_eq_iff`, `counit_eq_iff`), so they are equivalent to each other
   and `β` is the unique automorphism satisfying them.  The headline statement is
-  `RelativeFM.lemma_C_1`.
+  `RelativeFM.unitsComparisonIso_spec`.
 * The torsor remark (only the `Aut(G)` half): `twist` is an action of `Aut(G)`
   (`twist_refl`, `twist_trans`), and it is simply transitive
   (`existsUnique_twist_eq`).  The dual `Aut(F)`-torsor and the non-commutation of the
@@ -50,7 +50,7 @@ For Lemma-Definition 7.10:
   assuming it.
 * `representablyFullyFaithful_left_iff_isIso_unit`,
   `representablyFullyFaithful_right_iff_isIso_counit`: the key step of the paper's proof.
-* `RelativeFM.lemmaDef_7_10`: for `adj : F ⊣ G` the four conditions
+* `RelativeFM.adjunction_isEquivalence_tfae`: for `adj : F ⊣ G` the four conditions
   `F.IsEquivalence`, `G.IsEquivalence`,
   `RepresentablyFullyFaithful F ∧ RepresentablyFullyFaithful G`,
   `IsIso adj.unit ∧ IsIso adj.counit` are equivalent (`List.TFAE`).
@@ -60,9 +60,11 @@ For Lemma-Definition 7.10:
 * **Ambient 2-category.**  The paper states both results in an arbitrary 2-category `𝒯`.
   Part (1) of Lemma C.1 is proved in that generality here, for an arbitrary Mathlib
   bicategory (`RelativeFM.Bicategorical.twist`; a strict 2-category is a special case), and
-  part (2) in `Prelim/AdjunctionUnitsBicategory.lean` (`RelativeFM.Bicategorical.lemma_C_1`),
+  part (2) in `Prelim/AdjunctionUnitsBicategory.lean`
+  (`RelativeFM.Bicategorical.unitsComparisonIso_spec`),
   with the instance `𝒯 = Triang` ("in particular this holds in `Triang`") there as
-  `RelativeFM.Triang.lemma_C_1`.  The torsor remark and Lemma-Definition 7.10 are proved
+  `RelativeFM.Triang.twist_and_unitsComparisonIso_spec`.  The torsor remark and Lemma-Definition
+  7.10 are proved
   here for `𝒯 = Cat`, with Mathlib functors and natural transformations;
   Lemma-Definition 7.10 in an arbitrary bicategory (with the representable 2-functors
   `𝒯(D, -)` of the paper's proof) and in `Triang` is in
@@ -288,7 +290,7 @@ adjunction structures on `F ⊣ G`, and `β = (Gε) ∘ (η'G)` (`unitsCompariso
 Then `β` is invertible, and an automorphism `γ` of `G` satisfies `η' = (γF) ∘ η` iff it
 satisfies `ε' = ε ∘ (Fγ⁻¹)` iff `γ = β`; `β` satisfies both.  Part (1) of the lemma is
 `RelativeFM.Adjunction.twist`. -/
-theorem lemma_C_1 {F : C ⥤ C'} {G : C' ⥤ C} (adj adj' : F ⊣ G) :
+theorem unitsComparisonIso_spec {F : C ⥤ C'} {G : C' ⥤ C} (adj adj' : F ⊣ G) :
     IsIso (unitsComparison adj adj') ∧
     adj'.unit = adj.unit ≫ whiskerLeft F (unitsComparisonIso adj adj').hom ∧
     adj'.counit = whiskerRight (unitsComparisonIso adj adj').inv F ≫ adj.counit ∧
@@ -374,7 +376,7 @@ theorem representablyFullyFaithful_right_iff_isIso_counit (adj : F ⊣ G) :
 `η` and counit `ε`, the following are equivalent:
 (1) `F` is an equivalence; (2) `G` is an equivalence; (3) `F` and `G` are representably
 fully faithful; (4) `η` and `ε` are isomorphisms. -/
-theorem lemmaDef_7_10 (adj : F ⊣ G) :
+theorem adjunction_isEquivalence_tfae (adj : F ⊣ G) :
     List.TFAE [F.IsEquivalence, G.IsEquivalence,
       RepresentablyFullyFaithful.{w, w'} F ∧ RepresentablyFullyFaithful.{w, w'} G,
       IsIso adj.unit ∧ IsIso adj.counit] := by

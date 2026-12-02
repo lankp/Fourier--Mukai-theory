@@ -47,7 +47,7 @@ variable {X'' X' X Y'' Y' Y : S} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ 
 change maps is invertible (Lemma 7.17 (1), `lem:upper_star_lower_star_pastes_horizontally`). -/
 lemma isIso_theta_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
     [IsIso (P.theta sl)] [IsIso (P.theta sr)] : IsIso (P.theta (sl.vert_comp sr)) := by
-  rw [P.lemma_7_17_theta sl sr]
+  rw [P.theta_vert_comp sl sr]
   infer_instance
 
 /-- The inverse of the base change map of a horizontal pasting is the pasting of the inverses
@@ -60,7 +60,7 @@ lemma inv_theta_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
           (P.pull g ⋙ P.pull g') ⋙ P.push f'' ⟶ P.push f ⋙ (P.pull h ⋙ P.pull h')) ≫
           whiskerLeft (P.push f) (P.pullComp h' h).inv := by
   apply IsIso.inv_eq_of_hom_inv_id
-  rw [P.lemma_7_17_theta sl sr]
+  rw [P.theta_vert_comp sl sr]
   ext x
   simp [TwoSquare.hComp, ← Functor.map_comp_assoc]
 

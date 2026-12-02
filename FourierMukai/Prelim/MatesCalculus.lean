@@ -21,17 +21,17 @@ P. Lank, *Relative Fourier--Mukai theory for algebraic spaces* (GL26).
   Hom-equivalences of the whiskered adjunctions on functor categories
   (`Adjunction.whiskerLeft`, `Adjunction.whiskerRight`), i.e. postcomposition
   with `F' ⊣ G'` and precomposition with `F ⊣ G`.
-* **Lemma 7.4** (`lem:morph_adj`): `lemma_7_4`, the equivalence of (1) mates,
+* **Lemma 7.4** (`lem:morph_adj`): `mate_eq_tfae`, the equivalence of (1) mates,
   (2) the counit square, (3) the unit square and (4) the ladder of Hom-sets.
   The equivalences (1) ⇔ (2) and (1) ⇔ (3) are deduced from Lemma 7.2(1): (2) says
   that `α` and `β` agree in the corner `Hom(F'HG, K)` of the square and (3) that
   they agree in the corner `Hom(H, G'KF)`.
 * **Remark 7.5(1)** (`rem:unit_counit_is_mate`): `unit_isMate`, `counit_isMate`.
 * **Lemma 7.6** (`lem:taking_conjugates_is_taking_mates_twice`):
-  `lemma_7_6`.  This is Mathlib's `iterated_mateEquiv_conjugateEquiv`, restated as
+  `mateEquiv_trans_mateEquiv`.  This is Mathlib's `iterated_mateEquiv_conjugateEquiv`, restated as
   an equality of the two bijections.
 * **Lemma 7.9** (`lem:conjugates_are_functorial`): `lemma_7_9_id`,
-  `lemma_7_9_comp`, reduced to Mathlib's `conjugateEquiv_id` and
+  `conjugateEquiv_comp_of_eq`, reduced to Mathlib's `conjugateEquiv_id` and
   `conjugateEquiv_comp` (proved there via `mateEquiv_vcomp`, not via the double
   categories of Lemma 7.8, which is not formalized).
 
@@ -220,7 +220,7 @@ theorem unitSquare_iff_homLadder (adj : F ⊣ G) (adj' : F' ⊣ G')
 commutes; (4) the ladder of Hom-sets commutes for all `c`, `d`.
 
 Stated for the 2-category of categories (in which the paper also has (4)). -/
-theorem lemma_7_4 (adj : F ⊣ G) (adj' : F' ⊣ G')
+theorem mate_eq_tfae (adj : F ⊣ G) (adj' : F' ⊣ G')
     (α : H ⋙ F' ⟶ F ⋙ K) (β : G ⋙ H ⟶ K ⋙ G') :
     List.TFAE [mate adj adj' α = β, CounitSquare adj adj' α β,
       UnitSquare adj adj' α β, HomLadder adj adj' α β] := by
@@ -276,10 +276,10 @@ with respect to `p'^* ⊣ p'_*`, `p^* ⊣ p_*`, and then the right mate with res
 Here the three bijections are given as `Equiv`s and their equality is the
 commutativity of the paper's triangle.  Stated for the 2-category of categories;
 the proof is Mathlib's `iterated_mateEquiv_conjugateEquiv`. -/
-theorem lemma_7_6 (adjp : pUpper ⊣ pLower) (adjp' : p'Upper ⊣ p'Lower)
+theorem mateEquiv_trans_mateEquiv (adjp : pUpper ⊣ pLower) (adjp' : p'Upper ⊣ p'Lower)
     (adjq : qUpper ⊣ qLower) (adjq' : q'Upper ⊣ q'Lower) :
-    (matesEquiv (H := qUpper) (K := q'Upper) adjp adjp').trans
-        (matesEquiv (H := pLower) (K := p'Lower) adjq' adjq) =
+    (mateEquiv (G := qUpper) (H := q'Upper) adjp adjp').trans
+        (mateEquiv (G := pLower) (H := p'Lower) adjq' adjq) =
       conjugateEquiv (adjp.comp adjq') (adjq.comp adjp') := by
   ext α : 1
   exact iterated_mateEquiv_conjugateEquiv adjp adjp' adjq adjq' α
@@ -293,22 +293,76 @@ section ConjugatesFunctorial
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   {F F' F'' : C ⥤ D} {G G' G'' : D ⥤ C}
 
-/-- **Lemma 7.9** (`lem:conjugates_are_functorial`), first formula: the identity
-is self-conjugate.  This is Mathlib's `conjugateEquiv_id`. -/
-theorem lemma_7_9_id (adj : F ⊣ G) : conjugateEquiv adj adj (𝟙 F) = 𝟙 G :=
-  conjugateEquiv_id adj
-
 /-- **Lemma 7.9** (`lem:conjugates_are_functorial`), second formula: if
 `(α : F' ⟶ F, β : G ⟶ G')` and `(α' : F'' ⟶ F', β' : G' ⟶ G'')` are pairs of
 conjugates, then so is `(α ∘ α', β' ∘ β)` (Mathlib: `(α' ≫ α, β ≫ β')`).
 This is Mathlib's `conjugateEquiv_comp`; the paper's proof via Lemma 7.8 (double
 categories) is not used. -/
-theorem lemma_7_9_comp (adj : F ⊣ G) (adj' : F' ⊣ G') (adj'' : F'' ⊣ G'')
+theorem conjugateEquiv_comp_of_eq (adj : F ⊣ G) (adj' : F' ⊣ G') (adj'' : F'' ⊣ G'')
     {α : F' ⟶ F} {β : G ⟶ G'} {α' : F'' ⟶ F'} {β' : G' ⟶ G''}
     (h : conjugateEquiv adj adj' α = β) (h' : conjugateEquiv adj' adj'' α' = β') :
     conjugateEquiv adj adj'' (α' ≫ α) = β ≫ β' := by
   rw [← h, ← h', conjugateEquiv_comp]
 
 end ConjugatesFunctorial
+
+/-! ### Lemma 7.11 -/
+
+section MatesOfIsomorphisms
+
+section Conjugacy
+
+variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
+  {F F' : C ⥤ D} {G G' : D ⥤ C}
+
+/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos`) for functors: a
+2-morphism `α : F' ⟶ F` is an isomorphism if and only if its conjugate `G ⟶ G'` is.  As in the
+paper this is the functoriality of conjugacy (Lemma 7.9, `lem:conjugates_are_functorial`):
+Mathlib's `conjugateEquiv_iso` and `conjugateEquiv_of_iso`, both from `conjugateEquiv_comp` and
+`conjugateEquiv_id`. -/
+theorem isIso_conjugateEquiv_iff (adj : F ⊣ G) (adj' : F' ⊣ G') (α : F' ⟶ F) :
+    IsIso (conjugateEquiv adj adj' α) ↔ IsIso α :=
+  ⟨fun _ => conjugateEquiv_of_iso adj adj' α, fun _ => inferInstance⟩
+
+/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos`) for functors, the formula
+`\overline{α⁻¹} = \overline{α}⁻¹`: the conjugate of the inverse of an isomorphism is the inverse
+of its conjugate (Mathlib's `conjugateEquiv_comm`, from `conjugateEquiv_comp` and
+`conjugateEquiv_id`, that is, Lemma 7.9). -/
+theorem conjugateEquiv_inv_eq_inv (adj : F ⊣ G) (adj' : F' ⊣ G') (α : F' ⟶ F) [IsIso α] :
+    conjugateEquiv adj' adj (inv α) = inv (conjugateEquiv adj adj' α) :=
+  IsIso.eq_inv_of_hom_inv_id (conjugateEquiv_comm adj adj' (IsIso.inv_hom_id α))
+
+end Conjugacy
+
+variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {B : Type u₄}
+  [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E] [Category.{v₄} B]
+  {F : C ⥤ D} {G : D ⥤ C} {F' : E ⥤ B} {G' : B ⥤ E}
+  {H : C ⥤ E} {K : D ⥤ B}
+
+/-- **Lemma 7.11(3)** (`lem:when_mate_correspondence_preserves_isos`) for functors: if `H` and
+`K` are equivalences, then `α : F'H ⟶ KF` is an isomorphism if and only if its right mate
+`HG ⟶ G'K` is.  The proof is the paper's: `H` and `K` have left adjoint quasi-inverses; by
+Lemma 7.6 (`mateEquiv_trans_mateEquiv`) for the square of right adjoints `G`, `K`, `H`, `G'`, the
+right mate of `α` is the conjugate of the left mate `α₀ : F'K⁻¹ ⟶ H⁻¹F` of `α` with respect to
+the two adjoint equivalences; conjugation preserves and reflects isomorphisms by (1), and so does
+`α₀ ↦ α` by (2) (`isIso_mate_iff`). -/
+theorem isIso_mate_iff_of_isEquivalence (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
+    [H.IsEquivalence] [K.IsEquivalence] : IsIso (mate adj adj' α) ↔ IsIso α := by
+  -- `H` and `K` have left adjoint quasi-inverses
+  let adjH : H.inv ⊣ H := H.asEquivalence.symm.toAdjunction
+  let adjK : K.inv ⊣ K := K.asEquivalence.symm.toAdjunction
+  have : IsIso adjH.unit := inferInstanceAs (IsIso H.asEquivalence.symm.unitIso.hom)
+  have : IsIso adjH.counit := inferInstanceAs (IsIso H.asEquivalence.symm.counitIso.hom)
+  have : IsIso adjK.unit := inferInstanceAs (IsIso K.asEquivalence.symm.unitIso.hom)
+  have : IsIso adjK.counit := inferInstanceAs (IsIso K.asEquivalence.symm.counitIso.hom)
+  -- `α` is the right mate of some `α₀` with respect to them
+  obtain ⟨α₀, rfl⟩ := (mateEquiv adjH adjK).surjective α
+  -- Lemma 7.6: the right mate of `α` is the conjugate of `α₀`
+  have h : mate adj adj' (mateEquiv adjH adjK α₀) =
+      conjugateEquiv (adjH.comp adj) (adj'.comp adjK) α₀ :=
+    DFunLike.congr_fun (mateEquiv_trans_mateEquiv adjH adjK adj' adj) α₀
+  rw [h, isIso_conjugateEquiv_iff, ← mate_eq_mateEquiv, isIso_mate_iff]
+
+end MatesOfIsomorphisms
 
 end RelativeFM
