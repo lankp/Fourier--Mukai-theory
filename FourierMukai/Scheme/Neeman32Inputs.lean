@@ -1,6 +1,4 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import FourierMukai.Scheme.M6Transport
-import FourierMukai.Scheme.SmallHomTransportM5
 import FourierMukai.Scheme.OpenClosedCompletion
 import FourierMukai.Scheme.AffineMain
 import FourierMukai.Scheme.PerfectField

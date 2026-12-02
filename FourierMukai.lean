@@ -96,8 +96,6 @@ import FourierMukai.Scheme.M4TransitionFiniteFree
 import FourierMukai.Scheme.M4CompactM
 import FourierMukai.Scheme.M4Improvement
 import FourierMukai.Scheme.M4Unconditional
-import FourierMukai.Scheme.SmallHomTransportM5
-import FourierMukai.Scheme.M6Transport
 import FourierMukai.Scheme.SchemeNeemanAffineInstance
 import FourierMukai.Scheme.SchemeWeakApproxStatement
 import FourierMukai.Scheme.PaperTwoOpenGluing
