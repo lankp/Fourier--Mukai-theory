@@ -169,7 +169,8 @@ theorem pec_of_iso (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08GGu : Tag08GGUnitInput B S hS) (h08GGc : Tag08GGCounitInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08FB : Tag08FBInput B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hempty : SupportEmptyInput B S hS)
     (h0GFD : Tag0GFDInput B S hS) (hbdd : Supported.PerfectBoundedAboveInput B S hS)
     (hqcO : OpenSubspaceQuasiCompactInput B S hS) (hEDSc : EDSOfComplSubsetInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -192,7 +193,8 @@ theorem pec_of_iso (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
       (isQuasiSeparated_of_mono' U.1.ι)
   exact pec_of_isElementaryDistinguishedSquare h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3
     hsum h0AEC h0AED h079Q
-    h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hempty h0GFD hbdd hqcO hZ
+    h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hTorFlat hTorSymm hempty
+    h0GFD hbdd hqcO hZ
     hsq hYqc hYqs hUqc hUqs hXqc hXqs (pec_of_isEmpty hempty _ hUe) h
 
 /-- **Lemma A.9** (`lem:preferred_eq_class`).  Any quasi-compact quasi-separated algebraic space
@@ -216,7 +218,8 @@ theorem pec_of_qcqs (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08GGu : Tag08GGUnitInput B S hS) (h08GGc : Tag08GGCounitInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08FB : Tag08FBInput B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hempty : SupportEmptyInput B S hS)
     (h0GFD : Tag0GFDInput B S hS) (hbdd : Supported.PerfectBoundedAboveInput B S hS)
     (hqcO : OpenSubspaceQuasiCompactInput B S hS) (hEDSc : EDSOfComplSubsetInput B S hS)
     (h09IT : Tag09ITInput B S hS)
@@ -267,7 +270,8 @@ theorem pec_of_qcqs (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
         (qsSub W₂ hW₂.1) (isQuasiSeparated_of_mono' (Subfunctor.range (Subfunctor.homOfLe hle)).ι)
     have hU : PEC (edsOpenSpace hsq) :=
       pec_of_iso h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC h0AED h079Q
-        h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hempty h0GFD hbdd
+        h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hTorFlat hTorSymm hempty
+        h0GFD hbdd
         hqcO hEDSc hZ (X := ⟨W₁.toFunctor, hW₁.1⟩) (Y := edsOpenSpace hsq) eU hqc₁
         (qsSub W₁ hW₁.1) hUqc hUqs (hP₁ hW₁ hqc₁)
     -- the affine étale part (Neeman 2024, Theorem 3.2 (iii))
@@ -277,7 +281,8 @@ theorem pec_of_qcqs (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
         (edsEtaleSpace hsq) hVa
     exact pec_of_isElementaryDistinguishedSquare h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf
       h08F3 hsum h0AEC h0AED h079Q
-      h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hempty h0GFD hbdd hqcO
+      h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hTorFlat hTorSymm hempty
+      h0GFD hbdd hqcO
       hZ (X := X₂) hsq hqc₂ (qsSub W₂ hW₂.1) hUqc hUqs hVa.isQuasiCompactSpace
       (IsAffineSpace.isAbsolutelyQuasiSeparated B S hS hZ hVa) hU hY
   -- Stacks 09IT
@@ -285,7 +290,8 @@ theorem pec_of_qcqs (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
   have hTqc : IsQuasiCompactSpace B S hS (⊤ : Subfunctor X.1).toFunctor :=
     IsQuasiCompactSpace.of_iso B S hS hXqc (asIso (⊤ : Subfunctor X.1).ι).symm
   exact pec_of_iso h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC h0AED h079Q
-    h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hempty h0GFD hbdd hqcO
+    h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h08FAb h08FB h08IR hTorFlat hTorSymm hempty
+    h0GFD hbdd hqcO
     hEDSc hZ (X := ⟨(⊤ : Subfunctor X.1).toFunctor, (isOpenSubspace_top X.2).1⟩) (Y := X)
     (asIso (⊤ : Subfunctor X.1).ι) hTqc (qsSub ⊤ (isOpenSubspace_top X.2).1) hXqc hXqs
     (hTop (isOpenSubspace_top X.2) hTqc)

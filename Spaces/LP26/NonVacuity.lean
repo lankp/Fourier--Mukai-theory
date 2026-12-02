@@ -110,7 +110,8 @@ open immersion into a quasi-compact space, so `push_of_isOpenImmersion` applies 
 theorem push_of_isOpenImmersion_nonVacuity (h08FA : Tag08FAInput B S hS)
     (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hempty : SupportEmptyInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ j : representedSpace T₀ ⟶ representedSpace T₀,
@@ -123,6 +124,7 @@ theorem push_of_isOpenImmersion_nonVacuity (h08FA : Tag08FAInput B S hS)
   have hjqc : IsQuasiCompact B S hS j.hom := isQuasiCompact_of_isIso' (𝟙 (representedSpace T₀).1)
   have hX := isQuasiCompact_yoneda_of_compact B S hS T₀ inferInstance
   exact ⟨j, hj, hjqc, hX,
-    (push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX).2.2.1⟩
+    (push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hTorFlat hTorSymm hempty hdisj hres j
+      hj hjqc hX).2.2.1⟩
 
 end RelativeFM.Spaces.LP26

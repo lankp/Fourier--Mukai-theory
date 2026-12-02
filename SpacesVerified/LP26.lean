@@ -6,6 +6,7 @@ import SpacesVerified.Statements
 import SpacesVerified.Supported
 import SpacesVerified.LP26Inputs
 import SpacesVerified.BaseChange
+import SpacesVerified.Mates
 
 /-!
 # LP26 §5, Corollary 1.2 and GL26 Lemmas A.4, A.6, A.9 (preferred class), unconditional
@@ -173,7 +174,8 @@ theorem lemma_5_7_unconditional {U X : AlgebraicSpaces B S hS} (j : U ⟶ X)
       (∀ V : Set (points B S hS U.1), IsOpen V → ∀ E : Spaces.D B S hS U, Spaces.DqcSupported U Vᶜ E →
         Spaces.DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((Spaces.push j).obj E)) :=
   push_of_isOpenImmersion (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
-    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (tag08IR B S hS) (torIndependentOfFlat B S hS)
+    (torIndependentSymm B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
     (etaleRestrictionSupport B S hS) j hj hjqc hX
 
 /-- **LP26 Lemma 5.7** (`lem:qcqs_open_pushforward`), the supported form, unconditional
@@ -189,7 +191,8 @@ theorem lemma_5_7_supported_unconditional {U X : AlgebraicSpaces B S hS} (j : U 
         Spaces.DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((Spaces.push j).obj E) ∧
           ((Spaces.push j).obj E).IsLE r) :=
   push_of_isOpenImmersion_supported (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
-    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (tag08IR B S hS) (torIndependentOfFlat B S hS)
+    (torIndependentSymm B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
     (etaleRestrictionSupport B S hS) j hj hjqc hX V hV
 
 /-! ### LP26 Lemma 5.9 -/
@@ -463,7 +466,8 @@ theorem nonVacuity_lemma_5_7_unconditional
       ∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS (Supported.representedSpace T₀), Spaces.Dqc _ E → E.IsLE 0 →
         ((Spaces.push j).obj E).IsLE r :=
   push_of_isOpenImmersion_nonVacuity (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
-    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (tag08IR B S hS) (torIndependentOfFlat B S hS)
+    (torIndependentSymm B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
     (etaleRestrictionSupport B S hS) T₀ hT₀
 
 /-- Non-vacuity of LP26 Lemma 5.9, unconditional (`Spaces.LP26.standardMinusC_iff_isPseudoCoherent_nonVacuity`). -/

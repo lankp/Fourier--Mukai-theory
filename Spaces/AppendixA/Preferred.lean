@@ -336,7 +336,8 @@ theorem pec_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S hS)
     (h08GGu : Tag08GGUnitInput B S hS) (h08GGc : Tag08GGCounitInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08FB : Tag08FBInput B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hempty : SupportEmptyInput B S hS)
     (h0GFD : Tag0GFDInput B S hS) (hbdd : Supported.PerfectBoundedAboveInput B S hS)
     (hqcO : OpenSubspaceQuasiCompactInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
@@ -396,7 +397,8 @@ theorem pec_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S hS)
   -- `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ a}(X)` with `a ≥ 0` independent of the object: after base change
   -- along an étale presentation, by Lipman's Proposition 3.9.2 (LP26 Lemma 5.7)
   obtain ⟨-, -, ⟨a, ha0, hab⟩, -⟩ :=
-    push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hXqc
+    push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hTorFlat hTorSymm hempty hdisj hres j hj
+      hjqc hXqc
   have hL : ∀ (n : ℤ) (M : DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)),
       sZ.le n M → sD.le (n + a) (R.iLower.obj M) :=
     standardTStructure_le_iLower_of_le j W R hab eL
