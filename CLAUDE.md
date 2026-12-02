@@ -8,7 +8,7 @@ If they disagree, fix the one that is out of date and say so in the commit messa
 
 **Goal: formalize GL26 in Lean 4**, as stated, over algebraic spaces: Guisado Villalgordo–Lank,
 *Relative Fourier–Mukai theory for algebraic spaces* (arXiv:2609.01298; the target is the current
-manuscript in `manuscripts/GL26/`, newer than the arXiv posting).
+manuscript in `manuscripts/GL26/`).
 
 **Dependencies: only Mathlib and AxiomMath's Stacks Project** (`results/STACKS_POLICY.md`).
 Everything else GL26 needs is proved here.  Results formalized along the way (LP26, which is
@@ -25,11 +25,10 @@ is recorded as such.
 2026.  Plan waves backwards from it (`results/SWARM.md`, "Timeline").
 
 **Stage** (2 December 2026): every numbered result of GL26 is proved, and the whole tree passed
-the end-to-end verification (`results/VERIFICATION_RUN.md`).  The maintainer's revised GL26 is
-installed (`manuscripts/GL26/main.tex`; numbers and labels unchanged).  In progress, wave 15
-(`results/swarm/wave15/`): the manuscript round trip (statements and deviation paragraphs read
-against the revised text) and the Mathlib-standards pass (principle 7).  Then reading and
-publication (`results/SWARM.md`, "State on 2 December 2026").
+the end-to-end verification (`results/VERIFICATION_RUN.md`).  In progress, wave 15
+(`results/swarm/wave15/`): every Lean statement and docstring is read once more against the
+manuscripts in `manuscripts/`, and the code is brought to Mathlib's standards (principle 7).
+Then reading and publication (`results/SWARM.md`, "Current state").
 
 ## Working principles (maintainer, 30 November 2026)
 
@@ -59,9 +58,8 @@ publication (`results/SWARM.md`, "State on 2 December 2026").
    and TeX label in its docstring, checked against the manuscript), docstrings read as
    mathematics for a human reader, names are descriptive, and `COVERAGE.md` stays an exact map
    from results to declarations.
-7. **Mathlib standards** (maintainer, 1 December 2026; scope settled 2 December 2026).  After
-   the manuscript revision the formalizations are brought to Mathlib's standards, and new code
-   is written to them from the start.  Scope:
+7. **Mathlib standards** (maintainer, 2 December 2026).  The formalizations are brought to
+   Mathlib's standards, and new code is written to them from the start.  Scope:
    * *Mathlib-only layers* (`FourierMukai/`, `WeakApprox/`, and what in `Spaces/` does not import
      AxiomMath), the parts that could be contributed to Mathlib: the full standards of naming,
      generality and style below.
@@ -82,7 +80,9 @@ publication (`results/SWARM.md`, "State on 2 December 2026").
    Three safeguards:
    * *paper index*: every numbered result keeps a stable entry point by paper number, in the
      index modules `Index/GL26.lean` and `Index/LP26.lean` of its library
-     (`theorem GL26.lemma_9_1 := <descriptive name>`, docstring with number and TeX label).
+     (`alias GL26.lemma_9_1 := <descriptive name>`, docstring with number and TeX label; results
+     taken from the literature are indexed the same way in `Index/Literature.lean`, one
+     namespace per source).
      `COVERAGE.md` lists both names; the paper number and TeX label stay in the docstring of the
      descriptive declaration;
    * *pins modulo renaming*: a renamed pin is re-recorded by the orchestrator only after
@@ -192,10 +192,10 @@ Report the outcome of each step; say which were skipped.
 * **Deviations.**  Every place where a Lean statement or proof differs from the papers is
   recorded in the docstring of the result, as `Deviation (statement):`, `Deviation (proof):` or
   `Deviation (stronger):`; a worker names the deviations of its results in its report.
-  `results/SUGGESTIONS.md` (written by hand, not generated) states them as suggestions for the
-  manuscripts, with replacement LaTeX.  When a wave session ends, the orchestrator checks that the
-  docstrings are current and adds what is new to that file; after a new manuscript it removes the
-  entries and docstring paragraphs the manuscript resolves.
+  `results/SUGGESTIONS.md` (written by hand, not generated) collects them, with LaTeX where it
+  helps.  When a wave session ends, the orchestrator checks that the
+  docstrings are current and adds what is new to that file.  Both describe differences from the
+  manuscripts in `manuscripts/`: an entry or paragraph whose difference no longer exists is removed.
 * **Usage** (maintainer, 30 November 2026: no limit in the five-hour window for now).
   At most six sessions work at once, the persistent verifier included; Opus by default, Fable
   for the hardest proofs or when the maintainer says so.  No extra usage: a session stopped by

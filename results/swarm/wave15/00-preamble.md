@@ -1,13 +1,12 @@
 # Wave 15: preamble (2 December 2026)
 
-Read `CLAUDE.md` first (principle 7 was rewritten on 2 December 2026), then
+Read `CLAUDE.md` first (principle 7), then
 `results/swarm/ORCHESTRATOR.md`, procedures 15 and 16.  Set-up, toolchain and AxiomMath rules are
 those of `results/swarm/archive/wave14/00-preamble.md`.
 
-State: every numbered result of GL26 and LP26 is proved and verified end to end.  The maintainer's
-revised GL26 was installed on 2 December 2026 (`manuscripts/GL26/main.tex`): the numbers and TeX
-labels are unchanged; statements and proofs changed in many places.  The previous version is
-`git show ce8d32e:manuscripts/GL26/main.tex`.
+State: every numbered result of GL26 and LP26 is proved and verified end to end.  The reference
+is the text in `manuscripts/`; the Lean code of GL26 was written against the text at `ce8d32e`
+(same numbers and TeX labels; statements and proofs differ in places).
 
 Rules of this wave:
 

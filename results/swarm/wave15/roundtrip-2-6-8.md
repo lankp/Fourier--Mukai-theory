@@ -1,19 +1,20 @@
-# Task `wave15/roundtrip-2-6-8`: manuscript round trip, GL26 §§2–6 and §8
+# Task `wave15/roundtrip-2-6-8`: statements against the manuscript, GL26 §§2–6 and §8
 
 Procedure 15 (d)–(e) for every numbered result of GL26 §§2, 3, 4, 5, 6 and 8.
 
 For each result (use `results/COVERAGE.md` for its declarations):
 
-1. Read the revised statement and proof in `manuscripts/GL26/main.tex` and compare with the
-   previous version (`git diff ce8d32e -- manuscripts/GL26/main.tex`).
-2. Compare the revised statement with the Lean statement.  Classify: *identical*; *Lean
+1. Read the statement and proof in `manuscripts/GL26/main.tex`.  The Lean code was written
+   against the text at `ce8d32e` (`git diff ce8d32e -- manuscripts/GL26/main.tex` shows where the
+   two differ).
+2. Compare the manuscript's statement with the Lean statement.  Classify: *identical*; *Lean
    stronger* (keep, `Deviation (stronger):`); *Lean differs* (hypotheses or conclusion).
 3. If the manuscript now states what the Lean proves: delete the `Deviation (statement):` or
    `Deviation (proof):` paragraph of the docstring and the entry of `results/SUGGESTIONS.md`.
-   Keep a paragraph only where a difference remains, rewritten against the revised text.
-4. If the revised statement is not proved as stated: prove it (new declaration with a
+   Keep a paragraph only where a difference remains, rewritten against the manuscript.
+4. If the manuscript's statement is not proved as stated: prove it (new declaration with a
    descriptive name; keep the old one only if another result uses it).
-5. Correct paper numbers and labels cited in docstrings where the revised text moved a citation.
+5. Correct paper numbers and labels cited in docstrings where they no longer match the manuscript.
 
 Known points (not exhaustive):
 
