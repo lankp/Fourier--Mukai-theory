@@ -25,8 +25,10 @@ default check.
 #check @RelativeFM.Spaces.LP26.corollary_1_2_dqc
 #check @RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
 #check @RelativeFM.Spaces.Elliptic.theorem_1_7_of
-#check @RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3
-#check @RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_6
+#check @RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel
+#check @RelativeFM.Spaces.BaseChangeAdjoints.rightAdjointKernel_baseChange
+#check @RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel
+#check @RelativeFM.Spaces.BaseChangeAdjoints.leftAdjointKernel_baseChange
 #print axioms RelativeFM.Spaces.Stacks.theorem_1_1
 #print axioms RelativeFM.Spaces.Stacks.lemma_2_4
 #print axioms RelativeFM.Spaces.Stacks.lemma_2_5
@@ -38,5 +40,7 @@ default check.
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2_dqc
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
 #print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_6
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.rightAdjointKernel_baseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.leftAdjointKernel_baseChange

@@ -22,8 +22,8 @@ headline statements is satisfiable.
 * `lemma_A_7_nonVacuity`: at `X = h_{T₀}` with `T₀` affine (`hX`, satisfied by `rfl`),
   `j = p = 𝟙_X`, `W = |X|`, every hypothesis of `lemma_A_7_of_factorization` holds and a compact
   generator `G` exists.
-* `lemma_A_3_nonVacuity`: the hypotheses of `lemma_A_3` hold at the same `X` with `f = j = 𝟙_X`
-  and `E = 0`.  (`lemma_A_2` has no hypothesis beyond `E ∈ D_qc`, satisfied by `E = 0`.)
+* `lemma_A_3_nonVacuity`: the hypotheses of Lemmas A.2 and A.3 hold for `f = 𝟙_X` (quasi-compact
+  and quasi-separated) and `E = 0`, for every `X`.
 * `lemma_A_8_nonVacuity`: an elementary distinguished square `(⊤ ⊆ X, ⊤.ι)` with `X = h_{T₀}`
   exists (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it, including P.E.C. for
   `U` and `Y`, which are affine (`pec_of_isAffineSpace`).  The hypotheses of `pec_of_qcqs`
@@ -167,18 +167,14 @@ theorem nonVacuity_instances_all (h06 : Tag06UQInput B S hS)
       ∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T) :=
   ⟨isTriangulated_qcohDerived h06 X, fun T => isTriangulated_support hsuppT X T⟩
 
-/-- **Non-vacuity of `lemma_A_3`** (and `lemma_A_2`): at `X = h_{T₀}`, `T₀` affine, the space is
-quasi-compact and quasi-separated, `𝟙_X` is an open immersion and `0 ∈ D_qc(X)`. -/
-theorem lemma_A_3_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
-    (hterm : ContainsTerminalInput.{u})
-    (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
-    let X := representedSpace T₀
-    IsQuasiCompactSpace B S hS X.1 ∧ IsAbsolutelyQuasiSeparated B S hS (hterm B) X.1 ∧
-      IsOpenImmersion B S hS (𝟙 X : X ⟶ X).hom ∧ Dqc X (0 : D B S hS X) := by
-  intro X
-  obtain ⟨hqc, hqs', -, -⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
-  obtain ⟨hj, -, -, h0⟩ := Conservative.nonVacuity_lemma_3_2 X
-  exact ⟨hqc, hqs', hj, h0⟩
+/-- **Non-vacuity of Lemmas A.2 and A.3** (`pull_mem_dqc_supportedOn_preimage`,
+`push_mem_dqc_supportedOn`): for every algebraic space `X`, `𝟙_X` is quasi-compact and
+quasi-separated and `0 ∈ D_qc(X)` (supported on every closed subset, e.g. `∅`). -/
+theorem lemma_A_3_nonVacuity (X : AlgebraicSpaces B S hS) :
+    IsQuasiCompact B S hS (𝟙 X : X ⟶ X).hom ∧ IsQuasiSeparated B S hS (𝟙 X : X ⟶ X).hom ∧
+      Dqc X (0 : D B S hS X) := by
+  obtain ⟨hj, hqc, -, h0⟩ := Conservative.nonVacuity_lemma_3_2 X
+  exact ⟨hqc, LP26.isQuasiSeparated_of_isOpenImmersion (𝟙 X) hj, h0⟩
 
 /-- **Non-vacuity of `lemma_A_8`**: at `X = h_{T₀}`, `T₀` affine, `(⊤ ⊆ X, ⊤.ι)` is an elementary
 distinguished square (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it: the

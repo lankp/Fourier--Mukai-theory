@@ -177,10 +177,11 @@ The proof (`isIso_mateEquiv_symm_of_isIso`, Lemma 10.2 for `K'`) uses only that 
 `lemma_10_2_qc_of_isFlat`.
 
 Deviation (stronger): GL26 states this for `t` quasi-affine, `K ∈ D^b_coh` relatively perfect
-over `Y₂`, `K'` the kernel of Proposition 9.3 (`prop:right_adjoint_pullback`) and the adjunctions
-of Proposition 9.3; it holds for every `K, K' ∈ D_qc` and every pair of adjunctions
+over `Y₂`, `K' = K^r` the right-adjoint kernel and the adjunctions of Proposition 9.3
+(`prop:right_adjoint_pullback`); it holds for every `K, K' ∈ D_qc` and every pair of adjunctions
 `Φ_K ⊣ Φ_{K'}`, `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` (Proposition 9.3 provides them:
-`BaseChangeAdjoints.prop_9_3_of`). -/
+`BaseChangeAdjoints.exists_adjunction_rightAdjointKernel`,
+`BaseChangeAdjoints.rightAdjointKernel_baseChange`). -/
 theorem proposition_10_5 (C : FMCube (AlgebraicSpaces B S hS)) (hC : PushQcqs C)
     (hC' : PushQcqs (swapCube C)) {K K' : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K)
     (hK' : Dqc C.Y₁₂ K') (hfl₁ : IsFlat B S hS C.f'₁.hom) (hfl₂ : IsFlat B S hS C.f'₂.hom)
@@ -206,13 +207,9 @@ section Proposition1012
 /-- **Proposition 10.12** (`prop:ascending`).  In Setup 2.20 with `t` quasi-affine (`S'`, `T`
 Noetherian, `f_i` proper flat), let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively
 perfect over each `Y_i`.  If `Φ_K` is fully faithful (`equiv = false`), resp. an equivalence
-(`equiv = true`), on `D^b_coh`, then so is `Φ_{L(t')^*K}`.
-
-Deviation (proof): The unit of any right adjoint of `Φ_{L(t')^*K}` is tested on the essential
-image of `Lt₁^*`, which detects zero by Lemma 3.2 (`lem:quasi-affine_is_conservative`), using only
-`α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2); GL26 tests on a compact generator through Lemma 10.9
-(`lem:equivalences_induced`) and `eq:ff_descent1`, which needs the base-changed right-adjoint kernel
-`L(t')^*K'` (Proposition 9.3, `prop:right_adjoint_pullback`, and Lemma 9.2). -/
+(`equiv = true`), on `D^b_coh`, then so is `Φ_{L(t')^*K}`.  GL26's proof: the unit of any right
+adjoint of `Φ_{L(t')^*K}` is tested on the essential image of `Lt₁^*`, which detects zero by
+Lemma 3.2 (`lem:quasi-affine_is_conservative`), using `α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2). -/
 def Proposition1012Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),

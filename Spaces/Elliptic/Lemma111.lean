@@ -13,8 +13,9 @@ import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ClosedImmersions
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §11,
 **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`).  Let `f : Y ⟶ X` be a proper flat morphism
-of Noetherian algebraic spaces, `C_f` the cone of the unit `𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y` and
-`p, q : Y ×_X Y ⟶ Y` the projections.  Then `C_f` is relatively perfect for `p` and for `q`.
+of algebraic spaces with `Y` quasi-compact and quasi-separated, `C_f` the cone of the unit
+`𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y` and `p, q : Y ×_X Y ⟶ Y` the projections.  Then `C_f` is relatively
+perfect for `p` and for `q`.  This is `lemma_11_1_of`.
 
 ## Proof (GL26's)
 
@@ -33,6 +34,9 @@ Let `r` be either projection; `r` is flat (base change of `f`) and `Δ_f ≫ r =
 
 * The proof checks Definition 4.1 (`def:relative_perf_stacks`) directly, as GL26's does; no other
   result of GL26 is used.
+* `Y` is not assumed quasi-compact and quasi-separated: relative perfectness
+  (`IsRelativelyPerfect`) is defined for any morphism, and the proof uses only that `f` is
+  separated and flat.
 * The projections are `pullback.fst f f` (GL26's `p`) and `pullback.snd f f` (GL26's `q`).
 
 ## Inputs
@@ -124,12 +128,13 @@ theorem isRelativelyPerfect_diagCone (hf : IsProperHom f) (r : pullback f f ⟶ 
       h08FA _ (isQuasiCompact_diagonal f hf) (isQuasiSeparated_diagonal f) _ hq⟩
 
 include h06UQ h08F4 h08FA hIN hex hle in
-/-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) with only the hypotheses its proof uses
-(`f` proper and flat): `C_f` is relatively perfect for both projections `p, q : Y ×_X Y ⟶ Y`.
+/-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`).  Let `f : Y ⟶ X` be a proper flat
+morphism of algebraic spaces and `C_f` the cone of the unit `𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y`.  Then
+`C_f` is relatively perfect for both projections `p, q : Y ×_X Y ⟶ Y`.  Inputs: Stacks 06UQ, 08F4,
+08FA, 08IN, 08F7/073H, exactness of flat pullback.
 
-Deviation (stronger): `f` is assumed proper and flat, not between Noetherian spaces (the proof
-uses that `f` is separated and flat); GL26 assumes `f` a proper flat morphism of Noetherian
-algebraic spaces, as `lemma_11_1` does. -/
+Deviation (stronger): `Y` is not assumed quasi-compact and quasi-separated (GL26 assumes it); the
+proof uses only that `f` is separated and flat. -/
 theorem lemma_11_1_of (hf : IsProperHom f) (hfl : IsFlatHom f) :
     IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
       IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=
@@ -137,17 +142,5 @@ theorem lemma_11_1_of (hf : IsProperHom f) (hfl : IsFlatHom f) :
       (isFlat_of_isPullback' (IsPullback.of_hasPullback f f).flip hfl) (pullback.diagonal_fst f),
     isRelativelyPerfect_diagCone f h06UQ h08F4 h08FA hIN hex hle hf _
       (isFlat_of_isPullback' (IsPullback.of_hasPullback f f) hfl) (pullback.diagonal_snd f)⟩
-
-include h06UQ h08F4 h08FA hIN hex hle in
-/-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`).  Let `f : Y ⟶ X` be a proper flat
-morphism of Noetherian algebraic spaces and `C_f` the cone of the unit
-`𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y`.  Then `C_f` is relatively perfect for both projections
-`p, q : Y ×_X Y ⟶ Y`.  Inputs: Stacks 06UQ, 08F4, 08FA, 08IN, 08F7/073H, exactness of flat
-pullback. -/
-theorem lemma_11_1 (hZ : B.Contains (⊤_ Scheme.{u})) (_hX : IsNoetherianSpace hZ X)
-    (_hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) (hfl : IsFlatHom f) :
-    IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
-      IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=
-  lemma_11_1_of f h06UQ h08F4 h08FA hIN hex hle hf hfl
 
 end RelativeFM.Spaces.Elliptic

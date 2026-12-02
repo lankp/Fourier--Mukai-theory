@@ -7,6 +7,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.UniversallyClosed
 import StacksFrontier.AlgebraicGeometry.Spaces.NoetherianSpaces
 import StacksFrontier.AlgebraicGeometry.Spaces.Points
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsTopology
+import FourierMukai.Tags.Attribute
 
 /-!
 # The notions of GL26's headline statements over algebraic spaces
@@ -265,15 +266,21 @@ section Loci
 
 variable {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
-/-- **`fm(K)`** (Definition 12.1, `def:fm_locus`): the points `p ∈ |S'|` at which `Φ_K` is
-fully faithful, i.e. for which `Φ_{L(t')^*K}` is fully faithful on `D_qc` for *some*
-representative `t` of `p`. -/
+/-- **`fm(K)`** (Definition 12.1, `def:fm_locus`): for `f_i : Y_i ⟶ S'` and
+`K ∈ D_qc(Y₁ ×_{S'} Y₂)`, the points `p ∈ |S'|` at which `Φ_K` is fully faithful, i.e. for which
+`Φ_{L(t')^*K}` is fully faithful on `D_qc` for *some* representative `t : Spec k ⟶ S'` of `p`.
+
+Deviation (stronger): GL26 defines the locus for `f₁`, `f₂` proper; the set makes sense for any
+`f_i` and is defined so here, every result about it assuming `f_i` proper. -/
+@[paper GL26 "def:fm_locus" "(fm)"]
 def fmLocus (K : D B S hS (pullback f₁ f₂)) : Set (Pts S') :=
   {p | ∃ x : Representative S', x.Represents p ∧
     FullyFaithfulOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)}
 
 /-- **`FM(K)`** (Definition 12.1, `def:fm_locus`): the points at which `Φ_K` is an
-equivalence, i.e. `Φ_{L(t')^*K}` is an equivalence on `D_qc` for some representative `t`. -/
+equivalence, i.e. `Φ_{L(t')^*K}` is an equivalence on `D_qc` for some representative `t`.  As for
+`fmLocus`, `f₁`, `f₂` need not be proper. -/
+@[paper GL26 "def:fm_locus" "(FM)"]
 def FMLocus (K : D B S hS (pullback f₁ f₂)) : Set (Pts S') :=
   {p | ∃ x : Representative S', x.Represents p ∧
     IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)}
