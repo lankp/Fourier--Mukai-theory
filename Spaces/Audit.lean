@@ -363,7 +363,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.isQuasiCompact_of_isIso'
 #print axioms RelativeFM.Spaces.LP26.isQuasiSeparated_of_mono'
 #print axioms RelativeFM.Spaces.LP26.isQuasiSeparated_of_isOpenImmersion
-#print axioms RelativeFM.Spaces.LP26.isClosed_compl_image_and_preimage
+#print axioms RelativeFM.Spaces.LP26.exists_nonneg_forall_isLE_push_obj
 #print axioms RelativeFM.Spaces.LP26.push_dqcSupported
 #print axioms RelativeFM.Spaces.LP26.lemma_5_7
 #print axioms RelativeFM.Spaces.LP26.lemma_5_7_supported

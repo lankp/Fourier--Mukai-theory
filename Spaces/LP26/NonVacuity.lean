@@ -21,7 +21,8 @@ algebraic space `h_{T₀}` it represents, which is quasi-compact and quasi-separ
   quasi-compact space, so Lemma 5.7 applies (for every open `V`).
 
 The inputs are tagged AxiomMath theorems (`Spaces/LP26/Inputs.lean`,
-`Spaces/Supported/Inputs.lean`, `Spaces.Tag06UQInput`, `Spaces.Tag08FAInput`).
+`Spaces/Supported/Inputs.lean`, `Spaces/BaseChange/Inputs.lean`, `Spaces.Tag06UQInput`,
+`Spaces.Tag08FAInput`, `Spaces.Tag08F4Input`).
 -/
 
 noncomputable section
@@ -91,7 +92,9 @@ theorem isOpenImmersion_id (X : AlgebraicSpaces B S hS) :
 /-- **Non-vacuity of Lemma 5.7**: the identity of the affine space `X = h_{T₀}` is a quasi-compact
 open immersion into a quasi-compact space, so `lemma_5_7` applies to it. -/
 theorem nonVacuity_lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
-    (h08FAb : Tag08FABoundInput B S hS) (h0AFJ : Tag0AFJInput B S hS)
+    (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
+    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ j : representedSpace T₀ ⟶ representedSpace T₀,
       IsOpenImmersion B S hS j.hom ∧ IsQuasiCompact B S hS j.hom ∧
@@ -102,6 +105,7 @@ theorem nonVacuity_lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput
   have hj : IsOpenImmersion B S hS j.hom := isOpenImmersion_id (representedSpace T₀)
   have hjqc : IsQuasiCompact B S hS j.hom := isQuasiCompact_of_isIso' (𝟙 (representedSpace T₀).1)
   have hX := isQuasiCompact_yoneda_of_compact B S hS T₀ inferInstance
-  exact ⟨j, hj, hjqc, hX, (lemma_5_7 h08FA h08FB h08FAb h0AFJ j hj hjqc hX).2.2.1⟩
+  exact ⟨j, hj, hjqc, hX,
+    (lemma_5_7 h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX).2.2.1⟩
 
 end RelativeFM.Spaces.LP26

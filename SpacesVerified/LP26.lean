@@ -5,14 +5,15 @@ import SpacesVerified.Discharge
 import SpacesVerified.Statements
 import SpacesVerified.Supported
 import SpacesVerified.LP26Inputs
+import SpacesVerified.BaseChange
 
 /-!
 # LP26 §5, Corollary 1.2 and GL26 Lemmas A.4, A.6, A.9 (preferred class), unconditional
 
 The results of `Spaces/LP26/` and `Spaces/Supported/Preferred.lean`, with every tagged AxiomMath
 input proved (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.lean`,
-`Supported.lean`, `LP26Inputs.lean`), so that they hold with axioms `propext`,
-`Classical.choice`, `Quot.sound` only:
+`Supported.lean`, `LP26Inputs.lean`, `BaseChange.lean`), so that they hold with axioms
+`propext`, `Classical.choice`, `Quot.sound` only:
 
 * **LP26 Lemma 5.5** (`lem:compact_ext_vanishing`): `lemma_5_5_unconditional`,
   `lemma_5_5_dqc_unconditional`;
@@ -171,7 +172,9 @@ theorem lemma_5_7_unconditional {U X : AlgebraicSpaces B S hS} (j : U ⟶ X)
       (∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS U, Spaces.Dqc U E → E.IsLE 0 → ((Spaces.push j).obj E).IsLE r) ∧
       (∀ V : Set (points B S hS U.1), IsOpen V → ∀ E : Spaces.D B S hS U, Spaces.DqcSupported U Vᶜ E →
         Spaces.DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((Spaces.push j).obj E)) :=
-  lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag0AFJ B S hS) j hj hjqc hX
+  lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
+    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (etaleRestrictionSupport B S hS) j hj hjqc hX
 
 /-- **LP26 Lemma 5.7** (`lem:qcqs_open_pushforward`), the supported form, unconditional
 (`Spaces.LP26.lemma_5_7_supported`). -/
@@ -185,8 +188,9 @@ theorem lemma_5_7_supported_unconditional {U X : AlgebraicSpaces B S hS} (j : U 
       (∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS U, Spaces.DqcSupported U Vᶜ E → E.IsLE 0 →
         Spaces.DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((Spaces.push j).obj E) ∧
           ((Spaces.push j).obj E).IsLE r) :=
-  lemma_5_7_supported (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag0AFJ B S hS) j
-    hj hjqc hX V hV
+  lemma_5_7_supported (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
+    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (etaleRestrictionSupport B S hS) j hj hjqc hX V hV
 
 /-! ### LP26 Lemma 5.9 -/
 
@@ -458,8 +462,9 @@ theorem nonVacuity_lemma_5_7_unconditional
       IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1 ∧
       ∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS (Supported.representedSpace T₀), Spaces.Dqc _ E → E.IsLE 0 →
         ((Spaces.push j).obj E).IsLE r :=
-  nonVacuity_lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag0AFJ B S hS)
-    T₀ hT₀
+  nonVacuity_lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
+    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (etaleRestrictionSupport B S hS) T₀ hT₀
 
 /-- Non-vacuity of LP26 Lemma 5.9, unconditional (`Spaces.LP26.nonVacuity_lemma_5_9`). -/
 theorem nonVacuity_lemma_5_9_unconditional (X : AlgebraicSpaces B S hS)
