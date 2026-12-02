@@ -221,3 +221,97 @@ theorem lemma_7_20_one_imp_three_nonVacuity (X : Sp B S hS hZ) :
   lemma_7_20_one_imp_three_unconditional hZ (isPullback_id X) (lemma_7_19_id_unconditional X)
 
 end RelativeFM.SpacesVerified.Lemma720Charts
+
+/-! ### Lemma 7.21, unconditional -/
+
+namespace RelativeFM.SpacesVerified
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+  AlgebraicGeometry.Space RelativeFM.BaseChangeMates RelativeFM.Spaces RelativeFM.Spaces.BaseChange
+  RelativeFM.Spaces.Mates
+
+universe u
+
+attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance 5000] SheafOfModules.instAbelian
+attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
+  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
+
+variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+
+/-- **Lemma 7.20, (1) ⟹ (3)** (`lem:characterize_tor-independence`) as the premise
+`Mates.Lemma720OneImpThreeStatement` of Lemma 7.21 (1)
+(`Lemma720Charts.lemma_7_20_one_imp_three_unconditional`). -/
+theorem torIndep_of_isIso_theta (hZ : B.Contains (⊤_ Scheme.{u})) :
+    Lemma720OneImpThreeStatement hZ (tag08F4 B S hS) (tag08FA B S hS) :=
+  fun sq hθ => Lemma720Charts.lemma_7_20_one_imp_three_unconditional hZ sq hθ
+
+variable {hZ : B.Contains (⊤_ Scheme.{u})}
+
+section Pasting
+
+variable {X'' X' X Y'' Y' Y : Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'}
+  {h : Y' ⟶ Y} {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y}
+
+/-- **Lemma 7.21 (1)** (`lem:tor-independence_pastes`), unconditional: if the two
+squares of a horizontal pasting of algebraic spaces are fibered and Tor independent, so is the
+outer rectangle (`Spaces.Mates.lemma_7_21_one` with Lemma 7.20, (1) ⟹ (3) and its inputs
+proved). -/
+theorem lemma_7_21_one_unconditional
+    (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
+    (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
+    IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom :=
+  Mates.lemma_7_21_one (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
+    (torIndep_of_isIso_theta hZ) sl sr hl hr
+
+/-- **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`), unconditional: for a horizontal
+pasting of two fibered Tor independent squares of quasi-compact quasi-separated algebraic spaces,
+(1) the outer rectangle is fibered and Tor independent; (2) `θ_l`, `θ_r`, `θ_rect` are invertible
+and `β_rect = (β_l Lh^*) ∘ (L(g')^* β_r)` (`Spaces.Mates.lemma_7_21` with its inputs proved). -/
+theorem lemma_7_21_unconditional
+    (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
+    (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
+    (IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom) ∧
+      ∃ (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+          (commSq_of_isPullback sl)))
+        (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+          (commSq_of_isPullback sr)))
+        (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+          ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr)))),
+        (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
+            ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr))
+            (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f)
+            (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'') =
+          whiskerLeft (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f)
+              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp g' g).hom ≫
+            (Functor.associator _ _ _).inv ≫
+            whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
+              (commSq_of_isPullback sr)
+              (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f)
+              (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'))
+              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g') ≫
+            (Functor.associator _ _ _).hom ≫
+            whiskerLeft ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull h)
+              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta (commSq_of_isPullback sl)
+                (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f')
+                (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'')) ≫
+            (Functor.associator _ _ _).inv ≫
+            whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
+              (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
+  Mates.lemma_7_21 (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (tag08IR B S hS)
+    (compIsoAgree B S hS) (torIndep_of_isIso_theta hZ) sl sr hl hr
+
+end Pasting
+
+variable (X : Sp B S hS hZ)
+
+/-- **Lemma 7.21 applies**, unconditional: the pasting of two identity squares on any object of
+`Sp`. -/
+theorem lemma_7_21_id_unconditional :
+    IsPullback ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom
+        ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom ∧
+      TorIndep (𝟙 X : X ⟶ X).hom ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom :=
+  Mates.lemma_7_21_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
+    (torIndependentOfFlat B S hS) (tag0E55 B S hS) (torIndep_of_isIso_theta hZ)
+
+end RelativeFM.SpacesVerified

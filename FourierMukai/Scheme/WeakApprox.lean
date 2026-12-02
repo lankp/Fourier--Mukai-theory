@@ -1,5 +1,13 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import WeakApprox.MainMinimal
+import WeakApprox.Setup44
+import WeakApprox.Setup44Vanishing
+import WeakApprox.Lemma4323
+import WeakApprox.Proposition48
+import WeakApprox.WeakApproximable
+import WeakApprox.EventualVanishing
+import WeakApprox.PLift
+import WeakApprox.Functoriality
+import WeakApprox.Shift
 import WeakApprox.CompactVanishing
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
@@ -14,18 +22,9 @@ docstring saying where it comes from.
 
 ## What is left
 
-`SchemeOpenClosed` (Mathlib's open immersion with its closed complement) and
-`Stacks09SR`.  The interface `SchemeOpenClosedDerived` and its consumers
-(`weakApprox_dqcX_of_gluing`, `weakApprox_dqcX_of_eventual`,
-`weakApprox_dqcX_of_compactHomZeroAtTop`, `weakApprox_open`, `weakApprox_closed`,
-`jShriek_compact`, `iLower_supported`), and the `SetupMainMinimal` lemmas
-`satisfiesWA_of_compactHomZeroAtTop`, `toSetup44OfCompactHomZeroAtTop`,
-`toSetup44ReducedOfCompactHomZeroAtTop`, `GU_compact`, with
-`compactHomZeroAtTop_of_satisfiesWA`, were deleted in wave 7
-(`results/OPEN_INPUTS.md` row 7.3): they are built on `SetupMainMinimal` and
-`SatisfiesWA`, the `IsGenerator` form, which is false for `D(ℤ)` (F2).  The paper
-form over algebraic spaces is `Spaces/`.  `SetupMainMinimal.theorem_1_1` itself was
-deleted in wave 8.
+`SchemeOpenClosed` (Mathlib's open immersion with its closed complement).  The interfaces
+built on the `IsGenerator` form of a compact generator, which is false for `D(ℤ)`, and their
+consumers were deleted (waves 7, 8 and 15); the paper form over algebraic spaces is `Spaces/`.
 
 ## Primary source
 
@@ -53,7 +52,7 @@ universe v u uZ uD uU
 #check AlgebraicGeometry.IsNoetherian
 #check AlgebraicGeometry.IsOpenImmersion
 #check AlgebraicGeometry.Scheme.Hom.opensRange
-#check RelativeWeakApprox.exists_setup_4_4_3_of_compactHomZeroAtTop
+#check RelativeWeakApprox.exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop
 #check RelativeWeakApprox.recollement_jShriek_compact
 #check RelativeWeakApprox.CompactHomZeroAtTop
 #check RelativeWeakApprox.compactHomZeroAtTop_of_isClassicalGeneratorOnCompacts
@@ -79,17 +78,6 @@ structure SchemeOpenClosed where
   Z_eq : Z = ((j.opensRange : X.Opens) : Set X)ᶜ
 
 attribute [instance] SchemeOpenClosed.j_open
-
-/-- Stacks Tag 09SR, `IsGenerator` form (the hypothesis shape of the deleted
-`SetupMainMinimal.theorem_1_1`; kept for the refutation
-`RelativeFM.VacuityF2.affine_theorem_1_1_small_hypotheses_false_int`).
-For a scheme instantiation the geometric input identifying compacts with
-perfect complexes is Neeman 2024, Theorem 3.2(i); the finite thick-envelope
-statement itself remains the cited Stacks input. -/
-def Stacks09SR (C : Type u) [Category.{v} C] [Preadditive C]
-    [HasZeroObject C] [HasShift C ℤ]
-    [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] : Prop :=
-  ∀ (G : C), IsGenerator G → IsCompactAb G → IsClassicalGeneratorOnCompacts G
 
 end RelativeWeakApprox
 

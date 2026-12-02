@@ -30,6 +30,11 @@ The intersection in the conclusion is written as the conjunction of envelope
 membership and aisle membership.
 
 Found by a member of the Ultramath run `smwun9hk2` (direction D5).
+
+## Main results
+
+* `RelativeWeakApprox.PaperM2.exists_distTriang_envelope_le_of_le_zero`: Lemma 3.4 (iterated weak
+  approximation): For weak approximation data `W`.
 -/
 
 @[expose] public section
@@ -53,7 +58,8 @@ distinguished triangle with the stated envelope and aisle bounds.
 The additional `[IsTriangulated C]` assumption (compared with the bare
 `PaperWeakApproximationData` structure) is the paper's octahedron axiom. -/
 @[paper LP26 "lem:iterate"]
-theorem lemma_3_4 (W : PaperWeakApproximationData C) [IsTriangulated C]
+theorem exists_distTriang_envelope_le_of_le_zero (W : PaperWeakApproximationData C)
+    [IsTriangulated C]
     {F : C} (hF : W.t.le 0 F) {m : ℤ} (hm : 1 ≤ m) :
     ∃ (E D : C) (a : E ⟶ F) (f : F ⟶ D) (b : D ⟶ E⟦(1 : ℤ)⟧),
       Triangle.mk a f b ∈ distTriang C ∧
@@ -101,11 +107,11 @@ theorem lemma_3_4 (W : PaperWeakApproximationData C) [IsTriangulated C]
       have hE'shift : envelope W.G (-W.A - m) (W.A - m) (E'⟦m⟧) :=
         map_shift_envelope W.G (-W.A) W.A m hE'
       have hEold : envelope W.G (1 - (m + 1) - W.A) W.A E :=
-        lemma31_2_mono W.G (by omega) (by omega) E hE
+        envelope_mono W.G (by omega) (by omega) E hE
       have hEnew : envelope W.G (1 - (m + 1) - W.A) W.A (E'⟦m⟧) :=
-        lemma31_2_mono W.G (by omega) (by omega) (E'⟦m⟧) hE'shift
+        envelope_mono W.G (by omega) (by omega) (E'⟦m⟧) hE'shift
       have hE₁ : envelope W.G (1 - (m + 1) - W.A) W.A E₁ := by
-        let _ := lemma_3_1_1_extensions W.G (1 - (m + 1) - W.A) W.A
+        let _ := envelope_isTriangulatedClosed₂ W.G (1 - (m + 1) - W.A) W.A
         exact (envelope W.G (1 - (m + 1) - W.A) W.A).ext_of_isTriangulatedClosed₂
           o.triangle o.mem hEold hEnew
       have hD₁ : W.t.le (-(m + 1)) (D'⟦m⟧) := by

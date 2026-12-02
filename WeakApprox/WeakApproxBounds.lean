@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.CompactlyGeneratedTStructure
 import WeakApprox.PaperGeneratorM2
 
@@ -24,8 +27,8 @@ from these fields; no homotopy colimit is needed.
   object of `t^{≤m-1}`.
 * `le_of_factor`: if the first map of a truncation triangle at level `n`
   factors through `t^{≤q}`, `q ≤ n`, then its source lies in `t^{≤q}`.
-* `bnp_3_10_1`: **BNP Corollary 3.10(1)** for the data's own `t`-structure: if
-  `Hom(G[-k], Y) = 0` for all `k ≥ N`, then `Y ∈ t^{≤ N + A - 1}`.
+* `le_of_forall_hom_shift_neg_eq_zero`: **BNP Corollary 3.10(1)** for the data's own `t`-structure:
+  if `Hom(G[-k], Y) = 0` for all `k ≥ N`, then `Y ∈ t^{≤ N + A - 1}`.
 * `ge_of_hom_vanishing`: the dual bound.  If `Hom(G[-k], V) = 0` for all
   `k ≤ c`, then `V ∈ t^{≥ c - A + 1}`.
 * `le_compactlyGenerated_of_le`, `compactlyGenerated_le_of_le`: the
@@ -170,7 +173,7 @@ Proof: take the truncation triangle `Aₖ → Y → Bₖ` at the level
 `t^{≤ N + A - 1}`, so `Aₖ ∈ t^{≤ N + A - 1}` (`le_of_factor`); then every map
 `G[n] → Bₖ` vanishes (for large `n` by the coaisle bound, for small `n` because it
 lifts to `Y`), so `Bₖ = 0` by zero detection and `Y ≅ Aₖ`. -/
-theorem bnp_3_10_1 {Y : C} {N : ℤ}
+theorem le_of_forall_hom_shift_neg_eq_zero {Y : C} {N : ℤ}
     (hY : ∀ k : ℤ, N ≤ k → ∀ f : W.G⟦-k⟧ ⟶ Y, f = 0) : W.t.le (N + W.A - 1) Y := by
   have hApos := W.A_pos
   let K : ℤ := N + 3 * W.A
@@ -201,11 +204,12 @@ theorem bnp_3_10_1 {Y : C} {N : ℤ}
   have hiso : IsIso ι := (Triangle.isZero₃_iff_isIso₁ _ hT).1 hBz
   exact (W.t.le (N + W.A - 1)).prop_of_iso (asIso ι) hA₀'
 
-/-- `t^-` form of `bnp_3_10_1`. -/
-theorem bnp_3_10_1_exists {Y : C} (hY : ∃ N : ℤ, ∀ k : ℤ, N ≤ k → ∀ f : W.G⟦-k⟧ ⟶ Y, f = 0) :
+/-- `t^-` form of `le_of_forall_hom_shift_neg_eq_zero`. -/
+theorem exists_le_of_exists_forall_hom_shift_neg_eq_zero {Y : C}
+    (hY : ∃ N : ℤ, ∀ k : ℤ, N ≤ k → ∀ f : W.G⟦-k⟧ ⟶ Y, f = 0) :
     ∃ m : ℤ, W.t.le m Y := by
   obtain ⟨N, hN⟩ := hY
-  exact ⟨_, bnp_3_10_1 W hN⟩
+  exact ⟨_, le_of_forall_hom_shift_neg_eq_zero W hN⟩
 
 /-! ### The dual bound and the preferred equivalence class -/
 
@@ -264,7 +268,7 @@ end RelativeWeakApprox.WABoundsW6
 
 #print axioms RelativeWeakApprox.WABoundsW6.exists_factor_step
 #print axioms RelativeWeakApprox.WABoundsW6.le_of_factor
-#print axioms RelativeWeakApprox.WABoundsW6.bnp_3_10_1
+#print axioms RelativeWeakApprox.WABoundsW6.le_of_forall_hom_shift_neg_eq_zero
 #print axioms RelativeWeakApprox.WABoundsW6.ge_of_hom_vanishing
 #print axioms RelativeWeakApprox.WABoundsW6.compactlyGenerated_le_of_le
 #print axioms RelativeWeakApprox.WABoundsW6.le_compactlyGenerated_of_le

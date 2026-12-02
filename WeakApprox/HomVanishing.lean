@@ -22,6 +22,26 @@ is proved here in the stronger form where only the coproduct closure needs
 compactness.
 
 Found by a member of the Ultramath run `smwufzlp4` (direction D4).
+
+## Main definitions
+
+* `RelativeWeakApprox.homZeroLeft`: Objects `X` for which every morphism `X ⟶ Y` is zero.
+* `RelativeWeakApprox.homZeroRight`: Objects `Y` for which every morphism `H ⟶ Y` is zero.
+
+## Main results
+
+* `RelativeWeakApprox.hom_zero_of_mem_envelope`: Lemma 3.1(4), first part: If `H⟦-k⟧` has no nonzero
+  maps to `Y` for `a ≤ k ≤ b`, then no object of `⟨H⟩^[a,b]` has a nonzero map to `Y`.
+* `RelativeWeakApprox.homZeroRight_closedUnderSmallCoproducts`: Lemma 3.1(4), compactness part:
+  coproducts: For a coproduct-compact object `H`, `{Y | Hom(H,Y) = 0}` is closed under small
+  coproducts.
+* `RelativeWeakApprox.homZeroRight_closedUnderExtensions`: Lemma 3.1(4), compactness part:
+  extensions.
+* `RelativeWeakApprox.homZeroRight_closedUnderDirectSummands`: Lemma 3.1(4), compactness part:
+  direct summands.
+* `RelativeWeakApprox.homZeroRight_closed`: Lemma 3.1(4), compactness part, combined: If `H` is
+  compact (in the coproduct-preserving sense above), then `{Y | Hom(H,Y) = 0}` is closed under small
+  coproducts.
 -/
 
 @[expose] public section
@@ -130,6 +150,8 @@ instance homZeroRight_isStableUnderRetracts (H : C) :
     rw [← cancel_mono r.i, zero_comp]
     exact h _
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [HasShift C ℤ] in
 /-- **Lemma 3.1(4), compactness part: coproducts.** For a coproduct-compact
 object `H`, `{Y | Hom(H,Y) = 0}` is closed under small coproducts. -/
 theorem homZeroRight_closedUnderSmallCoproducts (H : C) [IsCompactAb H]
@@ -140,6 +162,8 @@ theorem homZeroRight_closedUnderSmallCoproducts (H : C) [IsCompactAb H]
 theorem homZeroRight_closedUnderExtensions (H : C) :
     (homZeroRight H).IsTriangulatedClosed₂ := inferInstance
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [HasShift C ℤ] in
 /-- **Lemma 3.1(4), compactness part: direct summands.** -/
 theorem homZeroRight_closedUnderDirectSummands (H : C) :
     (homZeroRight H).IsStableUnderRetracts := inferInstance

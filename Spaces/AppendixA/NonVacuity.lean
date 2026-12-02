@@ -22,10 +22,12 @@ headline statements is satisfiable.
 * `lemma_A_7_nonVacuity`: at `X = h_{T₀}` with `T₀` affine (`hX`, satisfied by `rfl`),
   `j = p = 𝟙_X`, `W = |X|`, every hypothesis of `lemma_A_7_of_factorization` holds and a compact
   generator `G` exists.
-* `lemma_A_3_nonVacuity`: the hypotheses of `lemma_A_3` hold at the same `X` with `f = j = 𝟙_X`
-  and `E = 0`.  (`lemma_A_2` has no hypothesis beyond `E ∈ D_qc`, satisfied by `E = 0`.)
-* `lemma_A_8_nonVacuity`: an elementary distinguished square `(⊤ ⊆ X, ⊤.ι)` with `X = h_{T₀}`
-  exists (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it, including P.E.C. for
+* `lemma_A_3_nonVacuity`: the hypotheses of Lemmas A.2 and A.3 hold for `f = 𝟙_X` (quasi-compact
+  and quasi-separated) and `E = 0`, for every `X`.
+* `pec_of_isElementaryDistinguishedSquare_nonVacuity`: an elementary distinguished square
+  `(⊤ ⊆ X, ⊤.ι)` with `X = h_{T₀}`
+  exists (`EDSTopInput`), and every hypothesis of `pec_of_isElementaryDistinguishedSquare` holds for
+  it, including P.E.C. for
   `U` and `Y`, which are affine (`pec_of_isAffineSpace`).  The hypotheses of `pec_of_qcqs`
   (GL26 Lemma A.9) are those on `X` in this statement.
 * `nonVacuity_instances_all`: the instance arguments (`D_qc(X)` and `D_{qc,T}(X)` triangulated)
@@ -156,35 +158,35 @@ theorem lemma_A_7_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
   obtain ⟨hqc, hqs', hcl, hco⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
   rw [← hX] at hqc hqs' hcl hco
   obtain ⟨hj, hjqc, hp, -⟩ := Conservative.nonVacuity_lemma_3_2 X
-  obtain ⟨G, -, hGc, hGg⟩ := lemma_A_9_generator h0AEC h0AED X hqc (hterm B) hqs' Set.univ hcl hco
+  obtain ⟨G, -, hGc, hGg⟩ := exists_perfect_compact_generator h0AEC h0AED X hqc (hterm B) hqs'
+    Set.univ hcl hco
   exact ⟨hqc, hqs', hj, hjqc, hp, hcl, hco, G, hGc, hGg⟩
 
 /-- The instance arguments of `lemma_A_7_nonVacuity`, `lemma_A_7_of_factorization` and
-`lemma_A_8` are satisfied, for every algebraic space (Stacks 06UQ, `SupportTriangulatedInput`). -/
+`pec_of_isElementaryDistinguishedSquare` are satisfied, for every algebraic space (Stacks 06UQ,
+`SupportTriangulatedInput`). -/
 theorem nonVacuity_instances_all (h06 : Tag06UQInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) (X : AlgebraicSpaces B S hS) :
     (qcohDerived X).IsTriangulated ∧
       ∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T) :=
   ⟨isTriangulated_qcohDerived h06 X, fun T => isTriangulated_support hsuppT X T⟩
 
-/-- **Non-vacuity of `lemma_A_3`** (and `lemma_A_2`): at `X = h_{T₀}`, `T₀` affine, the space is
-quasi-compact and quasi-separated, `𝟙_X` is an open immersion and `0 ∈ D_qc(X)`. -/
-theorem lemma_A_3_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
-    (hterm : ContainsTerminalInput.{u})
-    (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
-    let X := representedSpace T₀
-    IsQuasiCompactSpace B S hS X.1 ∧ IsAbsolutelyQuasiSeparated B S hS (hterm B) X.1 ∧
-      IsOpenImmersion B S hS (𝟙 X : X ⟶ X).hom ∧ Dqc X (0 : D B S hS X) := by
-  intro X
-  obtain ⟨hqc, hqs', -, -⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
-  obtain ⟨hj, -, -, h0⟩ := Conservative.nonVacuity_lemma_3_2 X
-  exact ⟨hqc, hqs', hj, h0⟩
+/-- **Non-vacuity of Lemmas A.2 and A.3** (`pull_mem_dqc_supportedOn_preimage`,
+`push_mem_dqc_supportedOn`): for every algebraic space `X`, `𝟙_X` is quasi-compact and
+quasi-separated and `0 ∈ D_qc(X)` (supported on every closed subset, e.g. `∅`). -/
+theorem lemma_A_3_nonVacuity (X : AlgebraicSpaces B S hS) :
+    IsQuasiCompact B S hS (𝟙 X : X ⟶ X).hom ∧ IsQuasiSeparated B S hS (𝟙 X : X ⟶ X).hom ∧
+      Dqc X (0 : D B S hS X) := by
+  obtain ⟨hj, hqc, -, h0⟩ := Conservative.nonVacuity_lemma_3_2 X
+  exact ⟨hqc, LP26.isQuasiSeparated_of_isOpenImmersion (𝟙 X) hj, h0⟩
 
-/-- **Non-vacuity of `lemma_A_8`**: at `X = h_{T₀}`, `T₀` affine, `(⊤ ⊆ X, ⊤.ι)` is an elementary
-distinguished square (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it: the
+/-- **Non-vacuity of `pec_of_isElementaryDistinguishedSquare`**: at `X = h_{T₀}`, `T₀` affine,
+`(⊤ ⊆ X, ⊤.ι)` is an elementary
+distinguished square (`EDSTopInput`), and every hypothesis of
+`pec_of_isElementaryDistinguishedSquare` holds for it: the
 instance arguments (06UQ, `SupportTriangulatedInput`), `X`, `U = ⊤` and `Y = ⊤` quasi-compact and
 quasi-separated, and P.E.C. for `U` and `Y`, which are affine (`pec_of_isAffineSpace`). -/
-theorem lemma_A_8_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
+theorem pec_of_isElementaryDistinguishedSquare_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
     (hterm : ContainsTerminalInput.{u}) (hEDS : EDSTopInput B S hS)
     (h06 : Tag06UQInput B S hS) (hsuppT : SupportTriangulatedInput B S hS)
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)

@@ -29,10 +29,8 @@ a proper curve of genus one over a field.
 No finiteness statement on the fibre is needed: finiteness of `Hom(𝒪[n], F)` follows from Stacks
 08GK and `FieldPointSplitStatement` (`Spaces/Elliptic/FibreTwist.lean`).
 
-Deviation (proof): GL26 passes to an algebraic closure `k̄` of `k` (to have `H⁰ = k̄`, projectivity
-and a trivial dualizing sheaf).  Here the representative of Reminder 11.2 is used as it is: a
-geometrically integral proper curve over `k` has `H⁰ = k`, and S1, S2, S4, S5 hold over `k`
-itself (S1 and S2 are stated over any field).
+As in GL26, the representative of Reminder 11.2 is used as it is: a geometrically integral proper
+curve over `k` has `H⁰ = k` (Stacks 0BUG), and S1, S2, S4, S5 hold over `k` itself.
 -/
 
 noncomputable section

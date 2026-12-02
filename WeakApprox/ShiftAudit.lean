@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.Lemma35
 
 /-!
@@ -16,6 +19,13 @@ direct image raises the cutoff to `n₀ + s`, comes from the two indexing sets
 shift functor; `shiftTail_shift_eq_paper` below records both.
 
 Found by a member of the Ultramath run `smwuug9t7` (direction D2).
+
+## Main results
+
+* `RelativeWeakApprox.shiftInterval_shift_eq_paper`: Paper Lemma 3.1(2), generator-level transport:
+  With `paper[n] = ⟦n⟧`, the direct.
+* `RelativeWeakApprox.shiftImage_envelope_paper`: Paper Lemma 3.1(2), exact library rendering:
+  Interpreting the paper's `[s]` as `shiftImage _ s`, and its `⟨H⟩^[a,b]` as `envelope H a b`.
 -/
 
 @[expose] public section
@@ -30,6 +40,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
 
+omit [HasZeroObject C] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 /-- **Paper Lemma 3.1(2), generator-level transport** (`lem:closures2`).  With
 `paper[n] = ⟦n⟧`, the direct, isomorphism-closed image of `{H⟦-k⟧ | a ≤ k ≤ b}` under `⟦s⟧` is
 `{H⟦-ℓ⟧ | a-s ≤ ℓ ≤ b-s}`. This is the same sign of `s` as in the paper;
@@ -53,6 +65,8 @@ theorem mem_shiftImage_shiftInterval_witness_iff (H : C) (a b s : ℤ) (X : C) :
   · rintro ⟨k, hak, hkb, ⟨eX⟩⟩
     exact ⟨H⟦-k⟧, ⟨k, hak, hkb, ⟨Iso.refl _⟩⟩, ⟨eX⟩⟩
 
+omit [HasZeroObject C] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 /-- The expanded membership form of `shiftInterval_shift_eq_paper`. It is the
 paper's displayed equality of generating sets, including the final bounds
 `a-s ≤ ℓ ≤ b-s`, rather than merely a statement after reindexing. -/
@@ -68,18 +82,20 @@ Interpreting the paper's `[s]` as `shiftImage _ s`, and its `⟨H⟩^[a,b]` as
 `⟨H⟩^[a,b][s] = ⟨H⟩^[a-s,b-s]`. Thus the library's
 `WeakApprox/Shift.lean` statement is the paper's statement under
 `paper[n] = ⟦n⟧`, without a sign substitution. -/
-theorem lemma31_2_shift_eq_paper (H : C) (a b s : ℤ) :
+theorem shiftImage_envelope_paper (H : C) (a b s : ℤ) :
     shiftImage (envelope H a b) s = envelope H (a - s) (b - s) :=
-  lemma31_2_shift H a b s
+  shiftImage_envelope H a b s
 
 /-- A single same-sign audit theorem combining the two levels of Lemma 3.1(2).
 In particular, the envelope equality is not obtained by interpreting the
 paper's shift as `⟦-s⟧`. -/
-theorem lemma31_2_paper_same_sign (H : C) (a b s : ℤ) :
+theorem shiftImage_shiftInterval_and_envelope (H : C) (a b s : ℤ) :
     shiftImage (shiftInterval H a b) s = shiftInterval H (a - s) (b - s) ∧
       shiftImage (envelope H a b) s = envelope H (a - s) (b - s) :=
-  ⟨shiftInterval_shift_eq_paper H a b s, lemma31_2_shift_eq_paper H a b s⟩
+  ⟨shiftInterval_shift_eq_paper H a b s, shiftImage_envelope_paper H a b s⟩
 
+omit [HasZeroObject C] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 /-- Consistency with the positive shifts used for compactly generated aisles
 in Section 2.1.3 and Lemma 3.5 (`lem:hom_vanishing`). For
 `shiftTail H n₀ = {H⟦n⟧ | n ≥ n₀}`, direct image under `⟦s⟧` raises the cutoff
@@ -97,7 +113,8 @@ end RelativeWeakApprox
 Clean recompile from the repository root (the output is written only to this
 member's directory):
 
-  LEAN_PATH="$LEAN_PATH:." lean -o .ultramath/smwuug9t7/m2/Solution.olean .ultramath/smwuug9t7/m2/Solution.lean
+  LEAN_PATH="$LEAN_PATH:." lean -o .ultramath/smwuug9t7/m2/Solution.olean
+  .ultramath/smwuug9t7/m2/Solution.lean
 
 Verified exit status: 0. All six `#print axioms` reports are contained in
 `{propext, Classical.choice, Quot.sound}`.
@@ -105,5 +122,5 @@ Verified exit status: 0. All six `#print axioms` reports are contained in
 
 #print axioms RelativeWeakApprox.shiftInterval_shift_eq_paper
 #print axioms RelativeWeakApprox.mem_shiftImage_shiftInterval_paper_iff
-#print axioms RelativeWeakApprox.lemma31_2_shift_eq_paper
+#print axioms RelativeWeakApprox.shiftImage_envelope_paper
 #print axioms RelativeWeakApprox.shiftTail_shift_eq_paper

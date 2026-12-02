@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Supported.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.MayerVietoris
 import StacksFrontier.AlgebraicGeometry.Spaces.EtaleModuleExtensionByZero
@@ -50,34 +53,46 @@ second component (a `Prop`), so its discharge is AxiomMath's theorem itself.
 
 ## Inputs
 
-| input | AxiomMath declaration | AxiomMath file |
-|---|---|---|
-| `KoszulTorsionInput` | `exists_pow_smul_eq_zero_of_koszul` | `Spaces/CompactGeneration/KoszulDetection.lean` |
-| `KoszulDetectionInput` | `isZero_homology_of_hom_koszul_eq_zero` | same |
-| `KoszulQcohInput` | `qcohDerived_koszul` | same |
-| `KoszulCompactInput` | `isCompactObject_koszulQuasicoherent` | same |
-| `UnitLocusInput` | `exists_list_globalRing_unitLocus` | `Spaces/CompactGeneration/UnitLocus.lean` |
-| `KoszulRestrictInput` | `isZero_restrictSnd_koszul` | `Spaces/CompactGeneration/GenerationStep.lean` |
-| `VanishesWhereUnitInput` | `vanishesWhereUnit_of_isZero_restrict` | `Spaces/CompactGeneration/AffineLift.lean` |
-| `EdsOpenQcInput` | `isQuasiCompact_edsOpenHom` | `Spaces/CompactGeneration/SquareQcqs.lean` |
-| `EdsOpenQsInput` | `isQuasiSeparated_edsOpenHom` | same |
-| `OpenCounitInput` | `isIso_etaleDerivedModuleAdjunction_counit_of_mono` | `Spaces/DerivedPushforwardEtaleBaseChange.lean` |
-| `PushforwardQcohInput` | `qcohDerived_derivedModulePushforward_obj` (Stacks 08DW) | `Spaces/QuasicoherentDerivedDirectImage.lean` |
-| `PerfectQcohInput` | `qcohDerived_of_isPerfect_derivedCategoryB` | `Spaces/Perfect/PerfectRetract.lean` |
-| `RangeOpenInput` | `range_openSubspacesOrderIso_symm` | `Spaces/Perfect/ApproximationSquareGeometry.lean` |
-| `PreimageQcInput` | `isQuasiCompact_openSubspacesOrderIso_symm_preimage` (03HF) | same |
-| `ShriekSupportInput` | `cohomologySupportedOn_lowerShriek_of_preimage` (08HA) | `Spaces/Perfect/SupportedPerfectGenerator.lean` |
-| `ShriekPerfectInput` | `isPerfect_lowerShriek_of_cohomologySupportedOn` (08GG) | `Spaces/Perfect/ApproximationExtensionByZero.lean` |
-| `ShriekRestrictOpenInput` | `isZero_restrictOpen_derivedShriekEtale` (08HA) | `Spaces/CompactGeneration/ExcisionDerived.lean` |
-| `Tag09IVInput` | `exists_isPerfect_retract_restrict_of_supported` (09IV) | `Spaces/Perfect/PerfectSupportedExtension.lean` |
-| `SupportPullbackInput` | `cohomologySupportedOn_etaleModulePullback` | `Spaces/Perfect/SupportedLiftTransport.lean` |
+Each entry: the input, the AxiomMath declaration, the AxiomMath file.
+
+* `KoszulTorsionInput`: `exists_pow_smul_eq_zero_of_koszul`,
+  `Spaces/CompactGeneration/KoszulDetection.lean`
+* `KoszulDetectionInput`: `isZero_homology_of_hom_koszul_eq_zero`, same
+* `KoszulQcohInput`: `qcohDerived_koszul`, same
+* `KoszulCompactInput`: `isCompactObject_koszulQuasicoherent`, same
+* `UnitLocusInput`: `exists_list_globalRing_unitLocus`, `Spaces/CompactGeneration/UnitLocus.lean`
+* `KoszulRestrictInput`: `isZero_restrictSnd_koszul`, `Spaces/CompactGeneration/GenerationStep.lean`
+* `VanishesWhereUnitInput`: `vanishesWhereUnit_of_isZero_restrict`,
+  `Spaces/CompactGeneration/AffineLift.lean`
+* `EdsOpenQcInput`: `isQuasiCompact_edsOpenHom`, `Spaces/CompactGeneration/SquareQcqs.lean`
+* `EdsOpenQsInput`: `isQuasiSeparated_edsOpenHom`, same
+* `OpenCounitInput`: `isIso_etaleDerivedModuleAdjunction_counit_of_mono`,
+  `Spaces/DerivedPushforwardEtaleBaseChange.lean`
+* `PushforwardQcohInput`: `qcohDerived_derivedModulePushforward_obj` (Stacks 08DW),
+  `Spaces/QuasicoherentDerivedDirectImage.lean`
+* `PerfectQcohInput`: `qcohDerived_of_isPerfect_derivedCategoryB`,
+  `Spaces/Perfect/PerfectRetract.lean`
+* `RangeOpenInput`: `range_openSubspacesOrderIso_symm`,
+  `Spaces/Perfect/ApproximationSquareGeometry.lean`
+* `PreimageQcInput`: `isQuasiCompact_openSubspacesOrderIso_symm_preimage` (03HF), same
+* `ShriekSupportInput`: `cohomologySupportedOn_lowerShriek_of_preimage` (08HA),
+  `Spaces/Perfect/SupportedPerfectGenerator.lean`
+* `ShriekPerfectInput`: `isPerfect_lowerShriek_of_cohomologySupportedOn` (08GG),
+  `Spaces/Perfect/ApproximationExtensionByZero.lean`
+* `ShriekRestrictOpenInput`: `isZero_restrictOpen_derivedShriekEtale` (08HA),
+  `Spaces/CompactGeneration/ExcisionDerived.lean`
+* `Tag09IVInput`: `exists_isPerfect_retract_restrict_of_supported` (09IV),
+  `Spaces/Perfect/PerfectSupportedExtension.lean`
+* `SupportPullbackInput`: `cohomologySupportedOn_etaleModulePullback`,
+  `Spaces/Perfect/SupportedLiftTransport.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)  Each
 statement is AxiomMath's verbatim up to the spellings above; the instance context is that of
-AxiomMath's `Spaces/Perfect/DetectingBoundedBelow.lean` and `Spaces/Perfect/PerfectSupportedExtension.lean`
-(`SheafOfModules.instAbelian` at priority 5000, `HasDerivedCategory.standard`, the sheafification
-instances of the small étale site), in which AxiomMath's topos-level functors (`Rj_*`, `j_!`) and
-the site-level objects carry the same instances.
+AxiomMath's `Spaces/Perfect/DetectingBoundedBelow.lean` and
+`Spaces/Perfect/PerfectSupportedExtension.lean` (`SheafOfModules.instAbelian` at priority 5000,
+`HasDerivedCategory.standard`, the sheafification instances of the small étale site), in which
+AxiomMath's topos-level functors (`Rj_*`, `j_!`) and the site-level objects carry the same
+instances.
 -/
 
 noncomputable section

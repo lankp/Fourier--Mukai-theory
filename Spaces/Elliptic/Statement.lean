@@ -12,8 +12,7 @@ autoequivalence of `D^b_coh(Y)`, `𝓘_{Δ_f}` being the ideal sheaf of the diag
 `Δ_f : Y ⟶ Y ×_X Y`.
 
 Nothing is proved here; `theorem_1_7SpacesStatement` is the target, in the style of
-`Spaces/Statements/Main.lean` (conventions there), and supersedes the interface statement
-`RelativeFM.Noetherian.theorem_1_7Statement` of `FourierMukai/Scheme/Statements.lean`.
+`Spaces/Statements/Main.lean` (conventions there).
 
 ## Rendering
 
@@ -47,7 +46,6 @@ fibre at some representative of each point of `|X|` is a geometrically integral 
 scheme of genus one).  Then `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`, where
 `𝓘_{Δ_f}` is the ideal sheaf of the diagonal `Δ_f : Y ⟶ Y ×_X Y`.
 
-Supersedes `RelativeFM.Noetherian.theorem_1_7Statement` of `FourierMukai/Scheme/Statements.lean`.
 `𝓘_{Δ_f}` is rendered as `C_f[-1]` (module docstring), isomorphic to the ideal sheaf of `Δ_f`
 in degree zero (`Elliptic.nonempty_diagIdeal_iso`); `Elliptic.theorem_1_7_idealSheaf` states the
 theorem for the ideal sheaf itself. -/

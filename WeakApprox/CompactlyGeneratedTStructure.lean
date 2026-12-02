@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.CoprodRetract
 import WeakApprox.HomVanishing
 import WeakApprox.CompactAb
@@ -58,11 +61,12 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
 /-! ### Finite support for maps out of compact objects -/
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 /-- A morphism from an `Ab`-compact object into a small coproduct factors
 through finitely many coprojections. -/
 theorem exists_finset_sum_of_isCompactAb {H : C} (hH : IsCompactAb H)
-    {J : Type v} [DecidableEq J] (X : J → C) [HasCoproduct X] (v : H ⟶ ∐ X) :
+    {J : Type v} (X : J → C) [HasCoproduct X] (v : H ⟶ ∐ X) :
     ∃ (S : Finset J) (y : ∀ j, H ⟶ X j), v = ∑ j ∈ S, y j ≫ Sigma.ι X j := by
   classical
   let F := preadditiveCoyoneda.obj (Opposite.op H)
@@ -95,7 +99,8 @@ coprojection on the `k`th summand. -/
 def seqShift (A : ℕ → C) (s : ∀ k, A k ⟶ A (k + 1)) : seqCoprod A ⟶ seqCoprod A :=
   Sigma.desc fun k => s k.down ≫ seqι A (k.down + 1)
 
-omit [Preadditive C] [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [Preadditive C] [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 @[reassoc (attr := simp)]
 lemma ι_seqShift (A : ℕ → C) (s : ∀ k, A k ⟶ A (k + 1)) (k : ℕ) :
     seqι A k ≫ seqShift A s = s k ≫ seqι A (k + 1) := by
@@ -105,28 +110,33 @@ lemma ι_seqShift (A : ℕ → C) (s : ∀ k, A k ⟶ A (k + 1)) (k : ℕ) :
 def seqProj (A : ℕ → C) (j : ℕ) : seqCoprod A ⟶ A j :=
   Sigma.desc fun k => if h : k.down = j then eqToHom (by rw [h]) else 0
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 lemma ι_seqProj (A : ℕ → C) (k j : ℕ) :
     seqι A k ≫ seqProj A j = if h : k = j then eqToHom (by rw [h]) else 0 := by
   simp [seqProj, seqι]
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 @[reassoc (attr := simp)]
 lemma ι_seqProj_self (A : ℕ → C) (j : ℕ) : seqι A j ≫ seqProj A j = 𝟙 _ := by
   rw [ι_seqProj]; simp
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 lemma ι_seqProj_of_ne (A : ℕ → C) {k j : ℕ} (h : k ≠ j) : seqι A k ≫ seqProj A j = 0 := by
   rw [ι_seqProj]; simp [h]
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 lemma seqShift_seqProj_zero (A : ℕ → C) (s : ∀ k, A k ⟶ A (k + 1)) :
     seqShift A s ≫ seqProj A 0 = 0 := by
   apply Sigma.hom_ext
   rintro ⟨k⟩
   rw [comp_zero, ι_seqShift_assoc, ι_seqProj_of_ne A (by omega), comp_zero]
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 lemma seqShift_seqProj_succ (A : ℕ → C) (s : ∀ k, A k ⟶ A (k + 1)) (j : ℕ) :
     seqShift A s ≫ seqProj A (j + 1) = seqProj A j ≫ s j := by
   apply Sigma.hom_ext
@@ -139,7 +149,8 @@ lemma seqShift_seqProj_succ (A : ℕ → C) (s : ∀ k, A k ⟶ A (k + 1)) (j : 
   · rw [ι_seqProj_of_ne A (by omega : k + 1 ≠ j + 1), comp_zero,
       ← Category.assoc, ι_seqProj_of_ne A h, zero_comp]
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] in
 /-- **Injectivity of `1 - σ` on compact sources.**  If `H` is compact and
 `v : H ⟶ ∐ Aₖ` satisfies `v ≫ (1 - σ) = 0`, then `v = 0`.  The finite support
 of `v` (compactness) and the projections reduce this to the recursion

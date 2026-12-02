@@ -11,10 +11,8 @@ Corollary 1.2 (`cor:weak_approx_spaces`), affine base case.
 
 `koszulListData` builds the iterated scalar cone `K(a₁^{n₁},…,a_k^{n_k})` from
 `A[0]`; its support on `V(a₁,…,a_k)` and its bound `≤ 0` are proved here
-(`KoszulInputs.scalarConeData_isSupported`, `KoszulInputs.scalarConeData_le_zero`,
-moved to this file from `KoszulInputs.lean`).  Nothing is assumed: the earlier
-argument `hS : KoszulScalarSupportInput A` was false for every nonzero ring
-(`KoszulInputs.not_koszulScalarSupportInput`) and has been removed.
+(`KoszulInputs.scalarConeData_isSupported`, `KoszulInputs.scalarConeData_le_zero`).
+Nothing is assumed.
 -/
 
 @[expose] public section

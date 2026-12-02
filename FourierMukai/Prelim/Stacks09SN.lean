@@ -49,7 +49,7 @@ induced by the coprojections be bijective.  `IsCompactAb K` asks that the
 coproduct in `AddCommGrpCat` is the direct sum, the two notions agree at `w = v`; the
 repository has the two directions of this comparison for cofans
 (`RelativeWeakApprox.bijective_abCofanSum_of_isColimit`,
-`RelativeWeakApprox.isColimitCofan_of_bijective_abCofanSum`, `WeakApprox/CompactAb.lean`),
+`RelativeWeakApprox.isColimitCofanOfBijectiveAbCofanSum`, `WeakApprox/CompactAb.lean`),
 but AxiomMath's `IsCompactObject` is not defined here and the equivalence of the two
 predicates is **not** proved in this file.
 -/

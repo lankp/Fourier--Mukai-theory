@@ -68,7 +68,8 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 /-- **Lemma 6.1, non-vacuity**: for every quasi-compact quasi-separated `X` and closed
 `T ⊆ |X|` with quasi-compact complement, a compact generator `G` of `D_{qc,T}(X)` exists
-(Stacks 0AEC, `lemma_A_9_generator`), and the zero object of `D_{qc,T}(X)` satisfies both sides
+(Stacks 0AEC, `exists_perfect_compact_generator`), and the zero object of `D_{qc,T}(X)` satisfies
+both sides
 of `lemma_6_1`. -/
 theorem lemma_6_1_nonVacuity (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS)
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
@@ -80,7 +81,7 @@ theorem lemma_6_1_nonVacuity (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput
     ∃ G : DqcZ X T, IsCompactObject.{u} G ∧ IsPaperGenerator G ∧
       (∃ a : ℤ, (stdT X T).IsGE (0 : DqcZ X T) a) ∧
       ∃ i : ℤ, 0 ≤ i ∧ ∀ t : ℤ, i ≤ t → ∀ f : G⟦t⟧ ⟶ (0 : DqcZ X T), f = 0 := by
-  obtain ⟨G, -, hGc, hGg⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs T hT hTc
+  obtain ⟨G, -, hGc, hGg⟩ := exists_perfect_compact_generator h0AEC h0AED X hXqc hZ hXqs T hT hTc
   exact ⟨G, hGc, hGg, ⟨0, (stdT X T).isGE_of_isZero (isZero_zero _) 0⟩,
     ⟨0, le_rfl, fun _ _ f => (isZero_zero _).eq_of_tgt f 0⟩⟩
 

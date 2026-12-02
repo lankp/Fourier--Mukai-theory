@@ -16,8 +16,9 @@ functors, adjunctions and pseudofunctoriality are those of `lemma_2_13 hZ h08F4 
 
 * **Lemma 7.19** (`lem:etale_presen_bc`, étale base change): `lemma_7_19`.
 * **Lemma 7.20** (`lem:characterize_tor-independence`): (1) ⟺ (2) `lemma_7_20_one_iff_two`;
-  (3) ⟹ (1) `lemma_7_20_three_imp_one`; (3) ⟹ (2) `lemma_7_20_three_imp_two`.
-  **(1) ⟹ (3) is not proved** (see below).
+  (3) ⟹ (1) `lemma_7_20_three_imp_one`; (3) ⟹ (2) `lemma_7_20_three_imp_two`; (1) ⟹ (3) is
+  `lemma_7_20_one_imp_three_of` (`Spaces/Mates/TorConverse.lean`), whose statement
+  `Lemma720OneImpThreeStatement` is a premise of Lemma 7.21 (1) here.
 * **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`): `lemma_7_21` ((1) and (2) together),
   `lemma_7_21_one`, `lemma_7_21_two`.
 
@@ -38,19 +39,8 @@ GL26 §7.2 on `D(𝒪)`, objectwise on `D_qc`, without quasi-compactness of the 
 * **Tor independence** of the square `p : X → Z`, `q : Z' → Z` is AxiomMath's
   `TorIndependent X.2 Z'.2 Z.2 p.hom q.hom` (Stacks 08IP: the étale local rings at compatible
   geometric points are Tor independent), written `TorIndep p.hom q.hom`.
-* **Lemma 7.20, (1) ⟹ (3)** (the base change map is invertible on `D_qc` only if the fibered
-  square is Tor independent) is **open**.  It is not a Stacks Project result, so AxiomMath does not
-  have it; GL26 proves it by reduction to affine schemes (étale presentations, Lemma 7.19,
-  Lemma 2.14, Stacks 08IQ) and Lipman's Lemma (3.10.3.1) for rings.  The affine step needs the
-  description of `Lq^*`, `Rp_*` and `θ_□` on affine spaces through modules
-  (AxiomMath's affine base change modules, e.g. `Spaces/AffineQuasicoherentDerivedBaseChange.lean`,
-  `Spaces/SmallEtaleDerivedTorIndependentBaseChange.lean`) and the comparison of
-  `Space.TorIndependent` with `Tor` of rings (`Spaces/TorIndependenceSchemeComparison.lean`),
-  which lie outside the import closure of `Spaces` (the second contains
-  `MilnorPatching.Relative`); it is work for `SpacesVerified`.
-* **Lemma 7.21 (1)**: GL26 deduces Tor independence of the rectangle from Lemma 7.20
-  (1) ⟹ (3); here it is AxiomMath's `torIndependent_comp_right_of_isPullback` (a tagged input),
-  which does not need that implication.
+* **Lemma 7.21 (1)**: GL26's proof, through Lemma 7.20, (3) ⟹ (1), Lemma 7.17 (1) and Lemma 7.20,
+  (1) ⟹ (3) (the premise `Lemma720OneImpThreeStatement`, proved in `SpacesVerified`).
 * **`D_qc`.**  All 2-cells are natural transformations of functors between the categories
   `D_qc(X) = (Dqc X.obj).FullSubcategory`, as in GL26.  Componentwise `θ_□` is the base change map
   of `D(𝒪)` (`PullPseudofunctor.Restriction.theta_app_hom`), which is AxiomMath's
@@ -67,8 +57,8 @@ GL26 §7.2 on `D(𝒪)`, objectwise on `D_qc`, without quasi-compactness of the 
 
 Stacks 08F4, 08FA (1) (`Spaces/AxiomMathInputs.lean`), 0E55 (`Spaces/Duality/Inputs.lean`), the
 agreement of the two spellings of 0D6D (`BaseChange.CompIsoAgreeInput`), 08IR, "flat ⟹ Tor
-independent", symmetry and horizontal composition of Tor independence
-(`Spaces/Mates/Inputs.lean`).  That étale morphisms are flat is AxiomMath's `isFlat_of_isEtale`
+independent" and the symmetry of Tor independence (`Spaces/Mates/Inputs.lean`).  That étale
+morphisms are flat is AxiomMath's `isFlat_of_isEtale`
 (in the import closure).
 
 ## Non-vacuity
@@ -182,11 +172,12 @@ theorem lemma_7_20_three_imp_one (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgre
 quasi-compact quasi-separated algebraic spaces with `q` étale, the `^*`-`_*` base change map
 `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an isomorphism.
 
-GL26 states it for the commutative square fixed in §7.2; the square has to be fibered (module
-docstring).  Proof: `q` étale is flat (AxiomMath's `isFlat_of_isEtale`), so the square is Tor
-independent, and Stacks 08IR applies; GL26 cites 0D6G and its ingredients instead.  The same
-holds for `q` flat (`isIso_theta_of_isFlat`).  Inputs: 08F4, 08FA (1), 08IR, 0D6D, "flat ⟹ Tor
-independent" and its symmetry. -/
+GL26's proof: `q` étale is flat (AxiomMath's `isFlat_of_isEtale`), so the fibered square is
+tor-independent by Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`, first claim: a fibered
+square with a flat leg; AxiomMath's `torIndependent_of_isFlat_left` and the symmetry of Tor
+independence), and `θ_□` is invertible by Stacks 08IR.  The same holds for `q` flat
+(`isIso_theta_of_isFlat`).  Inputs: 08F4, 08FA (1), 08IR, 0D6D, "flat ⟹ Tor independent" and its
+symmetry. -/
 theorem lemma_7_19 (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (hTF : TorIndependentOfFlatInput B S hS) (hTS : TorIndependentSymmInput B S hS)
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) (hq : IsEtale B S hS q.hom.hom) :
@@ -230,6 +221,17 @@ theorem lemma_7_20_three_imp_two (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgre
 
 end Square
 
+variable (hZ) in
+/-- The statement of **Lemma 7.20, (1) ⟹ (3)** (`lem:characterize_tor-independence`): for a
+fibered square `X' = X ×_Z Z'` of quasi-compact quasi-separated algebraic spaces whose `^*`-`_*`
+base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` is invertible, `X` and `Z'` are Tor independent
+over `Z`.  Proved in `SpacesVerified` (`Lemma720Charts.lemma_7_20_one_imp_three_unconditional`,
+from `lemma_7_20_one_imp_three_of`); a premise of Lemma 7.21 (1) here. -/
+def Lemma720OneImpThreeStatement : Prop :=
+  ∀ {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
+    (sq : IsPullback q'.hom p'.hom p.hom q.hom),
+    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) → TorIndep p.hom q.hom
+
 /-! ### Lemma 7.21: horizontal pasting -/
 
 section Pasting
@@ -244,15 +246,21 @@ X'' --g'--> X' --g--> X
  v           v         v
 Y'' --h'--> Y' --h--> Y
 ```
-are fibered and Tor independent, the outer rectangle is fibered and Tor independent.  (No
-quasi-compactness is used.)  Input: AxiomMath's `torIndependent_comp_right_of_isPullback`; GL26
-deduces Tor independence from Lemma 7.20 (1) ⟹ (3) instead. -/
-theorem lemma_7_21_one (hTC : TorIndependentCompRightInput B S hS)
+are fibered and Tor independent, the outer rectangle is fibered and Tor independent.  GL26's
+proof: `θ_l` and `θ_r` are invertible (Lemma 7.20, (3) ⟹ (1)), hence so is `θ_rect`, the pasting
+of `θ_l` and `θ_r` (Lemma 7.17 (1), `PullPushData.isIso_theta_vert_comp`), and the rectangle is
+Tor independent by Lemma 7.20, (1) ⟹ (3) (`h720`).  Inputs: 08F4, 08FA (1), 08IR, 0D6D. -/
+theorem lemma_7_21_one (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
+    (h720 : Lemma720OneImpThreeStatement hZ h08F4 h08FA)
     (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
     (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
-    IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom :=
-  ⟨sl.paste_horiz sr,
-    hTC f.hom h.hom h'.hom g.hom f'.hom (AlgebraicSpaces.isPullback_hom B S hS sr) hr hl⟩
+    IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom := by
+  have := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sl hl
+  have := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sr hr
+  have hrect := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sl)
+    (commSq_of_isPullback sr)
+  exact ⟨sl.paste_horiz sr,
+    h720 (p := f) (q := h' ≫ h) (p' := f'') (q' := g' ≫ g) (sl.paste_horiz sr) hrect⟩
 
 variable (h0E55 : Duality.Tag0E55Input B S hS)
 
@@ -296,9 +304,9 @@ whose two squares are fibered and Tor independent,
    `β_rect = (β_l Lh^*) ∘ (L(g')^* β_r)` under the pseudofunctorial identifications
    `L(g' ≫ g)^* ≅ L(g')^* Lg^*`, `L(h' ≫ h)^* ≅ L(h')^* Lh^*`.
 
-Inputs: 08F4, 08FA (1), 0E55, 08IR, 0D6D and the horizontal composition of Tor independence. -/
+Inputs: 08F4, 08FA (1), 0E55, 08IR, 0D6D; the premise `h720` (Lemma 7.20, (1) ⟹ (3)). -/
 theorem lemma_7_21 (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
-    (hTC : TorIndependentCompRightInput B S hS)
+    (h720 : Lemma720OneImpThreeStatement hZ h08F4 h08FA)
     (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
     (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
     (IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom) ∧
@@ -322,7 +330,7 @@ theorem lemma_7_21 (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
             (Functor.associator _ _ _).inv ≫
             whiskerRight ((lemma_2_13 hZ h08F4 h08FA).pullComp h' h).inv
               (upperTimes h08FA h0E55 f'') := by
-  have h1 := lemma_7_21_one hTC sl sr hl hr
+  have h1 := lemma_7_21_one h08F4 h08FA h08IR hA h720 sl sr hl hr
   have hl' := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sl hl
   have hr' := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sr hr
   have hrect : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta

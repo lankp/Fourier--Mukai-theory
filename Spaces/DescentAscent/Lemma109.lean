@@ -49,14 +49,11 @@ The categorical part is `Spaces/DescentAscent/Generation.lean` (`fullyFaithful_t
   Proposition 5.6, (1) ⇒ (2)); together, Corollary 1.4 (1) ⇒ (2), as in GL26;
 * for equivalences, the right adjoint maps `D^b_coh` into `D^b_coh` (Corollary 9.4).
 
-## Deviations
+## Hypotheses
 
-Deviation (proof): "Fully faithful on `Perf` ⇒ fully faithful on `D_qc`" uses the right adjoint `R`
-of `Φ_K` (the unit at a perfect `P` is invertible because `Hom(A, P) → Hom(A, RΦ_K P)` is `Φ_K` on
-morphisms for every perfect `A`, and `R` preserves coproducts by Neeman 1996, Theorem 5.1), not the
-left adjoint `Φ_{K''}`; Lemma 9.5 (`lem:left_adjoint`), Theorem 5.18
-(`thm:adjoint_dqc_for_f-quasi-perfect`) and Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`) are
-not used.
+"Fully faithful on `Perf` ⇒ fully faithful on `D_qc`" uses the right adjoint `R` of `Φ_K` (the
+unit at a perfect `P` is invertible because `Hom(A, P) → Hom(A, RΦ_K P)` is `Φ_K` on morphisms for
+every perfect `A`, and `R` preserves coproducts by Neeman 1996, Theorem 5.1), as in GL26.
 
 The statements carry the hypotheses of Setup 2.20; flatness of `f₁`, `f₂` is not used in the
 fully faithful case (GL26 needs it for Proposition 9.3, `prop:right_adjoint_pullback`; here

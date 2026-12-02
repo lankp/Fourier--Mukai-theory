@@ -27,34 +27,12 @@ Regenerate after an intentional change:
 
 @[expose] public section
 
-/-! ## GL26 Lemma 2.25 — `Φ_{RΔ_*O_Y} ≅ 𝟭` -/
-
-#check @RelativeFM.Noetherian.lemma_2_25Statement_proved
-#check @RelativeFM.Noetherian.lemma_2_25Statement_proved_no_properFlat
-#check @RelativeFM.lemma_2_25
-#check @RelativeFM.AffineDiagonalContext.affine_lemma_2_25
-#check @RelativeFM.DerivedDiagonalInput.identityIso
-#check @RelativeFM.DiagonalFunctorialityInput.identityTransformIso
-#print axioms RelativeFM.Noetherian.lemma_2_25Statement_proved
-#print axioms RelativeFM.Noetherian.lemma_2_25Statement_proved_no_properFlat
-#print axioms RelativeFM.lemma_2_25
-#print axioms RelativeFM.AffineDiagonalContext.affine_lemma_2_25
-#print axioms RelativeFM.DerivedDiagonalInput.identityIso
-#print axioms RelativeFM.DiagonalFunctorialityInput.identityTransformIso
-
-/-! ## GL26 Lemma 2.26 and Lemma 5.4 -/
-
-#check @RelativeFM.Convolution.NoetherianBridge.lemma_2_26_of_correction
-#check @RelativeFM.Lemma54.externalTensor_compactlyGenerates
-#print axioms RelativeFM.Convolution.NoetherianBridge.lemma_2_26_of_correction
-#print axioms RelativeFM.Lemma54.externalTensor_compactlyGenerates
-
 /-! ## LP (gluing weak approximability) Theorem 1.1 -/
 
-#check @RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.theorem_1_1
-#check @RelativeWeakApprox.PaperHypothesesW6.theorem_1_1_paper
-#print axioms RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.theorem_1_1
-#print axioms RelativeWeakApprox.PaperHypothesesW6.theorem_1_1_paper
+#check @RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff
+#check @RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero
+#print axioms RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff
+#print axioms RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero
 
 /-! ## Neeman's weak approximability: the affine supported base -/
 

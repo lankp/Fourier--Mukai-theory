@@ -52,7 +52,7 @@ support are stated (`D_eq_derivedModules` below checks this by `rfl`).
 * `D^b_coh(X)`: GL26 defines it, for Noetherian `X`, as the bounded pseudo-coherent objects
   of `D_qc(X)`; `DbCoh X` is exactly that, for every `X` (GL26 only uses it for Noetherian
   `X`).  `D^-_coh(X)` is the bounded-above objects of `D_qc(X)` with coherent cohomology
-  sheaves (convention recorded in `FourierMukai/Paper/DerivedSetup.lean`); on a Noetherian
+  sheaves; on a Noetherian
   space the two readings of `D^b_coh` agree (Stacks 08IK, not used here).
 * "Coherent" is `IsQuasicoherentOnSite ∧ IsCoherentOnSite` (Stacks 03DL(6), 03DL(8)),
   which is the body of AxiomMath's class `AlgebraicGeometry.Space.IsCoherent` (Stacks

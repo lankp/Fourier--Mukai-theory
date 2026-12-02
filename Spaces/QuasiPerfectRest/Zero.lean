@@ -18,7 +18,7 @@ The objects `Q` of `D_qc(Y)` with `Rf_*(E ⊗^L Q) ≅ 0` form a triangulated su
 (`pushTensorKernel`, the kernel of `Rf_*(E ⊗^L -)`; `Rf_*` and `E ⊗^L -` are exact), closed
 under direct summands.  If it contains `P`, it contains the thick envelope of `P`,
 which is the whole of `Perf(Y)` (GL26 Lemma A.9 in its classical-generation form,
-`Supported.lemma_A_9_triangEnvelope`: Stacks 0GFD with 0AED), in particular the dual `P^∨`.  Then
+`Supported.triangEnvelope_singleton_eq_isCompactObject`: Stacks 0GFD with 0AED), in particular the dual `P^∨`.  Then
 `Rf_* R𝓗om(P, E) ≅ Rf_*(E ⊗^L P^∨) ≅ 0` (Stacks 08JJ, `sheafHomIsoTensorDualRight`), so every
 morphism `P[n] ⟶ E` vanishes (`BoxGeneration.subsingleton_hom_of_isZero_push_sheafHom`: the
 unit of `⊗^L`, tensor/hom, `Lf^*𝒪_X ≅ 𝒪_Y`, `Lf^* ⊣ Rf_*`), and `E ≅ 0` because `P` is a
@@ -170,7 +170,7 @@ theorem lemma_5_13 (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B 
         (Dbcoh.forall_shift_hom_eq_zero_iff Y Set.univ P' F n).1 (hF n) g
     exact IsZero.of_full_of_faithful_of_isZero (ιZ Y Set.univ) F h0
   -- the kernel of `Rf_*(E ⊗^L -)` contains the thick envelope of `P`, hence `P^∨`
-  have henv := lemma_A_9_triangEnvelope h0AED h0GFD Y hf.srcQc hZ hf.srcQs Set.univ hT hTc P' hPp
+  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hf.srcQc hZ hf.srcQs Set.univ hT hTc P' hPp
     hPg
   have hle : (ObjectProperty.singleton P').triangEnvelope ≤
       pushTensorKernelZ f E := by
@@ -179,7 +179,7 @@ theorem lemma_5_13 (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B 
   let Pd : DqcZ Y Set.univ :=
     ⟨⟨dual (qcObj P), hPq Y _ (perf_dual hPp)⟩, fun _ => Set.subset_univ _⟩
   have hPd : IsCompactObject.{u} Pd :=
-    (lemma_A_9_isCompactObject_iff h0AED Y hf.srcQc hZ hf.srcQs Set.univ hT hTc Pd).2
+    (isCompactObject_iff_isPerfect h0AED Y hf.srcQc hZ hf.srcQs Set.univ hT hTc Pd).2
       (perf_dual hPp)
   have hzd : IsZero ((push f).obj (tensorObj E (dual (qcObj P)))) :=
     hle Pd (by rw [henv]; exact hPd)

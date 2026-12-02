@@ -209,8 +209,8 @@ to you.
 
 * The `Type`-valued compactness `RelativeFM.IsCompact` is uninhabited; compactness
   is `RelativeWeakApprox.IsCompactAb` (`Prelim/CompactnessAudit.lean`).
-* `StacksInterface.KoszulScalarSupportInput` is false for every nonzero ring
-  (`Scheme/KoszulInputs.lean`); wave 4 repairs the endpoints that used it.
+* `StacksInterface.KoszulScalarSupportInput` was false for every nonzero ring (refuted in wave
+  4, deleted since); a named input can be false: check that it can hold before relying on it.
 * Always check non-vacuity yourself; workers' reports have twice been right about
   everything except whether the hypotheses can hold.
 * Merge conflicts in `FourierMukai.lean`, `FourierMukai/Audit.lean` and

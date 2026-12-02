@@ -28,6 +28,20 @@ at the theorem level by its relevant functors, adjunctions, full-faithfulness
 instances, and composite-vanishing isomorphisms, rather than by a new record.
 These are precisely the recollement consequences used in the paper's proof; no
 additional vanishing or exactness hypothesis is introduced.
+
+## Main definitions
+
+* `RelativeWeakApprox.gluedLe`: The degree-`n` aisle determined by the gluing conditions on `i^*`
+  and `j^*`.
+
+## Main results
+
+* `RelativeWeakApprox.le_eq_gluedLe`: Lemma 4.2, shifted description of the glued aisle: If `tD` is
+  the glued `t`-structure, in the sense that its degree-zero aisle is the one from Setup 4.1.
+* `RelativeWeakApprox.le_iStar_obj_of_le`: Lemma 4.2, first containment: `i^* D^{≤n} ⊆ D_Z^{≤n}`.
+* `RelativeWeakApprox.le_jStar_obj_of_le`: Lemma 4.2, second containment: `j^* D^{≤n} ⊆ D_U^{≤n}`.
+* `RelativeWeakApprox.le_iLower_obj_of_le`: Lemma 4.2, third containment: `i_* D_Z^{≤n} ⊆ D^{≤n}`.
+* `RelativeWeakApprox.le_jShriek_obj_of_le`: Lemma 4.2, fourth containment: `j_! D_U^{≤n} ⊆ D^{≤n}`.
 -/
 
 @[expose] public section
@@ -94,7 +108,7 @@ Setup 4.1, then for every integer `n` its degree-`n` aisle is detected by
 The existence of `tD` is assumed; only its degree-zero gluing identity is
 needed. -/
 @[paper LP26 "lem:glued" "(aisles)"]
-theorem lemma_4_2 (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
+theorem le_eq_gluedLe (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (hzero : tD.le 0 = gluedLe iStar jStar tZ tU 0) (n : ℤ) :
@@ -105,36 +119,36 @@ theorem lemma_4_2 (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
 
 /-- **Lemma 4.2, first containment:** `i^* D^{≤n} ⊆ D_Z^{≤n}`. -/
 @[paper LP26 "lem:glued" "(i^*)"]
-theorem lemma_4_2_iStar (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
+theorem le_iStar_obj_of_le (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (hzero : tD.le 0 = gluedLe iStar jStar tZ tU 0) (n : ℤ)
     {E : D} (hE : tD.le n E) : tZ.le n (iStar.obj E) := by
-  rw [lemma_4_2 iStar jStar tD tZ tU hzero n] at hE
+  rw [le_eq_gluedLe iStar jStar tD tZ tU hzero n] at hE
   exact hE.1
 
 /-- **Lemma 4.2, second containment:** `j^* D^{≤n} ⊆ D_U^{≤n}`. -/
 @[paper LP26 "lem:glued" "(j^*)"]
-theorem lemma_4_2_jStar (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
+theorem le_jStar_obj_of_le (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (hzero : tD.le 0 = gluedLe iStar jStar tZ tU 0) (n : ℤ)
     {E : D} (hE : tD.le n E) : tU.le n (jStar.obj E) := by
-  rw [lemma_4_2 iStar jStar tD tZ tU hzero n] at hE
+  rw [le_eq_gluedLe iStar jStar tD tZ tU hzero n] at hE
   exact hE.2
 
 /-- **Lemma 4.2, third containment:** `i_* D_Z^{≤n} ⊆ D^{≤n}`.
 The counit of `i^* ⊣ i_*` is an isomorphism because `i_*` is fully faithful,
 and `j^*i_*` vanishes. -/
 @[paper LP26 "lem:glued" "(i_*)"]
-theorem lemma_4_2_iLower (iStar : D ⥤ DZ) (iLower : DZ ⥤ D) (jStar : D ⥤ DU)
+theorem le_iLower_obj_of_le (iStar : D ⥤ DZ) (iLower : DZ ⥤ D) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (hzero : tD.le 0 = gluedLe iStar jStar tZ tU 0)
     (adj : iStar ⊣ iLower) [iLower.Full] [iLower.Faithful]
     (hvanish : iLower ⋙ jStar ≅ 0) (n : ℤ)
     {Y : DZ} (hY : tZ.le n Y) : tD.le n (iLower.obj Y) := by
-  rw [lemma_4_2 iStar jStar tD tZ tU hzero n]
+  rw [le_eq_gluedLe iStar jStar tD tZ tU hzero n]
   constructor
   · exact (tZ.le n).prop_of_iso (asIso (adj.counit.app Y)).symm hY
   · exact (tU.isLE_of_isZero
@@ -144,15 +158,17 @@ theorem lemma_4_2_iLower (iStar : D ⥤ DZ) (iLower : DZ ⥤ D) (jStar : D ⥤ D
 The unit of `j_! ⊣ j^*` is an isomorphism because `j_!` is fully faithful,
 and `i^*j_!` vanishes. -/
 @[paper LP26 "lem:glued" "(j_!)"]
-theorem lemma_4_2_jShriek (iStar : D ⥤ DZ) (jShriek : DU ⥤ D) (jStar : D ⥤ DU)
+theorem le_jShriek_obj_of_le (iStar : D ⥤ DZ) (jShriek : DU ⥤ D) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (hzero : tD.le 0 = gluedLe iStar jStar tZ tU 0)
     (adj : jShriek ⊣ jStar) [jShriek.Full] [jShriek.Faithful]
     (hvanish : jShriek ⋙ iStar ≅ 0) (n : ℤ)
     {Y : DU} (hY : tU.le n Y) : tD.le n (jShriek.obj Y) := by
-  rw [lemma_4_2 iStar jStar tD tZ tU hzero n]
+  rw [le_eq_gluedLe iStar jStar tD tZ tU hzero n]
   constructor
   · exact (tZ.isLE_of_isZero
       (IsZero.of_iso (Functor.zero_obj Y) (hvanish.app Y)) n).le
   · exact (tU.le n).prop_of_iso (asIso (adj.unit.app Y)) hY
+
+end RelativeWeakApprox

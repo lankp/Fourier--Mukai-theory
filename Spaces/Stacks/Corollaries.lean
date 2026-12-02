@@ -22,7 +22,7 @@ hypotheses only.
   direct sums; the form that fits AxiomMath's `D(𝒪_X)`, `w = u`, morphisms in `Type (u + 1)`),
   proved by passing to triangulated models with morphisms in `Type w`
   (`WeakApprox/SmallModel.lean`, `WeakApprox/SumUniverseTransport.lean`) and applying
-  `RelativeWeakApprox.PaperHypothesesW6.theorem_1_1_paper` there with both 09SR hypotheses
+  `RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero` there with both 09SR hypotheses
   discharged.  The pinned `theorem_1_1` is its case `w = v`.  Non-vacuity:
   `theorem_1_1_univ_zero` (any `v`, any `w`) and, on `D(𝒪_X)`,
   `Spaces/Stacks/UniverseNonVacuity.lean`.  Non-vacuity: `theorem_1_1_zero` (any triangulated `C`,
@@ -46,7 +46,7 @@ hypotheses only.
 ## Rendering
 
 Unchanged from the conditional statements: see the docstrings of
-`PaperHypothesesW6.theorem_1_1_paper` (`WeakApprox/Theorem11Paper.lean`) and
+`PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero` (`WeakApprox/Theorem11Paper.lean`) and
 `RelativeFM.isPaperGenerator_iff_localizingClosure_eq_top` (`FourierMukai/Prelim/Lemma24.lean`). 
 Hom universe `v`, small
 coproducts `HasCoproducts.{v}`, compactness `IsCompactAb`, generation
@@ -105,7 +105,7 @@ Proof: each category is replaced by a triangulated model with morphisms in `Type
 (`SumUniverse.exists_triangulatedEquivalence_of_locallySmall`, the localization of the category
 at its isomorphisms); the recollement, weak approximability, compactness, zero detection and
 the Hom vanishing transport along the equivalences (`WeakApprox/SumUniverseTransport.lean`), and
-`PaperHypothesesW6.theorem_1_1_paper` applies to the models, with Stacks 09SR from
+`PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero` applies to the models, with Stacks 09SR from
 AxiomMath/Stacks (`tag09SR_paperForm`). -/
 theorem theorem_1_1_univ (R : Recollement DZ D DU)
     (hZ : SumUniverse.SatisfiesPaperWA.{w} DZ) (hU : SumUniverse.SatisfiesPaperWA.{w} DU)
@@ -124,7 +124,7 @@ theorem theorem_1_1_univ (R : Recollement DZ D DU)
   have : HasCoproducts.{w} DZ' := SumUniverse.hasCoproducts_of_equivalence eZ
   have : HasCoproducts.{w} D' := SumUniverse.hasCoproducts_of_equivalence eD
   have : HasCoproducts.{w} DU' := SumUniverse.hasCoproducts_of_equivalence eU
-  have key := PaperHypothesesW6.theorem_1_1_paper (SumUniverse.Recollement.transport eZ eD eU R)
+  have key := PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero (SumUniverse.Recollement.transport eZ eD eU R)
     ((SumUniverse.satisfiesPaperWA_iff DZ').1
       ((SumUniverse.satisfiesPaperWA_iff_of_equivalence eZ).1 hZ))
     ((SumUniverse.satisfiesPaperWA_iff DU').1
@@ -157,7 +157,7 @@ recollement of triangulated categories with small coproducts, with `D_Z` and `D_
 approximable, and let `G'` be a compact generator of `D`.  Then `D` is weakly approximable
 if and only if `Hom(G', G'[n]) = 0` for all `n ≫ 0`.
 
-Lean rendering as in `PaperHypothesesW6.theorem_1_1_paper`: compact generation of `D` by
+Lean rendering as in `PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`: compact generation of `D` by
 `G'` is `IsCompactAb G'` and `IsPaperGenerator G'` (LP26 §2.1.2); weak approximability is
 `SatisfiesPaperWA` (Definition 2.1).  Direct sums are indexed by the Hom universe `v`.  This
 is the case `w = v` of `theorem_1_1_univ` (from which it is proved, through
@@ -177,14 +177,14 @@ end Theorem11
 
 /-- **LP26 Theorem 1.1** (`thm:glueing_weak_approx`), non-vacuity: for every triangulated
 `C`, the trivial recollement `0 → ZeroSub C → ZeroSub C` meets every hypothesis of
-`theorem_1_1` (`PaperHypothesesW6.NonVacuity.theorem_1_1_paper_zero`). -/
+`theorem_1_1` (`PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_zeroSub`). -/
 theorem theorem_1_1_zero (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] [IsTriangulated C] :
     SatisfiesPaperWA (PaperHypothesesW6.NonVacuity.ZeroSub C) ↔ ∃ N : ℤ, ∀ n : ℤ, N ≤ n →
       ∀ f : (⟨0, isZero_zero C⟩ : PaperHypothesesW6.NonVacuity.ZeroSub C) ⟶
         (⟨0, isZero_zero C⟩ : PaperHypothesesW6.NonVacuity.ZeroSub C)⟦n⟧, f = 0 :=
-  PaperHypothesesW6.NonVacuity.theorem_1_1_paper_zero C
+  PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_zeroSub C
 
 /-- **LP26 Theorem 1.1** for a coproduct universe `w` (`theorem_1_1_univ`), non-vacuity: for
 every triangulated `C`, with **any** Hom universe `v` and any coproduct universe `w`, the trivial
@@ -209,7 +209,7 @@ theorem theorem_1_1_univ_zero (C : Type u) [Category.{v} C] [Preadditive C]
 /-- **LP26 Theorem 1.1** (`thm:glueing_weak_approx`), non-vacuity with a nonzero middle
 term: for every commutative ring `A`, the trivial recollement `0 → D(A) → D(A)` of the
 small-Hom derived category `D(A-Mod)`, with `G'` the regular module, meets every
-hypothesis of `theorem_1_1`.  Formerly `PaperHypothesesW6.NonVacuity.theorem_1_1_paper_affine`
+hypothesis of `theorem_1_1`.  Formerly `PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_smallAffineD`
 left Stacks 09SR for `D(A)` as a hypothesis; it is now discharged by AxiomMath. -/
 theorem theorem_1_1_affine (A : Type u) [CommRing A] :
     SatisfiesPaperWA
@@ -222,7 +222,7 @@ theorem theorem_1_1_affine (A : Type u) [CommRing A] :
   have : HasCoproducts.{u}
       (RelativeFM.SmallAffineD A (RelativeFM.Spaltenstein.affineSpaltensteinInput A)) :=
     RelativeFM.smallAffineHasCoproductsOfUnivLE A _
-  exact PaperHypothesesW6.NonVacuity.theorem_1_1_paper_affine A (tag09SR_paperForm _)
+  exact PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_smallAffineD A (tag09SR_paperForm _)
 
 /-! ### GL26 Lemmas 2.4 and 2.5 -/
 

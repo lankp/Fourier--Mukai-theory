@@ -29,7 +29,6 @@ import WeakApprox.NineSR
 import WeakApprox.GeneratorBridge
 import WeakApprox.Lemma433TStructure
 import WeakApprox.Setup44Vanishing
-import WeakApprox.MainMinimal
 import WeakApprox.CompactThick
 import WeakApprox.PaperGeneratorM2
 import WeakApprox.PaperLemma34M2

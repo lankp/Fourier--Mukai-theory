@@ -205,13 +205,13 @@ theorem isQuasiPerfect_of_compactGenerator {Y X : AlgebraicSpaces B S hS} (f : Y
         (Dbcoh.forall_shift_hom_eq_zero_iff Y Set.univ G' F n).1 (hF n) g
     exact IsZero.of_full_of_faithful_of_isZero (ιZ Y Set.univ) F h0
   -- the thick envelope of `G` is `Perf(Y)`
-  have henv := lemma_A_9_triangEnvelope h0AED h0GFD Y hYqc hZ hYqs Set.univ hT hTc G' hGp hGg
+  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hYqc hZ hYqs Set.univ hT hTc G' hGp hGg
   have hle : (ObjectProperty.singleton G').triangEnvelope ≤ pushTensorPerfZ f E := by
     rw [ObjectProperty.triangEnvelope_le_iff, ObjectProperty.singleton_le_iff]
     exact h
   let P' : DqcZ Y Set.univ := ⟨⟨P, hPq Y P hP⟩, fun _ => Set.subset_univ _⟩
   have hP' : IsCompactObject.{u} P' :=
-    (lemma_A_9_isCompactObject_iff h0AED Y hYqc hZ hYqs Set.univ hT hTc P').2 hP
+    (isCompactObject_iff_isPerfect h0AED Y hYqc hZ hYqs Set.univ hT hTc P').2 hP
   exact hle P' (by rw [henv]; exact hP')
 
 end Generator
