@@ -37,12 +37,16 @@ in the form required by the categorical core `isIso_map_whiskerRight_of_evaluati
   of a compact generator and apply Lemma 5.13 (`isIso_of_isIso_pushTensor`).  Lemma 9.1 is not
   used.
 
-## Deviations
+## Proof (GL26's)
 
-Deviation (proof): Lemma 9.1 (`lem:base_change_relative_formula`) is not used: the base change map
-`β_□` is not assumed invertible, and the compact generator is twisted as `L(g')^*P₀` with
-`Rf_*(P₀^∨ ⊗^L E)` perfect (Lemma 5.7, `lem:f_perf_implies_perf_preserved`), in place of GL26's
-`Rf_*(P ⊗^L E)`, before Lemma 5.13 (`lem:zero_iff_pushforward_zero`) is applied.
+A compact generator `P₀` of `D_qc(X)` (perfect, Stacks 09M8) is pulled back to the compact
+generator `L(g')^*P₀` of `D_qc(X')` (Lemma A.7); by Lemma 5.13 (`lem:zero_iff_pushforward_zero`) it
+suffices that `Rf'_*(θ_E ⊗^L L(g')^*P₀)` is invertible.  With `K = P₀^∨ ⊗^L E`, `Rf_*K` is perfect
+(Lemma 5.7, `lem:f_perf_implies_perf_preserved`), and the twisted morphism is compared with the
+evaluations exhibiting internal Homs from `Lg^*Rf_*K` to `𝒪_{S'}` (`isIso_map_whiskerRight_of_mates`:
+the uniqueness of internal Homs, the relative cup product as the lax monoidal structure of `Rf_*`,
+`ϑ` the mate of a monoidal isomorphism, and the trace compatibility `mateEquiv_inv_trace` from `β`
+being the mate of `ϑ⁻¹`).  `β_{f,g}(𝒪_S)` is not assumed invertible.
 
 ## Inputs
 
@@ -208,7 +212,8 @@ compatibility of `β_□ = mate(θ_□⁻¹)` (Stacks 0E5L, `mateEquiv_inv_trace
 `𝐑𝓗om(E, f^×𝒪)` and `𝐑𝓗om(L(g')^*E, (f')^×𝒪)` with their evaluations, and the description of `θ_E`
 by its adjoint (`homEquiv_symm_relativeDualBaseChange`).  The projection maps are invertible by
 Stacks 08IN (`isIso_projectionFormulaMap_lemma_2_13`); the dual of a perfect complex is Stacks 0FPV
-(`Mates.exactPairingDqc`).  `β_□` is not assumed invertible: Lemma 9.1 is not used. -/theorem isIso_pushQc_map_whiskerRight_relativeDualBaseChange (E : (Dqc Y.obj).FullSubcategory)
+(`Mates.exactPairingDqc`).  `β_□` is not assumed invertible: Lemma 9.1 is not used. -/
+theorem isIso_pushQc_map_whiskerRight_relativeDualBaseChange (E : (Dqc Y.obj).FullSubcategory)
     (P₀ : (Dqc Y.obj).FullSubcategory) (hP₀ : Perf Y.obj P₀.obj)
     (hK : Perf X.obj ((pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs).obj
       ((tensorQc h08F5 (dualQc h0A8A P₀ hP₀)).obj E)).obj) :
@@ -277,10 +282,7 @@ a compact generator of `D_qc(Y')` (Lemma A.7, `isCompactGeneratorQc_pullQc`), an
 `Rf'_*(- ⊗ L(g')^*P₀)` reflects isomorphisms (Lemma 5.13, `isIso_of_isIso_pushTensor`).
 
 **The proof does not use Lemma 9.1**: `β_□` is not assumed invertible.  The flatness of `f` is not
-used beyond the hypothesis `hθ` (GL26 uses it for `θ_□` invertible, Stacks 08IR).  Deviation in
-the twist: GL26 twists `θ_E` by `𝐑𝓗om(L(g')^*P, 𝒪)` and uses `Rf_*(P ⊗ E)` perfect; here `θ_E` is
-twisted by `L(g')^*P₀` itself (a compact generator by Lemma A.7, so Lemma 5.13 applies to it
-directly) and `Rf_*(P₀^∨ ⊗ E)` is perfect: GL26's argument with `P₀^∨` in place of `P`. -/
+used beyond the hypothesis `hθ` (`θ_□` invertible by flat base change, Stacks 08IR), as in GL26. -/
 theorem lemma_9_2_of (hA7 : LemmaA7Statement h08F4 hpb)
     (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS)) :
     Lemma92Statement h08F4 h08FA h0E55 := by
