@@ -48,6 +48,7 @@ import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
 import Spaces.LP26.NonVacuity
+import Spaces.LP26.PerfVanishing
 import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
@@ -353,13 +354,16 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5
 #print axioms RelativeFM.Spaces.LP26.eq_zero_of_ambient
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5_dqc
-#print axioms RelativeFM.Spaces.LP26.lemma_5_6_of_isCompactObject
+#print axioms RelativeWeakApprox.Recollement.isCompactObject_jShriek_obj
+#print axioms RelativeFM.Spaces.LP26.isCompactObject_dqcZ_congr
+#print axioms RelativeFM.Spaces.LP26.isCompactObject_obj_of_isCompactObject_dqcZ_of_openImmersion
+#print axioms RelativeFM.Spaces.LP26.isCompactObject_obj_of_isCompactObject_dqcZ
 #print axioms RelativeFM.Spaces.LP26.lemma_5_6
 #print axioms RelativeFM.Spaces.LP26.lemma_5_6_dqcZ
 #print axioms RelativeFM.Spaces.LP26.isQuasiCompact_of_isIso'
 #print axioms RelativeFM.Spaces.LP26.isQuasiSeparated_of_mono'
 #print axioms RelativeFM.Spaces.LP26.isQuasiSeparated_of_isOpenImmersion
-#print axioms RelativeFM.Spaces.LP26.isClosed_compl_image_and_preimage
+#print axioms RelativeFM.Spaces.LP26.exists_nonneg_forall_isLE_push_obj
 #print axioms RelativeFM.Spaces.LP26.push_dqcSupported
 #print axioms RelativeFM.Spaces.LP26.lemma_5_7
 #print axioms RelativeFM.Spaces.LP26.lemma_5_7_supported
@@ -471,6 +475,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.standardMinusC_trunc
 #print axioms RelativeFM.Spaces.LP26.inPreferredClass_standardTStructure
 #print axioms RelativeFM.Spaces.LP26.minusC_boundedC_eq_standard
+#print axioms RelativeFM.Spaces.LP26.minusC_iff_isPseudoCoherent_of_inPreferredClass
+#print axioms RelativeFM.Spaces.LP26.minusC_boundedC_iff_coherent_of_inPreferredClass
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2_coherent
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2_coherent_nonVacuity
 

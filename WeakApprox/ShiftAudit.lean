@@ -4,7 +4,7 @@ import WeakApprox.Lemma35
 /-!
 # Shift audit: Lemma 3.1(2) against the paper
 
-The paper (`main-3.tex`, `lem:closures2`) states `⟨H⟩^{[a,b]}[s] = ⟨H⟩^{[a-s,b-s]}`
+LP26 Lemma 3.1(2) (`lem:closures2`) states `⟨H⟩^{[a,b]}[s] = ⟨H⟩^{[a-s,b-s]}`
 with `H[a,b] := {H[-k] : a ≤ k ≤ b}`.  This file records the audit that the
 library's rendering is that statement with `paper[n] = ⟦n⟧` and the **same** sign
 of `s`, together with the expanded membership computation that makes the
@@ -30,9 +30,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- **Paper Lemma 3.1(2), generator-level transport** (`lem:closures2` in
-`main-3.tex`, lines 555--560). With `paper[n] = ⟦n⟧`, the direct,
-isomorphism-closed image of `{H⟦-k⟧ | a ≤ k ≤ b}` under `⟦s⟧` is
+/-- **Paper Lemma 3.1(2), generator-level transport** (`lem:closures2`).  With
+`paper[n] = ⟦n⟧`, the direct, isomorphism-closed image of `{H⟦-k⟧ | a ≤ k ≤ b}` under `⟦s⟧` is
 `{H⟦-ℓ⟧ | a-s ≤ ℓ ≤ b-s}`. This is the same sign of `s` as in the paper;
 its substitution is `ℓ = k-s`. -/
 theorem shiftInterval_shift_eq_paper (H : C) (a b s : ℤ) :

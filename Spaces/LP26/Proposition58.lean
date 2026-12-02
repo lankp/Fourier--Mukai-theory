@@ -1,6 +1,5 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import Spaces.LP26.Recollement
-import Spaces.LP26.HomVanishing
+import Spaces.LP26.PerfVanishing
 import Spaces.Stacks.Corollaries
 
 /-!
@@ -12,11 +11,12 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5:
   satisfies **W.A.** if `D_{qc,S}(X)` is weakly approximable for every closed `S ⊆ |X|` with
   quasi-compact complement, and **standard W.A.** if for every such `S` there are weak
   approximation data `(G, D^{≤ 0}_{qc,S}(X), A)` for the standard `t`-structure.
-  `SatisfiesWA`, `SatisfiesStandardWA`; `satisfiesWA_of_satisfiesStandardWA` is the remark
-  following the definition.
+  `SatisfiesWA`, `SatisfiesStandardWA`; `satisfiesWA_of_satisfiesStandardWA` is Remark 5.4
+  (unlabelled), which follows the definition.
 * **Proposition 5.8** (`prop:A8`), W.A. part: for an elementary distinguished square
   `(U ⊆ X, f : Y ⟶ X)` of quasi-compact quasi-separated algebraic spaces, if `U` and `Y` satisfy
-  W.A., so does `X` (`proposition_5_8`).
+  W.A., so does `X` (`proposition_5_8`).  The standard W.A. part is `proposition_5_8_standard`
+  (`Spaces/LP26/StandardWA.lean`).
 
 ## Proof (LP26's)
 
@@ -35,8 +35,8 @@ universe `u` of AxiomMath's `D(𝒪_X)`) gives that `D_{qc,S}(X)` is weakly appr
 `proposition_5_8_nonVacuity`: every hypothesis of `proposition_5_8` holds for the square
 `(⊤ ⊆ X, ⊤.ι)` on the empty algebraic space `X` (the open subspace of `∅` in any
 quasi-separated space), whose spaces satisfy W.A. because all their categories `D_{qc,T}` are zero
-(`satisfiesWA_of_isEmpty`).  A non-empty space satisfying W.A. is the affine base case of LP26
-Corollary 1.2, not yet available in this form.
+(`satisfiesWA_of_isEmpty`).  Non-empty spaces satisfying W.A. are given by LP26 Corollary 1.2
+(`corollary_1_2_nonVacuity`, `Spaces/LP26/Corollary12.lean`).
 
 ## Rendering
 
@@ -49,17 +49,12 @@ Corollary 1.2, not yet available in this form.
 * The instance arguments are the `Prop` instances that make the categories `D_{qc,S}` triangulated
   (as in `Spaces/LP26/Recollement.lean`).
 
-## What is not proved: the standard W.A. part of Proposition 5.8
+## The standard W.A. part of Proposition 5.8
 
-LP26 also proves "if `U` and `Y` satisfy standard W.A., so does `X`".  Its argument compares the
-standard `t`-structure on `D_{qc,S}(X)` with the `t`-structure glued from the standard ones on the
-outer terms, and uses that the glued `t`-structure is in the preferred equivalence class (via the
-proof of LP26 Theorem 1.1 and Setup 4.4) and BNP Lemma 3.7 (weak approximation data exist for
-every `t`-structure in the preferred class).  These are not available for the coproduct
-universe `u` of `D(𝒪_X)` in the tree (`WeakApprox/WeakApproxBounds.lean` has them at the Hom
-universe only, and the glued `t`-structure of a `RelativeWeakApprox.Recollement` is not
-constructed as a `TStructure` there).  It is proved in `Spaces/LP26/StandardWA.lean`
-(`proposition_5_8_standard`, wave 9), through the aisles of the glued `t`-structure.
+LP26 also proves "if `U` and `Y` satisfy standard W.A., so does `X`", by comparing the standard
+`t`-structure on `D_{qc,S}(X)` with the `t`-structure glued from the standard ones on the outer
+terms.  This is `proposition_5_8_standard` (`Spaces/LP26/StandardWA.lean`), proved through the
+aisles of the glued `t`-structure.
 
 ## Assumptions
 
@@ -110,7 +105,8 @@ def SatisfiesStandardWA : Prop :=
   ∀ T : Set (points B S hS X.1), IsClosed T → _root_.IsCompact Tᶜ →
     ∃ W : SumUniverse.PaperWeakApproximationData.{u} (DqcZ X T), W.t = standardTStructure X T
 
-/-- **Remark after Definition 5.3**: standard W.A. implies W.A. -/
+/-- **Remark 5.4** (unlabelled; it follows Definition 5.3, `def:wa_spaces`): standard W.A.
+implies W.A. -/
 theorem satisfiesWA_of_satisfiesStandardWA (h : SatisfiesStandardWA X) : SatisfiesWA X :=
   fun T hT hTc => ⟨(h T hT hTc).choose⟩
 
@@ -125,9 +121,8 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 
 /-- **Proposition 5.8** (`prop:A8`), W.A. part, over algebraic spaces.  Let `(U ⊆ X, f : Y ⟶ X)`
 be an elementary distinguished square (Stacks 08GM) of quasi-compact quasi-separated algebraic
-spaces.  If `U` and `Y` satisfy W.A. (Definition 5.3), so does `X`.
-
-The standard W.A. part of LP26's proposition is not included (module docstring). -/
+spaces.  If `U` and `Y` satisfy W.A. (Definition 5.3), so does `X`.  The standard W.A. part is
+`proposition_5_8_standard` (`Spaces/LP26/StandardWA.lean`). -/
 theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -139,17 +134,13 @@ theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S 
     (h08GGu : Tag08GGUnitInput B S hS) (h08GGc : Tag08GGCounitInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
-    (h09MB : Tag09MBInput B S hS)
+    (h09MB : Tag09MBInput B S hS) (hqcO : OpenSubspaceQuasiCompactInput B S hS)
     {X : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
-    [(qcohDerived X).IsTriangulated] [(qcohDerived (edsOpenSpace hsq)).IsTriangulated]
-    [(qcohDerived (edsEtaleSpace hsq)).IsTriangulated]
-    [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-    [∀ T, ObjectProperty.IsTriangulated
-      (CohomologySupportedOn B S hS (edsOpenSpace hsq).1 (edsOpenSpace hsq).2 T)]
-    [∀ T, ObjectProperty.IsTriangulated
-      (CohomologySupportedOn B S hS (edsEtaleSpace hsq).1 (edsEtaleSpace hsq).2 T)]
+    [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
+    [∀ (Y : AlgebraicSpaces B S hS) T,
+      ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS Y.1 Y.2 T)]
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
@@ -203,7 +194,8 @@ theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S 
   let G' := hgen.choose
   have hG'c : IsCompactObject.{u} G' := hgen.choose_spec.2.1
   have hG'g : IsPaperGenerator G' := hgen.choose_spec.2.2
-  have hvan := lemma_5_6_dqcZ h09M8 hbd h09MB h0AED hZ X hXqc hXqs W hW hWc G' hG'c hG'g
+  have hvan := lemma_5_6_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+    h0AED h079Q h0A8G hRAC hqcs hcpt hqcO h073B h09M8 hbd h09MB hZ X hXqc hXqs W hW hWc G' hG'c
   -- LP26 Theorem 1.1
   have : LocallySmall.{u} (DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)) :=
     locallySmall_dqcZ h079Q _ _

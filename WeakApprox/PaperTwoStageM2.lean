@@ -259,7 +259,7 @@ theorem theorem_1_1_of_setup (S : PaperSetup44 DZ D DU)
   exact ⟨E', C, f, r ≫ k, h, hE', hE'env, hCle⟩
 
 /-- The categorical consequence of Theorem 1.1: Setup 4.4 implies that `D`
-satisfies weak approximability (Definition 5.3). -/
+is weakly approximable (Definition 2.1, `def:weak_approx`). -/
 theorem satisfiesPaperWA_of_setup (S : PaperSetup44 DZ D DU)
     [HasCoproducts.{v} DZ] [HasCoproducts.{v} D] [HasCoproducts.{v} DU] :
     SatisfiesPaperWA D := by

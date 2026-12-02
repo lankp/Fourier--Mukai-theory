@@ -451,16 +451,13 @@ theorem proposition_5_8_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4I
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
     (h09MB : Tag09MBInput B S hS) (h08FAb : Tag08FABoundInput B S hS)
+    (hqcO : OpenSubspaceQuasiCompactInput B S hS)
     {X : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
-    [(qcohDerived X).IsTriangulated] [(qcohDerived (edsOpenSpace hsq)).IsTriangulated]
-    [(qcohDerived (edsEtaleSpace hsq)).IsTriangulated]
-    [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-    [∀ T, ObjectProperty.IsTriangulated
-      (CohomologySupportedOn B S hS (edsOpenSpace hsq).1 (edsOpenSpace hsq).2 T)]
-    [∀ T, ObjectProperty.IsTriangulated
-      (CohomologySupportedOn B S hS (edsEtaleSpace hsq).1 (edsEtaleSpace hsq).2 T)]
+    [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
+    [∀ (Y : AlgebraicSpaces B S hS) T,
+      ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS Y.1 Y.2 T)]
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
@@ -534,7 +531,9 @@ theorem proposition_5_8_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4I
   let G' := hgen.choose
   have hG'c : IsCompactObject.{u} G' := hgen.choose_spec.2.1
   have hG'g : IsPaperGenerator G' := hgen.choose_spec.2.2
-  obtain ⟨N, hN⟩ := lemma_5_6_dqcZ h09M8 hbd h09MB h0AED hZ X hXqc hXqs W hW hWc G' hG'c hG'g
+  obtain ⟨N, hN⟩ := lemma_5_6_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum
+    h0AEC h0AED h079Q h0A8G hRAC hqcs hcpt hqcO h073B h09M8 hbd h09MB hZ X hXqc hXqs W hW hWc G'
+    hG'c
   have : LocallySmall.{u} (DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)) :=
     locallySmall_dqcZ h079Q _ _
   have : LocallySmall.{u} (DqcZ X W) := locallySmall_dqcZ h079Q X W
@@ -785,7 +784,8 @@ theorem isLE_derivedAssociated_iff (hq : Affine.Tag06Z0QcohInput B S hS)
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1000000 in
 /-- **Corollary 1.2** (`cor:weak_approx_spaces`), affine base case, **standard W.A.** (Definition
-5.3): an affine algebraic space `h_U` satisfies standard W.A.  For `T = V(I)`, `I` finitely
+5.3; Neeman 2024, Theorem 3.2(iii,iv), for affine schemes, which LP26 cites for the affine `V` of
+the induction): an affine algebraic space `h_U` satisfies standard W.A.  For `T = V(I)`, `I` finitely
 generated (`exists_fg_eq_zeroLocusPoints`), the module model carries weak approximation data with
 the standard `t`-structure (`exists_affineData_standard`); they are transported to
 `D_{qc,V(I)}(h_U)` along `D_{V(I)}(R) ≌ D_{qc,V(I)}(h_U)` (`Affine.supportedComparison`), whose
@@ -886,7 +886,7 @@ theorem satisfiesStandardWA_of_iso (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F
     exact isCompact_empty)
   exact proposition_5_8_standard h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb
-    hsq hZ hYqc hYqs hUqc hXqc hXqs (satisfiesStandardWA_of_isEmpty hempty _ hUe) h
+    hqcO hsq hZ hYqc hYqs hUqc hXqc hXqs (satisfiesStandardWA_of_isEmpty hempty _ hUe) h
 
 /-- **Corollary 1.2** (`cor:weak_approx_spaces`), first claim in LP26's stronger form, over
 algebraic spaces: a quasi-compact quasi-separated algebraic space `X` satisfies **standard W.A.**
@@ -973,7 +973,7 @@ theorem corollary_1_2_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Inp
         (satisfiesStandardWA_space T hex hq h06Z0 h07TY h079Q h08F3 hsum)
     exact proposition_5_8_standard h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
       h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb
-      (X := X₂) hsq hZ hqc₂ (qsSub W₂ hW₂.1) hUqc hVqc hVqs hU hY
+      hqcO (X := X₂) hsq hZ hqc₂ (qsSub W₂ hW₂.1) hUqc hVqc hVqs hU hY
   have hTop := h09IT hZ X hXqc hXqs (emptySubspace X).1 (emptySubspace X).2 hEqc P hPE hstep
   have hTqc : IsQuasiCompactSpace B S hS (⊤ : Subfunctor X.1).toFunctor :=
     IsQuasiCompactSpace.of_iso B S hS hXqc (asIso (⊤ : Subfunctor X.1).ι).symm

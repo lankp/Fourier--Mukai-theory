@@ -5,14 +5,15 @@ import SpacesVerified.Discharge
 import SpacesVerified.Statements
 import SpacesVerified.Supported
 import SpacesVerified.LP26Inputs
+import SpacesVerified.BaseChange
 
 /-!
 # LP26 §5, Corollary 1.2 and GL26 Lemmas A.4, A.6, A.9 (preferred class), unconditional
 
 The results of `Spaces/LP26/` and `Spaces/Supported/Preferred.lean`, with every tagged AxiomMath
 input proved (`SpacesVerified/Discharge.lean`, `Statements.lean`, `Affine.lean`,
-`Supported.lean`, `LP26Inputs.lean`), so that they hold with axioms `propext`,
-`Classical.choice`, `Quot.sound` only:
+`Supported.lean`, `LP26Inputs.lean`, `BaseChange.lean`), so that they hold with axioms
+`propext`, `Classical.choice`, `Quot.sound` only:
 
 * **LP26 Lemma 5.5** (`lem:compact_ext_vanishing`): `lemma_5_5_unconditional`,
   `lemma_5_5_dqc_unconditional`;
@@ -128,16 +129,20 @@ theorem lemma_5_5_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   lemma_5_5_dqc (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs G hG
 
 /-- **LP26 Lemma 5.6** (`lem:perf_vanishing`), unconditional: for `X` quasi-compact and
-quasi-separated, `T ⊆ |X|` closed with quasi-compact complement and `G'` a compact generator of
+quasi-separated, `T ⊆ |X|` closed with quasi-compact complement and `G'` a compact object of
 `D_{qc,T}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0` (`Spaces.LP26.lemma_5_6`). -/
 theorem lemma_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (T : Set (points B S hS X.1))
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') (hgen : RelativeWeakApprox.IsPaperGenerator G') :
+    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  lemma_5_6 (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag0AED B S hS) hZ X
-    hqc hqs T hT hTc G' hG' hgen
+  lemma_5_6 (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+    (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
+    (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
+    (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
+    (compactComplPreimage B S hS) (openSubspaceQuasiCompact B S hS) (tag073B B S hS)
+    (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs T hT hTc G' hG'
 
 /-- **LP26 Lemma 5.6** (`lem:perf_vanishing`) in `D_{qc,T}(X)` itself, unconditional
 (`Spaces.LP26.lemma_5_6_dqcZ`). -/
@@ -145,10 +150,14 @@ theorem lemma_5_6_dqcZ_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (T : Set (points B S hS X.1))
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') (hgen : RelativeWeakApprox.IsPaperGenerator G') :
+    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G' ⟶ G'⟦n⟧, f = 0 :=
-  lemma_5_6_dqcZ (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag0AED B S hS)
-    hZ X hqc hqs T hT hTc G' hG' hgen
+  lemma_5_6_dqcZ (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+    (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
+    (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
+    (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
+    (compactComplPreimage B S hS) (openSubspaceQuasiCompact B S hS) (tag073B B S hS)
+    (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs T hT hTc G' hG'
 
 /-! ### LP26 Lemma 5.7 -/
 
@@ -163,7 +172,9 @@ theorem lemma_5_7_unconditional {U X : AlgebraicSpaces B S hS} (j : U ⟶ X)
       (∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS U, Spaces.Dqc U E → E.IsLE 0 → ((Spaces.push j).obj E).IsLE r) ∧
       (∀ V : Set (points B S hS U.1), IsOpen V → ∀ E : Spaces.D B S hS U, Spaces.DqcSupported U Vᶜ E →
         Spaces.DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((Spaces.push j).obj E)) :=
-  lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag0AFJ B S hS) j hj hjqc hX
+  lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
+    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (etaleRestrictionSupport B S hS) j hj hjqc hX
 
 /-- **LP26 Lemma 5.7** (`lem:qcqs_open_pushforward`), the supported form, unconditional
 (`Spaces.LP26.lemma_5_7_supported`). -/
@@ -177,8 +188,9 @@ theorem lemma_5_7_supported_unconditional {U X : AlgebraicSpaces B S hS} (j : U 
       (∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS U, Spaces.DqcSupported U Vᶜ E → E.IsLE 0 →
         Spaces.DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((Spaces.push j).obj E) ∧
           ((Spaces.push j).obj E).IsLE r) :=
-  lemma_5_7_supported (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag0AFJ B S hS) j
-    hj hjqc hX V hV
+  lemma_5_7_supported (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
+    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (etaleRestrictionSupport B S hS) j hj hjqc hX V hV
 
 /-! ### LP26 Lemma 5.9 -/
 
@@ -271,8 +283,8 @@ theorem proposition_5_8_unconditional {X : AlgebraicSpaces B S hS}
     (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
     (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
     (compactComplPreimage B S hS) (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS)
-    (tag073BTwo B S hS) (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hsq hZ hXqc
-    hXqs hUqc hVqc hVqs hU hY
+    (tag073BTwo B S hS) (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS)
+    (openSubspaceQuasiCompact B S hS) hsq hZ hXqc hXqs hUqc hVqc hVqs hU hY
 
 /-- **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), unconditional: a quasi-compact
 quasi-separated algebraic space satisfies weak approximability with support
@@ -434,9 +446,13 @@ theorem nonVacuity_lemma_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
       _root_.IsCompact (Set.univ : Set (points B S hS X.1))ᶜ ∧
       ∃ G' : DqcZ X Set.univ, IsCompactObject.{u} G' ∧ RelativeWeakApprox.IsPaperGenerator G' ∧
         ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  nonVacuity_lemma_5_6 (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
-    (tag0AED B S hS) (tag0GFD B S hS) (tag09M8 B S hS) (perfectBoundedAbove B S hS)
-    (tag09MB B S hS) hZ X hqc hqs
+  nonVacuity_lemma_5_6 (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
+    (pullbackSupport B S hS) (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS)
+    (openImmersionCounit B S hS) (perfectPullback B S hS) (tag08F3 B S hS)
+    (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) tag079Q tag0A8G
+    rightAdjointCoproducts (quasiCompactSource B S hS) (compactComplPreimage B S hS)
+    (openSubspaceQuasiCompact B S hS) (tag073B B S hS) (tag0GFD B S hS) (tag09M8 B S hS)
+    (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs
 
 /-- Non-vacuity of LP26 Lemma 5.7, unconditional (`Spaces.LP26.nonVacuity_lemma_5_7`). -/
 theorem nonVacuity_lemma_5_7_unconditional
@@ -446,8 +462,9 @@ theorem nonVacuity_lemma_5_7_unconditional
       IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1 ∧
       ∃ r : ℤ, 0 ≤ r ∧ ∀ E : Spaces.D B S hS (Supported.representedSpace T₀), Spaces.Dqc _ E → E.IsLE 0 →
         ((Spaces.push j).obj E).IsLE r :=
-  nonVacuity_lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag0AFJ B S hS)
-    T₀ hT₀
+  nonVacuity_lemma_5_7 (tag08FA B S hS) (tag08FB B S hS) (tag08FABound B S hS) (tag08F4 B S hS)
+    (flatBaseChange B S hS) (supportEmpty B S hS) (pullbackDisjoint B S hS)
+    (etaleRestrictionSupport B S hS) T₀ hT₀
 
 /-- Non-vacuity of LP26 Lemma 5.9, unconditional (`Spaces.LP26.nonVacuity_lemma_5_9`). -/
 theorem nonVacuity_lemma_5_9_unconditional (X : AlgebraicSpaces B S hS)
