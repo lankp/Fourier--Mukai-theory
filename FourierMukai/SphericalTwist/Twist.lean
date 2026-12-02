@@ -256,6 +256,7 @@ condition (K4) is replaced by its consequence `hS`; there is no ground field (se
 through the spanning class `{E[n]} ∪ E^⊥` (`EvaluationData.isEquivalence_of_isSphericalFamily`),
 not theirs.
 -/
+@[paper ST01 "2.10" "without a ground field"]
 theorem isEquivalence_twist (E : C) (d : ℤ) (hd : d ≠ 0)
     (hE₀ : ∀ t : E ⟶ E, t ≠ 0 → IsIso t)
     (θ : E ⟶ E⟦d⟧) (hθ : θ ≠ 0)
@@ -308,6 +309,7 @@ maps `coev F n` such that morphisms `G F ⟶ X` correspond to families of `k`-li
 `G F ⟶ F ⟶ T F ⟶ (G F)[1]`, natural in `F`.  Then `T` is an equivalence.
 
 The comparison with Seidel–Thomas is as for `isEquivalence_twist`. -/
+@[paper ST01 "2.10"]
 theorem isEquivalence_twist_of_linear (E : C) (d : ℤ) (hd : d ≠ 0)
     (hE₁ : Module.finrank k (E ⟶ E) = 1) (hEd : Module.finrank k (E ⟶ E⟦d⟧) = 1)
     (hEn : ∀ n : ℤ, n ≠ 0 → n ≠ d → ∀ g : E ⟶ E⟦n⟧, g = 0)
