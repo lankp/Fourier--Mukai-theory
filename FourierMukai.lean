@@ -74,7 +74,6 @@ import FourierMukai.Scheme.NeemanFiniteSupportM4
 import FourierMukai.Scheme.PrincipalChainM4
 import FourierMukai.Scheme.DerivedSingleM4
 import FourierMukai.Scheme.PrincipalKoszulM4
-import FourierMukai.Scheme.IdealKoszulM4
 import FourierMukai.Scheme.AffineCompactness
 import FourierMukai.Scheme.SchemeNeemanTransport
 import FourierMukai.Scheme.NeemanSmallApproximationM3
