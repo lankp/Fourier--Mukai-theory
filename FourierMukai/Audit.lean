@@ -230,7 +230,7 @@ open RelativeFM
 #print axioms RelativeFM.Neeman32Inputs.affine_neeman_3_2_i
 #print axioms RelativeFM.Neeman32Inputs.affine_neeman_3_2_ii
 -- Wave 5 (neeman-prune): endpoints that took Neeman 3.2(i) inputs (large model: no input; small:
-Stacks 09SR)
+-- Stacks 09SR)
 #print axioms RelativeFM.affineCompactHomZeroAtTop
 #print axioms RelativeFM.compact_iff_dbcoh
 #print axioms RelativeFM.AffineNeemanEndpointM3.small_affine_regularGenerator_package
@@ -290,7 +290,7 @@ Stacks 09SR)
 #print axioms RelativeWeakApprox.SumUniverse.inPreferredClass_transport
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.zeroSub_satisfiesPaperWA_univ
 -- Seidel–Thomas, Proposition 2.10 (the twist along a spherical object),
-`FourierMukai/SphericalTwist/`
+-- `FourierMukai/SphericalTwist/`
 #print axioms RelativeFM.SphericalTwist.moduleEndLeft
 #print axioms RelativeFM.SphericalTwist.exists_dual_family
 #print axioms RelativeFM.SphericalTwist.bijective_comp_of_iso
@@ -372,4 +372,4 @@ Stacks 09SR)
 -- (not a default target, so not imported here): the `#print axioms` lines for
 -- `RelativeFM.Spaces.Stacks.{tag09SRPaper, tag09SN, theorem_1_1, lemma_2_4, lemma_2_5,
 -- smallAffine_neeman_3_2_i, ...}` are at the end of
-`Spaces/Stacks/{Bridges,Tags,Corollaries}.lean`.
+-- `Spaces/Stacks/{Bridges,Tags,Corollaries}.lean`.
