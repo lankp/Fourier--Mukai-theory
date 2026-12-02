@@ -75,6 +75,8 @@ Wave 15 (briefs in `results/swarm/wave15/`):
 | `wave15/roundtrip-lp26` | `session_0111iGd5nb7MnPH6FhAQCYb3` | the same for every numbered result of LP26 |
 | `wave15/mathlib-prelim` | `session_0111iGd9YcbdrvRtNqWY7qrE` | Mathlib's conventions and tags for `FourierMukai/Prelim/` (merged before it: the `@[paper …]` attribute `FourierMukai/Tags/Attribute.lean`, `sources.toml`, `scripts/tags.py`) (the pilot, `FourierMukai/SphericalTwist/` with `scripts/check_renames.py`, `scripts/apply_renames.py` and the index modules, is merged; notes in `wave15/STANDARDS_NOTES.md`) |
 
+| `wave15/appendix-a-gluing` | `session_0111iGd9YcbdrvRtNqWY7qrE`, after `mathlib-prelim` | GL26 Lemmas A.8 and A.9 by the manuscript's proofs (gluing, then induction) |
+
 Idle and available: `session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.
 
 Next, in this order:
