@@ -91,6 +91,7 @@ theorem push_mem_dqc_supportedOn {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 then `Lf^*G` is a compact generator of `D_{qc,f⁻¹(W)}(Y)`.
 (`Spaces.AppendixA.lemma_A_7_of_conservative`, with conservativity of `Rf_*` on `D_qc(Y)` from
 GL26 Lemma 3.2, `lemma_3_2_unconditional`.) -/
+@[paper GL26 "lem:pullback_compact_generator"]
 theorem lemma_A_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)

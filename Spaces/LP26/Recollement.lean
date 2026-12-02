@@ -761,6 +761,7 @@ because both supports are closed under direct sums.  GL26 obtains `i^!` and `i^*
 localization sequence (Gao–Psaroudakis, Lemma 2.2) instead; any two right adjoints are isomorphic.
 The two gluing triangles and their natural connecting maps are then constructed from the adjoint
 triples (`RecollementOfAdjoints.Data.toRecollement`). -/
+@[paper GL26 "lem:spacey_recollement"]
 theorem lemma_A_4 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -1136,6 +1137,7 @@ the restrictions of `Lf^*` and `Rf_*` are inverse equivalences between `D_{qc,W}
 (`Functor.TExact`): `Lf^*` because `f` is étale, `Rf_*` because it is an inverse of a `t`-exact
 equivalence.  (`X` quasi-separated and `V` quasi-compact quasi-separated make `f` quasi-compact
 and quasi-separated, Stacks 073B, so that `Rf_*` preserves `D_qc`.) -/
+@[paper GL26 "lem:etale_nbhd_preferred_class_equivalences" "(1)"]
 theorem lemma_A_6 (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
     IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).unit ∧
       IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).counit ∧
@@ -1161,6 +1163,7 @@ include h08GGu h08GGc in
 `lemma_A_6` restricts to the bounded objects `D^b_{qc,W}(X)` and `D^b_{qc,|f|⁻¹ W}(V)` (bounded
 for the standard `t`-structures): an object `E` of `D_{qc,W}(X)` is bounded iff `Lf^* E` is, and
 `Rf_*` sends bounded objects to bounded objects. -/
+@[paper GL26 "lem:etale_nbhd_preferred_class_equivalences" "(2)"]
 theorem lemma_A_6_bounded (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
     (∀ E : DqcZ X W, (∃ a b : ℤ, (standardTStructure X W).IsGE E a ∧
         (standardTStructure X W).IsLE E b) ↔

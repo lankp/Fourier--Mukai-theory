@@ -2,6 +2,7 @@
 import Spaces.AppendixA.Gluing
 import Spaces.LP26.Recollement
 import Spaces.Conservative.QuasiAffine
+import FourierMukai.Tags.Attribute
 
 /-!
 # Supports along `Lf^*` and `Rf_*`; pulling back compact generators (GL26 Lemmas A.2, A.3, A.7)
@@ -108,6 +109,7 @@ algebraic spaces such that `Rf_* E ≅ 0` implies `E ≅ 0` for `E ∈ D_qc(Y)` 
 quasi-affine), and `W ⊆ |X|` closed with quasi-compact complement.  If `G` is a compact generator
 of `D_{qc,W}(X)`, then `Lf^* G` is a compact generator of `D_{qc,f⁻¹(W)}(Y)`.  This is GL26's
 proof; for quasi-affine `f` see the module docstring. -/
+@[paper GL26 "lem:pullback_compact_generator" "given the conservativity of Rf_*"]
 theorem lemma_A_7_of_conservative (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
@@ -145,6 +147,7 @@ factorization** `f = j ≫ p`, `j : Y ⟶ P` a quasi-compact open immersion and 
 docstring).  For `Y`, `X` quasi-compact quasi-separated and `W ⊆ |X|` closed with quasi-compact
 complement, `L(j ≫ p)^* G` compactly generates `D_{qc,(j ≫ p)⁻¹(W)}(Y)` whenever `G` compactly
 generates `D_{qc,W}(X)`.  Conservativity: `Conservative.lemma_3_2_of_factorization`. -/
+@[paper GL26 "lem:pullback_compact_generator" "given a factorization"]
 theorem lemma_A_7_of_factorization (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)

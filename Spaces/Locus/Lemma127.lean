@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Dbcoh.TorIndependent
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Lemma 12.7: the faces of the cube over a point are tor-independent squares
@@ -44,6 +45,7 @@ face over `g₁`, `g₂`; `Y₁ ×_S Spec k` over `f₁`, `t`; `Y₂ ×_S Spec k
 over `Y₁` through `t'`; the face over `Y₂` through `t'`.
 
 Deviation (stronger): `S` Noetherian and `f_i` proper (the setting of GL26 §12.2) are not used. -/
+@[paper GL26 "lem:residue_cube_tor_independent"]
 theorem lemma_12_7 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (x : Representative S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧

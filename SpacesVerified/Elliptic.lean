@@ -90,6 +90,7 @@ spaces.  Then
 `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, with `𝓘_{Δ_f}` the ideal sheaf of the diagonal in degree zero,
 `f' : Y ×_X T ⟶ T` and `t' : Y ×_X Y ×_X T ⟶ Y ×_X Y` (`Elliptic.proposition_11_4_idealSheaf`
 with every input proved). -/
+@[paper GL26 "prop:derived_pullback_ideal_sheaf" "with its inputs proved"]
 theorem nonempty_baseChangeKernel_idealSheaf_iso (hf : IsProperHom f) (hfl : IsFlatHom f) :
     Nonempty (baseChangeKernel f f t (idealSheaf f) ≅ idealSheaf (pullback.snd f t)) :=
   Elliptic.proposition_11_4_idealSheaf (tag08IR B S hS) (pullUnitComp B S hS)

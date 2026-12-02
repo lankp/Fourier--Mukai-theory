@@ -3,6 +3,7 @@ import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Kernels.Diagonal
 import Spaces.Statements.NonVacuity
 import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Proposition 11.4: the derived pullback of the ideal sheaf of the diagonal
@@ -121,6 +122,7 @@ theorem proposition_11_4_cone_of (hIR : Mates.Tag08IRInput B S hS)
 /-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) for `𝓘_{Δ_f} = C_f[-1]`: for
 `f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  Inputs: Stacks
 08IR, the symmetry of 08IP, flatness of identities, Stacks 0D6D at `𝒪`. -/
+@[paper GL26 "prop:derived_pullback_ideal_sheaf" "for C_f[-1]"]
 theorem proposition_11_4_of (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) (hf : IsProperHom f) (hfl : IsFlatHom f) :

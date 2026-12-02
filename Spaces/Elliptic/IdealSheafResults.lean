@@ -3,6 +3,7 @@ import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.Proposition114
 import Spaces.Elliptic.Theorem17
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 11.1, Proposition 11.4 and Theorem 1.7 for the ideal sheaf of the diagonal
@@ -76,6 +77,7 @@ theorem lemma_11_1_idealSheaf {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf :
 `f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` with
 `f' : Y ×_X T ⟶ T`.  From `proposition_11_4_of` (for `diagIdeal`) and `nonempty_diagIdeal_iso`
 for `f` and for `f'` (proper by base change).  This is the statement as printed. -/
+@[paper GL26 "prop:derived_pullback_ideal_sheaf"]
 theorem proposition_11_4_idealSheaf (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) {X Y T : AlgebraicSpaces B S hS} (f : Y ⟶ X) (t : T ⟶ X)
