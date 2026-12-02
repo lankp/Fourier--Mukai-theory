@@ -7,7 +7,8 @@
 #   title     title of the source
 #   arxiv     arXiv identifier, "" if there is none
 #   doi       DOI, "" if there is none
-#   zbmath    Zbl number, "" if there is none
+#   zbmath    Zbl number (`0334.18004`), or the zbMATH document number (`7983480`) when the
+#             bibliography records no Zbl number; "" if there is none
 #   version   the version that is formalized
 #   tex       path of its TeX source under manuscripts/ (omit when it is not in the repository:
 #             the results of such a source are tagged by number, `@[paper ST01 "2.10"]`)
@@ -48,6 +49,14 @@ arxiv = "1406.7599"
 doi = "10.1007/s41980-023-00768-6"
 zbmath = "1527.14038"
 version = "Bull. Iran. Math. Soc. 49 (2023), no. 3, Id/No 25"
+
+[Nee24]
+authors = ["Amnon Neeman"]
+title = "Bounded t-structures on the category of perfect complexes"
+arxiv = ""
+doi = "10.4310/ACTA.2024.v233.n2.a2"
+zbmath = "7983480"
+version = "Acta Math. 233 (2024), no. 2, 239-284"
 
 [Lan26c]
 authors = ["Pat Lank"]
