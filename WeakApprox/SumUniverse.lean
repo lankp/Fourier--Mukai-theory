@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.PaperGeneratorM2
 import WeakApprox.CompactAb
 import WeakApprox.CompactThick
@@ -184,7 +187,8 @@ theorem isCompactAb_leftAdjoint_obj {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) 
       map_add' := fun a b => by
         simp only [Equiv.toFun_as_coe, Adjunction.homEquiv_unit, G.map_add,
           Preadditive.comp_add] }
-  refine bijective_of_comm _ _ (DFinsupp.mapRange.addEquiv φi) ψ (fun x => ?_) (bijective_sumMap_of_isColimit hX hcG)
+  refine bijective_of_comm _ _ (DFinsupp.mapRange.addEquiv φi) ψ (fun x => ?_)
+    (bijective_sumMap_of_isColimit hX hcG)
   induction x using DirectSum.induction_on with
   | zero => simp only [map_zero]
   | of i g =>
@@ -226,7 +230,7 @@ lemma abCofanSum_homCofan_hom (K : C) {J : Type v} [DecidableEq J] {f : J → C}
 /-- **At `w = v`, `IsCompactAb.{v}` is the repository's `IsCompactAb`** (the
 `AddCommGrpCat`-valued `Hom(K, -)` preserves `Type v`-indexed coproducts).  The comparison of a
 colimit cofan of abelian groups with the finite-support direct sum is
-`bijective_abCofanSum_of_isColimit` and `isColimitCofan_of_bijective_abCofanSum`
+`bijective_abCofanSum_of_isColimit` and `isColimitCofanOfBijectiveAbCofanSum`
 (`WeakApprox/CompactAb.lean`). -/
 theorem isCompactAb_iff (K : C) : IsCompactAb.{v} K ↔ RelativeWeakApprox.IsCompactAb K := by
   constructor
@@ -241,7 +245,7 @@ theorem isCompactAb_iff (K : C) : IsCompactAb.{v} K ↔ RelativeWeakApprox.IsCom
       let c' : Cofan f := c
       have hc' : IsColimit c' := hc
       refine (Cofan.isColimitMapCoconeEquiv _ f c').symm ?_
-      refine isColimitCofan_of_bijective_abCofanSum (homCofan K c') ?_
+      refine isColimitCofanOfBijectiveAbCofanSum (homCofan K c') ?_
       change Function.Bijective (abCofanSum (homCofan K c')).hom
       rw [abCofanSum_homCofan_hom]
       exact bijective_sumMap_of_isColimit hK hc'
@@ -333,7 +337,7 @@ theorem envelope_eq (H : C) (a b : ℤ) : envelope.{v} H a b = RelativeWeakAppro
 variable (C) in
 /-- **Definition 2.1** (`def:weak_approx`) with zero detection, for a coproduct universe `w`:
 the fields of `RelativeWeakApprox.PaperM2.PaperWeakApproximationData`, with `IsCompactAb.{w}`
-and `envelope.{w}`.  At `w = v` it is that structure (`paperData_equiv`). -/
+and `envelope.{w}`.  At `w = v` it is that structure (`paperDataEquiv`). -/
 structure PaperWeakApproximationData where
   /-- the compact generator -/
   G : C
@@ -357,7 +361,7 @@ def SatisfiesPaperWA : Prop :=
   Nonempty (PaperWeakApproximationData.{w} C)
 
 /-- At `w = v`, weak approximation data are the repository's `PaperWeakApproximationData`. -/
-def paperData_equiv :
+def paperDataEquiv :
     PaperWeakApproximationData.{v} C ≃ PaperM2.PaperWeakApproximationData C where
   toFun W :=
     { G := W.G, t := W.t, A := W.A, A_pos := W.A_pos
@@ -383,7 +387,7 @@ def paperData_equiv :
 variable (C) in
 /-- **At `w = v`, weak approximability is the repository's `SatisfiesPaperWA`.** -/
 theorem satisfiesPaperWA_iff : SatisfiesPaperWA.{v} C ↔ PaperM2.SatisfiesPaperWA C :=
-  ⟨fun ⟨W⟩ => ⟨paperData_equiv W⟩, fun ⟨W⟩ => ⟨paperData_equiv.symm W⟩⟩
+  ⟨fun ⟨W⟩ => ⟨paperDataEquiv W⟩, fun ⟨W⟩ => ⟨paperDataEquiv.symm W⟩⟩
 
 /-- Classical generation of the compact objects, for a coproduct universe `w`: every
 `IsCompactAb.{w}` object lies in the triangulated envelope of `G`.  At `w = v` it is the

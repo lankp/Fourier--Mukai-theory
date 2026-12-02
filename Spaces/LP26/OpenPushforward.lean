@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Inputs
 import Spaces.BaseChange.Inputs
 import Spaces.Supported.CompactGeneration
@@ -18,8 +21,8 @@ spaces with `X` quasi-compact,
 3. for any open `V ⊆ |U|`, the same holds for the restriction
    `Rj_* : D_{qc,|U| ∖ V}(U) ⥤ D_{qc,|X| ∖ V}(X)`.
 
-`lemma_5_7` states 1–2 and the fact that `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into
-`D_{qc,|X| ∖ V}(X)`; `lemma_5_7_supported` states 1–2 for the restricted functor.
+`push_of_isOpenImmersion` states 1–2 and the fact that `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into
+`D_{qc,|X| ∖ V}(X)`; `push_of_isOpenImmersion_supported` states 1–2 for the restricted functor.
 
 ## Proof
 
@@ -51,8 +54,8 @@ LP26's proof, step by step.  An open immersion is a monomorphism, hence quasi-se
   `Lv^* Rj_* E ≅ R(𝟙)_* Lι^* E`, and `Lι^* E`, the restriction of `E` to `V`, is
   zero (Stacks 08GF, 04K5, `PullbackDisjointInput`).  An object whose restriction along the étale
   `v` vanishes is supported off `|v|(|V|) = j(V)` (`EtaleRestrictionSupportInput`).
-* The restricted statements of `lemma_5_7_supported` follow, since coproducts and the bound are
-  computed in `D(𝒪)`.
+* The restricted statements of `push_of_isOpenImmersion_supported` follow, since coproducts and the
+  bound are computed in `D(𝒪)`.
 
 ## Rendering and differences from LP26
 
@@ -209,10 +212,10 @@ immersion of algebraic spaces with `X` quasi-compact.  Then
 3. there is `r ≥ 0` with `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)`;
 4. for every open `V ⊆ |U|`, `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into `D_{qc,|X| ∖ j(V)}(X)`.
 
-The restricted functor of LP26's last clause is `lemma_5_7_supported`.  The proof is LP26's
-(module docstring, "Proof"): 1 and 2 are Stacks 08FA and 08FB; 3 is Lipman's Proposition 3.9.2
-(`exists_nonneg_forall_isLE_push_obj`) on an affine étale presentation `s : W ⟶ X`, transported
-by flat base change (Stacks 08IR) and detected on cohomology sheaves along `s`; 4 is
+The restricted functor of LP26's last clause is `push_of_isOpenImmersion_supported`.  The proof is
+LP26's (module docstring, "Proof"): 1 and 2 are Stacks 08FA and 08FB; 3 is Lipman's Proposition
+3.9.2 (`exists_nonneg_forall_isLE_push_obj`) on an affine étale presentation `s : W ⟶ X`,
+transported by flat base change (Stacks 08IR) and detected on cohomology sheaves along `s`; 4 is
 `push_dqcSupported`.
 
 Deviation (proof): LP26 applies Stacks 08IR to the squares along `s` and `v` because these base
@@ -222,7 +225,7 @@ immersion; the base change isomorphisms are the same.  LP26's form (`Mates.Tag08
 Tor independence) cannot be imported here: its module brings a second `Modules` into scope and
 breaks the downstream LP26 files. -/
 @[paper LP26 "lem:qcqs_open_pushforward" "(Rj_*)"]
-theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
+theorem push_of_isOpenImmersion (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -303,7 +306,8 @@ open immersion with `X` quasi-compact and `V ⊆ |U|` open, the restriction
 coproducts of families of objects of `D_{qc,|U| ∖ V}(U)`, and there is `r ≥ 0` with
 `Rj_* D^{≤ 0}_{qc,|U| ∖ V}(U) ⊆ D^{≤ r}_{qc,|X| ∖ j(V)}(X)`. -/
 @[paper LP26 "lem:qcqs_open_pushforward" "(restricted functor)"]
-theorem lemma_5_7_supported (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
+theorem push_of_isOpenImmersion_supported (h08FA : Tag08FAInput B S hS)
+    (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -318,7 +322,7 @@ theorem lemma_5_7_supported (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput 
         DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((push j).obj E) ∧
           ((push j).obj E).IsLE r) := by
   obtain ⟨-, hcop, ⟨r, hr, hb⟩, hsupp⟩ :=
-    lemma_5_7 h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX
+    push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX
   exact ⟨hsupp V hV, fun E hE => hcop E fun i => (hE i).1,
     ⟨r, hr, fun E hE h0 => ⟨hsupp V hV E hE, hb E hE.1 h0⟩⟩⟩
 

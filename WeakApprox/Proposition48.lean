@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.Basic
 import WeakApprox.PLift
 import WeakApprox.Closure
@@ -15,11 +19,28 @@ It uses the `PLift` of `WeakApprox/PLift.lean`: a `P`-lift of
 
 Found by a member of the Ultramath run `smwunmkmj` (direction D4).
 
-The theorem `proposition_4_8` takes Lemma 4.6 as the explicit hypothesis
+The theorem `liftableClass_closure` takes Lemma 4.6 as the explicit hypothesis
 `hlemma46`.  The small coproducts are indexed by the hom universe of `DZ`;
 `iStar` is assumed to preserve them and `P` to be closed under them.  The
 extension theorem is stated for an arbitrary target class `K`, with the
 closure and positive-shift properties of an aisle as explicit hypotheses.
+
+## Main definitions
+
+* `RelativeWeakApprox.liftableClass`: Sources every map from which, to `i^*` of an object of `K`,
+  has a `P`-lift.
+* `RelativeWeakApprox.swindleHom`: Forward map in the `ULift ℕ`-indexed Eilenberg swindle.
+* `RelativeWeakApprox.swindleInv`: Inverse map in the `ULift ℕ`-indexed Eilenberg swindle.
+* `RelativeWeakApprox.swindleIso`: The countable-coproduct form of the Eilenberg swindle for a
+  binary biproduct `X ⊞ X'`, indexed in the category's hom universe.
+
+## Main results
+
+* `RelativeWeakApprox.envelope_le_coprod_shiftInterval_succ`: Lemma 3.1(5): for the official
+  `Coprod`: every direct summand of an object of `Coprod(H[a,b])` belongs to `Coprod(H[a,b+1])`.
+* `RelativeWeakApprox.liftableClass_closure`: Proposition 4.8: The class of objects admitting
+  `P`-lifts is strictly full, closed under small coproducts and extensions, contains the shifts
+  handled by Lemma 4.6.
 -/
 
 @[expose] public section
@@ -58,11 +79,7 @@ theorem liftableClass_strictFull :
     simp only [Iso.trans_hom, Category.assoc]
 
 /-- Coproducts of lifts assemble into a lift of the coproduct map. -/
-theorem liftableClass_of_sigma [HasZeroObject DZ] [HasZeroObject D]
-    [HasShift DZ ℤ] [HasShift D ℤ] [Preadditive DZ] [Preadditive D]
-    [∀ (n : ℤ), (shiftFunctor DZ n).Additive] [∀ (n : ℤ), (shiftFunctor D n).Additive]
-    [Pretriangulated DZ] [Pretriangulated D]
-    [HasCoproducts.{w} DZ] [HasCoproducts.{w} D]
+theorem liftableClass_of_sigma [HasCoproducts.{w} DZ] [HasCoproducts.{w} D]
     [∀ (J : Type w), PreservesColimitsOfShape (Discrete J) iStar]
     [∀ (J : Type w), P.IsClosedUnderColimitsOfShape (Discrete J)]
     {ι : Type w} (E' : ι → DZ)
@@ -93,19 +110,15 @@ theorem liftableClass_of_sigma [HasZeroObject DZ] [HasZeroObject D]
   simp only [← Category.assoc, hpreserved, Sigma.ι_mapIso_hom]
 
 /-- The liftable class has the coproduct closure required by `Coprod.le`. -/
-theorem liftableClass_coproducts [HasZeroObject DZ] [HasZeroObject D]
-    [HasShift DZ ℤ] [HasShift D ℤ] [Preadditive DZ] [Preadditive D]
-    [∀ (n : ℤ), (shiftFunctor DZ n).Additive] [∀ (n : ℤ), (shiftFunctor D n).Additive]
-    [Pretriangulated DZ] [Pretriangulated D]
-    [HasCoproducts.{w} DZ] [HasCoproducts.{w} D]
+theorem liftableClass_coproducts [HasCoproducts.{w} DZ] [HasCoproducts.{w} D]
     [∀ (J : Type w), PreservesColimitsOfShape (Discrete J) iStar]
     [∀ (J : Type w), P.IsClosedUnderColimitsOfShape (Discrete J)]
     (J : Type w) :
     (liftableClass iStar P K).IsClosedUnderColimitsOfShape (Discrete J) := by
-  letI := liftableClass_strictFull iStar P K
+  let := liftableClass_strictFull iStar P K
   constructor
   rintro X ⟨hX⟩
-  letI := hX.hasColimit
+  let := hX.hasColimit
   have h : liftableClass iStar P K (∐ fun j : J => hX.diag.obj ⟨j⟩) :=
     liftableClass_of_sigma iStar P K (fun j : J => hX.diag.obj ⟨j⟩)
       (fun j => hX.prop_diag_obj ⟨j⟩)
@@ -140,9 +153,9 @@ theorem exists_distinguished_triangle_same_mor₂ (T : Triangle C) (hT : T ∈ d
     e.hom (𝟙 T.obj₂) (by
       change T.mor₁ ≫ 𝟙 T.obj₂ = e.hom ≫ f
       rw [Category.comp_id, comm])
-  haveI : IsIso φ.hom₁ := by change IsIso e.hom; infer_instance
-  haveI : IsIso φ.hom₂ := by change IsIso (𝟙 T.obj₂); infer_instance
-  haveI : IsIso φ.hom₃ := by
+  have : IsIso φ.hom₁ := by change IsIso e.hom; infer_instance
+  have : IsIso φ.hom₂ := by change IsIso (𝟙 T.obj₂); infer_instance
+  have : IsIso φ.hom₃ := by
     apply isIso₃_of_isIso₁₂ φ hT hT₀
     · change IsIso e.hom; infer_instance
     · change IsIso (𝟙 T.obj₂); infer_instance
@@ -187,7 +200,7 @@ theorem liftableClass_extensions [P.IsClosedUnderIsomorphisms]
     [K.IsTriangulatedClosed₂] (hPK : P ≤ K)
     (hKshift : ∀ {X : D}, K X → K (X⟦(1 : ℤ)⟧)) :
     (liftableClass iStar P K).IsTriangulatedClosed₂ := by
-  letI := liftableClass_strictFull iStar P K
+  let := liftableClass_strictFull iStar P K
   apply ObjectProperty.IsTriangulatedClosed₂.mk'
   intro T hT hE₁ hE₂
   change Triangle.mk T.mor₁ T.mor₂ T.mor₃ ∈ distTriang DZ at hT
@@ -214,15 +227,15 @@ theorem liftableClass_extensions [P.IsClosedUnderIsomorphisms]
     (iStar.map_distinguished _ hT₂) o.mem L₂.θ.hom (𝟙 _) (by
       change iStar.map L₂.q ≫ 𝟙 _ = L₂.θ.hom ≫ o.m₁
       rw [Category.comp_id, L₂.comm])
-  haveI : IsIso χφ.hom₁ := by change IsIso L₂.θ.hom; infer_instance
-  haveI : IsIso χφ.hom₂ := by change IsIso (𝟙 (iStar.obj Y₁)); infer_instance
-  haveI : IsIso χφ.hom₃ := by
+  have : IsIso χφ.hom₁ := by change IsIso L₂.θ.hom; infer_instance
+  have : IsIso χφ.hom₂ := by change IsIso (𝟙 (iStar.obj Y₁)); infer_instance
+  have : IsIso χφ.hom₃ := by
     apply isIso₃_of_isIso₁₂ χφ (iStar.map_distinguished _ hT₂) o.mem
     · change IsIso L₂.θ.hom; infer_instance
     · change IsIso (𝟙 (iStar.obj Y₁)); infer_instance
   let χ := χφ.hom₃
   change iStar.obj Y₂ ⟶ R at χ
-  haveI : IsIso χ := by change IsIso χφ.hom₃; infer_instance
+  have : IsIso χ := by change IsIso χφ.hom₃; infer_instance
   have hχ : iStar.map r₂ ≫ χ = o.m₃ := by
     have eq := χφ.comm₂
     change iStar.map r₂ ≫ χ = (𝟙 (iStar.obj Y₁)) ≫ o.m₃ at eq
@@ -238,7 +251,7 @@ theorem liftableClass_extensions [P.IsClosedUnderIsomorphisms]
   obtain ⟨E, q, t, hTq⟩ := distinguished_cocone_triangle₁ (r₁ ≫ r₂)
   let Tq : Triangle D := Triangle.mk q (r₁ ≫ r₂) t
   change Tq ∈ distTriang D at hTq
-  obtain ⟨u, v, huv⟩ := remark_3_2_2 r₁ r₂ L₁.q s₁ L₂.q s₂ q t hT₁ hT₂ hTq
+  obtain ⟨u, v, huv⟩ := exists_distTriang_cocones_comp r₁ r₂ L₁.q s₁ L₂.q s₂ q t hT₁ hT₂ hTq
   have hPE : P E := P.ext_of_isTriangulatedClosed₂ (Triangle.mk u v (L₂.q ≫ s₁))
     huv L₁.source_mem L₂.source_mem
   have hmid : (iStar.mapTriangle.obj Tq).mor₂ ≫ χ = (𝟙 (iStar.obj Y)) ≫ p' := by
@@ -249,11 +262,11 @@ theorem liftableClass_extensions [P.IsClosedUnderIsomorphisms]
     (iStar.map_distinguished _ hTq) hTR (𝟙 (iStar.obj Y)) χ hmid
   let φ : iStar.mapTriangle.obj Tq ⟶ Triangle.mk f' p' z' :=
     Triangle.homMk _ _ a (𝟙 (iStar.obj Y)) χ ha₁ hmid ha₃
-  haveI : IsIso φ.hom₁ := by
+  have : IsIso φ.hom₁ := by
     apply isIso₁_of_isIso₂₃ φ (iStar.map_distinguished _ hTq) hTR
     · change IsIso (𝟙 (iStar.obj Y)); infer_instance
     · change IsIso χ; infer_instance
-  haveI : IsIso a := by change IsIso φ.hom₁; infer_instance
+  have : IsIso a := by change IsIso φ.hom₁; infer_instance
   let θ' := asIso a
   let θ : iStar.obj E ≅ T.obj₂ := θ'
   refine ⟨{ source := E
@@ -294,6 +307,7 @@ noncomputable def swindleInv (X X' : C)
       biprod.inl ≫ Sigma.ι (fun _ : ULift.{vD} ℕ => X ⊞ X') (ULift.up k) ≫ biprod.inr))
     (biprod.inr ≫ Sigma.ι (fun _ : ULift.{vD} ℕ => X ⊞ X') n ≫ biprod.inr)
 
+omit [HasZeroObject C] in
 lemma swindleHom_swindleInv (X X' : C)
     [HasCoproduct (fun _ : ULift.{vD} ℕ => X ⊞ X')] :
     swindleHom X X' ≫ swindleInv X X' = 𝟙 _ := by
@@ -307,6 +321,7 @@ lemma swindleHom_swindleInv (X X' : C)
       | succ n => simp [swindleHom, swindleInv]
     · simp [swindleHom, swindleInv]
 
+omit [HasZeroObject C] in
 lemma swindleInv_swindleHom (X X' : C)
     [HasCoproduct (fun _ : ULift.{vD} ℕ => X ⊞ X')] :
     swindleInv X X' ≫ swindleHom X X' = 𝟙 _ := by
@@ -339,8 +354,8 @@ lemma retract_exists_biprod_complement {X Y : C} (r : Retract X Y) :
   obtain ⟨X', f, g, hT⟩ := distinguished_cocone_triangle r.i
   let T := Triangle.mk r.i f g
   change T ∈ distTriang C at hT
-  letI : IsSplitMono r.i := IsSplitMono.mk' { retraction := r.r, id := r.retract }
-  haveI : Mono r.i := inferInstance
+  let : IsSplitMono r.i := IsSplitMono.mk' { retraction := r.r, id := r.retract }
+  have : Mono r.i := inferInstance
   have hzero : T.mor₃ = 0 := T.mor₃_eq_zero_of_mono₁ hT
     (show Mono r.i from inferInstance)
   obtain ⟨e, _⟩ := exists_iso_binaryBiproduct_of_distTriang T hT hzero
@@ -351,7 +366,7 @@ object of `Coprod(H[a,b])` belongs to `Coprod(H[a,b+1])`.  The swindle is
 indexed by `ULift ℕ : Type v`, so it uses exactly the small coproducts in the
 definition of `Coprod`. -/
 @[paper LP26 "lem:closures5"]
-theorem lemma_3_1_5 [HasCoproducts.{vD} C] (H : C) (a b : ℤ) :
+theorem envelope_le_coprod_shiftInterval_succ [HasCoproducts.{vD} C] (H : C) (a b : ℤ) :
     envelope H a b ≤ Coprod (shiftInterval H a (b + 1)) := by
   rintro X ⟨Y, hY, ⟨r⟩⟩
   obtain ⟨X', ⟨e⟩⟩ := retract_exists_biprod_complement r
@@ -372,13 +387,13 @@ theorem lemma_3_1_5 [HasCoproducts.{vD} C] (H : C) (a b : ℤ) :
       Triangle.mk (biprod.inl ≫ eZ.hom) (eZ.inv ≫ biprod.snd) 0 :=
     Triangle.isoMk _ _ (Iso.refl X) eZ (Iso.refl Z)
       (by
-        show biprod.inl ≫ eZ.hom = 𝟙 X ≫ (biprod.inl ≫ eZ.hom)
+        change biprod.inl ≫ eZ.hom = 𝟙 X ≫ (biprod.inl ≫ eZ.hom)
         simp)
       (by
-        show (biprod.snd : X ⊞ Z ⟶ Z) ≫ 𝟙 Z = eZ.hom ≫ (eZ.inv ≫ biprod.snd)
+        change (biprod.snd : X ⊞ Z ⟶ Z) ≫ 𝟙 Z = eZ.hom ≫ (eZ.inv ≫ biprod.snd)
         simp)
       (by
-        show (0 : Z ⟶ X⟦(1 : ℤ)⟧) ≫ (shiftFunctor C 1).map (𝟙 X) =
+        change (0 : Z ⟶ X⟦(1 : ℤ)⟧) ≫ (shiftFunctor C 1).map (𝟙 X) =
           𝟙 Z ≫ (0 : Z ⟶ X⟦(1 : ℤ)⟧)
         simp)
   let T := Triangle.mk (biprod.inl ≫ eZ.hom) (eZ.inv ≫ biprod.snd) 0
@@ -410,11 +425,11 @@ theorem coprod_shiftInterval_le_liftableClass (G : D) (A : ℤ)
     (hlemma46 : ∀ n : ℤ, -A - 1 ≤ n → n ≤ A →
       liftableClass iStar P K ((iStar.obj G)⟦n⟧)) :
     Coprod (shiftInterval (iStar.obj G) (-A) (A + 1)) ≤ liftableClass iStar P K := by
-  letI : (liftableClass iStar P K).IsClosedUnderIsomorphisms :=
+  let : (liftableClass iStar P K).IsClosedUnderIsomorphisms :=
     liftableClass_strictFull iStar P K
-  letI : (liftableClass iStar P K).IsTriangulatedClosed₂ :=
+  let : (liftableClass iStar P K).IsTriangulatedClosed₂ :=
     liftableClass_extensions iStar P K hPK hKshift
-  letI (J : Type vZ) : (liftableClass iStar P K).IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type vZ) : (liftableClass iStar P K).IsClosedUnderColimitsOfShape (Discrete J) :=
     liftableClass_coproducts iStar P K J
   apply Coprod.le
   intro X hX
@@ -437,7 +452,7 @@ by Lemma 4.6, and satisfies the two displayed inclusions.  The target aisle is
 represented by `K` together with `hPK` and `hKshift`; small coproducts are
 indexed by `Type vZ`, the hom universe of `DZ`. -/
 @[paper LP26 "prop:closure"]
-theorem proposition_4_8 (G : D) (A : ℤ)
+theorem liftableClass_closure (G : D) (A : ℤ)
     (hPK : P ≤ K) (hKshift : ∀ {X : D}, K X → K (X⟦(1 : ℤ)⟧))
     (hlemma46 : ∀ n : ℤ, -A - 1 ≤ n → n ≤ A →
       liftableClass iStar P K ((iStar.obj G)⟦n⟧)) :
@@ -451,7 +466,7 @@ theorem proposition_4_8 (G : D) (A : ℤ)
     liftableClass_coproducts iStar P K,
     liftableClass_extensions iStar P K hPK hKshift,
     hlemma46,
-    lemma_3_1_5 (iStar.obj G) (-A) A,
+    envelope_le_coprod_shiftInterval_succ (iStar.obj G) (-A) A,
     coprod_shiftInterval_le_liftableClass iStar P K G A hPK hKshift hlemma46⟩
 
 end Proposition48

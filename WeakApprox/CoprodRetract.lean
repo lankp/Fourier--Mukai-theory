@@ -1,11 +1,24 @@
 /-
-Retract closure of a nonnegative `Coprod` class.  The proof reuses the
-`ULift ℕ` Eilenberg swindle already constructed in `WeakApprox.Proposition48`,
-but transports the split triangle in the opposite order so that only a
-positive shift is needed.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Proposition48
 import WeakApprox.Lemma35
+
+/-!
+# Retract closure of a nonnegative `Coprod` class
+
+The class `Coprod({G[n] : n ≥ 0})` is closed under direct summands.  The proof reuses the
+`ULift ℕ` Eilenberg swindle of `WeakApprox.Proposition48`, but transports the split triangle in
+the opposite order, so that only a positive shift is needed.
+
+## Main results
+
+* `RelativeWeakApprox.CoprodRetractM3.mem_coprod_shiftTail_of_retract`: a direct summand of an
+  object of `Coprod({G[n] : n ≥ 0})` lies in it.
+* `RelativeWeakApprox.CoprodRetractM3.coprod_shiftTail_biprod_eq_of_mem`: adding to `G` a direct
+  summand of an object of the class does not change the class.
+-/
 
 @[expose] public section
 
@@ -46,13 +59,13 @@ theorem mem_coprod_shiftTail_of_retract {G X Y : C}
   let eT : binaryBiproductTriangle Z X ≅ T :=
     Triangle.isoMk _ _ (Iso.refl Z) eZ (Iso.refl X)
       (by
-        show biprod.inl ≫ eZ.hom = 𝟙 Z ≫ (biprod.inl ≫ eZ.hom)
+        change biprod.inl ≫ eZ.hom = 𝟙 Z ≫ (biprod.inl ≫ eZ.hom)
         simp)
       (by
-        show (biprod.snd : Z ⊞ X ⟶ X) ≫ 𝟙 X = eZ.hom ≫ (eZ.inv ≫ biprod.snd)
+        change (biprod.snd : Z ⊞ X ⟶ X) ≫ 𝟙 X = eZ.hom ≫ (eZ.inv ≫ biprod.snd)
         simp)
       (by
-        show (0 : X ⟶ Z⟦(1 : ℤ)⟧) ≫ (shiftFunctor C 1).map (𝟙 Z) =
+        change (0 : X ⟶ Z⟦(1 : ℤ)⟧) ≫ (shiftFunctor C 1).map (𝟙 Z) =
           𝟙 X ≫ (0 : X ⟶ Z⟦(1 : ℤ)⟧)
         simp)
   have hT : T ∈ distTriang C := isomorphic_distinguished (binaryBiproductTriangle Z X)

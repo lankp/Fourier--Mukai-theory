@@ -207,7 +207,7 @@ theorem exists_approximation_triangle_of_one_le (A : Type u) [CommRing A]
       (AffineD.standardTStructure A).le (-1) D := by
   obtain ⟨E, D, f, g, h, hT, hE, hD⟩ := exists_approximation_triangle A F hF
   refine ⟨E, D, f, g, h, hT, ?_, hD⟩
-  exact lemma31_2_mono (ringObject A) (by omega : -N ≤ -1) (by omega : 1 ≤ N) E hE
+  exact envelope_mono (ringObject A) (by omega : -N ≤ -1) (by omega : 1 ≤ N) E hE
 
 end
 

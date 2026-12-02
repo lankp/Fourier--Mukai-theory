@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.Lemma43
 import WeakApprox.CompactAb
 import FourierMukai.Prelim.Lemma25
@@ -11,6 +14,23 @@ compactness.  It separates the formal consequences of separation from the
 Ravenel--Neeman/Stacks finite-generation theorem.  The latter is represented by
 its final finite-stage retract conclusion; no separation-only proof of that
 conclusion is claimed.
+
+## Main definitions
+
+* `RelativeWeakApprox.IsCompactRetractGenerated`: The finite-stage retract output isolated from the
+  proof of Stacks 09SR (Proposition 13.37.6).
+
+## Main results
+
+* `RelativeWeakApprox.isZero_of_rightOrthogonal_triangEnvelope`: Separation implies that the *right*
+  orthogonal of the finite thick envelope contains only zero objects.
+* `RelativeWeakApprox.eventuallyHomZero_of_compact_of_isCompactRetractGenerated`: Eventual
+  Hom-vanishing on pairs of compact objects, with classical generation supplied by the Stacks-09SR
+  finite-stage retract input.
+* `RelativeWeakApprox.isCompactRetractGenerated_of_iso`: The finite-stage retract formulation of the
+  09SR input is likewise isomorphism invariant.
+* `RelativeWeakApprox.isCompactRetractGenerated_shift`: The finite-stage retract formulation of the
+  09SR input is stable under integer shifts.
 -/
 
 @[expose] public section

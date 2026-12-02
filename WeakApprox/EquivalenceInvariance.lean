@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.WeakApproximable
 import WeakApprox.Functoriality
 import WeakApprox.CompactAb
@@ -22,6 +25,20 @@ moving between equivalent models of `D_qc`; the two categories must share the
 hom universe `v`, because `IsCompactAb` and `Coprod` are indexed by it.
 
 Found by a member of the Ultramath run `smwur4wqg` (direction D5).
+
+## Main definitions
+
+* `RelativeWeakApprox.transportTStructure`: Transport of a `t`-structure along a triangulated
+  equivalence.
+
+## Main results
+
+* `RelativeWeakApprox.transportTStructure_le`: Membership in a transported aisle is, definitionally,
+  membership after applying the quasi-inverse (used in the proof of LP26 Proposition 5.8,
+  `prop:A8`).
+* `RelativeWeakApprox.transportTStructure_ge`: Membership in a transported co-aisle is,
+  definitionally, membership after applying the quasi-inverse (used in the proof of LP26 Proposition
+  5.8, `prop:A8`).
 -/
 
 @[expose] public section

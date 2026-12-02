@@ -12,9 +12,9 @@ import FourierMukai.Tags.Attribute
 This file formalizes Remark 3.2(2) of Lank--Pauwels, *Gluing weak
 approximability along recollements*.
 
-Found by a member of the Ultramath run `smwun9hk2` (direction D3).  Given chosen cocone triangles for
-composable morphisms `f`, `g`, and `f ≫ g`, the octahedron axiom supplies a
-distinguished triangle on their cocones.
+Found by a member of the Ultramath run `smwun9hk2` (direction D3).  Given chosen cocone triangles
+for composable morphisms `f`, `g`, and `f ≫ g`, the octahedron axiom supplies a distinguished
+triangle on their cocones.
 
 There is no weakening of the statement.  We use Mathlib's rotated octahedron
 `Octahedron'`, whose three input triangles have precisely the cocone
@@ -22,6 +22,16 @@ orientation used in the paper.  The chosen constructions are noncomputable
 because they use the axiom of choice to select an octahedron from
 `IsTriangulated.octahedron_axiom`; the final existence theorem itself is in
 `Prop`.
+
+## Main definitions
+
+* `RelativeWeakApprox.compositionCoconeTriangle`: Remark 3.2(2), chosen triangle: The triangle `F_f
+  ⟶ F_gf ⟶ F_g ⟶ F_f⟦1⟧` obtained from the chosen octahedron.
+
+## Main results
+
+* `RelativeWeakApprox.exists_distTriang_cocones_comp`: Remark 3.2(2), existential form: For
+  composable `f : X ⟶ Y` and `g : Y ⟶ Z` and chosen cocone triangles for `f`, `g`, and `f ≫ g`.
 -/
 
 @[expose] public section
@@ -81,7 +91,7 @@ include f g a b c d e k hf hg hgf in
 `g : Y ⟶ Z` and chosen cocone triangles for `f`, `g`, and `f ≫ g`, there is a
 distinguished triangle `F_f ⟶ F_gf ⟶ F_g ⟶ F_f⟦1⟧`. -/
 @[paper LP26 "rmk:octahedralof"]
-theorem remark_3_2_2 :
+theorem exists_distTriang_cocones_comp :
     ∃ (p : F_f ⟶ F_gf) (q : F_gf ⟶ F_g),
       Triangle.mk p q (c ≫ b) ∈ distTriang C := by
   let o := compositionCoconeOctahedron f g a b c d e k hf hg hgf

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Recollement
 import Spaces.LP26.Lemma59
 import FourierMukai.Tags.Attribute
@@ -22,15 +25,18 @@ compact object of `D_{qc,S}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0`.
   (`lemma_A_4`) for the open subspace with points `|X| ∖ S` and `W = |X|`; the inclusion of
   `D_{qc,S}(X)` is its `j_!` (GL26's `i_*`), whose right adjoint (GL26's `i^!`) preserves small
   coproducts.
-* `lemma_5_6`, `lemma_5_6_dqcZ`: **Lemma 5.6**, with the morphisms in `D(𝒪_X)`, resp. in
-  `D_{qc,S}(X)`.
-* `nonVacuity_lemma_5_6`: the hypotheses of `lemma_5_6` are satisfiable.
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ`,
+  `exists_hom_shift_eq_zero_of_isCompactObject_dqcZ`: **Lemma 5.6**, with the morphisms in `D(𝒪_X)`,
+  resp. in `D_{qc,S}(X)`.
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity`: the hypotheses of
+  `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ` are satisfiable.
 
 ## Proof
 
-LP26's: `G'` is compact in `D_qc(X)` (GL26 Remark A.5, `isCompactObject_obj_of_isCompactObject_dqcZ`),
-so Lemma 5.5 (`lem:compact_ext_vanishing`, `lemma_5_5`) applies; Stacks 09M8 enters through the
-proof of Lemma 5.5.
+LP26's: `G'` is compact in `D_qc(X)` (GL26 Remark A.5,
+`isCompactObject_obj_of_isCompactObject_dqcZ`), so Lemma 5.5 (`lem:compact_ext_vanishing`,
+`exists_hom_obj_shift_eq_zero_of_isCompactObject`) applies; Stacks 09M8 enters through the proof of
+Lemma 5.5.
 
 ## Rendering
 
@@ -42,9 +48,9 @@ open subspace of `X`.
 
 ## Assumptions
 
-The tagged AxiomMath inputs of `lemma_A_4` and of `lemma_5_5`, and `OpenSubspaceQuasiCompactInput`,
-`Tag073BInput` (the open immersion with image `|X| ∖ T` is quasi-compact,
-`isQuasiCompact_ι_compl`); nothing else.
+The tagged AxiomMath inputs of `lemma_A_4` and of `exists_hom_obj_shift_eq_zero_of_isCompactObject`,
+and `OpenSubspaceQuasiCompactInput`, `Tag073BInput` (the open immersion with image `|X| ∖ T` is
+quasi-compact, `isQuasiCompact_ι_compl`); nothing else.
 -/
 
 noncomputable section
@@ -188,10 +194,10 @@ theorem isCompactObject_obj_of_isCompactObject_dqcZ (h08FA : Tag08FAInput B S hS
 quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement
 (LP26's `S`) and `G'` a compact object of `D_{qc,T}(X)`, there is an integer `N` such that every
 morphism `G' ⟶ G'[n]` with `n > N` is zero.  LP26's proof: `G'` is compact in `D_qc(X)` (GL26
-Remark A.5, `isCompactObject_obj_of_isCompactObject_dqcZ`), and Lemma 5.5 (`lemma_5_5`, which uses
-Stacks 09M8) applies. -/
+Remark A.5, `isCompactObject_obj_of_isCompactObject_dqcZ`), and Lemma 5.5
+(`exists_hom_obj_shift_eq_zero_of_isCompactObject`, which uses Stacks 09M8) applies. -/
 @[paper LP26 "lem:perf_vanishing"]
-theorem lemma_5_6 (h08FA : Tag08FAInput B S hS)
+theorem exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ (h08FA : Tag08FAInput B S hS)
     (h08F4 : Tag08F4Input B S hS) (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -206,15 +212,16 @@ theorem lemma_5_6 (h08FA : Tag08FAInput B S hS)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
     (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  lemma_5_5 h09M8 hbd h09MB hZ X hXqc hXqs G'.obj
+  exists_hom_obj_shift_eq_zero_of_isCompactObject h09M8 hbd h09MB hZ X hXqc hXqs G'.obj
     (isCompactObject_obj_of_isCompactObject_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf
       h08F3 hsum h0AEC h0AED h079Q h0A8G hRAC hqcs hcpt hqcO h073B hZ X hXqc hXqs T hT hTc G' hG')
 
 /-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms and the shift of `D_{qc,T}(X)`:
 for `G'` a compact object of `D_{qc,T}(X)`, `Hom_{D_{qc,T}(X)}(G', G'[n]) = 0` for `n ≫ 0`
-(from `lemma_5_6`, the inclusion into `D(𝒪_X)` being fully faithful and exact). -/
+(from `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ`, the inclusion into `D(𝒪_X)` being
+fully faithful and exact). -/
 @[paper LP26 "lem:perf_vanishing" "morphisms in D_qc,S(X)"]
-theorem lemma_5_6_dqcZ (h08FA : Tag08FAInput B S hS)
+theorem exists_hom_shift_eq_zero_of_isCompactObject_dqcZ (h08FA : Tag08FAInput B S hS)
     (h08F4 : Tag08F4Input B S hS) (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -229,17 +236,19 @@ theorem lemma_5_6_dqcZ (h08FA : Tag08FAInput B S hS)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
     (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G' ⟶ G'⟦n⟧, f = 0 := by
-  obtain ⟨N, hN⟩ := lemma_5_6 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+  obtain ⟨N, hN⟩ := exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ h08FA h08F4 h0AFJ hpb hdisj
+    hres hcounit hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt hqcO h073B h09M8 hbd h09MB hZ X hXqc hXqs T hT hTc G' hG'
   exact ⟨N, fun n hn f => eq_zero_of_ambient (ιZ X T) G' n (hN n hn) f⟩
 
 /-- **Non-vacuity of Lemma 5.6**: for every quasi-compact quasi-separated algebraic space `X`
 (for instance `X = h_{T₀}` with `T₀` affine, `Supported.nonVacuity_affine_univ`) and `T = |X|`
 (closed, with empty hence quasi-compact complement), `D_{qc,T}(X)` has a compact object `G'`
-(a compact generator, GL26 Lemma A.9, `Supported.lemma_A_9`), and `lemma_5_6` gives
-`Hom(G', G'[n]) = 0` for `n ≫ 0`.  The instance arguments hold for every space
-(`nonVacuity_lemma_5_6_instances`). -/
-theorem nonVacuity_lemma_5_6 (h08FA : Tag08FAInput B S hS)
+(a compact generator, GL26 Lemma A.9, `Supported.dqcZ_compactlyGenerated`), and
+`exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ` gives `Hom(G', G'[n]) = 0` for `n ≫ 0`.  The
+instance arguments hold for every space (`isTriangulated_qcohDerived_and_cohomologySupportedOn`). -/
+theorem exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity
+    (h08FA : Tag08FAInput B S hS)
     (h08F4 : Tag08F4Input B S hS) (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -260,9 +269,10 @@ theorem nonVacuity_lemma_5_6 (h08FA : Tag08FAInput B S hS)
   have hco : _root_.IsCompact (Set.univ : Set (points B S hS X.1))ᶜ := by
     rw [Set.compl_univ]; exact isCompact_empty
   obtain ⟨-, ⟨P, -, hPc, hPg, -⟩, -⟩ :=
-    lemma_A_9 h08F3 hsum h0AEC h0AED h0GFD X hXqc hZ hXqs Set.univ hcl hco
+    dqcZ_compactlyGenerated h08F3 hsum h0AEC h0AED h0GFD X hXqc hZ hXqs Set.univ hcl hco
   exact ⟨hcl, hco, P, hPc, hPg,
-    lemma_5_6 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC h0AED h079Q h0A8G
+    exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres hcounit
+    hperf h08F3 hsum h0AEC h0AED h079Q h0A8G
       hRAC hqcs hcpt hqcO h073B h09M8 hbd h09MB hZ X hXqc hXqs Set.univ hcl hco P hPc⟩
 
 end RelativeFM.Spaces.LP26

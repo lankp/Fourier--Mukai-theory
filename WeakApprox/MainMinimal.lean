@@ -26,8 +26,13 @@ is empty whenever `D ≃ D(ℤ)` (`RelativeFM.VacuityF2.isEmpty_setupMainMinimal
 corollary `RelativeFM.affine_theorem_1_1_small`, and the `Setup44*` / `TwoStage` /
 Lemma 4.6 / Lemma 3.4 machinery they used were deleted in wave 8 (row 7.3).  The
 structure stays only because the refutations `VacuityF1` and `VacuityF2` state its
-emptiness.  LP26 Theorem 1.1 is `PaperM2.PaperSetupMainMinimal.theorem_1_1` and,
+emptiness.  LP26 Theorem 1.1 is `PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff` and,
 with the paper's hypotheses, `RelativeFM.Spaces.Stacks.theorem_1_1`.
+
+## Main definitions
+
+* `RelativeWeakApprox.SetupMainMinimal`: Setup 4.4 , `IsGenerator` form, minimal and without the
+  eventual vanishing of `G'`.
 -/
 
 @[expose] public section

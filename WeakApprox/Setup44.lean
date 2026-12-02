@@ -23,6 +23,13 @@ The paper's Setup 4.4 is `PaperM2.PaperSetup44M2` (`WeakApprox/PaperSetup44M2.le
 What remains are two general facts about a fixed degree `D^{≤n}` of a t-structure,
 used elsewhere in the tree: closure under existing colimits of any shape, and closure
 under extensions.
+
+## Main results
+
+* `RelativeWeakApprox.TStructure.le_isClosedUnderColimitsOfShape`: Every existent colimit of objects
+  in an aisle again lies in that aisle.
+* `RelativeWeakApprox.TStructure.le_isTriangulatedClosed₂`: A fixed degree of a t-structure is
+  closed under extensions.
 -/
 
 @[expose] public section

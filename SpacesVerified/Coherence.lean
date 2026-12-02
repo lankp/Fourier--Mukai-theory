@@ -21,7 +21,7 @@ are proved here by the AxiomMath/Stacks declarations they name (commit `f56a316`
 | `CoherentOfIsoInput` | (03DL, invariance) | `Stacks.SheafOfModules.isCoherentOnSite_of_iso` |
 | `CoherentOfIsZeroInput` | (03DL, the zero sheaf) | `Stacks.SheafOfModules.isCoherentOnSite_zero` |
 
-With every other input of `Spaces.LP26.corollary_1_2_coherent` already proved
+With every other input of `Spaces.LP26.isCoherent_dqcZ_of_isNoetherianSpace` already proved
 (`SpacesVerified/Discharge.lean`, `Affine.lean`, `Supported.lean`, `LP26Inputs.lean`,
 `Statements.lean`), **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), last clause, holds with
 nothing assumed: `corollary_1_2_coherent_unconditional` (for `X` Noetherian and `T ⊆ |X|` closed
@@ -85,12 +85,12 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), last clause, unconditional: if `X` is a
 Noetherian algebraic space and `T ⊆ |X|` is closed with quasi-compact complement, then
 `D_{qc,T}(X)` is coherent (`IsCoherent.{u}`, LP26 §2 and CHNS, Definition 10.1.1)
-(`Spaces.LP26.corollary_1_2_coherent` with its inputs proved). -/
+(`Spaces.LP26.isCoherent_dqcZ_of_isNoetherianSpace` with its inputs proved). -/
 theorem corollary_1_2_coherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ) :
     IsCoherent.{u} (DqcZ X T) :=
-  corollary_1_2_coherent (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
+  isCoherent_dqcZ_of_isNoetherianSpace (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
     (pullbackSupport B S hS) (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS)
     (openImmersionCounit B S hS) (perfectPullback B S hS) (tag08F3 B S hS)
     (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) tag079Q tag0A8G
@@ -105,7 +105,7 @@ theorem corollary_1_2_coherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     hT hTc
 
 /-- **Non-vacuity of `corollary_1_2_coherent_unconditional`**
-(`Spaces.LP26.corollary_1_2_coherent_nonVacuity` with its inputs proved): over an affine, locally
+(`Spaces.LP26.isCoherent_dqcZ_of_isNoetherianSpace_nonVacuity` with its inputs proved): over an affine, locally
 Noetherian base scheme `S` (for instance `S = Spec ℤ`, contained in some big fppf site:
 `corollary_1_2_int_witness_unconditional`), the base `X = S` is a Noetherian algebraic space,
 `T = |S|` is closed with empty complement, the instance arguments hold, and `D_{qc,T}(S)` is
@@ -122,7 +122,7 @@ theorem corollary_1_2_coherent_nonVacuity_unconditional (hZ : B.Contains (⊤_ S
         [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 Set.univ)],
         IsCoherent.{u} (DqcZ X Set.univ) ∧
           SumUniverse.InPreferredClass.{u} (standardTStructure X Set.univ) :=
-  corollary_1_2_coherent_nonVacuity (tag06UQ B S hS) (supportTriangulated B S hS)
+  isCoherent_dqcZ_of_isNoetherianSpace_nonVacuity (tag06UQ B S hS) (supportTriangulated B S hS)
     (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
     (pullbackSupport B S hS) (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS)
     (openImmersionCounit B S hS) (perfectPullback B S hS) (tag08F3 B S hS)

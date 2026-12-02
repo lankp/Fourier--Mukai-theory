@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.MainMinimal
 import WeakApprox.Lemma433TStructure
 import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
@@ -53,18 +56,17 @@ LEAN_PATH="$LEAN_PATH:." lean -o .ultramath/smwuug9t7/m4/Solution.olean \
 /-!
 # What the 09SR input is really used for: eventual vanishing between compacts
 
-The §4 chain (`lemma_4_3_1`, `lemma_4_3_4`, Setup 4.4(3)) never uses thick
-generation directly; it uses one consequence of it, namely that Homs between
-compact objects vanish in large positive degrees.  This file isolates that
-consequence:
+The §4 chain (`exists_nonneg_le_jStar_obj`, `eventuallyHomZero_biprod_shift_jShriek`, Setup 4.4(3))
+never uses thick generation directly; it uses one consequence of it, namely that Homs between
+compact objects vanish in large positive degrees.  This file isolates that consequence:
 
 * `CompactHomZeroAtTop C := ∀ X Y, IsCompactAb X → IsCompactAb Y → EventuallyHomZero X Y`;
 * `compactHomZeroAtTop_of_isClassicalGeneratorOnCompacts`: Stacks 09SR together
   with self-vanishing of the generator implies it;
 * `exists_nonneg_le_jShriek_GU_of_compactHomZeroAtTop`,
-  `lemma_4_3_4_of_compactHomZeroAtTop` and
-  `exists_setup_4_4_3_of_compactHomZeroAtTop`: Lemma 4.3(1), Lemma 4.3(4) and
-  Setup 4.4(3) from `CompactHomZeroAtTop` alone — no thick envelope, no
+  `eventuallyHomZero_biprod_shift_jShriek_of_compactHomZeroAtTop` and
+  `exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop`: Lemma 4.3(1), Lemma
+  4.3(4) and Setup 4.4(3) from `CompactHomZeroAtTop` alone — no thick envelope, no
   `IsClassicalGeneratorOnCompacts`.
 
 So 09SR may be replaced by `CompactHomZeroAtTop`, which is precisely what the
@@ -234,8 +236,7 @@ theorem eventuallyHomZeroNeg_of_compact (t : TStructure C)
   EventuallyHomZeroNeg.of_minus_plus t (hb X hX).2 (hb Y hY).1
 
 /-- The exact positive-vanishing input used in Lemma 4.3 and Setup 4.4. -/
-def CompactHomZeroAtTop (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
-    [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] : Prop :=
+def CompactHomZeroAtTop (C : Type u) [Category.{v} C] [HasShift C ℤ] [Preadditive C] : Prop :=
   ∀ X Y : C, IsCompactAb X → IsCompactAb Y → EventuallyHomZero X Y
 
 /-- Stacks 09SR propagates self-vanishing of `G` to `CompactHomZeroAtTop`. -/
@@ -273,20 +274,20 @@ theorem exists_nonneg_le_jShriek_GU_of_compactHomZeroAtTop
 
 /-- Lemma 4.3(4) with only the precise positive compact-Hom input: neither
 classical generation nor self-vanishing of `G'` is needed separately. -/
-theorem lemma_4_3_4_of_compactHomZeroAtTop
+theorem eventuallyHomZero_biprod_shift_jShriek_of_compactHomZeroAtTop
     (R : Recollement DZ D DU) (G' : D) (GU : DU) (m : ℤ)
     [HasBinaryBiproduct (G'⟦m⟧) (R.jShriek.obj GU)]
     (hG'compact : IsCompactAb G') (hGUcompact : IsCompactAb GU)
     (hvan : CompactHomZeroAtTop D) :
     EventuallyHomZero (G'⟦m⟧ ⊞ R.jShriek.obj GU) (G'⟦m⟧ ⊞ R.jShriek.obj GU) := by
-  letI : IsCompactAb (G'⟦m⟧ ⊞ R.jShriek.obj GU) :=
+  let : IsCompactAb (G'⟦m⟧ ⊞ R.jShriek.obj GU) :=
     isCompactAb_normalizedGenerator R G' GU m hG'compact hGUcompact
   exact hvan _ _ (by infer_instance) (by infer_instance)
 
 /-- Setup 4.4(3) from the exact positive compact-Hom input. This is the
 09SR-free statement; compact boundedness supplies only the negative-direction
 analogue and cannot replace `hvan`. -/
-theorem exists_setup_4_4_3_of_compactHomZeroAtTop
+theorem exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop
     (R : Recollement DZ D DU) (tD : TStructure D) (G' : D) (GU : DU) (m : ℤ)
     [HasBinaryBiproduct (G'⟦m⟧) (R.jShriek.obj GU)]
     (hG'compact : IsCompactAb G') (hGUcompact : IsCompactAb GU)
@@ -296,15 +297,16 @@ theorem exists_setup_4_4_3_of_compactHomZeroAtTop
       EventuallyHomZero (G'⟦m⟧ ⊞ R.jShriek.obj GU) (G'⟦m⟧ ⊞ R.jShriek.obj GU) ∧
       (∀ {Y : D}, tD.le (-A) Y →
         ∀ f : (G'⟦m⟧ ⊞ R.jShriek.obj GU) ⟶ Y, f = 0) := by
-  letI : IsCompactAb (G'⟦m⟧ ⊞ R.jShriek.obj GU) :=
+  let : IsCompactAb (G'⟦m⟧ ⊞ R.jShriek.obj GU) :=
     isCompactAb_normalizedGenerator R G' GU m hG'compact hGUcompact
   have hG : EventuallyHomZero (G'⟦m⟧ ⊞ R.jShriek.obj GU)
       (G'⟦m⟧ ⊞ R.jShriek.obj GU) :=
-    lemma_4_3_4_of_compactHomZeroAtTop R G' GU m hG'compact hGUcompact hvan
+    eventuallyHomZero_biprod_shift_jShriek_of_compactHomZeroAtTop R G' GU m hG'compact hGUcompact
+      hvan
   obtain ⟨N, hN⟩ := hG
   refine ⟨max N 1, lt_of_lt_of_le Int.zero_lt_one (le_max_right N 1), ⟨N, hN⟩, ?_⟩
   intro Y hY
-  exact setup_4_4_3_vanishing_at tD _ (le_max_left N 1) haisle hN hY
+  exact eq_zero_of_le_neg_of_cutoff_le tD _ (le_max_left N 1) haisle hN hY
 
 end RecollementApplications
 

@@ -24,8 +24,10 @@ headline statements is satisfiable.
   generator `G` exists.
 * `lemma_A_3_nonVacuity`: the hypotheses of `lemma_A_3` hold at the same `X` with `f = j = 𝟙_X`
   and `E = 0`.  (`lemma_A_2` has no hypothesis beyond `E ∈ D_qc`, satisfied by `E = 0`.)
-* `lemma_A_8_nonVacuity`: an elementary distinguished square `(⊤ ⊆ X, ⊤.ι)` with `X = h_{T₀}`
-  exists (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it, including P.E.C. for
+* `pec_of_isElementaryDistinguishedSquare_nonVacuity`: an elementary distinguished square
+  `(⊤ ⊆ X, ⊤.ι)` with `X = h_{T₀}`
+  exists (`EDSTopInput`), and every hypothesis of `pec_of_isElementaryDistinguishedSquare` holds for
+  it, including P.E.C. for
   `U` and `Y`, which are affine (`pec_of_isAffineSpace`).  The hypotheses of `pec_of_qcqs`
   (GL26 Lemma A.9) are those on `X` in this statement.
 * `nonVacuity_instances_all`: the instance arguments (`D_qc(X)` and `D_{qc,T}(X)` triangulated)
@@ -156,11 +158,13 @@ theorem lemma_A_7_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
   obtain ⟨hqc, hqs', hcl, hco⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
   rw [← hX] at hqc hqs' hcl hco
   obtain ⟨hj, hjqc, hp, -⟩ := Conservative.nonVacuity_lemma_3_2 X
-  obtain ⟨G, -, hGc, hGg⟩ := lemma_A_9_generator h0AEC h0AED X hqc (hterm B) hqs' Set.univ hcl hco
+  obtain ⟨G, -, hGc, hGg⟩ := exists_perfect_compact_generator h0AEC h0AED X hqc (hterm B) hqs'
+    Set.univ hcl hco
   exact ⟨hqc, hqs', hj, hjqc, hp, hcl, hco, G, hGc, hGg⟩
 
 /-- The instance arguments of `lemma_A_7_nonVacuity`, `lemma_A_7_of_factorization` and
-`lemma_A_8` are satisfied, for every algebraic space (Stacks 06UQ, `SupportTriangulatedInput`). -/
+`pec_of_isElementaryDistinguishedSquare` are satisfied, for every algebraic space (Stacks 06UQ,
+`SupportTriangulatedInput`). -/
 theorem nonVacuity_instances_all (h06 : Tag06UQInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) (X : AlgebraicSpaces B S hS) :
     (qcohDerived X).IsTriangulated ∧
@@ -180,11 +184,13 @@ theorem lemma_A_3_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
   obtain ⟨hj, -, -, h0⟩ := Conservative.nonVacuity_lemma_3_2 X
   exact ⟨hqc, hqs', hj, h0⟩
 
-/-- **Non-vacuity of `lemma_A_8`**: at `X = h_{T₀}`, `T₀` affine, `(⊤ ⊆ X, ⊤.ι)` is an elementary
-distinguished square (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it: the
+/-- **Non-vacuity of `pec_of_isElementaryDistinguishedSquare`**: at `X = h_{T₀}`, `T₀` affine,
+`(⊤ ⊆ X, ⊤.ι)` is an elementary
+distinguished square (`EDSTopInput`), and every hypothesis of
+`pec_of_isElementaryDistinguishedSquare` holds for it: the
 instance arguments (06UQ, `SupportTriangulatedInput`), `X`, `U = ⊤` and `Y = ⊤` quasi-compact and
 quasi-separated, and P.E.C. for `U` and `Y`, which are affine (`pec_of_isAffineSpace`). -/
-theorem lemma_A_8_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
+theorem pec_of_isElementaryDistinguishedSquare_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
     (hterm : ContainsTerminalInput.{u}) (hEDS : EDSTopInput B S hS)
     (h06 : Tag06UQInput B S hS) (hsuppT : SupportTriangulatedInput B S hS)
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)

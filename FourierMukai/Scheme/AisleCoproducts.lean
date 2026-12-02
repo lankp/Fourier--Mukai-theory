@@ -450,7 +450,7 @@ theorem hasAisleCoproductsClosedOfMiddle
   hasCoproduct X d hX := by
     letI : HasCoproduct (fun i => R.iLower.obj (X i)) :=
       HasAisleCoproducts.hasCoproduct _ d (fun i =>
-        lemma_4_2_iLower R.iStar R.iLower R.jStar tD tZ tU hglue R.iStarAdj
+        le_iLower_obj_of_le R.iStar R.iLower R.jStar tD tZ tU hglue R.iStarAdj
           R.jStar_iLower d (hX i))
     letI : Reflective R.iLower := ⟨_, R.iStarAdj⟩
     exact hasCoproduct_of_reflective R.iLower X

@@ -21,8 +21,8 @@ default check.
 #check @RelativeFM.Spaces.Stacks.tag09SN
 #check @RelativeFM.Spaces.Stacks.isCompactObject_iff_isCompactAb
 #check @RelativeFM.Spaces.Stacks.isWeakTriangulatedGenerator_singleton_iff
-#check @RelativeFM.Spaces.LP26.corollary_1_2
-#check @RelativeFM.Spaces.LP26.corollary_1_2_dqc
+#check @RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs
+#check @RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs
 #check @RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
 #check @RelativeFM.Spaces.Elliptic.theorem_1_7_of
 #check @RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3
@@ -34,8 +34,8 @@ default check.
 #print axioms RelativeFM.Spaces.Stacks.tag09SN
 #print axioms RelativeFM.Spaces.Stacks.isCompactObject_iff_isCompactAb
 #print axioms RelativeFM.Spaces.Stacks.isWeakTriangulatedGenerator_singleton_iff
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_dqc
+#print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs
+#print axioms RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
 #print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3

@@ -18,6 +18,11 @@ over `k ≥ N`: eventual vanishing in positive degrees is not a consequence of
 boundedness in this grading, and in the formalization it comes instead from
 membership in the thick envelope of the compact generator (Stacks 09SR), as in
 the paper.  See `results/archive/WEAK_APPROX.md` §0d.
+
+## Main results
+
+* `RelativeWeakApprox.hom_zero_of_shift_le`: Bounded objects vanish below a shift: If `X ∈ D^{≤n}`
+  and `Y ∈ D^{≥m}`, then every morphism `X ⟶ Y⟦k⟧` vanishes for `k ≤ m - n - 1`.
 -/
 
 @[expose] public section

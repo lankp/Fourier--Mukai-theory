@@ -130,7 +130,7 @@ lemma regularHomCofan_abCofanSum_bijective (A : Type u) [CommRing A]
 noncomputable def regularHomCofanIsColimit (A : Type u) [CommRing A]
     {J : Type u} [DecidableEq J] (M : J → ModuleCat.{u} A) :
     IsColimit (regularHomCofan A M) :=
-  isColimitCofan_of_bijective_abCofanSum _ (regularHomCofan_abCofanSum_bijective A M)
+  isColimitCofanOfBijectiveAbCofanSum _ (regularHomCofan_abCofanSum_bijective A M)
 
 /-- The regular module is coproduct-compact as an object of its module category. -/
 theorem regularModule_isCompactAb (A : Type u) [CommRing A] :
@@ -470,7 +470,7 @@ coproduct cocone in abelian groups. -/
 noncomputable def derivedHomCofanIsColimit_singleProjective (P : C)
     [Projective P] [IsCompactAb P] :
     IsColimit (derivedHomCofan (singleZeroComplex P) K) :=
-  isColimitCofan_of_bijective_abCofanSum _
+  isColimitCofanOfBijectiveAbCofanSum _
     ⟨derivedHomCofan_abCofanSum_injective (singleZeroComplex P) K,
       derivedHomCofan_abCofanSum_surjective_singleProjective K P⟩
 

@@ -27,6 +27,17 @@ independently of the paper:
 Found by a member of the Ultramath run `smwufzlp4` (direction D1); the generic
 lemmas are kept verbatim and the six items of the lemma are restated for the
 official `envelope` of `WeakApprox/Basic.lean`.
+
+## Main results
+
+* `RelativeWeakApprox.envelope_isClosedUnderColimitsOfShape_discrete`: Lemma 3.1(1) , coproduct
+  part.
+* `RelativeWeakApprox.envelope_isTriangulatedClosed₂`: Lemma 3.1(1) , extension part.
+* `RelativeWeakApprox.envelope_isStableUnderRetracts`: Lemma 3.1(1) , direct-summand part.
+* `RelativeWeakApprox.envelope_isClosedUnderIsomorphisms`: Lemma 3.1(1): the envelope is strictly
+  full.
+* `RelativeWeakApprox.shiftInterval_le_envelope`: Lemma 3.1(1): the envelope contains `H[a,b]`.
+* `RelativeWeakApprox.envelope_le_of_shiftInterval_le`: Lemma 3.1(1) , minimality.
 -/
 
 @[expose] public section
@@ -71,7 +82,7 @@ instance (P : ObjectProperty C) (J : Type w) [HasCoproducts.{w} C]
     P.retractClosure.IsClosedUnderColimitsOfShape (Discrete J) where
   colimitsOfShape_le := by
     rintro X ⟨hX⟩
-    letI := hX.hasColimit
+    let := hX.hasColimit
     exact P.retractClosure.prop_of_iso
       ((colimit.isColimit hX.diag).coconePointUniqueUpToIso hX.isColimit)
       (prop_colimit_retractClosure P hX.diag hX.prop_diag_obj)
@@ -119,37 +130,37 @@ variable (H : C) (a b : ℤ)
 
 /-- **Lemma 3.1(1)**, coproduct part. -/
 @[paper LP26 "lem:closures1" "(coproducts)"]
-theorem lemma_3_1_1_coproducts [HasCoproducts.{v} C] (J : Type v) :
+theorem envelope_isClosedUnderColimitsOfShape_discrete [HasCoproducts.{v} C] (J : Type v) :
     (envelope H a b).IsClosedUnderColimitsOfShape (Discrete J) := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**, extension part. -/
 @[paper LP26 "lem:closures1" "(extensions)"]
-theorem lemma_3_1_1_extensions : (envelope H a b).IsTriangulatedClosed₂ := by
+theorem envelope_isTriangulatedClosed₂ : (envelope H a b).IsTriangulatedClosed₂ := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**, direct-summand part. -/
 @[paper LP26 "lem:closures1" "(direct summands)"]
-theorem lemma_3_1_1_summands : (envelope H a b).IsStableUnderRetracts := by
+theorem envelope_isStableUnderRetracts : (envelope H a b).IsStableUnderRetracts := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**: the envelope is strictly full. -/
 @[paper LP26 "lem:closures1" "(strictly full)"]
-theorem lemma_3_1_1_strictlyFull : (envelope H a b).IsClosedUnderIsomorphisms := by
+theorem envelope_isClosedUnderIsomorphisms : (envelope H a b).IsClosedUnderIsomorphisms := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**: the envelope contains `H[a,b]`. -/
 @[paper LP26 "lem:closures1" "(contains H[a,b])"]
-theorem lemma_3_1_1_contains : shiftInterval H a b ≤ envelope H a b := fun X hX =>
+theorem shiftInterval_le_envelope : shiftInterval H a b ≤ envelope H a b := fun X hX =>
   ObjectProperty.le_retractClosure _ X (Coprod.of_mem X hX)
 
 /-- **Lemma 3.1(1)**, minimality. -/
 @[paper LP26 "lem:closures1" "(smallest)"]
-theorem lemma_3_1_1_minimal {Q : ObjectProperty C} [Q.IsClosedUnderIsomorphisms]
+theorem envelope_le_of_shiftInterval_le {Q : ObjectProperty C} [Q.IsClosedUnderIsomorphisms]
     [∀ (J : Type v), Q.IsClosedUnderColimitsOfShape (Discrete J)]
     [Q.IsTriangulatedClosed₂] [Q.IsStableUnderRetracts]
     (hQ : shiftInterval H a b ≤ Q) : envelope H a b ≤ Q := by
