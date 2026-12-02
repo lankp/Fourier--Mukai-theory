@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
@@ -11,51 +14,69 @@ Let `C` be a pretriangulated category, `X : ι → C` a family of objects that i
 `[1]` and `[-1]` up to isomorphism, and `X^⊥` the class of objects `F` with `Hom(X i, F) = 0` for
 all `i`.
 
-* `isIso_of_spanning`: a morphism `η : A ⟶ B` such that `Hom(ω, A) ⟶ Hom(ω, B)` is bijective for
-  every `ω` among the `X i` and every `ω ∈ X^⊥` is an isomorphism.
-* `isEquivalence_of_spanning`: a functor `T : C ⥤ C` with a right adjoint is an equivalence as
-  soon as `Hom(ω, A) ⟶ Hom(T ω, T A)` is bijective for every object `A` and every `ω` among the
-  `X i` or in `X^⊥`, each `X i` is isomorphic to some `T (X j)`, and each `F ∈ X^⊥` is isomorphic
-  to `T F`.
+## Main results
 
-This is the argument of Bridgeland, *Equivalences of triangulated categories and Fourier–Mukai
-transforms*, Theorem 2.3 (full faithfulness can be tested on a spanning class, Definition 2.1),
-for the class `{X i} ∪ X^⊥`, applied to the unit and to the counit of the adjunction.  Compared
-with Bridgeland, `T` and its adjoint are not assumed to be exact, nor to commute with the shift;
-in exchange the bijectivity is asked for every `A`, not only for `A` in the spanning class.  The
-equivalence is not obtained from Bridgeland's Theorem 3.3 (which asks for an indecomposable
-target) but from the same cone argument for the counit, using the two conditions on the essential
-image.
+* `RelativeFM.SphericalTwist.isIso_of_spanning`: a morphism `η : A ⟶ B` such that
+  `Hom(ω, A) ⟶ Hom(ω, B)` is bijective for every `ω` among the `X i` and every `ω ∈ X^⊥` is an
+  isomorphism.
+* `RelativeFM.SphericalTwist.isEquivalence_of_spanning`: a functor `T : C ⥤ C` with a right
+  adjoint is an equivalence as soon as `Hom(ω, A) ⟶ Hom(T ω, T A)` is bijective for every object
+  `A` and every `ω` among the `X i` or in `X^⊥`, each `X i` is isomorphic to some `T (X j)`, and
+  each `F ∈ X^⊥` is isomorphic to `T F`.
+
+## Implementation notes
+
+This is the argument of Bridgeland, Theorem 2.3 (full faithfulness can be tested on a spanning
+class, Definition 2.1), for the class `{X i} ∪ X^⊥`, applied to the unit and
+to the counit of the adjunction.  Compared with Bridgeland, `T` and its adjoint are not assumed
+to be exact, nor to commute with the shift; in exchange the bijectivity is asked for every `A`,
+not only for `A` in the spanning class.  The equivalence is not obtained from Bridgeland's
+Theorem 3.3 (which asks for an indecomposable target) but from the same cone argument for the
+counit, using the two conditions on the essential image.
+
+Orthogonality is written out (`∀ (i : ι) (a : X i ⟶ F), a = 0`) in the statements, the form in
+which the criterion is applied.
+
+## References
+
+* T. Bridgeland, *Equivalences of triangulated categories and Fourier–Mukai transforms*
+
+## Tags
+
+spanning class, fully faithful, equivalence, triangulated category
 -/
+
+universe w v u
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace RelativeFM.SphericalTwist
 
-section
+section Category
 
-variable {C : Type*} [Category C]
+variable {C : Type u} [Category.{v} C]
 
 /-- Bijectivity of `Hom(ω, A) ⟶ Hom(ω, B)` only depends on the isomorphism class of `ω`. -/
 theorem bijective_comp_of_iso {ω ω' A B : C} (e : ω ≅ ω') (η : A ⟶ B)
     (h : Function.Bijective fun a : ω ⟶ A => a ≫ η) :
     Function.Bijective fun a : ω' ⟶ A => a ≫ η := by
-  refine ⟨fun a a' haa' => ?_, fun g => ?_⟩
-  · have : e.hom ≫ a = e.hom ≫ a' := h.1 (by simpa only [Category.assoc] using e.hom ≫= haa')
-    exact (cancel_epi e.hom).1 this
-  · obtain ⟨a, ha⟩ := h.2 (e.hom ≫ g)
-    exact ⟨e.inv ≫ a, by simpa only [Category.assoc, Iso.inv_hom_id_assoc] using e.inv ≫= ha⟩
+  have : (fun a : ω' ⟶ A => a ≫ η) =
+      e.homFromEquiv ∘ (fun a : ω ⟶ A => a ≫ η) ∘ e.homFromEquiv.symm := by
+    funext a
+    simp
+  rw [this]
+  exact e.homFromEquiv.bijective.comp (h.comp e.homFromEquiv.symm.bijective)
 
-end
+end Category
 
-section
+section Shift
 
-variable {C : Type*} [Category C] [Preadditive C] [HasShift C ℤ]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] {ι : Type*} (X : ι → C)
+variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasShift C ℤ] {ι : Type w}
+  (X : ι → C)
 
 /-- If the family `X` is stable under `[1]` up to isomorphism, then `X^⊥` is stable under
-`[-1]`. -/
-theorem orth_shift_neg_one (hsh : ∀ i, ∃ j, Nonempty ((X i)⟦(1 : ℤ)⟧ ≅ X j)) {F : C}
+`[-1]`: a morphism `X i ⟶ F[-1]` is zero if all morphisms `X j ⟶ F` are. -/
+theorem hom_shift_neg_one_eq_zero (hsh : ∀ i, ∃ j, Nonempty ((X i)⟦(1 : ℤ)⟧ ≅ X j)) {F : C}
     (hF : ∀ (i : ι) (a : X i ⟶ F), a = 0) (i : ι) (a : X i ⟶ F⟦(-1 : ℤ)⟧) : a = 0 := by
   obtain ⟨j, ⟨e⟩⟩ := hsh i
   let c := shiftFunctorCompIsoId C (-1 : ℤ) 1 (by norm_num)
@@ -64,15 +85,17 @@ theorem orth_shift_neg_one (hsh : ∀ i, ∃ j, Nonempty ((X i)⟦(1 : ℤ)⟧ �
     rw [← cancel_epi e.inv, ← cancel_mono (c.hom.app F), Category.assoc, h1, comp_zero, zero_comp]
   exact (shiftFunctor C (1 : ℤ)).map_injective (by rw [h2, Functor.map_zero])
 
-end
+end Shift
 
-variable {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
+section Pretriangulated
+
+variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
 /-- Let `A ⟶ B ⟶ K ⟶ A[1]` be a distinguished triangle and `ω` an object such that
 `Hom(ω, A) ⟶ Hom(ω, B)` is surjective and `Hom(ω[-1], A) ⟶ Hom(ω[-1], B)` is injective.  Then
 `Hom(ω, K) = 0`. -/
-theorem eq_zero_of_distTriang {A B K : C} (η : A ⟶ B) (p : B ⟶ K) (δ : K ⟶ A⟦(1 : ℤ)⟧)
+theorem hom_eq_zero_of_distTriang {A B K : C} (η : A ⟶ B) (p : B ⟶ K) (δ : K ⟶ A⟦(1 : ℤ)⟧)
     (h : Triangle.mk η p δ ∈ distTriang C) (ω : C)
     (hsurj : ∀ g : ω ⟶ B, ∃ g' : ω ⟶ A, g = g' ≫ η)
     (hinj : ∀ g : ω⟦(-1 : ℤ)⟧ ⟶ A, g ≫ η = 0 → g = 0) (f : ω ⟶ K) : f = 0 := by
@@ -93,9 +116,7 @@ theorem eq_zero_of_distTriang {A B K : C} (η : A ⟶ B) (p : B ⟶ K) (δ : K �
   change (v ≫ η) ≫ p = 0
   rw [Category.assoc, h12, comp_zero]
 
-section
-
-variable {ι : Type*} (X : ι → C)
+variable {ι : Type w} (X : ι → C)
 
 /-- **Spanning-family criterion for an isomorphism.**  Let `X` be a family of objects of a
 pretriangulated category, stable under `[1]` and `[-1]` up to isomorphism.  A morphism
@@ -109,13 +130,13 @@ theorem isIso_of_spanning (hsh : ∀ i, ∃ j, Nonempty ((X i)⟦(1 : ℤ)⟧ �
   obtain ⟨K, p, δ, h⟩ := distinguished_cocone_triangle η
   have key : ∀ ω : C, (Function.Bijective fun a : ω ⟶ A => a ≫ η) →
       (Function.Bijective fun a : ω⟦(-1 : ℤ)⟧ ⟶ A => a ≫ η) → ∀ f : ω ⟶ K, f = 0 :=
-    fun ω h₁ h₂ f => eq_zero_of_distTriang η p δ h ω
+    fun ω h₁ h₂ f => hom_eq_zero_of_distTriang η p δ h ω
       (fun g => (h₁.2 g).imp fun _ hg => hg.symm)
       (fun g hg => h₂.1 (by simpa only [zero_comp] using hg)) f
   have hK : ∀ (i : ι) (a : X i ⟶ K), a = 0 := fun i => by
     obtain ⟨j, ⟨e⟩⟩ := hsh' i
     exact key _ (hX i) (bijective_comp_of_iso e.symm η (hX j))
-  have hK0 : 𝟙 K = 0 := key K (horth K hK) (horth _ (orth_shift_neg_one X hsh hK)) _
+  have hK0 : 𝟙 K = 0 := key K (horth K hK) (horth _ (hom_shift_neg_one_eq_zero X hsh hK)) _
   exact (Triangle.isZero₃_iff_isIso₁ _ h).1 ((IsZero.iff_id_eq_zero K).2 hK0)
 
 /-- **Spanning-family criterion for an equivalence.**  Let `X` be a family of objects of a
@@ -168,6 +189,6 @@ theorem isEquivalence_of_spanning (hsh : ∀ i, ∃ j, Nonempty ((X i)⟦(1 : �
         exact bijective_comp_of_iso e.symm _ (hcounit F B))
   exact adj.toEquivalence.isEquivalence_functor
 
-end
+end Pretriangulated
 
 end RelativeFM.SphericalTwist

@@ -5293,155 +5293,83 @@ The following result is used extensively in the proof of \Cref{lem:base_change_r
 	Under these identifications, the first morphism in \eqref{eq:base_change_relative_dual} is the canonical pullback-Hom morphism of
 	\cite[\href{https://stacks.math.columbia.edu/tag/08JF}{Tag 08JF}]{StacksProject}.
 
-	Choose $P\in \operatorname{Perf}(X)$ such that $\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(P,\mathcal{O}_X)$ is a compact generator of $D_{\operatorname{qc}}(X)$ (e.g.\ the dual of a compact generator, as the double duality morphism of a perfect complex is an isomorphism).
-	Since $g^\prime$ is quasi-affine, \Cref{lem:pullback_compact_generator,lem:gortz_wedhorn_internal_hom} show that $\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(g^\prime)^\ast P,\mathcal{O}_{X^\prime}) \cong \mathbf{L}(g^\prime)^\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(P,\mathcal{O}_X)$ is a compact generator of $D_{\operatorname{qc}}(X^\prime)$.
+	The compatibilities of the relative cup product and of the trace with base change that enter the argument can be taken from \cite[\href{https://stacks.math.columbia.edu/tag/0H9A}{Tags 0H9A} and \href{https://stacks.math.columbia.edu/tag/0E5L}{0E5L}]{StacksProject}, but we provide a different argument, in which both follow from the calculus of mates of \Cref{sec:mates}.
+
+	In a symmetric monoidal category, we say that a morphism $e\colon I\otimes K \to L$ \textbf{exhibits $I$ as an internal Hom from $K$ to $L$} if, for every object $T$, the map
+	\begin{displaymath}
+		\operatorname{Hom}(T,I) \to \operatorname{Hom}(T\otimes K,L), \qquad h\mapsto e\circ (h\otimes 1_K)
+	\end{displaymath}
+	is bijective.
+	We use three facts.
+	\begin{enumerate}[label=(\alph*)]
+		\item If $e\colon I\otimes K \to L$ and $e^\prime\colon I^\prime\otimes K \to L$ both exhibit an internal Hom from $K$ to $L$, and $\phi\colon I \to I^\prime$ satisfies $e^\prime\circ(\phi\otimes 1_K)=e$, then $\phi$ is an isomorphism.
+		This is the Yoneda lemma.
+		\item For $K\in D_{\operatorname{qc}}(X)$, the composite
+		\begin{equation}
+			\label{eq:duality_via_trace}
+			\begin{aligned}
+				&\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{R}f_\ast K
+				\\&\to \mathbf{R}f_\ast( \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S) \otimes^{\mathbf{L}} K)
+				\\&\to \mathbf{R}f_\ast f^\times\mathcal{O}_S \xrightarrow{\operatorname{Tr}_f} \mathcal{O}_S
+			\end{aligned}
+		\end{equation}
+		of the relative cup product, the evaluation, and the counit of $\mathbf{R}f_\ast\dashv f^\times$ exhibits $\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S)$ as an internal Hom from $\mathbf{R}f_\ast K$ to $\mathcal{O}_S$.
+		Indeed, the isomorphism of \Cref{lem:neeman23lem5_3} is the morphism adjoint to this composite.
+		The same holds for $f^\prime$.
+		\item Let $M\in \operatorname{Perf}(S)$, and let $e\colon I\otimes^{\mathbf{L}} M \to \mathcal{O}_S$ exhibit $I$ as an internal Hom from $M$ to $\mathcal{O}_S$.
+		Then the composite $\mathbf{L}g^\ast I\otimes^{\mathbf{L}} \mathbf{L}g^\ast M \cong \mathbf{L}g^\ast(I\otimes^{\mathbf{L}} M) \to \mathbf{L}g^\ast\mathcal{O}_S \cong \mathcal{O}_{S^\prime}$ exhibits $\mathbf{L}g^\ast I$ as an internal Hom from $\mathbf{L}g^\ast M$ to $\mathcal{O}_{S^\prime}$.
+		Indeed, by (a), $I$ is a dual of the dualizable object $M$ with evaluation $e$, and a monoidal functor preserves duals.
+	\end{enumerate}
+
+	Choose a compact generator $P$ of $D_{\operatorname{qc}}(X)$; it is perfect \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}.
+	Since $g^\prime$ is quasi-affine, \Cref{lem:pullback_compact_generator} shows that $\mathbf{L}(g^\prime)^\ast P$ is a compact generator of $D_{\operatorname{qc}}(X^\prime)$.
 	By \Cref{lem:zero_iff_pushforward_zero}, it is enough to show:
 	\begin{equation}
 		\label{eq:pushforward_generator_test}
-		\mathbf{R}f^\prime_\ast
-		(
-		\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}
-		(\mathbf{L}(g^\prime)^\ast P,\mathcal{O}_{X^\prime})
-		\otimes^{\mathbf{L}}
-		\operatorname{cone}(\theta_E)
-		)
-		\cong 0.
+		\mathbf{R}f^\prime_\ast ( \operatorname{cone}(\theta_E) \otimes^{\mathbf{L}} \mathbf{L}(g^\prime)^\ast P ) \cong 0.
 	\end{equation}
-	%%NOTE:
-	% for every $n\in\mathbb{Z}$,
-	% \begin{displaymath}
-	%     \begin{aligned}
-	%         &\operatorname{Hom}(\mathbf{L}(g^\prime)^\ast P, \operatorname{cone}(\theta_E)[n])
-	%         \\&\cong \operatorname{Hom}(\mathcal{O}_{X^\prime}, \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(g^\prime)^\ast P,\mathcal{O}_{X^\prime})\otimes^{\mathbf{L}}  \operatorname{cone}(\theta_E)[n])
-	%         \\&\cong \operatorname{Hom}_{S^\prime} (\mathcal{O}_{S^\prime}, \mathbf{R}f^\prime_\ast (  \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (\mathbf{L}(g^\prime)^\ast P,\mathcal{O}_{X^\prime}) \otimes^{\mathbf{L}} \operatorname{cone}(\theta_E))[n])
-	%         \\&\cong 0.
-	%     \end{aligned}
-	% \end{displaymath}
-	% Since $\mathbf{L}(g^\prime)^\ast P$ compactly generates $D_{\operatorname{qc}}(X^\prime)$, this implies $\operatorname{cone}(\theta_E)\cong0$.
+	Set $K := \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(P,\mathcal{O}_X)\otimes^{\mathbf{L}} E$.
+	Then $K\in D^b_{\operatorname{coh}}(X)$ is $f$-perfect, and so $\theta_K$ is defined.
+	As $P$ is dualizable, there are isomorphisms $\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(E,f^\times\mathcal{O}_S)\otimes^{\mathbf{L}} P \cong \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S)$, and similarly on $X^\prime$ for $\mathbf{L}(g^\prime)^\ast P$ and $\mathbf{L}(g^\prime)^\ast K$ \cite[\href{https://stacks.math.columbia.edu/tag/08J9}{Tags 08J9} and \href{https://stacks.math.columbia.edu/tag/08JJ}{08JJ}]{StacksProject}.
+	Under these isomorphisms and \Cref{lem:gortz_wedhorn_internal_hom}, the morphism $\theta_E\otimes^{\mathbf{L}} \mathbf{L}(g^\prime)^\ast P$ identifies with $\theta_K$.
+	Consequently, it suffices to show that $\mathbf{R}f^\prime_\ast(\theta_K)$ is an isomorphism.
+	Since $E$ is $f$-perfect and pseudocoherent, \Cref{lem:f_perf_implies_perf_preserved} gives $\mathbf{R}f_\ast K\in \operatorname{Perf}(S)$.
 
-	By \cite[\href{https://stacks.math.columbia.edu/tag/08J9}{Tags 08J9} and \href{https://stacks.math.columbia.edu/tag/08JJ}{08JJ}]{StacksProject}
-	and \Cref{lem:gortz_wedhorn_internal_hom}, the morphism
+	By the construction of the pullback-Hom morphism \cite[\href{https://stacks.math.columbia.edu/tag/08JF}{Tag 08JF}]{StacksProject}, $\theta_K$ is the unique morphism whose composition (after tensoring with $\mathbf{L}(g^\prime)^\ast K$) with the evaluation of $\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(g^\prime)^\ast K,(f^\prime)^\times\mathcal{O}_{S^\prime})$ is
 	\begin{displaymath}
-		\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}
-		(\mathbf{L}(g^\prime)^\ast P,\mathcal{O}_{X^\prime})
-		\otimes^{\mathbf{L}}\theta_E
-	\end{displaymath}
-	identifies with $\theta_{P\otimes^{\mathbf{L}}E}$.
-	Consequently, it suffices to show that $\mathbf{R}f^\prime_\ast (\theta_{P\otimes^{\mathbf{L}}E})$ is an isomorphism.
-	Since $E$ is $f$-perfect and $P$ is perfect, \Cref{lem:f_perf_implies_perf_preserved} gives $\mathbf{R}f_\ast(P\otimes^{\mathbf{L}}E) \in\operatorname{Perf}(S)$.
-	For any $A\in D^-_{\operatorname{coh}}(X)$, denote by
-	\begin{displaymath}
-		\xi_f(A)\colon
-		\mathbf{R}f_\ast
-		\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (A,f^!\mathcal{O}_S)
-		\to \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{R}f_\ast A,\mathcal{O}_S)
-	\end{displaymath}
-	the duality morphism from \cite[\href{https://stacks.math.columbia.edu/tag/0E58}{Tags 0E58} and \href{https://stacks.math.columbia.edu/tag/0GG4}{0GG4}]{StacksProject}.
-	Define $\xi_{f^\prime}$ similarly.
-	These are isomorphisms by \cite[\href{https://stacks.math.columbia.edu/tag/0GG5}{Tag 0GG5}]{StacksProject}.
-	By the construction of $\xi_f(P\otimes^{\mathbf{L}}E)$ \cite[\href{https://stacks.math.columbia.edu/tag/0E57}{Tags 0E57}, \href{https://stacks.math.columbia.edu/tag/0B6C}{0B6C}, and \href{https://stacks.math.columbia.edu/tag/0E5K}{0E5K}]{StacksProject}, its adjunct is the composite
-	\begin{equation}
-		\label{eq:duality_via_trace}
 		\begin{aligned}
-			&\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}
-			(P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}}
-			\mathbf{R}f_\ast(P\otimes^{\mathbf{L}}E)
-			\\&\to\mathbf{R}f_\ast(  \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}} (P\otimes^{\mathbf{L}}E))
-			\\&\to \mathbf{R}f_\ast f^!\mathcal{O}_S \xrightarrow{\operatorname{Tr}_f} \mathcal{O}_S.
+			&\mathbf{L}(g^\prime)^\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{L}(g^\prime)^\ast K
+			\\&\cong \mathbf{L}(g^\prime)^\ast ( \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S) \otimes^{\mathbf{L}} K)
+			\\&\to \mathbf{L}(g^\prime)^\ast f^\times\mathcal{O}_S \xrightarrow{\beta_{f,g}(\mathcal{O}_S)} (f^\prime)^\times \mathbf{L}g^\ast\mathcal{O}_S \cong (f^\prime)^\times\mathcal{O}_{S^\prime}.
 		\end{aligned}
-	\end{equation}
-	The analogous description holds for $\xi_{f^\prime} (\mathbf{L}(g^\prime)^\ast(P\otimes^{\mathbf{L}}E))$.
-
-	For $A\in D_{\operatorname{qc}}(X)$, denote by
-	\begin{displaymath}
-		\alpha_A\colon
-		\mathbf{L}g^\ast\mathbf{R}f_\ast A
-		\to \mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast A
 	\end{displaymath}
-	the canonical pullback-pushforward base change morphism \cite[\href{https://stacks.math.columbia.edu/tag/07A7}{Tag 07A7}]{StacksProject}.
-	Since $f$ is flat, $\alpha_A$ is an isomorphism by \cite[\href{https://stacks.math.columbia.edu/tag/08IR}{Tag 08IR}]{StacksProject},
-	see also \Cref{lem:characterize_tor-independence}.
 
-	We claim that the following diagram commutes:
+	Denote by $\vartheta\colon \mathbf{L}g^\ast\mathbf{R}f_\ast \to \mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast$ the base change morphism of \Cref{def:upper_star_lower_star_bc}.
+	Since $f$ is flat, $\vartheta$ is an isomorphism by \Cref{lem:characterize_tor-independence}.
+	By (b) and (c), the pullback along $g$ of \eqref{eq:duality_via_trace} exhibits $\mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S)$ as an internal Hom from $\mathbf{L}g^\ast\mathbf{R}f_\ast K$ to $\mathcal{O}_{S^\prime}$.
+	By (b) for $f^\prime$ and the isomorphism $\vartheta_K$, the analog of \eqref{eq:duality_via_trace} for $f^\prime$ and $\mathbf{L}(g^\prime)^\ast K$ exhibits $\mathbf{R}f^\prime_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(g^\prime)^\ast K,(f^\prime)^\times\mathcal{O}_{S^\prime})$ as an internal Hom from $\mathbf{L}g^\ast\mathbf{R}f_\ast K$ to $\mathcal{O}_{S^\prime}$.
+	We claim that the morphism
 	\begin{equation}
 		\label{diag:relative_dual_base_change_compatibility}
-		\begin{tikzcd}
-			{\mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S)} & \\
-			{\mathbf{R}f^\prime_\ast\mathbf{L}(g^\prime)^\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S)} \\
-			& {\mathbf{L}g^\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (     \mathbf{R}f_\ast(P\otimes^{\mathbf{L}}E),     \mathcal{O}_S )} \\
-			{\mathbf{R}f^\prime_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (     \mathbf{L}(g^\prime)^\ast     (P\otimes^{\mathbf{L}}E),     (f^\prime)^!\mathcal{O}_{S^\prime} )} & {\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (     \mathbf{L}g^\ast     \mathbf{R}f_\ast(P\otimes^{\mathbf{L}}E),     \mathcal{O}_{S^\prime} )} \\
-			\\
-			{\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (     \mathbf{R}f^\prime_\ast     \mathbf{L}(g^\prime)^\ast     (P\otimes^{\mathbf{L}}E),     \mathcal{O}_{S^\prime} ).}
-			\arrow["{\alpha_{\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}     (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S)}}"', from=1-1, to=2-1]
-			\arrow["{\mathbf{L}g^\ast     \xi_f(P\otimes^{\mathbf{L}}E)}", from=1-1, to=3-2]
-			\arrow["{\mathbf{R}f^\prime_\ast     (\theta_{P\otimes^{\mathbf{L}}E})}"', from=2-1, to=4-1]
-			\arrow[from=3-2, to=4-2]
-			\arrow["{\xi_{f^\prime}     (\mathbf{L}(g^\prime)^\ast     (P\otimes^{\mathbf{L}}E))}"', from=4-1, to=6-1]
-			\arrow["{\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}     (\alpha^{-1}_{P\otimes^{\mathbf{L}}E},1)}", from=4-2, to=6-1]
-		\end{tikzcd}
+		\mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S)
+		\xrightarrow{\vartheta}
+		\mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(K,f^\times\mathcal{O}_S)
+		\xrightarrow{\mathbf{R}f^\prime_\ast(\theta_K)}
+		\mathbf{R}f^\prime_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(g^\prime)^\ast K,(f^\prime)^\times\mathcal{O}_{S^\prime})
 	\end{equation}
-	The unlabeled right vertical morphism is the canonical pullback-Hom morphism \cite[\href{https://stacks.math.columbia.edu/tag/08JF}{Tag 08JF}]{StacksProject}.
-	It is an isomorphism by  \Cref{lem:gortz_wedhorn_internal_hom}, since
-	$\mathbf{R}f_\ast(P\otimes^{\mathbf{L}}E)$ is perfect.
-
-	We verify the commutativity of \eqref{diag:relative_dual_base_change_compatibility}.
-	By tensor-Hom adjunction \cite[\href{https://stacks.math.columbia.edu/tag/08J7}{Tag 08J7}]{StacksProject}, it suffices to show that the two boundary morphisms give the same morphism
+	is compatible with these two evaluations.
+	This follows from three compatibilities.
+	First, $\vartheta$ is compatible with the relative cup products of $f$ and $f^\prime$.
+	Indeed, the relative cup product is the lax monoidal structure that $\mathbf{R}f_\ast$ receives from its monoidal left adjoint $\mathbf{L}f^\ast$ \cite[\href{https://stacks.math.columbia.edu/tag/0B6C}{Tag 0B6C}]{StacksProject}, $\vartheta$ is the right mate of the monoidal isomorphism $\mathbf{L}(f^\prime)^\ast\mathbf{L}g^\ast \cong \mathbf{L}(g^\prime)^\ast\mathbf{L}f^\ast$ (\Cref{def:right_upper_star_lower_star_bc}), and the mate of a monoidal transformation is compatible with these lax monoidal structures by \Cref{lem:morph_adj} and the triangle identities.
+	Second, the description of $\theta_K$ above and the naturality of $\vartheta$ give the compatibility with the evaluations.
+	Third, the trace morphisms satisfy
 	\begin{displaymath}
-		\mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast
-		(P\otimes^{\mathbf{L}}E)
-		\to\mathcal{O}_{S^\prime}.
+		\operatorname{Tr}_{f^\prime}\circ \mathbf{R}f^\prime_\ast(\beta_{f,g}(\mathcal{O}_S)) \circ \vartheta_{f^\times\mathcal{O}_S} = \mathbf{L}g^\ast(\operatorname{Tr}_f),
 	\end{displaymath}
-	The morphism obtained from right boundary is
-	\begin{displaymath}
-		\begin{aligned}
-			& \mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S)
-			\otimes^{\mathbf{L}} \mathbf{R}f^\prime_\ast
-			\mathbf{L}(g^\prime)^\ast
-			(P\otimes^{\mathbf{L}}E)
-			\\&\xrightarrow{1\otimes  \alpha_{P\otimes^{\mathbf{L}}E}^{-1}}\mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{L}g^\ast\mathbf{R}f_\ast (P\otimes^{\mathbf{L}}E)
-			\\&\to \mathbf{L}g^\ast\mathbf{R}f_\ast f^!\mathcal{O}_S \xrightarrow{\mathbf{L}g^\ast\operatorname{Tr}_f} \mathcal{O}_{S^\prime},
-		\end{aligned}
-	\end{displaymath}
-	where the unlabeled morphism is the pullback of the relative cup
-	product followed by evaluation.
-	The morphism obtained from the left boundary is
-	\begin{displaymath}
-		\begin{aligned}
-			&\mathbf{L}g^\ast\mathbf{R}f_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast (P\otimes^{\mathbf{L}}E)
-			\\&\xrightarrow{\alpha_{\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S)} \otimes1}
-			\mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast
-			\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast (P\otimes^{\mathbf{L}}E)
-			\\&\to\mathbf{R}f^\prime_\ast ( \mathbf{L}(g^\prime)^\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (P\otimes^{\mathbf{L}}E,f^!\mathcal{O}_S) \otimes^{\mathbf{L}} \mathbf{L}(g^\prime)^\ast (P\otimes^{\mathbf{L}}E))
-			\\&\to\mathbf{R}f^\prime_\ast(\operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(g^\prime)^\ast (P\otimes^{\mathbf{L}}E), (f^\prime)^!\mathcal{O}_{S^\prime}) \otimes^{\mathbf{L}} \mathbf{L}(g^\prime)^\ast (P\otimes^{\mathbf{L}}E))
-			\\&\to\mathbf{R}f^\prime_\ast (f^\prime)^!\mathcal{O}_{S^\prime} \xrightarrow{\operatorname{Tr}_{f^\prime}} \mathcal{O}_{S^\prime}.
-		\end{aligned}
-	\end{displaymath}
-	Here the second arrow is the relative cup product, the third is
-	induced by $\theta_{P\otimes^{\mathbf{L}}E}$, and the fourth is
-	evaluation.
-
-	These two morphisms agree.
-	Indeed, the relative cup product is compatible with base change by \cite[\href{https://stacks.math.columbia.edu/tag/0H9A}{Tag 0H9A}]{StacksProject}.
-	The first arrow in $\theta_{P\otimes^{\mathbf{L}}E}$ is constructed by pulling back the evaluation morphism, and the required compatibility is the
-	construction of \cite[\href{https://stacks.math.columbia.edu/tag/08JG}{Tag 08JG}]{StacksProject}.
-	Finally, \cite[\href{https://stacks.math.columbia.edu/tag/0E5L}{Tag 0E5L}]{StacksProject} gives the commutative diagram
-	\begin{displaymath}
-		\begin{tikzcd}
-			{\mathbf{L}g^\ast\mathbf{R}f_\ast
-			f^!\mathcal{O}_S} && {\mathcal{O}_{S^\prime}}
-			\\{\mathbf{R}f^\prime_\ast \mathbf{L}(g^\prime)^\ast f^!\mathcal{O}_S} && {\mathbf{R}f^\prime_\ast (f^\prime)^!\mathcal{O}_{S^\prime}.}
-			\arrow["{\mathbf{L}g^\ast\operatorname{Tr}_f}", from=1-1,to=1-3]
-			\arrow["{\alpha_{f^!\mathcal{O}_S}}"', from=1-1,to=2-1]
-			\arrow["{\mathbf{R}f^\prime_\ast(\beta_{f,g}(\mathcal{O}_S))}"',from=2-1,to=2-3]
-			\arrow["{\operatorname{Tr}_{f^\prime}}"', from=2-3,to=1-3]
-		\end{tikzcd}
-	\end{displaymath}
-	expressing compatibility with the trace morphisms
-	(this is also just \Cref{def:upper_star_upper_cross_bc1,lem:morph_adj2}).
-	Hence, \eqref{diag:relative_dual_base_change_compatibility} commutes.
-	Every morphism in \eqref{diag:relative_dual_base_change_compatibility}, except possibly $\mathbf{R}f^\prime_\ast(\theta_{P\otimes^{\mathbf{L}}E})$, is an isomorphism.
-	Thus, $\mathbf{R}f^\prime_\ast (\theta_{P\otimes^{\mathbf{L}}E})$ is an isomorphism (e.g.\ use commutativity of \eqref{diag:relative_dual_base_change_compatibility}).
-	This completes the proof.
+	because $\beta_{f,g}$ is the right mate of $\vartheta^{-1}$ with respect to $\mathbf{R}f_\ast\dashv f^\times$ and $\mathbf{R}f^\prime_\ast\dashv (f^\prime)^\times$ (\Cref{def:upper_star_upper_cross_bc1,lem:morph_adj2}).
+	By (a), the morphism \eqref{diag:relative_dual_base_change_compatibility} is an isomorphism.
+	As $\vartheta$ is an isomorphism, so is $\mathbf{R}f^\prime_\ast(\theta_K)$.
+	Note that the argument does not use that $\beta_{f,g}(\mathcal{O}_S)$ is an isomorphism.
 \end{proof}
 
 We will now show existence of Fourier--Mukai right and left adjoints (\Cref{prop:right_adjoint_pullback1,lem:left_adjoint}) and preservation of the right-adjoint and left-adjoint kernels under base change (\Cref{prop:right_adjoint_pullback2,prop:left_adjoint_pullback}).
@@ -6526,29 +6454,66 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 
 \begin{proof}
 	[Proof of \Cref{thm:elliptic_fibration_autoequivalence}]
-	We start with an observation.
-	In this paragraph, fix $p\in |X|$. Choose a representative $\operatorname{Spec}(k)\to X$ of $p$ such that $Y \times_X \operatorname{Spec}(k)$ is geometrically connected, of Krull dimension one, genus one, and with trivial dualizing sheaf.
-	Let $\overline{k}$ be an algebraic closure of $k$. Since $Y \times_X \operatorname{Spec}(k)$ is geometrically integral, \cite[\href{https://stacks.math.columbia.edu/tag/0FD2}{Tag 0FD2}]{StacksProject} shows that
-	\begin{displaymath}
-		H^0(Y \times_X \operatorname{Spec}(\overline{k}), \mathcal{O}_{Y \times_X \operatorname{Spec}(\overline{k})}) = \overline{k}.
-	\end{displaymath}
-	By base change, $Y \times_X \operatorname{Spec}(\overline{k})$ is proper and Gorenstein over $\overline{k}$, and so \cite[\href{https://stacks.math.columbia.edu/tag/0A26}{Tag 0A26}]{StacksProject} implies $Y \times_X \operatorname{Spec}(\overline{k})$ is also projective over $\overline{k}$. Moreover, from \cite[\href{https://stacks.math.columbia.edu/tag/0BY9}{Tag 0BY9}]{StacksProject}, $Y \times_X \operatorname{Spec}(\overline{k})$ has genus one. Using \cite[\href{https://stacks.math.columbia.edu/tag/0FW1}{Tag 0FW1}]{StacksProject}, we see that $Y \times_X \operatorname{Spec}(\overline{k})$ has trivial dualizing sheaf.
-	Thus, for every $p\in |X|$, we have a representative of $p$ from an algebraically closed field such that the fiber of $f$ is projective, geometrically connected, of Krull dimension one, genus one, and with trivial dualizing sheaf.
-	Write $K=\mathcal{I}_{\Delta_f}$, so that $K^r$ denotes the kernel of the integral transform from \Cref{prop:right_adjoint_pullback1} which is right adjoint to $\Phi_{\mathcal{I}_{\Delta_f}}$ on $D_{\operatorname{qc}}$.
+	By \Cref{thm:descent_ascent}, the claim reduces to the fibers of $f$ over closed points.
+	For these, one can use \cite[Proposition 2.16 \& \S 3.4.1]{Ruiperez/Hernandez/Martin/SanchodeSalas:2009} after passing to an algebraic closure, but we provide a different argument, which uses spherical twists \cite{Siedel/Thomas:2001} and works over the residue field itself.
 
-	Now, back to the proof.
+	We start with the reduction.
 	Since $f$ is proper, the diagonal $\Delta_f$ is a closed immersion.
-	Hence, $\mathcal{I}_{\Delta_f}$ is the negative shift of the cone of the unit $\mathcal{O}_{Y \times_X Y}\to \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y$.
-	Note that \Cref{lem:ideal_sheaf_relatively_perfect} shows that $\mathcal{I}_{\Delta_f}$ is relatively perfect over $Y$.
-	By \Cref{prop:right_adjoint_pullback1}, $K^r$ is bounded and pseudocoherent.
+	Denote by $C_f$ the cone of the unit $\mathcal{O}_{Y \times_X Y}\to \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y$, so that $\mathcal{I}_{\Delta_f}\cong C_f[-1]$.
+	As $f$ is flat, \Cref{lem:ideal_sheaf_relatively_perfect} shows that $\mathcal{I}_{\Delta_f}$ is relatively perfect over each factor $Y$, and it is a bounded pseudocoherent complex.
 	Fix a closed point $p\in |X|$.
-	Choose a representative $t\colon \operatorname{Spec}(k)\to X$ of $p$ with $k$ algebraically closed representatives constructed in the first paragraph.
-	From \Cref{prop:right_adjoint_pullback2}, we know that $\Phi_{\mathbf{L}(t^\prime)^\ast \mathcal{I}_{\Delta_f}}$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K^r}$ remain an adjoint pair.
+	Choose a representative $t\colon \operatorname{Spec}(k)\to X$ of $p$ as in \Cref{rem:elliptic_fibration}.
+	Set $C:= Y \times_X \operatorname{Spec}(k)$, and denote by $\pi\colon C \to \operatorname{Spec}(k)$ the projection.
+	The morphism $t$ is affine \cite[\href{https://stacks.math.columbia.edu/tag/09TF}{Tag 09TF}]{StacksProject}, and so \Cref{prop:derived_pullback_ideal_sheaf} gives $\mathbf{L}(t^\prime)^\ast \mathcal{I}_{\Delta_f} \cong \mathcal{I}_{\Delta_\pi}$.
+	By \Cref{thm:descent_ascent}, it suffices to show that $\Phi_{\mathcal{I}_{\Delta_\pi}}$ is an autoequivalence of $D^b_{\operatorname{coh}}(C)$.
+	Denote by $C_\pi$ the cone of the unit $\mathcal{O}_{C \times_k C}\to \mathbf{R} (\Delta_\pi)_\ast \mathcal{O}_C$.
+	Since $\Phi_{C_\pi[-1]}\cong \Phi_{C_\pi}[-1]$, it suffices to show that $\Phi_{C_\pi}$ is an autoequivalence of $D^b_{\operatorname{coh}}(C)$.
 
-	By \Cref{prop:derived_pullback_ideal_sheaf}, we have $\mathbf{L}(t^\prime)^\ast \mathcal{I}_{\Delta_f} \cong \mathcal{I}_{\Delta_f^\prime}$.
-	Consequently, we have that $\Phi_{\mathbf{L}(t^\prime)^\ast \mathcal{I}_{\Delta_f}}$ is naturally isomorphic to $\Phi_{\mathcal{I}_{\Delta_f^\prime}}$ as endofunctors on $D^b_{\operatorname{coh}}(Y\times_X \operatorname{Spec}(k))$.
-	Since geometric integrality of the fibers implies irreducible components have the same Krull dimension (i.e.\ equidimensional fibers), \cite[Proposition 2.16 \& \S 3.4.1]{Ruiperez/Hernandez/Martin/SanchodeSalas:2009} implies that $\Phi_{\mathcal{I}_{\Delta_f^\prime}}$ is an autoequivalence of $D^b_{\operatorname{coh}}(Y\times_X \operatorname{Spec}(k))$.
-	Now, using \Cref{thm:descent_ascent}, the desired claim follows since we have checked $\Phi_{\mathbf{L}(t^\prime)^\ast \mathcal{I}_{\Delta_f}}$ is an equivalence for all closed points.
+	Next, we record the properties of $C$ that are used.
+	By base change, $C$ is a proper Gorenstein scheme over $k$, and it is geometrically integral, of Krull dimension one, and of genus one.
+	Hence, $H^0(C,\mathcal{O}_C)=k$ \cite[\href{https://stacks.math.columbia.edu/tag/0BUG}{Tag 0BUG}]{StacksProject}, $H^1(C,\mathcal{O}_C)$ is one-dimensional over $k$, and $H^n(C,\mathcal{O}_C)=0$ for $n\not\in\{0,1\}$ because $C$ has Krull dimension one.
+	Moreover, $C$ has trivial dualizing sheaf \cite[\href{https://stacks.math.columbia.edu/tag/0FW1}{Tag 0FW1}]{StacksProject}; that is, $\pi^! \mathcal{O}_{\operatorname{Spec}(k)}\cong \mathcal{O}_C[1]$.
+	In other words:
+	\begin{enumerate}[label=(\roman*)]
+		\item $\operatorname{Hom}(\mathcal{O}_C,\mathcal{O}_C[n])$ is $k$ for $n\in\{0,1\}$ and zero otherwise.
+		\item For $F\in D^b_{\operatorname{coh}}(C)$, the groups $\operatorname{Hom}(\mathcal{O}_C[n],F)\cong \mathcal{H}^{-n}(\mathbf{R}\pi_\ast F)$ are finite-dimensional over $k$ and vanish for all but finitely many $n$, because $\mathbf{R}\pi_\ast F\in D^b_{\operatorname{coh}}(\operatorname{Spec}(k))$.
+		\item For $F\in D^b_{\operatorname{coh}}(C)$, if $\operatorname{Hom}(\mathcal{O}_C[n],F)=0$ for all $n$, then $\operatorname{Hom}(F,\mathcal{O}_C[n])=0$ for all $n$.
+		Indeed, \Cref{lem:neeman187} and adjunction give
+		\begin{displaymath}
+			\operatorname{Hom}(F,\mathcal{O}_C[n]) \cong \operatorname{Hom}(F,\pi^!\mathcal{O}_{\operatorname{Spec}(k)}[n-1]) \cong \operatorname{Hom}(\mathbf{R}\pi_\ast F,\mathcal{O}_{\operatorname{Spec}(k)}[n-1]),
+		\end{displaymath}
+		and the hypothesis says $\mathbf{R}\pi_\ast F\cong 0$.
+	\end{enumerate}
+	Thus, $\mathcal{O}_C$ is a $1$-spherical object of $D^b_{\operatorname{coh}}(C)$ in the sense of \cite[Definition 2.9]{Siedel/Thomas:2001}.
+
+	We identify $\Phi_{C_\pi}$ with the twist along $\mathcal{O}_C$.
+	Denote by $p_1,p_2\colon C\times_k C \to C$ the projections.
+	For a fixed $F\in D^b_{\operatorname{coh}}(C)$, the functor $K\mapsto \Phi_K(F)$ is exact.
+	Applying it to the distinguished triangle $\mathcal{O}_{C \times_k C}\to \mathbf{R} (\Delta_\pi)_\ast \mathcal{O}_C \to C_\pi \to \mathcal{O}_{C \times_k C}[1]$ and using \Cref{lem:funct_on_kernel}, we obtain a distinguished triangle, natural in $F$,
+	\begin{displaymath}
+		\Phi_{\mathcal{O}_{C \times_k C}}(F) \to F \to \Phi_{C_\pi}(F) \to \Phi_{\mathcal{O}_{C \times_k C}}(F)[1].
+	\end{displaymath}
+	By flat base change, $\Phi_{\mathcal{O}_{C \times_k C}}(F) = \mathbf{R}(p_2)_\ast \mathbf{L}(p_1)^\ast F \cong \mathbf{L}\pi^\ast \mathbf{R}\pi_\ast F$, and under this isomorphism the first morphism of the triangle is the counit of $\mathbf{L}\pi^\ast\dashv \mathbf{R}\pi_\ast$.
+	Since $\mathbf{R}\pi_\ast F$ is the direct sum of its shifted cohomology, (ii) gives
+	\begin{displaymath}
+		\mathbf{L}\pi^\ast \mathbf{R}\pi_\ast F \cong \bigoplus_{n\in\mathbb{Z}} \operatorname{Hom}(\mathcal{O}_C[n],F)\otimes_k \mathcal{O}_C[n],
+	\end{displaymath}
+	and the counit is the evaluation morphism.
+	Hence, $\Phi_{C_\pi}$ is the twist functor along $\mathcal{O}_C$ of \cite[Definition 2.5]{Siedel/Thomas:2001}.
+	Moreover, $C_\pi$ is a bounded pseudocoherent complex which is relatively perfect over each factor $C$ (\Cref{lem:ideal_sheaf_relatively_perfect}), and so $\Phi_{C_\pi}$ has a left and a right adjoint on $D^b_{\operatorname{coh}}(C)$ by \Cref{lem:left_adjoint,cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh}.
+
+	Finally, we show that $T:=\Phi_{C_\pi}$ is an equivalence on $D^b_{\operatorname{coh}}(C)$, following \cite[Proposition 2.10]{Siedel/Thomas:2001} in the form of \cite[Proposition 8.6]{Huybrechts:2006}.
+	Let $\Omega$ consist of the objects $\mathcal{O}_C[n]$, $n\in\mathbb{Z}$, and of the objects $F$ with $\operatorname{Hom}(\mathcal{O}_C[n],F)=0$ for all $n$.
+	By (iii), $\Omega$ is a spanning class of $D^b_{\operatorname{coh}}(C)$.
+	If $\operatorname{Hom}(\mathcal{O}_C[n],F)=0$ for all $n$, then $\mathbf{L}\pi^\ast \mathbf{R}\pi_\ast F\cong 0$, and so $F \to T(F)$ is an isomorphism.
+	By (i), $\mathbf{L}\pi^\ast \mathbf{R}\pi_\ast \mathcal{O}_C\cong \mathcal{O}_C\oplus \mathcal{O}_C[-1]$, where the counit restricts to the identity on the first summand and to a generator of $\operatorname{Hom}(\mathcal{O}_C[-1],\mathcal{O}_C)$ on the second; hence, $T(\mathcal{O}_C)\cong \mathcal{O}_C$.
+	With (i) and (iii), the computation in loc.\ cit.\ shows that $T$ induces bijections on the groups $\operatorname{Hom}(A,B[n])$ for $A,B\in\Omega$.
+	As $T$ has a left and a right adjoint, it is fully faithful.
+	Let $H$ be the right adjoint of $T$, and let $G\in D^b_{\operatorname{coh}}(C)$ satisfy $H(G)\cong 0$.
+	Then $\operatorname{Hom}(T(A),G)=0$ for all $A$.
+	Taking $A=\mathcal{O}_C[n]$ gives $\operatorname{Hom}(\mathcal{O}_C[n],G)=0$ for all $n$, so that $G\cong T(G)$, and taking $A=G$ gives $\operatorname{Hom}(G,G)=0$.
+	Hence, $G\cong 0$, and so $T$ is an equivalence.
+	This completes the proof.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -7383,7 +7348,12 @@ This requires a placeholder:
 \end{lemma}
 
 \begin{proof}
-	The claim is known for schemes \cite[Theorem 3.2(iii)]{Neeman:2024}. Hence, the claim holds for the schematic locus of a quasi-compact quasi-separated algebraic space. We apply the induction principle \cite[\href{https://stacks.math.columbia.edu/tag/09IT}{Tag 09IT}]{StacksProject}. By \Cref{lem:etale_nbhd_preferred_class}, we finish the proof.
+	We apply the induction principle \cite[\href{https://stacks.math.columbia.edu/tag/09IT}{Tag 09IT}]{StacksProject}, starting from the empty open subspace.
+	The empty algebraic space satisfies P.E.C., as its derived category is zero.
+	Consider an elementary distinguished square $j\colon U \to W$ and $f\colon V \to W$ where $U$ and $W$ are quasi-compact open subspaces of the given algebraic space, $V$ is affine, and $U$ satisfies P.E.C.
+	The affine scheme $V$ satisfies P.E.C.\ \cite[Theorem 3.2(iii)]{Neeman:2024}.
+	Hence, $W$ satisfies P.E.C.\ by \Cref{lem:etale_nbhd_preferred_class}.
+	This completes the proof.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
