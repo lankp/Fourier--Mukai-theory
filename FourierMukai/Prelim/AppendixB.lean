@@ -80,7 +80,10 @@ structure on `G`, not only `ζ = G.commShiftIso 1`.  We therefore prove:
 * its degree-`n` iso is the inverse of the mate of `F.commShiftIso n` (`lemma_B10_commShiftIso`);
   for `n = 1` this says the paper's `ζ` is the one of Lemma B.5.
 
-The adjunction `(F, ξ) ⊣ (G, ζ)` in `Triang` is Mathlib's `Adjunction.IsTriangulated`.
+The manuscript's display "`(G, ζ) ⊣ (F, ξ)`" in item (1) of Lemma B.10 is a typo, confirmed by
+the authors, for `(F, ξ) ⊣ (G, ζ)`; the intended statement `(F, ξ) ⊣ (G, ζ)` is what is
+formalized (as Mathlib's `Adjunction.IsTriangulated`).  This is not a deviation from the
+paper's intent.
 The "similar statements for left adjoints" are not formalized.
 -/
 
@@ -597,12 +600,13 @@ theorem lemma_B10_exists :
 
 omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
   [Pretriangulated D] [F.IsTriangulated] in
-/-- **Lemma B.10(1)** (`lem:triadjoint_iff_adjoint`), uniqueness: there is a unique `ζ` for which
-the unit `η` is transnatural.  Any `CommShift ℤ` structure on the right adjoint `G` for which the
-unit is trinatural (equivalently transnatural, Lemma B.7) is Mathlib's
-`adj.rightAdjointCommShift ℤ`.  The paper's `ζ : GT ≅ TG` is the degree-`1` component of the
-`CommShift ℤ` structure, which in Mathlib is the data of `(G, ζ)` as a triangulated functor
-(`lemma_B10_commShiftIso`). -/
+/-- **Lemma B.10(1)** (`lem:triadjoint_iff_adjoint`), uniqueness.  Any `CommShift ℤ`
+structure on the right adjoint `G` for which the unit is trinatural is Mathlib's
+`adj.rightAdjointCommShift ℤ`.
+
+Deviation (stronger): Uniqueness holds among all `CommShift ℤ` structures on `G` for which the
+unit `η` is trinatural; the paper's uniqueness is among those `ζ` for which `(G, ζ)` is
+triangulated and both `η` and `ε` are trinatural. -/
 theorem lemma_B10_unique [inst : G.CommShift ℤ]
     (hη : IsTrinatural (𝟭 C) (F ⋙ G) adj.unit.app) :
     inst = adj.rightAdjointCommShift ℤ := by
