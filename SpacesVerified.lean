@@ -25,6 +25,7 @@ import SpacesVerified.Duality.Chi
 import SpacesVerified.Duality.Domination
 import SpacesVerified.Duality.EtaleShriek
 import SpacesVerified.Duality.FlatBaseChange
+import SpacesVerified.Duality.FlatBoundedBaseChange
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Duality.Kill
 import SpacesVerified.Duality.Lemma515

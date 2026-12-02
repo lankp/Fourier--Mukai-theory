@@ -534,6 +534,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat
+#check @RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
@@ -1129,6 +1131,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
