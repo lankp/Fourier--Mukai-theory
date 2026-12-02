@@ -1,9 +1,8 @@
 # LaTeX conventions for the manuscripts
 
-From the maintainer (1 December 2026, updated 2 December 2026).  Every piece of LaTeX written for the manuscripts in this
-repository (the replacement statements and proofs of `results/SUGGESTIONS.md`, and anything a
-task prepares for the papers) follows them.  The citation key for the Stacks Project in the
-current manuscripts is `StacksProject`.
+From the maintainer (2 December 2026).  Every piece of LaTeX written for the manuscripts in
+this repository (the LaTeX of `results/SUGGESTIONS.md`, and anything a task prepares for the
+papers) follows them.  The citation key for the Stacks Project is `StacksProject`.
 
 ## General
 
