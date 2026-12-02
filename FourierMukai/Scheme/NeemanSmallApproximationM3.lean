@@ -183,7 +183,7 @@ theorem exists_approximation_triangle_of_one_le (A : Type u) [CommRing A]
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   obtain ⟨E, D, f, g, h, hT, hE, hD⟩ := exists_approximation_triangle A H F hF
   refine ⟨E, D, f, g, h, hT, ?_, hD⟩
-  exact lemma31_2_mono (smallRingObject A H) (by omega : -N ≤ -1) (by omega : 1 ≤ N) E hE
+  exact envelope_mono (smallRingObject A H) (by omega : -N ≤ -1) (by omega : 1 ≤ N) E hE
 
 end
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Inputs
 import Spaces.LP26.StandardTStructure
 import Spaces.Statements.NonVacuity
@@ -20,15 +23,17 @@ pseudo-coherent in `D(X)`; if `X` is Noetherian, `𝒯^-_c = D^-_{coh,S}(X)` and
   class `P` of objects (the compact ones), LP26's `𝒯^-_c` (`sec:prelim_t-structures_t_structures`:
   for every `n > 0` a distinguished triangle `D → E → F → D[1]` with `D` compact and
   `F ∈ 𝒯^{≤ -n}`) and `𝒯^b_c = 𝒯^b ∩ 𝒯^-_c` (`𝒯^b` is Mathlib's `TStructure.bounded`).
-* `lemma_5_9`: for `E ∈ D_{qc,T}(X)` (the paper's `S` is `T` here, `S` being the base scheme),
-  `E ∈ 𝒯^-_c` for the standard `t`-structure iff `E` is pseudo-coherent in `D(𝒪_X)`.
-* `lemma_5_9_minus_noetherian`, `lemma_5_9_bounded_noetherian`: for `X` Noetherian,
-  `E ∈ 𝒯^-_c` iff `E` is bounded above with coherent cohomology sheaves, and `E ∈ 𝒯^b_c` iff `E`
-  is bounded with coherent cohomology sheaves; `lemma_5_9_minus_eq`, `lemma_5_9_bounded_eq` state
-  the equalities `𝒯^-_c = D^-_{coh,T}(X)`, `𝒯^b_c = D^b_{coh,T}(X)` as properties of objects of
+* `standardMinusC_iff_isPseudoCoherent`: for `E ∈ D_{qc,T}(X)` (the paper's `S` is `T` here, `S`
+  being the base scheme), `E ∈ 𝒯^-_c` for the standard `t`-structure iff `E` is pseudo-coherent in
   `D(𝒪_X)`.
-* `nonVacuity_lemma_5_9`, `nonVacuity_lemma_5_9_noetherian`: the hypotheses are satisfiable and
-  `𝒯^-_c` is not empty.
+* `standardMinusC_iff_of_isNoetherian`, `standardBoundedC_iff_of_isNoetherian`: for `X` Noetherian,
+  `E ∈ 𝒯^-_c` iff `E` is bounded above with coherent cohomology sheaves, and `E ∈ 𝒯^b_c` iff `E`
+  is bounded with coherent cohomology sheaves;
+  `exists_standardMinusC_iff_derivedCategoryBMinus_coh`,
+  `exists_standardBoundedC_iff_derivedCategoryBBounded_coh` state the equalities
+  `𝒯^-_c = D^-_{coh,T}(X)`, `𝒯^b_c = D^b_{coh,T}(X)` as properties of objects of `D(𝒪_X)`.
+* `standardMinusC_iff_isPseudoCoherent_nonVacuity`, `standardMinusC_iff_of_isNoetherian_nonVacuity`:
+  the hypotheses are satisfiable and `𝒯^-_c` is not empty.
 
 ## Proof
 
@@ -79,8 +84,8 @@ The tagged AxiomMath inputs `Supported.Tag0AEDInput` (0AED) and, from `Spaces/LP
 `PerfectQcohInput`, `Tag08HPInput` (08HP), `Tag073BInput` (073B (1)),
 `OpenSubspaceQuasiCompactInput` (06RV, 03IR, 03E4) and, for the Noetherian clauses,
 `Tag08IKInput` (08IK); nothing else.  Non-vacuity also uses the inputs of
-`Supported.lemma_A_9` and `Supported.AffineQuasiSeparatedInput`.  Stacks 08G8, 08FV (2),
-08FU (2) and the `t`-pseudo-coherence of objects of `D^{≤ t - 1}` are used through their proofs
+`Supported.dqcZ_compactlyGenerated` and `Supported.AffineQuasiSeparatedInput`.  Stacks 08G8, 08FV
+(2), 08FU (2) and the `t`-pseudo-coherence of objects of `D^{≤ t - 1}` are used through their proofs
 `perfectPseudoCoherent`, `tag08FVTwo`, `tag08FU2` and `pseudoCoherentFromOfIsLE`
 (`Spaces/LP26/Inputs.lean`, AxiomMath theorems in the `Spaces` import closure).
 -/
@@ -231,7 +236,7 @@ a `t`-structure of the preferred class, a hypothesis that only places the standa
 in the preferred class.  The statement as printed is
 `minusC_iff_isPseudoCoherent_of_inPreferredClass` (`Spaces/LP26/Coherence.lean`). -/
 @[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, first claim"]
-theorem lemma_5_9 (h0AED : Tag0AEDInput B S hS)
+theorem standardMinusC_iff_isPseudoCoherent (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
     (h073B : Tag073BInput B S hS) (hqcs : OpenSubspaceQuasiCompactInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [(qcohDerived X).IsTriangulated]
@@ -297,10 +302,12 @@ theorem standardTStructure_minus_iff [(qcohDerived X).IsTriangulated] (T : Set (
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, `? = -`: for `X` a Noetherian algebraic
 space and `T ⊆ |X|` closed with quasi-compact complement, an object `E` of `𝒯 = D_{qc,T}(X)` lies
 in `𝒯^-_c` iff it is bounded above with coherent cohomology sheaves, i.e. `E ∈ D^-_{coh,T}(X)`
-(from `lemma_5_9` and Stacks 08IK).  For the standard `t`-structure, without standard W.A., as
-`lemma_5_9`; LP26's form is `minusC_boundedC_iff_coherent_of_inPreferredClass`. -/
+(from `standardMinusC_iff_isPseudoCoherent` and Stacks 08IK).  For the standard `t`-structure,
+without standard W.A., as
+`standardMinusC_iff_isPseudoCoherent`; LP26's form is
+`minusC_boundedC_iff_coherent_of_inPreferredClass`. -/
 @[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, ? = -"]
-theorem lemma_5_9_minus_noetherian (h0AED : Tag0AEDInput B S hS)
+theorem standardMinusC_iff_of_isNoetherian (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [(qcohDerived X).IsTriangulated]
@@ -311,14 +318,15 @@ theorem lemma_5_9_minus_noetherian (h0AED : Tag0AEDInput B S hS)
       DerivedCategoryB.IsBoundedAbove E.obj.obj ∧
         ∀ i : ℤ, SheafOfModules.IsCoherentOnSite
           ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) i).obj E.obj.obj) :=
-  (lemma_5_9 X h0AED hpqc h08HP h073B hqcs hZ hN.1 hN.2.1 T hT hTc E).trans
+  (standardMinusC_iff_isPseudoCoherent X h0AED hpqc h08HP h073B hqcs hZ hN.1 hN.2.1 T hT hTc
+    E).trans
     (h08IK X.1 X.2 hZ hN E.obj.obj E.obj.property)
 
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, `? = b`: for `X` Noetherian, an object
 `E` of `𝒯 = D_{qc,T}(X)` lies in `𝒯^b_c = 𝒯^b ∩ 𝒯^-_c` iff it is bounded with coherent cohomology
 sheaves, i.e. `E ∈ D^b_{coh,T}(X)`. -/
 @[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, ? = b"]
-theorem lemma_5_9_bounded_noetherian (h0AED : Tag0AEDInput B S hS)
+theorem standardBoundedC_iff_of_isNoetherian (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [(qcohDerived X).IsTriangulated]
@@ -329,7 +337,7 @@ theorem lemma_5_9_bounded_noetherian (h0AED : Tag0AEDInput B S hS)
       DerivedCategoryB.IsBounded E.obj.obj ∧
         ∀ i : ℤ, SheafOfModules.IsCoherentOnSite
           ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) i).obj E.obj.obj) := by
-  have h := lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcs h08IK
+  have h := standardMinusC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcs h08IK
     hZ hN T hT hTc E
   have hp := standardTStructure_plus_iff X T E
   have hm := standardTStructure_minus_iff X T E
@@ -342,7 +350,7 @@ theorem lemma_5_9_bounded_noetherian (h0AED : Tag0AEDInput B S hS)
 `D(𝒪_X)`: for `X` Noetherian, `E ∈ D(𝒪_X)` is (the image of) an object of `𝒯^-_c` iff it is
 bounded above with coherent (and quasi-coherent) cohomology sheaves (`derivedCategoryBMinus` of
 `Spaces.coh X`, the body of `Spaces.DminusCoh X`) supported on `T`. -/
-theorem lemma_5_9_minus_eq (h0AED : Tag0AEDInput B S hS)
+theorem exists_standardMinusC_iff_derivedCategoryBMinus_coh (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [(qcohDerived X).IsTriangulated]
@@ -353,7 +361,7 @@ theorem lemma_5_9_minus_eq (h0AED : Tag0AEDInput B S hS)
     (∃ E' : DqcZ X T, (ιZ X T).obj E' = E ∧ standardMinusC X T E') ↔
       DerivedCategoryB.derivedCategoryBMinus (coh X) E ∧
         CohomologySupportedOn B S hS X.1 X.2 T E := by
-  have h := lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcs h08IK
+  have h := standardMinusC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcs h08IK
     hZ hN T hT hTc
   constructor
   · rintro ⟨E', rfl, hE'⟩
@@ -366,7 +374,7 @@ theorem lemma_5_9_minus_eq (h0AED : Tag0AEDInput B S hS)
 `D(𝒪_X)`: for `X` Noetherian, `E ∈ D(𝒪_X)` is (the image of) an object of `𝒯^b_c` iff it is
 bounded with coherent (and quasi-coherent) cohomology sheaves (`derivedCategoryBBounded` of
 `Spaces.coh X`) supported on `T`. -/
-theorem lemma_5_9_bounded_eq (h0AED : Tag0AEDInput B S hS)
+theorem exists_standardBoundedC_iff_derivedCategoryBBounded_coh (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [(qcohDerived X).IsTriangulated]
@@ -377,7 +385,7 @@ theorem lemma_5_9_bounded_eq (h0AED : Tag0AEDInput B S hS)
     (∃ E' : DqcZ X T, (ιZ X T).obj E' = E ∧ standardBoundedC X T E') ↔
       DerivedCategoryB.derivedCategoryBBounded (coh X) E ∧
         CohomologySupportedOn B S hS X.1 X.2 T E := by
-  have h := lemma_5_9_bounded_noetherian X h0AED hpqc h08HP h073B hqcs h08IK
+  have h := standardBoundedC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcs h08IK
     hZ hN T hT hTc
   constructor
   · rintro ⟨E', rfl, hE'⟩
@@ -391,9 +399,12 @@ theorem lemma_5_9_bounded_eq (h0AED : Tag0AEDInput B S hS)
 /-- **Non-vacuity of Lemma 5.9** (first claim): for every quasi-compact quasi-separated algebraic
 space `X` (for instance `X = h_{T₀}` with `T₀` affine, `Supported.nonVacuity_affine_univ`) and
 `T = |X|` (closed, with empty hence compact complement), `𝒯^-_c` contains the compact generator
-`P` of `D_{qc,T}(X)` (Stacks 0AEC, 0AED), and `lemma_5_9` applies to it: `P` is pseudo-coherent.
-The two instance arguments hold for every `X` (`nonVacuity_lemma_5_6_instances`). -/
-theorem nonVacuity_lemma_5_9 (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS)
+`P` of `D_{qc,T}(X)` (Stacks 0AEC, 0AED), and `standardMinusC_iff_isPseudoCoherent` applies to it:
+`P` is pseudo-coherent.
+The two instance arguments hold for every `X`
+(`isTriangulated_qcohDerived_and_cohomologySupportedOn`). -/
+theorem standardMinusC_iff_isPseudoCoherent_nonVacuity (h0AEC : Tag0AECInput B S hS)
+    (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [(qcohDerived X).IsTriangulated]
@@ -406,17 +417,20 @@ theorem nonVacuity_lemma_5_9 (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput
   have hcl : _root_.IsClosed (Set.univ : Set (points B S hS X.1)) := isClosed_univ
   have hco : _root_.IsCompact (Set.univ : Set (points B S hS X.1))ᶜ := by
     rw [Set.compl_univ]; exact isCompact_empty
-  obtain ⟨P, -, hPc, -⟩ := lemma_A_9_generator h0AEC h0AED X hqc hZ hqs Set.univ hcl hco
+  obtain ⟨P, -, hPc, -⟩ := exists_perfect_compact_generator h0AEC h0AED X hqc hZ
+    hqs Set.univ hcl hco
   have hP := standardMinusC_of_isCompactObject X Set.univ P hPc
   exact ⟨hcl, hco, P, hP,
-    (lemma_5_9 X h0AED hpqc h08HP h073B hqcs hZ hqc hqs Set.univ hcl hco
+    (standardMinusC_iff_isPseudoCoherent X h0AED hpqc h08HP h073B hqcs hZ hqc hqs Set.univ hcl hco
       P).1 hP⟩
 
 /-- **Non-vacuity of the Noetherian clauses of Lemma 5.9**: over an affine, locally Noetherian base
 scheme `S` (for instance `S = Spec ℤ`), the base `S` is a Noetherian algebraic space
 (`Statements.isNoetherianSpace_baseSpace`), and with `T = |S|`, `𝒯^-_c` contains the compact
-generator `P` of `D_{qc,T}(S)`, which `lemma_5_9_minus_noetherian` places in `D^-_{coh,T}(S)`. -/
-theorem nonVacuity_lemma_5_9_noetherian (hqsA : Statements.AffineQuasiSeparatedInput B S hS)
+generator `P` of `D_{qc,T}(S)`, which `standardMinusC_iff_of_isNoetherian` places in
+`D^-_{coh,T}(S)`. -/
+theorem standardMinusC_iff_of_isNoetherian_nonVacuity
+    (hqsA : Statements.AffineQuasiSeparatedInput B S hS)
     (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
@@ -433,9 +447,10 @@ theorem nonVacuity_lemma_5_9_noetherian (hqsA : Statements.AffineQuasiSeparatedI
               E.obj.obj) := by
   have hN : IsNoetherian B S hS hZ (baseSpace B S hS).1 :=
     Statements.isNoetherianSpace_baseSpace B S hS hqsA hZ
-  obtain ⟨hcl, hco, P, hP, -⟩ := nonVacuity_lemma_5_9 (baseSpace B S hS) h0AEC h0AED
+  obtain ⟨hcl, hco, P, hP, -⟩ := standardMinusC_iff_isPseudoCoherent_nonVacuity (baseSpace B S hS)
+    h0AEC h0AED
     hpqc h08HP h073B hqcs hZ hN.1 hN.2.1
-  exact ⟨hN, P, hP, (lemma_5_9_minus_noetherian (baseSpace B S hS) h0AED
+  exact ⟨hN, P, hP, (standardMinusC_iff_of_isNoetherian (baseSpace B S hS) h0AED
     hpqc h08HP h073B hqcs h08IK hZ hN Set.univ hcl hco P).1 hP⟩
 
 end RelativeFM.Spaces.LP26

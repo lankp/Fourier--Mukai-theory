@@ -248,15 +248,15 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Supported.isTriangulated_support
 #print axioms RelativeFM.Spaces.Supported.hasCoproducts
 #print axioms RelativeFM.Spaces.Supported.isPaperGenerator_of_detects
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_generator
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_isCompactObject_iff
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_isCompactObject_iff_perf
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_triangEnvelope
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9
+#print axioms RelativeFM.Spaces.Supported.exists_perfect_compact_generator
+#print axioms RelativeFM.Spaces.Supported.isCompactObject_iff_isPerfect
+#print axioms RelativeFM.Spaces.Supported.isCompactObject_iff_perf
+#print axioms RelativeFM.Spaces.Supported.triangEnvelope_singleton_eq_isCompactObject
+#print axioms RelativeFM.Spaces.Supported.dqcZ_compactlyGenerated
 #print axioms RelativeFM.Spaces.Supported.nonVacuity_affine_univ
 #print axioms RelativeFM.Spaces.Supported.nonVacuity_base
 #print axioms RelativeFM.Spaces.Supported.isAffine_terminal
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_affine_univ
+#print axioms RelativeFM.Spaces.Supported.dqcZ_compactlyGenerated_nonVacuity
 -- GL26 Lemma A.9, preferred-class clause (wave 8, `Spaces/Supported/NeemanAbstract.lean`,
 -- `StandardTStructure.lean`, `Preferred.lean`)
 #print axioms RelativeFM.Spaces.Supported.Tag0GFIInput
@@ -289,8 +289,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Supported.tStructureEquivalent_of_statement
 #print axioms RelativeFM.Spaces.Supported.isEquivalence_ι_univ
 #print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement_univ
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_preferred_univ
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_detectsBelowUniformly_univ
+#print axioms RelativeFM.Spaces.Supported.tStructureEquivalent_stdT_univ
+#print axioms RelativeFM.Spaces.Supported.detectsBelowUniformly_stdT_univ
 #print axioms RelativeFM.Spaces.Supported.nonVacuity_detectsBelowUniformly_affine
 #print axioms RelativeFM.Spaces.Supported.nonVacuity_instances
 -- The supported Stacks 0GFI and GL26 Lemma A.9's preferred-class clause for general supports
@@ -325,8 +325,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Supported.suppDetectsBelow
 #print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement_of_suppDetectsBelow
 #print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_preferred
-#print axioms RelativeFM.Spaces.Supported.lemma_A_9_detectsBelowUniformly
+#print axioms RelativeFM.Spaces.Supported.tStructureEquivalent_stdT
+#print axioms RelativeFM.Spaces.Supported.detectsBelowUniformly_stdT
 #print axioms RelativeFM.Spaces.Supported.nonVacuity_detectsBelowUniformly
 #print axioms RelativeFM.Spaces.Supported.nonVacuity_detectsBelowUniformly_affine_general
 -- Base change over algebraic spaces (wave 7, `Spaces/BaseChange/`)
@@ -356,27 +356,27 @@ open RelativeFM.Spaces
 -- LP26 §5 over algebraic spaces (wave 8, `Spaces/LP26/`)
 #print axioms RelativeFM.Spaces.LP26.qcohDerived_shift
 #print axioms RelativeFM.Spaces.LP26.exists_window_hom_eq_zero
-#print axioms RelativeFM.Spaces.LP26.lemma_5_5
+#print axioms RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject
 #print axioms RelativeFM.Spaces.LP26.eq_zero_of_ambient
-#print axioms RelativeFM.Spaces.LP26.lemma_5_5_dqc
+#print axioms RelativeFM.Spaces.LP26.exists_hom_shift_eq_zero_of_isCompactObject
 #print axioms RelativeWeakApprox.Recollement.isCompactObject_jShriek_obj
 #print axioms RelativeFM.Spaces.LP26.isCompactObject_dqcZ_congr
 #print axioms RelativeFM.Spaces.LP26.isCompactObject_obj_of_isCompactObject_dqcZ_of_openImmersion
 #print axioms RelativeFM.Spaces.LP26.isCompactObject_obj_of_isCompactObject_dqcZ
-#print axioms RelativeFM.Spaces.LP26.lemma_5_6
-#print axioms RelativeFM.Spaces.LP26.lemma_5_6_dqcZ
+#print axioms RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ
+#print axioms RelativeFM.Spaces.LP26.exists_hom_shift_eq_zero_of_isCompactObject_dqcZ
 #print axioms RelativeFM.Spaces.LP26.isQuasiCompact_of_isIso'
 #print axioms RelativeFM.Spaces.LP26.isQuasiSeparated_of_mono'
 #print axioms RelativeFM.Spaces.LP26.isQuasiSeparated_of_isOpenImmersion
 #print axioms RelativeFM.Spaces.LP26.exists_nonneg_forall_isLE_push_obj
 #print axioms RelativeFM.Spaces.LP26.push_dqcSupported
-#print axioms RelativeFM.Spaces.LP26.lemma_5_7
-#print axioms RelativeFM.Spaces.LP26.lemma_5_7_supported
-#print axioms RelativeFM.Spaces.LP26.nonVacuity_lemma_5_5
-#print axioms RelativeFM.Spaces.LP26.nonVacuity_lemma_5_6
-#print axioms RelativeFM.Spaces.LP26.nonVacuity_lemma_5_6_instances
+#print axioms RelativeFM.Spaces.LP26.push_of_isOpenImmersion
+#print axioms RelativeFM.Spaces.LP26.push_of_isOpenImmersion_supported
+#print axioms RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.isTriangulated_qcohDerived_and_cohomologySupportedOn
 #print axioms RelativeFM.Spaces.LP26.isOpenImmersion_id
-#print axioms RelativeFM.Spaces.LP26.nonVacuity_lemma_5_7
+#print axioms RelativeFM.Spaces.LP26.push_of_isOpenImmersion_nonVacuity
 #print axioms RelativeFM.Spaces.LP26.hasInducedTStructure_inverseImage
 #print axioms RelativeFM.Spaces.LP26.forall_homology_truncLE_truncGE
 #print axioms RelativeFM.Spaces.LP26.isQuasicoherentOnSite_of_isZero
@@ -398,15 +398,15 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.isPseudoCoherentFrom_of_le
 #print axioms RelativeFM.Spaces.LP26.isQuasiCompact_ι_compl
 #print axioms RelativeFM.Spaces.LP26.standardMinusC_of_isCompactObject
-#print axioms RelativeFM.Spaces.LP26.lemma_5_9
+#print axioms RelativeFM.Spaces.LP26.standardMinusC_iff_isPseudoCoherent
 #print axioms RelativeFM.Spaces.LP26.standardTStructure_plus_iff
 #print axioms RelativeFM.Spaces.LP26.standardTStructure_minus_iff
-#print axioms RelativeFM.Spaces.LP26.lemma_5_9_minus_noetherian
-#print axioms RelativeFM.Spaces.LP26.lemma_5_9_bounded_noetherian
-#print axioms RelativeFM.Spaces.LP26.lemma_5_9_minus_eq
-#print axioms RelativeFM.Spaces.LP26.lemma_5_9_bounded_eq
-#print axioms RelativeFM.Spaces.LP26.nonVacuity_lemma_5_9
-#print axioms RelativeFM.Spaces.LP26.nonVacuity_lemma_5_9_noetherian
+#print axioms RelativeFM.Spaces.LP26.standardMinusC_iff_of_isNoetherian
+#print axioms RelativeFM.Spaces.LP26.standardBoundedC_iff_of_isNoetherian
+#print axioms RelativeFM.Spaces.LP26.exists_standardMinusC_iff_derivedCategoryBMinus_coh
+#print axioms RelativeFM.Spaces.LP26.exists_standardBoundedC_iff_derivedCategoryBBounded_coh
+#print axioms RelativeFM.Spaces.LP26.standardMinusC_iff_isPseudoCoherent_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.standardMinusC_iff_of_isNoetherian_nonVacuity
 -- LP26 Theorem 1.1 and compactness for a coproduct universe `w` independent of the Hom
 -- universe (wave 8, `Spaces/Stacks/{Bridges,Corollaries,UniverseNonVacuity}.lean`)
 #print axioms RelativeFM.Spaces.Stacks.isCompactObject_iff_sumUniverse_isCompactAb
@@ -438,10 +438,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.standardTStructure_le_iStar_of_le
 #print axioms RelativeFM.Spaces.LP26.standardTStructure_le_iLower_of_le
 #print axioms RelativeFM.Spaces.LP26.standardTStructure_le_jShriek_iff
-#print axioms RelativeFM.Spaces.LP26.proposition_5_8
+#print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_isElementaryDistinguishedSquare
 #print axioms RelativeFM.Spaces.LP26.satisfiesPaperWA_of_forall_isZero
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_isEmpty
-#print axioms RelativeFM.Spaces.LP26.proposition_5_8_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_isElementaryDistinguishedSquare_nonVacuity
 -- LP26 Corollary 1.2 over algebraic spaces (wave 8, `Spaces/LP26/Corollary12.lean`)
 #print axioms RelativeFM.Spaces.LP26.UniverseDescent.small_nonzero
 #print axioms RelativeFM.Spaces.LP26.UniverseDescent.isCompactAb_of_max
@@ -453,10 +453,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_space
 #print axioms RelativeFM.Spaces.LP26.isOpenImmersion_of_isIso'
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_iso
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_dqc
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_nonVacuity
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_int_witness
+#print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs
+#print axioms RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs
+#print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.exists_site_intObject_isAffine_nonempty
 
 -- LP26 Proposition 5.8 and Corollary 1.2, standard W.A. (wave 9, `Spaces/LP26/StandardWA.lean`)
 #print axioms RelativeFM.Spaces.LP26.GluedPreferred.tStructureEquivalent_of_paperData
@@ -464,14 +464,14 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.GluedPreferred.exists_paperData_of_gluedBounds_univ
 #print axioms RelativeFM.Spaces.LP26.GluedPreferred.exists_paperData_eq_of_forall_isZero
 #print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_of_isEmpty
-#print axioms RelativeFM.Spaces.LP26.proposition_5_8_standard
-#print axioms RelativeFM.Spaces.LP26.proposition_5_8_standard_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_of_isElementaryDistinguishedSquare
+#print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_of_isElementaryDistinguishedSquare_nonVacuity
 #print axioms RelativeFM.Spaces.LP26.exists_affineData_standard
 #print axioms RelativeFM.Spaces.LP26.isLE_derivedAssociated_iff
 #print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_space
 #print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_of_iso
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_standard
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_standard_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_of_qcqs
+#print axioms RelativeFM.Spaces.LP26.satisfiesStandardWA_of_qcqs_nonVacuity
 
 -- LP26 Corollary 1.2, coherence for Noetherian `X` (wave 9, `Spaces/LP26/Coherence.lean`)
 #print axioms RelativeFM.Spaces.LP26.minusC_eq_of_tStructureEquivalent
@@ -485,8 +485,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.minusC_boundedC_eq_standard
 #print axioms RelativeFM.Spaces.LP26.minusC_iff_isPseudoCoherent_of_inPreferredClass
 #print axioms RelativeFM.Spaces.LP26.minusC_boundedC_iff_coherent_of_inPreferredClass
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_coherent
-#print axioms RelativeFM.Spaces.LP26.corollary_1_2_coherent_nonVacuity
+#print axioms RelativeFM.Spaces.LP26.isCoherent_dqcZ_of_isNoetherianSpace
+#print axioms RelativeFM.Spaces.LP26.isCoherent_dqcZ_of_isNoetherianSpace_nonVacuity
 
 -- GL26 Lemmas 2.14, 2.15, 2.18, 3.2 (wave 10, `Spaces/Conservative/`)
 #print axioms RelativeFM.Spaces.Conservative.homologyPullIsoOfIsFlat
@@ -1035,13 +1035,13 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.PEC.stdInPreferredClass
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_forall_isClosed
 #print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_isElementaryDistinguishedSquare
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_isElementaryDistinguishedSquare
 #print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_of_isAffineSpace
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_isAffineSpace
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_isEmpty
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_iso
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_isElementaryDistinguishedSquare_nonVacuity
 -- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.lemma_5_14_uniform

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.CompactAb
 import Mathlib.CategoryTheory.Triangulated.Yoneda
 import Mathlib.Algebra.FiveLemma
@@ -13,6 +17,24 @@ triangles, and hence under taking the thick triangulated envelope of a compact
 object.  The triangle argument uses the contravariant Hom long exact sequence,
 finite-support direct sums in `AddCommGrpCat`, and the additive five lemma.
 No coproduct-exactness assumption on the pretriangulated category is needed.
+
+## Main definitions
+
+* `RelativeWeakApprox.precompAddHom`: Precomposition as a homomorphism of additive Hom-groups.
+* `RelativeWeakApprox.abMapCofan`: The image of a coproduct cofan under additive covariant Hom, as a
+  literal cofan.
+* `RelativeWeakApprox.postcompAddHom`: Postcomposition as an additive homomorphism.
+* `RelativeWeakApprox.abSumHom`: The finite-support sum of maps into a coproduct cocone.
+* `RelativeWeakApprox.compactObjectProperty`: The object property of `Ab`-valued coproduct-compact
+  objects.
+
+## Main results
+
+* `RelativeWeakApprox.abCofanSum_precomp`: The comparison squares for finite-support direct sums
+  commute.
+* `RelativeWeakApprox.dfinsupp_exact`: Exactness is preserved by finite-support direct sums.
+* `RelativeWeakApprox.isCompactAb_obj₃`: Compactness passes to the cone of a morphism between
+  compact objects.
 -/
 
 @[expose] public section
@@ -73,7 +95,7 @@ lemma abCofanSum_precomp {J : Type v} [DecidableEq J] {X Y : C} (t : X ⟶ Y)
   simp [abSumHom, postcompAddHom, precompAddHom, Category.assoc]
 
 /-- Exactness is preserved by finite-support direct sums. -/
-lemma dfinsupp_exact {J : Type v} [DecidableEq J]
+lemma dfinsupp_exact {J : Type v}
     {A B D : J → Type v} [∀ j, AddCommGroup (A j)] [∀ j, AddCommGroup (B j)]
     [∀ j, AddCommGroup (D j)]
     (f₁ : ∀ j, A j →+ B j) (f₂ : ∀ j, B j →+ D j)
@@ -174,7 +196,7 @@ lemma isCompactAb_obj₃ (T : Triangle C) (hT : T ∈ distTriang C)
           simp [c₀])
         have hc₀ : IsColimit c₀ := hc.ofIsoColimit e.symm
         refine (Cofan.isColimitMapCoconeEquiv (abCoyoneda T.obj₃) f c).symm ?_
-        apply isColimitCofan_of_bijective_abCofanSum
+        apply isColimitCofanOfBijectiveAbCofanSum
         change Function.Bijective (abCofanSum (abMapCofan T.obj₃ c₀))
         have hb : Function.Bijective (abSumHom T.obj₃ c₀) :=
           AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective
@@ -245,11 +267,12 @@ lemma precompAddHom_retract {X Y : C} (r : Retract X Y) (A : C) :
 
 omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
   [Pretriangulated C] in
-lemma dfinsupp_precomp_retract {J : Type v} [DecidableEq J] {X Y : C}
+lemma dfinsupp_precomp_retract {J : Type v} {X Y : C}
     (r : Retract X Y) (f : J → C) :
     (DFinsupp.mapRange.addMonoidHom (fun j => precompAddHom r.i (f j))).comp
       (DFinsupp.mapRange.addMonoidHom (fun j => precompAddHom r.r (f j))) =
         AddMonoidHom.id _ := by
+  classical
   ext z j
   dsimp [DFinsupp.mapRange.addMonoidHom, precompAddHom]
   rw [← Category.assoc, r.retract, Category.id_comp]
@@ -312,7 +335,7 @@ lemma isCompactAb_of_retract {X Y : C} (r : Retract X Y)
           simp [c₀])
         have hc₀ : IsColimit c₀ := hc.ofIsoColimit e.symm
         refine (Cofan.isColimitMapCoconeEquiv (abCoyoneda X) f c).symm ?_
-        apply isColimitCofan_of_bijective_abCofanSum
+        apply isColimitCofanOfBijectiveAbCofanSum
         change Function.Bijective (abCofanSum (abMapCofan X c₀))
         have hb : Function.Bijective (abSumHom X c₀) :=
           bijective_abSumHom_retract r c₀ (bijective_abSumHom_of_compact _ hY c₀ hc₀)
@@ -322,9 +345,8 @@ lemma isCompactAb_of_retract {X Y : C} (r : Retract X Y)
   exact preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive X)
 
 /-- The object property of `Ab`-valued coproduct-compact objects. -/
-def compactObjectProperty (C : Type u) [Category.{v} C] [HasZeroObject C]
-    [Preadditive C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-    [Pretriangulated C] : ObjectProperty C := IsCompactAb
+def compactObjectProperty (C : Type u) [Category.{v} C] [Preadditive C] : ObjectProperty C :=
+  IsCompactAb
 
 instance : (compactObjectProperty C).IsClosedUnderIsomorphisms where
   of_iso e hX := isCompactAb_of_iso e hX

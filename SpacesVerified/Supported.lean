@@ -14,7 +14,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.FiniteEtaleAtlasQuasiSeparated
 
 The eight tagged AxiomMath inputs of `Spaces/Supported/Inputs.lean` are proved here by the
 AxiomMath/Stacks declarations they name (commit `f56a316`), so that **GL26 Lemma A.9**
-(`lem:preferred_eq_class`), in the form of `Spaces.Supported.lemma_A_9` (direct sums, a single
+(`lem:preferred_eq_class`), in the form of `Spaces.Supported.dqcZ_compactlyGenerated` (direct sums, a single
 compact perfect generator whose thick envelope is the compact objects, compact = perfect), holds
 with nothing assumed: `lemma_A_9_unconditional`, with the non-vacuity witness
 `lemma_A_9_affine_univ_unconditional`.
@@ -33,7 +33,7 @@ with nothing assumed: `lemma_A_9_unconditional`, with the non-vacuity witness
 The instance context is AxiomMath's, as in `Spaces/Supported/Inputs.lean`.
 
 The clause of Lemma A.9 on the preferred equivalence class of `t`-structures is
-`Spaces.Supported.lemma_A_9_preferred`, whose docstring records the comparison with the paper.
+`Spaces.Supported.tStructureEquivalent_stdT`, whose docstring records the comparison with the paper.
 -/
 
 noncomputable section
@@ -110,10 +110,10 @@ attribute [local instance] isTriangulated_qcohDerived' isTriangulated_support'
 quasi-compact quasi-separated algebraic space and `T ⊆ |X|` closed with `|X| ∖ T`
 quasi-compact.  Then `D_{qc,T}(X)` has small direct sums, a single compact generator `P` which
 is a perfect complex and whose thick envelope is the subcategory of compact objects, and its
-compact objects are exactly the perfect complexes.  `Spaces.Supported.lemma_A_9` with its tagged
+compact objects are exactly the perfect complexes.  `Spaces.Supported.dqcZ_compactlyGenerated` with its tagged
 inputs (08F3, 0AEC, 0AED, 0GFD and the direct-sum remark) and its two instance arguments
 (06UQ, `SupportTriangulatedInput`) proved.  The preferred-equivalence-class clause is
-`Spaces.Supported.lemma_A_9_preferred`. -/
+`Spaces.Supported.tStructureEquivalent_stdT`. -/
 theorem lemma_A_9_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -126,19 +126,19 @@ theorem lemma_A_9_unconditional (X : AlgebraicSpaces B S hS)
           IsCompactObject.{u, u + 1, u + 1} (C := DqcZ X T)) ∧
       ∀ E : DqcZ X T, IsCompactObject.{u} E ↔
         (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect ((ιZ X T).obj E) :=
-  lemma_A_9 (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS)
+  dqcZ_compactlyGenerated (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS)
     (tag0GFD B S hS) X hXqc hZ hXqs T hT hTc
 
 /-- **Non-vacuity of GL26 Lemma A.9**, unconditional: at an affine `X = h_{T₀}` with `Z = |X|`
 every hypothesis holds, and `D_{qc,|X|}(X)` has small direct sums and a compact perfect object
-(`Spaces.Supported.lemma_A_9_affine_univ` with its inputs proved). -/
+(`Spaces.Supported.dqcZ_compactlyGenerated_nonVacuity` with its inputs proved). -/
 theorem lemma_A_9_affine_univ_unconditional
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     HasCoproducts.{u} (DqcZ (representedSpace T₀) Set.univ) ∧
       ∃ P : DqcZ (representedSpace T₀) Set.univ,
         (smallEtaleRingedSite B S hS (representedSpace T₀).1 (representedSpace T₀).2).IsPerfect
           ((ιZ _ _).obj P) ∧ IsCompactObject.{u} P :=
-  lemma_A_9_affine_univ (tag06UQ B S hS) (supportTriangulated B S hS) (tag08F3 B S hS)
+  dqcZ_compactlyGenerated_nonVacuity (tag06UQ B S hS) (supportTriangulated B S hS) (tag08F3 B S hS)
     (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) (tag0GFD B S hS)
     (affineQuasiSeparatedYoneda B S hS) containsTerminal T₀ hT₀
 

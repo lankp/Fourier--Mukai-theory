@@ -133,7 +133,7 @@ def rebasePaperWeakApproximationDataTStructure
         have hF0 : W.t.le 0 (F⟦N⟧) :=
           W.t.le_shift N N 0 (by ring) F hFN
         obtain ⟨E, D, a, f, b, hT, hE, _hEa, hD⟩ :=
-          PaperM2.lemma_3_4 W hF0 (m := 2 * N + 1) (by omega)
+          PaperM2.exists_distTriang_envelope_le_of_le_zero W hF0 (m := 2 * N + 1) (by omega)
         let p : E⟦-N⟧ ⟶ (F⟦N⟧)⟦-N⟧ := (-N).negOnePow • a⟦-N⟧'
         let q : (F⟦N⟧)⟦-N⟧ ⟶ D⟦-N⟧ := (-N).negOnePow • f⟦-N⟧'
         let r : D⟦-N⟧ ⟶ (E⟦-N⟧)⟦(1 : ℤ)⟧ :=
@@ -165,7 +165,7 @@ def rebasePaperWeakApproximationDataTStructure
         have hle := shift_aisle_inclusion h₁ (1 : ℤ)
         rw [show -N - 1 = -N - 1 by ring, show 0 - 1 = -1 by ring] at hle
         exact ⟨E⟦-N⟧, D⟦-N⟧, p ≫ eF.hom, u, r, hT₂,
-          lemma31_2_mono W.G (by omega) (by omega) (E⟦-N⟧) hEshift,
+          envelope_mono W.G (by omega) (by omega) (E⟦-N⟧) hEshift,
           hle _ hDshift⟩ }
 
 @[simp] lemma rebasePaperWeakApproximationDataTStructure_G

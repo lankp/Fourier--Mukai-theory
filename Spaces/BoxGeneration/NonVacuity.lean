@@ -10,7 +10,8 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of
 
 * `exists_isCompactGeneratorQc`: **`IsCompactGeneratorQc` is inhabited**: every quasi-compact
   quasi-separated algebraic space has a compact generator of `D_qc` in that sense.  From GL26
-  Lemma A.9 at `Z = |X|` (`Supported.lemma_A_9_generator`, Stacks 0AEC, 0AED) and Stacks 09M8.
+  Lemma A.9 at `Z = |X|` (`Supported.exists_perfect_compact_generator`, Stacks 0AEC, 0AED) and
+  Stacks 09M8.
 * `lemma_5_4_nonVacuity`: at an affine `X = h_{T₀}` (for instance `T₀ = S` for an affine base
   `S`, e.g. `S = Spec ℤ`, `Supported.isAffine_terminal`), with `T = Y₁ = Y₂ = X` and
   `f₁ = f₂ = 𝟙`, every hypothesis of `lemma_5_4_of_isAffineHom` is met (`𝟙` is affine) and the
@@ -19,7 +20,8 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of
 
 ## Assumptions
 
-Those of `Lemma54.lean` and of `Supported.lemma_A_9_generator` (`Tag0AECInput`, `Tag0AEDInput`,
+Those of `Lemma54.lean` and of `Supported.exists_perfect_compact_generator` (`Tag0AECInput`,
+`Tag0AEDInput`,
 with `Tag06UQInput` and `SupportTriangulatedInput` for its instance arguments), and
 `AffineQuasiSeparatedInput` (Stacks 03JX) for the affine example.  AxiomMath theorems only.
 -/
@@ -48,7 +50,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Compact generators of `D_qc(X)` exist** for `X` quasi-compact and quasi-separated
 (Stacks 09IY, here from GL26 Lemma A.9 at `Z = |X|`): the perfect generator `P` of
-`D_{qc,|X|}(X) = D_qc(X)` of `Supported.lemma_A_9_generator` is compact in `D_qc(X)` (Stacks 09M8)
+`D_{qc,|X|}(X) = D_qc(X)` of `Supported.exists_perfect_compact_generator` is compact in `D_qc(X)`
+(Stacks 09M8)
 and every object of `D_qc(X)` receiving only zero maps from its shifts is zero.  So
 `IsCompactGeneratorQc` is satisfiable. -/
 theorem exists_isCompactGeneratorQc (h06 : Tag06UQInput B S hS)
@@ -59,7 +62,8 @@ theorem exists_isCompactGeneratorQc (h06 : Tag06UQInput B S hS)
     ∃ P : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2, IsCompactGeneratorQc P := by
   have := isTriangulated_qcohDerived h06 X
   have := isTriangulated_support hsuppT X Set.univ
-  obtain ⟨P, hP, -, hgen⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs Set.univ isClosed_univ
+  obtain ⟨P, hP, -, hgen⟩ := exists_perfect_compact_generator h0AEC h0AED X hXqc hZ hXqs Set.univ
+    isClosed_univ
     (by rw [Set.compl_univ]; exact isCompact_empty)
   refine ⟨P.obj, (h09M8 hZ X hXqc hXqs P.obj).2 hP, fun E hE horth => ?_⟩
   let E' : DqcZ X Set.univ :=

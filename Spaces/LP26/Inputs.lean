@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Supported.Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackEtale
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ElementaryDistinguishedSquare
@@ -17,23 +20,45 @@ Lemmas 5.5 to 5.9, Proposition 5.8, Corollary 1.2, and GL26 Lemmas A.4, A.6).  E
 `scripts/axiommath/spaces-imports.txt`, and `SpacesVerified` discharges each input by the
 AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag09M8Input` | 09M8 | `AlgebraicGeometry.Space.isCompactObject_iff_isPerfect` | `Spaces/Perfect/PerfectCompactQcqs.lean` |
-| `PerfectBoundedAboveInput` | (none in AxiomMath; perfect objects are bounded, cf. 08G8) | `AlgebraicGeometry.Space.exists_isLE_of_isPerfect` | `Spaces/Perfect/DetectingBoundedBelow.lean` |
-| `Tag09MBInput` | 09MB (1), half | `AlgebraicGeometry.Space.exists_hom_eq_zero_of_isCompactObject` | `Spaces/Perfect/CompactHomVanishing.lean` |
-| `Tag08FBInput` | 08FB | `AlgebraicGeometry.Space.preservesColimit_derivedModulePushforward` | `Spaces/QuasicoherentDerivedPushforwardDirectSums.lean` |
-| `Tag08FABoundInput` | 08FA (2) | `AlgebraicGeometry.Space.exists_isLE_derivedModulePushforward_obj` | `Spaces/DualityRightAdjointBoundedBelow.lean` |
-| `Tag0AFJInput` | 0AFJ | `AlgebraicGeometry.Space.derivedCategoryB_supportedModules_derivedPushforward` | `Spaces/DerivedPushforwardSupport.lean` |
-| `PerfectPseudoCoherentInput` | 08G8, (1) ⇒ (2), first clause | `AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general` | `CategoryTheory/Sites/Cohomology/Perfect/PseudoCoherenceAndTorAmplitudeGeneral.lean` † |
-| `Tag08FVTwoInput` | 08FV (2) | `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_distinguished_two_general` | `CategoryTheory/Sites/Cohomology/PseudoCoherent/DistinguishedTriangles.lean` † |
-| `PseudoCoherentFromOfIsLEInput` | (none; the zero complex approximates, cf. 08FT) | `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isLE_sub_one` | `CategoryTheory/Sites/Cohomology/PseudoCoherent/Summands.lean` † |
-| `Tag08FU2Input` | 08FU (2) | `AlgebraicGeometry.RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom` | `CategoryTheory/Sites/Cohomology/PseudoCoherent/Summands.lean` † |
-| `PerfectQcohInput` | (none; perfect ⇒ pseudo-coherent ⇒ `D_QCoh`, cf. 08G8, 08DM) | `AlgebraicGeometry.Space.qcohDerived_of_isPerfect_derivedCategoryB` | `Spaces/Perfect/PerfectRetract.lean` |
-| `Tag08HPInput` | 08HP | `AlgebraicGeometry.Space.approximationByPerfectComplexes_of_qcqs` | `Spaces/Perfect/ApproximationQcqs.lean` |
-| `Tag073BInput` | 073B (1) | `AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace` | `Spaces/QuasiCompactSupport.lean` |
-| `OpenSubspaceQuasiCompactInput` | 06RV, 03IR, 03E4 | `AlgebraicGeometry.Space.isQuasiCompactSpace_of_isCompact_range` | `Spaces/SpectralPoints.lean` |
-| `Tag08IKInput` | 08IK, final statement | `AlgebraicGeometry.Space.isPseudoCoherent_iff_of_isNoetherian` | `Spaces/PseudoCoherent/CoherentCohomologyEquivalence.lean` |
+Each entry: the input, the Stacks tag, the AxiomMath declaration, the AxiomMath file.
+
+* `Tag09M8Input`: 09M8; `AlgebraicGeometry.Space.isCompactObject_iff_isPerfect`,
+  `Spaces/Perfect/PerfectCompactQcqs.lean`
+* `PerfectBoundedAboveInput`: (none in AxiomMath; perfect objects are bounded, cf. 08G8);
+  `AlgebraicGeometry.Space.exists_isLE_of_isPerfect`, `Spaces/Perfect/DetectingBoundedBelow.lean`
+* `Tag09MBInput`: 09MB (1), half; `AlgebraicGeometry.Space.exists_hom_eq_zero_of_isCompactObject`,
+  `Spaces/Perfect/CompactHomVanishing.lean`
+* `Tag08FBInput`: 08FB; `AlgebraicGeometry.Space.preservesColimit_derivedModulePushforward`,
+  `Spaces/QuasicoherentDerivedPushforwardDirectSums.lean`
+* `Tag08FABoundInput`: 08FA (2); `AlgebraicGeometry.Space.exists_isLE_derivedModulePushforward_obj`,
+  `Spaces/DualityRightAdjointBoundedBelow.lean`
+* `Tag0AFJInput`: 0AFJ;
+  `AlgebraicGeometry.Space.derivedCategoryB_supportedModules_derivedPushforward`,
+  `Spaces/DerivedPushforwardSupport.lean`
+* `PerfectPseudoCoherentInput`: 08G8, (1) ⇒ (2), first clause;
+  `AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general`,
+  `CategoryTheory/Sites/Cohomology/Perfect/PseudoCoherenceAndTorAmplitudeGeneral.lean` †
+* `Tag08FVTwoInput`: 08FV (2);
+  `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_distinguished_two_general`,
+  `CategoryTheory/Sites/Cohomology/PseudoCoherent/DistinguishedTriangles.lean` †
+* `PseudoCoherentFromOfIsLEInput`: (none; the zero complex approximates, cf. 08FT);
+  `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isLE_sub_one`,
+  `CategoryTheory/Sites/Cohomology/PseudoCoherent/Summands.lean` †
+* `Tag08FU2Input`: 08FU (2);
+  `AlgebraicGeometry.RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom`,
+  `CategoryTheory/Sites/Cohomology/PseudoCoherent/Summands.lean` †
+* `PerfectQcohInput`: (none; perfect ⇒ pseudo-coherent ⇒ `D_QCoh`, cf. 08G8, 08DM);
+  `AlgebraicGeometry.Space.qcohDerived_of_isPerfect_derivedCategoryB`,
+  `Spaces/Perfect/PerfectRetract.lean`
+* `Tag08HPInput`: 08HP; `AlgebraicGeometry.Space.approximationByPerfectComplexes_of_qcqs`,
+  `Spaces/Perfect/ApproximationQcqs.lean`
+* `Tag073BInput`: 073B (1); `AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace`,
+  `Spaces/QuasiCompactSupport.lean`
+* `OpenSubspaceQuasiCompactInput`: 06RV, 03IR, 03E4;
+  `AlgebraicGeometry.Space.isQuasiCompactSpace_of_isCompact_range`, `Spaces/SpectralPoints.lean`
+* `Tag08IKInput`: 08IK, final statement;
+  `AlgebraicGeometry.Space.isPseudoCoherent_iff_of_isNoetherian`,
+  `Spaces/PseudoCoherent/CoherentCohomologyEquivalence.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, or to `StacksFrontier/` when marked †,
 AxiomMath commit `f56a316`.)  The inputs from `PerfectPseudoCoherentInput` on are used by
@@ -199,7 +224,8 @@ def Tag0AFJInput : Prop :=
 /-- **A perfect object of `D(𝒪_X)` is pseudo-coherent** (Stacks 08G8, the first clause of the
 implication (1) ⇒ (2)).  AxiomMath:
 `AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general X hE` (`StacksFrontier/`
-`CategoryTheory/Sites/Cohomology/Perfect/PseudoCoherenceAndTorAmplitudeGeneral.lean`), verbatim, instantiated at `X := smallEtaleRingedSite B S hS X.1 X.2` (module docstring). -/
+`CategoryTheory/Sites/Cohomology/Perfect/PseudoCoherenceAndTorAmplitudeGeneral.lean`), verbatim,
+instantiated at `X := smallEtaleRingedSite B S hS X.1 X.2` (module docstring). -/
 def PerfectPseudoCoherentInput : Prop :=
   ∀ (X : AlgebraicSpaces B S hS) {E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2)}
     (_hE : (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect E),
@@ -364,23 +390,50 @@ built, free of `MilnorPatching.Relative`): `Spaces/SmallEtaleDerivedModulePullba
 `smallEtaleDerivedModulePullbackIsoEtale`) and `Spaces/Perfect/ElementaryDistinguishedSquare.lean`
 (`IsElementaryDistinguishedSquare`, Stacks 08GM).
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag079QInput` | 079Q | `Stacks.ModulesOnACategory.CartesianSubcategory.locallySmall_derivedCategory` | `CategoryTheory/Sites/Cohomology/ModulesOnACategory/CartesianObjectsTriangulatedSubcategory.lean` † |
-| `Tag0A8GInput` | 0A8G | `CategoryTheory.Pretriangulated.isLeftAdjoint_of_compact_generator` | `CategoryTheory/Triangulated/BrownRepresentabilityShrinkHoms.lean` † |
-| `RightAdjointCoproductsInput` | (08DZ, the formal step) | `CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map` | `CategoryTheory/Triangulated/RightAdjointCoproducts.lean` † |
-| `PullbackSupportInput` | 08GF | `AlgebraicGeometry.Space.cohomologySupportedOn_smallEtaleDerivedModulePullback` | `Spaces/DerivedPullbackSupport.lean` |
-| `PullbackDisjointInput` | 08GF, 04K5 | `AlgebraicGeometry.Space.isZero_smallEtaleDerivedModulePullback_of_disjoint` | `Spaces/Deformations/DerivedExistenceSupportedVanishing.lean` |
-| `EtaleRestrictionSupportInput` | 08GF, 04K5 | `AlgebraicGeometry.Space.cohomologySupportedOn_compl_range_of_isZero_etaleModulePullback` | `Spaces/DerivedSupportEtaleRestriction.lean` |
-| `OpenImmersionCounitInput` | (08GE for `U ×_X U = U`) | `AlgebraicGeometry.Space.isIso_etaleDerivedModuleAdjunction_counit_of_mono` | `Spaces/DerivedPushforwardEtaleBaseChange.lean` |
-| `QuasiCompactSourceInput` | (none; base change along `𝟙`) | `AlgebraicGeometry.Space.isQuasiCompactSpace_of_isQuasiCompact` | `Spaces/HigherDirectImageUniformBound.lean` |
-| `Tag073BTwoInput` | 073B (2) | `AlgebraicGeometry.Space.isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source` | `Spaces/Morphisms/QuasiCompact.lean` |
-| `CompactComplPreimageInput` | (0EMK, 06RV) | `AlgebraicGeometry.Space.isCompact_compl_preimage_of_isQuasiCompact` | `Spaces/Perfect/SupportedAffinePullbackGenerator.lean` |
-| `PerfectPullbackInput` | 08H6 | `AlgebraicGeometry.Space.isPerfect_smallEtaleDerivedModulePullback` | `Spaces/Perfect/DerivedPullbackPerfect.lean` |
-| `SupportEmptyInput` | 04K5 | `AlgebraicGeometry.Space.supportOfSheaf_eq_empty_iff_isZero` | `Spaces/WeaklyAssociatedVanishingConverse.lean` |
-| `EDSTopInput` | 08GM (an example) | `AlgebraicGeometry.Space.isElementaryDistinguishedSquare_top` | `Spaces/ModuleSectionsWithSupport.lean` |
-| `Tag08GGUnitInput` | 08GG (1)(a) | `AlgebraicGeometry.Space.isIso_unit_derivedRestrict_of_cohomologySupportedOn` | `Spaces/Perfect/SupportedOnComplementClauses.lean` |
-| `Tag08GGCounitInput` | 08GG (2)(b) | `AlgebraicGeometry.Space.isIso_counit_derivedPushforward_of_cohomologySupportedOn` | `Spaces/Perfect/SupportedOnComplementClauses.lean` |
+Each entry: the input, the Stacks tag, the AxiomMath declaration, the AxiomMath file.
+
+* `Tag079QInput`: 079Q;
+  `Stacks.ModulesOnACategory.CartesianSubcategory.locallySmall_derivedCategory`,
+  `CategoryTheory/Sites/Cohomology/ModulesOnACategory/CartesianObjectsTriangulatedSubcategory.lean`
+  †
+* `Tag0A8GInput`: 0A8G; `CategoryTheory.Pretriangulated.isLeftAdjoint_of_compact_generator`,
+  `CategoryTheory/Triangulated/BrownRepresentabilityShrinkHoms.lean` †
+* `RightAdjointCoproductsInput`: (08DZ, the formal step);
+  `CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map`,
+  `CategoryTheory/Triangulated/RightAdjointCoproducts.lean` †
+* `PullbackSupportInput`: 08GF;
+  `AlgebraicGeometry.Space.cohomologySupportedOn_smallEtaleDerivedModulePullback`,
+  `Spaces/DerivedPullbackSupport.lean`
+* `PullbackDisjointInput`: 08GF, 04K5;
+  `AlgebraicGeometry.Space.isZero_smallEtaleDerivedModulePullback_of_disjoint`,
+  `Spaces/Deformations/DerivedExistenceSupportedVanishing.lean`
+* `EtaleRestrictionSupportInput`: 08GF, 04K5;
+  `AlgebraicGeometry.Space.cohomologySupportedOn_compl_range_of_isZero_etaleModulePullback`,
+  `Spaces/DerivedSupportEtaleRestriction.lean`
+* `OpenImmersionCounitInput`: (08GE for `U ×_X U = U`);
+  `AlgebraicGeometry.Space.isIso_etaleDerivedModuleAdjunction_counit_of_mono`,
+  `Spaces/DerivedPushforwardEtaleBaseChange.lean`
+* `QuasiCompactSourceInput`: (none; base change along `𝟙`);
+  `AlgebraicGeometry.Space.isQuasiCompactSpace_of_isQuasiCompact`,
+  `Spaces/HigherDirectImageUniformBound.lean`
+* `Tag073BTwoInput`: 073B (2);
+  `AlgebraicGeometry.Space.isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source`,
+  `Spaces/Morphisms/QuasiCompact.lean`
+* `CompactComplPreimageInput`: (0EMK, 06RV);
+  `AlgebraicGeometry.Space.isCompact_compl_preimage_of_isQuasiCompact`,
+  `Spaces/Perfect/SupportedAffinePullbackGenerator.lean`
+* `PerfectPullbackInput`: 08H6; `AlgebraicGeometry.Space.isPerfect_smallEtaleDerivedModulePullback`,
+  `Spaces/Perfect/DerivedPullbackPerfect.lean`
+* `SupportEmptyInput`: 04K5; `AlgebraicGeometry.Space.supportOfSheaf_eq_empty_iff_isZero`,
+  `Spaces/WeaklyAssociatedVanishingConverse.lean`
+* `EDSTopInput`: 08GM (an example); `AlgebraicGeometry.Space.isElementaryDistinguishedSquare_top`,
+  `Spaces/ModuleSectionsWithSupport.lean`
+* `Tag08GGUnitInput`: 08GG (1)(a);
+  `AlgebraicGeometry.Space.isIso_unit_derivedRestrict_of_cohomologySupportedOn`,
+  `Spaces/Perfect/SupportedOnComplementClauses.lean`
+* `Tag08GGCounitInput`: 08GG (2)(b);
+  `AlgebraicGeometry.Space.isIso_counit_derivedPushforward_of_cohomologySupportedOn`,
+  `Spaces/Perfect/SupportedOnComplementClauses.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, or to `StacksFrontier/` when marked †.)
 
@@ -647,10 +700,13 @@ end RecollementInputs
 
 Used by `Spaces/LP26/Corollary12.lean` (LP26 Corollary 1.2, `cor:weak_approx_spaces`).
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag09ITInput` | 09IT | `AlgebraicGeometry.Space.qcqs_induction_on_enlargement` | `Spaces/Perfect/InductionPrinciple/EnlargementInduction.lean` |
-| `EDSOfComplSubsetInput` | 08GM (an example) | `AlgebraicGeometry.Space.isElementaryDistinguishedSquare_of_compl_subset` | `Spaces/VanishingAboveTheDimensionInduction.lean` |
+Each entry: the input, the Stacks tag, the AxiomMath declaration, the AxiomMath file.
+
+* `Tag09ITInput`: 09IT; `AlgebraicGeometry.Space.qcqs_induction_on_enlargement`,
+  `Spaces/Perfect/InductionPrinciple/EnlargementInduction.lean`
+* `EDSOfComplSubsetInput`: 08GM (an example);
+  `AlgebraicGeometry.Space.isElementaryDistinguishedSquare_of_compl_subset`,
+  `Spaces/VanishingAboveTheDimensionInduction.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
@@ -714,10 +770,12 @@ Used by `Spaces/LP26/Coherence.lean` (LP26 Corollary 1.2, `cor:weak_approx_space
 the cohomology sheaves of a truncation are those of the object or zero, so coherence passes to
 them once it is invariant under isomorphism and zero sheaves are coherent.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `CoherentOfIsoInput` | (03DL, invariance) | `Stacks.SheafOfModules.isCoherentOnSite_of_iso` | `Topologies/CoherentKernelOnSite.lean` |
-| `CoherentOfIsZeroInput` | (03DL, the zero sheaf) | `Stacks.SheafOfModules.isCoherentOnSite_zero` | `Algebra/Category/ModuleCat/Sheaf/SiteCoherenceFiniteFamilies.lean` ‡ |
+Each entry: the input, the Stacks tag, the AxiomMath declaration, the AxiomMath file.
+
+* `CoherentOfIsoInput`: (03DL, invariance); `Stacks.SheafOfModules.isCoherentOnSite_of_iso`,
+  `Topologies/CoherentKernelOnSite.lean`
+* `CoherentOfIsZeroInput`: (03DL, the zero sheaf); `Stacks.SheafOfModules.isCoherentOnSite_zero`,
+  `Algebra/Category/ModuleCat/Sheaf/SiteCoherenceFiniteFamilies.lean` ‡
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, or to `StacksFrontier/` when marked ‡,
 AxiomMath commit `f56a316`; the two modules and their import closure, 33 modules, are free of

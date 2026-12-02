@@ -18,7 +18,7 @@ preferred equivalence class (`PEC`).
 
 **Lemma A.8** (`lem:etale_nbhd_preferred_class`): for an elementary distinguished square
 `j : U → X`, `f : Y → X` of quasi-compact quasi-separated algebraic spaces, if `U` and `Y`
-satisfy P.E.C. then so does `X` (`lemma_A_8`).
+satisfy P.E.C. then so does `X` (`pec_of_isElementaryDistinguishedSquare`).
 
 ## Main definitions and results
 
@@ -33,7 +33,7 @@ satisfy P.E.C. then so does `X` (`lemma_A_8`).
   quasi-compact open subspace).
 * `tStructureEquivalent_of_isElementaryDistinguishedSquare`: the step of the proof of
   Lemma A.8 through the `t`-exact equivalence of GL26 Lemma A.6.
-* `lemma_A_8`: **Lemma A.8**.
+* `pec_of_isElementaryDistinguishedSquare`: **Lemma A.8**.
 
 ## The proof of Lemma A.8
 
@@ -44,8 +44,8 @@ It is the proof of GL26.  Let `Z = |X| ∖ |U|`, `v : V → X` a quasi-compact o
    (`LP26.lemma_A_4`).
 2. The bound `eq:i_shriek_right_amplitude` for `i^!`: `Lj^*` is right `t`-exact (`j` is flat),
    `Rj_*` has amplitude `a ≥ 0` on `D_qc` (after base change along an étale presentation, by
-   Lipman's Proposition 3.9.2: `LP26.lemma_5_7`), and `i_*` is the inclusion (`le_jStar_of_le`;
-   the three bounds are `LP26.standardTStructure_le_iStar_of_le`,
+   Lipman's Proposition 3.9.2: `LP26.push_of_isOpenImmersion`), and `i_*` is the inclusion
+   (`le_jStar_of_le`; the three bounds are `LP26.standardTStructure_le_iStar_of_le`,
    `LP26.standardTStructure_le_iLower_of_le`, `LP26.standardTStructure_le_jShriek_iff`).
 3. A compact generator `P` of `D_{qc,W}(X)`, perfect (Stacks 0AEC), shifted into
    `D^{≤ 0}_{qc,W}(X)`; `Lj^* P` compactly generates `D_{qc,|U| ∩ W}(U)` (GL26 Lemma A.7,
@@ -75,8 +75,8 @@ It is the proof of GL26.  Let `Z = |X| ∖ |U|`, `v : V → X` a quasi-compact o
 ## Assumptions
 
 Tagged AxiomMath inputs only: those of `LP26.lemma_A_4`, `LP26.lemma_A_6_aux`,
-`lemma_A_7_of_conservative`, `LP26.lemma_5_7`, and Stacks 0AEC, 0AED, 0GFD, 079Q, 08F3, 073B, 06RV
-(`OpenSubspaceQuasiCompactInput`), the boundedness of perfect complexes
+`lemma_A_7_of_conservative`, `LP26.push_of_isOpenImmersion`, and Stacks 0AEC, 0AED, 0GFD, 079Q,
+08F3, 073B, 06RV (`OpenSubspaceQuasiCompactInput`), the boundedness of perfect complexes
 (`PerfectBoundedAboveInput`) and `QuasiCompactSourceInput`, all named in the hypotheses.
 -/
 
@@ -143,7 +143,8 @@ theorem StdInPreferredClass.inPreferredClass (h079Q : Tag079QInput.{u})
     (h : StdInPreferredClass X T) : SumUniverse.InPreferredClass.{u} (stdT X T) := by
   have : LocallySmall.{u} (DqcZ X T) := locallySmall_dqcZ h079Q X T
   have : HasCoproducts.{u} (DqcZ X T) := hasCoproducts h08F3 hsum X T hT
-  obtain ⟨G, -, hGc, hGg⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs T hT hTc
+  obtain ⟨G, -, hGc, hGg⟩ := exists_perfect_compact_generator h0AEC h0AED X hXqc hZ
+    hXqs T hT hTc
   have hGc' := (Stacks.isCompactObject_iff_sumUniverse_isCompactAb G).1 hGc
   obtain ⟨tG, htG⟩ := exists_tStructure_le_zero_eq_coprod.{u} G hGc'
   exact ⟨G, tG, hGc', hGg, htG, h G hGc hGg tG (ge_one_iff_of_le_zero_eq_coprod G tG htG)⟩
@@ -172,8 +173,9 @@ theorem stdInPreferredClass_of_inPreferredClass (h0AED : Tag0AEDInput B S hS)
     (h : SumUniverse.InPreferredClass.{u} (stdT X T)) : StdInPreferredClass X T := by
   obtain ⟨G₁, tG₁, hG₁c, -, htG₁, heq⟩ := h
   intro G hGc hGg tG htG
-  have hGp := (lemma_A_9_isCompactObject_iff h0AED X hXqc hZ hXqs T hT hTc G).1 hGc
-  have henv := lemma_A_9_triangEnvelope h0AED h0GFD X hXqc hZ hXqs T hT hTc G hGp hGg
+  have hGp := (isCompactObject_iff_isPerfect h0AED X hXqc hZ hXqs T hT hTc G).1 hGc
+  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD X hXqc hZ hXqs T hT hTc G hGp
+    hGg
   have hG₁ : (ObjectProperty.singleton G).triangEnvelope G₁ := by
     rw [henv]
     exact (Stacks.isCompactObject_iff_sumUniverse_isCompactAb G₁).2 hG₁c
@@ -322,7 +324,8 @@ square `j : U → X`, `f : Y → X` of quasi-compact quasi-separated algebraic s
 Proof: that of GL26 (module docstring), along the recollement of GL26 Lemma A.4
 (`LP26.lemma_A_4`), with GL26 Lemmas A.6, A.7 and A.1. -/
 @[paper GL26 "lem:etale_nbhd_preferred_class"]
-theorem lemma_A_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem pec_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S hS)
+    (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -393,7 +396,7 @@ theorem lemma_A_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
   -- `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ a}(X)` with `a ≥ 0` independent of the object: after base change
   -- along an étale presentation, by Lipman's Proposition 3.9.2 (LP26 Lemma 5.7)
   obtain ⟨-, -, ⟨a, ha0, hab⟩, -⟩ :=
-    lemma_5_7 h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hXqc
+    push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hXqc
   have hL : ∀ (n : ℤ) (M : DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)),
       sZ.le n M → sD.le (n + a) (R.iLower.obj M) :=
     standardTStructure_le_iLower_of_le j W R hab eL
@@ -401,7 +404,8 @@ theorem lemma_A_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
   have hJ : ∀ (n : ℤ) (M : DqcZ X (W ∩ T)), sD.le n (R.jShriek.obj M) ↔ sU.le n M :=
     standardTStructure_le_jShriek_iff j W R eJ
   -- a compact generator `P ∈ D_{qc,W}(X) ∩ Perf(X)`, shifted into `D^{≤ 0}_{qc,W}(X)`
-  obtain ⟨P₀, hP₀p, hP₀c, hP₀g⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs W hW hWc
+  obtain ⟨P₀, hP₀p, hP₀c, hP₀g⟩ := exists_perfect_compact_generator h0AEC h0AED X
+    hXqc hZ hXqs W hW hWc
   obtain ⟨b, hb⟩ := hbdd hXqc _ hP₀p
   have hPc : IsCompactObject.{u} (P₀⟦b⟧) := isCompactObject_shift hP₀c b
   have hPg : IsPaperGenerator (P₀⟦b⟧) := isPaperGenerator_shift hP₀g b
@@ -416,7 +420,8 @@ theorem lemma_A_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
   let eP : R.iStar.obj (P₀⟦b⟧) ≅ (pullZ h08F4 hpb j W).obj (P₀⟦b⟧) :=
     (fullyFaithfulιZ _ _).preimageIso (eS.app (P₀⟦b⟧))
   -- a compact generator `P_Z` of `D_{qc,Z ∩ W}(X)` and its `t`-structure
-  obtain ⟨PZ, -, hPZc, hPZg⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs (W ∩ T) hWT hWTc
+  obtain ⟨PZ, -, hPZc, hPZg⟩ := exists_perfect_compact_generator h0AEC h0AED X hXqc
+    hZ hXqs (W ∩ T) hWT hWTc
   have hPZc' := (Stacks.isCompactObject_iff_sumUniverse_isCompactAb PZ).1 hPZc
   obtain ⟨tU, htU⟩ := exists_tStructure_le_zero_eq_coprod.{u} PZ hPZc'
   -- Lemma A.6 for `Z ∩ W` and P.E.C. for `Y`

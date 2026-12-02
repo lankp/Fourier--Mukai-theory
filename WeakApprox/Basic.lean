@@ -61,11 +61,13 @@ some integer `k` with `a ≤ k ≤ b`. -/
 def shiftInterval (H : C) (a b : ℤ) : ObjectProperty C := fun X =>
   ∃ k : ℤ, a ≤ k ∧ k ≤ b ∧ Nonempty (X ≅ H⟦-k⟧)
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [Preadditive C] in
 lemma mem_shiftInterval {H X : C} {a b : ℤ} :
     shiftInterval H a b X ↔ ∃ k : ℤ, a ≤ k ∧ k ≤ b ∧ Nonempty (X ≅ H⟦-k⟧) :=
   Iff.rfl
 
-omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] in
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Preadditive C] in
 /-- `H` itself lies in `H[a,b]` as soon as `0 ∈ [a,b]`. -/
 lemma shiftInterval_self (H : C) {a b : ℤ} (ha : a ≤ 0) (hb : 0 ≤ b) :
     shiftInterval H a b H := by
@@ -73,6 +75,8 @@ lemma shiftInterval_self (H : C) {a b : ℤ} (ha : a ≤ 0) (hb : 0 ≤ b) :
   rw [neg_zero]
   exact ⟨(shiftFunctorZero C ℤ).symm.app H⟩
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [Preadditive C] in
 /-- Monotonicity of `H[a,b]` in the interval. -/
 lemma shiftInterval_mono (H : C) {a a' b b' : ℤ} (ha : a' ≤ a) (hb : b ≤ b') :
     shiftInterval H a b ≤ shiftInterval H a' b' := by

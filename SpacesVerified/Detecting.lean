@@ -25,7 +25,7 @@ The 19 tagged AxiomMath inputs of `Spaces/Supported/DetectingInputs.lean` are pr
 AxiomMath/Stacks declarations they name (commit `f56a316`), so that the supported Stacks 0GFI
 (`Spaces.Supported.supportedDetectsBelowStatement`) and **GL26 Lemma A.9**
 (`lem:preferred_eq_class`), preferred-class clause, for every closed `T ⊆ |X|` with quasi-compact
-complement (`Spaces.Supported.lemma_A_9_preferred`), hold with nothing assumed.
+complement (`Spaces.Supported.tStructureEquivalent_stdT`), hold with nothing assumed.
 
 ## The written-out definitions
 
@@ -78,7 +78,7 @@ that of `Spaces/Supported/Preferred.lean`.
   `nonVacuity_detectsBelowUniformly_affine_general_unconditional` (at `X = h_{T₀}`, `T₀` affine,
   `T = |X|`).
 
-The differences from the paper are those of `Spaces.Supported.lemma_A_9_preferred` (the
+The differences from the paper are those of `Spaces.Supported.tStructureEquivalent_stdT` (the
 existence of the compactly generated `t`-structure `tG` is not part of the statement).
 -/
 
@@ -313,7 +313,7 @@ for a quasi-compact quasi-separated algebraic space `X` and a closed `T ⊆ |X|`
 quasi-compact complement, the standard `t`-structure of `D_{qc,T}(X)` is equivalent (Neeman
 2024, Definition 2.9) to every `t`-structure `tG` with
 `tG^{≥ 1} = {Y | Hom(G[n], Y) = 0, n ≥ 0}`, for every compact generator `G` of `D_{qc,T}(X)`
-(`Spaces.Supported.lemma_A_9_preferred` with its inputs proved).  **Difference from the
+(`Spaces.Supported.tStructureEquivalent_stdT` with its inputs proved).  **Difference from the
 paper** (as there): the existence of the compactly generated `tG` is not part of the
 statement. -/
 theorem lemma_A_9_preferred_unconditional (X : AlgebraicSpaces B S hS)
@@ -323,19 +323,19 @@ theorem lemma_A_9_preferred_unconditional (X : AlgebraicSpaces B S hS)
     (G : DqcZ X T) (hGc : IsCompactObject.{u} G) (hGg : IsPaperGenerator G)
     (tG : TStructure (DqcZ X T)) (htG : ∀ Y : DqcZ X T, tG.ge 1 Y ↔ genCoaisle G Y) :
     NeemanPreferredM6.TStructureEquivalent (stdT X T) tG :=
-  lemma_A_9_preferred (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS)
+  tStructureEquivalent_stdT (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS)
     (stepInputs B S hS) (perfectQcohSupported B S hS) X hXqc hZ hXqs T hT hTc G hGc hGg tG htG
 
 /-- **GL26 Lemma A.9** (`lem:preferred_eq_class`), preferred-class clause, uniform bound,
 unconditional: a compact generator `G` of `D_{qc,T}(X)` detects boundedness below uniformly
-for the standard `t`-structure (`Spaces.Supported.lemma_A_9_detectsBelowUniformly`). -/
+for the standard `t`-structure (`Spaces.Supported.detectsBelowUniformly_stdT`). -/
 theorem lemma_A_9_detectsBelowUniformly_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
     (G : DqcZ X T) (hGc : IsCompactObject.{u} G) (hGg : IsPaperGenerator G) :
     DetectsBelowUniformly (stdT X T) G :=
-  lemma_A_9_detectsBelowUniformly (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS)
+  detectsBelowUniformly_stdT (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS)
     (stepInputs B S hS) (perfectQcohSupported B S hS) X hXqc hZ hXqs T hT hTc G hGc hGg
 
 /-- **Non-vacuity of GL26 Lemma A.9, preferred-class clause** (general `T`), unconditional: for

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.Lemma433TStructure
 import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
 import Mathlib.Tactic
@@ -28,6 +31,18 @@ axiom is the paper's TR2, the truncation triangle is the paper's, and
 `truncLE n = truncLT (n + 1)`.
 
 Found by a member of the Ultramath run `smwuug9t7` (direction D1).
+
+## Main results
+
+* `RelativeWeakApprox.rotate_mor₃_eq_paper`: The third map in Mathlib's rotated triangle is `-f⟦1⟧`,
+  exactly the paper's `-u[1]` in §2.1.1.
+* `RelativeWeakApprox.exists_paper_truncation_triangle`: The axiom
+  `TStructure.exists_triangle_zero_one` is the paper's truncation triangle in §2.1.3: `τ^{≤0} A ⟶ A
+  ⟶ τ^{≥1} A ⟶ (τ^{≤0} A)[1]`.
+* `RelativeWeakApprox.truncLE_eq_truncLT_add_one`: Mathlib's non-strict truncation is indexed in the
+  same classical way: `truncLE n` is `truncLT (n + 1)`, as specified in `TruncLEGT.lean`.
+* `RelativeWeakApprox.truncLEGT_zero_is_paper`: The functorial degree-zero truncation triangle has
+  the paper's membership convention: its first object is `≤ 0`, its third object is `≥ 1`.
 -/
 
 @[expose] public section

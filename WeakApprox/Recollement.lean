@@ -21,6 +21,16 @@ natural transformations, which packages the functoriality in Setup 4.1.  The
 first two maps in each gluing triangle are definitionally the relevant adjoint
 (co)unit, rather than arbitrary maps later assumed to be equal to them.
 No gluing theorem is proved here.
+
+## Main definitions
+
+* `RelativeWeakApprox.Recollement`: A recollement of triangulated categories.
+
+## Main results
+
+* `RelativeWeakApprox.Recollement.jStar_iLower_isZero`: Objectwise vanishing of `j^* i_*`.
+* `RelativeWeakApprox.Recollement.iShriek_jUpper_isZero`: Objectwise vanishing of `i^! j_*`.
+* `RelativeWeakApprox.Recollement.iStar_jShriek_isZero`: Objectwise vanishing of `i^* j_!`.
 -/
 
 @[expose] public section

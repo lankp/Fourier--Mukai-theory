@@ -16,14 +16,14 @@ file proves, for the category `D_{qc,Z}(X)`:
 
 * `hasCoproducts`: `D_{qc,Z}(X)` has small direct sums (Stacks 08F3 and the remark preceding
   0AED);
-* `lemma_A_9_generator`: it has a single compact generator `P`, a perfect complex supported
-  on `Z` (Stacks 0AEC, 0AED): `P` is compact and every object receiving only zero maps from
-  the shifts of `P` is zero (`IsPaperGenerator`, GL26 §2.1 / LP26 §2.1.2);
-* `lemma_A_9_isCompactObject_iff`: its compact objects are exactly the perfect complexes
+* `exists_perfect_compact_generator`: it has a single compact generator `P`, a perfect complex
+  supported on `Z` (Stacks 0AEC, 0AED): `P` is compact and every object receiving only zero maps
+  from the shifts of `P` is zero (`IsPaperGenerator`, GL26 §2.1 / LP26 §2.1.2);
+* `isCompactObject_iff_isPerfect`: its compact objects are exactly the perfect complexes
   supported on `Z` (Stacks 0AED);
-* `lemma_A_9_triangEnvelope`: the compact objects are the thick (triangulated) envelope of
-  `P` (Stacks 0GFD, the classical-generator half of Stacks 09SR);
-* `lemma_A_9`: all of these together.
+* `triangEnvelope_singleton_eq_isCompactObject`: the compact objects are the thick (triangulated)
+  envelope of `P` (Stacks 0GFD, the classical-generator half of Stacks 09SR);
+* `dqcZ_compactlyGenerated`: all of these together.
 
 Non-vacuity: `nonVacuity_affine_univ` (an affine `X`, `Z = |X|`), `nonVacuity_base` (the
 base `S` itself, `S` affine, e.g. `S = Spec ℤ` by `isAffine_terminal`); the instance arguments
@@ -121,7 +121,7 @@ theorem dqcSupported_iff_exists (X : AlgebraicSpaces B S hS) (T : Set (points B 
     DqcSupported X T E ↔ ∃ F : DqcZ X T, (ιZ X T).obj F = E :=
   ⟨fun hE => ⟨⟨⟨E, hE.1⟩, hE.2⟩, rfl⟩, by rintro ⟨F, rfl⟩; exact ⟨F.obj.property, F.property⟩⟩
 
-/-- "Perfect" in `lemma_A_9` is the repository's `Spaces.Perf X`. -/
+/-- "Perfect" in `dqcZ_compactlyGenerated` is the repository's `Spaces.Perf X`. -/
 theorem perf_iff (X : AlgebraicSpaces B S hS)
     (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2)) :
     Perf X E ↔ (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect E :=
@@ -180,7 +180,8 @@ single compact generator `P` which is a perfect complex supported on `T`: `P` is
 compact in `D_{qc,T}(X)` (`IsCompactObject.{u}`) and every object of `D_{qc,T}(X)` receiving
 only zero maps from the shifts of `P` is zero (`IsPaperGenerator`).  From Stacks 0AEC and 0AED.
 The preferred-class clause of Lemma A.9 is not part of this statement (module docstring). -/
-theorem lemma_A_9_generator (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS)
+theorem exists_perfect_compact_generator (h0AEC : Tag0AECInput B S hS)
+    (h0AED : Tag0AEDInput B S hS)
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
     (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -198,7 +199,7 @@ theorem lemma_A_9_generator (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput 
 /-- **GL26 Lemma A.9** (`lem:preferred_eq_class`), compact objects: for `X` quasi-compact
 quasi-separated and `T ⊆ |X|` closed with quasi-compact complement, an object of
 `D_{qc,T}(X)` is compact (`IsCompactObject.{u}`) iff it is a perfect complex.  Stacks 0AED. -/
-theorem lemma_A_9_isCompactObject_iff (h0AED : Tag0AEDInput B S hS)
+theorem isCompactObject_iff_isPerfect (h0AED : Tag0AEDInput B S hS)
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -209,7 +210,7 @@ theorem lemma_A_9_isCompactObject_iff (h0AED : Tag0AEDInput B S hS)
 
 /-- **GL26 Lemma A.9** (`lem:preferred_eq_class`), compact objects, in the repository's
 spelling: an object `E ∈ DqcSupported X T` is compact in `D_{qc,T}(X)` iff `E ∈ Perf X`. -/
-theorem lemma_A_9_isCompactObject_iff_perf (h0AED : Tag0AEDInput B S hS)
+theorem isCompactObject_iff_perf (h0AED : Tag0AEDInput B S hS)
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -222,7 +223,8 @@ theorem lemma_A_9_isCompactObject_iff_perf (h0AED : Tag0AEDInput B S hS)
 quasi-compact quasi-separated, `T ⊆ |X|` closed with quasi-compact complement, and `P` a
 perfect generator of `D_{qc,T}(X)`, the compact objects of `D_{qc,T}(X)` are exactly the thick
 (triangulated) envelope of `P`.  Stacks 0GFD with 0AED. -/
-theorem lemma_A_9_triangEnvelope (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+theorem triangEnvelope_singleton_eq_isCompactObject (h0AED : Tag0AEDInput B S hS)
+    (h0GFD : Tag0GFDInput B S hS)
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
     (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -260,9 +262,10 @@ closed with `|X| ∖ T` quasi-compact.  Then:
 
 From Stacks 08F3, 0AEC, 0AED and 0GFD (AxiomMath).  The clause "the standard `t`-structure of
 `D_{qc,T}(X)` lies in the preferred equivalence class" (Neeman 2024, Theorem 3.2(iii)) is
-`lemma_A_9_preferred` (`Spaces/Supported/Preferred.lean`); see the module docstring for why it
+`tStructureEquivalent_stdT` (`Spaces/Supported/Preferred.lean`); see the module docstring for why it
 cannot be stated with the repository's `InPreferredClass` in this model. -/
-theorem lemma_A_9 (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
+theorem dqcZ_compactlyGenerated (h08F3 : Tag08F3Input B S hS)
+    (hsum : SupportedDirectSumsInput B S hS)
     (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
     (hXqc : IsQuasiCompactSpace B S hS X.1)
@@ -279,9 +282,11 @@ theorem lemma_A_9 (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput
       ∀ E : DqcZ X T, IsCompactObject.{u} E ↔
         (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect ((ιZ X T).obj E) := by
   refine ⟨hasCoproducts h08F3 hsum X T hT, ?_,
-    lemma_A_9_isCompactObject_iff h0AED X hXqc hZ hXqs T hT hTc⟩
-  obtain ⟨P, hP, hPc, hPg⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs T hT hTc
-  exact ⟨P, hP, hPc, hPg, lemma_A_9_triangEnvelope h0AED h0GFD X hXqc hZ hXqs T hT hTc P hP hPg⟩
+    isCompactObject_iff_isPerfect h0AED X hXqc hZ hXqs T hT hTc⟩
+  obtain ⟨P, hP, hPc, hPg⟩ := exists_perfect_compact_generator h0AEC h0AED X hXqc
+    hZ hXqs T hT hTc
+  exact ⟨P, hP, hPc, hPg, triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD X hXqc hZ hXqs T
+    hT hTc P hP hPg⟩
 
 /-! ### Non-vacuity -/
 
@@ -289,10 +294,10 @@ theorem lemma_A_9 (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput
 abbrev representedSpace (T₀ : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
   ⟨yoneda.obj T₀, isAlgebraicSpace_yoneda B S hS T₀⟩
 
-/-- **Non-vacuity of the hypotheses of `lemma_A_9`**: an affine object `T₀` of the site
-represents a quasi-compact (Stacks 03E3, `isQuasiCompact_yoneda_of_compact`) and quasi-separated
-(Stacks 03JX, `AffineQuasiSeparatedInput`) algebraic space, and `Z = |X|` is closed with empty,
-hence quasi-compact, complement.  For this choice `D_{qc,Z}(X) = D_qc(X)`. -/
+/-- **Non-vacuity of the hypotheses of `dqcZ_compactlyGenerated`**: an affine object `T₀` of the
+site represents a quasi-compact (Stacks 03E3, `isQuasiCompact_yoneda_of_compact`) and
+quasi-separated (Stacks 03JX, `AffineQuasiSeparatedInput`) algebraic space, and `Z = |X|` is closed
+with empty, hence quasi-compact, complement.  For this choice `D_{qc,Z}(X) = D_qc(X)`. -/
 theorem nonVacuity_affine_univ (hqs : AffineQuasiSeparatedInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
@@ -308,7 +313,8 @@ theorem nonVacuity_affine_univ (hqs : AffineQuasiSeparatedInput B S hS)
 /-- Non-vacuity, a concrete affine object: over an affine base `S` (for instance
 `S = Spec ℤ`, which every big fppf site contains, `ContainsTerminalInput`), the identity of
 `S` is an affine object of the site, and it represents a quasi-compact quasi-separated
-algebraic space; the hypothesis `hZ` of `lemma_A_9` is supplied by `ContainsTerminalInput`. -/
+algebraic space; the hypothesis `hZ` of `dqcZ_compactlyGenerated` is supplied by
+`ContainsTerminalInput`. -/
 theorem nonVacuity_base [IsAffine S] (hqs : AffineQuasiSeparatedInput B S hS)
     (hterm : ContainsTerminalInput.{u}) :
     IsQuasiCompactSpace B S hS (representedSpace (Over.mk (𝟙 (B.obj hS)))).1 ∧
@@ -322,11 +328,11 @@ theorem nonVacuity_base [IsAffine S] (hqs : AffineQuasiSeparatedInput B S hS)
 theorem isAffine_terminal : IsAffine (⊤_ Scheme.{u}) :=
   IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
 
-/-- **Non-vacuity of `lemma_A_9` as a whole**: at an affine `X = h_{T₀}` with `Z = |X|`, every
-hypothesis of `lemma_A_9` (including its two instance arguments, from 06UQ and
-`SupportTriangulatedInput`) is met, and the lemma applies: `D_{qc,|X|}(X)` has small direct
+/-- **Non-vacuity of `dqcZ_compactlyGenerated` as a whole**: at an affine `X = h_{T₀}` with
+`Z = |X|`, every hypothesis of `dqcZ_compactlyGenerated` (including its two instance arguments, from
+06UQ and `SupportTriangulatedInput`) is met, and the lemma applies: `D_{qc,|X|}(X)` has small direct
 sums and a compact perfect generator. -/
-theorem lemma_A_9_affine_univ (h06 : Tag06UQInput B S hS)
+theorem dqcZ_compactlyGenerated_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsupp : SupportTriangulatedInput B S hS)
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
     (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
@@ -340,7 +346,8 @@ theorem lemma_A_9_affine_univ (h06 : Tag06UQInput B S hS)
   have := isTriangulated_support hsupp (representedSpace T₀) Set.univ
   obtain ⟨hqc, hqs', hcl, hco⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
   obtain ⟨hcop, ⟨P, hP, hPc, -, -⟩, -⟩ :=
-    lemma_A_9 h08F3 hsum h0AEC h0AED h0GFD (representedSpace T₀) hqc (hterm B) hqs' Set.univ
+    dqcZ_compactlyGenerated h08F3 hsum h0AEC h0AED h0GFD (representedSpace T₀) hqc (hterm B) hqs'
+      Set.univ
       hcl hco
   exact ⟨hcop, P, hP, hPc⟩
 

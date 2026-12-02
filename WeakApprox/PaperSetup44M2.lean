@@ -29,6 +29,21 @@ and common bound `A`; these compatibility conditions are equalities.  The bound
 two summands of `G` is assumed to exist (rather than assuming all binary
 biproducts in `D`).  The integer `m` is not required to be nonnegative, exactly
 as in the task statement.
+
+## Main definitions
+
+* `RelativeWeakApprox.PaperM2.GluingSetup`: Setup 4.4: The normalized generator is definitionally
+  `G'⟦m⟧ ⊞ j_!GU`; see `GluingSetup.G`.
+
+## Main results
+
+* `RelativeWeakApprox.PaperM2.TStructure.le_isTriangulatedClosed₂`: A fixed degree of a t-structure
+  is closed under extensions.
+* `RelativeWeakApprox.PaperM2.GluingSetup.P_isClosedUnderIsomorphisms`: `P` is strictly full.
+* `RelativeWeakApprox.PaperM2.GluingSetup.P_coproducts`: `P` is closed under `Type vD`-small
+  coproducts.
+* `RelativeWeakApprox.PaperM2.GluingSetup.P_extensions`: `P` is closed under extensions along
+  distinguished triangles.
 -/
 
 @[expose] public section
@@ -57,7 +72,7 @@ variable (DZ : Type uZ) (D : Type uD) (DU : Type uU)
   [CategoryTheory.IsTriangulated DU]
 
 /-- **Setup 4.4.**  The normalized generator is definitionally
-`G'⟦m⟧ ⊞ j_!GU`; see `PaperSetup44.G`.
+`G'⟦m⟧ ⊞ j_!GU`; see `GluingSetup.G`.
 
 The fields `G_compact`, `G_paperGenerates`, `tD_compactlyGenerated`,
 `tZ_compactlyGenerated`, and `tD_glued` explicitly assume the conclusions of
@@ -67,7 +82,7 @@ The fields `approxZ_t`, `approxU_t`, `approxZ_G`, `approxU_G`, `approxZ_A`, and
 objects and the common bound.  `G_hom_vanishing` is the third condition in the
 paper's Setup 4.4, before the common bound is chosen. -/
 @[paper LP26 "setup:standing"]
-structure PaperSetup44 where
+structure GluingSetup where
   /-- The recollement. -/
   R : Recollement DZ D DU
   /-- The t-structure on `D`. -/
@@ -136,7 +151,7 @@ structure PaperSetup44 where
 
 end SetupDeclaration
 
-namespace PaperSetup44
+namespace GluingSetup
 
 variable {DZ D DU}
   [Category.{vZ} DZ] [Category.{vD} D] [Category.{vU} DU]
@@ -150,7 +165,7 @@ variable {DZ D DU}
   [CategoryTheory.IsTriangulated DZ] [CategoryTheory.IsTriangulated D]
   [CategoryTheory.IsTriangulated DU]
 
-variable (S : PaperSetup44 DZ D DU)
+variable (S : GluingSetup DZ D DU)
 
 /-- The normalized compact generator `G = G'⟦m⟧ ⊞ j_!GU`. -/
 noncomputable def G : D := S.G'⟦S.m⟧ ⊞ S.R.jShriek.obj S.GU
@@ -205,13 +220,13 @@ theorem G_mem_le_zero : S.tD.le 0 S.G := by
 
 /-- The normalized generator belongs to `⟨G⟩^[0,0]`. -/
 theorem G_mem_envelope_zero : envelope S.G 0 0 S.G :=
-  lemma_3_1_1_contains S.G 0 0 S.G (shiftInterval_self S.G le_rfl le_rfl)
+  shiftInterval_le_envelope S.G 0 0 S.G (shiftInterval_self S.G le_rfl le_rfl)
 
 /-- The summand `j_!GU` belongs to `⟨G⟩^[0,0]`, as asserted at the end of
 Setup 4.4. -/
 theorem jShriek_GU_mem_envelope_zero : envelope S.G 0 0 (S.R.jShriek.obj S.GU) := by
-  letI : (envelope S.G 0 0).IsStableUnderRetracts :=
-    lemma_3_1_1_summands S.G 0 0
+  let : (envelope S.G 0 0).IsStableUnderRetracts :=
+    envelope_isStableUnderRetracts S.G 0 0
   exact ObjectProperty.IsStableUnderRetracts.of_biprod_right
     (envelope S.G 0 0) S.G_mem_envelope_zero
 
@@ -219,7 +234,7 @@ theorem jShriek_GU_mem_envelope_zero : envelope S.G 0 0 (S.R.jShriek.obj S.GU) :
 theorem mem_P_iff {X : D} : S.P X ↔ envelope S.G (-S.B) S.B X ∧ S.tD.le S.K X :=
   Iff.rfl
 
-end PaperSetup44
+end GluingSetup
 
 section AisleClosure
 
@@ -247,7 +262,7 @@ theorem TStructure.le_isTriangulatedClosed₂ (t : TStructure C) (n : ℤ) :
 
 end AisleClosure
 
-namespace PaperSetup44
+namespace GluingSetup
 
 variable {DZ D DU}
   [Category.{vZ} DZ] [Category.{vD} D] [Category.{vU} DU]
@@ -261,12 +276,12 @@ variable {DZ D DU}
   [CategoryTheory.IsTriangulated DZ] [CategoryTheory.IsTriangulated D]
   [CategoryTheory.IsTriangulated DU]
 
-variable (S : PaperSetup44 DZ D DU)
+variable (S : GluingSetup DZ D DU)
 
 /-- `P` is strictly full. -/
 theorem P_isClosedUnderIsomorphisms : S.P.IsClosedUnderIsomorphisms := by
-  letI : (envelope S.G (-S.B) S.B).IsClosedUnderIsomorphisms :=
-    lemma_3_1_1_strictlyFull S.G (-S.B) S.B
+  let : (envelope S.G (-S.B) S.B).IsClosedUnderIsomorphisms :=
+    envelope_isClosedUnderIsomorphisms S.G (-S.B) S.B
   dsimp only [P]
   infer_instance
 
@@ -275,9 +290,9 @@ proof of closure for the retract-closed envelope assumes that these coproducts
 exist in `D`. -/
 theorem P_coproducts [HasCoproducts.{vD} D] (J : Type vD) :
     S.P.IsClosedUnderColimitsOfShape (Discrete J) := by
-  letI : (envelope S.G (-S.B) S.B).IsClosedUnderColimitsOfShape (Discrete J) :=
-    lemma_3_1_1_coproducts S.G (-S.B) S.B J
-  letI : (S.tD.le S.K).IsClosedUnderColimitsOfShape (Discrete J) :=
+  let : (envelope S.G (-S.B) S.B).IsClosedUnderColimitsOfShape (Discrete J) :=
+    envelope_isClosedUnderColimitsOfShape_discrete S.G (-S.B) S.B J
+  let : (S.tD.le S.K).IsClosedUnderColimitsOfShape (Discrete J) :=
     TStructure.le_isClosedUnderColimitsOfShape S.tD S.K (Discrete J)
   refine ⟨?_⟩
   rintro X ⟨p⟩
@@ -288,13 +303,13 @@ theorem P_coproducts [HasCoproducts.{vD} D] (J : Type vD) :
 
 /-- `P` is closed under extensions along distinguished triangles. -/
 theorem P_extensions : S.P.IsTriangulatedClosed₂ := by
-  letI : S.P.IsClosedUnderIsomorphisms := S.P_isClosedUnderIsomorphisms
-  letI : (envelope S.G (-S.B) S.B).IsTriangulatedClosed₂ :=
-    lemma_3_1_1_extensions S.G (-S.B) S.B
+  let : S.P.IsClosedUnderIsomorphisms := S.P_isClosedUnderIsomorphisms
+  let : (envelope S.G (-S.B) S.B).IsTriangulatedClosed₂ :=
+    envelope_isTriangulatedClosed₂ S.G (-S.B) S.B
   apply ObjectProperty.IsTriangulatedClosed₂.mk'
   intro T hT h₁ h₃
   exact ⟨(envelope S.G (-S.B) S.B).ext_of_isTriangulatedClosed₂ T hT h₁.1 h₃.1,
     (S.tD.isLE₂ T hT S.K ⟨h₁.2⟩ ⟨h₃.2⟩).le⟩
 
-end PaperSetup44
+end GluingSetup
 end RelativeWeakApprox.PaperM2

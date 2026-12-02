@@ -29,6 +29,17 @@ The approximation triangle is unshifted explicitly.  For the Hom-exactness
 step we use the shift by one of the approximation triangle, rather than the
 paper's auxiliary morphisms `ξ[-1]` and `ξ''[1]`; the resulting cone morphism
 is negated, which takes account of the sign in the shift of a triangle.
+
+## Main definitions
+
+* `RelativeWeakApprox.PaperM2.envelopeAndLe`: The property `P` of Setup 4.4, with `K = A+1` and `B =
+  3*A`.
+
+## Main results
+
+* `RelativeWeakApprox.PaperM2.nonempty_pLift_shift_iStar_obj`: Lemma 4.6: Every morphism from
+  `(i^*G)[n]` to `i^*Y`, with `Y ∈ D^{≤A+1}` and `-A-1 ≤ n ≤ A`, has a `P`-lift for `P =
+  ⟨G⟩^[-3A,3A] ∩ D^{≤A+1}`.
 -/
 
 @[expose] public section
@@ -59,7 +70,7 @@ variable {DZ : Type uZ} {D : Type uD} {DU : Type uU}
 
 /-- The shifted approximation triangle (4.2), with the bounds obtained from
 Lemma 3.4.  Here `K = A+1` and `B = 3*A`. -/
-theorem lemma_4_6_approximation (R : Recollement DZ D DU)
+theorem exists_distTriang_jStar_obj_envelope (R : Recollement DZ D DU)
     (WU : PaperWeakApproximationData DU) (tD : TStructure D) (tZ : TStructure DZ)
     (hglue : tD.le 0 = gluedLe R.iStar R.jStar tZ WU.t 0)
     {Y : D} (hY : tD.le (WU.A + 1) Y) :
@@ -72,11 +83,11 @@ theorem lemma_4_6_approximation (R : Recollement DZ D DU)
   let K : ℤ := A + 1
   let M : DU := R.jStar.obj Y
   have hM : WU.t.le K M := by
-    exact lemma_4_2_jStar R.iStar R.jStar tD tZ WU.t hglue K hY
+    exact le_jStar_obj_of_le R.iStar R.jStar tD tZ WU.t hglue K hY
   have hMK : WU.t.le 0 (M⟦K⟧) :=
     WU.t.le_shift K K 0 (by simp) M hM
   obtain ⟨E, V', a, c', d', hT', hE, hE0, hV'⟩ :=
-    lemma_3_4 WU hMK (m := 3 * A + 1) (by
+    exists_distTriang_envelope_le_of_le_zero WU hMK (m := 3 * A + 1) (by
       dsimp [A]
       have := WU.A_pos
       omega)
@@ -121,7 +132,7 @@ theorem lemma_4_6_approximation (R : Recollement DZ D DU)
 /-- The Hom-vanishing (4.3), expressed directly in the shift convention used
 below.  It follows from the glued-aisle bounds and the global vanishing of
 `Hom(G, D^{≤-A})`. -/
-theorem lemma_4_6_vanishing (R : Recollement DZ D DU)
+theorem eq_zero_of_shift_to_jShriek_obj_shift (R : Recollement DZ D DU)
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (hglue : tD.le 0 = gluedLe R.iStar R.jStar tZ tU 0)
     (G : D) {A : ℤ}
@@ -129,7 +140,7 @@ theorem lemma_4_6_vanishing (R : Recollement DZ D DU)
     {V : DU} (hV : tU.le (-2 * A) V) {n : ℤ} (hn : n ≤ A)
     (f : G⟦n⟧ ⟶ R.jShriek.obj V⟦(1 : ℤ)⟧) : f = 0 := by
   have hjV : tD.le (-2 * A) (R.jShriek.obj V) :=
-    lemma_4_2_jShriek R.iStar R.jShriek R.jStar tD tZ tU hglue
+    le_jShriek_obj_of_le R.iStar R.jShriek R.jStar tD tZ tU hglue
       R.jShriekAdj R.iStar_jShriek (-2 * A) hV
   have hs : tD.le (n - 1 - 2 * A) (R.jShriek.obj V⟦1 - n⟧) :=
     tD.le_shift (-2 * A) (1 - n) (n - 1 - 2 * A) (by ring) _ hjV
@@ -148,22 +159,22 @@ theorem lemma_4_6_vanishing (R : Recollement DZ D DU)
 
 /-- The envelope bound for `j_!W`.  Coproduct preservation is proved from the
 adjunction `j_! ⊣ j^*`; it is not added as a hypothesis. -/
-theorem lemma_4_6_envelope_jShriek [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
+theorem envelope_jShriek_obj [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
     (R : Recollement DZ D DU) (WU : PaperWeakApproximationData DU) (G : D)
     (hGU : envelope G 0 0 (R.jShriek.obj WU.G)) {W : DU}
     (hW : envelope WU.G (1 - 3 * WU.A) (2 * WU.A + 1) W) :
     envelope G (-3 * WU.A) (3 * WU.A) (R.jShriek.obj W) := by
-  letI (ι : Type v) : PreservesColimitsOfShape (Discrete ι) R.jShriek := by
-    letI := Adjunction.leftAdjoint_preservesColimits.{v, v} R.jShriekAdj
+  let (ι : Type v) : PreservesColimitsOfShape (Discrete ι) R.jShriek := by
+    let := Adjunction.leftAdjoint_preservesColimits.{v, v} R.jShriekAdj
     infer_instance
-  have hmap := lemma_3_1_3 R.jShriek WU.G G
+  have hmap := envelope_add_map_obj R.jShriek WU.G G
     (1 - 3 * WU.A) (2 * WU.A + 1) 0 0 hGU hW
   simp only [add_zero] at hmap
-  exact lemma31_2_mono G (by have := WU.A_pos; omega)
+  exact envelope_mono G (by have := WU.A_pos; omega)
     (by have := WU.A_pos; omega) _ hmap
 
 /-- The property `P` of Setup 4.4, with `K = A+1` and `B = 3*A`. -/
-def lemma46P (G : D) (tD : TStructure D) (A : ℤ) : ObjectProperty D := fun E =>
+def envelopeAndLe (G : D) (tD : TStructure D) (A : ℤ) : ObjectProperty D := fun E =>
   envelope G (-3 * A) (3 * A) E ∧ tD.le (A + 1) E
 
 /-- **Lemma 4.6.**  Every morphism from `(i^*G)[n]` to `i^*Y`, with
@@ -179,7 +190,7 @@ recollement compatibility is assumed.  “Admits a lift” is rendered as
 `Nonempty (PLift ...)`, because `PLift` contains categorical data and the
 existence theorems for distinguished triangles eliminate only into `Prop`. -/
 @[paper LP26 "lem:onecell"]
-theorem lemma_4_6 [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
+theorem nonempty_pLift_shift_iStar_obj [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
     (R : Recollement DZ D DU) (WU : PaperWeakApproximationData DU)
     (tD : TStructure D) (tZ : TStructure DZ)
     (hglue : tD.le 0 = gluedLe R.iStar R.jStar tZ WU.t 0)
@@ -189,9 +200,9 @@ theorem lemma_4_6 [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
     {Y : D} (hY : tD.le (WU.A + 1) Y) {n : ℤ}
     (hn₁ : -WU.A - 1 ≤ n) (hn₂ : n ≤ WU.A)
     (f' : (R.iStar.obj G)⟦n⟧ ⟶ R.iStar.obj Y) :
-    Nonempty (PLift R.iStar (lemma46P G tD WU.A) f') := by
+    Nonempty (PLift R.iStar (envelopeAndLe G tD WU.A) f') := by
   obtain ⟨W, V, w, c, d, hT, hW, hWa, hV⟩ :=
-    lemma_4_6_approximation R WU tD tZ hglue hY
+    exists_distTriang_jStar_obj_envelope R WU tD tZ hglue hY
   let J : Triangle D := R.jShriek.mapTriangle.obj (Triangle.mk w c d)
   have hJ : J ∈ distTriang D := R.jShriek.map_distinguished _ hT
   let S : Triangle D := (Triangle.shiftFunctor D (1 : ℤ)).obj J
@@ -207,7 +218,7 @@ theorem lemma_4_6 [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
   let ξ : G⟦n⟧ ⟶ R.jShriek.obj (R.jStar.obj Y)⟦(1 : ℤ)⟧ :=
     g ≫ R.firstConnecting.app Y
   obtain ⟨z, hz⟩ := Triangle.coyoneda_exact₂ S hS ξ
-    (lemma_4_6_vanishing R tD tZ WU.t hglue G hvan hV hn₂ _)
+    (eq_zero_of_shift_to_jShriek_obj_shift R tD tZ WU.t hglue G hvan hV hn₂ _)
   change G⟦n⟧ ⟶ R.jShriek.obj W⟦(1 : ℤ)⟧ at z
   obtain ⟨Q, α, β, hTop⟩ := distinguished_cocone_triangle₂ (-z)
   change ξ = z ≫ ((1 : ℤ).negOnePow • (R.jShriek.map w)⟦(1 : ℤ)⟧') at hz
@@ -252,21 +263,21 @@ theorem lemma_4_6 [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
       _ = R.iStar.map β ≫ f₀ := by rw [← hf₀]
       _ = θ.hom ≫ f' := by simp [θ, f₀, Category.assoc]
   have hJWenv : envelope G (-3 * WU.A) (3 * WU.A) (R.jShriek.obj W) :=
-    lemma_4_6_envelope_jShriek R WU G hGU hW
+    envelope_jShriek_obj R WU G hGU hW
   have hJWa : tD.le (WU.A + 1) (R.jShriek.obj W) :=
-    lemma_4_2_jShriek R.iStar R.jShriek R.jStar tD tZ WU.t hglue
+    le_jShriek_obj_of_le R.iStar R.jShriek R.jStar tD tZ WU.t hglue
       R.jShriekAdj R.iStar_jShriek (WU.A + 1) hWa
   have hGnenv : envelope G (-3 * WU.A) (3 * WU.A) (G⟦n⟧) := by
-    apply lemma31_2_mono G (a := -WU.A) (b := WU.A + 1)
+    apply envelope_mono G (a := -WU.A) (b := WU.A + 1)
       (by have := WU.A_pos; omega) (by have := WU.A_pos; omega)
-    apply lemma_3_1_1_contains
+    apply shiftInterval_le_envelope
     refine ⟨-n, by omega, by omega, ⟨?_⟩⟩
     rw [neg_neg]
   have hGna : tD.le (WU.A + 1) (G⟦n⟧) := by
     have h := tD.le_shift 0 n (-n) (by omega) G hG_le
     exact tD.le_monotone (by omega) _ h
   have hQenv : envelope G (-3 * WU.A) (3 * WU.A) Q := by
-    let _ := lemma_3_1_1_extensions G (-3 * WU.A) (3 * WU.A)
+    let _ := envelope_isTriangulatedClosed₂ G (-3 * WU.A) (3 * WU.A)
     exact (envelope G (-3 * WU.A) (3 * WU.A)).ext_of_isTriangulatedClosed₂
       (Triangle.mk α β (-z)) hTop hJWenv hGnenv
   have hQa : tD.le (WU.A + 1) Q :=

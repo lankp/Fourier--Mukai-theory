@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Supported.CompactGeneration
 import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
 
@@ -215,7 +218,8 @@ theorem standardTStructure_le_iff [(qcohDerived X).IsTriangulated]
     [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
     (E : DqcZ X T) (n : ℤ) :
     (standardTStructure X T).le n E ↔
-      ∀ j : ℤ, n < j → IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) j).obj E.obj.obj) := by
+      ∀ j : ℤ, n < j → IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2)
+      j).obj E.obj.obj) := by
   rw [TStructure.le_iff_isLE, standardTStructure_isLE_iff, DerivedCategory.isLE_iff]
 
 /-- `D^{≥ n}_{qc,T}(X)` in terms of cohomology sheaves: `E ∈ D^{≥ n}_{qc,T}(X)` iff
@@ -225,7 +229,8 @@ theorem standardTStructure_ge_iff [(qcohDerived X).IsTriangulated]
     [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
     (E : DqcZ X T) (n : ℤ) :
     (standardTStructure X T).ge n E ↔
-      ∀ j : ℤ, j < n → IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) j).obj E.obj.obj) := by
+      ∀ j : ℤ, j < n → IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2)
+      j).obj E.obj.obj) := by
   rw [TStructure.ge_iff_isGE, standardTStructure_isGE_iff, DerivedCategory.isGE_iff]
 
 end RelativeFM.Spaces.LP26

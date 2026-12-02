@@ -15,8 +15,8 @@ the existence of weak approximation data.
 
 The geometric definition of W.A. for an algebraic space also quantifies over
 closed support subsets with quasi-compact complement (and is therefore stated
-only once the Stacks library's `D_qc,S` is available; see `results/archive/WEAK_APPROX.md`).  Algebraic spaces and
-their support categories are not introduced here, so `SatisfiesWA` records only
+only once the Stacks library's `D_qc,S` is available; see `results/archive/WEAK_APPROX.md`).
+Algebraic spaces and their support categories are not introduced here, so `SatisfiesWA` records only
 the underlying categorical condition.
 
 `SatisfiesWA` uses the `IsGenerator` (morphism-separation) form of
@@ -47,3 +47,5 @@ def SatisfiesWA (T : Type u) [Category.{v} T] [Preadditive T]
     [HasZeroObject T] [HasShift T ℤ] [∀ (n : ℤ), (shiftFunctor T n).Additive]
     [Pretriangulated T] : Prop :=
   Nonempty (WeakApproximationData T)
+
+end RelativeWeakApprox

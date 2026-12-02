@@ -249,7 +249,7 @@ theorem GU_compact : IsCompactAb S.GU := by
 between compacts.  In particular, no 09SR finite-thick-generation field and no
 old `IsGenerator` field is introduced. -/
 noncomputable def toPaperSetup44OfCompactHomZeroAtTop
-    (hvan : CompactHomZeroAtTop DX) : PaperSetup44 DZ DX DU := by
+    (hvan : CompactHomZeroAtTop DX) : GluingSetup DZ DX DU := by
   classical
   have hG' : EventuallyHomZero S.G' S.G' :=
     hvan _ _ S.G'_compact S.G'_compact
@@ -260,7 +260,7 @@ noncomputable def toPaperSetup44OfCompactHomZeroAtTop
   let hex : ∃ A : ℤ, 0 < A ∧
       (∀ {Y : DX}, S.tD.le (-A) Y →
         ∀ f : (S.G'⟦S.m⟧ ⊞ S.R.jShriek.obj S.GU) ⟶ Y, f = 0) :=
-    (exists_setup_4_4_3_of_compactHomZeroAtTop S.R S.tD S.G' S.GU S.m
+    (exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop S.R S.tD S.G' S.GU S.m
       S.G'_compact hGUcompact hvan haisle).imp fun A hA => ⟨hA.1, hA.2.2⟩
   let A₀ : ℤ := hex.choose
   have hA₀pos : 0 < A₀ := hex.choose_spec.1
@@ -291,12 +291,12 @@ noncomputable def toPaperSetup44OfCompactHomZeroAtTop
       normalized_biproduct := S.normalized_biproduct
       G_compact := isCompactAb_normalizedGenerator S.R S.G' S.GU S.m
         S.G'_compact hGUcompact
-      G_paperGenerates := (lemma_4_3_2_paperGeneration S.R S.G' S.GU S.m
+      G_paperGenerates := (isPaperGenerator_biprod_shift_jShriek S.R S.G' S.GU S.m
         S.G'_paperGenerates).1
       tD_compactlyGenerated := S.tD_compactlyGenerated
       tZ_compactlyGenerated := S.tZ_compactlyGenerated
       tU_compactlyGenerated := S.tU_compactlyGenerated
-      tD_glued := lemma_4_3_3 S.R S.tD S.tZ S.tU S.G' S.GU S.m
+      tD_glued := le_zero_eq_gluedLe_of_le_zero_eq_coprod S.R S.tD S.tZ S.tU S.G' S.GU S.m
         S.jStar_G'_mem S.tD_compactlyGenerated S.tZ_compactlyGenerated
         S.tU_compactlyGenerated
       approxZ_t := S.approxZ_t
@@ -348,7 +348,7 @@ theorem exists_paperData_of_compactHomZeroAtTop
     ∃ W : PaperWeakApproximationData DX,
       W.t = S.tD ∧ W.G = (S.G'⟦S.m⟧ ⊞ S.R.jShriek.obj S.GU) := by
   let T := toPaperSetup44OfCompactHomZeroAtTop S hvan
-  obtain ⟨W, ht, hG, _⟩ := PaperM2.theorem_1_1_of_setup T
+  obtain ⟨W, ht, hG, _⟩ := PaperM2.exists_paperWeakApproximationData_of_setup T
   refine ⟨W, ?_, ?_⟩
   · change W.t = T.tD at ht
     exact ht
