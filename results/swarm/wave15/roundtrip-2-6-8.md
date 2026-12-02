@@ -38,7 +38,7 @@ For coherence, the Lean statements **and proofs** follow the manuscripts in `man
 
 * *Statements.*  Each numbered result has a declaration whose statement is the manuscript's.
   Where the tree has a more general form, keep it as the general lemma and state the
-  manuscript's result as a corollary of it (principle 7); the index entry points at the
+  manuscript's result as a corollary of it (principle 7); the tag without a variant string is on the
   manuscript's form.
 * *Proofs.*  Where the Lean proof takes another route than the manuscript's proof, re-prove the
   result along the manuscript's route (same intermediate results, in the same order, citing the
