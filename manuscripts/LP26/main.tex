@@ -1382,18 +1382,14 @@ We use the analogous notation with coherent cohomology.
 \end{lemma}
 
 \begin{proof}
-	By \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, $G$ is perfect. 
-	Moreover, \cite[\href{https://stacks.math.columbia.edu/tag/08J7}{Tag 08J7}]{StacksProject} yields 
-	\begin{displaymath}
-		\operatorname{Hom}(G,G[n])
-		\cong \operatorname{Hom}(\mathcal{O}_X, \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])).
-	\end{displaymath}
-	Note that $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])$ is perfect \cite[\href{https://stacks.math.columbia.edu/tag/08JJ}{Tag 08JJ}]{StacksProject}.
-	Applying \cite[\href{https://stacks.math.columbia.edu/tag/0GFH}{Tags 0GFH} and \href{https://stacks.math.columbia.edu/tag/0GFI}{0GFI}]{StacksProject}, it follows that 
-	\begin{displaymath}
-		\operatorname{Hom}(\mathcal{O}_X, \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])) \cong 0.
-	\end{displaymath}
-	for $|n| \gg 0$.
+	One can argue via the derived sheaf Hom, using that $\operatorname{Hom}(G,G[n]) \cong \operatorname{Hom}(\mathcal{O}_X, \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n]))$ with $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])$ perfect \cite[\href{https://stacks.math.columbia.edu/tag/08J7}{Tags 08J7}, \href{https://stacks.math.columbia.edu/tag/08JJ}{08JJ}, \href{https://stacks.math.columbia.edu/tag/0GFH}{0GFH}, and \href{https://stacks.math.columbia.edu/tag/0GFI}{0GFI}]{StacksProject}, but we provide a different argument.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, $G$ is perfect.
+	As $X$ is quasi-compact, $G$ has bounded cohomology.
+	Choose an integer $m$ with $G\in D^{\leq m}_{\operatorname{qc}}(X)$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09MB}{Tag 09MB}]{StacksProject}, there exist integers $a\leq b$ such that $\operatorname{Hom}(G,L)=0$ for every $L\in D_{\operatorname{qc}}(X)$ whose cohomology sheaves vanish in degrees $a,\ldots,b$.
+	Set $N:=m-a$.
+	If $n>N$, then $G[n]\in D^{\leq m-n}_{\operatorname{qc}}(X)$ with $m-n<a$, and so the cohomology sheaves of $G[n]$ vanish in all degrees $\geq a$.
+	Hence, $\operatorname{Hom}(G,G[n])=0$ for every $n>N$.
 	This completes the proof.
 \end{proof}
 
@@ -1450,7 +1446,6 @@ We use the analogous notation with coherent cohomology.
 	\end{displaymath}
 	Pick $E\in D^{\leq 0}_{\operatorname{qc}}(U)$.
 	As $s^\prime$ is flat, $\mathbf{L}(s^\prime)^\ast E\in D^{\leq 0}_{\operatorname{qc}}(U\times_{X} W)$.
-	%%CHECK: Tag 08IR not read directly; it should give the base change isomorphism for a tor-independent (e.g. flat) base change of a quasi-compact quasi-separated morphism, without hypotheses on X.
 	By \cite[\href{https://stacks.math.columbia.edu/tag/08IR}{Tag 08IR}]{StacksProject}, $\mathbf{L}s^\ast \mathbf{R}j_\ast E \cong \mathbf{R}j^\prime_\ast \mathbf{L}(s^\prime)^\ast E$, which lies in $D^{\leq r}_{\operatorname{qc}}(W)$.
 	Since $s$ is \'{e}tale, $\mathcal{H}^i(\mathbf{L}s^\ast \mathbf{R}j_\ast E)$ is the restriction of $\mathcal{H}^i(\mathbf{R}j_\ast E)$ to $W$.
 	As $s$ is surjective, a sheaf on $X$ whose restriction to $W$ vanishes is zero.
