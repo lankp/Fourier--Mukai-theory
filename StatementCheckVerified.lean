@@ -558,6 +558,16 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.exists_locallyClosed_projectiveSpace
 #check @RelativeFM.SpacesVerified.Duality.isNoetherian_yoneda_of_isNoetherian
 #check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isAffine
+#check @RelativeFM.SpacesVerified.Duality.reflectsIsomorphisms_pullQc
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_of_comp_pullQc
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isAffine_base
+#check @RelativeFM.SpacesVerified.Duality.pushQcPullQcIso
+#check @RelativeFM.SpacesVerified.Duality.pushQcUpperTimesIso
+#check @RelativeFM.SpacesVerified.Duality.isPerfect_of_isIso
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isAffineSpace
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_pushQc_comp_upperTimes_comp_pullQc
+#check @RelativeFM.SpacesVerified.Duality.preservesColimit_comp_of_preservesColimit
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
@@ -1179,6 +1189,16 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.exists_locallyClosed_projectiveSpace
 #print axioms RelativeFM.SpacesVerified.Duality.isNoetherian_yoneda_of_isNoetherian
 #print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isAffine
+#print axioms RelativeFM.SpacesVerified.Duality.reflectsIsomorphisms_pullQc
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_of_comp_pullQc
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isAffine_base
+#print axioms RelativeFM.SpacesVerified.Duality.pushQcPullQcIso
+#print axioms RelativeFM.SpacesVerified.Duality.pushQcUpperTimesIso
+#print axioms RelativeFM.SpacesVerified.Duality.isPerfect_of_isIso
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isAffineSpace
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_pushQc_comp_upperTimes_comp_pullQc
+#print axioms RelativeFM.SpacesVerified.Duality.preservesColimit_comp_of_preservesColimit
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
