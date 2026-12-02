@@ -543,6 +543,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.BaseChangeMates.PullPushData.beta_app_push
 #check @RelativeFM.BaseChangeMates.PullPushData.isIso_pull_map_beta_app_push
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_of_isProper_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.upperTimes_comp_pullQc_coproducts_nonVacuity
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
@@ -1149,6 +1152,9 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.BaseChangeMates.PullPushData.beta_app_push
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_pull_map_beta_app_push
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_of_isProper_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.upperTimes_comp_pullQc_coproducts_nonVacuity
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
