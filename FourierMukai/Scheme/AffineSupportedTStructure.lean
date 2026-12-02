@@ -1,4 +1,4 @@
-import FourierMukai.Scheme.AffineSupportedAssembly
+import FourierMukai.Scheme.AffineLocalCohomologySupport
 import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
 
 @[expose] public section

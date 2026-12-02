@@ -81,7 +81,6 @@ import FourierMukai.Scheme.SchemeNeemanTransport
 import FourierMukai.Scheme.NeemanSmallApproximationM3
 import FourierMukai.Scheme.NeemanSmallAisleGenerationM3
 import FourierMukai.Scheme.AffineNeemanEndpointM3
-import FourierMukai.Scheme.AffineSupportedAssembly
 import FourierMukai.Scheme.AffineMain
 import FourierMukai.Scheme.AffineDictionary
 import FourierMukai.Scheme.AffineQCoh
