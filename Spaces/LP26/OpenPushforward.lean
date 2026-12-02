@@ -136,6 +136,7 @@ Lemma 5.7 (`lem:qcqs_open_pushforward`): for a quasi-compact quasi-separated mor
 Source: J. Lipman, *Notes on derived functors and Grothendieck duality* (2009), Proposition
 3.9.2, stated there for schemes.  Proved from the uniform bound of Stacks 08FA (2)
 (`Tag08FABoundInput`). -/
+@[paper Lip09 "3.9.2" "for algebraic spaces, the bound on D_qc^{≤ 0}"]
 theorem exists_nonneg_forall_isLE_push_obj (h08FAb : Tag08FABoundInput B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsQuasiCompactSpace B S hS Y.1) :
