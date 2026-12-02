@@ -2,6 +2,8 @@
 import Spaces.DescentAscent.Proposition1011Two
 import Spaces.Statements.NonVacuity
 import Spaces.Conservative.NonVacuity
+import Spaces.Openness.CubeComposition
+import Spaces.Points.CommonRepresentative
 
 /-!
 # GL26 Theorem 10.13 and Theorem 1.6
@@ -23,14 +25,13 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
     `Points.Representative.isQuasiAffineHom_hom`) and `Spec k` is Noetherian;
   * (3) ⇒ (1): Proposition 10.11 (2) (`proposition_10_11_two_of`);
   * (3) ⇒ (4): every closed point has a representative of finite type (`hfin`);
-  * (4) ⇒ (3): Lemma 12.2 (`h122`, independence of the representative, on `D_qc`) with Lemma 10.9
-    over `Spec k` (`lemma_10_9_representative`) on both fibres.  GL26 argues directly with
-    Proposition 10.12 and Proposition 10.11 (1) over `Spec k`, which is the proof of Lemma 12.2.
+  * (4) ⇒ (3): `fFOrEquivOn_dbCoh_fibreTransform_of_point_eq`, Proposition 10.12 from `Spec k` to
+    `Spec ℓ` and Proposition 10.11 (1) from `Spec ℓ` to `Spec k'`, as in GL26.
 
 ## What is used
 
 Tagged AxiomMath inputs; the premises `h312`, `h44`, `h62`, `h29`, `h32` (proved in
-`SpacesVerified`), `h92` (Lemma 9.2), `h94` (Corollary 9.4), `h122` (Lemma 12.2) and `hfin`
+`SpacesVerified`), `h92` (Lemma 9.2), `h94` (Corollary 9.4) and `hfin`
 (`Points.ClosedPointFiniteTypeStatement`).
 -/
 
@@ -82,8 +83,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h32 : Conservative.Lemma32Statement B S hS) (hfl : IsFlatIdInput B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
-  (h122 : lemma_12_2Statement B S hS)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
@@ -139,24 +139,86 @@ theorem theorem_10_13_one_iff_two_of_corollary_9_4
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
+  h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs in
+/-- **Theorem 10.13** (`thm:descent_ascent`), **the step (4) ⇒ (3)**: in Setup 2.20, for
+`K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i` and two
+representatives `t : Spec k ⟶ S'`, `h : Spec k' ⟶ S'` of one point of `|S'|`, if `Φ_{L(t')^*K}` is
+fully faithful (resp. an equivalence) on `D^b_coh`, so is `Φ_{L(h')^*K}`.  GL26's proof: choose a
+field `ℓ` with `b : Spec ℓ ⟶ Spec k`, `a : Spec ℓ ⟶ Spec k'` and `t ∘ b = h ∘ a`
+(`Points.exists_common_representative`); ascend from `Spec k` to `Spec ℓ` along `b` by
+Proposition 10.12 (`prop:ascending`); identify the base change along `t` and then `b` with the
+base change along `h ∘ a` (`Openness.fFOrEquivOn_dbCoh_fibreTransform_comp_iff`); descend from
+`Spec ℓ` to `Spec k'` along the affine faithfully flat `a` by Proposition 10.11 (1)
+(`prop:descent`).  Corollary 9.4 (`h94`) is used only for "an equivalence". -/
+theorem fFOrEquivOn_dbCoh_fibreTransform_of_point_eq
+    (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) (hS' : IsNoetherianSpace hZ S')
+    (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
+    (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) (equiv : Bool)
+    (x y : Representative S') (hxy : x.point = y.point)
+    (h : FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K)) :
+    FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ y.hom K) := by
+  obtain ⟨r, b, a, hb, ha⟩ := Points.exists_common_representative x y hxy
+  have hx := isNoetherianSpace_space hqs hZ x
+  have hy := isNoetherianSpace_space hqs hZ y
+  have hr := isNoetherianSpace_space hqs hZ r
+  have hxqa := Points.Representative.isQuasiAffineHom_hom hS'.2.1 x
+  have hyqa := Points.Representative.isQuasiAffineHom_hom hS'.2.1 y
+  have hflx₁ : IsFlatHom (pullback.snd f₁ x.hom) :=
+    Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ x.hom) hfl₁
+  have hflx₂ : IsFlatHom (pullback.snd f₂ x.hom) :=
+    Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ x.hom) hfl₂
+  have hfly₁ : IsFlatHom (pullback.snd f₁ y.hom) :=
+    Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ y.hom) hfl₁
+  have hfly₂ : IsFlatHom (pullback.snd f₂ y.hom) :=
+    Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ y.hom) hfl₂
+  -- the kernels `L(t')^*K` over `Spec k` and `L(h')^*K` over `Spec k'`
+  have hKx₁ := isRelPerfOverFst_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+    (h44 hZ) hTF hTS hN f₁ f₂ x.hom hS' hx hf₁ hf₂ hfl₂ hxqa h1
+  have hKx₂ := isRelPerfOverSnd_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+    (h44 hZ) hTF hTS hN f₁ f₂ x.hom hS' hx hf₁ hfl₁ hf₂ hxqa h2
+  have hKy₁ := isRelPerfOverFst_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+    (h44 hZ) hTF hTS hN f₁ f₂ y.hom hS' hy hf₁ hf₂ hfl₂ hyqa h1
+  have hKy₂ := isRelPerfOverSnd_baseChangeKernel h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+    (h44 hZ) hTF hTS hN f₁ f₂ y.hom hS' hy hf₁ hfl₁ hf₂ hyqa h2
+  -- 1. ascent from `Spec k` to `Spec ℓ` along `b` (Proposition 10.12)
+  have h₁ := proposition_10_12_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
+    h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb
+    hIN hO hLE hGE hGEt hLEt hpp hF hA h08IR hTF hTS h073B2 hsrc h32 h44 h94 hZ
+    (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom) (Points.fieldMap b) hx hr
+    (isProperHom_snd hf₁) hflx₁ (isProperHom_snd hf₂) hflx₂
+    (Points.isQuasiAffineHom_fieldMap hZ hqs b) (baseChangeKernel f₁ f₂ x.hom K)
+    (h4 (cubeMap f₁ f₂ x.hom) K hKq) (h08H4 (cubeMap f₁ f₂ x.hom) K hKpc) hKx₁ hKx₂ equiv h
+  -- 2. `t ∘ b = h ∘ a`
+  have h₂ : FFOrEquivOn equiv (DbCoh _) (DbCoh _)
+      (fibreTransform (pullback.snd f₁ y.hom) (pullback.snd f₂ y.hom) (Points.fieldMap a)
+        (baseChangeKernel f₁ f₂ y.hom K)) :=
+    (Openness.fFOrEquivOn_dbCoh_fibreTransform_comp_iff f₁ f₂ y.hom (Points.fieldMap a) h4 hex
+      h08H4 equiv K).2
+      ((Openness.fFOrEquivOn_fibreTransform_congr f₁ f₂ (hb.trans ha.symm) equiv
+        (fun X => DbCoh X) K).1
+        ((Openness.fFOrEquivOn_dbCoh_fibreTransform_comp_iff f₁ f₂ x.hom (Points.fieldMap b) h4
+          hex h08H4 equiv K).1 h₁))
+  -- 3. descent from `Spec ℓ` to `Spec k'` along `a` (Proposition 10.11 (1))
+  exact proposition_10_11_one_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55
+    h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex
+    hsupp hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO
+    hLE hGE hGEt hLEt hpp h94 hZ (pullback.snd f₁ y.hom) (pullback.snd f₂ y.hom)
+    (Points.fieldMap a) hy hr (isProperHom_snd hf₁) hfly₁ (isProperHom_snd hf₂) hfly₂
+    (Points.isQuasiAffineHom_fieldMap hZ hqs a) (Points.isFlatHom_fieldMap a)
+    (Points.isSurjective_fieldMap a) _ (h4 (cubeMap f₁ f₂ y.hom) K hKq)
+    (h08H4 (cubeMap f₁ f₂ y.hom) K hKpc) hKy₁ hKy₂ equiv h₂
+
+include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
+  h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h29
-  hfin h122 in
+  hfin in
 /-- **Theorem 10.13** (`thm:descent_ascent`), as stated (`Statements.theorem_10_13Statement`),
-for "fully faithful" and "an equivalence", conditional on Corollary 9.4 (`h94`), Lemma 12.2
-(`h122`) and `hfin` (module docstring). -/
+for "fully faithful" and "an equivalence", conditional on Corollary 9.4 (`h94`) and `hfin`
+(module docstring). -/
 theorem theorem_10_13_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) :
     theorem_10_13Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 equiv => by
-    have hL := fun x : Representative _ => lemma_10_9_representative h06 h08F3 h09M8 hsuppT h0AEC
-      h0AED hPq h0E55 h0CR4 h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb h08IR hTF hTS h08IKp h08H4 h44
-      h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hqs hZ
-      f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 x
-    have hfibre : ∀ x : Representative _,
-        FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) ↔
-          FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K) := fun x => by
-      cases equiv
-      · exact ((hL x).1.out 1 2).symm
-      · exact (((hL x).2.2 h94).out 1 2).symm
     tfae_have 1 ↔ 2 := theorem_10_13_one_iff_two_of_corollary_9_4 h06 h08F3 h09M8 hsuppT h0AEC
       h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA
       h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso
@@ -174,14 +236,17 @@ theorem theorem_10_13_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) 
       exact ⟨x, hx, h x (by rw [hx]; exact hp) hxft⟩
     tfae_have 4 → 3 := fun h x hx _ => by
       obtain ⟨y, hy, hyf⟩ := h x.point hx
-      exact (hfibre x).2 ((h122 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 equiv y x hy).1
-        ((hfibre y).1 hyf))
+      exact fFOrEquivOn_dbCoh_fibreTransform_of_point_eq h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq
+        h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR
+        hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK
+        hps hft hO hLE hGE hGEt hLEt hpp h32 hqs hZ f₁ f₂ h94 hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2
+        equiv y x hy hyf
     tfae_finish
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h29
-  hfin h122 in
+  hfin in
 /-- **Theorem 1.6** (`introthm:descent_ascent`), as stated (`Statements.theorem_1_6Statement`):
 Theorem 10.13 without its item (2), for `K ∈ D^b_coh` (`theorem_10_13_of`). -/
 theorem theorem_1_6_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) :
@@ -190,7 +255,7 @@ theorem theorem_1_6_of (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) :
     have h := theorem_10_13_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
       h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
       h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
-      hLEt hpp h32 hfl hqs h29 hfin h122 h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1
+      hLEt hpp h32 hfl hqs h29 hfin h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1
       h2 equiv
     tfae_have 1 ↔ 2 := h.out 1 3
     tfae_have 1 ↔ 3 := h.out 1 4

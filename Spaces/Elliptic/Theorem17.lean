@@ -2,6 +2,7 @@
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.Proposition114
 import Spaces.Elliptic.Lemma111
+import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.FibreGorenstein
 import Spaces.Statements.Main
 import Spaces.DescentAscent.Lemma109
@@ -289,34 +290,33 @@ include h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK h08GK hps hft hN h08
 (`Statements.theorem_1_7SpacesStatement`): for an elliptic `X`-fibration `f : Y ⟶ X`,
 `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`.
 
-GL26's proof: `C_f = 𝓘_{Δ_f}[1]` is relatively perfect over both factors (Lemma 11.1); by
-Theorem 10.13, (4) ⇒ (1) (`h1013`), it suffices that the fibre of `Φ_{C_f}` at one representative of
-each closed point is an equivalence on `D^b_coh`; the kernel base-changes to the cone of the fibre
-(Proposition 11.4); and on the fibre the statement is `isEquivalenceOn_transform_diagCone_of`.
+GL26's proof: `𝓘_{Δ_f} = C_f[-1]` is relatively perfect over both factors (Lemma 11.1 and the
+stability of relative perfectness under shifts) and lies in `D^b_coh`; by Theorem 10.13,
+(4) ⇒ (1) (`h1013`, applied to `𝓘_{Δ_f}`), it suffices that the fibre of `Φ_{𝓘_{Δ_f}}` at one
+representative `t` of each closed point is an equivalence on `D^b_coh`; the kernel base-changes to
+the ideal sheaf of the diagonal of the fibre, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_π}` (Proposition 11.4); and
+on the fibre `Φ_{C_π[-1]} ≅ Φ_{C_π}[-1]` (`isEquivalenceOn_transformOver_shift`), with `Φ_{C_π}` an
+autoequivalence by `isEquivalenceOn_transform_diagCone_of`, the twist theorem of Seidel–Thomas for
+the spherical object `𝒪` of the fibre over the residue field (`EllipticFibreStatement`,
+`ellipticFibreStatement_of`, `Spaces/Elliptic/EllipticFibre.lean`).
 
 Premises that are not tagged AxiomMath inputs: `h1013` (Theorem 10.13), `h94` (Corollary 9.4),
 `hfib` (`EllipticFibreStatement`: the fibres are spherical), `hext`, `hsplit` (`D^b_coh` of the
-spectrum of a field).
-
-Deviation (proof): The fibre statement is proved by the twist theorem of Seidel–Thomas for the
-spherical object `𝒪` of the fibre, where GL26 cites Hernández Ruipérez–López Martín–Sancho de
-Salas 2009, Proposition 2.16; no algebraically closed field is needed here, only
-`EllipticFibreStatement` (`ellipticFibreStatement_of`, `Spaces/Elliptic/EllipticFibre.lean`).
-Theorem 10.13 is applied to the kernel `C_f`, and the shift to `𝓘_{Δ_f} = C_f[-1]` is made at
-the end (`isEquivalenceOn_transformOver_shift`); GL26 applies it to `𝓘_{Δ_f}`. -/
+spectrum of a field). -/
 theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
     (hfib : EllipticFibreStatement B S hS) : theorem_1_7SpacesStatement B S hS := by
   intro hZ X Y f hf
   have hfl : IsFlatHom f :=
     (isFlat_iff_forall_isFlatAt B S hS f.hom).2 fun y => (hf.isGorenstein y).1
   have hK := dbCoh_diagCone h06 h08IK h08GK hps hft hN hZ f hf.isNoetherian_base hf.isProper
+  have hI : DbCoh _ (diagIdeal f) := dbCoh_shift h06 hK (-1)
   obtain ⟨h1, h2⟩ := lemma_11_1_of f h06 h08F4 h08FA hIN hex hle hf.isProper hfl
-  have h := h1013 hZ f f hf.isNoetherian_base hf.isProper hfl hf.isProper hfl (diagCone f)
-    hK.1.2 hK.2 h1 h2 true
-  refine isEquivalenceOn_transformOver_shift h06 f f (diagCone f) (-1)
-    ((h.out 1 4).2 fun p hp => ?_)
+  have h := h1013 hZ f f hf.isNoetherian_base hf.isProper hfl hf.isProper hfl (diagIdeal f)
+    hI.1.2 hI.2 (isRelativelyPerfect_shift h06 _ h1 (-1)) (isRelativelyPerfect_shift h06 _ h2 (-1))
+    true
+  refine (h.out 1 4).2 fun p hp => ?_
   obtain ⟨x, C, e, hx, hs⟩ := hfib hZ f hf p hp
-  obtain ⟨κ⟩ := proposition_11_4_cone_of f x.hom hIR hU hsymm hid hf.isProper hfl
+  obtain ⟨κ⟩ := proposition_11_4_of f x.hom hIR hU hsymm hid hf.isProper hfl
   -- the fibre `C ⟶ Spec k` is the base change of `f`: proper and flat
   have sq : IsPullback (e.hom ≫ pullback.fst f x.hom) (e.hom ≫ pullback.snd f x.hom) f x.hom :=
     IsPullback.of_iso (IsPullback.of_hasPullback f x.hom) e.symm (Iso.refl _) (Iso.refl _)
@@ -324,12 +324,13 @@ theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
   have hπ' : IsProperHom (e.hom ≫ pullback.snd f x.hom) :=
     (isProper_isStableUnderBaseChange B S hS).of_isPullback sq hf.isProper
   exact ⟨x, hx, isEquivalenceOn_transformOver_of_iso _ _ κ.symm
-    (isEquivalenceOn_transform_diagCone_of_iso h08F4 hex h08H4 hIR hU hsymm hTF
-      (pullback.snd f x.hom) e hπ'
-      (isEquivalenceOn_transform_diagCone_of h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK
-        h08GK hps hft hN h08H4 hPq h08HP h073B hqcs hiso hleT hpt hF h94 hZ
-        (e.hom ≫ pullback.snd f x.hom) (isNoetherianSpace_space hqsA hZ x) hπ'
-        (isFlat_of_isPullback' sq hfl) hs (hext x) (hsplit hZ x)))⟩
+    (isEquivalenceOn_transformOver_shift h06 _ _ (diagCone (pullback.snd f x.hom)) (-1)
+      (isEquivalenceOn_transform_diagCone_of_iso h08F4 hex h08H4 hIR hU hsymm hTF
+        (pullback.snd f x.hom) e hπ'
+        (isEquivalenceOn_transform_diagCone_of h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle
+          h08IK h08GK hps hft hN h08H4 hPq h08HP h073B hqcs hiso hleT hpt hF h94 hZ
+          (e.hom ≫ pullback.snd f x.hom) (isNoetherianSpace_space hqsA hZ x) hπ'
+          (isFlat_of_isPullback' sq hfl) hs (hext x) (hsplit hZ x))))⟩
 
 end Main
 

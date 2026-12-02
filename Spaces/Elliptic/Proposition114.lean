@@ -3,14 +3,15 @@ import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Kernels.Diagonal
 import Spaces.Statements.NonVacuity
 import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceFlatBaseChange
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Proposition 11.4: the derived pullback of the ideal sheaf of the diagonal
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §11,
-**Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`).  Let `X` be a Noetherian algebraic
-space, `t : T ⟶ X` an affine morphism from a Noetherian algebraic space and `f : Y ⟶ X` a proper
-flat morphism from a Noetherian algebraic space.  Then `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, where
+**Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`).  Let `X` be an algebraic space,
+`t : T ⟶ X` a morphism of algebraic spaces and `f : Y ⟶ X` a proper flat morphism of algebraic
+spaces.  Then `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, where
 `f' : Y ×_X T ⟶ T` is the base change, `Δ_{f'} : Y ×_X T ⟶ Y ×_X Y ×_X T` its diagonal and
 `t' : Y ×_X Y ×_X T ⟶ Y ×_X Y` the canonical morphism.
 
@@ -21,25 +22,23 @@ flat morphism from a Noetherian algebraic space.  Then `L(t')^*𝓘_{Δ_f} ≅ �
 `Statements.baseChangeKernel f f t K`; `𝓘_{Δ_f}` is `diagIdeal f = C_f[-1]`
 (`Spaces/Elliptic/DiagonalIdeal.lean`), isomorphic for `f` proper to the ideal sheaf of `Δ_f` in
 degree zero (`nonempty_diagIdeal_iso`); `proposition_11_4_idealSheaf` is the statement for the
-ideal sheaf itself.  The statement is an isomorphism `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` (`Nonempty`), as in
-the paper; `proposition_11_4_cone_of` is the same for `C_f`.
+ideal sheaf itself.  The statement is an isomorphism `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`
+(`Nonempty`), as in the paper; `proposition_11_4_cone_of` is the same for `C_f`.
 
-## Proof (differs from GL26's)
+## Proof (GL26's)
 
-GL26 shows that `L(t')^*R(Δ_f)_*𝒪_Y` is concentrated in degree zero (projection formula, flat base
-change, `t` affine) and compares the triangles `𝓘 ⟶ 𝒪 ⟶ RΔ_*𝒪 ⟶` before and after `L(t')^*`.
-Here the comparison of triangles is the same (`nonempty_pull_structureCone_iso`), and the
-invertibility of `L(t')^*R(Δ_f)_*𝒪_Y ⟶ R(Δ_{f'})_*𝒪` comes from Tor independent base change
-(Stacks 08IR): `Y` and `Y ×_X Y ×_X T` are Tor independent over `Y ×_X Y` by Stacks 0CTQ
-(AxiomMath's `Space.torIndependent_baseChange_product_of_isFlat`, in the `Spaces` import closure),
-applied to the square `(𝟙_Y, 𝟙_Y; f, f)` and the base change `t : T ⟶ X` (`f` flat).  The square
-`Δ_{f'}`, `t'`, `Δ_f`, `Y ×_X T ⟶ Y` is cartesian (`isPullback_diagonal_cubeMap`, GL26: "`Δ_{f'}`
-is the base change of `Δ_f` along `t'`", Stacks 03KL), and `Δ_f` is quasi-compact and
-quasi-separated because `f` is separated.
+`Δ_f` is a closed immersion (`f` proper), and `Δ_{f'}` is the base change of `Δ_f` along `t'`
+(`isPullback_diagonal_cubeMap`, Stacks 03KL).  As `f` is flat, `Y` and `Y ×_X Y ×_X T` are Tor
+independent over `Y ×_X Y` (Stacks 0CTQ, AxiomMath's
+`Space.torIndependent_baseChange_product_of_isFlat`, for the square with sides `1_Y`, `1_Y`, `f`,
+`f` and the base change along `t`), and `Δ_f` is quasi-compact and quasi-separated (`f` is
+separated); so the base change morphism `L(t')^*R(Δ_f)_*𝒪_Y ⟶ R(Δ_{f'})_*𝒪` is an isomorphism
+(Stacks 08IR).  Comparing the triangles `𝓘 ⟶ 𝒪 ⟶ RΔ_*𝒪 ⟶` before and after `L(t')^*`
+(`nonempty_pull_structureCone_iso`), the two inner morphisms are isomorphisms, hence so is
+`L(t')^*𝓘_{Δ_f} ⟶ 𝓘_{Δ_{f'}}`.
 
-Only "`f` proper (separated suffices) and flat" is used (`proposition_11_4_of`): neither the
-Noetherian hypotheses nor the affineness of `t`.  `proposition_11_4` carries the paper's
-hypotheses.
+The statement as printed is `proposition_11_4_idealSheaf` (for the ideal sheaf in degree zero);
+`proposition_11_4_of` is the same for `𝓘_{Δ_f} = C_f[-1]`.
 
 ## Inputs
 
@@ -120,8 +119,10 @@ theorem proposition_11_4_cone_of (hIR : Mates.Tag08IRInput B S hS)
     (isQuasiCompact_diagonal f hf) (isQuasiSeparated_diagonal f)
     (torIndependent_diagonal_cubeMap f t hsymm hid hfl)
 
-/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) with only the hypotheses its proof
-uses (`f` proper and flat): `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`. -/
+/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) for `𝓘_{Δ_f} = C_f[-1]`: for
+`f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  Inputs: Stacks
+08IR, the symmetry of 08IP, flatness of identities, Stacks 0D6D at `𝒪`. -/
+@[paper GL26 "prop:derived_pullback_ideal_sheaf" "for C_f[-1]"]
 theorem proposition_11_4_of (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) (hf : IsProperHom f) (hfl : IsFlatHom f) :
@@ -129,19 +130,5 @@ theorem proposition_11_4_of (hIR : Mates.Tag08IRInput B S hS)
   obtain ⟨e⟩ := proposition_11_4_cone_of f t hIR hU hsymm hid hf hfl
   exact ⟨((pull (cubeMap f f t)).commShiftIso (-1 : ℤ)).app (diagCone f) ≪≫
     (shiftFunctor _ (-1 : ℤ)).mapIso e⟩
-
-/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`).  Let `X` be a Noetherian algebraic
-space, `t : T ⟶ X` an affine morphism from a Noetherian algebraic space and `f : Y ⟶ X` a proper
-flat morphism from a Noetherian algebraic space.  Then `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, with
-`t' : Y ×_X Y ×_X T ⟶ Y ×_X Y` and `Δ_{f'} : Y ×_X T ⟶ Y ×_X Y ×_X T`.  Inputs: Stacks 08IR,
-the symmetry of 08IP, flatness of identities, Stacks 0D6D at `𝒪`. -/
-theorem proposition_11_4 (hIR : Mates.Tag08IRInput B S hS)
-    (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
-    (hid : IsFlatIdInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (_hX : IsNoetherianSpace hZ X) (_hT : IsNoetherianSpace hZ T)
-    (_ht : IsAffineHom B S hS t.hom) (_hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
-    (hfl : IsFlatHom f) :
-    Nonempty (baseChangeKernel f f t (diagIdeal f) ≅ diagIdeal (pullback.snd f t)) :=
-  proposition_11_4_of f t hIR hU hsymm hid hf hfl
 
 end RelativeFM.Spaces.Elliptic

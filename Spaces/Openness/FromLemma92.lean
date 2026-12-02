@@ -92,6 +92,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h29 : Points.lemma_2_9Statement B S hS)
   (h312c : Proposition312SomeClosedStatement B S hS) (h67 : Locus.Lemma67Statement B S hS)
   (h0GFD : Supported.Tag0GFDInput B S hS)
+  (h54 : ∀ hZ, BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
+  (h09JB : QuasiPerfect.Tag09JBInput B S hS)
   (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
 
@@ -118,7 +120,7 @@ theorem lemma_12_2_of_lemma_9_2 : lemma_12_2Statement B S hS :=
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 h29 h312c
-  h67 h0GFD h14 h61 hpush in
+  h67 h0GFD h54 h09JB h14 h61 hpush in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`) from Lemma 9.2 (`h92`): `theorem_12_9_of` with
 Lemma 12.2 (`lemma_12_2_of_lemma_9_2`) and Theorem 12.3 (`theorem_12_3_of`).  The other premises
 are GL26 results proved in the repository (module docstring). -/
@@ -129,7 +131,8 @@ theorem theorem_12_9_of_lemma_9_2 : theorem_12_9Statement B S hS :=
     (hLE := hLE) (hGE := hGE) (hGEt := hGEt) (hLEt := hLEt) (hF := hF) (hpp := hpp)
     (h08H4 := h08H4) (hN := hN) (hqs := hqs) (hex := hex) (hqcO := hqcs)
     (h06 := h06) (h09M8 := h09M8) (h073B := h073B) (h073B2 := h073B2) (hsuppT := hsuppT)
-    (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED) (h0GFD := h0GFD) (hsupp := hsupp)
+    (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED) (h0GFD := h0GFD) (h54 := h54)
+    (h09JB := h09JB) (hsupp := hsupp)
     (hempty := hempty) (h08IR := h08IR) (hsrc := hsrc) (h44 := h44) (htor := hTF) (hsymm := hTS)
     (h14 := h14) (h61 := h61) (hpush := hpush) (h08IKl := h08IK) (h08HP := h08HP)
     (hiso := hiso) (hle := hle)
@@ -145,7 +148,7 @@ theorem theorem_12_9_of_lemma_9_2 : theorem_12_9Statement B S hS :=
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hqs h94 h29 h312c
-  h67 h0GFD h14 h61 hpush in
+  h67 h0GFD h54 h09JB h14 h61 hpush in
 /-- **Theorem 1.2** (`thm:fm_locus`) from Lemma 9.2 (`h92`): for proper flat morphisms
 `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(K)` is open
 in `|S'|` and commutes with arbitrary Noetherian base change; if `K` is relatively perfect over
@@ -158,7 +161,7 @@ theorem theorem_1_2_of_lemma_9_2 : theorem_1_2Statement B S hS :=
     (theorem_12_9_of_lemma_9_2 h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT
       h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp
       h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt
-      hLEt hpp h32 hqs h94 h29 h312c h67 h0GFD h14 h61 hpush)
+      hLEt hpp h32 hqs h94 h29 h312c h67 h0GFD h54 h09JB h14 h61 hpush)
     (theorem_12_3_of h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5
       hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS h08IKp h08H4 h62 h44 h92 h312 h32 hpt
       h08GK hps hft hO hLE hGE hGEt hLEt hpp h29 h94 hqs hempty hex hsupp h08IK h08HP

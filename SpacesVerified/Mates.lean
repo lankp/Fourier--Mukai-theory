@@ -19,7 +19,6 @@ discharged by the AxiomMath declarations they name:
 | `Tag08IRInput` | 08IR | `tag08IR` | `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` |
 | `TorIndependentOfFlatInput` | (cf. 08IP) | `torIndependentOfFlat` | `torIndependent_of_isFlat_left` |
 | `TorIndependentSymmInput` | (08IP is symmetric) | `torIndependentSymm` | `TorIndependent.symm` |
-| `TorIndependentCompRightInput` | (cf. 08IQ) | `torIndependentCompRight` | `torIndependent_comp_right_of_isPullback` |
 
 With them and the discharges of 08F4, 08FA (`SpacesVerified/Discharge.lean`), 0D6D
 (`compIsoAgree`, `SpacesVerified/BaseChange.lean`) and 0E55 (`SpacesVerified/Duality.lean`), the
@@ -80,12 +79,6 @@ theorem torIndependentOfFlat : Mates.TorIndependentOfFlatInput B S hS := by
 theorem torIndependentSymm : Mates.TorIndependentSymmInput B S hS := by
   intro F G H hF hG hH f g h
   exact TorIndependent.symm B S hS h
-
-/-- **Tor independence along a horizontal composition of fibered squares** (cf. Stacks 08IQ),
-proved (AxiomMath's `torIndependent_comp_right_of_isPullback`). -/
-theorem torIndependentCompRight : Mates.TorIndependentCompRightInput B S hS := by
-  intro X Y Y' Y'' X' f h h' g f' sq hfh hf'h'
-  exact torIndependent_comp_right_of_isPullback B S hS f h h' g f' sq hfh hf'h'
 
 end Inputs
 
@@ -153,15 +146,6 @@ section Pasting
 variable {X'' X' X Y'' Y' Y : Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'}
   {h : Y' ⟶ Y} {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y}
 
-/-- **Lemma 7.21 (1)** (`lem:tor-independence_pastes`), unconditional: if the two
-squares of a horizontal pasting of algebraic spaces are fibered and Tor independent, so is the
-outer rectangle (`Spaces.Mates.lemma_7_21_one` with its input proved). -/
-theorem lemma_7_21_one_unconditional
-    (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
-    (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
-    IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom :=
-  lemma_7_21_one (torIndependentCompRight B S hS) sl sr hl hr
-
 /-- **Lemma 7.21 (2)** (`lem:upper_star_upper_cross_pastes_horizontally`), unconditional: for
 commutative squares of quasi-compact quasi-separated algebraic spaces with invertible `^*`-`_*`
 base change maps, `β_rect = (β_l Lh^*) ∘ (L(g')^* β_r)` under the pseudofunctorial
@@ -189,43 +173,6 @@ theorem lemma_7_21_two_unconditional (sl : CommSq f'' g' h' f') (sr : CommSq f' 
         whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
           (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
   lemma_7_21_two (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sl sr
-
-/-- **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`), unconditional: for a horizontal
-pasting of two fibered Tor independent squares of quasi-compact quasi-separated algebraic spaces,
-(1) the outer rectangle is fibered and Tor independent; (2) `θ_l`, `θ_r`, `θ_rect` are invertible
-and `β_rect = (β_l Lh^*) ∘ (L(g')^* β_r)` (`Spaces.Mates.lemma_7_21` with its inputs proved). -/
-theorem lemma_7_21_unconditional
-    (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
-    (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
-    (IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom) ∧
-      ∃ (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
-          (commSq_of_isPullback sl)))
-        (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
-          (commSq_of_isPullback sr)))
-        (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
-          ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr)))),
-        (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
-            ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr))
-            (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f)
-            (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'') =
-          whiskerLeft (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f)
-              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp g' g).hom ≫
-            (Functor.associator _ _ _).inv ≫
-            whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
-              (commSq_of_isPullback sr)
-              (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f)
-              (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'))
-              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g') ≫
-            (Functor.associator _ _ _).hom ≫
-            whiskerLeft ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull h)
-              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta (commSq_of_isPullback sl)
-                (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f')
-                (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'')) ≫
-            (Functor.associator _ _ _).inv ≫
-            whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
-              (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
-  lemma_7_21 (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (tag08IR B S hS)
-    (compIsoAgree B S hS) (torIndependentCompRight B S hS) sl sr hl hr
 
 end Pasting
 
@@ -258,14 +205,5 @@ theorem lemma_7_20_id_unconditional :
         (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (𝟙 X))) :=
   lemma_7_20_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
     (torIndependentOfFlat B S hS) (tag0E55 B S hS)
-
-/-- **Lemma 7.21 applies**, unconditional: the pasting of two identity squares on any object of
-`Sp`. -/
-theorem lemma_7_21_id_unconditional :
-    IsPullback ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom
-        ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom ∧
-      TorIndep (𝟙 X : X ⟶ X).hom ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom :=
-  lemma_7_21_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
-    (torIndependentOfFlat B S hS) (torIndependentCompRight B S hS) (tag0E55 B S hS)
 
 end RelativeFM.SpacesVerified

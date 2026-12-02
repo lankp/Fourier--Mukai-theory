@@ -2,11 +2,8 @@
 import Spaces.Openness.CubeComposition
 import Spaces.DescentAscent.Proposition1011
 import Spaces.Dbcoh.Theorem616
-import Spaces.Points.Residual
-import Spaces.Points.ClosedPoints
+import Spaces.Points.CommonRepresentative
 import Spaces.Statements.Main
-import StacksFrontier.AlgebraicGeometry.Spaces.FlatFieldCover
-import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation
 
 /-!
 # GL26 Lemma 12.2: full faithfulness at a point does not depend on the representative
@@ -27,9 +24,6 @@ over each `Y_i`.  The condition that `Φ_K` is fully faithful (resp. an equivale
   (`BaseChangeAdjoints.Corollary94Statement`, a premise used only for "an equivalence").
 * `lemma_12_2_fullyFaithful`: the fully faithful case, without Corollary 9.4.
 * `fFOrEquivOn_fibreTransform_of_point_eq`: the implication for two representatives.
-* `exists_common_representative`: two representatives of one point are dominated by a third
-  (Stacks 03BT); `isQuasiAffineHom_fieldMap`, `isFlatHom_fieldMap`, `isSurjective_fieldMap`: a
-  morphism `Spec ℓ ⟶ Spec k` of field spectra is quasi-affine (Stacks 09TF) and faithfully flat.
 
 ## Proof (GL26's)
 
@@ -70,7 +64,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Sp
 namespace RelativeFM.Spaces.Openness
 
 open RelativeFM.Spaces RelativeFM.Spaces.Statements RelativeFM.Spaces.BaseChange
-  RelativeFM.Spaces.Dbcoh RelativeFM.Spaces.DescentAscent
+  RelativeFM.Spaces.Dbcoh RelativeFM.Spaces.DescentAscent RelativeFM.Spaces.Points
 
 universe u
 
@@ -81,62 +75,6 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
   Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-
-/-! ### Representatives of one point -/
-
-section Representatives
-
-variable {X : AlgebraicSpaces B S hS}
-
-/-- The morphism `Spec ℓ ⟶ Spec k` of algebraic spaces given by a morphism of the site between
-the objects of two representatives. -/
-abbrev fieldMap {x r : Representative X}
-    (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1) : r.space ⟶ x.space :=
-  ObjectProperty.homMk (yoneda.map a)
-
-/-- **Two representatives of one point are dominated by a third** (Stacks 03BT): if
-`t : Spec k ⟶ X` and `h : Spec k' ⟶ X` represent the same point, there are a field `ℓ` and
-`b : Spec ℓ ⟶ Spec k`, `a : Spec ℓ ⟶ Spec k'` with `t ∘ b = h ∘ a`. -/
-theorem exists_common_representative (x y : Representative X) (h : x.point = y.point) :
-    ∃ (r : Representative X) (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1)
-      (b : r.siteObject B S hS X.1 ⟶ y.siteObject B S hS X.1),
-      fieldMap a ≫ x.hom = r.hom ∧ fieldMap b ≫ y.hom = r.hom := by
-  obtain ⟨r, ⟨a, ha⟩, ⟨b, hb⟩⟩ := (FieldValuedPoint.class_eq_class_iff B S hS X.1 x y).1 h
-  refine ⟨r, a, b, ObjectProperty.hom_ext _ ?_, ObjectProperty.hom_ext _ ?_⟩
-  · change yoneda.map a ≫ yonedaEquiv.symm x.value = yonedaEquiv.symm r.value
-    rw [← ha]
-    exact (yonedaEquiv_symm_map a.op x.value).symm
-  · change yoneda.map b ≫ yonedaEquiv.symm y.value = yonedaEquiv.symm r.value
-    rw [← hb]
-    exact (yonedaEquiv_symm_map b.op y.value).symm
-
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
-
-include hZ in
-/-- A morphism `Spec ℓ ⟶ Spec k` of field spectra is quasi-affine: it is a representative of a
-point of the quasi-separated space `Spec k`, hence affine (Stacks 09TF,
-`Points.Representative.isQuasiAffineHom_hom`). -/
-theorem isQuasiAffineHom_fieldMap (hqs : Supported.AffineQuasiSeparatedInput B S hS)
-    {x r : Representative X} (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1) :
-    IsQuasiAffineHom (fieldMap a) := by
-  have h := Points.Representative.isQuasiAffineHom_hom (isNoetherianSpace_space hqs hZ x).2.1
-    (Points.ofHom (hk := r.contained) (σ := r.toBase) (fieldMap a))
-  rwa [Points.hom_ofHom] at h
-
-/-- A morphism `Spec ℓ ⟶ Spec k` of field spectra is flat (every module over a field is
-flat). -/
-theorem isFlatHom_fieldMap {x r : Representative X}
-    (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1) : IsFlatHom (fieldMap a) :=
-  isFlat_yoneda_map B S hS a
-    (flat_of_isField_stalk _ fun _ => isField_stalk_Spec_field x.carrier _)
-
-/-- A morphism `Spec ℓ ⟶ Spec k` of field spectra is surjective on points. -/
-theorem isSurjective_fieldMap {x r : Representative X}
-    (a : r.siteObject B S hS X.1 ⟶ x.siteObject B S hS X.1) :
-    IsSurjective B S hS (fieldMap a).hom :=
-  Points.ptsMap_fieldSpace_surjective (fieldMap a)
-
-end Representatives
 
 /-! ### Lemma 12.2 -/
 

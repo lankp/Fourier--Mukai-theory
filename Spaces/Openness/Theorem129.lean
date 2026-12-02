@@ -11,11 +11,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 **Theorem 12.9** (`thm:fm_locus_weak_approx`).  Consider proper flat morphisms `f₁ : Y₁ ⟶ S`
 and `f₂ : Y₂ ⟶ S` of Noetherian algebraic spaces.  Let `E ∈ D^b_coh(Y₁ ×_S Y₂)`.  Then
-(1) `FM(E)` is an open subset of `|S|`; (2) `FM(E)` commutes with arbitrary Noetherian base
-change.
+(1) `FM(E)` is an open subset of `|S|`; (2) `FM(E)` commutes with arbitrary base change: for every
+morphism `t : T ⟶ S` of algebraic spaces, `|t|⁻¹(FM(E)) = FM(L(t')^*E)`.
 
-**Theorem 1.2** (`thm:fm_locus`): the same, and for `fm(E)` when `E` is relatively perfect over
-each `Y_i`.
+**Theorem 1.2** (`thm:fm_locus`): (1) and (2), and the same for `fm(E)` when `E` is relatively
+perfect over each `Y_i`.
 
 ## What is proved
 
@@ -24,38 +24,33 @@ each `Y_i`.
 * `exists_isOpen_isRelPerf_baseChangeKernel`: there is an open `U ⊆ |S|` containing `FM(E)` such
   that, for the open subspace `j : U ⟶ S`, `E_j = L(j')^*E` is relatively perfect over each
   `Y_i ×_S U` (Proposition 12.8 and Theorem 6.16).
-* `theorem_12_9`, and `theorem_12_9_of : Statements.theorem_12_9Statement`, from the statements
-  of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of Theorem 6.16 and of
-  `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
+* `theorem_12_9` (Theorem 12.9 as stated), and `theorem_12_9_of :
+  Statements.theorem_12_9Statement`, from
+  the statements of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of
+  Theorem 6.16 and of `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
 * `theorem_1_2_of : Statements.theorem_1_2Statement`, from the statements of Theorem 12.9,
   Theorem 12.3 and Corollary 12.4.
 
-## Proof, and the differences from GL26's
+## Proof (GL26's)
 
 `U = U₁ ∩ U₂`, the relatively perfect loci of Proposition 12.8 (`Locus.proposition_12_8`), is
 open; `FM(E) ⊆ U` by Remark 2.7 (the case of `D_qc`, `Spaces/Openness/Remark27.lean`); `E_j` is
-relatively perfect over each `Y_i ×_S U` by Theorem 6.16, (3) ⇒ (1), on the Noetherian algebraic space `U`, the fibre of `E_j` at
-`a : Spec k ⟶ U` being the fibre of `E` at `j ∘ a` (`isRelPerfOverFst_baseChangeKernel_comp`).
-A representative of a point of `U` factors through `j` (`exists_representative_openSubspace`),
-and the fibre transforms of `E_j` at `a` and of `E` at `j ∘ a` agree
-(`mem_locus_baseChangeKernel_iff`).  Hence `FM(E) = |j|(FM(E_j))`, which is open by Theorem 12.3
-on `U`, `|j|` being open.  This is GL26's proof of (1).
+relatively perfect over each `Y_i ×_S U` by Theorem 6.16, (3) ⇒ (1), on the Noetherian algebraic
+space `U`, the fibre of `E_j` at `a : Spec k ⟶ U` being the fibre of `E` at `j ∘ a`
+(`isRelPerfOverFst_baseChangeKernel_comp`).  A representative of a point of `U` factors through
+`j` (`exists_representative_openSubspace`), and the fibre transforms of `E_j` at `a` and of `E`
+at `j ∘ a` agree (`mem_locus_baseChangeKernel_iff`).  Hence `FM(E) = |j|(FM(E_j))`, which is open
+by Theorem 12.3 on `U`, `|j|` being open.
 
-For (2), GL26 applies Corollary 12.4 to `E_j` and `T ×_S U ⟶ U`.  Here: `FM(L(t')^*E) ⊆
-|t|⁻¹(FM(E))` holds for every kernel (`FMLocus_baseChangeKernel_subset`); conversely, whether the
-fibre transform of `E` at a representative of `p ∈ |S|` is an equivalence does not depend on the
-representative: if it is one at `x`, then `p ∈ U`, every representative of `p` factors through
-`j`, and Lemma 12.2 applies to `E_j` on `U` (`|j|` is injective).  So for `q ∈ |T|` with
-`t(q) ∈ FM(E)` and a representative `z` of `q`, the fibre transform of `E` at `t ∘ z`, which is
-that of `L(t')^*E` at `z`, is an equivalence.  The same ingredients (Lemma 12.2 for `E_j` is what
-Corollary 12.4 for `E_j` rests on), without the algebraic space `T ×_S U`.
+For (2): `FM(L(t')^*E) ⊆ |t|⁻¹(FM(E))` holds for every kernel (`FMLocus_baseChangeKernel_subset`);
+conversely, for `q ∈ |T|` with `t(q) ∈ FM(E) ⊆ U` and a representative `z` of `q`, `t ∘ z`
+factors as `j ∘ a`, and Lemma 12.2 applied to `E_j` on `U` (`|j|` is injective) shows that the
+fibre transform of `E_j` at `a`, which is that of `L(t')^*E` at `z`, is an equivalence.  The same
+argument shows that whether the fibre transform of `E` at a representative of a point is an
+equivalence does not depend on the representative.
 
 The hypotheses "`Y₁`, `Y₂` Noetherian" of the statement follow from `S` Noetherian and `f_i`
 proper.
-
-## Deviations
-
-Deviation (stronger): In (2), `T` is any algebraic space; GL26 states (2) for `T` Noetherian.
 
 ## Non-vacuity
 
@@ -116,6 +111,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hF : BaseChange.FlatBaseChangeInput B S hS) (hpp : LP26.PerfectPullbackInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
+  (h54 : BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hqcO : LP26.OpenSubspaceQuasiCompactInput B S hS)
@@ -123,6 +119,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsuppT : SupportTriangulatedInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+  (h09JB : QuasiPerfect.Tag09JBInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
@@ -169,7 +166,7 @@ theorem isFlatHom_cubeMap {T : AlgebraicSpaces B S hS} (t : T ⟶ S') (ht : IsFl
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
-  h0GFD hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
+  h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle in
 /-- **The open neighbourhood of `FM(E)` on which `E` is relatively perfect** (GL26's proof of
 Theorem 12.9, `thm:fm_locus_weak_approx`): let `f_i : Y_i ⟶ S'` be proper flat with `S'`
@@ -187,9 +184,13 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
         IsRelPerfOverSnd (pullback.snd f₁ (openSubspaceι W hW))
           (pullback.snd f₂ (openSubspaceι W hW))
           (baseChangeKernel f₁ f₂ (openSubspaceι W hW) E) := by
-  obtain ⟨hU₁, hU₂⟩ := proposition_12_8 h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4
-    h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06
-    h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
+  obtain ⟨hU₁, hU₂⟩ := proposition_12_8 (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+      (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
+      (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
+      (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
+      (hex := hex) (hqcO := hqcO) (h06 := h06) (h09M8 := h09M8) (h073B := h073B)
+      (h073B2 := h073B2) (hsuppT := hsuppT) (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED)
+      (h0GFD := h0GFD) (h09JB := h09JB) f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
   have hW : IsOpen (relPerfLocusFst f₁ f₂ E ∩ relPerfLocusSnd f₁ f₂ E) := hU₁.inter hU₂
   have hj := isNoetherianSpace_openSubspace _ hW hqcO hZ hS'
   have hEj : DbCoh _ (baseChangeKernel f₁ f₂ (openSubspaceι _ hW) E) :=
@@ -213,9 +214,13 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
       (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ _) hfl₂) hEj).out 3 1).1
       fun x' => ?_
     refine isRelPerfOverFst_baseChangeKernel_comp f₁ f₂ _ x'.hom h08F4 h08F5 hex hsupp hempty ?_
-    have h := (relPerfLocusFst_eq_forall h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4
-      h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06
-      h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hf₂ hfl₂ hE).subset
+    have h := (relPerfLocusFst_eq_forall (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+      (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
+      (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
+      (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
+      (hex := hex) (hqcO := hqcO) (h06 := h06) (h09M8 := h09M8) (h073B := h073B)
+      (h073B2 := h073B2) (hsuppT := hsuppT) (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED)
+      (h0GFD := h0GFD) (h09JB := h09JB) f₁ f₂ hS' hf₁ hf₂ hfl₂ hE).subset
       (hmem x').1
     exact (isRelPerfOver_baseChangeKernel_congr f₁ f₂ (Points.hom_ofHom _) E).1.1
       (h (Points.ofHom (x'.hom ≫ openSubspaceι _ hW)) (point_ofHom_comp x' _))
@@ -225,16 +230,20 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
       (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ _) hfl₁)
       (isProperHom_snd hf₂) hEj).out 3 1).1 fun x' => ?_
     refine isRelPerfOverSnd_baseChangeKernel_comp f₁ f₂ _ x'.hom h08F4 h08F5 hex hsupp hempty ?_
-    have h := (relPerfLocusSnd_eq_forall h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4
-      h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06
-      h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD f₁ f₂ hS' hf₁ hfl₁ hf₂ hE).subset
+    have h := (relPerfLocusSnd_eq_forall (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+      (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
+      (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
+      (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
+      (hex := hex) (hqcO := hqcO) (h06 := h06) (h09M8 := h09M8) (h073B := h073B)
+      (h073B2 := h073B2) (hsuppT := hsuppT) (h08F3 := h08F3) (h0AEC := h0AEC) (h0AED := h0AED)
+      (h0GFD := h0GFD) (h09JB := h09JB) f₁ f₂ hS' hf₁ hfl₁ hf₂ hE).subset
       (hmem x').2
     exact (isRelPerfOver_baseChangeKernel_congr f₁ f₂ (Points.hom_ofHom _) E).2.1
       (h (Points.ofHom (x'.hom ≫ openSubspaceι _ hW)) (point_ofHom_comp x' _))
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
-  h0GFD hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
+  h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle h122 h123 in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), from the statements of Lemma 12.2 (`h122`)
 and Theorem 12.3 (`h123`), with Remark 2.7 in the case of `D_qc` (`remark_2_7_dqc`, from
@@ -255,7 +264,7 @@ theorem theorem_12_9 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
         IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ y.hom E) := by
   obtain ⟨W, hW, hsub, hr1, hr2⟩ := exists_isOpen_isRelPerf_baseChangeKernel h312 h312c h62 h67
     h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp
-    h08H4 hZ hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD hsupp
+    h08H4 hZ h54 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD h09JB hsupp
     hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle f₁ f₂ hS' hf₁ hfl₁
     hf₂ hfl₂ hE
   have hj := isNoetherianSpace_openSubspace W hW hqcO hZ hS'
@@ -338,6 +347,8 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsuppT : SupportTriangulatedInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+  (h09JB : QuasiPerfect.Tag09JBInput B S hS)
+  (h54 : ∀ hZ, BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : ∀ hZ, Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
@@ -350,7 +361,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
 
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
-  h0GFD hsupp hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle in
+  h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), as stated in `Spaces/Statements/Main.lean`,
 from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
 proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
@@ -362,24 +373,25 @@ theorem theorem_12_9_of (h122 : lemma_12_2Statement B S hS)
     (h123 : theorem_12_3Statement B S hS) : theorem_12_9Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' _ _ hf₁ hfl₁ hf₂ hfl₂ _ hE =>
     have h := theorem_12_9 h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5
-      h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs hex hqcO h06 h09M8
-      h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD hsupp hempty h08IR hsrc (h44 hZ) htor hsymm h14
+      h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ (h54 hZ) hN hqs hex hqcO h06 h09M8
+      h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD h09JB hsupp hempty h08IR hsrc (h44 hZ) htor
+      hsymm h14
       h61 hpush h08IKl h08HP hiso hle h122 h123 f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hE
-    ⟨h.1, fun T t _ => h.2.1 T t⟩
+    ⟨h.1, fun T t => h.2.1 T t⟩
 
 end Statement
 
 /-- **Theorem 1.2** (`thm:fm_locus`), as stated in `Spaces/Statements/Main.lean`, from the
 statements of Theorem 12.9 (`h129`), Theorem 12.3 (`h123`) and Corollary 12.4 (`h124`): for proper
 flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`,
-`FM(K)` is open in `|S'|` and commutes with arbitrary Noetherian base change; if `K` is
-relatively perfect over each `Y_i`, the same holds for `fm(K)`.  GL26's proof. -/
+`FM(K)` is open in `|S'|` and commutes with arbitrary base change; if `K` is relatively perfect
+over each `Y_i`, the same holds for `fm(K)`.  GL26's proof. -/
 theorem theorem_1_2_of (h129 : theorem_12_9Statement B S hS)
     (h123 : theorem_12_3Statement B S hS) (h124 : corollary_12_4Statement B S hS) :
     theorem_1_2Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK =>
     ⟨h129 hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK, fun h1 h2 =>
-      ⟨(h123 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).2, fun _ t hT =>
-        (h124 hZ f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).1⟩⟩
+      ⟨(h123 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).2, fun _ t =>
+        (h124 hZ f₁ f₂ t hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).1⟩⟩
 
 end RelativeFM.Spaces.Openness
