@@ -292,9 +292,6 @@ open RelativeFM
 #print axioms RelativeFM.SphericalTwist.NonVacuity.exists_finset_forall_eq_sum_comp
 #print axioms RelativeFM.SphericalTwist.NonVacuity.evaluationDataZero
 #print axioms RelativeFM.SphericalTwist.NonVacuity.isEquivalence_id_of_spanning
--- index of the results of the literature, `FourierMukai/Index/Literature.lean`
-#print axioms SeidelThomas.proposition_2_10
-#print axioms SeidelThomas.proposition_2_10_linear
 -- Stacks 09SR and 09SN are discharged from AxiomMath/Stacks in the `Spaces` library
 -- (not a default target, so not imported here): the `#print axioms` lines for
 -- `RelativeFM.Spaces.Stacks.{tag09SRPaper, tag09SN, theorem_1_1, lemma_2_4, lemma_2_5,
