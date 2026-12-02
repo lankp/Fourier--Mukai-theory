@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourierMukai.SphericalTwist.EndLinear
 import FourierMukai.SphericalTwist.Spanning
+import FourierMukai.Tags.Attribute
 
 /-!
 # The twist along a spherical family is an equivalence
@@ -140,6 +141,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasShift C ℤ]
 `θ j : X j ⟶ X (j + d)`, having the properties of the shifts `X n = E[n]` of a `d`-spherical object
 `E` (Seidel–Thomas, Definition 2.9: conditions (K2) for `Hom^*(E, -)`, (K3), and the consequence
 `orth` of (K4)) that are used in the proof of the twist theorem. -/
+@[paper ST01 "2.9" "spherical family"]
 structure IsSphericalFamily (X : ℤ → C) (d : ℤ) (θ : ∀ j : ℤ, X j ⟶ X (j + d)) : Prop where
   d_ne_zero : d ≠ 0
   isIso_of_ne_zero : ∀ (n : ℤ) (t : X n ⟶ X n), t ≠ 0 → IsIso t
@@ -439,6 +441,7 @@ include hT in
 a family `X n` in place of the shifts `E[n]` of a spherical object).  Let `X` be a spherical family
 with evaluation data `G`, and let `T` be a functor with a right adjoint sitting in distinguished
 triangles `G F ⟶ F ⟶ T F ⟶ (G F)[1]`, natural in `F`.  Then `T` is an equivalence. -/
+@[paper ST01 "2.10" "for a spherical family"]
 theorem isEquivalence_of_isSphericalFamily (hX : IsSphericalFamily X d θ) [T.IsLeftAdjoint] :
     T.IsEquivalence := by
   refine isEquivalence_of_spanning X (fun n => ⟨n + 1, hX.shift n (n + 1) rfl⟩)
