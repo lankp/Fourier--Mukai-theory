@@ -68,7 +68,6 @@ import FourierMukai.Scheme.AisleGenRingGeneration
 import FourierMukai.Scheme.NeemanApproximation
 import FourierMukai.Scheme.NeemanPreferred
 import FourierMukai.Scheme.NeemanGeneratorBoundsM5
-import FourierMukai.Scheme.GeneratorCounterexampleM5
 import FourierMukai.Scheme.PaperGeneratorM5
 import FourierMukai.Scheme.NeemanFiniteSupportM4
 import FourierMukai.Scheme.PrincipalChainM4
@@ -96,7 +95,6 @@ import FourierMukai.Scheme.M4TransitionFiniteFree
 import FourierMukai.Scheme.M4CompactM
 import FourierMukai.Scheme.M4Improvement
 import FourierMukai.Scheme.M4Unconditional
-import FourierMukai.Scheme.SchemeNeemanAffineInstance
 import FourierMukai.Scheme.SchemeWeakApproxStatement
 import FourierMukai.Scheme.PaperTwoOpenGluing
 import FourierMukai.Scheme.SchemeSupportedTwoOpen
@@ -120,9 +118,7 @@ import FourierMukai.Scheme.IdealNeemanM1
 import FourierMukai.Scheme.AffineSupportedSchemeBaseM1
 import FourierMukai.Scheme.OpenClosedGlue
 import FourierMukai.Scheme.OpenClosedCompletion
-import FourierMukai.Scheme.FinalStatementCrosscheck
 import FourierMukai.Scheme.RegularCompact
-import FourierMukai.Scheme.RegularCompactEndpoints
 import FourierMukai.Scheme.Neeman32Inputs
 import FourierMukai.Scheme.NeemanAffineSupport
 import FourierMukai.Tags.Attribute

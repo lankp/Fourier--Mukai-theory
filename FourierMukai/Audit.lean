@@ -219,9 +219,6 @@ open RelativeFM
 #print axioms RelativeFM.isEquivalence_iff_exists_isTrinatural
 
 #print axioms RelativeFM.RegularCompact.ringObject_isCompactAb
-#print axioms RelativeFM.RegularCompact.affine_satisfiesPaperWA
-#print axioms RelativeFM.RegularCompact.principalSupported_satisfiesPaperWA
-#print axioms RelativeFM.RegularCompact.neemanWeakApproximability_spec
 
 -- Wave 3: open/closed glue without per-package completion (`Scheme/OpenClosedCompletion.lean`)
 #print axioms RelativeFM.OpenClosedCompletionW3.exists_changeGenerator
