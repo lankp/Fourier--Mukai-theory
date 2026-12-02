@@ -34,16 +34,14 @@ of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of `D_qc(
 * The tagged input `EtaleBaseChangeInput` (Stacks 08GE) of `Spaces/BoxGeneration/Inputs.lean` is
   proved by AxiomMath's `isIso_smallEtaleDerivedModuleBaseChangeMap` (`etaleBaseChange`).
 * `lemma_5_4_unconditional`: **the paper's statement** (`Spaces.BoxGeneration.Lemma54Statement`),
-  proved.  `lemma_5_4_of_factorization_unconditional`, `lemma_5_4_of_isAffineHom_unconditional`:
-  the forms of `Spaces/BoxGeneration/Lemma54.lean` with their inputs proved.
+  proved by GL26's argument.
 * Non-vacuity: `exists_isCompactGeneratorQc_unconditional` (every qcqs space has a compact
   generator of `D_qc`).
 
 ## Proof of `lemma_5_4_unconditional`
 
-`Spaces.BoxGeneration.lemma_5_4_of_factorization` proves the lemma from an étale surjection
-`s : U ⟶ Y₁` from a qcqs `U` with `s ≫ f₁ = j ≫ p`, `j` a quasi-compact open immersion and `p`
-affine.  As in GL26's proof, `U` is chosen so that `s ≫ f₁` is quasi-affine:
+As in GL26's proof, an étale surjection `s : U ⟶ Y₁` from a qcqs `U` is chosen so that `s ≫ f₁`
+is quasi-affine:
 
 1. `T` is quasi-compact, so there is an étale surjection `v : V ⟶ T` from an affine `V`
    (AxiomMath's `isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover`).  `v` is
@@ -54,14 +52,11 @@ affine.  As in GL26's proof, `U` is chosen so that `s ≫ f₁` is quasi-affine:
    quasi-compact; take an étale surjection `u : U ⟶ W` from an affine `U`, and `s = u ≫ pr₁`.
 3. `s ≫ f₁ = (u ≫ pr₂) ≫ v`; `u ≫ pr₂ : U ⟶ V` is a morphism of affine spaces, hence affine and
    quasi-affine, so `s ≫ f₁` is quasi-affine (Stacks 03WN).
-4. `s ≫ f₁` is quasi-compact and quasi-separated (Stacks 073B), so it factors as
-   `U ⟶ \underline{Spec}_T((s ≫ f₁)_* 𝒪_U) ⟶ T` (Stacks 081X), the first map a quasi-compact open
-   immersion (Stacks 086S, 03KS), the second affine; apply `lemma_5_4_of_factorization`.
+4. the base change `h₂ : U ×_T Y₂ ⟶ Y₂` of `s ≫ f₁` is quasi-affine (Stacks 03WO), with
+   `U ×_T Y₂` quasi-compact and quasi-separated, so `Rh₂_*` is conservative on `D_qc` (Lemma 3.2,
+   `lemma_3_2_unconditional`); apply `BoxGeneration.lemma_5_4_of_conservative`.
 
-Steps 1–3 are GL26's (Stacks 082J, 03WN); GL26 then applies Lemma 3.2 to the base change `h₂` of
-`s ≫ f₁`, quasi-affine by Stacks 03WO, and step 4 is how Lemma 3.2 is reached here
-(`Conservative.lemma_3_2_of_factorization`).  The statement proved is `Lemma54Statement`, the
-paper's.
+This is GL26's proof.  The statement proved is `Lemma54Statement`, the paper's.
 -/
 
 noncomputable section
@@ -87,59 +82,11 @@ theorem etaleBaseChange : BoxGeneration.EtaleBaseChangeInput B S hS := fun sq hg
 
 variable {B S hS}
 
-/-- **Lemma 5.4** (`lem:neeman2023cor5_10`) when `f₁` is affine, unconditional
-(`Spaces.BoxGeneration.lemma_5_4_of_isAffineHom` with its inputs proved). -/
-theorem lemma_5_4_of_isAffineHom_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
-    {T Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T) (f₂ : Y₂ ⟶ T)
-    (hf₁ : IsAffineHom B S hS f₁.hom) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)
-    (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
-    (hY₂qc : IsQuasiCompactSpace B S hS Y₂.1) (hY₂qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₂.1)
-    (P₁ : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y₁.1 Y₁.2)
-    (P₂ : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y₂.1 Y₂.2)
-    (hP₁ : IsCompactGeneratorQc P₁) (hP₂ : IsCompactGeneratorQc P₂) :
-    ∃ hG : Spaces.Dqc (pullback f₁ f₂) (boxObj f₁ f₂ (qcObj P₁) (qcObj P₂)),
-      IsCompactGeneratorQc
-        (⟨_, hG⟩ : Space.QuasicoherentDerivedCategory.{u, u} B S hS (pullback f₁ f₂).1
-          (pullback f₁ f₂).2) :=
-  BoxGeneration.lemma_5_4_of_isAffineHom hZ (tag08F4 B S hS) (tag08FA B S hS) (tag0A8A B S hS)
-    (tag08I3Perfect B S hS) (perfectPullback B S hS) (etaleBaseChange B S hS)
-    (flatPullbackExact B S hS) (flatPullbackSupport B S hS) (supportEmpty B S hS)
-    (tag073B B S hS) (tag073BTwo B S hS) (quasiCompactSource B S hS) (tag09M8 B S hS)
-    (tag09JB B S hS) (perfectQcoh B S hS) (affinePushforwardConservative B S hS) f₁ f₂ hf₁ hTqs
-    hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂
-
-/-- **Lemma 5.4** (`lem:neeman2023cor5_10`) for an étale surjection `s : U ⟶ Y₁` with
-`s ≫ f₁ = j ≫ p` (`j` a quasi-compact open immersion, `p` affine), unconditional
-(`Spaces.BoxGeneration.lemma_5_4_of_factorization` with its inputs proved). -/
-theorem lemma_5_4_of_factorization_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
-    {T Y₁ Y₂ U P : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T) (f₂ : Y₂ ⟶ T)
-    (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)
-    (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
-    (hY₂qc : IsQuasiCompactSpace B S hS Y₂.1) (hY₂qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₂.1)
-    (P₁ : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y₁.1 Y₁.2)
-    (P₂ : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y₂.1 Y₂.2)
-    (hP₁ : IsCompactGeneratorQc P₁) (hP₂ : IsCompactGeneratorQc P₂)
-    (s : U ⟶ Y₁) (hs : IsEtale B S hS s.hom) (hsurj : IsSurjective B S hS s.hom)
-    (hUqc : IsQuasiCompactSpace B S hS U.1) (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.1)
-    (j : U ⟶ P) (p : P ⟶ T) (hj : IsOpenImmersion B S hS j.hom)
-    (hjqc : IsQuasiCompact B S hS j.hom) (hp : IsAffineHom B S hS p.hom)
-    (hfac : s ≫ f₁ = j ≫ p) :
-    ∃ hG : Spaces.Dqc (pullback f₁ f₂) (boxObj f₁ f₂ (qcObj P₁) (qcObj P₂)),
-      IsCompactGeneratorQc
-        (⟨_, hG⟩ : Space.QuasicoherentDerivedCategory.{u, u} B S hS (pullback f₁ f₂).1
-          (pullback f₁ f₂).2) :=
-  BoxGeneration.lemma_5_4_of_factorization hZ (tag08F4 B S hS) (tag08FA B S hS)
-    (tag0A8A B S hS) (tag08I3Perfect B S hS) (perfectPullback B S hS) (etaleBaseChange B S hS)
-    (flatPullbackExact B S hS) (flatPullbackSupport B S hS) (supportEmpty B S hS)
-    (tag073B B S hS) (tag073BTwo B S hS) (quasiCompactSource B S hS) (tag09M8 B S hS)
-    (tag09JB B S hS) (perfectQcoh B S hS) (affinePushforwardConservative B S hS)
-    (openImmersionCounit B S hS) f₁ f₂ hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂ s hs hsurj hUqc
-    hUqs j p hj hjqc hp hfac
-
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`), the statement of the paper, unconditional: for
 morphisms `f_i : Y_i ⟶ T` of quasi-compact quasi-separated algebraic spaces and compact
 generators `P_i` of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` lies in `D_qc(Y₁ ×_T Y₂)` and is a compact
 generator of it (`Spaces.BoxGeneration.Lemma54Statement`).  Proof: module docstring. -/
+@[paper GL26 "lem:neeman2023cor5_10"]
 theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ := by
   intro T Y₁ Y₂ f₁ f₂ hTqc hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂
@@ -188,29 +135,26 @@ theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     rw [hw]
     exact Spaces.Conservative.quasiAffineComp (Supported.representedSpace U).2 (Supported.representedSpace V).2
       T.2 (isQuasiAffineHom_of_isAffineHom hUV) hvqa
-  -- Step 4: the factorization of Stacks 081X, 086S, 03KS.
+  -- Step 4: the base change `h₂ : U ×_T Y₂ ⟶ Y₂` of `s ≫ f₁` is quasi-affine (Stacks 03WO), so
+  -- `Rh₂_*` is conservative on `D_qc` (Lemma 3.2).
+  have sq := AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback (s ≫ f₁) f₂)
   have hgqc : IsQuasiCompact B S hS (s ≫ f₁).hom := tag073B B S hS hZ T.2 hTqs hUqc _
   have hgqs : IsQuasiSeparated B S hS (s ≫ f₁).hom :=
     tag073BTwo B S hS hZ (Supported.representedSpace U).2 hUqs _
-  let Pf := directImageSpec B S hS (s ≫ f₁) hgqc hgqs
-  let j : Supported.representedSpace U ⟶ Pf.obj.left :=
-    (toDirectImageSpec B S hS (s ≫ f₁) hgqc hgqs).left
-  have hjw : j ≫ Pf.obj.hom = s ≫ f₁ := Over.w (toDirectImageSpec B S hS (s ≫ f₁) hgqc hgqs)
-  have hp : IsAffineHom B S hS Pf.obj.hom.hom := Pf.property
-  have hj : IsOpenImmersion B S hS j.hom :=
-    (isQuasiAffineHom_iff_isOpenImmersion_toDirectImageSpec B S hS (s ≫ f₁) hgqc hgqs).1 hqa
-  have hpqs : IsQuasiSeparated B S hS Pf.obj.hom.hom :=
-    isQuasiSeparated_of_isSeparated B S hS
-      (isSeparated_of_isAffineHom B S hS Pf.obj.hom.hom Pf.obj.left.2 T.2 hp)
-  have hcomp : IsQuasiCompact B S hS (j.hom ≫ Pf.obj.hom.hom) := by
-    change IsQuasiCompact B S hS (j ≫ Pf.obj.hom).hom
-    rw [hjw]
-    exact hgqc
-  have hjqc : IsQuasiCompact B S hS j.hom :=
-    isQuasiCompact_of_comp_of_isQuasiSeparated B S hS j.hom Pf.obj.hom.hom
-      (Supported.representedSpace U).2 T.2 hcomp hpqs
-  exact lemma_5_4_of_factorization_unconditional hZ f₁ f₂ hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁
-    hP₂ s hs hssurj hUqc hUqs j Pf.obj.hom hj hjqc hp hjw.symm
+  have hh₂ : Space.IsQuasiAffineHom B S hS (pullback.snd (s ≫ f₁) f₂).hom :=
+    IsQuasiAffineHom.of_isPullback sq hqa
+  have hWqc : IsQuasiCompactSpace B S hS (pullback (s ≫ f₁) f₂).1 :=
+    quasiCompactSource B S hS Y₂.2 hY₂qc _ (isQuasiCompact_of_isPullback B S hS sq hgqc)
+  have hWqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback (s ≫ f₁) f₂).1 :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ (pullback (s ≫ f₁) f₂).2 hY₂qs
+      (isQuasiSeparated_of_isPullback B S hS sq hgqs)
+  exact BoxGeneration.lemma_5_4_of_conservative hZ (tag08F4 B S hS) (tag08FA B S hS)
+    (tag0A8A B S hS) (tag08I3Perfect B S hS) (perfectPullback B S hS) (etaleBaseChange B S hS)
+    (flatPullbackExact B S hS) (flatPullbackSupport B S hS) (supportEmpty B S hS)
+    (tag073B B S hS) (tag073BTwo B S hS) (quasiCompactSource B S hS) (tag09M8 B S hS)
+    (tag09JB B S hS) (perfectQcoh B S hS) f₁ f₂ hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂ s hs
+    hssurj hUqc hUqs fun N hN h =>
+      lemma_3_2_unconditional hZ (pullback.snd (s ≫ f₁) f₂) hh₂ hWqc hWqs hY₂qs N hN h
 
 /-- **Non-vacuity of Lemma 5.4**, unconditional: every quasi-compact quasi-separated algebraic
 space has a compact generator of `D_qc` (`Spaces.BoxGeneration.exists_isCompactGeneratorQc` with

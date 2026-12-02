@@ -38,11 +38,10 @@ Then **Lemma 3.5** (`lem:perf_pullback_characterize`; its second claim is
 (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`) with every input proved; the
 statements are those of `Spaces/PerfectLocality/`.
 
-**Lemma 3.7, the converse for perfectness** (`lemma_3_7_perf_converse_unconditional`), the
-third claim of the lemma, not proved in `Spaces/PerfectLocality/Descent.lean`: for `f` faithfully
-flat between Noetherian algebraic spaces, `Lf^*E` perfect implies `E` perfect.  As in GL26, it is
-proved by Lemmas 2.15 and 3.8 and Proposition 3.12, (4) ⇒ (1) (Stacks 068W on `X`,
-`SpacesVerified/PerfectFibres.lean`).
+**Proposition 3.12**, (5) ⇒ (1) (`proposition_3_12_4some_1_unconditional`, by Lemma 3.8) and
+the **last claim** (`perf_of_perf_pull_of_flat_surjective`): for `f` flat and surjective between
+Noetherian algebraic spaces, `Lf^*E` perfect implies `E` perfect.  As in GL26, it is proved by
+Lemmas 3.7 and 2.15 and Proposition 3.12, (5) ⇒ (1).
 -/
 
 noncomputable section
@@ -167,20 +166,34 @@ theorem lemma_3_8_unconditional {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D 
     (supportEmpty B S hS) (flatOfSmooth B S hS) (tag08F4 B S hS) (pseudoCoherentPullback B S hS)
     (tag08JL B S hS) p E hE
 
-/-! ### Lemma 3.7, the converse for perfectness -/
+/-! ### Proposition 3.12, (5) ⇒ (1), and its last claim -/
 
-/-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), converse, perfect
-reading, unconditional: for a faithfully flat (flat and surjective) morphism `f : Y ⟶ X` of
-Noetherian algebraic spaces and `E ∈ D_qc(X)`, if `Lf^*E` is perfect then so is `E` (the last
-claim of Lemma 3.7; `f` is quasi-compact since `X` and `Y` are Noetherian, Stacks 073B).
+/-- **Proposition 3.12, (5) ⇒ (1)** (`prop:perfectness4_some` ⇒ `prop:perfectness1`),
+unconditional: for `X` quasi-compact and `E ∈ D^b_qc(X)` pseudo-coherent, if every point of `X`
+has a representative `i` with `Li^*E ∈ D^b_qc(Spec k)`, then `E` is perfect.  As in GL26: Lemma
+3.8 gives (5) ⇒ (4), and (4) ⇒ (1) holds for quasi-compact `X`
+(`proposition_3_12_4_1_unconditional`). -/
+theorem proposition_3_12_4some_1_unconditional {X : AlgebraicSpaces B S hS}
+    (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS X} (hE : Dbqc X E)
+    (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedSome X E) : Spaces.Perf X E := by
+  refine proposition_3_12_4_1_unconditional hXqc hE hpc fun x => ?_
+  obtain ⟨i, hi, hib⟩ := h x.point
+  exact ((lemma_3_8_unconditional x.point E hpc).1
+    ⟨i, hi, hib, pseudoCoherentPullback B S hS i.hom E hpc⟩ x rfl).1
 
-GL26's proof: `E` is pseudo-coherent by the second claim (Stacks 0DL1); `Lf^*E` is perfect on the
-quasi-compact `Y`, hence in `D^b_qc(Y)` (Proposition 3.12, (1) ⇒ (2), applied to `𝒪_Y`), so `E`
-is bounded by Lemma 2.15 (`f` flat and surjective).  Every point `p` of `X` is the image of a
-point `q` of `Y` (`f` is surjective); for a representative `y` of `q`, `f ∘ y` represents `p` and
-`L(f ∘ y)^*E ≅ Ly^*(Lf^*E)` is bounded (Proposition 3.12, (1) ⇒ (4), on `Y`); so every derived
-fibre of `E` is bounded by Lemma 3.8, and `E` is perfect by Proposition 3.12, (4) ⇒ (1). -/
-theorem lemma_3_7_perf_converse_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+/-- **Proposition 3.12, last claim** (`prop:perfectness`), unconditional: for a flat surjective
+morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(X)`, if `Lf^*E` is perfect,
+then `E` is perfect.
+
+GL26's proof: `f` is quasi-compact (Stacks 073B), so `E` is pseudo-coherent by Lemma 3.7
+(`lemma_3_7_unconditional`).  The perfect complex `Lf^*E` on the quasi-compact `Y` has bounded
+cohomology (Proposition 3.12, (1) ⇒ (2), applied to `𝒪_Y`), so `E ∈ D^b_qc(X)` by Lemma 2.15
+(`f` flat and surjective).  For `p ∈ |X|`, a point `q ∈ |Y|` with `f(q) = p` and a
+representative `y` of `q` give the representative `f ∘ y` of `p`, and
+`L(f ∘ y)^*E ≅ Ly^*Lf^*E ∈ D^b_qc(Spec k)` (Proposition 3.12, (1) ⇒ (4), on `Y`).  So (5) ⇒ (1)
+(`proposition_3_12_4some_1_unconditional`) shows that `E` is perfect. -/
+@[paper GL26 "prop:perfectness" "(last claim)"]
+theorem perf_of_perf_pull_of_flat_surjective (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y)
     (f : Y ⟶ X) (hf : IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X)
     (hE : Spaces.Dqc X E) (h : Spaces.Perf Y ((pull f).obj E)) : Spaces.Perf X E := by
@@ -195,16 +208,13 @@ theorem lemma_3_7_perf_converse_unconditional (hZ : B.Contains (⊤_ Scheme.{u})
     (flatPullbackSupport B S hS) (supportEmpty B S hS) f hf hs hE hbY
   have hfibY : Perfectness.FibreBounded Y ((pull f).obj E) :=
     (proposition_3_12_1_iff_4_unconditional hZ hY.1 hY.2.1 hbY hpcY).1 h
-  refine proposition_3_12_4_1_unconditional hX.1 hb hpc fun p => ?_
-  obtain ⟨Q, hQ⟩ := hs p.point
+  refine proposition_3_12_4some_1_unconditional hX.1 hb hpc fun p => ?_
+  obtain ⟨Q, hQ⟩ := hs p
   obtain ⟨q, rfl⟩ := Quot.exists_rep Q
   let q' : Representative X := q.map B S hS Y.1 f.hom
   have hq' : q'.hom = Representative.hom q ≫ f := FieldValuedPoint.toSpace_map X f q
-  have hD : Dbqc q'.space ((pull q'.hom).obj E) :=
-    Perfectness.dbqc_of_iso (eqToIso (congrArg (fun g => (pull g).obj E) hq') ≪≫
-      ((BaseChange.pullComp B S hS (Representative.hom q) f).app E)).symm (hfibY q)
-  exact ((lemma_3_8_unconditional p.point E hpc).1
-    ⟨q', hQ, hD, pseudoCoherentPullback B S hS q'.hom E hpc⟩ p rfl).1
+  exact ⟨q', hQ, Perfectness.dbqc_of_iso (eqToIso (congrArg (fun g => (pull g).obj E) hq') ≪≫
+    ((BaseChange.pullComp B S hS (Representative.hom q) f).app E)).symm (hfibY q)⟩
 
 /-! ### Non-vacuity -/
 

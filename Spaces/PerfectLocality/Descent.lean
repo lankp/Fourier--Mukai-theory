@@ -21,8 +21,8 @@ What is proved here:
 * `lemma_3_7_converse_pseudoCoherent`: its special case for `f` flat and surjective between
   Noetherian spaces; `lemma_3_7`: that case as an equivalence.
 
-The third claim, descent of perfectness for `X`, `Y` Noetherian, is
-`SpacesVerified.lemma_3_7_perf_converse_unconditional`.
+The descent of perfectness for `X`, `Y` Noetherian is the last claim of Proposition 3.12
+(`prop:perfectness`), `SpacesVerified.perf_of_perf_pull_of_flat_surjective`.
 
 ## Proof
 

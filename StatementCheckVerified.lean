@@ -229,8 +229,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #check @RelativeFM.SpacesVerified.lemma_A_8_unconditional
 #check @RelativeFM.SpacesVerified.etaleBaseChange
-#check @RelativeFM.SpacesVerified.lemma_5_4_of_isAffineHom_unconditional
-#check @RelativeFM.SpacesVerified.lemma_5_4_of_factorization_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_4_unconditional
 #check @RelativeFM.SpacesVerified.exists_isCompactGeneratorQc_unconditional
 #check @RelativeFM.SpacesVerified.isIso_sheafHomPullbackMap_of_hasFiniteTorDimension
@@ -272,7 +270,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_3_5_forall_unconditional
 #check @RelativeFM.SpacesVerified.lemma_3_7_unconditional
 #check @RelativeFM.SpacesVerified.lemma_3_8_unconditional
-#check @RelativeFM.SpacesVerified.lemma_3_7_perf_converse_unconditional
+#check @RelativeFM.SpacesVerified.perf_of_perf_pull_of_flat_surjective
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_3_5_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_3_7_unconditional
 #check @RelativeFM.SpacesVerified.affinePushIsLE
@@ -619,6 +617,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp
 #check @RelativeFM.SpacesVerified.homBounded_of_fibreBounded
 #check @RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect
+#check @RelativeFM.SpacesVerified.proposition_3_12_4some_1_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -834,8 +833,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_A_8_unconditional
 #print axioms RelativeFM.SpacesVerified.etaleBaseChange
-#print axioms RelativeFM.SpacesVerified.lemma_5_4_of_isAffineHom_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_5_4_of_factorization_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_4_unconditional
 #print axioms RelativeFM.SpacesVerified.exists_isCompactGeneratorQc_unconditional
 #print axioms RelativeFM.SpacesVerified.isIso_sheafHomPullbackMap_of_hasFiniteTorDimension
@@ -877,7 +874,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_3_5_forall_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_3_7_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_3_8_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_3_7_perf_converse_unconditional
+#print axioms RelativeFM.SpacesVerified.perf_of_perf_pull_of_flat_surjective
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_3_5_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_3_7_unconditional
 #print axioms RelativeFM.SpacesVerified.affinePushIsLE
@@ -1224,3 +1221,4 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp
 #print axioms RelativeFM.SpacesVerified.homBounded_of_fibreBounded
 #print axioms RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect
+#print axioms RelativeFM.SpacesVerified.proposition_3_12_4some_1_unconditional

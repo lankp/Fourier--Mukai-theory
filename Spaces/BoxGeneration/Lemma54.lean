@@ -415,9 +415,9 @@ from a quasi-compact quasi-separated `U` such that `Rh₂_*` is conservative on 
 `D_qc(Y₁ ×_T Y₂)`.
 
 GL26 takes `U` an affine étale cover of `Y₁ ×_T V`, for an affine étale surjection `V ⟶ T`, and
-obtains the conservativity from Stacks 082J, 03WN, 03WO and Lemma 3.2, which is available here
-only for a morphism given with a factorization (module docstring); `T` quasi-compact is not
-needed. -/
+obtains the conservativity from Stacks 082J, 03WN, 03WO and Lemma 3.2; this is done in
+`SpacesVerified.lemma_5_4_unconditional`, where Lemma 3.2 is proved (`lemma_3_2_unconditional`).
+`T` quasi-compact is not needed here. -/
 theorem lemma_5_4_of_conservative {T Y₁ Y₂ U : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T)
     (f₂ : Y₂ ⟶ T) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)
     (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
