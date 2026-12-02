@@ -6580,8 +6580,8 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 
 \begin{definition}
 	\label{def:fm_locus}
-	Consider \Cref{setup:fm_cube_pullback}.
-	Let $K\in D_{\operatorname{qc}}(Y_1 \times_{S}  Y_2 )$.
+	Let $f_1\colon Y_1 \to S$ and $f_2\colon Y_2 \to S$ be proper morphisms of algebraic spaces, and let $K\in D_{\operatorname{qc}}(Y_1 \times_{S}  Y_2 )$.
+	For a representative $t\colon \operatorname{Spec}(k) \to S$ of $p\in |S|$, denote by $t^\prime\colon Y_1 \times_S Y_2 \times_S \operatorname{Spec}(k) \to Y_1 \times_S Y_2$ the induced morphism.
 	We say that $\Phi_K$ is \textbf{fully faithful} (resp.\ an \textbf{equivalence}) \textbf{at} $p\in |S|$
 	if $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ is such on $D_{\operatorname{qc}}$ for some representative $t$ of $p$.
 	Denote by $\operatorname{fm}(K; Y_1,Y_2,S)$ (resp.\ $\operatorname{FM}(K; Y_1,Y_2,S)$)
@@ -6914,7 +6914,7 @@ Given $E\in D_{\operatorname{qc}}(Y_1\times_S Y_2)$, let $E_p:= \mathbf{L}(t^\pr
 	Then:
 	\begin{enumerate}
 		\item \label{thm:fm_locus_weak_approx1} $\operatorname{FM}(E)$ is an open subset of $|S|$
-		\item \label{thm:fm_locus_weak_approx2} $\operatorname{FM}(E)$ commutes with arbitrary base change: for every morphism $t\colon T \to S$ of algebraic spaces, with induced map $t^\prime$ on the product, $t^{-1}(\operatorname{FM}(E))=\operatorname{FM}(\mathbf{L}(t^\prime)^\ast E)$, where $\operatorname{FM}(\mathbf{L}(t^\prime)^\ast E)\subseteq |T|$ is defined by the condition of \Cref{def:fm_locus}, which makes sense for any $T$.
+		\item \label{thm:fm_locus_weak_approx2} $\operatorname{FM}(E)$ commutes with arbitrary base change: for every morphism $t\colon T \to S$ of algebraic spaces, with induced map $t^\prime$ on the product, $t^{-1}(\operatorname{FM}(E))=\operatorname{FM}(\mathbf{L}(t^\prime)^\ast E)$.
 	\end{enumerate}
 \end{theorem}
 
