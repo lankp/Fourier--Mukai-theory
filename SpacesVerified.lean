@@ -43,6 +43,7 @@ import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.Duality.ShriekBounded
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.TorLocus.Pasting
+import SpacesVerified.Duality.TorLocus.PushforwardCube
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
 import SpacesVerified.EllipticFibrationNonVacuity

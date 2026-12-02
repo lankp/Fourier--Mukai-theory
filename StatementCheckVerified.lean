@@ -540,6 +540,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_nonVacuity
 #check @RelativeFM.SpacesVerified.Duality.isIso_pullQc_map_upperTimesBaseChange_app
+#check @RelativeFM.BaseChangeMates.PullPushData.beta_app_push
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
@@ -1144,6 +1145,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_pullQc_map_upperTimesBaseChange_app
+#print axioms RelativeFM.BaseChangeMates.PullPushData.beta_app_push
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
