@@ -32,7 +32,8 @@ isomorphisms
 * **Lemma-Definition 7.15** (`def:upper_star_upper_cross_bc`): `beta` (right mate of `θ_□⁻¹`),
   `betaLeftMate` (left mate of `ξ_□⁻¹`), and `betaLeftMate_eq_beta`: they agree.
 * **Lemma 7.17** (`lem:base_change_mates_pasting`): `theta_vert_comp` (item (1), the `^*`-`_*`
-  maps) and `xi_vert_comp` (item (2), the `_*`-`^×` maps): compatibility with horizontal pasting.
+  maps, by description (1) of 7.13 and the associativity of `push`, as in the paper) and
+  `xi_vert_comp` (item (2), the `_*`-`^×` maps): compatibility with horizontal pasting.
 * Lemma 7.11(1), inverse formula: `RelativeFM.conjugateEquiv_inv_eq_inv`
   (`Prelim/MatesCalculus.lean`).
 
@@ -52,10 +53,12 @@ Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
 * Mathlib composes functors diagrammatically and writes the associators of `Cat` explicitly: the
   paper's `L(p')^*Lq^*` is `pull q ⋙ pull p'`, etc.  "Under the canonical pseudofunctorial
   identifications" in 7.17 is made explicit by whiskering with `pullComp`/`pushComp`.
-* Lemma 7.8 (mates form an isomorphism of double categories) is not formalized; 7.17 uses its
-  consequences in Mathlib (`mateEquiv_vcomp`, `conjugateEquiv_comp`, `conjugateEquiv_whiskerLeft`,
-  `conjugateEquiv_whiskerRight`, `conjugateEquiv_associator_hom`); the comparison with the
-  paper's proof of 7.17 is recorded at `Spaces.BaseChange.lemma_7_17_theta`.
+* Lemma 7.8 (`lem:mates_double_cat_iso`, `FourierMukai/Prelim/MatesDouble.lean`) is stated for a
+  strict 2-category with objects in one universe; for the functors of a `PullPushData`, between
+  categories in arbitrary universes, its content (the right mate of a pasting is the pasting of
+  the right mates) is Mathlib's `mateEquiv_hcomp`, `mateEquiv_vcomp`,
+  `conjugateEquiv_mateEquiv_vcomp` and `mateEquiv_conjugateEquiv_vcomp`, which the proofs of
+  Lemma 7.17 use.
 
 ## Relation to `Scheme/Duality.lean`
 
@@ -328,118 +331,137 @@ end Cross
 
 section Pasting
 
-/-- The composition isomorphism of `pull` along a chosen composite `ab = a ≫ b` (an auxiliary
+/-- The composition isomorphism of `push` along a chosen composite `ab = a ≫ b` (an auxiliary
 device to avoid transport along equalities of composites, as Mathlib's `Pseudofunctor.mapComp'`). -/
-def pullComp' {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z) (w : a ≫ b = ab) :
-    P.pull ab ≅ P.pull b ⋙ P.pull a :=
-  eqToIso (by rw [w]) ≪≫ P.pullComp a b
+def pushComp' {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z) (w : a ≫ b = ab) :
+    P.push ab ≅ P.push a ⋙ P.push b :=
+  eqToIso (by rw [w]) ≪≫ P.pushComp a b
 
 @[simp]
-lemma pullComp'_rfl {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) :
-    P.pullComp' a b (a ≫ b) rfl = P.pullComp a b := by
-  ext; simp [pullComp']
+lemma pushComp'_rfl {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) :
+    P.pushComp' a b (a ≫ b) rfl = P.pushComp a b := by
+  ext; simp [pushComp']
 
-/-- Associativity of `pull` along chosen composites (componentwise). -/
-lemma pullComp'_assoc_app {W X Y Z : S} (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z) (ab : W ⟶ Y)
+/-- Associativity of `push` along chosen composites (componentwise; Lipman (3.6.5.1)). -/
+lemma pushComp'_assoc_app {W X Y Z : S} (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z) (ab : W ⟶ Y)
     (bc : X ⟶ Z) (abc : W ⟶ Z) (hab : a ≫ b = ab) (hbc : b ≫ c = bc) (h₁ : ab ≫ c = abc)
-    (h₂ : a ≫ bc = abc) (x : P.obj Z) :
-    (P.pullComp' ab c abc h₁).hom.app x ≫ (P.pullComp' a b ab hab).hom.app ((P.pull c).obj x) =
-      (P.pullComp' a bc abc h₂).hom.app x ≫
-        (P.pull a).map ((P.pullComp' b c bc hbc).hom.app x) := by
+    (h₂ : a ≫ bc = abc) (x : P.obj W) :
+    (P.pushComp' ab c abc h₁).hom.app x ≫ (P.push c).map ((P.pushComp' a b ab hab).hom.app x) =
+      (P.pushComp' a bc abc h₂).hom.app x ≫
+        (P.pushComp' b c bc hbc).hom.app ((P.push a).obj x) := by
   subst hab hbc h₁
-  have := congr_app (P.pull_assoc a b c) x
+  have := congr_app (P.push_assoc a b c) x
   simp only [NatTrans.comp_app, whiskerLeft_app, whiskerRight_app, Functor.associator_hom_app,
     eqToHom_app, Category.comp_id] at this
-  simp only [this, pullComp', Iso.trans_hom, eqToIso.hom, NatTrans.comp_app,
+  simp only [this, pushComp', Iso.trans_hom, eqToIso.hom, NatTrans.comp_app,
     eqToHom_app, Category.assoc, eqToHom_refl, Category.id_comp]
 
 variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
 
-/-- `λ_□` through an arbitrary choice of diagonal `d`. -/
-lemma lam_hom_app (sq : CommSq p' q' q p) (d : X' ⟶ Z) (h₁ : p' ≫ q = d) (h₂ : q' ≫ p = d)
-    (x : P.obj Z) :
-    (P.lam sq).hom.app x =
-      (P.pullComp' p' q d h₁).inv.app x ≫ (P.pullComp' q' p d h₂).hom.app x := by
+/-- `ρ_□` through an arbitrary choice of diagonal `d`. -/
+lemma rho_hom_app (sq : CommSq p' q' q p) (d : X' ⟶ Z) (h₁ : q' ≫ p = d) (h₂ : p' ≫ q = d)
+    (x : P.obj X') :
+    (P.rho sq).hom.app x =
+      (P.pushComp' q' p d h₁).inv.app x ≫ (P.pushComp' p' q d h₂).hom.app x := by
   subst h₁
-  simp [lam, pullComp']
+  simp [rho, pushComp']
 
 variable {X'' X' X Y'' Y' Y : S} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'} {h : Y' ⟶ Y}
   {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y}
 
-/-- The pseudofunctoriality isomorphism `λ` of the outer rectangle is the pasting of those
-of the two squares, under the identifications `pullComp`. -/
-lemma lam_vert_comp_app (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) (x : P.obj Y) :
-    (P.lam (sl.vert_comp sr)).hom.app x =
-      (P.pull f'').map ((P.pullComp h' h).hom.app x) ≫ (P.lam sl).hom.app ((P.pull h).obj x) ≫
-        (P.pull g').map ((P.lam sr).hom.app x) ≫ (P.pullComp g' g).inv.app ((P.pull f).obj x) := by
-  have wδ₁ : (g' ≫ g) ≫ f = f'' ≫ h' ≫ h := by
-    rw [Category.assoc, ← sr.w, ← Category.assoc, ← sl.w, Category.assoc]
-  have wδ₂ : g' ≫ f' ≫ h = f'' ≫ h' ≫ h := by
-    rw [← Category.assoc, ← sl.w, Category.assoc]
-  have wa : (f'' ≫ h') ≫ h = f'' ≫ h' ≫ h := Category.assoc _ _ _
-  rw [P.lam_hom_app (sl.vert_comp sr) (f'' ≫ h' ≫ h) rfl wδ₁,
-    P.lam_hom_app sl (f'' ≫ h') rfl sl.w.symm, P.lam_hom_app sr (f' ≫ h) rfl sr.w.symm]
-  have F1 := P.pullComp'_assoc_app f'' h' h (f'' ≫ h') (h' ≫ h) (f'' ≫ h' ≫ h) rfl rfl wa rfl x
-  have F2 := P.pullComp'_assoc_app g' f' h (f'' ≫ h') (f' ≫ h) (f'' ≫ h' ≫ h) sl.w.symm rfl wa
-    wδ₂ x
-  have F3 := P.pullComp'_assoc_app g' g f (g' ≫ g) (f' ≫ h) (f'' ≫ h' ≫ h) rfl sr.w.symm wδ₁
-    wδ₂ x
-  simp only [pullComp'_rfl] at F1 F2 F3 ⊢
-  -- `F1` expresses `(pull f'').map (pullComp h' h)` through the other comparison maps.
-  have F1' : (P.pull f'').map ((P.pullComp h' h).hom.app x) =
-      (P.pullComp f'' (h' ≫ h)).inv.app x ≫ (P.pullComp' (f'' ≫ h') h _ wa).hom.app x ≫
-        (P.pullComp f'' h').hom.app ((P.pull h).obj x) := by
-    rw [F1, Iso.inv_hom_id_app_assoc]
-  rw [F1']
-  simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Functor.map_comp]
-  rw [reassoc_of% F2, ← Functor.map_comp_assoc (P.pull g'), Iso.hom_inv_id_app,
-    Functor.map_id, Category.id_comp, ← reassoc_of% F3, Iso.hom_inv_id_app, Category.comp_id]
+/-- The pseudofunctoriality isomorphism `ρ` of the outer rectangle is the pasting of those of the
+two squares, under the identifications `pushComp`: the associativity of the pseudofunctoriality
+isomorphisms of `R(-)_*` (Lipman (3.6.5.1)), used three times. -/
+lemma rho_vert_comp_app (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) (x : P.obj X'') :
+    (P.rho (sl.vert_comp sr)).hom.app x =
+      (P.push f).map ((P.pushComp g' g).hom.app x) ≫ (P.rho sr).hom.app ((P.push g').obj x) ≫
+        (P.push h).map ((P.rho sl).hom.app x) ≫ (P.pushComp h' h).inv.app ((P.push f'').obj x) := by
+  have wδ₁ : f'' ≫ h' ≫ h = (g' ≫ g) ≫ f := by
+    rw [← Category.assoc, sl.w, Category.assoc, sr.w, Category.assoc]
+  have wδ₂ : g' ≫ f' ≫ h = (g' ≫ g) ≫ f := by
+    rw [Category.assoc, sr.w]
+  have wδ₃ : (g' ≫ f') ≫ h = (g' ≫ g) ≫ f := by rw [Category.assoc, wδ₂]
+  rw [P.rho_hom_app (sl.vert_comp sr) ((g' ≫ g) ≫ f) rfl wδ₁,
+    P.rho_hom_app sr (g ≫ f) rfl sr.w, P.rho_hom_app sl (g' ≫ f') rfl sl.w]
+  have F1 := P.pushComp'_assoc_app g' g f (g' ≫ g) (g ≫ f) ((g' ≫ g) ≫ f) rfl rfl rfl
+    (Category.assoc _ _ _).symm x
+  have F2 := P.pushComp'_assoc_app g' f' h (g' ≫ f') (g ≫ f) ((g' ≫ g) ≫ f) rfl sr.w wδ₃
+    (Category.assoc _ _ _).symm x
+  have F3 := P.pushComp'_assoc_app f'' h' h (g' ≫ f') (h' ≫ h) ((g' ≫ g) ≫ f) sl.w rfl wδ₃
+    wδ₁ x
+  simp only [pushComp'_rfl] at F1 F2 F3 ⊢
+  have F1' : (P.push f).map ((P.pushComp g' g).hom.app x) ≫
+      (P.pushComp g f).inv.app ((P.push g').obj x) =
+      (P.pushComp (g' ≫ g) f).inv.app x ≫
+        (P.pushComp' g' (g ≫ f) _ (Category.assoc _ _ _).symm).hom.app x := by
+    rw [← cancel_epi ((P.pushComp (g' ≫ g) f).hom.app x), reassoc_of% F1, Iso.hom_inv_id_app,
+      Category.comp_id, Iso.hom_inv_id_app_assoc]
+  have F2' := F2.symm
+  simp only [Functor.map_comp, Category.assoc]
+  rw [reassoc_of% F1', reassoc_of% F2', ← Functor.map_comp_assoc (P.push h),
+    Iso.hom_inv_id_app, Functor.map_id, Category.id_comp, reassoc_of% F3, Iso.hom_inv_id_app,
+    Category.comp_id]
 
-/-- **Lemma 7.17(1)** (`lem:base_change_mates_pasting`), the `^*`-`_*` maps.  For the diagram with
-top row `g' : X'' ⟶ X'`, `g : X' ⟶ X`, bottom row `h' : Y'' ⟶ Y'`, `h : Y' ⟶ Y` and vertical maps
-`f'', f', f` (left square `sl : f'' ≫ h' = g' ≫ f'`, right square `sr : f' ≫ h = g ≫ f`; the
-outer rectangle is Mathlib's `CommSq.vert_comp`, Mathlib's `CommSq` being drawn transposed), the
-base change morphism of the rectangle is, under `L(h' ≫ h)^* ≅ L(h')^*Lh^*` and
-`L(g' ≫ g)^* ≅ L(g')^*Lg^*`, the composite `(θ_l Lg^*) ∘ (L(h')^* θ_r)`.
+/-- **Lemma 7.17(1)** (`lem:upper_star_lower_star_pastes_horizontally`), the `^*`-`_*` maps.  For
+the diagram with top row `g' : X'' ⟶ X'`, `g : X' ⟶ X`, bottom row `h' : Y'' ⟶ Y'`, `h : Y' ⟶ Y`
+and vertical maps `f'', f', f` (left square `sl : f'' ≫ h' = g' ≫ f'`, right square
+`sr : f' ≫ h = g ≫ f`; the outer rectangle is Mathlib's `CommSq.vert_comp`, Mathlib's `CommSq`
+being drawn transposed), the base change morphism of the rectangle is, under
+`L(h' ≫ h)^* ≅ L(h')^*Lh^*` and `L(g' ≫ g)^* ≅ L(g')^*Lg^*`, the composite
+`(θ_l Lg^*) ∘ (L(h')^* θ_r)`.
 
-Proof: by description 7.13(2), Mathlib's `mateEquiv_vcomp` (mates respect pasting, the part of
-Lemma 7.8 used), naturality of mates in the vertical functors (`mateEquiv_whisker`), and the
-identification of `λ` of the rectangle with the pasting of the `λ`s of the squares, which uses the
-associativity of `pull` three times (`lam_vert_comp_app`).  The paper uses 7.13(1) and the
-associativity of `push` instead; the two routes are equivalent by Lemma 7.13. -/
-@[paper GL26 "lem:base_change_mates_pasting" "abstract setting, (1)"]
+Proof, as in the paper: by description (1) of Lemma-Definition 7.13
+(`def:left_upper_star_lower_star_bc`), `θ_r` and `θ_l` are the left mates of the
+pseudofunctoriality isomorphisms `ρ` of `R(-)_*` of the two squares.  The right mate of the
+pasting of the left mates is the pasting of the right mates (Lemma 7.8,
+`lem:mates_double_cat_iso`; for functors, Mathlib's `mateEquiv_hcomp`, with
+`conjugateEquiv_mateEquiv_vcomp` and `mateEquiv_conjugateEquiv_vcomp` for the identifications
+`L(g' ≫ g)^* ≅ L(g')^*Lg^*`, conjugate to those of `R(-)_*` by `conj_comp`), and the pasting of
+the `ρ`s is the `ρ` of the rectangle because the pseudofunctoriality isomorphisms of `R(-)_*`
+are associative (`rho_vert_comp_app`). -/
+@[paper GL26 "lem:upper_star_lower_star_pastes_horizontally" "abstract setting"]
 theorem theta_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
     P.theta (sl.vert_comp sr) =
       whiskerLeft (P.push f) (P.pullComp h' h).hom ≫ (Functor.associator _ _ _).inv ≫
         whiskerRight (P.theta sr) (P.pull h') ≫ (Functor.associator _ _ _).hom ≫
           whiskerLeft (P.pull g) (P.theta sl) ≫ (Functor.associator _ _ _).inv ≫
             whiskerRight (P.pullComp g' g).inv (P.push f'') := by
-  have hA : (P.lam (sl.vert_comp sr)).hom =
-      whiskerRight (P.pullComp h' h).hom (P.pull f'') ≫
-        TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom ≫
-          whiskerLeft (P.pull f) (P.pullComp g' g).inv := by
+  -- description (1): `θ` is the left mate of `ρ`
+  have hr : mateEquiv (P.adj g) (P.adj h) (P.theta sr) = (P.rho sr).hom := by
+    rw [← P.thetaLeftMate_eq_theta sr]
+    exact (mateEquiv (P.adj g) (P.adj h)).apply_symm_apply _
+  have hl : mateEquiv (P.adj g') (P.adj h') (P.theta sl) = (P.rho sl).hom := by
+    rw [← P.thetaLeftMate_eq_theta sl]
+    exact (mateEquiv (P.adj g') (P.adj h')).apply_symm_apply _
+  -- the pasted left mates, as a 2-square whiskered by the pseudofunctoriality isomorphisms
+  have hΘ : whiskerLeft (P.push f) (P.pullComp h' h).hom ≫ (Functor.associator _ _ _).inv ≫
+      whiskerRight (P.theta sr) (P.pull h') ≫ (Functor.associator _ _ _).hom ≫
+        whiskerLeft (P.pull g) (P.theta sl) ≫ (Functor.associator _ _ _).inv ≫
+          whiskerRight (P.pullComp g' g).inv (P.push f'') =
+      ((TwoSquare.vComp (P.theta sr) (P.theta sl)).whiskerRight
+        (P.pullComp h' h).hom).whiskerLeft (P.pullComp g' g).inv := by
     ext x
-    rw [P.lam_vert_comp_app sl sr x]
-    simp [TwoSquare.hComp]
-  have hV := mateEquiv_vcomp (P.adj f) (P.adj f') (P.adj f'') (P.lam sr).hom (P.lam sl).hom
-  unfold theta
-  rw [hA, mateEquiv_whisker]
-  change _ ≫ (mateEquiv (P.adj f) (P.adj f'')
-    (TwoSquare.hComp (P.lam sr).hom (P.lam sl).hom)) ≫ _ = _
-  rw [hV]
+    simp [TwoSquare.whiskerRight, TwoSquare.whiskerLeft, TwoSquare.vComp]
+  rw [hΘ, ← P.thetaLeftMate_eq_theta (sl.vert_comp sr), thetaLeftMate, Equiv.symm_apply_eq]
+  -- Lemma 7.8: the right mate of the pasting is the pasting of the right mates
+  rw [conjugateEquiv_mateEquiv_vcomp _ ((P.adj g).comp (P.adj g')) _,
+    mateEquiv_conjugateEquiv_vcomp _ ((P.adj h).comp (P.adj h')) _,
+    mateEquiv_hcomp, hr, hl, P.conj_comp, P.conj_comp_inv]
+  -- associativity of the pseudofunctoriality isomorphisms of `R(-)_*`
   ext x
-  simp [TwoSquare.vComp]
+  rw [P.rho_vert_comp_app sl sr x]
+  simp [TwoSquare.whiskerTop, TwoSquare.whiskerBottom, TwoSquare.hComp]
 
-/-- **Lemma 7.17(2)** (`lem:base_change_mates_pasting`), the `_*`-`^×` maps.  With right adjoints
-`Rf_* ⊣ f^×`, `Rf'_* ⊣ (f')^×`, `Rf''_* ⊣ (f'')^×`, the base change morphism of the outer rectangle
-is, under `R(g' ≫ g)_* ≅ Rg_*Rg'_*` and `R(h' ≫ h)_* ≅ Rh_*Rh'_*`, the composite
-`(ξ_r Rh'_*) ∘ (Rg_* ξ_l)`.
+/-- **Lemma 7.17(2)** (`lem:lower_star_upper_cross_pastes_horizontally`), the `_*`-`^×` maps.
+With right adjoints `Rf_* ⊣ f^×`, `Rf'_* ⊣ (f')^×`, `Rf''_* ⊣ (f'')^×`, the base change morphism
+of the outer rectangle is, under `R(g' ≫ g)_* ≅ Rg_*Rg'_*` and `R(h' ≫ h)_* ≅ Rh_*Rh'_*`, the
+composite `(ξ_r Rh'_*) ∘ (Rg_* ξ_l)`.
 
 Proof: `ξ` is the conjugate of `θ` (Definition 7.14); conjugate the formula of 7.17(1) factor by
 factor (Mathlib `conjugateEquiv_comp`, `conjugateEquiv_whiskerLeft`, `conjugateEquiv_whiskerRight`,
 `conjugateEquiv_associator_hom`), using `conj_comp` for the two pseudofunctoriality factors.  The
 triangle-identity computation of the paper's proof is contained in Mathlib's whiskering lemmas. -/
-@[paper GL26 "lem:base_change_mates_pasting" "abstract setting, (2)"]
+@[paper GL26 "lem:lower_star_upper_cross_pastes_horizontally" "abstract setting"]
 theorem xi_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
     {Cf : P.obj Y ⥤ P.obj X} {Cf' : P.obj Y' ⥤ P.obj X'} {Cf'' : P.obj Y'' ⥤ P.obj X''}
     (cf : P.push f ⊣ Cf) (cf' : P.push f' ⊣ Cf') (cf'' : P.push f'' ⊣ Cf'') :

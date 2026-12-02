@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.LP26.Recollement
 import Spaces.LP26.Lemma59
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Lemma 5.6: `Hom(G', G'[n]) = 0` for `n ≫ 0` on `D_{qc,S}(X)`, over algebraic spaces
@@ -161,6 +162,7 @@ in the proof of LP26 Lemma 5.6: for `X` a quasi-compact quasi-separated algebrai
 `D_qc(X)`.  The open subspace with points `|X| ∖ T` is quasi-compact
 (`isQuasiCompact_ι_compl`), and `isCompactObject_obj_of_isCompactObject_dqcZ_of_openImmersion`
 applies to its inclusion. -/
+@[paper GL26 "rmk:stacky_recollement_compacts_preserved_by_ishriek" "case of LP26 Lemma 5.6"]
 theorem isCompactObject_obj_of_isCompactObject_dqcZ (h08FA : Tag08FAInput B S hS)
     (h08F4 : Tag08F4Input B S hS) (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -188,6 +190,7 @@ quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-com
 morphism `G' ⟶ G'[n]` with `n > N` is zero.  LP26's proof: `G'` is compact in `D_qc(X)` (GL26
 Remark A.5, `isCompactObject_obj_of_isCompactObject_dqcZ`), and Lemma 5.5 (`lemma_5_5`, which uses
 Stacks 09M8) applies. -/
+@[paper LP26 "lem:perf_vanishing"]
 theorem lemma_5_6 (h08FA : Tag08FAInput B S hS)
     (h08F4 : Tag08F4Input B S hS) (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -210,6 +213,7 @@ theorem lemma_5_6 (h08FA : Tag08FAInput B S hS)
 /-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms and the shift of `D_{qc,T}(X)`:
 for `G'` a compact object of `D_{qc,T}(X)`, `Hom_{D_{qc,T}(X)}(G', G'[n]) = 0` for `n ≫ 0`
 (from `lemma_5_6`, the inclusion into `D(𝒪_X)` being fully faithful and exact). -/
+@[paper LP26 "lem:perf_vanishing" "morphisms in D_qc,S(X)"]
 theorem lemma_5_6_dqcZ (h08FA : Tag08FAInput B S hS)
     (h08F4 : Tag08F4Input B S hS) (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

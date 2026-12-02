@@ -257,11 +257,6 @@ StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineComposition
 # (`globalFunctionsYonedaRingEquiv`).  141 modules beyond the list above (total closure 6 713),
 # free of MilnorPatching.Relative.
 StacksFrontier.AlgebraicGeometry.Spaces.SpacesEtaleChartGlobalFunctions
-# wave14/gl26-lemma213-monoidal (Spaces/Mates/DeltaMonoidal.lean, GL26 Lemma 2.13, "closed
-# Δ-category"): R𝓗om(-, M) commutes with the shifts of its dualized variable (Stacks 08JC,
-# `commShift_smallEtaleDerivedSheafHom_flip_obj`).  8 modules beyond the list above (total
-# closure 6 721), free of MilnorPatching.Relative.
-StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedSheafHomTriangulated
 # wave14/gl26-section11 (Spaces/Elliptic/IdealSheaf.lean, B1' of GL26 Theorem 1.7): for a closed
 # immersion of spaces, g_* is exact (08KS), g^# is surjective (03MB), Rg_* of an exact g_* is
 # degreewise, and g^*O ≅ O (`isIso_pullbackUnitStructureMap`).  43 modules beyond the list above

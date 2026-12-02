@@ -3,6 +3,7 @@ Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Basic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 3.1(2): shifting and enlarging `⟨H⟩^[a,b]`
@@ -90,6 +91,7 @@ lemma map_shift_envelope (H : C) (a b s : ℤ) {X : C}
     rwa [shiftImage_shiftInterval] at h, ⟨r.map (shiftFunctor C s)⟩⟩
 
 /-- **Lemma 3.1(2), shift formula.** -/
+@[paper LP26 "lem:closures2" "(shift)"]
 theorem lemma31_2_shift (H : C) (a b s : ℤ) :
     shiftImage (envelope H a b) s = envelope H (a - s) (b - s) := by
   ext X
@@ -102,6 +104,7 @@ theorem lemma31_2_shift (H : C) (a b s : ℤ) :
     exact ⟨X⟦-s⟧, h, ⟨(shiftNegShift X s).symm⟩⟩
 
 /-- **Lemma 3.1(2), enlargement of the interval.** -/
+@[paper LP26 "lem:closures2" "(enlargement)"]
 theorem lemma31_2_mono (H : C) {a b a' b' : ℤ} (ha : a' ≤ a) (hb : b ≤ b') :
     envelope H a b ≤ envelope H a' b' := by
   unfold envelope

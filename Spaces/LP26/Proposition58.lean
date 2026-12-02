@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.LP26.PerfVanishing
 import Spaces.Stacks.Corollaries
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Definition 5.3 and Proposition 5.8 over algebraic spaces
@@ -94,6 +95,7 @@ variable (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
 /-- **Definition 5.3** (`def:wa_spaces`), W.A.: `D_{qc,T}(X)` is weakly approximable
 (`SumUniverse.SatisfiesPaperWA.{u}`) for every closed `T ⊆ |X|` with quasi-compact complement.
 LP26 defines it for `X` quasi-compact quasi-separated; the predicate makes sense for every `X`. -/
+@[paper LP26 "def:wa_spaces" "(W.A.)"]
 def SatisfiesWA : Prop :=
   ∀ T : Set (points B S hS X.1), IsClosed T → _root_.IsCompact Tᶜ →
     SumUniverse.SatisfiesPaperWA.{u} (DqcZ X T)
@@ -101,6 +103,7 @@ def SatisfiesWA : Prop :=
 /-- **Definition 5.3** (`def:wa_spaces`), standard W.A.: for every closed `T ⊆ |X|` with
 quasi-compact complement there are weak approximation data `(G, D^{≤ 0}_{qc,T}(X), A)` whose
 `t`-structure is the standard one (`standardTStructure X T`). -/
+@[paper LP26 "def:wa_spaces" "(standard W.A.)"]
 def SatisfiesStandardWA : Prop :=
   ∀ T : Set (points B S hS X.1), IsClosed T → _root_.IsCompact Tᶜ →
     ∃ W : SumUniverse.PaperWeakApproximationData.{u} (DqcZ X T), W.t = standardTStructure X T
@@ -111,6 +114,86 @@ theorem satisfiesWA_of_satisfiesStandardWA (h : SatisfiesStandardWA X) : Satisfi
   fun T hT hTc => ⟨(h T hT hTc).choose⟩
 
 end Definition
+
+/-! ### The standard `t`-structures along the recollement of GL26 Lemma A.4 -/
+
+/-- `E ∈ D^{≤ n}_{qc,T}(X)` iff its underlying object of `D(𝒪_X)` is in the standard
+`D^{≤ n}`. -/
+theorem standardTStructure_le_iff_ιZ (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
+    (T : Set (points B S hS X.1))
+    [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
+    (E : DqcZ X T) (n : ℤ) :
+    (standardTStructure X T).le n E ↔
+      (DerivedCategory.TStructure.t (C := Modules.{u, u} B S hS X.1 X.2)).le n
+        ((ιZ X T).obj E) :=
+  ((standardTStructure X T).le_iff_isLE E n).trans
+    ((standardTStructure_isLE_iff X T E n).trans
+      ((DerivedCategory.TStructure.t.le_iff_isLE _ n).symm))
+
+section Bounds
+
+attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
+  preservesFiniteColimits_etaleModulePullback
+
+variable {U X : AlgebraicSpaces B S hS} [(qcohDerived U).IsTriangulated]
+  [(qcohDerived X).IsTriangulated]
+  [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS U.1 U.2 T)]
+  [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
+  (j : U ⟶ X) (W : Set (points B S hS X.1))
+  (R : Recollement (DqcZ U (pointsMap B S hS U.1 j.hom ⁻¹' W)) (DqcZ X W)
+    (DqcZ X (W ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ)))
+
+/-- In the recollement of GL26 Lemma A.4 (`lemma_A_4`) for an open immersion `j`,
+`i^* = Lj^*` preserves the standard aisles: `j` is flat.  (Proofs of LP26 Proposition 5.8 and of
+GL26 Lemma A.8, the first step of the bound `eq:i_shriek_right_amplitude`.) -/
+theorem standardTStructure_le_iStar_of_le (hj : IsOpenImmersion B S hS j.hom)
+    (eS : R.iStar ⋙ ιZ U _ ≅ ιZ X W ⋙ pull j) (n : ℤ) (E : DqcZ X W)
+    (hE : (standardTStructure X W).le n E) :
+    (standardTStructure U _).le n (R.iStar.obj E) := by
+  rw [standardTStructure_le_iff_ιZ] at hE ⊢
+  refine (DerivedCategory.TStructure.t.le n).prop_of_iso (eS.app E).symm ?_
+  rw [Triangulated.TStructure.le_iff_isLE] at hE ⊢
+  change ((pull j).obj ((ιZ X W).obj E)).IsLE n
+  change ((ιZ X W).obj E).IsLE n at hE
+  rw [DerivedCategory.isLE_iff] at hE ⊢
+  exact fun i hi => isZero_homology_pull_of_isEtale j (isEtale_of_isOpenImmersion B S hS hj) _ i
+    (hE i hi)
+
+/-- In the recollement of GL26 Lemma A.4 (`lemma_A_4`), `i_* = Rj_*` has amplitude `r` for the
+standard `t`-structures as soon as `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)` (LP26 Lemma 5.7; Lipman,
+Proposition 3.9.2): `Rj_* D^{≤ n}_{qc,|U| ∩ W}(U) ⊆ D^{≤ n + r}_{qc,W}(X)` for every `n`, since
+`Rj_*` commutes with the shift.  (Proofs of LP26 Proposition 5.8 and of GL26 Lemma A.8, the
+second step of the bound `eq:i_shriek_right_amplitude`.) -/
+theorem standardTStructure_le_iLower_of_le {r : ℤ}
+    (hr : ∀ E : D B S hS U, Dqc U E → E.IsLE 0 → ((push j).obj E).IsLE r)
+    (eL : R.iLower ⋙ ιZ X W ≅ ιZ U _ ⋙ push j) (n : ℤ)
+    (M : DqcZ U (pointsMap B S hS U.1 j.hom ⁻¹' W)) (hM : (standardTStructure U _).le n M) :
+    (standardTStructure X W).le (n + r) (R.iLower.obj M) := by
+  -- the case `n = 0`, for `M[n]`
+  have h0 : (standardTStructure U _).le 0 (M⟦n⟧) :=
+    (standardTStructure U _).le_shift n n 0 (by omega) M hM
+  have h1 : (standardTStructure X W).le r (R.iLower.obj (M⟦n⟧)) := by
+    rw [standardTStructure_le_iff_ιZ] at h0 ⊢
+    exact (DerivedCategory.TStructure.t.le r).prop_of_iso (eL.app (M⟦n⟧)).symm
+      ((DerivedCategory.TStructure.t.le_iff_isLE _ _).2
+        (hr _ (M⟦n⟧).obj.property ((DerivedCategory.TStructure.t.le_iff_isLE _ 0).1 h0)))
+  -- `i_*` commutes with the shift
+  have h2 : (standardTStructure X W).le r ((R.iLower.obj M)⟦n⟧) :=
+    ((standardTStructure X W).le r).prop_of_iso ((R.iLower.commShiftIso n).app M) h1
+  have := ((standardTStructure X W).le_iff_isLE _ _).1 h2
+  exact ((standardTStructure X W).isLE_of_shift (R.iLower.obj M) (n + r) n r (by omega)).le
+
+/-- In the recollement of GL26 Lemma A.4 (`lemma_A_4`), `j_!` is the natural inclusion
+`D_{qc,Z ∩ W}(X) ⊆ D_{qc,W}(X)` (the functor `i_*` of the proof of GL26 Lemma A.8): it preserves
+and reflects the standard aisles. -/
+theorem standardTStructure_le_jShriek_iff (eJ : R.jShriek ⋙ ιZ X W ≅ ιZ X _) (n : ℤ)
+    (M : DqcZ X (W ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ)) :
+    (standardTStructure X W).le n (R.jShriek.obj M) ↔ (standardTStructure X _).le n M := by
+  rw [standardTStructure_le_iff_ιZ, standardTStructure_le_iff_ιZ]
+  exact ⟨fun h => (DerivedCategory.TStructure.t.le n).prop_of_iso (eJ.app M) h,
+    fun h => (DerivedCategory.TStructure.t.le n).prop_of_iso (eJ.app M).symm h⟩
+
+end Bounds
 
 /-! ### Proposition 5.8 -/
 
@@ -123,6 +206,7 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 be an elementary distinguished square (Stacks 08GM) of quasi-compact quasi-separated algebraic
 spaces.  If `U` and `Y` satisfy W.A. (Definition 5.3), so does `X`.  The standard W.A. part is
 `proposition_5_8_standard` (`Spaces/LP26/StandardWA.lean`). -/
+@[paper LP26 "prop:A8" "(W.A.)"]
 theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

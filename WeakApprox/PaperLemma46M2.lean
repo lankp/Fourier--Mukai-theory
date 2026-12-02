@@ -12,6 +12,7 @@ import WeakApprox.Shift
 import WeakApprox.Functoriality
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 4.6: lifts to aisles
@@ -177,6 +178,7 @@ project's general functoriality theorem for envelopes.  No additional
 recollement compatibility is assumed.  “Admits a lift” is rendered as
 `Nonempty (PLift ...)`, because `PLift` contains categorical data and the
 existence theorems for distinguished triangles eliminate only into `Prop`. -/
+@[paper LP26 "lem:onecell"]
 theorem lemma_4_6 [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
     (R : Recollement DZ D DU) (WU : PaperWeakApproximationData DU)
     (tD : TStructure D) (tZ : TStructure DZ)

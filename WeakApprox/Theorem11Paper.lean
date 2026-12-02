@@ -2,6 +2,7 @@
 import WeakApprox.WeakApproxBounds
 import WeakApprox.PaperLemma43M2
 import FourierMukai.Scheme.OpenClosedCompletion
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Theorem 1.1 with the paper's hypotheses
@@ -261,6 +262,7 @@ Both directions apply the pinned `PaperSetupMainMinimal.theorem_1_1` to the
 setup built by `exists_paperSetupMainMinimal`; for the forward direction the
 eventual vanishing needed to build the setup is first obtained from the weak
 approximation data of `D` (the argument of `theorem_1_1_forward`). -/
+@[paper LP26 "thm:glueing_weak_approx"]
 theorem theorem_1_1_paper (R : Recollement DZ D DU)
     (hZ : SatisfiesPaperWA DZ) (hU : SatisfiesPaperWA DU)
     (G' : D) (hG'c : IsCompactAb G') (hG'g : IsPaperGenerator G')

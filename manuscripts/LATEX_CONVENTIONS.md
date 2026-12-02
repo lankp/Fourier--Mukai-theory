@@ -36,7 +36,11 @@ papers) follows them.  The citation key for the Stacks Project is `StacksProject
 - Diagrams: plain `tikz-cd` only (no `quiver` package):
   - curved arrows: `bend left=30` / `bend right=30` (not `curve={height=...}`);
   - 2-cells: `Rightarrow` with `shorten <=2pt, shorten >=2pt` (not `between={...}{...}`).
-- Put the q.uiver.app URL comment inside the `displaymath`, directly above `\begin{tikzcd}`.
+  - an arrow that literally crosses another arrow (as in the cube of Setup 2.20): `crossing over`
+    instead of `dashed`, listed after the arrows it crosses; a dashed arrow that crosses nothing
+    stays `dashed`.
+- Every diagram has its q.uiver.app URL comment directly above `\begin{tikzcd}` (inside the
+  `displaymath` or `equation`).
 - Layout: `\begin{displaymath}`, then `\begin{tikzcd}` indented 4 spaces, then the diagram body
   indented 4 more (with the rule on tabs above: one tab per level).
 - `\to`, not `\longrightarrow`.

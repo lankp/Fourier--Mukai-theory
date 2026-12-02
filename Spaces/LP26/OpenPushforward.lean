@@ -4,6 +4,7 @@ import Spaces.BaseChange.Inputs
 import Spaces.Supported.CompactGeneration
 import StacksFrontier.AlgebraicGeometry.Spaces.EtaleSupportInvariance
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Lemma 5.7: `Rj_*` along a quasi-compact open immersion, over algebraic spaces
@@ -135,6 +136,7 @@ Lemma 5.7 (`lem:qcqs_open_pushforward`): for a quasi-compact quasi-separated mor
 Source: J. Lipman, *Notes on derived functors and Grothendieck duality* (2009), Proposition
 3.9.2, stated there for schemes.  Proved from the uniform bound of Stacks 08FA (2)
 (`Tag08FABoundInput`). -/
+@[paper Lip09 "3.9.2" "(3.9.2.3), for algebraic spaces"]
 theorem exists_nonneg_forall_isLE_push_obj (h08FAb : Tag08FABoundInput B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsQuasiCompactSpace B S hS Y.1) :
@@ -219,6 +221,7 @@ Stacks 0A1K) asks instead that the pushed morphism `j` be flat, which it is, bei
 immersion; the base change isomorphisms are the same.  LP26's form (`Mates.Tag08IRInput` with
 Tor independence) cannot be imported here: its module brings a second `Modules` into scope and
 breaks the downstream LP26 files. -/
+@[paper LP26 "lem:qcqs_open_pushforward" "(Rj_*)"]
 theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
@@ -299,6 +302,7 @@ open immersion with `X` quasi-compact and `V ⊆ |U|` open, the restriction
 `Rj_* : D_{qc,|U| ∖ V}(U) ⥤ D_{qc,|X| ∖ j(V)}(X)` is defined (lands in the target), preserves the
 coproducts of families of objects of `D_{qc,|U| ∖ V}(U)`, and there is `r ≥ 0` with
 `Rj_* D^{≤ 0}_{qc,|U| ∖ V}(U) ⊆ D^{≤ r}_{qc,|X| ∖ j(V)}(X)`. -/
+@[paper LP26 "lem:qcqs_open_pushforward" "(restricted functor)"]
 theorem lemma_5_7_supported (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)

@@ -8,6 +8,7 @@ import WeakApprox.Lemma35
 import WeakApprox.CompactAb
 import Mathlib.CategoryTheory.Adjunction.Limits
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 4.3(2)--(3): generation and the glued compactly generated aisle
@@ -243,6 +244,7 @@ that of its two summands, because `IsCompactAb` is closed under binary
 biproducts (`isCompactAb_biprod`); this is the point of the `Ab` rendering and is
 why the earlier `Type`-valued `IsCoproductCompact` carried it as a hypothesis.
 The three categories use the common hom universe `v`. -/
+@[paper LP26 "lem:normalize2"]
 theorem lemma_4_3_2 (G' : D) (GU : DU) (m : ℤ)
     (hG' : IsGenerator G') (hG'c : IsCompactAb G') (hGUc : IsCompactAb GU) :
     (IsCompactAb (G'⟦m⟧ ⊞ R.jShriek.obj GU) ∧
@@ -259,6 +261,7 @@ exactly the glued aisle.  All three compactly generated aisles are rendered by
 `Coprod (shiftTail _ 0)`, as in `WeakApprox.Lemma35` (no retract closure is
 added).  No preferred-equivalence-class assertion is needed in this statement;
 the three categories use the common hom universe `v`. -/
+@[paper LP26 "lem:normalize3"]
 theorem lemma_4_3_3 (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
     (G' : D) (GU : DU) (m : ℤ)
     (hjG' : tU.le m (R.jStar.obj G'))
