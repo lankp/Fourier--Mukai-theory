@@ -211,16 +211,4 @@ theorem lemma_2_25_of_isProper (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B 
     Nonempty ((Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι) :=
   ⟨lemma_2_25Iso f h4 hIN hf⟩
 
-/-- **Lemma 2.25** (`lem:funct_on_kernel`), special case:
-for a proper flat morphism `f : Y ⟶ S'` of Noetherian algebraic spaces, with diagonal
-`Δ : Y ⟶ Y ×_{S'} Y`, `Φ_{RΔ_*𝒪_Y} ≅ id_{D_qc(Y)}` (as in `lemma_2_25_of_isProper`).
-
-The hypotheses "`S'`, `Y` Noetherian, `f` flat" are not used; GL26's statement is
-`lemma_2_25_of_isProper`. -/
-theorem lemma_2_25 (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (_hS' : IsNoetherianSpace hZ S')
-    (_hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) (_hfl : IsFlatHom f) :
-    Nonempty ((Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι) :=
-  lemma_2_25_of_isProper f h4 hIN hf
-
 end RelativeFM.Spaces.Kernels

@@ -20,8 +20,9 @@ be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(
 
 ## Proof
 
-The canonical morphism is `tensorComparisonQcNatTrans` (`Prop512Perfect.lean`), a natural
-transformation in `B`, and it is invertible for `B` perfect (`prop_5_12_perfect`, part (I) of
+The canonical morphism is `tensorComparisonQc` (`Prop512Perfect.lean`); it is natural in `B`
+(`tensorComparisonQcNatTrans`) and in `G` (`tensorComparisonQc_naturality_left`), and it is
+invertible for `B` perfect (`prop_5_12_perfect`, part (I) of
 GL26's proof).  This file does part (II), GL26's localizing argument: both sides are triangulated
 functors of `B` (AxiomMath's exactness of `⊗^L`, `Lf^*` and `Rf_*`; `𝐑𝓗om(E, f^×(-))` is the right
 adjoint of the triangulated `Rf_*(- ⊗^L E)`, Mathlib's `Adjunction.rightAdjointCommShift` and
@@ -47,12 +48,6 @@ the AxiomMath dévissage transports to a locally small model.
 `Duality.upperTimes`; `f` satisfies `IsQcqsHom` and `X` is quasi-compact, as in Lemma 5.11.  A
 coherator `adjX` of `X` is also an argument (it exists, `coheratorAdj`; it is used only to see
 that `G ⊗^L -` preserves coproducts).
-
-## Deviations
-
-Deviation (statement): GL26 says the canonical morphism is natural in `G` and `B`;
-`tensorComparisonQcNatTrans` is a natural transformation in `B` for each fixed `G`; naturality in
-`G` is not stated.
 
 ## Inputs
 

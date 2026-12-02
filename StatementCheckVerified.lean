@@ -228,8 +228,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_A_3_unconditional
 #check @RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #check @RelativeFM.SpacesVerified.lemma_A_8_unconditional
-#check @RelativeFM.SpacesVerified.lemma_2_25_unconditional
-#check @RelativeFM.SpacesVerified.lemma_2_26_unconditional
 #check @RelativeFM.SpacesVerified.etaleBaseChange
 #check @RelativeFM.SpacesVerified.lemma_5_4_of_isAffineHom_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_4_of_factorization_unconditional
@@ -443,9 +441,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.closedPointResidue
 #check @RelativeFM.SpacesVerified.proposition_6_2_unconditional
 #check @RelativeFM.SpacesVerified.theorem_1_3_unconditional
-#check @RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
-#check @RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
-#check @RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
 #check @RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
 #check @RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
 #check @RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
@@ -619,10 +614,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_of_fibres
 #check @RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverFst
 #check @RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverSnd
-#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace
-#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace
 #check @RelativeFM.SpacesVerified.nonempty_transformOver_diagKernel_iso
 #check @RelativeFM.SpacesVerified.nonempty_transformOver_comp_iso_convolution
+#check @RelativeFM.SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp
+#check @RelativeFM.SpacesVerified.homBounded_of_fibreBounded
+#check @RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -837,8 +833,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_A_3_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_A_8_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_2_25_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_2_26_unconditional
 #print axioms RelativeFM.SpacesVerified.etaleBaseChange
 #print axioms RelativeFM.SpacesVerified.lemma_5_4_of_isAffineHom_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_4_of_factorization_unconditional
@@ -1052,9 +1046,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.closedPointResidue
 #print axioms RelativeFM.SpacesVerified.proposition_6_2_unconditional
 #print axioms RelativeFM.SpacesVerified.theorem_1_3_unconditional
-#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
-#print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
-#print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
@@ -1228,7 +1219,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_of_fibres
 #print axioms RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverFst
 #print axioms RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverSnd
-#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace
-#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace
 #print axioms RelativeFM.SpacesVerified.nonempty_transformOver_diagKernel_iso
 #print axioms RelativeFM.SpacesVerified.nonempty_transformOver_comp_iso_convolution
+#print axioms RelativeFM.SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp
+#print axioms RelativeFM.SpacesVerified.homBounded_of_fibreBounded
+#print axioms RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect

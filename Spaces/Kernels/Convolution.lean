@@ -359,24 +359,6 @@ theorem lemma_2_26_of (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput 
         convTarget f₁ f₂ f₃ K₁ K₂)) ≪≫
     (asIso (Functor.whiskerLeft (Dqc Y₁).ι (convRight f₁ f₂ f₃ K₁ K₂))).symm⟩
 
-/-- **Lemma 2.26** (`lem:convolution`), special case: for
-proper flat morphisms `f_i : Y_i ⟶ S'` (`i = 1, 2, 3`) of Noetherian algebraic spaces,
-`K₁ ∈ D_qc(Y₁ ×_{S'} Y₂)` and `K₂ ∈ D_qc(Y₂ ×_{S'} Y₃)`, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on
-`D_qc` (as in `lemma_2_26_of`).
-
-The hypotheses "`f₂` flat, `f₃` proper and flat, all spaces Noetherian" are those of the earlier
-version of GL26 and are not used; GL26's statement is `lemma_2_26_of`. -/
-theorem lemma_2_26 (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
-    (hIN : Tag08INInput B S hS)
-    (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (_hS' : IsNoetherianSpace hZ S') (_hY₁ : IsNoetherianSpace hZ Y₁)
-    (_hY₂ : IsNoetherianSpace hZ Y₂) (_hY₃ : IsNoetherianSpace hZ Y₃)
-    (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (_hfl₂ : IsFlatHom f₂)
-    (_hf₃ : IsProperHom f₃) (_hfl₃ : IsFlatHom f₃) (hK₁ : Dqc _ K₁) (hK₂ : Dqc _ K₂) :
-    Nonempty ((Dqc Y₁).ι ⋙ transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ≅
-      (Dqc Y₁).ι ⋙ transformOver f₁ f₃ (convolution f₁ f₂ f₃ K₁ K₂)) :=
-  lemma_2_26_of hF hA hIN h4 h5 hf₁ hfl₁ hf₂ hK₁ hK₂
-
 end Iso
 
 end RelativeFM.Spaces.Kernels

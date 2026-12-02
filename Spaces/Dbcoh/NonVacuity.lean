@@ -29,7 +29,7 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   every representative of it satisfy the hypothesis.  `nonVacuity_lemma_6_13`.  (Points of
   `|S'|` have representatives: `Statements.Representative.exists_represents`.)
 
-* **Proposition 6.15** (`prop_6_15_1`, `prop_6_15_2`, `prop_6_15_3`): Setup 2.20 is satisfiable
+* **Proposition 6.15** (`prop_6_15_1`, `prop_6_15_3_fst`, `prop_6_15_3_snd`): Setup 2.20 is satisfiable
   (`Statements.setup_hypotheses_satisfiable`); an identity is faithfully flat
   (`nonVacuity_faithfullyFlat`); for the zero kernel `K ∈ D^b_coh` and every `t`, `L(t')^*K` is
   zero, hence relatively perfect over both factors (`nonVacuity_prop_6_15`), so the hypotheses of
@@ -37,7 +37,8 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   `Properness.Proposition312_3_1Statement`, `Proposition312SomeClosedStatement` are proved in
   `SpacesVerified`; `Properness.Proposition62Statement` is GL26 Proposition 6.2, proved in
   `Spaces/Properness/Converse.lean`.
-* **Lemma 6.14** (`lemma_6_14`) and **Theorem 6.16** (`thm_6_16`): Setup 2.20 is satisfiable with
+* **Lemma 6.14** (`lemma_6_14`) and **Theorem 6.16** (`thm_6_16_fst`, `thm_6_16_snd`): Setup 2.20
+  is satisfiable with
   a quasi-affine `t` (the identity, `Statements.setup_hypotheses_satisfiable`); the zero kernel
   lies in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
   (`nonVacuity_lemma_6_14`), and all six conditions of Theorem 6.16 hold for it

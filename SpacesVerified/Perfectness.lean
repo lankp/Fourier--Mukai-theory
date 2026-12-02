@@ -225,4 +225,13 @@ theorem lemma_3_4_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Db
     (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : HomBounded X E :=
   proposition_3_12_1_5_unconditional hXqc (proposition_3_12_4_1_unconditional hXqc hE hpc h)
 
+/-- **Lemma 3.4** (`lem:45`), unconditional, as stated: on a quasi-compact quasi-separated `X`, a
+pseudo-coherent `E ∈ D^b_qc(X)` with `Li^*E ∈ D^b_qc(Spec k)` for every representative `i` of every
+point satisfies `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`.  A corollary of
+`lemma_3_4_unconditional`, which does not need `X` quasi-separated. -/
+theorem homBounded_of_fibreBounded (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hXqc : IsQuasiCompactSpace B S hS X.1) (_hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+    (hE : Dbqc X E) (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : HomBounded X E :=
+  lemma_3_4_unconditional hXqc hE hpc h
+
 end RelativeFM.SpacesVerified

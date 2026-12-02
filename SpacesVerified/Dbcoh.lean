@@ -92,7 +92,8 @@ theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Alge
     (hZc : IsClosed Z) {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
     DbCohSupported X (ptsMap f '' Z) ((push f).obj E) :=
   lemma_6_12 (tag08IK B S hS) (properness08GK B S hS) (properFiniteTypeSupport B S hS)
-    (coherentFiniteType B S hS) (properNoetherian B S hS) hZ f hX hf (tag0AFJ B S hS) hZc hE
+    (coherentFiniteType B S hS) (properNoetherian B S hS) hZ f hX hf (tag08FA B S hS)
+    (tag0AFJ B S hS) hZc hE
 
 /-! ### Lemma 6.13 -/
 
@@ -110,6 +111,27 @@ theorem lemma_6_13_unconditional {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ :
         (baseChangeKernel f₁ f₂ x.hom K) ∧
       ∀ E : D B S hS (pullback f₁ x.hom), IsZero ((fibreTransform f₁ f₂ x.hom K).obj E) :=
   lemma_6_13 f₁ f₂ (pullbackDisjoint B S hS) K p hp x hx
+
+/-- **Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`),
+unconditional, as stated: let `f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` be morphisms of algebraic spaces and
+`K ∈ D_qc(Y₁ ×_{S'} Y₂)`.  For `p ∉ (f₁ ∘ p₁)(Supp(K))` and a representative `t` of `p`,
+`L(t')^*K` is relatively perfect over `Y₁ ×_{S'} Spec k` and over `Y₂ ×_{S'} Spec k`;
+moreover `L(t')^*K ≅ 0`, and `Φ_{L(t')^*K}(E) ≅ 0` for every `E ∈ D_qc(Y₁ ×_{S'} Spec k)`.  A
+corollary of `lemma_6_13_unconditional`, which holds for every `K` and `E` in `D(𝒪)`. -/
+theorem baseChangeKernel_trivial_of_not_mem_image_supp {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
+    (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (K : D B S hS (pullback f₁ f₂)) (_hK : Spaces.Dqc _ K)
+    (p : Pts S') (hp : p ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K) (x : Representative S')
+    (hx : x.Represents p) :
+    IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+        (baseChangeKernel f₁ f₂ x.hom K) ∧
+      IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+        (baseChangeKernel f₁ f₂ x.hom K) ∧
+      IsZero (baseChangeKernel f₁ f₂ x.hom K) ∧
+      ∀ E : D B S hS (pullback f₁ x.hom), Spaces.Dqc _ E →
+        IsZero ((fibreTransform f₁ f₂ x.hom K).obj E) := by
+  obtain ⟨h₁, h₂, h₃⟩ := lemma_6_13_unconditional f₁ f₂ K p hp x hx
+  exact ⟨h₁, h₂, isZero_baseChangeKernel f₁ f₂ (pullbackDisjoint B S hS) K x (hx ▸ hp),
+    fun E _ => h₃ E⟩
 
 /-! ### Proposition 6.8, (1) ⇒ (2) -/
 

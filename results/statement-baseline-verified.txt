@@ -5599,6 +5599,46 @@ RelativeFM.SpacesVerified.isRelativelyPerfect_of_isQuasiPerfect : ∀ (B : Algeb
                   ((RelativeFM.Spaces.transformOver f₁ f₂ K₁).comp (RelativeFM.Spaces.transformOver f₂ f₃ K₂)) ≅
                 (RelativeFM.Spaces.Dqc Y₁).ι.comp
                   (RelativeFM.Spaces.transformOver f₁ f₃ (RelativeFM.Spaces.Kernels.convolution f₁ f₂ f₃ K₁ K₂)))
+@RelativeFM.SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {S' Y₁ Y₂ : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (K : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ f₂)),
+  RelativeFM.Spaces.Dqc (CategoryTheory.Limits.pullback f₁ f₂) K →
+    ∀
+      p ∉
+        RelativeFM.Spaces.Statements.ptsMap
+            (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst f₁ f₂) f₁) ''
+          RelativeFM.Spaces.supp (CategoryTheory.Limits.pullback f₁ f₂) K,
+      ∀ (x : RelativeFM.Spaces.Statements.Representative S'),
+        x.Represents p →
+          RelativeFM.Spaces.Statements.IsRelPerfOverFst (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+              (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+              (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K) ∧
+            RelativeFM.Spaces.Statements.IsRelPerfOverSnd (CategoryTheory.Limits.pullback.snd f₁ x.hom)
+                (CategoryTheory.Limits.pullback.snd f₂ x.hom)
+                (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K) ∧
+              CategoryTheory.Limits.IsZero (RelativeFM.Spaces.Statements.baseChangeKernel f₁ f₂ x.hom K) ∧
+                ∀ (E : RelativeFM.Spaces.D B S hS (CategoryTheory.Limits.pullback f₁ x.hom)),
+                  RelativeFM.Spaces.Dqc (CategoryTheory.Limits.pullback f₁ x.hom) E →
+                    CategoryTheory.Limits.IsZero ((RelativeFM.Spaces.Statements.fibreTransform f₁ f₂ x.hom K).obj E)
+@RelativeFM.SpacesVerified.homBounded_of_fibreBounded : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} {X : AlgebraicGeometry.AlgebraicSpaces B S hS}
+  {E : RelativeFM.Spaces.D B S hS X} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme)),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj →
+      RelativeFM.Spaces.Dbqc X E →
+        RelativeFM.Spaces.IsPseudoCoherent X E →
+          RelativeFM.Spaces.Perfectness.FibreBounded X E → RelativeFM.Spaces.Perfectness.HomBounded X E
+@RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme))
+  {Y X : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X)
+  (hYqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj)
+  (hYqs : AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ Y.obj),
+  AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj →
+    ∀ (hXqs : AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+      {Q : CategoryTheory.Functor (RelativeFM.Spaces.D B S hS Y) (RelativeFM.Spaces.Dqc Y).FullSubcategory}
+      (adjY : (RelativeFM.Spaces.Dqc Y).ι ⊣ Q) (E : (RelativeFM.Spaces.Dqc Y).FullSubcategory),
+      RelativeFM.Spaces.IsQuasiPerfect f E.obj →
+        CategoryTheory.IsIso (RelativeFM.Spaces.QuasiPerfectRest.bidualNu ⋯ ⋯ ⋯ f ⋯ adjY E)
 'RelativeFM.SpacesVerified.tag06UQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.SpacesVerified.tag08F5' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6720,3 +6760,8 @@ RelativeFM.SpacesVerified.isRelativelyPerfect_of_isQuasiPerfect : ∀ (B : Algeb
 'RelativeFM.SpacesVerified.nonempty_transformOver_comp_iso_convolution' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RelativeFM.SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.SpacesVerified.homBounded_of_fibreBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]

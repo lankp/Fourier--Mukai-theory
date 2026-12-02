@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+import Spaces.AppendixA.Support
 import Spaces.Dbcoh.Inputs
 import Spaces.Properness.Lemma57
 import Spaces.Kernels.Basic
@@ -33,12 +34,6 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
   proper with `X` Noetherian and `Z ⊆ |Y|` closed,
   `Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)`.
 * `isProperHom_fst`, `isProperHom_snd`, `isNoetherianSpace_of_isProperHom`: permanence.
-
-## Deviations
-
-Deviation (proof): The support step uses Stacks 0AFJ on the cohomology sheaves directly
-(`LP26.push_supported`: `Rf_*` sends objects supported on `|f|⁻¹(T)` to objects supported on `T`
-for `T` closed); GL26 cites Lemma A.3 (`lem:support_for_pushforward`).
 
 ## Rendering
 
@@ -242,15 +237,20 @@ include h08IK h08GK hps hft hN hX hf in
 morphism of algebraic spaces with `X` Noetherian and `Z ⊆ |Y|` a closed subset.  Then
 `Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)`.
 
-`Y` is Noetherian since `X` is (module docstring, "Rendering").  Inputs: Stacks 08GK, 08IK, 0AFJ,
-and the permanence inputs of `dbCoh_push_of_isProper`. -/
-theorem lemma_6_12 (h0AFJ : LP26.Tag0AFJInput B S hS) {Z : Set (Pts Y)} (hZc : IsClosed Z)
+GL26's proof: `Rf_*E ∈ D^b_coh(X)` by Stacks 08GK (`dbCoh_push_of_isProper`); `f(Z)` is closed
+since `f` is proper; `Supp(E) ⊆ Z ⊆ f⁻¹(f(Z))`, so Lemma A.3 (`lem:support_for_pushforward`,
+`AppendixA.lemma_A_3_general`, for the quasi-compact quasi-separated `f`) gives
+`Rf_*E ∈ D_{qc,f(Z)}(X)`.  `Y` is Noetherian since `X` is (module docstring, "Rendering").
+Inputs: Stacks 08GK, 08IK, 08FA, 0AFJ, and the permanence inputs of `dbCoh_push_of_isProper`. -/
+theorem lemma_6_12 (h08FA : Tag08FAInput B S hS) (h0AFJ : LP26.Tag0AFJInput B S hS)
+    {Z : Set (Pts Y)} (hZc : IsClosed Z)
     {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
     DbCohSupported X (ptsMap f '' Z) ((push f).obj E) := by
   refine ⟨dbCoh_push_of_isProper h08IK h08GK hps hft hN hZ f hX hf hE.1, ?_⟩
   have hT : IsClosed (ptsMap f '' Z) := isClosedMap_ptsMap_of_isProperHom f hf Z hZc
   refine (cohomologySupportedOn_iff_supp_subset X _ _).1
-    (LP26.push_supported h0AFJ (ptsMap f '' Z) f hT ?_)
+    (AppendixA.lemma_A_3_general h08FA h0AFJ f (Kernels.isQuasiCompact_of_isProper hf)
+      (Kernels.isQuasiSeparated_of_isProper hf) (ptsMap f '' Z) hT E hE.1.1.2 ?_).2
   exact (cohomologySupportedOn_iff_supp_subset Y _ E).2
     (hE.2.trans (Set.subset_preimage_image _ _))
 

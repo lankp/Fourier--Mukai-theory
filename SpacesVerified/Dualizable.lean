@@ -32,7 +32,9 @@ and the forms of the results that use them with every input proved:
   `f`-quasi-perfectness of `E` is not used);
 * `proposition_5_12_unconditional`: GL26 **Proposition 5.12**
   (`QuasiPerfectRest.proposition_5_12` with the inputs of `lemma_5_11_unconditional` and the two
-  above proved; naturality in `G` is not stated, as there);
+  above proved; the canonical morphism is natural in `G` and `B`:
+  `QuasiPerfectRest.tensorComparisonQc_naturality_left`,
+  `QuasiPerfectRest.tensorComparisonQcNatTrans`);
 * `proposition_5_16_unconditional`, `proposition516Statement_holds_unconditional`: GL26
   **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), as stated in GL26 and in the
   special case (proper, Noetherian, pseudo-coherent) (`QuasiPerfectRest.proposition_5_16`,
@@ -164,6 +166,22 @@ theorem proposition_5_16_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (hT := tensorHomDiagonalPerfect B S hS) (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS)
     (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
     (h0GFD := tag0GFD B S hS) (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS) f hf adjY E hE
+
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), unconditional, as stated: let
+`f : Y ⟶ X` be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
+`f`-quasi-perfect.  Then the biduality map `E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an
+isomorphism (for the coherator `adjY` of `D_qc(Y)`).  A corollary of
+`proposition_5_16_unconditional`, which does not need `X` quasi-compact. -/
+theorem isIso_bidualNu_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hYqc : IsQuasiCompactSpace B S hS Y.1)
+    (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (_hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+    {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ Q)
+    (E : (Spaces.Dqc Y).FullSubcategory) (hE : Spaces.IsQuasiPerfect f E.obj) :
+    IsIso (QuasiPerfectRest.bidualNu (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f
+      ⟨hYqc, hYqs, hXqs, isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.2 hXqs hYqc f.hom,
+        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ adjY E) :=
+  proposition_5_16_unconditional f _ adjY E hE
 
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
 (`QuasiPerfectRest.Proposition516Statement`: `f` proper, `X`, `Y` Noetherian, `E` `f`-quasi-perfect

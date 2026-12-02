@@ -31,8 +31,8 @@ base change along `t`.  Let `K ∈ D^b_coh(Y₁ ×_S Y₂)`.  The following are 
 
 ## What is proved
 
-* `thm_6_16_fst`, `thm_6_16_snd` (GL26's theorem, `f₂`, resp. `f₁`, flat) and `thm_6_16` (the
-  case with both `f_i` flat): the equivalence of the six conditions,
+* `thm_6_16_fst`, `thm_6_16_snd` (GL26's theorem, `f₂`, resp. `f₁`, flat): the equivalence of
+  the six conditions,
   from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`, proved by
   `Properness.proposition_6_2`), which enters
   only through (5) ⇒ (1) (Proposition 6.15 (3), `prop_6_15_3_fst`, `prop_6_15_3_snd`).
@@ -62,7 +62,7 @@ This is GL26's proof.
 ## Rendering
 
 GL26's theorem is `thm_6_16_fst` (over `Y₁`, `f₂` flat) and `thm_6_16_snd` (over `Y₂`, `f₁`
-flat); `thm_6_16` is the case with both `f_i` flat.
+flat).
 
 ## Hypotheses
 
@@ -284,63 +284,6 @@ theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     thm_6_16_snd_one_iff_six hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B
       h073B2 hsrc h44 htor hsymm hN f₁ f₂ hS' hf₁ hfl₁ hf₂ hK.1.2
   tfae_finish
-
-include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
-  hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
-/-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`),
-from Proposition 6.2 (`h62 : Properness.Proposition62Statement`, proved; used only for
-(5) ⇒ (1), through Proposition 6.15 (3)), **the case with both `f_i` flat** (GL26's theorem is
-`thm_6_16_fst`, `thm_6_16_snd`): let `S'` be Noetherian, `f_i : Y_i ⟶ S'` proper and flat and
-`K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then the following are equivalent, for `Y₁` and (resp.) for `Y₂`:
-
-1. `K` is relatively perfect over `Y_i`;
-2. `L(t')^*K` is relatively perfect over `Y_i ×_{S'} T` for every quasi-affine morphism
-   `t : T ⟶ S'` from a Noetherian algebraic space;
-3. `L(t')^*K` is relatively perfect over `Y_i ×_{S'} Spec k` for all morphisms `t : Spec k ⟶ S'`
-   from a field;
-4. for each closed point `p ∈ |S'|`, the same for all `t : Spec k ⟶ S'` representing `p`;
-5. for each closed point `p ∈ |S'|`, the same for some `t : Spec k ⟶ S'` representing `p`;
-6. `L(t')^*K` is relatively perfect over `Y_i ×_{S'} T` for some faithfully flat morphism
-   `t : T ⟶ S'` of Noetherian algebraic spaces. -/
-theorem thm_6_16 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) :
-    List.TFAE
-      [IsRelPerfOverFst f₁ f₂ K,
-        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
-          IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K),
-        ∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∀ x : Representative S', x.Represents p →
-          IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-          IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
-          IsSurjective B S hS t.hom ∧
-          IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] ∧
-    List.TFAE
-      [IsRelPerfOverSnd f₁ f₂ K,
-        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
-          IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K),
-        ∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∀ x : Representative S', x.Represents p →
-          IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-          IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
-          IsSurjective B S hS t.hom ∧
-          IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] :=
-  ⟨thm_6_16_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
-      htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
-      hLEt hF hpp h08H4 hS' hf₁ hf₂ hfl₂ hK,
-    thm_6_16_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
-      htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
-      hLEt hF hpp h08H4 hS' hf₁ hfl₁ hf₂ hK⟩
 
 end Theorem
 

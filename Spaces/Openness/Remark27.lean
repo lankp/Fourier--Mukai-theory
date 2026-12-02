@@ -18,35 +18,27 @@ any of `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect ov
 
 ## What is proved
 
-* `remark_2_7_dqc`: **the case of `D_qc`**: if `Φ_K : D_qc(Y₁) ⟶ D_qc(Y₂)` is an equivalence,
-  then `K` is relatively perfect over each `Y_i`.  This is the case used in the proof of
-  Theorem 12.9 (`thm:fm_locus_weak_approx`, `Spaces/Openness/Theorem129.lean`).
+* `remark_2_7_dqc`: **the case of `D_qc`, without Remark 2.6**: if `Φ_K : D_qc(Y₁) ⟶ D_qc(Y₂)` is
+  an equivalence, then `K` is relatively perfect over each `Y_i`.  A lemma of the `Spaces`
+  closure, used in the proof of Theorem 12.9 (`thm:fm_locus_weak_approx`,
+  `Spaces/Openness/Theorem129.lean`), whose premises do not include Remark 2.6.  Remark 2.7
+  itself, with GL26's proof through Remark 2.6, is `Equivalences.remark_2_7`.
 
-The other three cases (`Statements.remark_2_7Statement`) are not proved here: GL26 reduces them
-to this one by Remark 2.6 (`rmk:equivalences_induced`).
+## Proof
 
-## Proof, and the difference from GL26's
-
-GL26: "Corollary 1.4 and Remark 2.6 imply that `K` is relatively perfect over each `Y_i`".  By
-Corollary 1.4 (`cor:preservation`, `h14`) it suffices that `Φ_K(Perf(Y₁)) ⊆ Perf(Y₂)` and
+By Corollary 1.4 (`cor:preservation`, `h14`) it suffices that `Φ_K(Perf(Y₁)) ⊆ Perf(Y₂)` and
 `Φ_K(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`.
 
 * `Perf`: an equivalence preserves compact objects, and the compact objects of `D_qc(Y_i)` are
-  the perfect ones (Stacks 09M8).  As in GL26.
-* `D^b_coh`: GL26 quotes Remark 2.6, (1) ⇒ (3) (an equivalence of `D_qc` restricts to
-  `D^b_coh`).  Here, for `A ∈ D^b_coh(Y₁)` and `B = Φ_K(A)`:
+  the perfect ones (Stacks 09M8).
+* `D^b_coh`: for `A ∈ D^b_coh(Y₁)` and `B = Φ_K(A)`:
   `B` is pseudo-coherent, since `L(p₁)^*A` and `K` are (Stacks 09J9 on the Noetherian space
   `Y₁ ×_S Y₂`) and `R(p₂)_*` is proper (`isPseudoCoherent_push_of_isProper`); and `B` is bounded
   below by GL26 Lemma 6.1 (`lem:boundedness_via_coaisle`, `h61`): for a compact generator `G₂` of
   `D_qc(Y₂)`, `Hom(G₂[t], B) ≅ Hom((Φ_K⁻¹G₂)[t], A)`, which vanishes for `t ≫ 0` because
   `Φ_K⁻¹G₂` is compact, hence perfect, hence bounded above, and `A` is bounded below.
-  So Remark 2.6 is not used: `Φ_K` has a kernel in `D^-_coh`, and only boundedness below has to
+  So Remark 2.6 is not needed: `Φ_K` has a kernel in `D^-_coh`, and only boundedness below has to
   be transported along the equivalence.
-
-Deviation (proof): For `D^b_coh`, GL26 quotes Remark 2.6 (`rmk:equivalences_induced`), (1) ⇒ (3);
-here `Φ_K(A)` is pseudo-coherent (Stacks 09J9, `R(p₂)_*` proper) and bounded below by Lemma 6.1
-(`lem:boundedness_via_coaisle`) applied to a compact generator of `D_qc(Y₂)`, so Remark 2.6 is not
-used.
 
 ## Premises and inputs
 
@@ -107,11 +99,12 @@ set_option synthInstance.maxHeartbeats 400000 in
 -- the shift structure of `Φ_K` (as in `lemma_10_9_core`)
 include h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IK h08IKp hPq h08HP
   h073B hqcs hiso hle hpt hN hGEt hLEt hO in
-/-- **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`): let `f_i : Y_i ⟶ S'` be
-proper morphisms with `S'` Noetherian and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` is an equivalence
-`D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`.
+/-- **The case of `D_qc` of Remark 2.7** (`rem:rel_perfect_is_free`), without Remark 2.6: let
+`f_i : Y_i ⟶ S'` be proper morphisms with `S'` Noetherian and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If
+`Φ_K` is an equivalence `D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`.
 
-From Corollary 1.4 (`h14`) and Lemma 6.1 (`h61`); Remark 2.6 is not used (module docstring). -/
+From Corollary 1.4 (`h14`) and Lemma 6.1 (`h61`) (module docstring).  Remark 2.7 with GL26's
+proof is `Equivalences.remark_2_7`. -/
 theorem remark_2_7_dqc (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K)
     (hKe : IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K)) :

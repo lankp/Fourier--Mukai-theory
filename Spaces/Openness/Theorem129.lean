@@ -356,7 +356,7 @@ from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
 proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
 `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in `|S'|` and commutes with arbitrary Noetherian base
 change.  The other premises are those of Proposition 12.8 (`Locus.proposition_12_8`), of
-Theorem 6.16 (`Dbcoh.thm_6_16`) and of Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4,
+Theorem 6.16 (`Dbcoh.thm_6_16_fst`, `Dbcoh.thm_6_16_snd`) and of Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4,
 `h14`, and Lemma 6.1, `h61`). -/
 theorem theorem_12_9_of (h122 : lemma_12_2Statement B S hS)
     (h123 : theorem_12_3Statement B S hS) : theorem_12_9Statement B S hS :=

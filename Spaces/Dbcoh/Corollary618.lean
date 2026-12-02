@@ -240,18 +240,17 @@ theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
   hqs in
-/-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`) in the earlier
-version's form (Setup 2.20, `K ∈ D^b_coh`), as stated in `Spaces/Statements/Main.lean`: for
-`t : T ⟶ S'` a morphism of Noetherian algebraic spaces and `f_i : Y_i ⟶ S'` proper flat, if
-`K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` is relatively perfect over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is
-relatively perfect over `Y₁ ×_{S'} T` (resp. over `Y₂ ×_{S'} T`).  GL26's statement is
-`corollary_6_18_fst`, `corollary_6_18_snd`. -/
+/-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated
+(`Statements.corollary_6_18Statement`): for `t : T ⟶ S'` a morphism of Noetherian algebraic spaces
+and `f₁`, `f₂` proper with `f₂` (resp. `f₁`) flat, if `K ∈ D_qc(Y₁ ×_{S'} Y₂)` is relatively
+perfect over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T`
+(resp. over `Y₂ ×_{S'} T`) (`corollary_6_18_fst`, `corollary_6_18_snd`). -/
 theorem corollary_6_18 : corollary_6_18Statement B S hS :=
-  fun _ _ _ _ _ f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ _ _ =>
-    ⟨corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44 htor hsymm hN
-        hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂,
-      corollary_6_18_snd h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44 htor hsymm hN
-        hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂⟩
+  fun _ _ _ _ _ f₁ f₂ t hS' hT hf₁ hf₂ =>
+    ⟨fun hfl₂ _ _ hK => corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+        h44 htor hsymm hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ hK,
+      fun hfl₁ _ _ hK => corollary_6_18_snd h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+        h44 htor hsymm hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hK⟩
 
 end Corollary
 

@@ -32,11 +32,9 @@ The cube, `t' = cubeMap f₁ f₂ t` and `L(t')^*K = baseChangeKernel f₁ f₂ 
 
 * **Part (1)**: `prop_6_15_1` (`prop_6_15_1_fst`, `prop_6_15_1_snd`), for `t` flat and surjective,
   as stated, from tagged AxiomMath inputs only.
-* **Part (3)**: `prop_6_15_3_fst` (`f₂` flat), `prop_6_15_3_snd` (`f₁` flat), GL26's statement;
-  `prop_6_15_3` is the case with both `f_i` flat.
-* **Part (2)**: `prop_6_15_2`, the case with both `f_i` flat; GL26's statement (only `f₂`, resp.
-  `f₁`, flat) is not stated in `Spaces`; it is the special case of `prop_6_15_3_fst`,
-  `prop_6_15_3_snd` in which every point has a representative, as in the proof of `prop_6_15_2`.
+* **Part (3)**: `prop_6_15_3_fst` (`f₂` flat), `prop_6_15_3_snd` (`f₁` flat), GL26's statement.
+* **Part (2)**: the case of part (3) in which every point has a representative
+  (`SpacesVerified.Section6.isRelPerfOverFst_of_fibres`, `isRelPerfOverSnd_of_fibres`).
 * Parts (2), (3) are from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`,
   `prop:stacky_all_coincide`, of which "`f`-quasi-perfect ⇒ `f`-perfect" is used; it is proved:
   `Properness.proposition_6_2`, `Spaces/Properness/Converse.lean`).  The two other statement
@@ -424,54 +422,6 @@ theorem prop_6_15_3_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f�
   exact ⟨_, _, pullback.fst f₂ x.hom, cubeMap f₁ f₂ x.hom, pullback.snd _ _, y,
     pullback.lift y.hom g hw, isPullback_cubeMap_snd f₁ f₂ x.hom, hX', hY', hy.trans hy₀,
     pullback.lift_fst _ _ _, hrel⟩
-
-include h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt
-  hF hpp h08H4 hN hqs in
-/-- **Proposition 6.15 (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness3`),
-from Proposition 6.2 (`h62 : Proposition62Statement`, proved by `Properness.proposition_6_2`;
-`h312`, `h312c` are GL26 Proposition 3.12, proved in `SpacesVerified`), **the case with both
-`f_i` flat**: let `S'` be Noetherian, `f_i : Y_i ⟶ S'` proper and flat and
-`K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If for every closed point `p ∈ |S'|` there is a representative
-`t : Spec k ⟶ S'` of `p` such that `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} Spec k`
-(resp. `Y₂ ×_{S'} Spec k`), then `K` is relatively perfect over `Y₁` (resp. `Y₂`).  GL26's
-statement, with only `f₂` (resp. `f₁`) flat, is `prop_6_15_3_fst` (resp. `prop_6_15_3_snd`). -/
-theorem prop_6_15_3 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) :
-    ((∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-        IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverFst f₁ f₂ K) ∧
-      ((∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-        IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverSnd f₁ f₂ K) :=
-  ⟨prop_6_15_3_fst h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE
-    hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hf₂ hfl₂ hK,
-    prop_6_15_3_snd h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE
-    hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hfl₁ hf₂ hK⟩
-
-include h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt
-  hF hpp h08H4 hN hqs in
-/-- **Proposition 6.15 (2)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`),
-from Proposition 6.2 (`h62`, as for part (3)), **the case with both `f_i` flat**: let `S'` be
-Noetherian, `f_i : Y_i ⟶ S'` proper and flat and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If `L(t')^*K` is
-relatively perfect over `Y₁ ×_{S'} Spec k` (resp. `Y₂ ×_{S'} Spec k`) for all morphisms
-`t : Spec k ⟶ S'` from a field, then `K` is relatively perfect over `Y₁` (resp. `Y₂`).  A special
-case of part (3): every point has a representative.  GL26's statement, with only `f₂` (resp.
-`f₁`) flat, is not stated in `Spaces`; the same argument derives it from `prop_6_15_3_fst` (resp.
-`prop_6_15_3_snd`). -/
-theorem prop_6_15_2 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) :
-    ((∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-        (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverFst f₁ f₂ K) ∧
-      ((∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-        (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverSnd f₁ f₂ K) :=
-  ⟨fun h => prop_6_15_3_fst h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN
-      hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hf₂ hfl₂ hK fun p _ =>
-      (exists_represents p).imp fun x hx => ⟨hx, h x⟩,
-    fun h => prop_6_15_3_snd h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN
-      hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hfl₁ hf₂ hK fun p _ =>
-      (exists_represents p).imp fun x hx => ⟨hx, h x⟩⟩
 
 end Fibrewise
 
