@@ -6,8 +6,8 @@ processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  P
 are never committed; they are passed to the successor by session message.  The manuscripts are
 in the repository (`manuscripts/`).
 
-Last updated: 1 December 2026 (every numbered result of GL26 proved; end-to-end verification
-passed on `f9422d0`; no task running; next step is the maintainer's manuscript revision).
+Last updated: 2 December 2026 (revised GL26 installed; wave 15 running: the round-trip audit and
+the Mathlib-standards pilot, `results/SWARM.md`, "State on 2 December 2026").
 
 ## Running in the background
 

@@ -126,7 +126,7 @@ ones above it):
 
 A week that slips moves the next one; the orchestrator says so in this section.
 
-## Wave 14 (from 29 Nov, one task per free slot; briefs in `results/swarm/wave14/`)
+## Wave 14 (from 29 Nov, one task per free slot; briefs in `results/swarm/archive/wave14/`)
 
 
 | task | results | files |
@@ -159,7 +159,7 @@ The timeline above was overtaken: §§2–10, §12 and the appendices are merged
 the tasks of wave 14 listed above are merged, and later tasks of 30 Nov – 1 Dec (Lemmas 9.1, 9.2,
 8.3, 12.7, 2.13, the clause audit of Lemmas 2.21, 2.23, 2.24, Propositions 9.3 and 9.6 as stated,
 the assembly of Theorem 1.7, the deviations ledger) are recorded in the commit history and in
-`results/swarm/wave14/`.
+`results/swarm/archive/wave14/`.
 
 Open (`results/TODO.md`): the paper's Question 1.1 only; Theorem 1.7 is proved
 (`theorem_1_7_unconditional`, merged 1 Dec).  Last tasks of the sessions:
@@ -190,3 +190,22 @@ End game, in this order (maintainer, 1 December 2026):
    `results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`), publication.
 
 No session is working; the verifier and the full-build session keep their builds.
+
+## State on 2 December 2026
+
+The maintainer's revised GL26 is installed (`manuscripts/GL26/main.tex`, commit of 2 December;
+numbers and TeX labels unchanged, checked label by label against `ce8d32e`; `main.pdf` removed
+until the maintainer supplies one).  LP26: the manuscript in the repository is unchanged.
+
+Wave 15 (briefs in `results/swarm/wave15/`):
+
+| task | session | content |
+|---|---|---|
+| `wave15/roundtrip-2-6-8` | `wave13/verified` (`session_0111iGd9FCbVBJSawK1bbwZN`, full build) | procedure 15 (d)–(e) for GL26 §§2–6, 8 |
+| `wave15/roundtrip-7-12-app` | `wave14/gl26-lemma515` (`session_0111iGd9ceBjn6Kwy76sLfgW`, full build) | procedure 15 (d)–(e) for GL26 §§1, 7, 9–12, appendices |
+| `wave15/mathlib-pilot` | `session_0111iGd9YcbdrvRtNqWY7qrE` | `scripts/check_renames.py`, the paper index, the pilot directory `FourierMukai/SphericalTwist/` |
+
+Next, in this order: merge the pilot; `FourierMukai/Prelim/` and the other Mathlib-only
+directories, one task per directory; `Spaces/` and `SpacesVerified/` directory by directory once
+the round-trip audit of the directory is merged; `scripts/verify_all.sh`; pruning of the older
+layers; publication.

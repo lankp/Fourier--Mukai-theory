@@ -164,16 +164,22 @@ to you.
    re-proved on it, and nothing downstream is merged until the pins of the results that cite
    the section are identical or deliberately re-recorded.
 
-16. **Mathlib standards** (maintainer, 1 December 2026; `CLAUDE.md`, principle 7).  After the
-   manuscript round trip, and before the publication pass, the formalizations are brought to
-   Mathlib's standards of naming, generality and style.  Organize it as direct tasks, one
-   directory per task (`Spaces/<topic>/` with its `SpacesVerified` counterpart), each with:
-   the list of declarations to rename (old → new), the hypotheses to drop or weaken, the
-   general lemmas to move out, and the linter to pass (`lake build` without warnings in the
-   files of the task).  Renames go through the whole tree in one commit per directory
-   (`COVERAGE.md`, pins, docstrings, audits); merge one directory at a time through
-   `staging/orchestrator`, and rerun `scripts/verify_all.sh` at the end.  New code written
-   during the round trip follows the standards from the start.
+16. **Mathlib standards** (maintainer, 1 December 2026; scope settled 2 December 2026;
+   `CLAUDE.md`, principle 7).  Full standards for the Mathlib-only layers; naming and style for
+   the AxiomMath-based layers.  Organize it as direct tasks, one directory per task, each with:
+   the rename table `results/swarm/wave15/renames/<dir>.tsv` (old name, new name, one per
+   line), the hypotheses to drop or weaken, the general lemmas to move out, and the linter to
+   pass (`lake build` without warnings in the files of the task).  Each task adds the index
+   entries of its numbered results to `Index/GL26.lean` or `Index/LP26.lean`.  Renames go
+   through the whole tree in one commit per directory (`COVERAGE.md`, pins, docstrings,
+   audits).  Before re-recording a pin: `python3 scripts/check_renames.py <tsv> <old baseline>
+   <new baseline>` must report that the baselines agree modulo the table; a generalized
+   statement is listed by the worker and re-pinned by hand after reading.  Merge one directory
+   at a time through `staging/orchestrator`, and rerun `scripts/verify_all.sh` at the end.
+   Order: the pilot (`FourierMukai/SphericalTwist/`, which also writes the script and the
+   index scaffolding), then `FourierMukai/Prelim/`, the other Mathlib-only directories, and
+   last `Spaces/` and `SpacesVerified/` directory by directory, after the round-trip audit
+   of that directory is merged.
 
 ## Infrastructure
 
@@ -231,8 +237,9 @@ clean the scratchpad (CLAUDE.md, "Scratchpad").
 
 See [`HANDOFF.md`](HANDOFF.md) and `results/SWARM.md`, "State on 1 December 2026".  On
 1 December 2026: every numbered result of GL26 and LP26 is proved; the end-to-end verification
-passed on `f9422d0` (`results/VERIFICATION_RUN.md`); no task is running.  Next: the manuscript
-round trip (procedure 15).
+passed on `f9422d0` (`results/VERIFICATION_RUN.md`).  On 2 December 2026 the maintainer's
+revised GL26 was installed (numbers and labels unchanged) and wave 15 started: the round-trip
+audit (procedure 15) and the Mathlib-standards pass (procedure 16); briefs in `wave15/`.
 
 **Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
 maintainer will split LP26 and GL26 into separate repositories once both are finished.

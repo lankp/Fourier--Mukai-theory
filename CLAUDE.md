@@ -24,11 +24,12 @@ is recorded as such.
 **Deadline** (maintainer, 30 November 2026): GL26 fully formalized before the end of December
 2026.  Plan waves backwards from it (`results/SWARM.md`, "Timeline").
 
-**Stage** (1 December 2026): every numbered result of GL26 is proved, and the whole tree passed
-the end-to-end verification (`results/VERIFICATION_RUN.md`).  What follows, in order: the
-maintainer revises the manuscripts from `results/SUGGESTIONS.md`; the formalization is adapted to
-the new versions and brought to Mathlib's standards (principle 7); then reading and publication
-(`results/SWARM.md`, "State on 1 December 2026").
+**Stage** (2 December 2026): every numbered result of GL26 is proved, and the whole tree passed
+the end-to-end verification (`results/VERIFICATION_RUN.md`).  The maintainer's revised GL26 is
+installed (`manuscripts/GL26/main.tex`; numbers and labels unchanged).  In progress, wave 15
+(`results/swarm/wave15/`): the manuscript round trip (statements and deviation paragraphs read
+against the revised text) and the Mathlib-standards pass (principle 7).  Then reading and
+publication (`results/SWARM.md`, "State on 2 December 2026").
 
 ## Working principles (maintainer, 30 November 2026)
 
@@ -58,28 +59,44 @@ the new versions and brought to Mathlib's standards (principle 7); then reading 
    and TeX label in its docstring, checked against the manuscript), docstrings read as
    mathematics for a human reader, names are descriptive, and `COVERAGE.md` stays an exact map
    from results to declarations.
-7. **Mathlib standards** (maintainer, 1 December 2026).  In the steps after the manuscript
-   revision, the formalizations are brought to Mathlib's standards of naming, generality and
-   style, and new code is written to them from the start:
+7. **Mathlib standards** (maintainer, 1 December 2026; scope settled 2 December 2026).  After
+   the manuscript revision the formalizations are brought to Mathlib's standards, and new code
+   is written to them from the start.  Scope:
+   * *Mathlib-only layers* (`FourierMukai/`, `WeakApprox/`, and what in `Spaces/` does not import
+     AxiomMath), the parts that could be contributed to Mathlib: the full standards of naming,
+     generality and style below.
+   * *AxiomMath-based layers* (`Spaces/`, `SpacesVerified/`): naming and style; generality only
+     where the general form already exists in the tree.
+   The standards:
    * *naming*: Mathlib's naming conventions (descriptive `snake_case` theorem names built from
      the statement, `UpperCamelCase` structures and classes, `lowerCamelCase` definitions); a
      name that only carries a paper number (`lemma_9_1`, `theorem_1_7_unconditional`) is
-     replaced by a descriptive one, and the paper number and TeX label stay in the docstring
-     and in `COVERAGE.md`;
+     replaced by a descriptive one;
    * *generality*: each result is stated in the generality its proof gives (no unused
      hypothesis, the weakest typeclass assumptions, explicit universe levels where Mathlib has
-     them), general lemmas are separated from their use in the paper and placed where Mathlib
-     would have them, and what duplicates Mathlib or AxiomMath is replaced by it;
+     them), general lemmas are separated from their use in the paper, and what duplicates
+     Mathlib or AxiomMath is replaced by it;
    * *style*: Mathlib's style guide (line length 100, module docstrings with the standard
      sections, `variable` blocks, focused tactic proofs, no non-terminal `simp`, no linter
      warnings, `simp`/`ext`/`reassoc` attributes where Mathlib would put them).
-   A rename or a generalization of a pinned declaration is re-pinned by the orchestrator in the
-   same merge, with the old and new names in the commit message; statements stay faithful to the
-   paper (hard rule 3), a more general form being recorded as `Deviation (stronger):`.
+   Three safeguards:
+   * *paper index*: every numbered result keeps a stable entry point by paper number, in the
+     index modules `Index/GL26.lean` and `Index/LP26.lean` of its library
+     (`theorem GL26.lemma_9_1 := <descriptive name>`, docstring with number and TeX label).
+     `COVERAGE.md` lists both names; the paper number and TeX label stay in the docstring of the
+     descriptive declaration;
+   * *pins modulo renaming*: a renamed pin is re-recorded by the orchestrator only after
+     `scripts/check_renames.py` shows that the new baseline equals the old one under the
+     old → new substitution of the task (statement and axioms identical); a generalization is
+     re-pinned separately and recorded as `Deviation (stronger):`;
+   * *namespace*: declarations stay in `RelativeFM` (and its sub-namespaces) until a lemma is
+     actually contributed to Mathlib.
+   Statements stay faithful to the paper (hard rule 3).
 
 ## Manuscripts
 
-`manuscripts/GL26/` and `manuscripts/LP26/` (`main.tex`, `mainbib.bib`, `main.pdf`); LaTeX written
+`manuscripts/GL26/` and `manuscripts/LP26/` (`main.tex`, `mainbib.bib`; a `main.pdf` only when the
+maintainer supplies one for that version); LaTeX written
 for the papers follows `manuscripts/LATEX_CONVENTIONS.md`.  Read the
 statements there; cite results by number **and** TeX label (labels are stable).  Do not edit
 them: only the orchestrator replaces them with a version from the maintainer, then re-checks

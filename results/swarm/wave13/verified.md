@@ -74,7 +74,7 @@ existing inputs only, all already discharged).
   `smallEtaleDerivedTensorAssociator`, so an `exact`/defeq step may be needed), and give the
   `SpacesVerified` forms of `lemma_10_2_qc` and its corollaries (`Spaces/BaseChange/Lemma102.lean`,
   with Lemmas 6.11, 10.1 unconditional) and of `lemma_2_13_delta_*`.
-* `AffineLipmanStatement`: `results/swarm/wave14/gl26-lemma720-affine-lipman.md`.
+* `AffineLipmanStatement`: `results/swarm/archive/wave14/gl26-lemma720-affine-lipman.md`.
 
 ### Item 9 (appended 30 Nov, after wave14/perfect-dualizable)
 

@@ -1,0 +1,34 @@
+# Task `wave15/roundtrip-7-12-app`: manuscript round trip, GL26 §§7, 9–12 and the appendices
+
+Procedure 15 (d)–(e) for every numbered result of GL26 §§1, 7, 9, 10, 11, 12 and Appendices A, B, C.
+
+For each result (use `results/COVERAGE.md` for its declarations):
+
+1. Read the revised statement and proof in `manuscripts/GL26/main.tex` and compare with the
+   previous version (`git diff ce8d32e -- manuscripts/GL26/main.tex`).
+2. Compare the revised statement with the Lean statement.  Classify: *identical*; *Lean
+   stronger* (keep, `Deviation (stronger):`); *Lean differs* (hypotheses or conclusion).
+3. If the manuscript now states what the Lean proves: delete the `Deviation (statement):` or
+   `Deviation (proof):` paragraph of the docstring and the entry of `results/SUGGESTIONS.md`.
+   Keep a paragraph only where a difference remains, rewritten against the revised text.
+4. If the revised statement is not proved as stated: prove it (new declaration with a
+   descriptive name; keep the old one only if another result uses it).
+5. Correct paper numbers and labels cited in docstrings where the revised text moved a citation.
+
+Known points (not exhaustive):
+
+* Section 7: the content is unchanged; notation only (`(p^\prime)^\ast`).
+* Proposition 9.3 (`prop:right_adjoint_pullback`) now has two items: (1) the right adjoint
+  `Φ_{K^r}` with `K^r` of (9.x) `eq:right_adj_kernel`; (2) `(K^r)_T ≅ (K_T)^r` for `t`
+  quasi-affine.  Lemma 9.5 defines `K^ℓ` (`eq:left_adj_kernel`); Proposition 9.6 is
+  `(K^ℓ)_T ≅ (K_T)^ℓ`.  Corollary 9.4 and Lemma 9.5 now assume `f_i` proper and flat.
+* Proposition 10.5 keeps the authors' statement; the proofs of Lemma 10.9 and Propositions
+  10.11, 10.12 changed (right adjoint only; mates of `α^K`, `β^K`).
+* Theorem 12.9 (2) (and Theorem 1.2 (2) as proved): base change along any morphism of
+  algebraic spaces.  Proposition 12.8: `f_1`, `f_2` proper with one of them flat.
+* Appendix A: Lemmas A.1, A.2, A.3, A.6 are stated more generally; Lemma B.10: the uniqueness
+  clause.  Appendix C (comparison with enhanced approaches) is in `COVERAGE.md`; check its rows.
+
+Files: the `Spaces/` and `SpacesVerified/` modules of these sections, `results/SUGGESTIONS.md`
+(entries of these sections only).  Not `COVERAGE.md`.  Report a table: result, classification,
+what was done.
