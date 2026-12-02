@@ -39,7 +39,8 @@ which import this file.
   `RelativeFM.Trans.existsUnique_isTransAdjunction`,
   `RelativeFM.Trans.isEquivalence_iff_exists_isTransnatural`: **Lemma B.5**
   (`lem:adj_and_equiv_in_trans`).
-* `RelativeFM.isTrinatural_iff`: **Lemma B.7** (`lem:transnat_is_trinat`);
+* `RelativeFM.isTrinatural_iff_of_isTriangulated`: **Lemma B.7** (`lem:transnat_is_trinat`),
+  from `RelativeFM.isTrinatural_iff` (the functors and the target need not be triangulated);
   `RelativeFM.isTrinatural_tfae`: its comparison with Mathlib's `NatTrans.CommShift` and with
   `RelativeFM.Trinatural`.
 * `RelativeFM.isTriangulated_rightAdjoint_and_isTrinatural`,
@@ -427,13 +428,14 @@ section B7
 
 variable {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
 
-/-- **Lemma B.7** (`lem:transnat_is_trinat`).  A family `η A : F A ⟶ G A` is a trinatural
-transformation `(F, ξ) ⇒ (G, ζ)` if and only if it is a transnatural transformation, i.e.
-natural and compatible with `ξ = F.commShiftIso 1` and `ζ = G.commShiftIso 1`
-(`ζ ∘ η_T = T η ∘ ξ`).  The statement is in the generality of the paragraph after the proof in
-GL26: `F`, `G` are 1-morphisms of categories with translation, not assumed triangulated, and only
-the source category is triangulated. -/
-@[paper GL26 "lem:transnat_is_trinat"]
+/-- **Lemma B.7** (`lem:transnat_is_trinat`) for functors of categories with translation out
+of a triangulated category: a family `η A : F A ⟶ G A` is a trinatural transformation
+`(F, ξ) ⇒ (G, ζ)` if and only if it is a transnatural transformation, i.e. natural and
+compatible with `ξ = F.commShiftIso 1` and `ζ = G.commShiftIso 1` (`ζ ∘ η_T = T η ∘ ξ`).  Here
+`F`, `G` are not assumed triangulated, and only the source category is triangulated; the
+statement of the paper is `isTrinatural_iff_of_isTriangulated`. -/
+@[paper GL26 "lem:transnat_is_trinat"
+  "functors of categories with translation, source triangulated"]
 theorem isTrinatural_iff (η : ∀ A : C, F.obj A ⟶ G.obj A) :
     IsTrinatural F G η ↔
       (∀ ⦃A B : C⦄ (f : A ⟶ B), F.map f ≫ η B = η A ≫ G.map f) ∧
@@ -453,6 +455,22 @@ theorem isTrinatural_iff (η : ∀ A : C, F.obj A ⟶ G.obj A) :
   · rintro ⟨hnat, hsh⟩ T _
     refine ⟨hnat _, hnat _, ?_⟩
     rw [assoc, ← hsh, reassoc_of% (hnat T.mor₃)]
+
+/-- **Lemma B.7** (`lem:transnat_is_trinat`).  Let `(F, ξ), (G, ζ) : (D, T) → (D', T')` be
+triangulated functors between triangulated categories.  A collection of morphisms
+`η A : F A ⟶ G A` defines a trinatural transformation `(F, ξ) ⇒ (G, ζ)` if and only if it
+defines a transnatural transformation `(F, ξ) ⇒ (G, ζ)`: it is natural and compatible with
+`ξ = F.commShiftIso 1` and `ζ = G.commShiftIso 1` (`ζ ∘ η_T = T η ∘ ξ`).  A corollary of
+`isTrinatural_iff`, which does not use that `F`, `G` and the target are triangulated. -/
+@[paper GL26 "lem:transnat_is_trinat"]
+theorem isTrinatural_iff_of_isTriangulated [Preadditive D] [HasZeroObject D]
+    [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+    [_hF : F.IsTriangulated] [_hG : G.IsTriangulated] (η : ∀ A : C, F.obj A ⟶ G.obj A) :
+    IsTrinatural F G η ↔
+      (∀ ⦃A B : C⦄ (f : A ⟶ B), F.map f ≫ η B = η A ≫ G.map f) ∧
+        ∀ A : C, η (A⟦(1 : ℤ)⟧) ≫ (G.commShiftIso (1 : ℤ)).hom.app A =
+          (F.commShiftIso (1 : ℤ)).hom.app A ≫ (η A)⟦(1 : ℤ)⟧' :=
+  isTrinatural_iff η
 
 /-- A natural transformation compatible with the shifts (Mathlib's `NatTrans.CommShift`) is
 trinatural. -/

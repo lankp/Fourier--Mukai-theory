@@ -77,6 +77,7 @@ open RelativeFM
 #print axioms RelativeFM.BaseChangeMates.PullPushData.thetaLeftMate_eq_theta
 #print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_theta_of_isIso_xi
 #print axioms RelativeFM.BaseChangeMates.PullPushData.betaLeftMate_eq_beta
+#print axioms RelativeFM.BaseChangeMates.PullPushData.rho_vert_comp_app
 #print axioms RelativeFM.BaseChangeMates.PullPushData.theta_vert_comp
 #print axioms RelativeFM.BaseChangeMates.PullPushData.xi_vert_comp
 #print axioms RelativeFM.BaseChangeMates.constPullPushData
@@ -122,7 +123,6 @@ open RelativeFM
 #print axioms RelativeFM.Trans.IsTransnatural.hcomp
 #print axioms RelativeFM.Trans.isTransAdjunction_iff
 #print axioms RelativeFM.Trans.areMates_tfae
-#print axioms RelativeFM.Trans.existsUnique_isAdjunctionInTrans
 #print axioms RelativeFM.Trans.isAdjunctionInTrans_id
 #print axioms RelativeFM.Trans.nonempty_transadjunction_transequivalence_id
 #print axioms RelativeFM.Trans.isAdjunctionInTrans_ofId
@@ -210,7 +210,20 @@ open RelativeFM
 #print axioms RelativeFM.Triang.instStrict
 #print axioms RelativeFM.Triang.toTrans
 #print axioms RelativeFM.Triang.toTrans_map₂_bijective
+-- GL26 Definition B.1(1), Lemma B.2 with autoequivalences (`Prelim/TransTwoCategory.lean`):
+#print axioms RelativeFM.Trans.CatWithTranslation.instBicategory
+#print axioms RelativeFM.Trans.CatWithTranslation.instStrict
+#print axioms RelativeFM.Trans.CatWithTranslation.forget
+#print axioms RelativeFM.Trans.CatWithTranslation.forget_map₂_injective
+#print axioms RelativeFM.Trans.CatWithTranslation.twoCellData_eq_ofBicategory
+#print axioms RelativeFM.Trans.CatWithTranslation.adjunctionMk
+#print axioms RelativeFM.Trans.CatWithTranslation.adjunctionHom
+#print axioms RelativeFM.Trans.CatWithTranslation.isAdjunctionInTrans_iff
+#print axioms RelativeFM.Trans.CatWithTranslation.areMates_tfae
+#print axioms RelativeFM.Trans.CatWithTranslation.existsUnique_isAdjunctionInTrans
+#print axioms RelativeFM.Trans.CatWithTranslation.nonempty_transadjunction_transequivalence_id
 #print axioms RelativeFM.isTrinatural_iff
+#print axioms RelativeFM.isTrinatural_iff_of_isTriangulated
 #print axioms RelativeFM.isTrinatural_tfae
 #print axioms RelativeFM.natTransCommShift_of_one
 #print axioms RelativeFM.isTriangulated_rightAdjoint_and_isTrinatural
