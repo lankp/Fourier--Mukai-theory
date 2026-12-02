@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import WeakApprox.HomVanishing
 import WeakApprox.Shift
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 @[expose] public section
 
@@ -75,6 +76,7 @@ Rendering of compact generation: the hypothesis `hgen` is literally
 `t.le 0 = Coprod {H⟦n⟧ | n ≥ 0}`, using the project's inductive `Coprod` and
 `shiftTail`. Compactness is the project's `IsCoproductCompact`. No additional
 coproduct-existence or retract-closure hypothesis is imposed. -/
+@[paper LP26 "lem:hom_vanishing"]
 theorem lemma_3_5 (t : TStructure C) (H : C) [IsCompactAb H] (n₀ : ℤ)
     (hgen : t.le 0 = Coprod (shiftTail H 0))
     (h : ∀ n : ℤ, n₀ ≤ n → ∀ f : H ⟶ H⟦n⟧, f = 0)

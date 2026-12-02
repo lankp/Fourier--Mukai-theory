@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.LP26.Lemma59
 import Spaces.LP26.StandardWA
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Corollary 1.2, last clause: `D_{qc,S}(X)` is coherent for `X` Noetherian
@@ -428,6 +429,7 @@ quasi-compact quasi-separated algebraic space satisfying standard W.A., `T ⊆ |
 quasi-compact complement (LP26's `S`), `𝒯 = D_{qc,T}(X)`, and `t` a `t`-structure of the
 preferred class of `𝒯`.  Then an object of `𝒯` lies in `𝒯^-_c` (computed for `t`) iff it is
 pseudo-coherent in `D(𝒪_X)`.  From `minusC_boundedC_eq_standard` and `lemma_5_9`. -/
+@[paper LP26 "lem:characterize_T-_c" "(first claim)"]
 theorem minusC_iff_isPseudoCoherent_of_inPreferredClass (h079Q : Tag079QInput.{u})
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
     (h0AED : Tag0AEDInput B S hS) (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
@@ -446,6 +448,7 @@ Noetherian, then `𝒯^-_c = D^-_{coh,T}(X)` and `𝒯^b_c = D^b_{coh,T}(X)` for
 `t` of the preferred class: an object of `𝒯` lies in `𝒯^-_c` (resp. `𝒯^b_c`) iff it is bounded
 above (resp. bounded) with coherent cohomology sheaves.  From `minusC_boundedC_eq_standard`,
 `lemma_5_9_minus_noetherian` and `lemma_5_9_bounded_noetherian`. -/
+@[paper LP26 "lem:characterize_T-_c" "(second claim)"]
 theorem minusC_boundedC_iff_coherent_of_inPreferredClass (h079Q : Tag079QInput.{u})
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
     (h0AED : Tag0AEDInput B S hS) (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
@@ -490,6 +493,7 @@ Noetherian
 (LP26's): standard W.A. (`corollary_1_2_standard`), Lemma 5.9 (`lemma_5_9_minus_noetherian`),
 the restriction of the standard `t`-structure to `𝒯^-_c` (`standardMinusC_trunc`) and the
 criterion of CHNS, Example 10.1.2 (`isCoherent_of_restricts`), proved here. -/
+@[paper LP26 "cor:weak_approx_spaces" "(third claim)"]
 theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

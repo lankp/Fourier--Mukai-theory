@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Closure
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 3.1(3): functoriality of `⟨H⟩^[a,b]`
@@ -132,6 +133,7 @@ lemma map_retractClosure [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ 
   exact (Coprod Q).retractClosure.prop_of_retract (r.map G) (map_coprod G h hY)
 
 /-- **Lemma 3.1(3).** -/
+@[paper LP26 "lem:closures3"]
 theorem lemma_3_1_3 [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ] [G.IsTriangulated]
     [∀ (ι : Type v), PreservesColimitsOfShape (Discrete ι) G]
     (H : C) (H' : D) (a b c d : ℤ) (hF : envelope H' c d (G.obj H)) {X : C}

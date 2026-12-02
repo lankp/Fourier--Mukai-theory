@@ -2,6 +2,7 @@
 import Spaces.LP26.Inputs
 import Spaces.LP26.StandardTStructure
 import Spaces.Statements.NonVacuity
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Lemma 5.9: `𝒯^-_c` of `D_{qc,S}(X)` is the pseudo-coherent part, over algebraic spaces
@@ -225,11 +226,11 @@ quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-com
 `𝒯 = D_{qc,T}(X)` with its standard `t`-structure, an object `E` of `𝒯` lies in `𝒯^-_c` iff it is
 pseudo-coherent in `D(𝒪_X)`.
 
-Deviation (stronger): LP26 assumes that `X` satisfies standard W.A. and computes `𝒯^-_c` for a
-`t`-structure of the preferred class; that hypothesis only places the standard `t`-structure in
-the preferred class.  Here `𝒯^-_c` is computed for the standard `t`-structure and standard W.A. is
-not assumed.  LP26's statement is `minusC_iff_isPseudoCoherent_of_inPreferredClass`
-(`Spaces/LP26/Coherence.lean`). -/
+This is the general form: LP26 assumes that `X` satisfies standard W.A. and computes `𝒯^-_c` for
+a `t`-structure of the preferred class, a hypothesis that only places the standard `t`-structure
+in the preferred class.  The statement as printed is
+`minusC_iff_isPseudoCoherent_of_inPreferredClass` (`Spaces/LP26/Coherence.lean`). -/
+@[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, first claim"]
 theorem lemma_5_9 (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
     (h073B : Tag073BInput B S hS) (hqcs : OpenSubspaceQuasiCompactInput B S hS)
@@ -298,6 +299,7 @@ space and `T ⊆ |X|` closed with quasi-compact complement, an object `E` of `�
 in `𝒯^-_c` iff it is bounded above with coherent cohomology sheaves, i.e. `E ∈ D^-_{coh,T}(X)`
 (from `lemma_5_9` and Stacks 08IK).  For the standard `t`-structure, without standard W.A., as
 `lemma_5_9`; LP26's form is `minusC_boundedC_iff_coherent_of_inPreferredClass`. -/
+@[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, ? = -"]
 theorem lemma_5_9_minus_noetherian (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
@@ -315,6 +317,7 @@ theorem lemma_5_9_minus_noetherian (h0AED : Tag0AEDInput B S hS)
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, `? = b`: for `X` Noetherian, an object
 `E` of `𝒯 = D_{qc,T}(X)` lies in `𝒯^b_c = 𝒯^b ∩ 𝒯^-_c` iff it is bounded with coherent cohomology
 sheaves, i.e. `E ∈ D^b_{coh,T}(X)`. -/
+@[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, ? = b"]
 theorem lemma_5_9_bounded_noetherian (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)

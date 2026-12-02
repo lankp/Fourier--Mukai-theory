@@ -3,6 +3,7 @@ import Spaces.LP26.Corollary12
 import WeakApprox.SumUniversePreferred
 import WeakApprox.Lemma433TStructure
 import WeakApprox.Theorem11Paper
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Proposition 5.8 and Corollary 1.2, standard W.A., over algebraic spaces
@@ -439,6 +440,7 @@ on `D_{qc,S}(X)` whose `t`-structure is the standard one.
 
 Hypotheses as in `proposition_5_8` (the W.A. part), and Stacks 08FA (2) (`Tag08FABoundInput`, the
 bound of LP26 Lemma 5.7).  Proof: module docstring. -/
+@[paper LP26 "prop:A8" "(standard W.A.)"]
 theorem proposition_5_8_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -897,6 +899,7 @@ proof establishes ("We establish standard W.A., which is stronger than the first
 Proof: LP26's induction (Stacks 09IT), with Proposition 5.8 in its
 standard form (`proposition_5_8_standard`), the affine case `satisfiesStandardWA_space` and
 `satisfiesStandardWA_of_iso`. -/
+@[paper LP26 "cor:weak_approx_spaces" "standard W.A., as in the proof"]
 theorem corollary_1_2_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

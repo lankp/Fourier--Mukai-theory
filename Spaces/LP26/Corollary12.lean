@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.LP26.Proposition58
 import Spaces.Affine.WeakApprox
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Corollary 1.2 over algebraic spaces
@@ -467,6 +468,7 @@ Proof (LP26's induction): `P(W)`: the quasi-compact open subspace `W` satisfies 
 `V` affine; the open part is isomorphic to `W₁` and `V` to an affine `h_T`, which satisfy W.A.
 (`P(W₁)`, `satisfiesWA_space`; transported by `satisfiesWA_of_iso`), so `W₂` does by Proposition
 5.8 (`proposition_5_8`).  Stacks 09IT (`Tag09ITInput`) gives `P(X)`. -/
+@[paper LP26 "cor:weak_approx_spaces" "(first claim)"]
 theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -563,6 +565,7 @@ theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS
 `QuasicoherentDerivedCategory`) is weakly approximable (LP26 Definition 2.1 with `Type u`-indexed
 direct sums).  From `corollary_1_2` at `S = |X|` (closed, with empty complement), along the
 triangulated equivalence `D_{qc,|X|}(X) ≌ D_qc(X)`. -/
+@[paper LP26 "cor:weak_approx_spaces" "(second claim)"]
 theorem corollary_1_2_dqc (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

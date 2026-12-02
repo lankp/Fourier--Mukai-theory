@@ -351,6 +351,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChange.lemma_10_1_id
 -- LP26 §5 over algebraic spaces (wave 8, `Spaces/LP26/`)
 #print axioms RelativeFM.Spaces.LP26.qcohDerived_shift
+#print axioms RelativeFM.Spaces.LP26.exists_window_hom_eq_zero
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5
 #print axioms RelativeFM.Spaces.LP26.eq_zero_of_ambient
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5_dqc

@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.LP26.PerfVanishing
 import Spaces.Stacks.Corollaries
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Definition 5.3 and Proposition 5.8 over algebraic spaces
@@ -94,6 +95,7 @@ variable (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
 /-- **Definition 5.3** (`def:wa_spaces`), W.A.: `D_{qc,T}(X)` is weakly approximable
 (`SumUniverse.SatisfiesPaperWA.{u}`) for every closed `T ⊆ |X|` with quasi-compact complement.
 LP26 defines it for `X` quasi-compact quasi-separated; the predicate makes sense for every `X`. -/
+@[paper LP26 "def:wa_spaces" "(W.A.)"]
 def SatisfiesWA : Prop :=
   ∀ T : Set (points B S hS X.1), IsClosed T → _root_.IsCompact Tᶜ →
     SumUniverse.SatisfiesPaperWA.{u} (DqcZ X T)
@@ -101,6 +103,7 @@ def SatisfiesWA : Prop :=
 /-- **Definition 5.3** (`def:wa_spaces`), standard W.A.: for every closed `T ⊆ |X|` with
 quasi-compact complement there are weak approximation data `(G, D^{≤ 0}_{qc,T}(X), A)` whose
 `t`-structure is the standard one (`standardTStructure X T`). -/
+@[paper LP26 "def:wa_spaces" "(standard W.A.)"]
 def SatisfiesStandardWA : Prop :=
   ∀ T : Set (points B S hS X.1), IsClosed T → _root_.IsCompact Tᶜ →
     ∃ W : SumUniverse.PaperWeakApproximationData.{u} (DqcZ X T), W.t = standardTStructure X T
@@ -123,6 +126,7 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 be an elementary distinguished square (Stacks 08GM) of quasi-compact quasi-separated algebraic
 spaces.  If `U` and `Y` satisfy W.A. (Definition 5.3), so does `X`.  The standard W.A. part is
 `proposition_5_8_standard` (`Spaces/LP26/StandardWA.lean`). -/
+@[paper LP26 "prop:A8" "(W.A.)"]
 theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

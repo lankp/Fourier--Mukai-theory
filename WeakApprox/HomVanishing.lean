@@ -7,6 +7,7 @@ import Mathlib.CategoryTheory.Triangulated.Orthogonal
 import Mathlib.CategoryTheory.Limits.Types.Colimits
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 import Mathlib.Algebra.Category.Grp.Zero
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 3.1(4): vanishing of `Hom` on the coproduct/extension envelope
@@ -76,6 +77,7 @@ instance homZeroLeft_isStableUnderRetracts (Y : C) :
 /-- **Lemma 3.1(4), first part.** If `H⟦-k⟧` has no nonzero maps to `Y`
 for `a ≤ k ≤ b`, then no object of `⟨H⟩^[a,b]` has a nonzero map to `Y`.
 No compactness hypothesis is needed. -/
+@[paper LP26 "lem:closures4" "(first claim)"]
 theorem hom_zero_of_mem_envelope {H X Y : C} {a b : ℤ}
     (h : ∀ k : ℤ, a ≤ k → k ≤ b → ∀ f : H⟦-k⟧ ⟶ Y, f = 0)
     (hX : envelope H a b X) : ∀ f : X ⟶ Y, f = 0 := by
@@ -145,6 +147,7 @@ theorem homZeroRight_closedUnderDirectSummands (H : C) :
 /-- **Lemma 3.1(4), compactness part, combined.** If `H` is compact (in the
 coproduct-preserving sense above), then `{Y | Hom(H,Y) = 0}` is closed under
 small coproducts, extensions and direct summands. -/
+@[paper LP26 "lem:closures4" "(second claim)"]
 theorem homZeroRight_closed (H : C) [IsCompactAb H] :
     (∀ J : Type v, (homZeroRight H).IsClosedUnderColimitsOfShape (Discrete J)) ∧
       (homZeroRight H).IsTriangulatedClosed₂ ∧

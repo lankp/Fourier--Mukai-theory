@@ -10,6 +10,7 @@ import WeakApprox.Lemma42
 import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Setup 4.4 for lifts to aisles
@@ -65,6 +66,7 @@ The fields `approxZ_t`, `approxU_t`, `approxZ_G`, `approxU_G`, `approxZ_A`, and
 `approxU_A` identify the supplied weak approximation data with the displayed
 objects and the common bound.  `G_hom_vanishing` is the third condition in the
 paper's Setup 4.4, before the common bound is chosen. -/
+@[paper LP26 "setup:standing"]
 structure PaperSetup44 where
   /-- The recollement. -/
   R : Recollement DZ D DU
