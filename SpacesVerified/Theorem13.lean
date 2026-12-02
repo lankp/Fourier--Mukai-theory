@@ -13,7 +13,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.ProperClosedImmersion
 Guisado Villalgordo–Lank (GL26), **Theorem 1.3** (`thm:stacky_all_coincide`): for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is
 `f`-perfect iff `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for all `A ∈ D^b_coh(X)` iff `E` is `f`-quasi-perfect
-(`theorem_1_3_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`).
+(`theorem_1_3_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`; its
+last claim is `isRelativelyPerfect_of_isQuasiPerfect`).
 
 ## The open step of `Spaces/Properness/Theorem13.lean`
 
@@ -117,6 +118,28 @@ theorem proposition_6_2_unconditional :
     (hft := coherentFiniteType B S hS) (hO := structureSheafQcoh B S hS)
     (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
     (hLEt := perfectTensorLE B S hS)
+
+/-- **Proposition 6.2** (`prop:stacky_all_coincide`), last claim, unconditional: let `f : Y ⟶ X`
+be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent,
+bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect
+(`Properness.isRelativelyPerfect_of_isQuasiPerfect` with its inputs proved).  The hypothesis on
+`f` is `IsQcqsHom` (`Y` quasi-compact quasi-separated, `X` quasi-separated, `f` quasi-compact and
+quasi-separated) together with `X` quasi-compact, which holds for a morphism of quasi-compact
+quasi-separated algebraic spaces. -/
+theorem isRelativelyPerfect_of_isQuasiPerfect {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : Duality.IsQcqsHom hZ f)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hEpc : IsPseudoCoherent Y E)
+    {b : ℤ} (hEb : E.IsLE b) (hE : Spaces.IsQuasiPerfect f E) : Spaces.IsRelativelyPerfect f E :=
+  Properness.isRelativelyPerfect_of_isQuasiPerfect (hassoc := pullTensorAssoc B S hS)
+    (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+    (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08IN := tag08IN B S hS)
+    (h0CR4 := tag0CR4 B S hS) (h0A8A := tag0A8A B S hS) (h08FAb := tag08FABound B S hS)
+    (htr := qcohTruncLE B S hS) (hPq := perfectQcoh B S hS) (h09JB := tag09JB B S hS)
+    (hGEt := perfectTensorGE B S hS) (hpt := perfectTensorPseudoCoherent B S hS)
+    (hT := tensorHomDiagonalPerfect B S hS) (h08F3 := tag08F3 B S hS)
+    (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
+    (h0GFD := tag0GFD B S hS) (hsum := supportedDirectSums B S hS) (I := stepInputs B S hS)
+    (hPQs := perfectQcohSupported B S hS) (hle := tensorIsLE B S hS) f hf hXqc hEpc hEb hE
 
 /-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional: `Properness.theorem_1_3_of` with
 all its inputs proved (Proposition 6.2, `proposition_6_2_unconditional`; Proposition 3.12,

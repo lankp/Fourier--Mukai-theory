@@ -16,9 +16,9 @@ presentation, `isPerfect_of_isFlat_of_isLocallyOfFinitePresentation`):
 
 The same case along a **quasi-compact open immersion** `v`, with GL26's hypothesis on `f` (the base
 change): `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`, for `f` perfect (for `f`
-of finite type with Noetherian target, equivalently of finite Tor dimension, Stacks 068B; the
-equivalence is not proved).  Proof: Neeman's Lemma 5.20 (i) for open immersions
-(`isIso_upperTimesBaseChange_app_of_isPerfect_pull`), whose perfectness hypothesis
+of finite type with Noetherian target, equivalently of finite Tor dimension, Stacks 069C, with
+06BX for pseudo-coherence; the equivalence is not proved).  Proof: Neeman's Lemma 5.20 (i) for
+open immersions (`isIso_upperTimesBaseChange_app_of_isPerfect_pull`), whose perfectness hypothesis
 `Lv^*Rg_*c ≅ Rf_*Lu^*c` perfect holds by Stacks 0E4U for `f` (`isPerfect_pull_push_of_isPerfect`,
 Neeman's Corollary 5.18 (i)).
 
@@ -55,8 +55,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 open RelativeFM.Spaces RelativeFM.Spaces.Duality
 
-/-- **A flat morphism locally of finite presentation is perfect** (Stacks 0685 for algebraic
-spaces): AxiomMath's `isFlat_and_isPerfect_iff_isFlat_and_isLocallyOfFinitePresentation`. -/
+/-- **A flat morphism locally of finite presentation is perfect** (Stacks 06C2): AxiomMath's
+`isFlat_and_isPerfect_iff_isFlat_and_isLocallyOfFinitePresentation`. -/
 theorem isPerfect_of_isFlat_of_isLocallyOfFinitePresentation {X Y : AlgebraicSpaces B S hS}
     (g : X ⟶ Y) (hfl : IsFlat B S hS g.hom)
     (hfp : IsLocallyOfFinitePresentation B S hS g.hom) : Space.IsPerfect B S hS g.hom :=
@@ -137,8 +137,8 @@ Neeman, arXiv:1406.7599, Lemma 5.20 (i)): in a cartesian square `W = X ×_Z Y` o
 algebraic spaces with `g : X ⟶ Z` proper, `v : Y ⟶ Z` a quasi-compact open immersion and
 `f : W ⟶ Y` perfect, the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D) is an isomorphism
 for **every** `E ∈ D_qc(Z)`.  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type
-with locally Noetherian target this is perfectness (Stacks 068B), which is the hypothesis here
-(the equivalence is not proved). -/
+with locally Noetherian target this is perfectness (Stacks 069C, with 06BX), which is the
+hypothesis here (the equivalence is not proved). -/
 theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

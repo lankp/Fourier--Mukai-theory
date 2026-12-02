@@ -39,7 +39,7 @@ Then the headline results of `Spaces/Conservative/` with every input proved:
   `lemma_2_15_homology_unconditional`;
 * **Lemma 2.18** (`lem:quasi-affine_via_diagonal`): `lemma_2_18_unconditional`;
 * **Lemma 3.2** (`lem:quasi-affine_is_conservative`) **as stated in GL26**, for every
-  quasi-affine morphism of quasi-compact quasi-separated algebraic spaces:
+  quasi-affine morphism with `Y` quasi-compact quasi-separated and `X` quasi-separated:
   `lemma_3_2_unconditional`.  `Spaces/Conservative/QuasiAffine.lean` proves it only for a
   morphism given with a factorization; here the factorization is GL26's: the canonical
   factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` of Stacks 081X (AxiomMath's
@@ -133,8 +133,7 @@ theorem lemma_2_15_homology_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y 
 
 /-- **Lemma 2.15** (`lem:zero_object_via_covers`), unconditional: for `E ∈ D_qc(X)`, `E ≅ 0`
 iff `Lf^*E ≅ 0` for every flat `f`, iff for some smooth surjective `f`, iff for some flat
-surjective `f` (`Spaces.Conservative.lemma_2_15` with its inputs proved; GL26's qcqs hypothesis
-on `X` is not needed). -/
+surjective `f` (`Spaces.Conservative.lemma_2_15` with its inputs proved). -/
 theorem lemma_2_15_unconditional {X : AlgebraicSpaces B S hS} (E : D B S hS X)
     (hE : Spaces.Dqc X E) :
     List.TFAE
@@ -172,13 +171,12 @@ theorem lemma_3_2_of_factorization_unconditional {Y P X : AlgebraicSpaces B S hS
     (affinePushforwardConservative B S hS) j p hj hjqc hp E hE h
 
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`): let `f : Y ⟶ X` be a quasi-affine
-morphism of quasi-compact quasi-separated algebraic spaces.  Then `Rf_*` is conservative on
+morphism of algebraic spaces with `Y` quasi-compact quasi-separated and `X` quasi-separated.  Then `Rf_*` is conservative on
 `D_qc(Y)`: for `E ∈ D_qc(Y)`, `Rf_*E ≅ 0` implies `E ≅ 0`.
 
 GL26's proof: the canonical factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` (Stacks 081X),
 whose first map is an open immersion (Stacks 086S) and quasi-compact (Stacks 03KS), and whose
-second map is affine; then `lemma_3_2_of_factorization_unconditional`.  The quasi-compactness of
-`X` is not needed, so it is not a hypothesis. -/
+second map is affine; then `lemma_3_2_of_factorization_unconditional`. -/
 theorem lemma_3_2_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : Statements.IsQuasiAffineHom f)
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)

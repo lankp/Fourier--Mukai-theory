@@ -205,8 +205,9 @@ on `Perf`.
 
 `Φ` is a functor between the full subcategories `D_qc(Y_i)` of `D(𝒪_{Y_i})`, exact for their
 triangulated structures (Stacks 06UQ; the instances are hypotheses), and "preserves coproducts"
-is for `Type u`-indexed ones.  GL26 quotes Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, and
-Neeman 1996, Theorem 5.1.  No gap. -/
+is for `Type u`-indexed ones.  GL26 proves (1) ⇒ (2) ⇒ (3) ⇒ (4) directly (also citing
+Canonaco–Haesemeyer–Neeman–Stellari, Theorem B) and (4) ⇒ (1) by Neeman 1996, Theorem 5.1, and
+Lemma 2.5. -/
 def remark_2_6Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y₁ Y₂ : AlgebraicSpaces B S hS},
     IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →

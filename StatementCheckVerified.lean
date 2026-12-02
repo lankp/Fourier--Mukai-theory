@@ -609,6 +609,20 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.ellipticFibreStatement
 #check @RelativeFM.SpacesVerified.theorem_1_7_unconditional
 #check @RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional
+#check @RelativeFM.SpacesVerified.perf_of_perf_pull_of_etale_surjective
+#check @RelativeFM.SpacesVerified.isPseudoCoherent_of_pull_of_flat_surjective
+#check @RelativeFM.SpacesVerified.isRelativelyPerfect_of_etaleLocallyRelativelyPerfect
+#check @RelativeFM.SpacesVerified.isRelativelyPerfect_of_isQuasiPerfect
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_of_closedPoints
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_of_closedPoints
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_of_fibres
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_of_fibres
+#check @RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverFst
+#check @RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverSnd
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace
+#check @RelativeFM.SpacesVerified.nonempty_transformOver_diagKernel_iso
+#check @RelativeFM.SpacesVerified.nonempty_transformOver_comp_iso_convolution
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -1204,3 +1218,17 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.ellipticFibreStatement
 #print axioms RelativeFM.SpacesVerified.theorem_1_7_unconditional
 #print axioms RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional
+#print axioms RelativeFM.SpacesVerified.perf_of_perf_pull_of_etale_surjective
+#print axioms RelativeFM.SpacesVerified.isPseudoCoherent_of_pull_of_flat_surjective
+#print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_of_etaleLocallyRelativelyPerfect
+#print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_of_isQuasiPerfect
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_of_closedPoints
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_of_closedPoints
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_of_fibres
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_of_fibres
+#print axioms RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverFst
+#print axioms RelativeFM.SpacesVerified.Section6.tfae_isRelPerfOverSnd
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace
+#print axioms RelativeFM.SpacesVerified.nonempty_transformOver_diagKernel_iso
+#print axioms RelativeFM.SpacesVerified.nonempty_transformOver_comp_iso_convolution

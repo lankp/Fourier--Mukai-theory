@@ -8,9 +8,9 @@ import StacksFrontier.AlgebraicGeometry.Spaces.Decent
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2
 (`sec:preliminaries_stacks_support`):
 
-* **Lemma 2.8** (`lem:factor_residual_gerbes`): for a decent algebraic space `X` and a morphism
+* **Lemma 2.8** (`lem:factor_residual_gerbes`): for an algebraic space `X` and a morphism
   `t : Spec k ⟶ X` from the spectrum of a field with `t(Spec k) = p`, `t` represents `p`
-  (`lemma_2_8`).  Proved, as stated.
+  (`lemma_2_8_of_mem_range`).  Proved, as stated.
 
 Also, for later use: the space `Spec k` has exactly one point (`pts_fieldSpace_eq`), and every
 morphism between spectra of fields is surjective on points (`ptsMap_fieldSpace_surjective`).
@@ -24,26 +24,15 @@ the class of a field-valued point `y` to the class of `t ∘ y`.  A morphism `t 
 algebraic spaces is turned into the representative `ofHom t` by the Yoneda lemma
 (`Representative.hom (ofHom t) = t`, `hom_ofHom`).  The image of the tautological point
 `𝟙 : Spec k ⟶ Spec k` under `|t|` is the class of `t` itself (`ptsMap_tautological`), so
-`t(Spec k) = p` gives `[t] = p`: this is the statement, and no residual space is needed.
-
-## Deviations
-
-Deviation (proof): GL26's proof goes through the residual space `Z_p` (Stacks 06QZ, 06R0, 0H1T)
-to produce a common extension of `t` with a representative `h` of `p`; here, with `|X|` the
-field-valued points modulo common extension (Stacks 03BT, 03BU), `[t] ∈ t(Spec k)` holds by the
-definition of `|t|`, so `t(Spec k) = p` gives `[t] = p` directly.
-
-Deviation (stronger): The hypothesis that `X` is decent, which GL26 needs for the residual space,
-is not used (`lemma_2_8_of_mem_range`); `lemma_2_8` keeps it to state GL26's lemma as written.
+`t(Spec k) = p` gives `[t] = p`.  This is GL26's proof.
 
 ## Rendering
 
 * `Spec k` is the representable algebraic space of an object `(Spec k, σ)` of the big fppf site
   over the base (`fieldSpace hS hk σ`); the field `k` is one whose spectrum lies in the site, as for
   every representative (`Spaces/Statements/Notions.lean`).
-* "`t(Spec k) = p`" is `Set.range (ptsMap t) = {p}`; "`t` represents `p`" is
-  `(ofHom t).Represents p`.
-* "Decent" is AxiomMath's `IsDecentSpace` (Stacks 03I8).
+* "`t(Spec k) = p`" is `p ∈ Set.range (ptsMap t)`, equivalently `Set.range (ptsMap t) = {p}`
+  since `|Spec k|` is a point; "`t` represents `p`" is `(ofHom t).Represents p`.
 
 ## Assumptions
 
@@ -143,20 +132,12 @@ end FieldSpace
 
 variable {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {σ : Spec (.of k) ⟶ S}
 
-/-- **Lemma 2.8** (`lem:factor_residual_gerbes`), without decency: a morphism
+/-- **Lemma 2.8** (`lem:factor_residual_gerbes`): let `X` be an algebraic space.  A morphism
 `t : Spec k ⟶ X` from the spectrum of a field whose image contains `p` represents `p`.  Since
 `|Spec k|` is a point, "contains `p`" is "`t(Spec k) = p`". -/
 theorem lemma_2_8_of_mem_range {X : AlgebraicSpaces B S hS} (t : fieldSpace hS hk σ ⟶ X)
     {p : Pts X} (hp : p ∈ Set.range (ptsMap t)) : (ofHom t).Represents p := by
   rw [range_ptsMap t] at hp
   exact hp.symm
-
-/-- **Lemma 2.8** (`lem:factor_residual_gerbes`): let `X` be a decent algebraic space.  If
-`t : Spec k ⟶ X` is a morphism from the spectrum of a field with `t(Spec k) = p`, then `t`
-represents `p`.  Decency is not used (`lemma_2_8_of_mem_range`; module docstring). -/
-theorem lemma_2_8 {X : AlgebraicSpaces B S hS} (_hX : IsDecentSpace B S hS X.1)
-    (t : fieldSpace hS hk σ ⟶ X) {p : Pts X} (hp : Set.range (ptsMap t) = {p}) :
-    (ofHom t).Represents p :=
-  lemma_2_8_of_mem_range t (hp ▸ rfl)
 
 end RelativeFM.Spaces.Points

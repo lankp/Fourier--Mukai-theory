@@ -5,9 +5,9 @@ import StacksFrontier.AlgebraicGeometry.Stacks.QuasiSeparatedDiagonal
 /-!
 # GL26 Lemma 2.25 (`lem:funct_on_kernel`) over algebraic spaces
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.3,
-`sec:funct_on_kernel`, **Lemma 2.25**: for a proper flat morphism `f : Y → S` of Noetherian
-algebraic spaces, with diagonal `Δ : Y → Y ×_S Y`,
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.5,
+`sec:funct_on_kernel`, **Lemma 2.25**: for a proper morphism `f : Y → S` of algebraic spaces, with
+diagonal `Δ : Y → Y ×_S Y`,
 
 `Φ_{RΔ_* 𝒪_Y} ≅ id_{D_qc(Y)}`.
 
@@ -202,21 +202,21 @@ def lemma_2_25IsoQc (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf :
   ((Functor.FullyFaithful.whiskeringRight (Dqc Y).fullyFaithfulι _).preimageIso
     ((Dqc Y).liftCompιIso _ _ ≪≫ lemma_2_25Iso f h4 hIN hf ≪≫ (Functor.leftUnitor _).symm))
 
-/-- **Lemma 2.25** (`lem:funct_on_kernel`) with only the hypothesis its proof uses: for a proper
-morphism `f : Y ⟶ S'` of algebraic spaces, `Φ_{RΔ_*𝒪_Y} ≅ id` on `D_qc(Y)`.
-
-Deviation (stronger): Only `f` proper is assumed (the proof uses that `f` is separated); GL26
-assumes moreover `S`, `Y` Noetherian and `f` flat, as `lemma_2_25` does. -/
+/-- **Lemma 2.25** (`lem:funct_on_kernel`), as stated: for a proper morphism `f : Y ⟶ S'` of
+algebraic spaces, with diagonal `Δ : Y ⟶ Y ×_{S'} Y`, `Φ_{RΔ_*𝒪_Y} ≅ id_{D_qc(Y)}`, as an
+isomorphism `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` of functors on `D_qc(Y)` (equivalently,
+`lemma_2_25IsoQc`).  Inputs: the tagged AxiomMath theorems Stacks 08F4 and 08IN. -/
 theorem lemma_2_25_of_isProper (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
     (hf : IsProperHom f) :
     Nonempty ((Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι) :=
   ⟨lemma_2_25Iso f h4 hIN hf⟩
 
-/-- **Lemma 2.25** (`lem:funct_on_kernel`).  Let `f : Y ⟶ S'` be a proper flat morphism of
-Noetherian algebraic spaces and `Δ : Y ⟶ Y ×_{S'} Y` the diagonal.  Then
-`Φ_{RΔ_*𝒪_Y} ≅ id_{D_qc(Y)}`, as an isomorphism `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` of functors
-on `D_qc(Y)` (equivalently, `lemma_2_25IsoQc`, of the induced endofunctor of `D_qc(Y)` with the
-identity).  Inputs: the tagged AxiomMath theorems Stacks 08F4 and 08IN. -/
+/-- **Lemma 2.25** (`lem:funct_on_kernel`), special case:
+for a proper flat morphism `f : Y ⟶ S'` of Noetherian algebraic spaces, with diagonal
+`Δ : Y ⟶ Y ×_{S'} Y`, `Φ_{RΔ_*𝒪_Y} ≅ id_{D_qc(Y)}` (as in `lemma_2_25_of_isProper`).
+
+The hypotheses "`S'`, `Y` Noetherian, `f` flat" are not used; GL26's statement is
+`lemma_2_25_of_isProper`. -/
 theorem lemma_2_25 (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) (_hS' : IsNoetherianSpace hZ S')
     (_hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) (_hfl : IsFlatHom f) :

@@ -29,12 +29,13 @@ Then, with every input proved:
   `lemma_2_16_perfect_qcqs_unconditional`.
 
 **Lemma 2.10** (`lem:rhom_tensor_morphism`, `Spaces.lemma_2_10`) uses no tagged input, so it is
-already unconditional in `Spaces`.  Lemma 2.16 (2) is not proved (wave 11).
+already unconditional in `Spaces`.  **Lemma 2.16 (2)** (`lem:gortz_wedhorn_internal_hom2`) is
+`lemma_2_16_pseudoCoherent_qcqs_unconditional` (`SpacesVerified/PullbackHom.lean`).
 
-The statements are those of `Spaces/InternalHom/` with the inputs filled in; GL26 states
-Lemma 2.11 for every algebraic space, with `Q` constructed for qcqs `X` (see
-`Spaces/InternalHom/Basic.lean`).  Non-vacuity: `exists_coherator_affine_unconditional`,
-`lemma_2_11_nonVacuity_unconditional`.
+The statements are those of `Spaces/InternalHom/` with the inputs filled in.  As in GL26, Lemma 2.11
+is stated (`Spaces.lemma_2_11`) for every algebraic space `X` with a right adjoint `Q` of
+`i : D_qc(X) ⟶ D(X)`; here `Q` is the coherator of a qcqs `X` (Stacks 0CR4).  Non-vacuity:
+`exists_coherator_affine_unconditional`, `lemma_2_11_nonVacuity_unconditional`.
 -/
 
 noncomputable section

@@ -8,15 +8,14 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SpectralPoints
 /-!
 # Non-vacuity of GL26 Lemmas 2.8, 2.9 (independence) and 2.19 over algebraic spaces
 
-CLAUDE.md, verification step 5: the hypotheses of `lemma_2_8` (`Spaces/Points/Residual.lean`),
+CLAUDE.md, verification step 5: the hypotheses of `lemma_2_8_of_mem_range`
+(`Spaces/Points/Residual.lean`),
 `lemma_2_19` (`Spaces/Points/QuasiAffine.lean`) and `lemma_2_9_independent`
 (`Spaces/Points/Support.lean`) are satisfiable.  The witness is the spectrum of a field `k` (with
 `Spec k` in the site), over the base `Spec k`:
 
-* `lemma_2_8_nonVacuity`: `Spec k` is decent (it is quasi-separated, an affine scheme:
-  `Statements.AffineQuasiSeparatedInput`, and quasi-separated spaces are decent, AxiomMath's
-  `isDecentSpace_of_isAbsolutelyQuasiSeparated`), and `t = 𝟙 : Spec k ⟶ Spec k` has image the
-  one point of `Spec k`;
+* `lemma_2_8_nonVacuity`: `t = 𝟙 : Spec k ⟶ Spec k` has the one point of `Spec k` in its
+  image;
 * `lemma_2_19_nonVacuity`: `Spec k` is quasi-separated, it is a quasi-affine scheme (affine), and
   `𝟙 : Spec k ⟶ Spec k` is a morphism from it;
 * `lemma_2_9_nonVacuity`: `0 ∈ D_qc(Spec k)`, and the tautological point represents the one point.
@@ -51,14 +50,14 @@ theorem isAbsolutelyQuasiSeparated_specSpace (hqs : AffineQuasiSeparatedInput B 
     IsAbsolutelyQuasiSeparated B _ hk hZ (specSpace k B hk).1 :=
   hqs hZ ⟨fieldObject hk hk (𝟙 _), inferInstanceAs (IsAffine (Spec (.of k))), ⟨Iso.refl _⟩⟩
 
-/-- **Lemma 2.8, non-vacuity**: `Spec k` is decent and `𝟙 : Spec k ⟶ Spec k` has image the point
-`[𝟙]`, so the hypotheses of `lemma_2_8` hold. -/
-theorem lemma_2_8_nonVacuity (hqs : AffineQuasiSeparatedInput B _ hk) :
-    IsDecentSpace B _ hk (specSpace k B hk).1 ∧
-      Set.range (ptsMap (𝟙 (specSpace k B hk))) = {(tautological hk hk (𝟙 _)).point} :=
-  ⟨isDecentSpace_of_isAbsolutelyQuasiSeparated B _ hk _ (specSpace k B hk).2
-      (isAbsolutelyQuasiSeparated_specSpace k B hk hqs B.contains_terminal),
-    by rw [range_ptsMap, pts_fieldSpace_eq hk hk (𝟙 _) (ofHom (𝟙 (specSpace k B hk))).point]⟩
+/-- **Lemma 2.8, non-vacuity**: the point `[𝟙]` lies in the image of `𝟙 : Spec k ⟶ Spec k`, so
+the hypotheses of `lemma_2_8_of_mem_range` hold. -/
+theorem lemma_2_8_nonVacuity :
+    (tautological hk hk (𝟙 _)).point ∈ Set.range (ptsMap (𝟙 (specSpace k B hk))) := by
+  have h : Set.range (ptsMap (𝟙 (specSpace k B hk))) = {(tautological hk hk (𝟙 _)).point} := by
+    rw [range_ptsMap, pts_fieldSpace_eq hk hk (𝟙 _) (ofHom (𝟙 (specSpace k B hk))).point]
+  rw [h]
+  exact Set.mem_singleton _
 
 /-- **Lemma 2.19, non-vacuity**: `Spec k` is quasi-separated and a quasi-affine scheme, so
 `𝟙 : Spec k ⟶ Spec k` satisfies the hypotheses of `lemma_2_19`. -/

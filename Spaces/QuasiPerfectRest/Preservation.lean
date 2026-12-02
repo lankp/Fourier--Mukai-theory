@@ -9,9 +9,9 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrian
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §5
 (`sec:quasi-perfect`):
 
-* **Proposition 5.6** (`prop:preservation_of_perfect`): let `S` be a quasi-compact
-  quasi-separated algebraic space, `f_i : Y_i ⟶ S` morphisms and `p_i` the projections of
-  `Y₁ ×_S Y₂`.  For `E ∈ D_qc(Y₁ ×_S Y₂)`: `E` is `p₂`-quasi-perfect iff
+* **Proposition 5.6** (`prop:preservation_of_perfect`): let `S` be a quasi-compact quasi-separated
+  algebraic space, `f_i : Y_i ⟶ S` morphisms of quasi-compact quasi-separated algebraic spaces and
+  `p_i` the projections of `Y₁ ×_S Y₂`.  For `E ∈ D_qc(Y₁ ×_S Y₂)`: `E` is `p₂`-quasi-perfect iff
   `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)` (`proposition_5_6`).
 
 ## What is proved
@@ -40,13 +40,6 @@ product `G = Lp₁^*G₁ ⊗^L Lp₂^*G₂` of compact generators `G_i` of `D_qc
 Stacks 08IN) is perfect (09JB).  By Lemma 5.4, `G` is a compact generator of
 `D_qc(Y₁ ×_S Y₂)`, so its thick envelope is `Perf(Y₁ ×_S Y₂)` (GL26 Lemma A.9: 0GFD with 0AED;
 GL26 cites 09SR and 09M8), and the property holds for every perfect object.
-
-## Deviations
-
-Deviation (statement): `Y₁` and `Y₂` are assumed quasi-compact and quasi-separated; GL26 assumes
-only `S` quasi-compact quasi-separated.  `f`-quasi-perfectness (Definition 5.1, `def:quasi_perf`)
-is defined for morphisms of quasi-compact quasi-separated algebraic spaces, and the proof uses
-compact generators of `D_qc(Y_i)` (Stacks 09IY).
 
 ## Rendering
 

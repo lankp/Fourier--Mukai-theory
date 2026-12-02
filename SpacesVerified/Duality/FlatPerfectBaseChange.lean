@@ -40,7 +40,7 @@ argument of `FlatBaseChange.lean`, the open-immersion case of `UnboundedRestrict
 (`quasicoherentDerivedRightAdjointBaseChangeMap_horizontal`).
 
 **Deviation.**  GL26 asks `f` to be of finite Tor dimension; for `f` of finite type with locally
-Noetherian target this is perfectness (Stacks 068B), which is the hypothesis here (the
+Noetherian target this is perfectness (Stacks 069C, with 06BX), which is the hypothesis here (the
 equivalence is not proved).  Boundedness: none is assumed of `E`; the only bounded object is
 `Rg_*M ∈ D^{≥ a}` for the perfect generator `M ∈ D^{≥ a}` (pushforward is left t-exact), which
 is what Lemma 5.14 needs.
@@ -310,9 +310,11 @@ the first is invertible by
 (`isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`), and `L(t')^*` reflects isomorphisms,
 `t'` being flat and surjective (GL26 Lemma 2.14).
 
-Deviation (statement): In case (1), `f` is assumed perfect where GL26 asks `f` to be of finite
-Tor dimension; for `f` of finite type with locally Noetherian target the two agree (Stacks 068B),
-but that equivalence is not proved here.
+Deviation (statement): In case (1), `f` is assumed perfect (`Space.IsPerfect`, Stacks 06BZ) where
+GL26 asks `f` to be of finite Tor dimension.  Here `f` is proper (a base change of `g`) with
+Noetherian target, hence pseudo-coherent (Stacks 06BX), and a pseudo-coherent morphism is perfect
+iff it locally has finite Tor dimension (Stacks 069C; for schemes AxiomMath's
+`AlgebraicGeometry.perfect_tfae`).  That equivalence for algebraic spaces is not proved here.
 
 Deviation (statement): of Lemma 2.23, the second part, case (1), is proved for flat `v` (this
 theorem); the second part, case (2) (`D^+_qc`), for `v` étale quasi-affine or a quasi-compact open
@@ -326,7 +328,7 @@ first part on `D^+_qc` along étale morphisms from affine schemes, quasi-affine 
 in the proof of Lemma 9.1 (`lem:base_change_relative_formula`, second part, case (1), along étale
 morphisms; `BaseChangeAdjoints.lemma_9_1` uses this theorem).  The first part, case (1), seems
 obtainable from Neeman, arXiv:1406.7599, Proposition 11.13 (i), through his Theorem 6.10, by the
-route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+route of `results/swarm/archive/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

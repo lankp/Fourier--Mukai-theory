@@ -38,17 +38,19 @@ quasi-compact quasi-separated algebraic spaces and `P_i` a compact generator of 
 
 ## What is missing for Lemma 5.4 as stated
 
-GL26 takes `U` affine and concludes with Lemma 2.19 (`lem:quasi_affine_diagonal`: `U ⟶ S'` is
-quasi-affine, so `h₂` is) and Lemma 3.2 (`lem:quasi-affine_is_conservative`: `Rh₂_*` is
-conservative).  Lemma 3.2 is proved in this repository only for a morphism given with a
+GL26 takes an étale surjection `v : V ⟶ S'` from an affine `V`, quasi-affine by Zariski's main
+theorem (Stacks 082J), and `U` an affine étale cover of `Y₁ ×_{S'} V`, so that `U ⟶ S'` is
+quasi-affine (Stacks 03WN) and so is its base change `h₂` (Stacks 03WO); it concludes with
+Lemma 3.2 (`lem:quasi-affine_is_conservative`: `Rh₂_*` is conservative).  Lemma 3.2 is proved
+in this repository only for a morphism given with a
 factorization `j ≫ p` (`Conservative.lemma_3_2_of_factorization`, wave 10): the factorization of
 a quasi-affine morphism through `\underline{Spec}(f_* 𝒪)` (Stacks 081X, 086S) is in AxiomMath
 modules whose import closure contains `MilnorPatching.Relative`, outside the `Spaces` closure
 (`Spaces/Conservative/QuasiAffine.lean`, "What is missing").  So `Lemma54Statement` (the paper's
-statement) is not proved here.  It follows from `lemma_5_4_of_factorization` once one has, for
-`Y₁` qcqs, an étale surjection `s : U ⟶ Y₁` from an affine `U` and a factorization of the
-quasi-affine `s ≫ f₁` (Lemma 2.19) into a quasi-compact open immersion and an affine morphism
-(Stacks 081X, 086S); equivalently, Lemma 3.2 for the base changes `h₂`.
+statement) is not proved here.  It follows from `lemma_5_4_of_factorization` once one has a
+factorization of the quasi-affine `s ≫ f₁` (Stacks 082J, 03WN) into a quasi-compact open
+immersion and an affine morphism (Stacks 081X, 086S); equivalently, Lemma 3.2 for the base
+changes `h₂`.  This is done in `SpacesVerified.lemma_5_4_unconditional`.
 
 ## Proof of `lemma_5_4_of_conservative` (GL26's)
 
@@ -388,15 +390,9 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`), the statement of the paper: for morphisms
 `f_i : Y_i ⟶ T` of quasi-compact quasi-separated algebraic spaces and compact generators `P_i` of
 `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` lies in `D_qc(Y₁ ×_T Y₂)` and is a compact generator of it.
-**Not proved** in this generality (module docstring, "What is missing"); see
-`lemma_5_4_of_conservative`, `lemma_5_4_of_factorization`, `lemma_5_4_of_isAffineHom`.
-
-Deviation (proof): The étale cover `s : U ⟶ Y₁` is chosen so that `U ⟶ T` is quasi-affine
-directly: an affine étale `v : V ⟶ T` is quasi-affine by Zariski's main theorem (Stacks 082J), and
-`U` is an affine étale cover of `Y₁ ×_T V`; then Lemma 3.2 (`lem:quasi-affine_is_conservative`)
-applies through the factorization of Stacks 081X, 086S (`SpacesVerified.lemma_5_4_unconditional`).
-GL26 takes any affine `U` and uses Lemma 2.19 (`lem:quasi_affine_diagonal`) for the
-quasi-affineness of `U ⟶ T`. -/
+**Not proved** in `Spaces` (module docstring, "What is missing"); see
+`lemma_5_4_of_conservative`, `lemma_5_4_of_factorization`, `lemma_5_4_of_isAffineHom`.  Proved,
+by GL26's argument, in `SpacesVerified.lemma_5_4_unconditional`. -/
 def Lemma54Statement : Prop :=
   ∀ {T Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T) (f₂ : Y₂ ⟶ T),
     IsQuasiCompactSpace B S hS T.1 → IsAbsolutelyQuasiSeparated B S hS hZ T.1 →
@@ -418,8 +414,10 @@ from a quasi-compact quasi-separated `U` such that `Rh₂_*` is conservative on 
 `h₂ : U ×_T Y₂ ⟶ Y₂` the projection.  Then `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of
 `D_qc(Y₁ ×_T Y₂)`.
 
-GL26 takes `U` affine and obtains the conservativity from Lemmas 2.19 and 3.2, which are not
-available here in that generality (module docstring); `T` quasi-compact is not needed. -/
+GL26 takes `U` an affine étale cover of `Y₁ ×_T V`, for an affine étale surjection `V ⟶ T`, and
+obtains the conservativity from Stacks 082J, 03WN, 03WO and Lemma 3.2, which is available here
+only for a morphism given with a factorization (module docstring); `T` quasi-compact is not
+needed. -/
 theorem lemma_5_4_of_conservative {T Y₁ Y₂ U : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T)
     (f₂ : Y₂ ⟶ T) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)
     (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
@@ -486,8 +484,9 @@ include h4 h08FA h0A8A h08I3 hpp hbc hex hsupp hempty h073B h073B2 hsrc h09M8 h0
 `lemma_5_4_of_conservative`, with the conservativity of `Rh₂_*` replaced by a factorization
 `s ≫ f₁ = j ≫ p` of `U ⟶ T` into a quasi-compact open immersion `j` and an affine morphism `p`.
 Then `h₂ = j' ≫ p'` is the base change of that factorization, and `Rh₂_*` is conservative by
-`Conservative.lemma_3_2_of_factorization` (wave 10's Lemma 3.2).  GL26's proof needs such a
-factorization for `U` affine; it is Stacks 081X/086S for the quasi-affine `U ⟶ T` (Lemma 2.19). -/
+`Conservative.lemma_3_2_of_factorization` (wave 10's Lemma 3.2).  In GL26's proof `U ⟶ T` is
+quasi-affine (Stacks 082J, 03WN), and such a factorization is Stacks 081X, 086S
+(`SpacesVerified.lemma_5_4_unconditional`). -/
 theorem lemma_5_4_of_factorization {T Y₁ Y₂ U P : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T)
     (f₂ : Y₂ ⟶ T) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)
     (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)

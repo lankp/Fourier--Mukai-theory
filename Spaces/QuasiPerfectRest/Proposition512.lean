@@ -15,7 +15,8 @@ Guisado Villalgordo–Lank (GL26), §5, **Proposition 5.12**
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`): let `f : Y ⟶ X`
 be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
 `f`-quasi-perfect.  For all `G, B ∈ D_qc(X)` the canonical morphism
-`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))` is an isomorphism (`proposition_5_12`).
+`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))`, natural in `G` and `B`, is an isomorphism
+(`proposition_5_12`).
 
 ## Proof
 
@@ -49,9 +50,9 @@ that `G ⊗^L -` preserves coproducts).
 
 ## Deviations
 
-Deviation (stronger): GL26 states that there exists an isomorphism
-`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ≅ 𝐑𝓗om(E, f^×(G ⊗^L B))`; the Lean statement proves that the canonical
-morphism is an isomorphism, naturally in `B`.
+Deviation (statement): GL26 says the canonical morphism is natural in `G` and `B`;
+`tensorComparisonQcNatTrans` is a natural transformation in `B` for each fixed `G`; naturality in
+`G` is not stated.
 
 ## Inputs
 
@@ -272,8 +273,8 @@ include hT h0A8A h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq in
 quasi-compact) and `E ∈ D_qc(Y)` `f`-quasi-perfect.  Then for all `G, B ∈ D_qc(X)` the canonical
 morphism `𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))` (`tensorComparisonQcNatTrans`, natural
 in `B`) is an isomorphism.  `𝐑𝓗om(E, -) = qcHom adjY E` for a coherator `adjY` of `Y`; a coherator
-`adjX` of `X` is also an argument (module docstring).  GL26 states "there exists an isomorphism";
-this is the canonical one. -/
+`adjX` of `X` is also an argument (module docstring).  Naturality in `G` is not stated (module
+docstring, "Deviations"). -/
 theorem proposition_5_12 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
     (adjY : (Dqc Y).ι ⊣ Q) {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)

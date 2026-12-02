@@ -6,9 +6,10 @@ import Spaces.Statements.NonVacuity
 /-!
 # Non-vacuity of GL26 Lemmas 2.25 and 2.26 over algebraic spaces
 
-CLAUDE.md, verification step 5.  The hypotheses of `lemma_2_25` (`lem:funct_on_kernel`) and
-`lemma_2_26` (`lem:convolution`) — Noetherian spaces, proper flat morphisms, kernels in `D_qc` —
-are met by the identity of the base space `S` (an affine locally Noetherian scheme, e.g. `Spec k`)
+CLAUDE.md, verification step 5.  The hypotheses of `lemma_2_25` and `lemma_2_26` (Noetherian
+spaces, proper flat morphisms, kernels in `D_qc`), which contain those of GL26's Lemma 2.25
+(`lem:funct_on_kernel`, `lemma_2_25_of_isProper`) and Lemma 2.26 (`lem:convolution`,
+`lemma_2_26_of`), are met by the identity of the base space `S` (an affine locally Noetherian scheme, e.g. `Spec k`)
 with zero kernels, by `setup_hypotheses_satisfiable` (`Spaces/Statements/NonVacuity.lean`, from the
 tagged inputs of `Spaces/Statements/Inputs.lean`) and `Dqc_of_isZero`; the objects of `D_qc` at
 which the isomorphisms are evaluated include the zero object and `𝒪_Y` (`Dqc_structureObj`).  So

@@ -9,7 +9,7 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.StructureSheafPerf
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §5
 (`sec:quasi-perfect`), **Theorem 5.18** (`thm:adjoint_dqc_for_f-quasi-perfect`): let
-`f : Y ⟶ X` be a proper morphism of Noetherian algebraic spaces.  If `E ∈ D_qc(Y)` is
+`f : Y ⟶ X` be a morphism of quasi-compact quasi-separated algebraic spaces.  If `E ∈ D_qc(Y)` is
 `f`-quasi-perfect and pseudo-coherent, then there is an adjunction
 
 `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) : D_qc(Y) ⇄ D_qc(X) : E ⊗^L Lf^*(-)`.
@@ -38,13 +38,12 @@ four steps are isomorphisms of right adjoints: with `K₀ = 𝐑𝓗om(E, f^×�
                                                 `f`-quasi-perfect by Lemma 5.10)
 `≅ E ⊗^L Lf^*G`                                 (Proposition 5.16: `ν : E ≅ 𝐑𝓗om(K₀, f^×𝒪_X)`).
 
-## Deviations
+## Rendering
 
-Deviation (stronger): GL26 assumes `f` proper and `X`, `Y` Noetherian.  The Lean statement assumes
-only that `f` satisfies the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact
-quasi-separated, `X` quasi-separated) and that `X` is quasi-compact: Propositions 5.12 and 5.16
-and Lemma 5.10 are proved in that generality, and properness is not used.  Pseudo-coherence of
-`E` is used (Lemma 5.10, Lemma 2.11).
+"Morphism of quasi-compact quasi-separated algebraic spaces" is `IsQcqsHom hZ f` (the hypotheses
+of Stacks 0E55: `Y` quasi-compact quasi-separated, `X` quasi-separated, `f` quasi-compact and
+quasi-separated) together with `X` quasi-compact.  `𝐑𝓗om` is the internal Hom of `D_qc(Y)` for a
+coherator `adjY` of `Y` (Lemma 2.11).
 
 ## Inputs
 
@@ -172,8 +171,7 @@ quasi-compact quasi-separated algebraic spaces (`IsQcqsHom`, `X` quasi-compact) 
 `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) ⊣ E ⊗^L Lf^*(-)`
 
 as functors `D_qc(Y) ⇄ D_qc(X)`.  `𝐑𝓗om` is the internal Hom of `D_qc(Y)` for a coherator `adjY`
-of `Y`.  GL26 assumes `f` proper and `X`, `Y` Noetherian; not needed (module docstring).  GL26's
-proof: `pushTensorQcHomAdj` for `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`, with its right adjoint
+of `Y`.  GL26's proof: `pushTensorQcHomAdj` for `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`, with its right adjoint
 `𝐑𝓗om(K₀, f^×(-))` replaced by `E ⊗^L Lf^*(-)` (`rhomUpperDualIso`: Propositions 5.12, 5.16,
 Lemma 5.10). -/
 def theorem_5_18 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)

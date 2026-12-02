@@ -43,8 +43,7 @@ of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of `D_qc(
 
 `Spaces.BoxGeneration.lemma_5_4_of_factorization` proves the lemma from an étale surjection
 `s : U ⟶ Y₁` from a qcqs `U` with `s ≫ f₁ = j ≫ p`, `j` a quasi-compact open immersion and `p`
-affine.  GL26 takes `U` affine and uses Lemma 2.19 (`lem:quasi_affine_diagonal`: `U ⟶ T` is
-quasi-affine) and Lemma 3.2.  Here `U` is chosen so that `s ≫ f₁` is quasi-affine directly:
+affine.  As in GL26's proof, `U` is chosen so that `s ≫ f₁` is quasi-affine:
 
 1. `T` is quasi-compact, so there is an étale surjection `v : V ⟶ T` from an affine `V`
    (AxiomMath's `isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover`).  `v` is
@@ -59,8 +58,10 @@ quasi-affine) and Lemma 3.2.  Here `U` is chosen so that `s ≫ f₁` is quasi-a
    `U ⟶ \underline{Spec}_T((s ≫ f₁)_* 𝒪_U) ⟶ T` (Stacks 081X), the first map a quasi-compact open
    immersion (Stacks 086S, 03KS), the second affine; apply `lemma_5_4_of_factorization`.
 
-This replaces GL26's Lemma 2.19 by step 1 (a weaker statement, for the étale `v` only, which is
-all the proof needs).  The statement proved is `Lemma54Statement`, the paper's.
+Steps 1–3 are GL26's (Stacks 082J, 03WN); GL26 then applies Lemma 3.2 to the base change `h₂` of
+`s ≫ f₁`, quasi-affine by Stacks 03WO, and step 4 is how Lemma 3.2 is reached here
+(`Conservative.lemma_3_2_of_factorization`).  The statement proved is `Lemma54Statement`, the
+paper's.
 -/
 
 noncomputable section

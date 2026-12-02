@@ -34,8 +34,8 @@ Then, with every input proved (the other inputs from `SpacesVerified/Discharge.l
 
 * **Lemma 5.9** (`lem:neeman23lem5_3`): `gl26_lemma_5_9_unconditional`, `gl26_lemma_5_9_app_unconditional`;
 * **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (1): `lemma_5_3_tensor_unconditional`;
-  claim (2): `lemma_5_3_bounded_unconditional` (and `lemma_5_3_bounded_of_bounded_unconditional`
-  for any bounded `P ∈ D_qc(X)` in place of `𝒪_X`).
+  claim (2): `lemma_5_3_bounded_of_bounded_unconditional` (GL26's statement, any
+  `P ∈ D^b_qc(X)`) and `lemma_5_3_bounded_unconditional` (the case `P = 𝒪_X`);
 * **Lemma 5.3**, claim (3): `lemma_5_3_pseudoCoherent_unconditional` (for `Y` Noetherian and
   `f^× 𝒪_X` with coherent cohomology, `ℝ𝓗om(E, f^× 𝒪_X)` is pseudo-coherent) and
   `lemma_5_3_dbCoh_unconditional` (hence in `D^b_coh(Y)`), through Stacks 0D0S for `ℝ𝓗om`
@@ -122,7 +122,7 @@ theorem lemma_5_3_tensor_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶
     IsQuasiPerfect f (tensorObj E Q) :=
   QuasiPerfect.lemma_5_3_tensor (tag08F5 B S hS) (perfectQcoh B S hS) (tag09JB B S hS) f hE hQ
 
-/-- **Lemma 5.3**, claim (2) for any bounded `P ∈ D_qc(X)` (`lem:quasi-perfect_bounded`),
+/-- **Lemma 5.3**, claim (2) (`lem:quasi-perfect_bounded`), as stated in GL26 (any `P ∈ D^b_qc(X)`),
 unconditional (`Spaces.QuasiPerfect.lemma_5_3_bounded_of_bounded` with its inputs proved). -/
 theorem lemma_5_3_bounded_of_bounded_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
@@ -135,10 +135,10 @@ theorem lemma_5_3_bounded_of_bounded_unconditional {hZ : B.Contains (⊤_ Scheme
     (tag09M8 B S hS) (tag09MB B S hS) (perfectBoundedAbove B S hS) (tag0GFH B S hS)
     (tag0GFIQuasiPerfect B S hS) f hf hXqc hE hpc P haP hbP
 
-/-- **Lemma 5.3**, claim (2) (`lem:quasi-perfect_bounded`), unconditional: for `f : Y ⟶ X` a
-morphism of quasi-compact quasi-separated algebraic spaces and `E` `f`-quasi-perfect and
-pseudo-coherent, `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)` (`Spaces.QuasiPerfect.lemma_5_3_bounded` with its
-inputs proved). -/
+/-- **Lemma 5.3**, claim (2) (`lem:quasi-perfect_bounded`), the case `P = 𝒪_X`, unconditional: for
+`f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E` `f`-quasi-perfect
+and pseudo-coherent, `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)` (`Spaces.QuasiPerfect.lemma_5_3_bounded` with
+its inputs proved). -/
 theorem lemma_5_3_bounded_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)

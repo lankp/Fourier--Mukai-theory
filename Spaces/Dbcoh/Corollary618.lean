@@ -9,18 +9,18 @@ import Spaces.Statements.Main
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §6
 (`sec:properness`), over algebraic spaces.
 
-**Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`): in Setup 2.20
-(`setup:fm_cube_pullback`: `t : T ⟶ S` a morphism of Noetherian algebraic spaces,
-`f_i : Y_i ⟶ S` proper and flat), let `K ∈ D^b_coh(Y₁ ×_S Y₂)` be relatively perfect over `Y₁`
-(resp. over `Y₂`).  Then `L(t')^*K` is relatively perfect over `Y₁ ×_S T` (resp. over
-`Y₂ ×_S T`).
+**Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`): let `t : T ⟶ S` be
+a morphism of Noetherian algebraic spaces and `f₁ : Y₁ ⟶ S`, `f₂ : Y₂ ⟶ S` proper morphisms with
+`f₂` (resp. `f₁`) flat, and consider the cube (`diag:fm_cube_pullback`) obtained by base change
+along `t`.  Let `K ∈ D_qc(Y₁ ×_S Y₂)` be relatively perfect over `Y₁` (resp. over `Y₂`).  Then
+`L(t')^*K` is relatively perfect over `Y₁ ×_S T` (resp. over `Y₂ ×_S T`).
 
 ## What is proved
 
+* `corollary_6_18_fst`, `corollary_6_18_snd`: **Corollary 6.18**, as stated in GL26, over `Y₁`
+  and over `Y₂`.
 * `corollary_6_18 : Statements.corollary_6_18Statement B S hS`, the statement of
-  `Spaces/Statements/Main.lean`; `corollary_6_18_fst`, `corollary_6_18_snd`, the two halves, for
-  every relatively perfect `K` (no boundedness or coherence hypothesis) and with flatness of the
-  other morphism only.
+  `Spaces/Statements/Main.lean`, the special case with `f₁`, `f₂` both proper and flat and `K ∈ D^b_coh`.
 * `isRelPerfOverFst_baseChangeKernel_of_cover`, `isRelPerfOverSnd_baseChangeKernel_of_cover`:
   relative perfectness of the base-changed kernel is local on `T` for flat surjective morphisms
   `s : U ⟶ T`.
@@ -36,8 +36,7 @@ relatively perfect over `Y_i ×_S U` by the quasi-affine case
 (`isRelPerfOverFst_baseChangeKernel`, `isRelPerfOverSnd_baseChangeKernel`: Theorem 6.16,
 (1) ⇒ (2)).
 
-GL26 then shows that `L(t')^*K` is bounded and pseudo-coherent and applies Theorem 6.16,
-(6) ⇒ (1), over the base `T`.  Here the descent is direct: the square
+Then, as in GL26, the square
 
 ```
 Y₁ ×_S Y₂ ×_S U ⟶ Y₁ ×_S Y₂ ×_S T
@@ -47,17 +46,7 @@ Y₁ ×_S Y₂ ×_S U ⟶ Y₁ ×_S Y₂ ×_S T
 
 is cartesian (both cubes have cartesian faces over `Y₁`, `isPullback_cubeMap_fst`) and its lower
 arrow is the base change of `s`, hence flat and surjective; so Proposition 4.6
-(`RelPerfect.prop_4_6`) applies, which is the content of Theorem 6.16, (6) ⇒ (1), and needs no
-hypothesis on `K` beyond `K ∈ D_qc`.  This avoids identifying the cube of `s` over `T` with the
-cube of `s ≫ t` over `S`.
-
-## Deviations
-
-Deviation (proof): After the quasi-affine case for `s ≫ t`, GL26 shows that `L(t')^*K` is bounded
-and pseudo-coherent and applies Theorem 6.16
-(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), (6) ⇒ (1), over `T`; here
-Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`) is applied to the cartesian
-square between the cubes of `s ≫ t` and of `t`, whose lower arrow is flat and surjective.
+(`RelPerfect.prop_4_6`, `prop:relative_perfect_smooth_locality_descent`) applies.
 
 ## Hypotheses
 
@@ -212,10 +201,7 @@ include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN h
 /-- **Corollary 6.18, over `Y₁`** (`cor:noetherian_base_change_for_relative_perfectness`): let
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and
 `f₂ : Y₂ ⟶ S'` proper and flat.  If `K` is relatively perfect over `Y₁`, then `L(t')^*K` is
-relatively perfect over `Y₁ ×_{S'} T`.
-
-Deviation (stronger): No hypothesis on `K` is needed (GL26: `K ∈ D^b_coh`), and `f₁` need not be
-flat (over `Y₂` symmetrically, `corollary_6_18_snd`). -/
+relatively perfect over `Y₁ ×_{S'} T`.  As stated in GL26. -/
 theorem corollary_6_18_fst (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : IsRelPerfOverFst f₁ f₂ K) :
@@ -236,7 +222,7 @@ include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN h
 /-- **Corollary 6.18, over `Y₂`** (`cor:noetherian_base_change_for_relative_perfectness`): let
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and flat and
 `f₂ : Y₂ ⟶ S'` proper.  If `K` is relatively perfect over `Y₂`, then `L(t')^*K` is relatively
-perfect over `Y₂ ×_{S'} T`. -/
+perfect over `Y₂ ×_{S'} T`.  As stated in GL26. -/
 theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : IsRelPerfOverSnd f₁ f₂ K) :
@@ -254,11 +240,12 @@ theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
   hqs in
-/-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated in
-`Spaces/Statements/Main.lean`: in Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic
-spaces, `f_i : Y_i ⟶ S'` proper flat), if `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` is relatively perfect over
-`Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` (resp. over
-`Y₂ ×_{S'} T`). -/
+/-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`) in the earlier
+version's form (Setup 2.20, `K ∈ D^b_coh`), as stated in `Spaces/Statements/Main.lean`: for
+`t : T ⟶ S'` a morphism of Noetherian algebraic spaces and `f_i : Y_i ⟶ S'` proper flat, if
+`K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` is relatively perfect over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is
+relatively perfect over `Y₁ ×_{S'} T` (resp. over `Y₂ ×_{S'} T`).  GL26's statement is
+`corollary_6_18_fst`, `corollary_6_18_snd`. -/
 theorem corollary_6_18 : corollary_6_18Statement B S hS :=
   fun _ _ _ _ _ f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hfl₂ _ _ =>
     ⟨corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44 htor hsymm hN

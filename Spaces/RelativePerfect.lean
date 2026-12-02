@@ -20,9 +20,10 @@ does not prove (`AXIOMMATH_MAP.md`, A.6).  Nothing of 0DKN is used here.
 
 ## Rendering
 
-GL26 states both definitions for a morphism of quasi-compact quasi-separated algebraic
-spaces.  The Lean `Prop`s impose the same condition on every morphism `f`; for qcqs `f`
-they are GL26's definitions verbatim.  No hypothesis is added or dropped otherwise.
+GL26 states Definition 4.1 for any morphism of algebraic spaces and Definition 5.1 for a
+morphism of quasi-compact quasi-separated algebraic spaces.  The Lean `Prop`s impose the same
+condition on every morphism `f`; for Definition 5.1 and quasi-compact quasi-separated `X`, `Y`
+it is GL26's definition verbatim.  No hypothesis is added or dropped otherwise.
 Nothing here needs a tagged input: the definitions use only `D(𝒪)`-level functors.
 -/
 
@@ -41,8 +42,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **Definition 4.1** (`def:relative_perf_stacks`): `E ∈ D_qc(Y)` is *`f`-perfect*
-(perfect relative to `f : Y ⟶ X`) if `E ⊗^L Lf^*A ∈ D^b_qc(Y)` for every `A ∈ D^b_qc(X)`.
-GL26 states it for `f` a morphism of qcqs algebraic spaces; the condition is the same. -/
+(perfect relative to `f : Y ⟶ X`) if `E ⊗^L Lf^*A ∈ D^b_qc(Y)` for every `A ∈ D^b_qc(X)`. -/
 def IsRelativelyPerfect (f : Y ⟶ X) (E : D B S hS Y) : Prop :=
   Dqc Y E ∧ ∀ A : D B S hS X, Dbqc X A → Dbqc Y (tensorObj E ((pull f).obj A))
 

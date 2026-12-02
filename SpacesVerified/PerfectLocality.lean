@@ -31,16 +31,18 @@ Guisado Villalgordo–Lank (GL26), §3.  The five tagged inputs of
 `Tag0DL1Input` and `FpqcOfFlatSurjectiveInput` state AxiomMath's theorems with the index universe
 set to `0`; the discharges are AxiomMath's theorems at that universe.
 
-Then **Lemma 3.5** (`lem:perf_pullback_characterize`), **Lemma 3.7**
-(`lem:pseudocoherence_affine_faithfully_flat_cover`, pseudo-coherence) and **Lemma 3.8**
+Then **Lemma 3.5** (`lem:perf_pullback_characterize`; its second claim is
+`perf_of_perf_pull_of_etale_surjective`), **Lemma 3.7**
+(`lem:pseudocoherence_affine_faithfully_flat_cover`, pseudo-coherence; its second claim is
+`isPseudoCoherent_of_pull_of_flat_surjective`) and **Lemma 3.8**
 (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`) with every input proved; the
 statements are those of `Spaces/PerfectLocality/`.
 
-**Lemma 3.7, the converse for perfectness** (`lemma_3_7_perf_converse_unconditional`), which
-`Spaces/PerfectLocality/Descent.lean` leaves open: for `f` faithfully flat between Noetherian
-algebraic spaces, `Lf^*E` perfect implies `E` perfect.  It is proved by Proposition 3.12,
-(4) ⇒ (1) (Stacks 068W on `X`, `SpacesVerified/PerfectFibres.lean`) and Lemma 3.8, not by GL26's
-reduction to schemes.
+**Lemma 3.7, the converse for perfectness** (`lemma_3_7_perf_converse_unconditional`), the
+third claim of the lemma, not proved in `Spaces/PerfectLocality/Descent.lean`: for `f` faithfully
+flat between Noetherian algebraic spaces, `Lf^*E` perfect implies `E` perfect.  It is proved by
+Proposition 3.12, (4) ⇒ (1) (Stacks 068W on `X`, `SpacesVerified/PerfectFibres.lean`) and
+Lemma 3.8, not by GL26's reduction to schemes.
 -/
 
 noncomputable section
@@ -114,18 +116,42 @@ theorem lemma_3_5_forall_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   PerfectLocality.lemma_3_5_forall (perfectEtaleCovering B S hS) (perfectPullback B S hS) hZ
     (tag073B B S hS) (tag073BTwo B S hS) hXqc hXqs E
 
+/-- **Lemma 3.5** (`lem:perf_pullback_characterize`), second claim ("Moreover"), unconditional:
+for any algebraic space `X`, any étale surjective morphism `s : U ⟶ X` and any `E ∈ D(X)`, if
+`Ls^*E` is perfect then `E` is perfect
+(`Spaces.PerfectLocality.perf_of_perf_pull_of_isEtale_of_isSurjective` with the descent of
+perfectness along étale coverings proved). -/
+theorem perf_of_perf_pull_of_etale_surjective {U X : AlgebraicSpaces B S hS} (s : U ⟶ X)
+    (hs : IsEtale B S hS s.hom) (hsurj : IsSurjective B S hS s.hom) (E : D B S hS X)
+    (h : Spaces.Perf U ((pull s).obj E)) : Spaces.Perf X E :=
+  PerfectLocality.perf_of_perf_pull_of_isEtale_of_isSurjective (perfectEtaleCovering B S hS) s hs
+    hsurj E h
+
 /-! ### Lemma 3.7 -/
 
-/-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), pseudo-coherence,
-unconditional: for `f : Y ⟶ X` a flat surjective morphism of Noetherian algebraic spaces and `E ∈
-D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is (`Spaces.PerfectLocality.lemma_3_7` with 0DL1, 03MQ,
-08FU, 08H4 and 073B proved). -/
+/-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), pseudo-coherence, the
+Noetherian case, unconditional: for `f : Y ⟶ X` a flat surjective morphism of Noetherian
+algebraic spaces and `E ∈ D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is
+(`Spaces.PerfectLocality.lemma_3_7` with 0DL1, 03MQ, 08FU, 08H4 and 073B proved).  The second
+claim of Lemma 3.7 in general (`f` flat, surjective and quasi-compact) is
+`PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull`. -/
 theorem lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Spaces.Dqc X E) :
     IsPseudoCoherent X E ↔ IsPseudoCoherent Y ((pull f).obj E) :=
   PerfectLocality.lemma_3_7 (tag0DL1 B S hS) (fpqcOfFlatSurjective B S hS)
     (pseudoCoherentPullback B S hS) (tag073B B S hS) hZ hX hY f hf hs E hE
+
+/-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), second claim,
+unconditional: for `f : Y ⟶ X` flat, surjective and quasi-compact and `E ∈ D_qc(X)`, if `Lf^*E` is
+pseudo-coherent then so is `E` (`Spaces.PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull`
+with Stacks 0DL1 and 03MQ proved). -/
+theorem isPseudoCoherent_of_pull_of_flat_surjective {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (hf : IsFlatHom f) (hs : IsSurjective B S hS f.hom) (hqc : IsQuasiCompact B S hS f.hom)
+    (E : D B S hS X) (hE : Spaces.Dqc X E) (h : IsPseudoCoherent Y ((pull f).obj E)) :
+    IsPseudoCoherent X E :=
+  PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull (tag0DL1 B S hS)
+    (fpqcOfFlatSurjective B S hS) f hf hs hqc E hE h
 
 /-! ### Lemma 3.8 -/
 
@@ -145,15 +171,17 @@ theorem lemma_3_8_unconditional {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D 
 
 /-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), converse, perfect
 reading, unconditional: for a faithfully flat (flat and surjective) morphism `f : Y ⟶ X` of
-Noetherian algebraic spaces and `E ∈ D_qc(X)`, if `Lf^*E` is perfect then so is `E`.
+Noetherian algebraic spaces and `E ∈ D_qc(X)`, if `Lf^*E` is perfect then so is `E` (the third
+claim, "Moreover", of Lemma 3.7).
 
-GL26 reduces to schemes (Görtz–Wedhorn, Proposition 22.52).  Here: `E` is pseudo-coherent by the
-pseudo-coherent converse (0DL1); `Lf^*E` is perfect on the quasi-compact `Y`, hence in
-`D^b_qc(Y)`, so `E ∈ D^b_qc(X)` (faithfully flat pullback reflects boundedness, GL26 Lemma 2.15).
-Every point of `X` is the image of a point `[q]` of `Y` (`f` is surjective); the representative
-`f ∘ q` has the bounded derived fibre `Lq^*(Lf^*E)` (Proposition 3.12, (1) ⇒ (4), on `Y`), so every
-representative of every point has a bounded derived fibre (Lemma 3.8), and `E` is perfect by
-Proposition 3.12, (4) ⇒ (1) (Stacks 068W on `X`). -/
+Deviation (proof): GL26 reduces to schemes through an étale chart and Görtz–Wedhorn,
+Proposition 22.52.  Here `E` is pseudo-coherent by the second claim (Stacks 0DL1); `Lf^*E` is
+perfect on the quasi-compact `Y`, hence in `D^b_qc(Y)` (Proposition 3.12, (1) ⇒ (2), applied to
+`𝒪_Y`), so `E` is bounded by Lemma 2.15 (faithfully flat pullback reflects boundedness).  Every
+point of `X` is the image of a point `[q]` of `Y` (`f` is surjective), and the representative
+`f ∘ q` has the bounded derived fibre `Lq^*(Lf^*E)` (Proposition 3.12, (1) ⇒ (4), on `Y`); so
+every derived fibre of `E` is bounded by Lemma 3.8, and `E` is perfect by Proposition 3.12,
+(4) ⇒ (1) (Stacks 068W). -/
 theorem lemma_3_7_perf_converse_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y)
     (f : Y ⟶ X) (hf : IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X)

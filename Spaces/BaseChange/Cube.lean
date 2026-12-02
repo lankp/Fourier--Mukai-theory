@@ -32,8 +32,8 @@ and Lemmas 6.11 and 10.1 are stated objectwise on `D_qc`.
 
 * Flat base change for the face `Y₁₂T = Y₁₂ ×_{Y₂} Y₂T` (used by 6.11) is **proved** from the
   tagged AxiomMath inputs `FlatBaseChangeInput` (Stacks 0A1K/08IR, pushed morphism flat) and
-  `CompIsoAgreeInput` (the two AxiomMath spellings of Stacks 0D6D agree), for `f'₁` flat,
-  quasi-compact and quasi-separated: `flatBaseChangeRightQc_of_isFlat`.  It rests on
+  `CompIsoAgreeInput` (the two AxiomMath spellings of Stacks 0D6D agree), for `f'₁` (GL26's
+  `p₂`) flat, quasi-compact and quasi-separated: `flatBaseChangeRightQc_of_isFlat`.  It rests on
   `theta_app_eq_baseChangeMap`: AxiomMath's base change map is the `θ_□` of GL26
   Lemma-Definition 7.13 built here.
 * The projection formula for `t'` (used by 10.1) is **proved** from the tagged input
@@ -41,8 +41,8 @@ and Lemmas 6.11 and 10.1 are stated objectwise on `D_qc`.
   `projectionFormulaQc_of`, through `projMap_app_eq` (the projection map of `FMCube`, the mate of
   Stacks 07A4, is AxiomMath's).
 * Flat base change for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (used by 10.1) is **a hypothesis, an
-  open item**: it is Stacks 08IR for a square whose *pulled* morphism `f'₂` is flat while the
-  pushed morphism `t₁` is not.  AxiomMath proves it as the composite of
+  open item**: it is Stacks 08IR for a square whose *pulled* morphism `f'₂` (GL26's `p₁`) is flat
+  while the pushed morphism `t₁` is not.  AxiomMath proves it as the composite of
   `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` (08IR), `torIndependent_of_isFlat_left`
   and `TorIndependent.symm`, all stated through `AlgebraicGeometry.Space.TorIndependent`
   (`Spaces/TorIndependence.lean`, Stacks 08IP), a definition outside the `Spaces` import list whose
@@ -58,7 +58,7 @@ and Lemmas 6.11 and 10.1 are stated objectwise on `D_qc`.
 * Objectwise on `D_qc`: Lemmas 6.11 and 10.1 say that `α^K`, `β^K` (natural transformations of
   functors on `D(𝒪)`) are invertible at every object of `D_qc`, i.e. restrict to natural
   isomorphisms on `D_qc`, which is the paper's statement (that `Φ` lands in `D_qc` is
-  Stacks 08FA for `f'₁`, and is not needed for invertibility).
+  Stacks 08FA for `f'₁`, GL26's `p₂`, and is not needed for invertibility).
 * Mathlib conventions as in `FourierMukai/Scheme/FMCube.lean`.
 
 ## Implementation note
@@ -268,9 +268,9 @@ theorem isIso_baseChangeMap_sq₂ (hF : FlatBaseChangeInput B S hS) (hfl : IsFla
   hF C.isPullback₂ hqc hqs hfl E hE
 
 /-- **Flat base change on `D_qc` for the face `Y₁₂T = Y₁₂ ×_{Y₂} Y₂T`, from AxiomMath**: if
-`f'₁ : Y₁₂ ⟶ Y₂` is flat, quasi-compact and quasi-separated, then
-`θ₂ : L t₂^* R(f'₁)_* E ⟶ R(g'₁)_* L t'^* E` is invertible for every `E ∈ D_qc(Y₁₂)`.  Inputs:
-`FlatBaseChangeInput` (Stacks 0A1K/08IR), `CompIsoAgreeInput` (Stacks 0D6D). -/
+`f'₁ : Y₁₂ ⟶ Y₂` (GL26's `p₂`) is flat, quasi-compact and quasi-separated, then
+`θ₂ : L t₂^* R(p₂)_* E ⟶ R(q₂)_* L t'^* E` (`q₂ = g'₁`) is invertible for every `E ∈ D_qc(Y₁₂)`.
+Inputs: `FlatBaseChangeInput` (Stacks 0A1K/08IR), `CompIsoAgreeInput` (Stacks 0D6D). -/
 theorem flatBaseChangeRightQc_of_isFlat (hF : FlatBaseChangeInput B S hS)
     (hA : CompIsoAgreeInput B S hS) (hfl : IsFlat B S hS C.f'₁.hom)
     (hqc : IsQuasiCompact B S hS C.f'₁.hom) (hqs : IsQuasiSeparated B S hS C.f'₁.hom) :
@@ -333,8 +333,9 @@ theorem isIso_beta_app (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
         (((tensorPullPushData B S hS).pull C.g'₂).obj E)) := isIso_vComp_app _ _ _
   exact isIso_vComp_app _ _ _
 
-/-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces: in
-the situation of Setup 2.20, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
+/-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces: for
+morphisms `t`, `f₁`, `f₂` and the cube obtained by base change along `t`, and for
+`K ∈ D_qc(Y₁ ×_S Y₂)`, the natural transformation
 `α^K : L t₂^* ∘ Φ_K ⟶ Φ_{L(t')^*K} ∘ L t₁^*` (`FMCube.alpha`, of functors `D(Y₁) ⥤ D(Y₂ ×_S T)`) is
 invertible at every object of `D_qc(Y₁)`; i.e. it restricts to a natural isomorphism of functors on
 `D_qc(Y₁)`, which is the paper's statement.  Hypotheses: flat base change on `D_qc` for the face
@@ -346,14 +347,10 @@ theorem lemma_6_11 (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
     ∀ E : D B S hS C.Y₁, Dqc C.Y₁ E → IsIso ((C.alpha (tensorPullPushData B S hS) K).app E) :=
   fun _ hE => isIso_alpha_app C h h4 h5 hK hE
 
-/-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces, with
-the flatness hypothesis of Setup 2.20 in the form the proof uses: `f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` flat,
+/-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces, as
+stated in GL26: `t`, `f₁`, `f₂` arbitrary and `f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` (GL26's `p₂`) flat,
 quasi-compact and quasi-separated.  Only AxiomMath is assumed: the tagged inputs 0A1K/08IR
-(`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5.
-
-Deviation (stronger): The hypotheses "Noetherian", "proper", "flat" of Setup 2.20
-(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `f'₁` flat,
-quasi-compact and quasi-separated (they follow from Setup 2.20 by base change). -/
+(`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5. -/
 theorem lemma_6_11_of_isFlat (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hfl : IsFlat B S hS C.f'₁.hom)
     (hqc : IsQuasiCompact B S hS C.f'₁.hom) (hqs : IsQuasiSeparated B S hS C.f'₁.hom)
@@ -381,9 +378,9 @@ and quasi-separated.  Still conditional on flat base change for the face
 `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat pulled morphism; an open item).
 
 Deviation (stronger): The hypotheses "Noetherian", "proper", "flat" of Setup 2.20
-(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `f'₂` flat and `t₁`,
-`t'` quasi-compact and quasi-separated (`SpacesVerified.lemma_10_1_unconditional`; they follow
-from Setup 2.20 by base change). -/
+(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `f'₂` (GL26's `p₁`)
+flat and `t₁`, `t'` quasi-compact and quasi-separated (`SpacesVerified.lemma_10_1_unconditional`;
+they follow from Setup 2.20 by base change). -/
 theorem lemma_10_1_of (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E)) (hIN : Tag08INInput B S hS)
     (h4 : Tag08F4Input B S hS) (hqc : IsQuasiCompact B S hS C.t'.hom)

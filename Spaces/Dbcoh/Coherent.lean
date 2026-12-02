@@ -36,19 +36,16 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
 
 ## Deviations
 
-Deviation (stronger): `lemma_6_12` assumes `f` proper and `X` Noetherian; GL26 assumes `f` proper
-**and flat** between Noetherian algebraic spaces (`Y` Noetherian follows from `X` Noetherian and
-`f` proper).
-
-Deviation (proof): `f(Z)` is closed because `f` is universally closed, `E` is supported on
-`|f|⁻¹(f(Z))`, and `Rf_*` sends objects supported on `|f|⁻¹(T)` to objects supported on `T` for
-`T` closed (Stacks 0AFJ); GL26's proof uses Lemma 2.9
-(`lem:support_is_cohomological_for_finite_type_cohomology`) and flat base change.
+Deviation (proof): The support step uses Stacks 0AFJ on the cohomology sheaves directly
+(`LP26.push_supported`: `Rf_*` sends objects supported on `|f|⁻¹(T)` to objects supported on `T`
+for `T` closed); GL26 cites Lemma A.3 (`lem:support_for_pushforward`).
 
 ## Rendering
 
-`D^b_{coh,Z}(X)` is `DbCohSupported X Z`: `D^b_coh(X)` with `Supp(E) ⊆ Z` (`Spaces.supp`, GL26
-§2.2 `sec:preliminaries_stacks_support`).
+* `D^b_{coh,Z}(X)` is `DbCohSupported X Z`: `D^b_coh(X)` with `Supp(E) ⊆ Z` (`Spaces.supp`, GL26
+  §2.2 `sec:preliminaries_stacks_support`).
+* In `lemma_6_12`, `Y` Noetherian is not assumed: it follows from `X` Noetherian and `f` proper
+  (`isNoetherianSpace_of_isProperHom`).
 
 ## Inputs
 
@@ -245,9 +242,8 @@ include h08IK h08GK hps hft hN hX hf in
 morphism of algebraic spaces with `X` Noetherian and `Z ⊆ |Y|` a closed subset.  Then
 `Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)`.
 
-GL26 assumes moreover that `f` is flat (and that `Y` is Noetherian, which follows); flatness is
-not used here (module docstring).  Inputs: Stacks 08GK, 08IK, 0AFJ, and the permanence inputs of
-`dbCoh_push_of_isProper`. -/
+`Y` is Noetherian since `X` is (module docstring, "Rendering").  Inputs: Stacks 08GK, 08IK, 0AFJ,
+and the permanence inputs of `dbCoh_push_of_isProper`. -/
 theorem lemma_6_12 (h0AFJ : LP26.Tag0AFJInput B S hS) {Z : Set (Pts Y)} (hZc : IsClosed Z)
     {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
     DbCohSupported X (ptsMap f '' Z) ((push f).obj E) := by

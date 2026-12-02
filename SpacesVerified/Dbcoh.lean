@@ -23,8 +23,8 @@ Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`).  The two tagged input
 | `ProperNoetherianInput` | 04ZK, 03ZM | `Space.isNoetherian_of_isProper` |
 | `TensorIsLEInput` | 06YU | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` |
 
-Then, with every input proved: **Lemma 6.10** (`lem:tor_independent_cube`), **Lemma 6.12**
-(`lem:pushforward_coherent_support_is_image`), **Lemma 6.13**
+Then, with every input proved: **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`),
+**Lemma 6.12** (`lem:pushforward_coherent_support_is_image`), **Lemma 6.13**
 (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`) and **Proposition 6.8,
 (1) ⇒ (2)** (`prop:preservation_of_dbcoh`).  The statements are those of `Spaces/Dbcoh/`.
 -/
@@ -63,9 +63,9 @@ variable {B S hS}
 
 /-! ### Lemma 6.10 -/
 
-/-- **Lemma 6.10** (`lem:tor_independent_cube`), unconditional: for `f₁ : Y₁ ⟶ S'`,
-`f₂ : Y₂ ⟶ S'` flat and `t : T ⟶ S'`, the six faces of the base-change cube are Tor-independent
-squares (`Spaces.Dbcoh.lemma_6_10` with Stacks 08IP proved). -/
+/-- **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`), second claim, unconditional: for
+`f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` flat and `t : T ⟶ S'`, the six faces of the base-change cube are
+Tor-independent squares (`Spaces.Dbcoh.lemma_6_10` with Stacks 08IP proved). -/
 theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁ : Y₁ ⟶ S'}
     {f₂ : Y₂ ⟶ S'} (hf₁ : IsFlatHom f₁) (hf₂ : IsFlatHom f₂) (t : T ⟶ S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧
@@ -86,8 +86,7 @@ theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁
 
 /-- **Lemma 6.12** (`lem:pushforward_coherent_support_is_image`), unconditional: for
 `f : Y ⟶ X` proper with `X` Noetherian and `Z ⊆ |Y|` closed,
-`Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)` (`Spaces.Dbcoh.lemma_6_12` with every input proved).
-GL26 also assumes `f` flat; flatness is not used. -/
+`Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)` (`Spaces.Dbcoh.lemma_6_12` with every input proved). -/
 theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hf : IsProperHom f) {Z : Set (Pts Y)}
     (hZc : IsClosed Z) {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
@@ -98,9 +97,9 @@ theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Alge
 /-! ### Lemma 6.13 -/
 
 /-- **Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`),
-unconditional: for `K ∈ D(Y₁ ×_{S'} Y₂)`, `p ∉ (f₁ ∘ f₂')(Supp(K))` and a representative `x` of
-`p`, `L(t')^*K` is relatively perfect over both factors of the fibre and its integral transform
-vanishes (`Spaces.Dbcoh.lemma_6_13` with Stacks 08GF, 04K5 proved). -/
+unconditional: for `K ∈ D(Y₁ ×_{S'} Y₂)`, `p ∉ (f₁ ∘ p₁)(Supp(K))` (`p₁ = pullback.fst f₁ f₂`) and a
+representative `x` of `p`, `L(t')^*K` is relatively perfect over both factors of the fibre and its
+integral transform vanishes (`Spaces.Dbcoh.lemma_6_13` with Stacks 08GF, 04K5 proved). -/
 theorem lemma_6_13_unconditional {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') (K : D B S hS (pullback f₁ f₂)) (p : Pts S')
     (hp : p ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K) (x : Representative S')

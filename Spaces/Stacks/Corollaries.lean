@@ -234,16 +234,7 @@ with small (`Type v₁`-indexed) coproducts and `G` a compact object (`IsCompact
 if and only if `⟨G⟩‾ = C` (the localizing closure of `G` is everything).
 
 From `RelativeFM.lemma_2_4`, whose Stacks 09SN hypothesis is now a theorem of
-AxiomMath/Stacks (`tag09SN`).
-
-Deviation (stronger): The hypothesis that `𝒯` is compactly generated is not assumed: only small
-coproducts in `𝒯` and compactness of `G` are used.
-
-Deviation (proof): The direction "`G` compactly generates `𝒯` ⇒ `⟨G⟩‾ = 𝒯`" uses Stacks 09SN
-(every object is a homotopy colimit of cells built from sums of shifts of `G`, so it lies in every
-localizing subcategory containing `G`) in place of the Bousfield localization triangle
-`S_E → E → (Q ∘ π)(E) → S_E[1]` from Neeman, *Triangulated categories*, Remark 1.16,
-Theorem 1.17 and Proposition 9.1.19 (`Neeman:2001`). -/
+AxiomMath/Stacks (`tag09SN`). -/
 theorem lemma_2_4 {G : C} (hG : IsCompactAb G) :
     IsPaperGenerator G ↔
       RelativeFM.ObjectProperty.localizingClosure.{v₁} (ObjectProperty.singleton G) = ⊤ :=

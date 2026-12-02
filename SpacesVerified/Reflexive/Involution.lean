@@ -18,8 +18,9 @@ GL26 **Lemma 8.5** (`lem:involution_for_f_perfect`) with every input proved:
 * its tagged inputs (those of Lemma 2.22, Lemma 5.3 (2) and Proposition 5.16) discharged by the
   AxiomMath theorems recorded in `SpacesVerified`.
 
-The statement is that of `Spaces.Reflexive.lemma_8_5`, with its deviation from GL26: flatness of
-`f` is not assumed (it is not used).  Non-vacuity: `lemma_8_5_nonVacuity` (`f = 𝟙_{h_S}` over an
+The statement is that of `Spaces.Reflexive.lemma_8_5`, as stated in GL26 (with `f` taken
+separated of finite presentation, which follows from `f` proper between Noetherian spaces).
+Non-vacuity: `lemma_8_5_nonVacuity` (`f = 𝟙_{h_S}` over an
 affine Noetherian base, `E = 0`).
 -/
 
@@ -48,12 +49,12 @@ theorem lemma_5_3_pseudoCoherentStatement_unconditional (hZ : B.Contains (⊤_ S
   fun f hf hXqc _ hE hpc hY hω => lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω
 
 /-- **Lemma 8.5** (`lem:involution_for_f_perfect`), unconditional.  Let `f : Y ⟶ X` be a proper
-morphism of Noetherian algebraic spaces, separated of finite presentation (GL26: proper flat;
-flatness is not needed), and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E` is an
+morphism of Noetherian algebraic spaces, taken separated of finite presentation (which follows),
+and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E` is an
 `f`-perfect pseudo-coherent complex on `Y`, then the canonical morphism
 `E ⟶ ℝ𝓗om(ℝ𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism; in fact `E` is derived
-`f^!𝒪_X`-reflexive.  This is `Spaces.Reflexive.lemma_8_5` with its premises (Lemmas 5.15, 5.7 and
-5.3 (3)) and inputs proved. -/
+`f^!𝒪_X`-reflexive.  As stated in GL26.  This is `Spaces.Reflexive.lemma_8_5` with its premises
+(Lemmas 5.15, 5.7 and 5.3 (3)) and inputs proved. -/
 theorem lemma_8_5_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : IsProperHom f) (c : Compactification f) {E : D B S hS Y}

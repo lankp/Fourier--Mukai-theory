@@ -22,8 +22,8 @@ spaces `Y₁`, `Y₂` and an exact functor `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` that
   `lem:equivalence_or_fully_faithful_via_compacts`, in the form
   `DescentAscent.isEquivalence_of_isEquivalenceOn`).
 
-GL26 obtains (1) ⇒ (4) through (2) and (3) (Canonaco–Haesemeyer–Neeman–Stellari, Theorem B); the
-direct argument is the one above.
+GL26 obtains (1) ⇒ (4) through (2) and (3) (and cites Canonaco–Haesemeyer–Neeman–Stellari,
+Theorem B, for them); the direct argument above gives (1) ⇒ (4) at once.
 -/
 
 noncomputable section

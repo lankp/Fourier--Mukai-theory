@@ -495,7 +495,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Points.range_ptsMap
 #print axioms RelativeFM.Spaces.Points.ptsMap_fieldSpace_surjective
 #print axioms RelativeFM.Spaces.Points.lemma_2_8_of_mem_range
-#print axioms RelativeFM.Spaces.Points.lemma_2_8
 #print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_diagonal_overIntegers
 #print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine
 #print axioms RelativeFM.Spaces.Conservative.quasiAffineComp

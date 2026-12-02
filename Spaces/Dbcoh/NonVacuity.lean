@@ -141,7 +141,8 @@ theorem nonVacuity_proposition_6_8_preserves {S' Y₁ Y₂ : AlgebraicSpaces B S
   DbCoh_of_isZero (isZero_spanTransform_obj _ _ hK A)
 
 /-- **Non-vacuity of Lemma 6.13**: for a zero kernel `K`, every representative `x` of every point
-satisfies the hypothesis `[x] ∉ (f₁ ∘ f₂')(Supp(K))`, since `Supp(K) = ∅`. -/
+satisfies the hypothesis `[x] ∉ (f₁ ∘ p₁)(Supp(K))` (`p₁ = pullback.fst f₁ f₂`), since
+`Supp(K) = ∅`. -/
 theorem nonVacuity_lemma_6_13 (hempty : LP26.SupportEmptyInput B S hS)
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) (x : Representative S') :

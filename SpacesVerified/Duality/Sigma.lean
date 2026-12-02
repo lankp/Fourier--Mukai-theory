@@ -155,7 +155,7 @@ Deviation (statement): the last clause of Lemma 2.24 (`σ(f,E,G)` invertible for
 `E, G ∈ D_qc(X)` when `f` is of finite tor-dimension) is not formalized.  GL26 does not cite
 Lemma 2.24 elsewhere.  The clause seems obtainable from Neeman, arXiv:1406.7599,
 Proposition 13.11, through his Theorem 6.10, by the route of
-`results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+`results/swarm/archive/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
 theorem lemma_2_24_perfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (c : Compactification f) (E G : (Spaces.Dqc X).FullSubcategory)
     (hE : Spaces.Perf X E.obj) :
