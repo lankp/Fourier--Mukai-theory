@@ -4,6 +4,7 @@ import WeakApprox.Closure
 import WeakApprox.Shift
 import WeakApprox.Octahedron
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+import FourierMukai.Tags.Attribute
 
 /-!
 # Proposition 4.8: closure of the class of `P`-liftable objects
@@ -349,6 +350,7 @@ lemma retract_exists_biprod_complement {X Y : C} (r : Retract X Y) :
 object of `Coprod(H[a,b])` belongs to `Coprod(H[a,b+1])`.  The swindle is
 indexed by `ULift ℕ : Type v`, so it uses exactly the small coproducts in the
 definition of `Coprod`. -/
+@[paper LP26 "lem:closures5"]
 theorem lemma_3_1_5 [HasCoproducts.{vD} C] (H : C) (a b : ℤ) :
     envelope H a b ≤ Coprod (shiftInterval H a (b + 1)) := by
   rintro X ⟨Y, hY, ⟨r⟩⟩
@@ -434,6 +436,7 @@ full, closed under small coproducts and extensions, contains the shifts handled
 by Lemma 4.6, and satisfies the two displayed inclusions.  The target aisle is
 represented by `K` together with `hPK` and `hKshift`; small coproducts are
 indexed by `Type vZ`, the hom universe of `DZ`. -/
+@[paper LP26 "prop:closure"]
 theorem proposition_4_8 (G : D) (A : ℤ)
     (hPK : P ≤ K) (hKshift : ∀ {X : D}, K X → K (X⟦(1 : ℤ)⟧))
     (hlemma46 : ∀ n : ℤ, -A - 1 ≤ n → n ≤ A →

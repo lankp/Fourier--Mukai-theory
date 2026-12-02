@@ -2,6 +2,7 @@
 import Spaces.LP26.Inputs
 import Spaces.LP26.StandardTStructure
 import Spaces.Statements.NonVacuity
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Lemma 5.9: `𝒯^-_c` of `D_{qc,S}(X)` is the pseudo-coherent part, over algebraic spaces
@@ -50,11 +51,12 @@ Noetherian, Stacks 08IK identifies the pseudo-coherent objects of `D_qc(X)` with
   only to know that the standard `t`-structure lies in that class (Neeman, Facts 1.26(i)), so
   that `𝒯^-_c` may be computed for it (CHNS, Remark 4.1.5).  Here `𝒯^-_c` is computed for the
   standard `t`-structure `standardTStructure X T` (`Spaces/LP26/StandardTStructure.lean`), and
-  the statement holds **without** the W.A. hypothesis.  The identification with the paper's
-  `𝒯^-_c` under standard W.A. (the paper's first proof step) is proved in
-  `Spaces/LP26/Coherence.lean` (wave 9): `inPreferredClass_standardTStructure` (the standard
-  `t`-structure is in the preferred class) and `minusC_boundedC_eq_standard` (`𝒯^-_c` and
-  `𝒯^b_c` are the same for every `t`-structure in it).
+  the statement holds **without** the W.A. hypothesis.  LP26's statement (under standard W.A.,
+  for any `t`-structure of the preferred class; the paper's first proof step) is proved in
+  `Spaces/LP26/Coherence.lean`: `minusC_iff_isPseudoCoherent_of_inPreferredClass` and
+  `minusC_boundedC_iff_coherent_of_inPreferredClass`, from `inPreferredClass_standardTStructure`
+  (the standard `t`-structure is in the preferred class) and `minusC_boundedC_eq_standard`
+  (`𝒯^-_c` and `𝒯^b_c` are the same for every `t`-structure in it).
 * **Compact** is `IsCompactObject.{u}` in `𝒯 = D_{qc,T}(X)` (direct sums indexed by `Type u`,
   Stacks 07LS), as in `Spaces/LP26/HomVanishing.lean`; `𝒯^{≤ -n}` is
   `(standardTStructure X T).le (-n)`.  `𝒯^- = ⋃_{n ≥ 0} 𝒯^{≤ n}` is Mathlib's `t.minus`
@@ -222,8 +224,13 @@ theorem standardMinusC_of_isCompactObject [(qcohDerived X).IsTriangulated]
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), first claim, over algebraic spaces: for `X` a
 quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement and
 `𝒯 = D_{qc,T}(X)` with its standard `t`-structure, an object `E` of `𝒯` lies in `𝒯^-_c` iff it is
-pseudo-coherent in `D(𝒪_X)`.  The paper's hypothesis "standard W.A." only places the standard
-`t`-structure in the preferred class and is not needed (module docstring, "Rendering"). -/
+pseudo-coherent in `D(𝒪_X)`.
+
+This is the general form: LP26 assumes that `X` satisfies standard W.A. and computes `𝒯^-_c` for
+a `t`-structure of the preferred class, a hypothesis that only places the standard `t`-structure
+in the preferred class.  The statement as printed is
+`minusC_iff_isPseudoCoherent_of_inPreferredClass` (`Spaces/LP26/Coherence.lean`). -/
+@[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, first claim"]
 theorem lemma_5_9 (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
     (h073B : Tag073BInput B S hS) (hqcs : OpenSubspaceQuasiCompactInput B S hS)
@@ -290,7 +297,9 @@ theorem standardTStructure_minus_iff [(qcohDerived X).IsTriangulated] (T : Set (
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, `? = -`: for `X` a Noetherian algebraic
 space and `T ⊆ |X|` closed with quasi-compact complement, an object `E` of `𝒯 = D_{qc,T}(X)` lies
 in `𝒯^-_c` iff it is bounded above with coherent cohomology sheaves, i.e. `E ∈ D^-_{coh,T}(X)`
-(from `lemma_5_9` and Stacks 08IK). -/
+(from `lemma_5_9` and Stacks 08IK).  For the standard `t`-structure, without standard W.A., as
+`lemma_5_9`; LP26's form is `minusC_boundedC_iff_coherent_of_inPreferredClass`. -/
+@[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, ? = -"]
 theorem lemma_5_9_minus_noetherian (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
@@ -308,6 +317,7 @@ theorem lemma_5_9_minus_noetherian (h0AED : Tag0AEDInput B S hS)
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, `? = b`: for `X` Noetherian, an object
 `E` of `𝒯 = D_{qc,T}(X)` lies in `𝒯^b_c = 𝒯^b ∩ 𝒯^-_c` iff it is bounded with coherent cohomology
 sheaves, i.e. `E ∈ D^b_{coh,T}(X)`. -/
+@[paper LP26 "lem:characterize_T-_c" "general form: standard t-structure, ? = b"]
 theorem lemma_5_9_bounded_noetherian (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)

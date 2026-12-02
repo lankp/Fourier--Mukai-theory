@@ -204,6 +204,12 @@ open RelativeFM
 #print axioms RelativeFM.Adjunction.twist_twistLeft
 #print axioms RelativeFM.Bicategorical.twistLeft
 #print axioms RelativeFM.Bicategorical.twist_twistLeft
+#print axioms RelativeFM.Bicategorical.conjugateAutMulEquiv
+-- GL26 Definition B.8: `Triang` is strict and a 2-subcategory of `Trans`
+-- (`Prelim/TriangTwoCategory.lean`):
+#print axioms RelativeFM.Triang.instStrict
+#print axioms RelativeFM.Triang.toTrans
+#print axioms RelativeFM.Triang.toTrans_map₂_bijective
 #print axioms RelativeFM.isTrinatural_iff
 #print axioms RelativeFM.isTrinatural_tfae
 #print axioms RelativeFM.natTransCommShift_of_one

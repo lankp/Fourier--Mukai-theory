@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # The grading convention of Mathlib's `TStructure` against the paper
 
-The paper (§2.1.3, `main-3.tex` line 314) defines
+The paper (§2.1.3, `sec:prelim_t-structures_t_structures`) defines
 `T^{≤ n} := T^{≤ 0}[-n]` and `T^{≥ n} := T^{≥ 0}[-n]`.
 
 **Conclusion, checked in Lean.**  With the paper's `[n]` identified with

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.MainMinimal
 import WeakApprox.GeneratorBridge
+import FourierMukai.Tags.Attribute
 
 /-!
 # Weak approximation with the paper's zero-detection generation
@@ -33,6 +34,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 /-- Definition 2.1 with the paper's actual zero-detection condition.
 The approximation, compactness, aisle-bound and Hom-vanishing fields are
 literally those of `WeakApproximationData`. -/
+@[paper LP26 "def:weak_approx" "(weak approximation data)"]
 structure PaperWeakApproximationData (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
     [Pretriangulated C] where
@@ -49,6 +51,7 @@ structure PaperWeakApproximationData (C : Type u) [Category.{v} C] [Preadditive 
       Triangle.mk f g h ∈ distTriang C ∧ envelope G (-A) A E ∧ t.le (-1) D
 
 /-- Weak approximability with zero detection, rather than ghost-freeness. -/
+@[paper LP26 "def:weak_approx" "(weakly approximable)"]
 def SatisfiesPaperWA (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
     [Pretriangulated C] : Prop :=

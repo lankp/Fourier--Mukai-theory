@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.Products
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 3.1(1): `⟨H⟩^[a,b]` and its closure properties
@@ -117,31 +118,37 @@ variable [HasZeroObject C] [HasShift C ℤ]
 variable (H : C) (a b : ℤ)
 
 /-- **Lemma 3.1(1)**, coproduct part. -/
+@[paper LP26 "lem:closures1" "(coproducts)"]
 theorem lemma_3_1_1_coproducts [HasCoproducts.{v} C] (J : Type v) :
     (envelope H a b).IsClosedUnderColimitsOfShape (Discrete J) := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**, extension part. -/
+@[paper LP26 "lem:closures1" "(extensions)"]
 theorem lemma_3_1_1_extensions : (envelope H a b).IsTriangulatedClosed₂ := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**, direct-summand part. -/
+@[paper LP26 "lem:closures1" "(direct summands)"]
 theorem lemma_3_1_1_summands : (envelope H a b).IsStableUnderRetracts := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**: the envelope is strictly full. -/
+@[paper LP26 "lem:closures1" "(strictly full)"]
 theorem lemma_3_1_1_strictlyFull : (envelope H a b).IsClosedUnderIsomorphisms := by
   unfold envelope
   infer_instance
 
 /-- **Lemma 3.1(1)**: the envelope contains `H[a,b]`. -/
+@[paper LP26 "lem:closures1" "(contains H[a,b])"]
 theorem lemma_3_1_1_contains : shiftInterval H a b ≤ envelope H a b := fun X hX =>
   ObjectProperty.le_retractClosure _ X (Coprod.of_mem X hX)
 
 /-- **Lemma 3.1(1)**, minimality. -/
+@[paper LP26 "lem:closures1" "(smallest)"]
 theorem lemma_3_1_1_minimal {Q : ObjectProperty C} [Q.IsClosedUnderIsomorphisms]
     [∀ (J : Type v), Q.IsClosedUnderColimitsOfShape (Discrete J)]
     [Q.IsTriangulatedClosed₂] [Q.IsStableUnderRetracts]

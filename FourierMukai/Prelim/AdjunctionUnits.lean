@@ -290,7 +290,7 @@ theorem existsUnique_twistLeft_eq (adj adj' : F ⊣ G) :
 
 /-- **Remark after Lemma C.1** (`cmp:lem:units`): the actions of `Aut(G)` and of `Aut(F)` on the
 adjunction structures on `F ⊣ G` commute, by the naturality of `β` (the interchange law).  See
-`Bicategorical.twist_twistLeft` for the statement in a 2-category and the deviation. -/
+`Bicategorical.twist_twistLeft` for the statement in a 2-category. -/
 theorem twist_twistLeft (adj : F ⊣ G) (β : G ≅ G) (α : F ≅ F) :
     twist (twistLeft adj α) β = twistLeft (twist adj β) α := by
   apply Adjunction.ext
@@ -376,10 +376,7 @@ def twistLeft (adj : CategoryTheory.Bicategory.Adjunction f g) (α : f ≅ f) :
 /-- **Remark after Lemma C.1** (`cmp:lem:units`), in an arbitrary bicategory: the actions of
 `Aut(G)` (`twist`) and of `Aut(F)` (`twistLeft`) on the pairs (unit, counit) of adjunction
 structures on `f ⊣ g` commute.  Both sides have unit `(βF) ∘ (Gα⁻¹) ∘ η = (Gα⁻¹) ∘ (βF) ∘ η` and
-counit `ε ∘ (αG) ∘ (Fβ⁻¹) = ε ∘ (Fβ⁻¹) ∘ (αG)`, by the interchange law (`whisker_exchange`).
-
-Deviation (statement): GL26 ends the remark after Lemma C.1 with "These two actions do not
-commute."  They commute in every 2-category, by the interchange law; this is what is proved. -/
+counit `ε ∘ (αG) ∘ (Fβ⁻¹) = ε ∘ (Fβ⁻¹) ∘ (αG)`, by the interchange law (`whisker_exchange`). -/
 @[paper GL26 "cmp:lem:units" "remark after it: the two actions commute"]
 theorem twist_twistLeft (adj : CategoryTheory.Bicategory.Adjunction f g) (β : g ≅ g)
     (α : f ≅ f) : twist (twistLeft adj α) β = twistLeft (twist adj β) α :=
