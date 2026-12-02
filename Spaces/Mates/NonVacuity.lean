@@ -52,7 +52,8 @@ def baseSp (hqs : Statements.AffineQuasiSeparatedInput B S hS) (hZ : B.Contains 
     (isNoetherianSpace_baseSpace B S hS hqs hZ).2.1⟩
 
 /-- `Sp` is not empty over an affine, locally Noetherian base scheme. -/
-theorem nonempty_sp (hqs : Statements.AffineQuasiSeparatedInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem nonempty_sp (hqs : Statements.AffineQuasiSeparatedInput B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u}))
     [IsAffine S] [IsLocallyNoetherian S] : Nonempty (Sp B S hS hZ) :=
   ⟨baseSp B S hS hqs hZ⟩
 
@@ -75,7 +76,7 @@ theorem torIndep_id (hTF : TorIndependentOfFlatInput B S hS) :
 variable (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
   (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
   (hTF : TorIndependentOfFlatInput B S hS) (hTS : TorIndependentSymmInput B S hS)
-  (hTC : TorIndependentCompRightInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)
+  (h0E55 : Duality.Tag0E55Input B S hS)
 
 include h08IR hA hTF hTS in
 /-- **Lemma 7.19 applies**: the identity square on any object of `Sp`. -/
@@ -95,14 +96,14 @@ theorem lemma_7_20_id :
     lemma_7_20_three_imp_one h08F4 h08FA h08IR hA (isPullback_id X) (torIndep_id X hTF),
     lemma_7_20_three_imp_two h08F4 h08FA h0E55 h08IR hA (isPullback_id X) (torIndep_id X hTF)⟩
 
-include h08F4 h08FA h0E55 h08IR hA hTC hTF in
+include h08F4 h08FA h0E55 h08IR hA hTF in
 /-- **Lemma 7.21 applies**: the pasting of two identity squares on any object of `Sp`; the outer
-rectangle is fibered and Tor independent. -/
-theorem lemma_7_21_id :
+rectangle is fibered and Tor independent (given Lemma 7.20, (1) ⟹ (3), `h720`). -/
+theorem lemma_7_21_id (h720 : Lemma720OneImpThreeStatement hZ h08F4 h08FA) :
     IsPullback ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom
         ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom ∧
       TorIndep (𝟙 X : X ⟶ X).hom ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom :=
-  (lemma_7_21 h08F4 h08FA h0E55 h08IR hA hTC (isPullback_id X) (isPullback_id X)
+  (lemma_7_21 h08F4 h08FA h0E55 h08IR hA h720 (isPullback_id X) (isPullback_id X)
     (torIndep_id X hTF) (torIndep_id X hTF)).1
 
 end RelativeFM.Spaces.Mates

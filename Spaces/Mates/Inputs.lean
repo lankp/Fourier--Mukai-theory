@@ -26,7 +26,6 @@ previous import closure of `Spaces`; added to `scripts/axiommath/spaces-imports.
 | `TorIndependentOfFlatInput` | (a flat morphism is Tor independent of every morphism; cf. 08IP) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
 | `TorIndependentSymmInput` | (08IP is symmetric) | `AlgebraicGeometry.Space.TorIndependent.symm` | `Spaces/TorIndependenceComp.lean` |
 | `PullTensorAssocInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the associators of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity` | `Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean` |
-| `TorIndependentCompRightInput` | (Tor independence along a horizontal composition; cf. 08IQ) | `AlgebraicGeometry.Space.torIndependent_comp_right_of_isPullback` | `Spaces/TorIndependenceComp.lean` |
 | `PullTensorCompInput` | 07A4 with 0D6D (the isomorphism of 07A4 is compatible with the composition isomorphisms of `L(-)^*`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp` | `Spaces/SmallEtaleDerivedPullbackTensorComp.lean` |
 | `PullTensorBraidingInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the commutativity constraints of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding` | `Spaces/AffineChartwiseBaseChangeTensorRight.lean` |
 | `TensorHomDiagonalPerfectInput` | 0E4Q (1) (`P ⊗^L R𝓗om(M, K) ⟶ R𝓗om(M, P ⊗^L K)` is invertible for `M` perfect) | `AlgebraicGeometry.Space.isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect` | `Spaces/Perfect/SmallEtaleDerivedDualExactPairing.lean` |
@@ -102,18 +101,6 @@ def TorIndependentSymmInput : Prop :=
   ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {hG : IsAlgebraicSpace B S hS G} {hH : IsAlgebraicSpace B S hS H} {f : F ⟶ H} {g : G ⟶ H}
     (_h : TorIndependent hF hG hH f g), TorIndependent hG hF hH g f
-
-/-- **Tor independence along a horizontal composition**: for a cartesian square `X' = X ×_Y Y'`
-with `f : X ⟶ Y` and `h : Y' ⟶ Y` Tor independent, and with the base change `f' : X' ⟶ Y'` Tor
-independent of `h' : Y'' ⟶ Y'`, the morphisms `f` and `h ∘ h'` are Tor independent.  AxiomMath:
-`AlgebraicGeometry.Space.torIndependent_comp_right_of_isPullback`
-(`Spaces/TorIndependenceComp.lean`), verbatim. -/
-def TorIndependentCompRightInput : Prop :=
-  ∀ {X Y Y' Y'' X' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y' ⟶ Y) (h' : Y'' ⟶ Y')
-    (g : X' ⟶ X) (f' : X' ⟶ Y') (_sq : IsPullback g.hom f'.hom f.hom h.hom)
-    (_hfh : TorIndependent X.2 Y'.2 Y.2 f.hom h.hom)
-    (_hf'h' : TorIndependent X'.2 Y''.2 Y'.2 f'.hom h'.hom),
-    TorIndependent X.2 Y''.2 Y.2 f.hom (h'.hom ≫ h.hom)
 
 /-- **Stacks 07A4 is compatible with the associators of `⊗^L`** (Stacks 0FPT), for a morphism
 `g : X' ⟶ X` of algebraic spaces: the two isomorphisms

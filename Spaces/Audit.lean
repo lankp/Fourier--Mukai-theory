@@ -1027,7 +1027,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.Tag08IRInput
 #print axioms RelativeFM.Spaces.Mates.TorIndependentOfFlatInput
 #print axioms RelativeFM.Spaces.Mates.TorIndependentSymmInput
-#print axioms RelativeFM.Spaces.Mates.TorIndependentCompRightInput
 #print axioms RelativeFM.Spaces.Mates.isQcqsHom
 #print axioms RelativeFM.Spaces.Mates.dqc
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13
@@ -1044,6 +1043,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.lemma_7_20_three_imp_two
 #print axioms RelativeFM.Spaces.Mates.lemma_7_21_one
 #print axioms RelativeFM.Spaces.Mates.lemma_7_21_two
+#print axioms RelativeFM.Spaces.Mates.Lemma720OneImpThreeStatement
 #print axioms RelativeFM.Spaces.Mates.lemma_7_21
 #print axioms RelativeFM.Spaces.Mates.nonempty_sp
 #print axioms RelativeFM.Spaces.Mates.lemma_7_19_id
@@ -1459,9 +1459,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_of_evaluation
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.map_contraction_comp
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.twistEvaluation_map
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_evaluation
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_isIso_map
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.mateEquiv_inv_trace
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_whiskerRight_of_mates
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_map_of_mates
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_moduleCompIso_hom
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.pullComp_hom_eq
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.isMonoidal_pullComp_hom

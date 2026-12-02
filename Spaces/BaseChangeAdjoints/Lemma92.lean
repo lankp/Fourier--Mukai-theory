@@ -16,7 +16,7 @@ import Spaces.BoxGeneration.NonVacuity
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §9,
 **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`): the steps of GL26's proof that concern
 the morphism `θ_E` itself (`relativeDualBaseChange`) and the adjunctions of `lemma_2_13` on `D_qc`,
-in the form required by the categorical core `isIso_map_whiskerRight_of_evaluation`
+in the form required by the categorical core `isIso_map_of_evaluation`
 (`InternalHomBaseChange.lean`).
 
 ## Main results
@@ -29,9 +29,12 @@ in the form required by the categorical core `isIso_map_whiskerRight_of_evaluati
   used in GL26's diagram `diag:relative_dual_base_change_compatibility`.
 * `adj_eq_pullQcPushQcAdj`, `isIso_projectionFormulaMap_lemma_2_13`: the adjunction `Lf^* ⊣ Rf_*`
   of `lemma_2_13` is `pullQcPushQcAdj`, so its projection maps are invertible (Stacks 08IN).
+* `isIso_pushQc_map_relativeDualBaseChange`: **`Rf'_*(θ_K)` is an isomorphism** for `K` with
+  `Rf_*K` perfect (`isIso_map_of_mates`).  The proof does not use Lemma 9.1 (`β_□` is not assumed
+  invertible).
 * `isIso_pushQc_map_whiskerRight_relativeDualBaseChange`: **`Rf'_*(θ_E ⊗ L(g')^*P₀)` is an
-  isomorphism** for perfect `P₀` with `Rf_*(P₀^∨ ⊗ E)` perfect (`isIso_map_whiskerRight_of_mates`).
-  The proof does not use Lemma 9.1 (`β_□` is not assumed invertible).
+  isomorphism** for perfect `P₀` with `Rf_*K` perfect, `K = P₀^∨ ⊗ E`: it identifies with
+  `Rf'_*(θ_K)` (`isIso_map_whiskerRight_of_isIso_map`).
 * `lemma_9_2_of`: **Lemma 9.2** (`Lemma92Statement`) from Lemma A.7 (`LemmaA7Statement`) and
   Lemma 5.7 (`Properness.Lemma57Statement`), both proved in `SpacesVerified`: twist by the pullback
   of a compact generator and apply Lemma 5.13 (`isIso_of_isIso_pushTensor`).  Lemma 9.1 is not
@@ -39,16 +42,15 @@ in the form required by the categorical core `isIso_map_whiskerRight_of_evaluati
 
 ## Proof (GL26's)
 
-A compact generator `P₀` of `D_qc(X)` (perfect, Stacks 09M8) is pulled back to the compact
-generator `L(g')^*P₀` of `D_qc(X')` (Lemma A.7); by Lemma 5.13 (`lem:zero_iff_pushforward_zero`) it
+A compact generator `P₀` of `D_qc(Y)` (perfect, Stacks 09M8) is pulled back to the compact
+generator `L(g')^*P₀` of `D_qc(Y')` (Lemma A.7); by Lemma 5.13 (`lem:zero_iff_pushforward_zero`) it
 suffices that `Rf'_*(θ_E ⊗^L L(g')^*P₀)` is invertible.  With `K = P₀^∨ ⊗^L E`, `Rf_*K` is perfect
-(Lemma 5.7, `lem:f_perf_implies_perf_preserved`), and the twisted morphism is compared with the
-evaluations exhibiting internal Homs from `Lg^*Rf_*K` to `𝒪_{S'}` (`isIso_map_whiskerRight_of_mates`:
-the uniqueness of internal Homs, the relative cup product as the lax monoidal structure of `Rf_*`,
-`ϑ` the mate of a monoidal isomorphism, and the trace compatibility `mateEquiv_inv_trace` from `β`
-being the mate of `ϑ⁻¹`).  `β_{f,g}(𝒪_S)` is not assumed invertible.  GL26 identifies
-`θ_E ⊗^L L(g')^*P₀` with `θ_K` and argues with `θ_K`; here `θ_K` is not named and the twisted
-morphism `θ_E ⊗^L L(g')^*P₀` is treated directly, by the same characterization through evaluations.
+(Lemma 5.7, `lem:f_perf_implies_perf_preserved`), `θ_E ⊗^L L(g')^*P₀` identifies with `θ_K`, and
+`Rf'_*(θ_K)` is invertible: `Lg^*Rf_*𝐑𝓗om(K, f^×𝒪)` and `Rf'_*𝐑𝓗om(L(g')^*K, (f')^×𝒪)` are internal
+Homs from `Lg^*Rf_*K` to `𝒪_{X'}` compatibly with `θ_K` (the relative cup product as the lax
+monoidal structure of `Rf_*`, `θ_□` the mate of a monoidal isomorphism, and the trace compatibility
+`mateEquiv_inv_trace` from `β` being the mate of `θ_□⁻¹`).  `β_{f,g}(𝒪_S)` is not assumed
+invertible.
 
 ## Inputs
 
@@ -202,19 +204,68 @@ variable (hcomp : PullTensorCompInput B S hS) (hA : CompIsoAgreeInput B S hS)
   (hT : TensorHomDiagonalPerfectInput B S hS) (h0A8A : Tag0A8AInput B S hS)
 
 set_option maxRecDepth 10000 in
-include hassoc hbraid hcomp hA h08IN hT in
-/-- **GL26 Lemma 9.2, the twisted statement** (`lem:base_change_relative_dualizing_complex`, the
-step of the proof through diagram `diag:relative_dual_base_change_compatibility`): for a perfect
-`P₀ ∈ D_qc(Y)` such that `Rf_*(P₀^∨ ⊗ E)` is perfect, `Rf'_*(θ_E ⊗ L(g')^*P₀)` is an isomorphism.
+include hassoc h08F5 hbraid hcomp hA h08IN hT h0A8A in
+/-- **GL26 Lemma 9.2, `R f'_*(θ_K)` is an isomorphism**
+(`lem:base_change_relative_dualizing_complex`, the step of the proof through diagram `diag:relative_dual_base_change_compatibility`): for
+`K ∈ D_qc(Y)` with `Rf_*K` perfect, `Rf'_*(θ_K)` is an isomorphism, where
+`θ_K : L(g')^*𝐑𝓗om(K, f^×𝒪) ⟶ 𝐑𝓗om(L(g')^*K, (f')^×𝒪)` (`relativeDualBaseChange`).
 
-This is the categorical core `isIso_map_whiskerRight_of_mates` at the adjunctions `Lk^* ⊣ Rk_*` of
-`lemma_2_13` and `Rk_* ⊣ k^×` (`upperTimesAdj`), the monoidal `λ_□` of `lemma_2_13`
-(`isMonoidal_lam_qc`, so `θ_□ = mate(λ_□)` is monoidal by doctrinal adjunction), the trace
-compatibility of `β_□ = mate(θ_□⁻¹)` (Stacks 0E5L, `mateEquiv_inv_trace`), the internal Homs
-`𝐑𝓗om(E, f^×𝒪)` and `𝐑𝓗om(L(g')^*E, (f')^×𝒪)` with their evaluations, and the description of `θ_E`
-by its adjoint (`homEquiv_symm_relativeDualBaseChange`).  The projection maps are invertible by
-Stacks 08IN (`isIso_projectionFormulaMap_lemma_2_13`); the dual of a perfect complex is Stacks 0FPV
-(`Mates.exactPairingDqc`).  `β_□` is not assumed invertible: Lemma 9.1 is not used. -/
+GL26's argument: `Lg^*Rf_*𝐑𝓗om(K, f^×𝒪)` and `Rf'_*𝐑𝓗om(L(g')^*K, (f')^×𝒪)` are both internal
+Homs from `Lg^*Rf_*K ≅ Rf'_*L(g')^*K` to `𝒪_{X'}` (fact (b): `Rf_*𝐑𝓗om(K, f^×𝒪)` is one from
+`Rf_*K` to `𝒪_X`, with evaluation the cup product, the evaluation and the trace; fact (c): `Lg^*`
+preserves it, `Rf_*K` being dualizable, Stacks 0FPV, `Mates.exactPairingDqc`), and
+`θ_{𝐑𝓗om} ≫ Rf'_*(θ_K)` commutes with the evaluations (the cup product, the naturality of `θ_□`,
+and the trace compatibility of `β_□ = mate(θ_□⁻¹)`, Stacks 0E5L); so it is invertible (fact (a)).
+This is the categorical core `isIso_map_of_mates` (`isIso_map_of_evaluation`) at the adjunctions
+`Lk^* ⊣ Rk_*` of `lemma_2_13` and `Rk_* ⊣ k^×` (`upperTimesAdj`), the monoidal `λ_□` of
+`lemma_2_13` (`isMonoidal_lam_qc`, so `θ_□ = mate(λ_□)` is monoidal), the internal Homs
+`𝐑𝓗om(K, f^×𝒪)` and `𝐑𝓗om(L(g')^*K, (f')^×𝒪)` with their evaluations, and the description of
+`θ_K` by its adjoint (`homEquiv_symm_relativeDualBaseChange`, Stacks 08JF).  The projection maps are
+invertible by Stacks 08IN (`isIso_projectionFormulaMap_lemma_2_13`).  `β_□` is not assumed
+invertible. -/
+theorem isIso_pushQc_map_relativeDualBaseChange (K : (Dqc Y.obj).FullSubcategory)
+    (hK : Perf X.obj ((pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs).obj K).obj) :
+    IsIso ((pushQc h08FA f'.hom (isQcqsHom f').qc (isQcqsHom f').qs).map
+      (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K)) := by
+  let := monoidalDqc X.obj h08F5; let := monoidalDqc Y.obj h08F5
+  let := monoidalDqc X'.obj h08F5; let := monoidalDqc Y'.obj h08F5
+  let := (symmetricDqc X.obj h08F5).toBraidedCategory
+  let := (symmetricDqc Y.obj h08F5).toBraidedCategory
+  let := (symmetricDqc X'.obj h08F5).toBraidedCategory
+  let := (symmetricDqc Y'.obj h08F5).toBraidedCategory
+  let := pullQcBraided hassoc hbraid h08F4 h08F5 f.hom
+  let := pullQcBraided hassoc hbraid h08F4 h08F5 f'.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 g.hom
+  let := pullQcMonoidal hassoc h08F4 h08F5 g'.hom
+  let _ : ExactPairing ((pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs).obj K)
+      (Mates.dualQc h0A8A _ hK) :=
+    Mates.exactPairingDqc hT h08F5 h0A8A _ hK
+  have := isIso_projectionFormulaMap_lemma_2_13 hassoc h08F4 h08F5 h08FA hbraid h08IN f
+  have := isIso_projectionFormulaMap_lemma_2_13 hassoc h08F4 h08F5 h08FA hbraid h08IN f'
+  have := isMonoidal_lam_qc hassoc hcomp hA h08F4 h08F5 h08FA (commSq_of_isPullback sq)
+  exact isIso_map_of_mates (F := pullQc h08F4 f.hom)
+    (G := pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs)
+    ((lemma_2_13 hZ h08F4 h08FA).adj f) (upperTimesAdj h08F4 h08FA h0E55 f)
+    (F' := pullQc h08F4 f'.hom) (G' := pushQc h08FA f'.hom (isQcqsHom f').qc (isQcqsHom f').qs)
+    ((lemma_2_13 hZ h08F4 h08FA).adj f') (upperTimesAdj h08F4 h08FA h0E55 f')
+    (u := pullQc h08F4 g.hom) (v := pullQc h08F4 g'.hom)
+    ((lemma_2_13 hZ h08F4 h08FA).lam (commSq_of_isPullback sq)).hom hθ
+    (pullStructureQcIso h08F4 g.hom)
+    (bijective_whiskerRight_comp_counit (tensorQcRightQcHomAdj h08F5 adjY K) _)
+    (bijective_whiskerRight_comp_counit (tensorQcRightQcHomAdj h08F5 adjY' _) _)
+    (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K)
+    ((Adjunction.homEquiv_counit _ _ _ _).symm.trans
+      (homEquiv_symm_relativeDualBaseChange hassoc h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' K))
+    (Mates.dualQc h0A8A _ hK)
+
+set_option maxRecDepth 10000 in
+include hassoc hbraid hcomp hA h08IN hT in
+/-- **GL26 Lemma 9.2, the twisted statement** (`lem:base_change_relative_dualizing_complex`): for a
+perfect `P₀ ∈ D_qc(Y)` such that `Rf_*K` is perfect, `K = P₀^∨ ⊗ E`, `Rf'_*(θ_E ⊗ L(g')^*P₀)` is an
+isomorphism.  GL26: as `P₀` is dualizable, `𝐑𝓗om(E, f^×𝒪) ⊗ P₀ ≅ 𝐑𝓗om(K, f^×𝒪)`, and similarly on
+`Y'` for `L(g')^*P₀`; under these isomorphisms `θ_E ⊗ L(g')^*P₀` identifies with `θ_K`
+(`isIso_map_whiskerRight_of_isIso_map`), and `Rf'_*(θ_K)` is an isomorphism
+(`isIso_pushQc_map_relativeDualBaseChange`). -/
 theorem isIso_pushQc_map_whiskerRight_relativeDualBaseChange (E : (Dqc Y.obj).FullSubcategory)
     (P₀ : (Dqc Y.obj).FullSubcategory) (hP₀ : Perf Y.obj P₀.obj)
     (hK : Perf X.obj ((pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs).obj
@@ -235,26 +286,22 @@ theorem isIso_pushQc_map_whiskerRight_relativeDualBaseChange (E : (Dqc Y.obj).Fu
   let := pullQcMonoidal hassoc h08F4 h08F5 g'.hom
   let := Mates.exactPairingDqc hT h08F5 h0A8A P₀ hP₀
   let _ : ExactPairing (dualQc h0A8A P₀ hP₀) P₀ := BraidedCategory.exactPairing_swap _ _
-  let _ : ExactPairing ((pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs).obj
-      (dualQc h0A8A P₀ hP₀ ⊗ E)) (Mates.dualQc h0A8A _ hK) :=
-    Mates.exactPairingDqc hT h08F5 h0A8A _ hK
-  have := isIso_projectionFormulaMap_lemma_2_13 hassoc h08F4 h08F5 h08FA hbraid h08IN f
-  have := isIso_projectionFormulaMap_lemma_2_13 hassoc h08F4 h08F5 h08FA hbraid h08IN f'
-  have := isMonoidal_lam_qc hassoc hcomp hA h08F4 h08F5 h08FA (commSq_of_isPullback sq)
-  exact isIso_map_whiskerRight_of_mates (F := pullQc h08F4 f.hom)
-    (G := pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs)
-    ((lemma_2_13 hZ h08F4 h08FA).adj f) (upperTimesAdj h08F4 h08FA h0E55 f)
-    (F' := pullQc h08F4 f'.hom) (G' := pushQc h08FA f'.hom (isQcqsHom f').qc (isQcqsHom f').qs)
-    ((lemma_2_13 hZ h08F4 h08FA).adj f') (upperTimesAdj h08F4 h08FA h0E55 f')
-    (u := pullQc h08F4 g.hom) (v := pullQc h08F4 g'.hom)
-    ((lemma_2_13 hZ h08F4 h08FA).lam (commSq_of_isPullback sq)).hom hθ
-    (pullStructureQcIso h08F4 g.hom)
+  exact isIso_map_whiskerRight_of_isIso_map (pullQc h08F4 g'.hom)
     (bijective_whiskerRight_comp_counit (tensorQcRightQcHomAdj h08F5 adjY E) _)
     (bijective_whiskerRight_comp_counit (tensorQcRightQcHomAdj h08F5 adjY' _) _)
-    (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' E)
+    (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' E) _
     ((Adjunction.homEquiv_counit _ _ _ _).symm.trans
       (homEquiv_symm_relativeDualBaseChange hassoc h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' E))
-    (dualQc h0A8A P₀ hP₀) P₀ (Mates.dualQc h0A8A _ hK)
+    (dualQc h0A8A P₀ hP₀) P₀
+    (bijective_whiskerRight_comp_counit (tensorQcRightQcHomAdj h08F5 adjY _) _)
+    (bijective_whiskerRight_comp_counit (tensorQcRightQcHomAdj h08F5 adjY' _) _)
+    (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY'
+      ((tensorQc h08F5 (dualQc h0A8A P₀ hP₀)).obj E))
+    ((Adjunction.homEquiv_counit _ _ _ _).symm.trans
+      (homEquiv_symm_relativeDualBaseChange hassoc h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' _))
+    (pushQc h08FA f'.hom (isQcqsHom f').qc (isQcqsHom f').qs)
+    (isIso_pushQc_map_relativeDualBaseChange hassoc h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY'
+      hbraid h08IN hcomp hA hT h0A8A ((tensorQc h08F5 (dualQc h0A8A P₀ hP₀)).obj E) hK)
 
 variable (h06 : Tag06UQInput B S hS) (hsuppT : Supported.SupportTriangulatedInput B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)

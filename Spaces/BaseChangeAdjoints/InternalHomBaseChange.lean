@@ -28,12 +28,13 @@ is an object `I` with an evaluation `e : I ⊗ K ⟶ L` such that `g ↦ g ▷ K
 * `isIso_map_of_evaluation`: **the pushed-forward step of Lemma 9.2**: for monoidal adjunctions
   `F ⊣ G ⊣ a`, `F' ⊣ G' ⊣ a'`, monoidal `u`, `v`, a base change map `θ` compatible with the cup
   products and a `β` compatible with the traces, `G'(θ_K)` is invertible when `G K` is dualizable.
-* `twistEvaluation_map`, `isIso_map_whiskerRight_of_evaluation`: the same after twisting by a
-  dualizable object (GL26: `𝐑𝓗om(L(g')^*P, 𝒪) ⊗ θ_E` is `θ_{P ⊗ E}`).
+* `twistEvaluation_map`, `isIso_map_whiskerRight_of_isIso_map`: the twisted comparison
+  `φ ▷ v P'` is the comparison `θ_{P ⊗ K}` for the twist, up to isomorphisms of internal Homs
+  (GL26: `θ_E ⊗^L L(g')^*P` identifies with `θ_K`, `K = P^∨ ⊗ E`).
 * `mateEquiv_inv_trace`: **Stacks 0E5L, categorically**: for adjunctions `G₁ ⊣ a₁`, `G₂ ⊣ a₂`
   (`Rp_* ⊣ p^×`, `Rp'_* ⊣ (p')^×`) and an invertible `θ` (`θ_□`), the base change map
   `β = mate(θ⁻¹)` is compatible with the traces (the counits): `θ ≫ G₂(β_M) ≫ Tr₂ = u(Tr₁)`.
-* `isIso_map_whiskerRight_of_mates`: the twisted step for `θ = mate(α)` with `α` monoidal and
+* `isIso_map_of_mates`: the pushed-forward step for `θ = mate(α)` with `α` monoidal and
   `β = mate(θ⁻¹)`: the cup-product and trace compatibilities are then automatic
   (`isMonoidal_mateEquiv`, `mateEquiv_inv_trace`).
 
@@ -77,7 +78,7 @@ theorem bijective_map_evaluation (F : C ⥤ D) [F.Monoidal] {K I : C} (K' : C) [
       g ▷ F.obj K ≫ LaxMonoidal.μ F I K ≫ F.map e ≫ OplaxMonoidal.η F := by
   obtain ⟨i, hi⟩ := exists_iso_whiskerRight_comp_of_tensorHomBijective e (ε_ K K') h
     (QuasiPerfectRest.bijective_whiskerRight_comp_evaluation K K')
-  letI := ExactPairing.map F K K'
+  let := ExactPairing.map F K K'
   have hf : (fun g : T ⟶ F.obj I =>
       g ▷ F.obj K ≫ LaxMonoidal.μ F I K ≫ F.map e ≫ OplaxMonoidal.η F) =
       (fun g' : T ⟶ F.obj K' => g' ▷ F.obj K ≫ ε_ (F.obj K) (F.obj K')) ∘
@@ -156,6 +157,50 @@ theorem twistEvaluation_map {K I L : C} (e : I ⊗ K ⟶ L) {I' L' : D} (e' : I'
   rw [← μ_natural_left_assoc, ← hφ, ← whisker_exchange_assoc, associator_inv_naturality_left_assoc,
     ← comp_whiskerRight_assoc, ← comp_whiskerRight_assoc, ← comp_whiskerRight_assoc, ← hk]
   simp only [comp_whiskerRight, Category.assoc]
+
+/-- **The twisted comparison of internal Homs is the comparison for the twist** (GL26, proof of
+Lemma 9.2: "under these isomorphisms, the morphism `θ_E ⊗^L L(g')^*P` identifies with `θ_K`").  Let
+`φ : v I ⟶ I'` be adjoint to `v I ⊗ v K ⟶ v(I ⊗ K) ⟶ v L ⟶ L'` (`hφ`), let `J` be an internal Hom
+from `P ⊗ K` to `L`, `J'` one from `v(P ⊗ K)` to `L'`, and `φ_J : v J ⟶ J'` adjoint to
+`v J ⊗ v(P ⊗ K) ⟶ v(J ⊗ (P ⊗ K)) ⟶ v L ⟶ L'` (`hφJ`).  Since `I ⊗ P'` and `I' ⊗ v P'` are also
+internal Homs from `P ⊗ K` and `v(P ⊗ K)` (`bijective_twistEvaluation`), there are isomorphisms
+`J ≅ I ⊗ P'`, `J' ≅ I' ⊗ v P'` under which `φ_J` is `v(I ⊗ P') ≅ v I ⊗ v P' ⟶ I' ⊗ v P'`
+(`twistEvaluation_map`).  Hence, for every functor `H`, if `H φ_J` is an isomorphism then so is
+`H(φ ▷ v P')`. -/
+theorem isIso_map_whiskerRight_of_isIso_map {K I L : C} {e : I ⊗ K ⟶ L}
+    (hI : ∀ T : C, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e)
+    {I' L' : D} {e' : I' ⊗ v.obj K ⟶ L'}
+    (hI' : ∀ T : D, Function.Bijective fun g : T ⟶ I' => g ▷ v.obj K ≫ e')
+    (φ : v.obj I ⟶ I') (w : v.obj L ⟶ L') (hφ : φ ▷ v.obj K ≫ e' = μ v I K ≫ v.map e ≫ w)
+    (P P' : C) [ExactPairing P P'] {J : C} {eJ : J ⊗ (P ⊗ K) ⟶ L}
+    (hJ : ∀ T : C, Function.Bijective fun g : T ⟶ J => g ▷ (P ⊗ K) ≫ eJ)
+    {J' : D} {eJ' : J' ⊗ v.obj (P ⊗ K) ⟶ L'}
+    (hJ' : ∀ T : D, Function.Bijective fun g : T ⟶ J' => g ▷ v.obj (P ⊗ K) ≫ eJ')
+    (φJ : v.obj J ⟶ J') (hφJ : φJ ▷ v.obj (P ⊗ K) ≫ eJ' = μ v J (P ⊗ K) ≫ v.map eJ ≫ w)
+    {E : Type*} [Category E] (H : D ⥤ E) (hH : IsIso (H.map φJ)) :
+    IsIso (H.map (φ ▷ v.obj P')) := by
+  let := ExactPairing.map v P P'
+  have hI₂ := bijective_twistEvaluation hI P P'
+  have hI'₂ := bijective_whiskerRight_whiskerLeft_comp
+    (bijective_twistEvaluation hI' (v.obj P) (v.obj P')) (δ v P K)
+  obtain ⟨ψ, hψ⟩ := (hI₂ J).2 eJ
+  obtain ⟨ψ', hψ'⟩ := (hI'₂ J').2 eJ'
+  dsimp only at hψ hψ'
+  have : IsIso ψ := isIso_of_whiskerRight_comp_eq hJ hI₂ ψ hψ
+  have key : v.map ψ ≫ δ v I P' ≫ φ ▷ v.obj P' = φJ ≫ ψ' := by
+    apply (hI'₂ (v.obj J)).1
+    dsimp only
+    rw [comp_whiskerRight, Category.assoc, twistEvaluation_map v e e' φ w hφ P P',
+      μ_natural_left_assoc, ← v.map_comp_assoc, hψ, comp_whiskerRight, Category.assoc, hψ',
+      hφJ]
+  have h := congrArg H.map key
+  simp only [Functor.map_comp] at h
+  have : IsIso (H.map (v.map ψ) ≫ H.map (δ v I P') ≫ H.map (φ ▷ v.obj P')) := by
+    rw [h]
+    have : IsIso ψ' := isIso_of_whiskerRight_comp_eq hJ' hI'₂ ψ' hψ'
+    infer_instance
+  have := IsIso.of_isIso_comp_left (H.map (v.map ψ)) (H.map (δ v I P') ≫ H.map (φ ▷ v.obj P'))
+  exact IsIso.of_isIso_comp_left (H.map (δ v I P')) (H.map (φ ▷ v.obj P'))
 
 end Twist
 
@@ -277,48 +322,12 @@ theorem isIso_map_of_evaluation
     ← reassoc_of% hn, adj₂'.counit_naturality, reassoc_of% htrace]
   simp only [Functor.map_comp, Category.assoc]
 
-/-- **The pushed-forward step of Lemma 9.2, twisted by a dualizable object** (GL26: "the morphism
-`𝐑𝓗om(L(g')^*P, 𝒪) ⊗ θ_E` identifies with `θ_{P ⊗ E}`"): in the situation of
-`isIso_map_of_evaluation`, for an exact pairing `P ⊣ P'` in `CY` with `G(P ⊗ K)` dualizable, the
-morphism `G'(φ ▷ v P')` is an isomorphism.  `isIso_map_of_evaluation` applied to `P ⊗ K`, the
-internal Homs `I ⊗ P'` and `I' ⊗ v P'` (`bijective_twistEvaluation`) and the comparison
-`v(I ⊗ P') ≅ v I ⊗ v P' ⟶ I' ⊗ v P'` (`twistEvaluation_map`). -/
-theorem isIso_map_whiskerRight_of_evaluation
-    (htensor : ∀ A A' : CY,
-      letI := adj.rightAdjointLaxMonoidal
-      letI := adj₂.rightAdjointLaxMonoidal
-      μ u (G.obj A) (G.obj A') ≫ u.map (μ G A A') ≫ θ.app (A ⊗ A') =
-        (θ.app A ⊗ₘ θ.app A') ≫ μ G' (v.obj A) (v.obj A') ≫ G'.map (μ v A A'))
-    (htrace : θ.app (a.obj (𝟙_ CX)) ≫ G'.map (β.app (𝟙_ CX)) ≫
-      adj₂'.counit.app (u.obj (𝟙_ CX)) = u.map (adj'.counit.app (𝟙_ CX)))
-    {K I : CY} {e : I ⊗ K ⟶ a.obj (𝟙_ CX)}
-    (hI : ∀ T : CY, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e)
-    {I' : CY'} {e' : I' ⊗ v.obj K ⟶ a'.obj (𝟙_ CX')}
-    (hI' : ∀ T : CY', Function.Bijective fun g : T ⟶ I' => g ▷ v.obj K ≫ e')
-    (φ : v.obj I ⟶ I')
-    (hφ : φ ▷ v.obj K ≫ e' = μ v I K ≫ v.map e ≫ β.app (𝟙_ CX) ≫ a'.map c.hom)
-    (P P' : CY) [ExactPairing P P'] (K' : CX) [ExactPairing (G.obj (P ⊗ K)) K']
-    [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj (P ⊗ K) Z)]
-    [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj (P ⊗ K)) Z)]
-    (hθI : IsIso (θ.app (I ⊗ P'))) (hθK : IsIso (θ.app (P ⊗ K))) :
-    IsIso (G'.map (φ ▷ v.obj P')) := by
-  let := ExactPairing.map v P P'
-  have hI'' := bijective_whiskerRight_whiskerLeft_comp
-    (QuasiPerfectRest.bijective_twistEvaluation hI' (v.obj P) (v.obj P')) (δ v P K)
-  have key := isIso_map_of_evaluation adj adj' adj₂ adj₂' θ β c htensor htrace
-    (QuasiPerfectRest.bijective_twistEvaluation hI P P') hI'' (δ v I P' ≫ φ ▷ v.obj P')
-    (by simpa only [Category.assoc] using
-      twistEvaluation_map v e e' φ (β.app (𝟙_ CX) ≫ a'.map c.hom) (by simpa using hφ) P P') K'
-    hθI hθK
-  rw [Functor.map_comp] at key
-  exact IsIso.of_isIso_comp_left (G'.map (δ v I P')) _
-
 /-- **The pushed-forward step of Lemma 9.2, for base change maps that are mates** (the form used
-on `D_qc`): as `isIso_map_whiskerRight_of_evaluation`, with `θ = mate(α)` the mate of a monoidal
+on `D_qc`): as `isIso_map_of_evaluation`, with `θ = mate(α)` the mate of a monoidal
 `α : u ⋙ F' ⟶ F ⋙ v` (`λ_□`) under `F ⊣ G`, `F' ⊣ G'`, and `β = mate(θ⁻¹)` under `G ⊣ a`,
 `G' ⊣ a'`.  The compatibilities with the cup products (Stacks 0H9A) and with the traces (Stacks
 0E5L) are then automatic (`isMonoidal_mateEquiv`, `mateEquiv_inv_trace`). -/
-theorem isIso_map_whiskerRight_of_mates (α : u ⋙ F' ⟶ F ⋙ v) [NatTrans.IsMonoidal α]
+theorem isIso_map_of_mates (α : u ⋙ F' ⟶ F ⋙ v) [NatTrans.IsMonoidal α]
     (hθ : IsIso (mateEquiv adj adj₂ α)) (c : u.obj (𝟙_ CX) ≅ 𝟙_ CX')
     {K I : CY} {e : I ⊗ K ⟶ a.obj (𝟙_ CX)}
     (hI : ∀ T : CY, Function.Bijective fun g : T ⟶ I => g ▷ K ≫ e)
@@ -327,17 +336,17 @@ theorem isIso_map_whiskerRight_of_mates (α : u ⋙ F' ⟶ F ⋙ v) [NatTrans.Is
     (φ : v.obj I ⟶ I')
     (hφ : φ ▷ v.obj K ≫ e' = μ v I K ≫ v.map e ≫
       (mateEquiv adj' adj₂' (inv (mateEquiv adj adj₂ α))).app (𝟙_ CX) ≫ a'.map c.hom)
-    (P P' : CY) [ExactPairing P P'] (K' : CX) [ExactPairing (G.obj (P ⊗ K)) K']
-    [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj (P ⊗ K) Z)]
-    [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj (P ⊗ K)) Z)] :
-    IsIso (G'.map (φ ▷ v.obj P')) := by
+    (K' : CX) [ExactPairing (G.obj K) K']
+    [∀ Z : CX, IsIso (MonoidalProjectionFormula.projectionFormulaMap adj K Z)]
+    [∀ Z : CX', IsIso (MonoidalProjectionFormula.projectionFormulaMap adj₂ (v.obj K) Z)] :
+    IsIso (G'.map φ) := by
   let := adj.rightAdjointLaxMonoidal
   let := adj₂.rightAdjointLaxMonoidal
   have hmon := isMonoidal_mateEquiv adj adj₂ α
-  exact isIso_map_whiskerRight_of_evaluation adj adj' adj₂ adj₂' (mateEquiv adj adj₂ α)
+  exact isIso_map_of_evaluation adj adj' adj₂ adj₂' (mateEquiv adj adj₂ α)
     (mateEquiv adj' adj₂' (inv (mateEquiv adj adj₂ α))) c
     (fun A A' => by simpa only [LaxMonoidal.comp_μ, Category.assoc] using hmon.tensor A A')
-    (mateEquiv_inv_trace adj' adj₂' (mateEquiv adj adj₂ α) (𝟙_ CX)) hI hI' φ hφ P P' K'
+    (mateEquiv_inv_trace adj' adj₂' (mateEquiv adj adj₂ α) (𝟙_ CX)) hI hI' φ hφ K'
     (NatIso.isIso_app_of_isIso _ _) (NatIso.isIso_app_of_isIso _ _)
 
 end PushedForward
