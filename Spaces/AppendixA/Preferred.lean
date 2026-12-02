@@ -111,9 +111,10 @@ def StdInPreferredClass (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangul
     ∀ tG : TStructure (DqcZ X T), (∀ Y, tG.ge 1 Y ↔ genCoaisle G Y) →
       NeemanPreferredM6.TStructureEquivalent (stdT X T) tG
 
-/-- **P.E.C.** (GL26, Appendix A, the placeholder before Lemma A.1): for every quasi-compact open
+/-- **P.E.C.** (GL26, Appendix A, Equation (A.1), `def:pec`): for every quasi-compact open
 immersion `j : U ⟶ X` with complement `Z = |X| ∖ |U|`, the standard `t`-structure on
 `D_{qc,Z}(X)` is in the preferred equivalence class (`StdInPreferredClass`). -/
+@[paper GL26 "def:pec"]
 def PEC (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
     [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)] : Prop :=
   ∀ (U : AlgebraicSpaces B S hS) (j : U ⟶ X), IsOpenImmersion B S hS j.hom →
