@@ -71,6 +71,9 @@ Regenerate after an intentional change:
 #check @RelativeFM.Bicategorical.mateEquiv_eq_tfae
 #check @RelativeFM.Bicategorical.adjunction_isEquivalence_tfae
 #check @RelativeFM.Triang.adjunction_isEquivalence_tfae
+#check @RelativeFM.Bicategorical.homEquiv₂_homEquiv₁_eq_homEquiv₁_homEquiv₂
+#check @RelativeFM.Bicategorical.isIso_mateEquiv_iff_of_isEquivalence
+#check @RelativeFM.existsUnique_unitTransnatural
 #print axioms RelativeFM.PrincipalNeemanM1.satisfiesPaperWA
 #print axioms RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported
 #print axioms RelativeFM.AffineSupportedSchemeBaseM1.neemanSupported_of_qc_closedComplement
@@ -84,3 +87,6 @@ Regenerate after an intentional change:
 #print axioms RelativeFM.Bicategorical.mateEquiv_eq_tfae
 #print axioms RelativeFM.Bicategorical.adjunction_isEquivalence_tfae
 #print axioms RelativeFM.Triang.adjunction_isEquivalence_tfae
+#print axioms RelativeFM.Bicategorical.homEquiv₂_homEquiv₁_eq_homEquiv₁_homEquiv₂
+#print axioms RelativeFM.Bicategorical.isIso_mateEquiv_iff_of_isEquivalence
+#print axioms RelativeFM.existsUnique_unitTransnatural

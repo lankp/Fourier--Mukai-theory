@@ -26,9 +26,6 @@ needs zero morphisms in the target (the paper's categories are preadditive), use
 to define the projection `∐ X ⟶ X i` by the universal property; no finiteness
 assumption on the index type is needed.
 
-The coproduct half was found by a member of the Ultramath run `smwufdjq4`
-(direction D5) and the cofactor half by another (direction D6).
-
 ## Main results
 
 * `RelativeFM.sigmaComparison_naturality`

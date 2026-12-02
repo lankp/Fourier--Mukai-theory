@@ -11,8 +11,7 @@ import Mathlib.CategoryTheory.CommSq
 E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for algebraic spaces* (GL26),
 §7.2, in abstract form.
 
-## Setting
-
+## Main definitions
 `PullPushData S`: a category of spaces `S`, a category `obj X` for every space, a contravariant
 pseudofunctor `pull` (`L(-)^*`) and a covariant pseudofunctor `push` (`R(-)_*`) given by values,
 composition and unit isomorphisms with the pseudofunctor axioms, adjunctions `Lf^* ⊣ Rf_*`, and
@@ -22,8 +21,7 @@ Lemma 2.13, `lem:spacey_Lipman_Hashimoto`).  A commutative square of GL26 (diagr
 `p ∘ q' = q ∘ p'`) is Mathlib's `CommSq p' q' q p`, i.e. `p' ≫ q = q' ≫ p`, the orientation of
 `SchemePullbackSquare` in `Scheme/Duality.lean`.
 
-## Results
-
+## Main results
 * **Lemma 7.12** (`lem:pseudofunctoriality_isos_are_conjugate`): `conjugateEquiv_lam`, the
 isomorphisms
   `λ_□` (`lam`) and `ρ_□` (`rho`) are conjugate.
@@ -45,8 +43,7 @@ square (`constPullPushData_isIso_theta`); `Adjunction.id` supplies the right adj
 Nothing is assumed: everything is proved from Mathlib and `Prelim/Mates.lean`,
 `Prelim/MatesCalculus.lean`.
 
-## Rendering
-
+## Implementation notes
 * Abstract setting: the derived categories, the functors and Lemma 2.13 are replaced by the data
   and the axiom `conj_comp` of `PullPushData`; the results are the categorical content of §7.2.
   Mathlib's `Pseudofunctor (LocallyDiscrete S) Cat` is not used (see `PullPushData`).
@@ -84,14 +81,15 @@ namespace BaseChangeMates
 
 open CategoryTheory CategoryTheory.Functor
 
-universe v u v₁ u₁
+universe v u v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
 /-- Naturality of the right mate in the two vertical functors: whiskering the left 2-cell by
 `a : G' ⟶ G` on top and `b : H ⟶ H'` at the bottom whiskers its right mate by `a` and `b`.
 (A special case of Mathlib's `mateEquiv_vcomp` with identity adjunctions; proved directly from the
 componentwise formula `mate_app` of `Prelim/Mates.lean`.) -/
-lemma mateEquiv_whisker {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Category A]
-    [Category B] [Category C] [Category D] {G G' : A ⥤ C} {H H' : B ⥤ D}
+lemma mateEquiv_whisker {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
+    [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
+    {G G' : A ⥤ C} {H H' : B ⥤ D}
     {L₁ : A ⥤ B} {R₁ : B ⥤ A} {L₂ : C ⥤ D} {R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (a : G' ⟶ G) (α : G ⋙ L₂ ⟶ L₁ ⋙ H) (b : H ⟶ H') :
     (mateEquiv adj₁ adj₂ (whiskerRight a L₂ ≫ α ≫ whiskerLeft L₁ b) : R₁ ⋙ G' ⟶ H' ⋙ R₂) =
@@ -108,8 +106,8 @@ lemma mateEquiv_whisker {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Categor
 
 /-- The conjugate of the inverse associator is the inverse associator; the companion of
 Mathlib's `conjugateEquiv_associator_hom`, from which it is deduced. -/
-lemma conjugateEquiv_associator_inv {A : Type*} {B : Type*} {C : Type*} {D : Type*} [Category A]
-    [Category B] [Category C] [Category D]
+lemma conjugateEquiv_associator_inv {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
+    [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
     {L₀₁ : A ⥤ B} {R₁₀ : B ⥤ A} {L₁₂ : B ⥤ C} {R₂₁ : C ⥤ B}
     {L₂₃ : C ⥤ D} {R₃₂ : D ⥤ C} (adj₀₁ : L₀₁ ⊣ R₁₀) (adj₁₂ : L₁₂ ⊣ R₂₁)
     (adj₂₃ : L₂₃ ⊣ R₃₂) :

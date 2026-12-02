@@ -23,8 +23,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 Nothing is assumed.
 
-## What is defined here
-
+## Main definitions
 Mathlib (v4.35.0) has no double categories.  They are defined here:
 
 * `DoubleCategory Obj`: a (strict) double category with objects `Obj`, in the unpacked form of a
@@ -39,8 +38,7 @@ Mathlib (v4.35.0) has no double categories.  They are defined here:
 * `DoubleIso D E`: an isomorphism in the 1-category of double categories and double functors, that
   is, two double functors whose two composites are the identity double functors.
 
-## Rendering of the paper
-
+## Implementation notes
 * A 2-category `𝒯` is a Mathlib bicategory `B` with `[Bicategory.Strict B]` (unitors and
   associators are `eqToIso`s).  Composition is diagrammatic: the paper's `KF` is `F ≫ K`.
 * A vertical morphism `𝒞 → 𝒟` of `𝕃Adj_𝒯` and of `ℝAdj_𝒯` is an adjunction `F ⊣ G` in `𝒯`

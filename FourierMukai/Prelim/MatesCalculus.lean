@@ -7,52 +7,65 @@ import Mathlib.CategoryTheory.Adjunction.Whiskering
 import Mathlib.Tactic.TFAE
 
 /-!
-# The calculus of mates in `Cat`
+# The calculus of mates for functors
 
-This file continues `FourierMukai.Prelim.Mates` with the remaining categorical
-results on mates and conjugates from Section 7 of E. Guisado Villalgordo and
-P. Lank, *Relative Fourier--Mukai theory for algebraic spaces* (GL26).
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §7.1
+(`sec:mates`), for the 2-category of categories: functors between categories in arbitrary
+universes.  The paper states these results in an arbitrary 2-category; in that generality they
+are in `FourierMukai/Prelim/MatesBicategory.lean` and
+`FourierMukai/Prelim/AdjointEquivalenceBicategory.lean`.  The statements of this file are the
+ones used for the base change morphisms of §7.2 and in Appendix B, where the categories are not
+in one universe.
 
-* **Lemma 7.2(1)** (`lem:mates_bijection`, item 1): the square of Hom-bijections
-  `Hom(F'H, KF) ≅ Hom(H, G'KF)`, `Hom(F'H, KF) ≅ Hom(F'HG, K)`,
-  `Hom(H, G'KF) ≅ Hom(HG, G'K)`, `Hom(F'HG, K) ≅ Hom(HG, G'K)` commutes, and the
-  common diagonal is the mate map `mate` of `Prelim/Mates.lean`
-  (`mates_hom_square`, `mates_hom_square_eq_mate`).  The four bijections are the
-  Hom-equivalences of the whiskered adjunctions on functor categories
-  (`Adjunction.whiskerLeft`, `Adjunction.whiskerRight`), i.e. postcomposition
-  with `F' ⊣ G'` and precomposition with `F ⊣ G`.
-* **Lemma 7.4** (`lem:morph_adj`): `mate_eq_tfae`, the equivalence of (1) mates,
-  (2) the counit square, (3) the unit square and (4) the ladder of Hom-sets.
-  The equivalences (1) ⇔ (2) and (1) ⇔ (3) are deduced from Lemma 7.2(1): (2) says
-  that `α` and `β` agree in the corner `Hom(F'HG, K)` of the square and (3) that
-  they agree in the corner `Hom(H, G'KF)`.
-* **Remark 7.5(1)** (`rem:unit_counit_is_mate`): `unit_isMate`, `counit_isMate`.
-* **Lemma 7.6** (`lem:taking_conjugates_is_taking_mates_twice`):
-  `mateEquiv_trans_mateEquiv`.  This is Mathlib's `iterated_mateEquiv_conjugateEquiv`, restated as
-  an equality of the two bijections.
-* **Lemma 7.9** (`lem:conjugates_are_functorial`): `lemma_7_9_id`,
-  `conjugateEquiv_comp_of_eq`, reduced to Mathlib's `conjugateEquiv_id` and
-  `conjugateEquiv_comp` (proved there via `mateEquiv_vcomp`, not via the double
-  categories of Lemma 7.8, which is not formalized).
+## Main definitions
 
-Nothing is assumed: everything is proved from Mathlib.
+* `RelativeFM.matesHomTop`, `RelativeFM.matesHomLeft`, `RelativeFM.matesHomRight`,
+  `RelativeFM.matesHomBottom`: the four bijections of the square of Lemma 7.2(1), the
+  Hom-equivalences of the whiskered adjunctions on functor categories.
+* `RelativeFM.CounitSquare`, `RelativeFM.UnitSquare`, `RelativeFM.HomLadder`: conditions (2),
+  (3), (4) of Lemma 7.4.
 
-## Rendering
+## Main results
 
-* The paper states these results in an arbitrary 2-category `𝒯`; here they are
-  stated and proved for the 2-category of categories (Mathlib categories,
-  functors and natural transformations).  Lemma 7.4 (1) ⇔ (2) ⇔ (3), Lemma 7.6 and
-  Lemma 7.9 in an arbitrary bicategory, and their instances in `Triang`, are in
-  `Prelim/MatesBicategory.lean`.  Part (4) of Lemma 7.4 is in the paper only for
-  `Cat` anyway.
-* Mathlib composes functors diagrammatically: the paper's `F'H` is `H ⋙ F'`,
-  `KF` is `F ⋙ K`, `HG` is `G ⋙ H` and `G'K` is `K ⋙ G'`.  Whiskerings and the
-  associators/unitors of `Cat`, which are identities in the paper, are written
-  out (`Functor.associator`, `Functor.leftUnitor`, `Functor.rightUnitor`).
-* "Mates" (Definition 7.3(1)) is `mate adj adj' α = β` with `mate` from
-  `Prelim/Mates.lean` (definitionally Mathlib's `mateEquiv`).  "Conjugates"
-  (Definition 7.3(2)) is Mathlib's `conjugateEquiv`, which is `mateEquiv` with
-  identity vertical functors, composed with the unitors.
+* `RelativeFM.mates_hom_square`, `RelativeFM.mates_hom_square_eq_mate`: **Lemma 7.2**
+  (`lem:mates_bijection`), the square of Hom-bijections commutes and its diagonal is the mate.
+* `RelativeFM.mate_eq_tfae`: **Lemma 7.4** (`lem:morph_adj`), (1) ⇔ (2) ⇔ (3) ⇔ (4).  As in the
+  paper, (1) ⇔ (2) and (1) ⇔ (3) say that `α` and `β` have the same adjunct, in the corners
+  `Hom(F'HG, K)` and `Hom(H, G'KF)` of the square of Lemma 7.2(1), and (3) ⇔ (4) is the
+  naturality of `β`.
+* `RelativeFM.unit_isMate`, `RelativeFM.counit_isMate`: **Remark 7.5(1)**
+  (`rem:unit_counit_is_mate`).
+* `RelativeFM.mateEquiv_trans_mateEquiv`: **Lemma 7.6**
+  (`lem:taking_conjugates_is_taking_mates_twice`).
+* `RelativeFM.conjugateEquiv_comp_of_eq`: **Lemma 7.9** (`lem:conjugates_are_functorial`); the
+  first formula is Mathlib's `conjugateEquiv_id`.
+* `RelativeFM.isIso_conjugateEquiv_iff`, `RelativeFM.conjugateEquiv_inv_eq_inv`,
+  `RelativeFM.isIso_mate_iff_of_isEquivalence`: **Lemma 7.11(1), (3)**
+  (`lem:when_mate_correspondence_preserves_isos`); part (2) is `RelativeFM.isIso_mate_iff`
+  (`FourierMukai/Prelim/Mates.lean`).
+
+## Implementation notes
+
+* Mathlib composes functors diagrammatically: the paper's `F'H` is `H ⋙ F'`, `KF` is `F ⋙ K`,
+  `HG` is `G ⋙ H` and `G'K` is `K ⋙ G'`.  The associators and unitors of `Cat`, identities in
+  the paper, are written out.
+* "Mates" (Definition 7.3(1)) is `mate adj adj' α = β`, with `mate` from
+  `FourierMukai/Prelim/Mates.lean` (Mathlib's `mateEquiv`); "conjugates" (Definition 7.3(2)) is
+  Mathlib's `conjugateEquiv`.
+* Lemma 7.6 is Mathlib's `iterated_mateEquiv_conjugateEquiv`, and Lemma 7.9 is Mathlib's
+  `conjugateEquiv_id` and `conjugateEquiv_comp`.  Mathlib proves the latter from
+  `mateEquiv_vcomp`, the compatibility of mates with the paper's horizontal composition of
+  squares, which is the content of Lemma 7.8 (`RelativeFM.mateEquiv_sqHComp`,
+  `FourierMukai/Prelim/MatesDouble.lean`) from which the paper deduces Lemma 7.9.
+
+## References
+
+* E. Guisado Villalgordo, P. Lank, *Relative Fourier–Mukai theory for algebraic spaces*
+* S. Mac Lane, *Categories for the working mathematician*, IV.7
+
+## Tags
+
+mate, conjugate, adjunction
 -/
 
 @[expose] public section
@@ -296,8 +309,9 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 /-- **Lemma 7.9** (`lem:conjugates_are_functorial`), second formula: if
 `(α : F' ⟶ F, β : G ⟶ G')` and `(α' : F'' ⟶ F', β' : G' ⟶ G'')` are pairs of
 conjugates, then so is `(α ∘ α', β' ∘ β)` (Mathlib: `(α' ≫ α, β ≫ β')`).
-This is Mathlib's `conjugateEquiv_comp`; the paper's proof via Lemma 7.8 (double
-categories) is not used. -/
+This is Mathlib's `conjugateEquiv_comp`, which Mathlib deduces from `mateEquiv_vcomp`, the
+compatibility of mates with horizontal pasting of Lemma 7.8; the first formula is Mathlib's
+`conjugateEquiv_id`. -/
 theorem conjugateEquiv_comp_of_eq (adj : F ⊣ G) (adj' : F' ⊣ G') (adj'' : F'' ⊣ G'')
     {α : F' ⟶ F} {β : G ⟶ G'} {α' : F'' ⟶ F'} {β' : G' ⟶ G''}
     (h : conjugateEquiv adj adj' α = β) (h' : conjugateEquiv adj' adj'' α' = β') :

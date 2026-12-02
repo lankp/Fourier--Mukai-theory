@@ -21,8 +21,6 @@ condition "some finite stage `n` of the envelope is everything" (`EssentiallyDen
 and the general `isIso_app_of_precomp_triangEnvelopeIter`) is proved at the same
 time and is what the argument uses.
 
-The proof was found by a member of the Ultramath run `smwufdjq4` (direction D7).
-
 ## Main results
 
 * `RelativeFM.EssentiallyDense`, `RelativeFM.EssentiallyDense₀`

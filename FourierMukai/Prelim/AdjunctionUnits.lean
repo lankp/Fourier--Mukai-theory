@@ -19,8 +19,7 @@ E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for algebrai
 * **Lemma-Definition 7.10** (`def:adj_equiv`), the equivalence of the four conditions
   defining an adjoint equivalence.
 
-## What is proved
-
+## Main results
 For Lemma C.1, with `adj : F ⊣ G` (in `Cat`, except where stated):
 
 * (1) `Adjunction.twist adj β`: for `β : G ≅ G` the pair
@@ -55,8 +54,7 @@ For Lemma-Definition 7.10:
   `RepresentablyFullyFaithful F ∧ RepresentablyFullyFaithful G`,
   `IsIso adj.unit ∧ IsIso adj.counit` are equivalent (`List.TFAE`).
 
-## Rendering
-
+## Implementation notes
 * **Ambient 2-category.**  The paper states both results in an arbitrary 2-category `𝒯`.
   Part (1) of Lemma C.1 is proved in that generality here, for an arbitrary Mathlib
   bicategory (`RelativeFM.Bicategorical.twist`; a strict 2-category is a special case), and
@@ -88,7 +86,7 @@ namespace RelativeFM
 
 open CategoryTheory CategoryTheory.Functor
 
-universe w w' v₁ v₂ u₁ u₂
+universe w w' v₁ v₂ v₃ u₁ u₂ u₃
 
 variable {C : Type u₁} {C' : Type u₂} [Category.{v₁} C] [Category.{v₂} C']
 
@@ -246,7 +244,7 @@ namespace Bicategorical
 
 open CategoryTheory.Bicategory
 
-variable {B : Type*} [CategoryTheory.Bicategory B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+variable {B : Type u₁} [CategoryTheory.Bicategory.{w, v₁} B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
 
 /-- **Lemma C.1 (1)** (`cmp:lem:units`), in an arbitrary bicategory `B` (in particular in a
 strict 2-category).  If `f ⊣ g` with unit `η : 𝟙 a ⟶ f ≫ g` and counit `ε : g ≫ f ⟶ 𝟙 b`
@@ -324,7 +322,7 @@ instance PointCat.category : Category.{w'} PointCat.{w} where
 
 /-- If postcomposition with `F` is full and faithful on functors out of a category `D` with an
 object, then `F` is full and faithful (evaluate at constant functors). -/
-theorem full_faithful_of_whiskeringRight (F : C ⥤ C') {D : Type*} [Category* D] (d : D)
+theorem full_faithful_of_whiskeringRight (F : C ⥤ C') {D : Type u₃} [Category.{v₃} D] (d : D)
     [((whiskeringRight D C C').obj F).Full] [((whiskeringRight D C C').obj F).Faithful] :
     F.Full ∧ F.Faithful := by
   refine ⟨⟨fun {X Y} f => ?_⟩, ⟨fun {X Y} f g hfg => ?_⟩⟩

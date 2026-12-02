@@ -52,3 +52,27 @@ RelativeFM.lemma_B10_equivalence	RelativeFM.isEquivalence_iff_exists_isTrinatura
 RelativeFM.lemma_2_4	RelativeFM.isPaperGenerator_iff_localizingClosure_eq_top
 RelativeFM.lemma_2_5	RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence
 RelativeFM.lemma_2_5_of_tag09SN	RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN
+# Mathlib's name for the bijection in the name of the comparison lemma
+RelativeFM.mate_eq_categoryTheory_mateEquiv	RelativeFM.mate_eq_mateEquiv
+# Lemma 7.11(1), inverse formula: moved to Prelim/MatesCalculus.lean, next to the rest of 7.11
+RelativeFM.BaseChangeMates.conjugateEquiv_inv_eq_inv	RelativeFM.conjugateEquiv_inv_eq_inv
+#
+# Removed (not renamed): duplicates of Mathlib
+#   RelativeFM.lemma_7_9_id, RelativeFM.Bicategorical.lemma_7_9_id, RelativeFM.Triang.lemma_7_9_id
+#     = CategoryTheory.conjugateEquiv_id / CategoryTheory.Bicategory.conjugateEquiv_id
+#     (index entry GL26.lemma_7_9_id)
+#   RelativeFM.mateInv = (CategoryTheory.mateEquiv adj adj').symm, with
+#     RelativeFM.mateInv_eq_categoryTheory_mateEquiv_symm, RelativeFM.mateInv_app
+#     (Mathlib: mateEquiv_symm_apply), RelativeFM.mateInv_mate, RelativeFM.mate_mateInv
+#     (Equiv.symm_apply_apply, Equiv.apply_symm_apply)
+#   RelativeFM.matesEquiv = CategoryTheory.mateEquiv; RelativeFM.mate_bijective
+#     ((mateEquiv adj adj').bijective); RelativeFM.mate_eq_iff (Equiv.apply_eq_iff_eq_symm_apply)
+# Removed: auxiliary lemmas of the former direct proof of Lemma B.4 and Lemma B.5(1)
+# (Prelim/AppendixB.lean), now proved from Lemma 7.4 and Lemma 7.11(3)
+#   RelativeFM.Trans.unit_mate (Mathlib: unit_mateEquiv), RelativeFM.Trans.mate_counit
+#     (Mathlib: mateEquiv_counit), RelativeFM.Trans.eq_mate_of_unit,
+#     RelativeFM.Trans.eq_mate_of_counit, RelativeFM.Trans.UnitSquare
+#     (RelativeFM.UnitSquare adj adj ξ.hom ζ.inv), RelativeFM.Trans.areMates_iff_unitSquare,
+#     RelativeFM.Trans.counitTransnatural_iff_areMates, RelativeFM.Trans.homSquare_iff_unitSquare,
+#     RelativeFM.Trans.mate_homSquare
+#   RelativeFM.Trans.unitTransnatural_iff_unitSquare is restated with RelativeFM.UnitSquare

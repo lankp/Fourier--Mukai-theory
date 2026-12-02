@@ -45,8 +45,6 @@ equivalence restricts to compacts; conversely the unit and counit are trinatural
 Besides the main theorem the file provides, and these are used elsewhere in the
 development: `Trinatural.ofNatTrans`, `NatTrans.isIso_app_of_isColimit`, and the criterion
 `ObjectProperty.isIso_of_localizingGenerator_postcomp_bijective`.
-
-Found by a member of the Ultramath run `smwufdjq4` (direction D8).
 -/
 
 @[expose] public section

@@ -493,8 +493,9 @@ lemma unitTransnatural_commShiftIso [G.CommShift ℤ]
     Functor.id_obj, Functor.comp_obj, id_comp] at this
   simpa using this.symm
 
-omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
-  [Pretriangulated D] [F.IsTriangulated] in
+omit [HasZeroObject C] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] [HasZeroObject D] [Preadditive D]
+  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D] [F.IsTriangulated] in
 /-- **Lemma B.10(1)** (`lem:triadjoint_iff_adjoint`), uniqueness: for an adjunction `F ⊣ G` in
 `Cat` with unit `η`, where `(F, ξ)` is a functor of categories with translation, there is a
 unique natural isomorphism `ζ : G T ≅ T G` such that `η` is transnatural.  The proof is the

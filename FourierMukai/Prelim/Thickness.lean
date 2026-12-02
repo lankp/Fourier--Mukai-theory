@@ -21,10 +21,8 @@ The key observation is that no triangulated or additive structure is needed for
 this part: naturality exhibits the component at a retract of `Y` as a retract of
 the arrow `η.app Y`, and isomorphisms are stable under retracts of arrows.
 
-The proof of `isIso_app_of_retract` was found by a member of the Ultramath run
-`smwufdjq4` (direction D4); the generator corollary at the end is a consequence
-used repeatedly in the paper (an isomorphism only has to be checked on a
-classical generator).
+The generator corollary at the end is a consequence used repeatedly in the paper (an isomorphism
+only has to be checked on a classical generator).
 
 ## Main results
 
@@ -39,7 +37,9 @@ namespace RelativeFM
 
 open CategoryTheory Limits Pretriangulated
 
-variable {C D : Type*} [Category* C] [Category* D]
+universe v₁ v₂ u₁ u₂
+
+variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
 /-- If a natural transformation is an isomorphism at `Y`, then it is an
 isomorphism at every retract of `Y`. -/

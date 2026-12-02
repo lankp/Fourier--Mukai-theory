@@ -47,7 +47,9 @@ namespace RelativeFM
 
 open CategoryTheory Limits Pretriangulated
 
-variable {C D : Type*} [Category* C] [Category* D]
+universe v₁ v₂ u₁ u₂
+
+variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]
   [Preadditive C] [Preadditive D]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [∀ (n : ℤ), (shiftFunctor D n).Additive]

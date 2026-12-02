@@ -28,8 +28,7 @@ in the form of AxiomMath/Stacks, and derives from it the generation statement us
   `RelativeWeakApprox.IsCompactAb`.  It is assumed as a hypothesis wherever it is used,
   never as an axiom.
 
-## What is proved
-
+## Main results
 * `isZero_of_rightOrthogonal_ofObj_punit_iff`: for the one-member family
   `fun _ : PUnit => G`, AxiomMath's right-orthogonality hypothesis of 09SN is exactly
   `RelativeWeakApprox.IsPaperGenerator G` (zero detection by the shifts of `G`).

@@ -41,8 +41,7 @@ This file formalizes, from
 
 Nothing is assumed: no Stacks field, no hypothesis beyond the paper's.
 
-## Rendering
-
+## Implementation notes
 * Objects are bundled at fixed universe levels: `TransCat.{v, u}` has underlying category in
   `Cat.{v, u}`.  Accordingly `Trans.areMates_tfae` is stated for categories `C C' : Type u` with
   morphisms in `Type v`; the universe-polymorphic form of conditions (1)–(4) and of the
@@ -56,7 +55,7 @@ Nothing is assumed: no Stacks field, no hypothesis beyond the paper's.
 
 @[expose] public section
 
-universe v u
+universe v u v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace RelativeFM
 
@@ -94,7 +93,8 @@ structure Hom₂ {X Y : TransCat.{v, u}} (f g : Hom X Y) : Type (max u v) where
 
 section transnat
 
-variable {C C' C'' : Type*} [Category* C] [Category* C'] [Category* C'']
+variable {C : Type u₁} {C' : Type u₂} {C'' : Type u₃}
+  [Category.{v₁} C] [Category.{v₂} C'] [Category.{v₃} C'']
   {T : C ⥤ C} {T' : C' ⥤ C'} {T'' : C'' ⥤ C''}
 
 lemma IsTransnatural.id {F : C ⥤ C'} (ξ : T ⋙ F ≅ F ⋙ T') : IsTransnatural ξ ξ (𝟙 F) := by
@@ -209,9 +209,10 @@ and all 2-cell operations (identities, vertical composition, whiskerings, associ
 unitors) are computed in `Cat`.
 
 Deviation (stronger): An object of `Trans` is a category with an arbitrary endofunctor `T`; the
-paper (Definition B.1, `def:cat_with_trans`) asks `T` to be an autoequivalence.  None of the
-2-categorical structure uses invertibility of `T`; the full sub-bicategory on the objects with `T`
-an equivalence is the paper's `Trans`, with the same structure. -/
+paper (Definition B.1, `def:cat_with_trans`) asks `T` to be an autoequivalence.  This is the
+generality of the remark after Lemma B.5 in GL26 (Lemma B.2 does not use that the translations
+are autoequivalences); the full sub-bicategory on the objects with `T` an equivalence is the
+paper's `Trans`, with the same structure. -/
 instance instBicategory : Bicategory.{max u v, max u v} TransCat.{v, u} where
   homCategory := homCategory
   whiskerLeft f _ _ η := ⟨Functor.whiskerLeft f.F η.τ, IsTransnatural.whiskerLeft f.ξ η.transnat⟩
@@ -485,8 +486,8 @@ counit `ε`.
 `C`, `C'` live in the universes of `TransCat.{v, u}`.  The universe-polymorphic form, with (5)
 in unit/counit form, is `Trans.areMates_tfae_isTransAdjunction`.
 
-Deviation (stronger): The translations `T`, `T'` are arbitrary endofunctors; the paper asks them to
-be autoequivalences (Definition B.1, `def:cat_with_trans`). -/
+As in the remark after Lemma B.5 in GL26, the translations `T`, `T'` are arbitrary
+endofunctors. -/
 theorem areMates_tfae :
     List.TFAE [AreMates adj ξ ζ, CounitTransnatural adj ξ ζ, UnitTransnatural adj ξ ζ,
       HomSquare adj ξ ζ, IsAdjunctionInTrans (Hom.of F ξ) (Hom.of G ζ) adj] := by

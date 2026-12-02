@@ -17,8 +17,7 @@ in a compactly generated triangulated category `T`, a compact object `G`
 compactly generates `T` if and only if the smallest localizing subcategory
 containing `G` is all of `T`.
 
-## Rendering
-
+## Implementation notes
 * "`G ∈ T^c`" is `RelativeWeakApprox.IsCompactAb G` (additive compactness).
 * "`G` compactly generates `T`" is zero detection by the shifts of `G`:
   `RelativeWeakApprox.IsPaperGenerator G`, i.e. `Hom(G⟦n⟧, E) = 0` for all `n : ℤ`
@@ -33,7 +32,7 @@ containing `G` is all of `T`.
   `IsLocalizingGenerator P ↔ localizingClosure P = ⊤`
   (`isLocalizingGenerator_iff_localizingClosure_eq_top`).
 
-## What is proved, and what is assumed
+## Main results
 
 * `isPaperGenerator_of_isLocalizingGenerator`: `⟨G⟩‾ = T ⇒ G detects zero`,
   unconditionally (no compactness, no coproducts, no compact generation).  For

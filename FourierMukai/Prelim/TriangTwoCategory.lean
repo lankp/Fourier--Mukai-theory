@@ -38,7 +38,7 @@ Nothing is assumed: no Stacks field, no hypothesis beyond the paper's.
 object of `Triang` (Mathlib's `HomotopyCategory` is triangulated); `Triang.nonempty_adjunction`:
 every object carries the identity triadjunction.
 
-## Rendering
+## Implementation notes
 
 * A triangulated category is a Mathlib pretriangulated category with shift by `ℤ` satisfying
   the octahedral axiom (`IsTriangulated`); the paper's translation `T` is
@@ -52,10 +52,8 @@ every object carries the identity triadjunction.
   (`RelativeFM.isTrinatural_tfae`) this is equivalent to the paper's trinaturality
   (`RelativeFM.IsTrinatural`) and to transnaturality for `ξ`.
 
-## Rendering
-
-Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying category in
-`Cat.{v, u}`.
+* Objects are bundled at fixed universe levels: `TriangCat.{v, u}` has underlying category in
+  `Cat.{v, u}`.
 
 ## Deviations
 

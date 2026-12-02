@@ -36,8 +36,7 @@ instance
 
 Nothing is assumed.
 
-## Rendering
-
+## Implementation notes
 * Bicategories are Mathlib's (weak) bicategories; the paper's strict 2-categories are a special
   case, and the coherence isomorphisms are handled by the `bicategory` tactic.
 * Mathlib writes `f ≫ g` for the paper's `G ∘ F`: the unit is `η : 𝟙 a ⟶ f ≫ g`, the counit
@@ -51,13 +50,15 @@ namespace RelativeFM
 
 open CategoryTheory CategoryTheory.Functor
 
+universe w v u
+
 /-! ### Lemma C.1 (2) in an arbitrary bicategory -/
 
 namespace Bicategorical
 
 open CategoryTheory.Bicategory
 
-variable {B : Type*} [CategoryTheory.Bicategory B] {a b : B} {f : a ⟶ b} {g g' : b ⟶ a}
+variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B] {a b : B} {f : a ⟶ b} {g g' : b ⟶ a}
 
 /-- The paper's `β = (Gε) ∘ (η'G)` (Lemma C.1 (2), `cmp:lem:units`) for adjunctions
 `adj = (η, ε) : f ⊣ g` and `adj' = (η', ε') : f ⊣ g'` in a bicategory; for `g' = g` it is the
@@ -189,8 +190,6 @@ end Bicategorical
 namespace Triang
 
 open CategoryTheory.Bicategory
-
-universe v u
 
 variable {X Y : TriangCat.{v, u}} {f : X ⟶ Y} {g : Y ⟶ X}
 

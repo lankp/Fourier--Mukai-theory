@@ -36,10 +36,13 @@ This file formalizes, from
     invertible comparison of Lemma C.1 (2) (`Bicategorical.unitsComparison`, two right
     adjoints of `f`) or its dual (`Bicategorical.leftComparison`, two left adjoints of `g`).
 
-Nothing is assumed.
+* **Lemma 7.11** (`lem:when_mate_correspondence_preserves_isos`) in an arbitrary bicategory:
+  `Bicategorical.isIso_conjugateEquiv_iff` and `Bicategorical.conjugateEquiv_inv_eq_inv` (1),
+  `Bicategorical.isIso_mateEquiv_iff` (2), `Bicategorical.isIso_mateEquiv_iff_of_isEquivalence`
+  (3), proved as in the paper: (1) from Lemma 7.9, (2) from the formulas of Lemma 7.2(2), (3) from
+  Lemma 7.6, (1) and (2).
 
-## Rendering
-
+## Implementation notes
 * Bicategories are Mathlib's (weak) bicategories; strict 2-categories are a special case.
 * In `𝒯 = Cat`, `RelativeFM.adjunction_isEquivalence_tfae` (`Prelim/AdjunctionUnits.lean`) states
 (1), (2) with
@@ -53,9 +56,11 @@ namespace RelativeFM
 
 open CategoryTheory CategoryTheory.Bicategory
 
+universe w v u
+
 namespace Bicategorical
 
-variable {B : Type*} [CategoryTheory.Bicategory B] {a b : B}
+variable {B : Type u} [CategoryTheory.Bicategory.{w, v} B] {a b : B}
 
 /-- A 1-morphism `f : a ⟶ b` of a bicategory is an **equivalence** (Lemma-Definition 7.10,
 `def:adj_equiv`, conditions (1), (2)) if it has a quasi-inverse: some `g : b ⟶ a` with
@@ -358,8 +363,6 @@ end MatesOfIsomorphisms
 end Bicategorical
 
 namespace Triang
-
-universe v u
 
 /-- **Lemma-Definition 7.10** (`def:adj_equiv`) in `𝒯 = Triang` (Definition B.8): for a
 triadjunction `f ⊣ g` (Definition B.9) with unit `η` and counit `ε`, (1) `f` is an equivalence
