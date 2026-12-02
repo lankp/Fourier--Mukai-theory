@@ -1,6 +1,5 @@
 import FourierMukai.Scheme.SupportedCoproductM1
 import FourierMukai.Scheme.FreeDerivedCoverM1
-import FourierMukai.Scheme.ColimitHomologyM4
 
 /-!
 # The principal supported Neeman `H⁰` cover
