@@ -6374,62 +6374,11 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 	\end{displaymath}
 	The leftmost square occurs from the fact that $\Delta_{f^\prime}$ is the base change of $\Delta_f$ along $t^\prime$ (see e.g.\ proof of \cite[\href{https://stacks.math.columbia.edu/tag/03KL}{Tag 03KL}]{StacksProject}).
 	%%NOTE: See Lem 2 of 'Magic Squares' in note folder.
-	Since $t$ is affine, base change tells us both $s$ and $t^\prime$ are affine, and hence representable by schemes.
-	By \cite[\href{https://stacks.math.columbia.edu/tag/07U8}{Tag 07U8}]{StacksProject}, there is an isomorphism
-	\begin{displaymath}
-		\begin{aligned}
-			\mathbf{R} (\Delta_{f^\prime})_\ast \mathbf{L} s^\ast \mathcal{O}_Y
-			&\cong \mathbf{R} (\Delta_{f^\prime})_\ast s^\ast \mathcal{O}_Y
-			\\&\cong \mathbf{R} (\Delta_{f^\prime})_\ast \mathcal{O}_{Y\times_X T}
-			\\&\cong (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y \\&\cong (t^\prime)^\ast (\Delta_f)_\ast \mathcal{O}_Y
-		\end{aligned}
-	\end{displaymath}
-	where $(t^\prime)^\ast$ is underived.
-
-	We want to show that the canonical morphism $\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y \to (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y$ is an isomorphism.
-	This amounts to checking that $\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y$ is concentrated in degree zero.
-	Since $\mathbf{R} t^\prime_\ast$ is $t$-exact and conservative, it suffices to check that $\mathbf{R} t^\prime_\ast \mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y$ is concentrated in degree zero.
-	Indeed, $t$-exactness gives
-	\begin{displaymath}
-		\mathcal{H}^i (\mathbf{R} t^\prime_\ast \mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y) \cong t^\prime_\ast \mathcal{H}^i (\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y),
-	\end{displaymath}
-	whereas conservativeness shows
-	\begin{displaymath}
-		t^\prime_\ast \mathcal{H}^i (\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y)\cong 0
-		\implies \mathcal{H}^i (\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y)\cong 0.
-	\end{displaymath}
-	By projection formula, we have
-	\begin{displaymath}
-		\mathbf{R} t^\prime_\ast \mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y \cong \mathbf{R} t^\prime_\ast \mathcal{O}_{Y\times_X Y \times_X T} \otimes^{\mathbf{L}}\mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y.
-	\end{displaymath}
-	Note that
-	\begin{displaymath}
-		\mathcal{O}_{Y\times_X Y \times_X T} \cong \mathbf{L}(f^\prime \circ p^\prime)^\ast \mathcal{O}_{T}.
-	\end{displaymath}
-	Using flat base change,
-	\begin{displaymath}
-		\begin{aligned}
-			\mathbf{R} t^\prime_\ast \mathcal{O}_{Y\times_X Y \times_X T}
-			&\cong \mathbf{R} t^\prime_\ast \mathbf{L}(f^\prime \circ p^\prime)^\ast \mathcal{O}_{T}
-			\\&\cong \mathbf{L}(f\circ p)^\ast \mathbf{R}t_\ast \mathcal{O}_{T}.
-		\end{aligned}
-	\end{displaymath}
-	Then we obtain:
-	\begin{displaymath}
-		\begin{aligned}
-			\mathbf{R} t^\prime_\ast
-			& \mathcal{O}_{Y\times_X Y \times_X T} \otimes^{\mathbf{L}}\mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y
-			\\&\cong \mathbf{L}(f\circ p)^\ast \mathbf{R}t_\ast \mathcal{O}_{T} \otimes^{\mathbf{L}}\mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y && \textrm{(use above)}
-			\\&\cong \mathbf{R} (\Delta_f)_\ast \mathbf{L} \Delta_f^\ast \mathbf{L}(f\circ p)^\ast \mathbf{R}t_\ast \mathcal{O}_{T} && \textrm{(projection formula)}
-			\\&\cong \mathbf{R} (\Delta_f)_\ast \mathbf{L}(f\circ p \circ \Delta_f)^\ast \mathbf{R}t_\ast \mathcal{O}_{T} && \textrm{(pseudofunctoriality)}
-			\\&\cong \mathbf{R} (\Delta_f)_\ast \mathbf{L}f^\ast \mathbf{R}t_\ast \mathcal{O}_{T} && (p \circ \Delta_f = 1_Y).
-		\end{aligned}
-	\end{displaymath}
-	Since $t$ is affine, the canonical morphism $t_\ast \mathcal{O}_{T} \to \mathbf{R}t_\ast \mathcal{O}_{T}$ is an isomorphism.
-	Moreover, $f$ is flat, and so the canonical morphism $f^\ast \mathbf{R}t_\ast \mathcal{O}_{T} \to \mathbf{L}f^\ast \mathbf{R}t_\ast \mathcal{O}_{T}$ is an isomorphism.
-	Hence, $\mathbf{L}f^\ast \mathbf{R}t_\ast \mathcal{O}_{T}$ is concentrated in degree zero.
-	As $\Delta_f$ is affine, the canonical morphism $(\Delta_f)_\ast \mathbf{L}f^\ast \mathbf{R}t_\ast \mathcal{O}_{T} \to \mathbf{R} (\Delta_f)_\ast \mathbf{L}f^\ast \mathbf{R}t_\ast \mathcal{O}_{T}$ is an isomorphism.
-	Thus, $\mathbf{R}^j (\Delta_f)_\ast \mathbf{L}f^\ast \mathbf{R}t_\ast \mathcal{O}_{T}\cong 0$ for all $j\not=0$.
+	One can argue via affine base change \cite[\href{https://stacks.math.columbia.edu/tag/07U8}{Tag 07U8}]{StacksProject}, using that $t$ is affine, but we provide a different argument.
+	We show that the base change morphism $\mathbf{L} (t^\prime)^\ast \mathbf{R} (\Delta_f)_\ast \mathcal{O}_Y \to \mathbf{R} (\Delta_{f^\prime})_\ast \mathbf{L} s^\ast \mathcal{O}_Y \cong \mathbf{R} (\Delta_{f^\prime})_\ast \mathcal{O}_{Y\times_X T}$ of the leftmost square is an isomorphism.
+	Since $f$ is flat, $Y$ and $Y\times_X Y \times_X T$ are tor-independent over $Y \times_X Y$ \cite[\href{https://stacks.math.columbia.edu/tag/0CTQ}{Tag 0CTQ}]{StacksProject}.
+	Since $f$ is proper, it is separated, and so $\Delta_f$ is quasi-compact and quasi-separated.
+	Hence, the base change morphism is an isomorphism by \cite[\href{https://stacks.math.columbia.edu/tag/08IR}{Tag 08IR}]{StacksProject}.
 
 	Recall the natural isomorphism $\mathbf{L}(t^\prime)^\ast \mathcal{O}_{Y\times_X Y} \cong \mathcal{O}_{Y\times_X Y \times_X T}$.
 	There is a morphism of distinguished triangles
