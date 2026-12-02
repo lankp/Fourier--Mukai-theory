@@ -784,7 +784,8 @@ theorem isLE_derivedAssociated_iff (hq : Affine.Tag06Z0QcohInput B S hS)
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1000000 in
 /-- **Corollary 1.2** (`cor:weak_approx_spaces`), affine base case, **standard W.A.** (Definition
-5.3): an affine algebraic space `h_U` satisfies standard W.A.  For `T = V(I)`, `I` finitely
+5.3; Neeman 2024, Theorem 3.2(iii,iv), for affine schemes, which LP26 cites for the affine `V` of
+the induction): an affine algebraic space `h_U` satisfies standard W.A.  For `T = V(I)`, `I` finitely
 generated (`exists_fg_eq_zeroLocusPoints`), the module model carries weak approximation data with
 the standard `t`-structure (`exists_affineData_standard`); they are transported to
 `D_{qc,V(I)}(h_U)` along `D_{V(I)}(R) ≌ D_{qc,V(I)}(h_U)` (`Affine.supportedComparison`), whose
@@ -895,10 +896,7 @@ proof establishes ("We establish standard W.A., which is stronger than the first
 
 Proof: LP26's induction (Stacks 09IT), with Proposition 5.8 in its
 standard form (`proposition_5_8_standard`), the affine case `satisfiesStandardWA_space` and
-`satisfiesStandardWA_of_iso`.
-
-Deviation (proof): as for `corollary_1_2`, the induction starts at the empty open subspace, not
-at the schematic locus of `X`. -/
+`satisfiesStandardWA_of_iso`. -/
 theorem corollary_1_2_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
