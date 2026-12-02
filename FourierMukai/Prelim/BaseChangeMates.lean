@@ -234,6 +234,7 @@ Proof as in the paper: `λ_□` is the composite `L(p')^*Lq^* ≅ L(p' ≫ q)^* 
 L(q')^*Lp^*`; the outer factors are conjugate to the corresponding factors of `ρ_□` by `conj_comp`
 (Lipman (3.6.2)) and its inverse form (Lemma 7.11(1)), the middle `eqToHom` is self-conjugate, and
 conjugates of composites compose (Lemma 7.9, Mathlib `conjugateEquiv_comp`). -/
+@[paper GL26 "lem:pseudofunctoriality_isos_are_conjugate" "abstract setting"]
 theorem conjugateEquiv_lam (sq : CommSq p' q' q p) :
     conjugateEquiv ((P.adj p).comp (P.adj q')) ((P.adj q).comp (P.adj p')) (P.lam sq).hom =
       (P.rho sq).hom := by
@@ -258,6 +259,7 @@ Proof as in the paper: Lemma 7.12 and Lemma 7.6 (Mathlib `iterated_mateEquiv_con
 
 This is exactly the field `BaseChangeCoherenceData.pushConjugate` of `Scheme/Duality.lean` for
 `pushComp := ρ_□`. -/
+@[paper GL26 "def:upper_star_lower_star_bc" "abstract setting"]
 theorem thetaLeftMate_eq_theta (sq : CommSq p' q' q p) : P.thetaLeftMate sq = P.theta sq := by
   have h := iterated_mateEquiv_conjugateEquiv (P.adj p) (P.adj p') (P.adj q) (P.adj q')
     (P.lam sq).hom
@@ -277,6 +279,7 @@ variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' 
 `Rp'_* ⊣ (p')^×`, the `_*`-`^×` base change morphism `ξ_□ : Rq'_*(p')^× ⟶ p^× Rq_*` is the right
 conjugate of `θ_□`.  Same formula as `BaseChangeSquare.lowerStarUpperCross` in
 `Scheme/Duality.lean`. -/
+@[paper GL26 "def:lower_star_upper_cross_bc" "abstract setting"]
 def xi (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp') :
     Cp' ⋙ P.push q' ⟶ P.push q ⋙ Cp :=
   conjugateEquiv ((P.adj q').comp cp') (cp.comp (P.adj q)) (P.theta sq)
@@ -312,6 +315,7 @@ noncomputable def betaLeftMate (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp)
 agree.
 Proof as in the paper: Lemma 7.11(1) (`conjugateEquiv_inv_eq_inv`) and Lemma 7.6 (Mathlib
 `iterated_mateEquiv_conjugateEquiv`) for the square with sides `Rq_*`, `(p')^×`, `p^×`, `Rq'_*`. -/
+@[paper GL26 "def:upper_star_upper_cross_bc" "abstract setting"]
 theorem betaLeftMate_eq_beta (sq : CommSq p' q' q p) (cp : P.push p ⊣ Cp) (cp' : P.push p' ⊣ Cp')
     [IsIso (P.theta sq)] : P.betaLeftMate sq cp cp' = P.beta sq cp cp' := by
   have h := iterated_mateEquiv_conjugateEquiv cp cp' (P.adj q') (P.adj q) (inv (P.theta sq))
@@ -403,6 +407,7 @@ Lemma 7.8 used), naturality of mates in the vertical functors (`mateEquiv_whiske
 identification of `λ` of the rectangle with the pasting of the `λ`s of the squares, which uses the
 associativity of `pull` three times (`lam_vert_comp_app`).  The paper uses 7.13(1) and the
 associativity of `push` instead; the two routes are equivalent by Lemma 7.13. -/
+@[paper GL26 "lem:base_change_mates_pasting" "abstract setting, (1)"]
 theorem theta_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f) :
     P.theta (sl.vert_comp sr) =
       whiskerLeft (P.push f) (P.pullComp h' h).hom ≫ (Functor.associator _ _ _).inv ≫
@@ -434,6 +439,7 @@ Proof: `ξ` is the conjugate of `θ` (Definition 7.14); conjugate the formula of
 factor (Mathlib `conjugateEquiv_comp`, `conjugateEquiv_whiskerLeft`, `conjugateEquiv_whiskerRight`,
 `conjugateEquiv_associator_hom`), using `conj_comp` for the two pseudofunctoriality factors.  The
 triangle-identity computation of the paper's proof is contained in Mathlib's whiskering lemmas. -/
+@[paper GL26 "lem:base_change_mates_pasting" "abstract setting, (2)"]
 theorem xi_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
     {Cf : P.obj Y ⥤ P.obj X} {Cf' : P.obj Y' ⥤ P.obj X'} {Cf'' : P.obj Y'' ⥤ P.obj X''}
     (cf : P.push f ⊣ Cf) (cf' : P.push f' ⊣ Cf') (cf'' : P.push f'' ⊣ Cf'') :

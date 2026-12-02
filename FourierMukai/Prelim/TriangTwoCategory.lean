@@ -170,6 +170,7 @@ def isoMk {X Y : TriangCat.{v, u}} {f g : X ⟶ Y} (e : f.F ≅ g.F)
 functors and 2-cells trinatural transformations; all 2-cell operations (identities, vertical
 composition, whiskerings, associators, unitors) are computed in `Cat`, and they preserve
 compatibility with the shifts (Mathlib's `NatTrans.CommShift` instances). -/
+@[paper GL26 "def:triang"]
 instance instBicategory : Bicategory.{max u v, max u v} TriangCat.{v, u} where
   homCategory := homCategory
   whiskerLeft f _ _ η := ⟨Functor.whiskerLeft f.F η.τ⟩

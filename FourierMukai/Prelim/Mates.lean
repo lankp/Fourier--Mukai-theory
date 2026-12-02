@@ -2,6 +2,7 @@
 Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import FourierMukai.Tags.Attribute
 import Mathlib.CategoryTheory.Adjunction.Mates
 
 /-!
@@ -59,6 +60,7 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {B : Type u₄}
 `adj' : F' ⊣ G'` (GL26 **Lemma 7.2(2)**, `lem:mates_bijection`; Definition 7.3):
 `(G ⋙ H) ◁ adj'.unit`, then `G ◁ (α ▷ G')`, then `adj.counit ▷ (K ⋙ G')`, with the associators and
 unitors inserted.  It is the function underlying Mathlib's `mateEquiv` (`mate_eq_mateEquiv`). -/
+@[paper GL26 "lem:mates_bijection2" "for functors, the right mate"]
 def mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) :
     G ⋙ H ⟶ K ⋙ G' :=
   (rightUnitor _).inv ≫
@@ -104,6 +106,7 @@ theorem isIso_of_isIso_mate (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' �
 /-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos`) for functors: if both
 adjunctions are adjoint equivalences, the mate correspondence preserves and reflects
 isomorphisms. -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos2" "for functors"]
 theorem isIso_mate_iff (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
     [IsIso adj.unit] [IsIso adj.counit] [IsIso adj'.unit] [IsIso adj'.counit] :
     IsIso (mate adj adj' α) ↔ IsIso α :=

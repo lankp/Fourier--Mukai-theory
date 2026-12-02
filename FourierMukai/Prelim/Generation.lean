@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Triangulated.Generators
 import Mathlib.CategoryTheory.Triangulated.Subcategory
+import FourierMukai.Tags.Attribute
 
 /-!
 # Generation in triangulated categories (paper, Section 2.1)

@@ -170,6 +170,7 @@ with small (`Type v₁`-indexed) coproducts satisfying Stacks 09SN, and `G` a co
 the shifts of `G`, `IsPaperGenerator G`) if and only if `⟨G⟩‾ = C`.
 
 The comparison with the paper is recorded at `Spaces.Stacks.lemma_2_4`. -/
+@[paper GL26 "lem:localizing_iff_cpt_gen" "Stacks 09SN as a hypothesis"]
 theorem isPaperGenerator_iff_localizingClosure_eq_top [HasCoproducts.{v₁} C] (h09SN : Tag09SN C)
     {G : C} (hG : IsCompactAb G) :
     IsPaperGenerator G ↔
@@ -205,6 +206,8 @@ compacts.  `F ⊣ G` with `F` exact and `G` preserving small coproducts; then `F
 equivalence iff its restriction to compact objects is.  Reduced to
 `isEquivalence_iff_compactRestriction_isEquivalence` through
 `singlyCompactlyGenerated_iff`. -/
+@[paper GL26 "lem:equivalence_or_fully_faithful_via_compacts"
+  "zero-detection form, Stacks 09SN as a hypothesis"]
 theorem isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN [HasCoproducts.{v₁} C]
 [HasCoproducts.{v₁} D]
     (h09SN_C : Tag09SN C) (h09SN_D : Tag09SN D)

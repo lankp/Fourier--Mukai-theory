@@ -2,6 +2,7 @@
 Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import FourierMukai.Tags.Attribute
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import Mathlib.CategoryTheory.Adjunction.Mates
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
@@ -100,7 +101,7 @@ variable {F : C ⥤ C'} {G : C' ⥤ C}
 `β : G ≅ G`, then `F ⊣ G` with unit `(βF) ∘ η` and counit `ε ∘ (Fβ⁻¹)`.  In Mathlib's
 diagrammatic notation the unit is `η ≫ whiskerLeft F β.hom` and the counit is
 `whiskerRight β.inv F ≫ ε`. -/
-@[simps]
+@[simps, paper GL26 "cmp:lem:units" "for functors, (1)"]
 def twist (adj : F ⊣ G) (β : G ≅ G) : F ⊣ G where
   unit := adj.unit ≫ whiskerLeft F β.hom
   counit := whiskerRight β.inv F ≫ adj.counit
@@ -252,7 +253,7 @@ strict 2-category).  If `f ⊣ g` with unit `η : 𝟙 a ⟶ f ≫ g` and counit
 `η ≫ f ◁ β.hom` (the paper's `(βF) ∘ η`) and counit `β.inv ▷ f ≫ ε` (the paper's
 `ε ∘ (Fβ⁻¹)`).  The proof is the paper's whiskering computation, with the interchange law
 `whisker_exchange` and the coherence tactic `bicategory`. -/
-@[simps]
+@[simps, paper GL26 "cmp:lem:units" "(1)"]
 def twist (adj : CategoryTheory.Bicategory.Adjunction f g) (β : g ≅ g) :
     CategoryTheory.Bicategory.Adjunction f g where
   unit := adj.unit ≫ f ◁ β.hom
@@ -288,6 +289,7 @@ adjunction structures on `F ⊣ G`, and `β = (Gε) ∘ (η'G)` (`unitsCompariso
 Then `β` is invertible, and an automorphism `γ` of `G` satisfies `η' = (γF) ∘ η` iff it
 satisfies `ε' = ε ∘ (Fγ⁻¹)` iff `γ = β`; `β` satisfies both.  Part (1) of the lemma is
 `RelativeFM.Adjunction.twist`. -/
+@[paper GL26 "cmp:lem:units" "for functors"]
 theorem unitsComparisonIso_spec {F : C ⥤ C'} {G : C' ⥤ C} (adj adj' : F ⊣ G) :
     IsIso (unitsComparison adj adj') ∧
     adj'.unit = adj.unit ≫ whiskerLeft F (unitsComparisonIso adj adj').hom ∧
@@ -374,6 +376,7 @@ theorem representablyFullyFaithful_right_iff_isIso_counit (adj : F ⊣ G) :
 `η` and counit `ε`, the following are equivalent:
 (1) `F` is an equivalence; (2) `G` is an equivalence; (3) `F` and `G` are representably
 fully faithful; (4) `η` and `ε` are isomorphisms. -/
+@[paper GL26 "def:adj_equiv" "for functors"]
 theorem adjunction_isEquivalence_tfae (adj : F ⊣ G) :
     List.TFAE [F.IsEquivalence, G.IsEquivalence,
       RepresentablyFullyFaithful.{w, w'} F ∧ RepresentablyFullyFaithful.{w, w'} G,

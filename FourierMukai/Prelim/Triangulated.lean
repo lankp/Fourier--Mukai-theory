@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Triangulated.Subcategory
 import Mathlib.CategoryTheory.Triangulated.Functor
+import FourierMukai.Tags.Attribute
 
 /-!
 # Trinatural transformations and the iso-locus of a natural transformation
@@ -207,6 +208,7 @@ instance isoLocus_isTriangulatedClosed₂ : η.isoLocus.IsTriangulatedClosed₂ 
 /-- **Lemma 2.3(2)** (triangulated part): for a trinatural transformation `η`
 between triangulated functors, the full subcategory of objects at which `η` is an
 isomorphism is a triangulated subcategory. -/
+@[paper GL26 "lem:subcat_where_trinat_is_iso_is_localizing" "(triangulated)"]
 instance isoLocus_isTriangulated : η.isoLocus.IsTriangulated := {}
 
 end Trinatural

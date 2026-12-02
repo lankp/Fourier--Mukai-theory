@@ -78,6 +78,7 @@ instance (priority := 100) hasCoproductsOfShape_nat [HasCoproducts.{v} D] :
 `CategoryTheory.Pretriangulated.IsHomotopyColimit`: `K` is a homotopy colimit of the
 sequence `F` if there is a distinguished triangle
 `∐ F → ∐ F → K → (∐ F)⟦1⟧` whose first map is `1 - shift`. -/
+@[paper Stacks "090Z"]
 def IsHomotopyColimit (F : ℕ ⥤ D) [HasCoproduct F.obj] (K : D) : Prop :=
   ∃ (p : ∐ F.obj ⟶ K) (q : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧),
     Triangle.mk (Sigma.desc fun n ↦ Sigma.ι F.obj n -
@@ -95,6 +96,7 @@ Verbatim from AxiomMath/Stacks
 (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CellStructure.lean`), with
 AxiomMath's `IsCompactObject.{v}` replaced by `RelativeWeakApprox.IsCompactAb`; see the
 module docstring for the comparison of the two compactness notions. -/
+@[paper Stacks "09SN" "as a hypothesis"]
 def Tag09SN (D : Type u) [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [HasCoproducts.{v} D] :
     Prop :=

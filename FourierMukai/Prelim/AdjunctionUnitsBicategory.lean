@@ -173,6 +173,7 @@ theorem counit_eq_iff (adj adj' : CategoryTheory.Bicategory.Adjunction f g) (γ 
 `β = (Gε) ∘ (η'G)` (`unitsComparison adj adj'`).  Then `β` is invertible, and an automorphism
 `γ` of `g` satisfies `η' = (γF) ∘ η` iff it satisfies `ε' = ε ∘ (Fγ⁻¹)` iff `γ = β`; `β`
 satisfies both.  Part (1) is `Bicategorical.twist`. -/
+@[paper GL26 "cmp:lem:units" "(2)"]
 theorem unitsComparisonIso_spec (adj adj' : CategoryTheory.Bicategory.Adjunction f g) :
     IsIso (unitsComparison adj adj') ∧
     adj'.unit = adj.unit ≫ f ◁ (unitsComparisonIso adj adj').hom ∧
@@ -199,6 +200,7 @@ triadjunctions `adj, adj' : f ⊣ g` (adjunctions in the 2-category `Triang`, De
 `Bicategorical.twist adj β` is a triadjunction with unit `(βF) ∘ η` and counit `ε ∘ (Fβ⁻¹)`;
 (2) `β = (Gε) ∘ (η'G)` is an invertible 2-morphism of `Triang`, and it is the unique one with
 `η' = (βF) ∘ η`, equivalently `ε' = ε ∘ (Fβ⁻¹)`. -/
+@[paper GL26 "cmp:lem:units" "in Triang"]
 theorem twist_and_unitsComparisonIso_spec (adj adj' : Bicategory.Adjunction f g) :
     (∀ β : g ≅ g, (Bicategorical.twist adj β).unit = adj.unit ≫ f ◁ β.hom ∧
       (Bicategorical.twist adj β).counit = β.inv ▷ f ≫ adj.counit) ∧

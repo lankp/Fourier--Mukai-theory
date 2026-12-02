@@ -259,6 +259,7 @@ theorem isIso_unit_counit_of_isEquivalence_right
 adjunction `f ⊣ g` with unit `η` and counit `ε`, the following are equivalent:
 (1) `f` is an equivalence; (2) `g` is an equivalence; (3) `f` and `g` are representably fully
 faithful; (4) `η` and `ε` are isomorphisms. -/
+@[paper GL26 "def:adj_equiv"]
 theorem adjunction_isEquivalence_tfae (adj : CategoryTheory.Bicategory.Adjunction f g) :
     List.TFAE [IsEquivalence f, IsEquivalence g,
       RepresentablyFullyFaithful f ∧ RepresentablyFullyFaithful g,
@@ -286,6 +287,7 @@ variable {c d : B} {l₁ l₂ : c ⟶ d} {r₁ r₂ : d ⟶ c}
 `lem:conjugates_are_functorial`): Mathlib's `Bicategory.conjugateEquiv_iso` and
 `Bicategory.conjugateEquiv_of_iso`, both from `Bicategory.conjugateEquiv_comp` and
 `Bicategory.conjugateEquiv_id`. -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos1"]
 theorem isIso_conjugateEquiv_iff (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (α : l₂ ⟶ l₁) :
     IsIso (conjugateEquiv adj₁ adj₂ α) ↔ IsIso α :=
   ⟨fun _ => conjugateEquiv_of_iso adj₁ adj₂ α, fun _ => inferInstance⟩
@@ -293,6 +295,7 @@ theorem isIso_conjugateEquiv_iff (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r�
 /-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos`) in a bicategory, the
 formula `\overline{α⁻¹} = \overline{α}⁻¹`: the conjugate of the inverse of an isomorphism is the
 inverse of its conjugate (Mathlib's `Bicategory.conjugateEquiv_comm`, that is, Lemma 7.9). -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos1" "(inverse)"]
 theorem conjugateEquiv_inv_eq_inv (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (α : l₂ ⟶ l₁) [IsIso α] :
     conjugateEquiv adj₂ adj₁ (inv α) = inv (conjugateEquiv adj₁ adj₂ α) :=
   IsIso.eq_inv_of_hom_inv_id (conjugateEquiv_comm adj₁ adj₂ (IsIso.inv_hom_id α))
@@ -323,6 +326,7 @@ theorem isIso_mateEquiv_symm (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (
 /-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos`) in a bicategory: if
 `l₁ ⊣ r₁` and `l₂ ⊣ r₂` are adjoint equivalences (Lemma-Definition 7.10, `def:adj_equiv`: unit
 and counit are isomorphisms), then `α` is an isomorphism if and only if its right mate is. -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos2"]
 theorem isIso_mateEquiv_iff (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (α : g ≫ l₂ ⟶ l₁ ≫ h)
     [IsIso adj₁.unit] [IsIso adj₁.counit] [IsIso adj₂.unit] [IsIso adj₂.counit] :
     IsIso (mateEquiv adj₁ adj₂ α) ↔ IsIso α :=
@@ -347,6 +351,7 @@ quasi-inverses `g'`, `h'`; by Lemma 7.6 (`mateEquiv_trans_mateEquiv`) for the sq
 adjoints `r₁`, `h`, `g`, `r₂`, the right mate of `α` is the conjugate of the left mate
 `α₀ : l₂ ≫ h' ⟶ g' ≫ l₁` of `α` with respect to `g' ⊣ g` and `h' ⊣ h`; conjugation preserves and
 reflects isomorphisms by (1), and so does `α₀ ↦ α` by (2). -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos3"]
 theorem isIso_mateEquiv_iff_of_isEquivalence (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂)
     (α : g ≫ l₂ ⟶ l₁ ≫ h) (hg : IsEquivalence g) (hh : IsEquivalence h) :
     IsIso (mateEquiv adj₁ adj₂ α) ↔ IsIso α := by
@@ -368,6 +373,7 @@ namespace Triang
 triadjunction `f ⊣ g` (Definition B.9) with unit `η` and counit `ε`, (1) `f` is an equivalence
 in `Triang`; (2) `g` is an equivalence in `Triang`; (3) `f` and `g` are representably fully
 faithful in `Triang`; (4) `η` and `ε` are isomorphisms in `Triang`, are equivalent. -/
+@[paper GL26 "def:adj_equiv" "in Triang"]
 theorem adjunction_isEquivalence_tfae {X Y : TriangCat.{v, u}} {f : X ⟶ Y} {g : Y ⟶ X}
     (adj : CategoryTheory.Bicategory.Adjunction f g) :
     List.TFAE [Bicategorical.IsEquivalence f, Bicategorical.IsEquivalence g,

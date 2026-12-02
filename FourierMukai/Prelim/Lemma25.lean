@@ -552,6 +552,7 @@ it under Stacks 09SN (`RelativeFM.singlyCompactlyGenerated_iff`), and
 states the lemma in that form.
 The paper's restriction to compacts lands in `D^c` by Neeman's Theorem 5.1
 (`Adjunction.isCompactAb_leftAdjoint_obj`), which is how `compactRestriction` is built. -/
+@[paper GL26 "lem:equivalence_or_fully_faithful_via_compacts"]
 theorem isEquivalence_iff_compactRestriction_isEquivalence {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
     (GT : C) (hT : SinglyCompactlyGenerated C GT)
     (GS : D) (hS : SinglyCompactlyGenerated D GS)

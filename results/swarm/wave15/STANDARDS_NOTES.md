@@ -55,7 +55,8 @@ variables), 2 files touched outside the directory (`Spaces/Elliptic/`).
    `lake build` without warnings in the file and `#lint` on a copy.
 3. Rename table `results/swarm/wave15/renames/<dir>.tsv` (removed declarations as comments);
    `apply_renames.py` on the tree, `--short` on the directory, by hand for dot notation; build.
-4. Index entries (`alias`, number and label first in the docstring) and audit lines.
+4. Tags (`@[paper KEY "label"]`, `FourierMukai/Tags/Attribute.lean`; number and label first in
+   the docstring) and audit lines.
 5. `lake build`, `lake build <Library>.Audit`, `lake build Spaces` if used there;
    `check_statements.sh --update` in the branch; `check_renames.py <tsv> <old> <new>`.
 6. Report: table, removed declarations, generalizations (old and new statement), pins,

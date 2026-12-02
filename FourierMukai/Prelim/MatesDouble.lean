@@ -6,6 +6,7 @@ import Mathlib.CategoryTheory.Bicategory.Adjunction.Adj
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 import Mathlib.CategoryTheory.Category.Cat
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Definition 7.7 and Lemma 7.8: the double categories of adjunctions and the mate isomorphism
@@ -387,6 +388,7 @@ adjunctions `F ⊣ G` in `𝒯` (in the direction of `F`), and whose squares wit
 `H`, `F ⊣ G`, `F' ⊣ G'`, `K` are the 2-morphisms `α : F'H ⟶ KF` (in Lean `H ≫ F' ⟶ F ≫ K`).
 Horizontal and vertical composition of squares are the pastings in `𝒯` (Mathlib's
 `leftAdjointSquare.vcomp` and `leftAdjointSquare.hcomp`, which draws adjunctions horizontally). -/
+@[paper GL26 "def:mates_double_cat" "(LAdj)"]
 def lAdj : DoubleCategory.{v, max v w, w} B where
   Hor a b := a ⟶ b
   Ver a b := Adj.Hom a b
@@ -446,6 +448,7 @@ objects, horizontal morphisms and vertical morphisms as `𝕃Adj_𝒯`, whose sq
 `H`, `F ⊣ G`, `F' ⊣ G'`, `K` are the 2-morphisms `β : HG ⟶ G'K` (in Lean `G ≫ H ⟶ K ≫ G'`).
 Horizontal and vertical composition of squares are the pastings in `𝒯` (Mathlib's
 `rightAdjointSquare.vcomp` and `rightAdjointSquare.hcomp`). -/
+@[paper GL26 "def:mates_double_cat" "(RAdj)"]
 def rAdj : DoubleCategory.{v, max v w, w} B where
   Hor a b := a ⟶ b
   Ver a b := Adj.Hom a b
@@ -559,6 +562,7 @@ categories `𝕃Adj_𝒯 ≅ ℝAdj_𝒯`.  It is the identity on objects, horiz
 morphisms (`lAdjIsoRAdj_hom_obj`, `lAdjIsoRAdj_hom_mapH`, `lAdjIsoRAdj_hom_mapV`), and Mathlib's
 `Bicategory.mateEquiv` on squares (`lAdjIsoRAdj_hom_mapSq`); in particular the mate correspondence
 commutes with horizontal and vertical pasting and preserves identity squares. -/
+@[paper GL26 "lem:mates_double_cat_iso", paper KS74 "2.2"]
 def lAdjIsoRAdj : DoubleIso (lAdj B) (rAdj B) where
   hom := mateDoubleFunctor B
   inv := mateInvDoubleFunctor B
@@ -626,6 +630,7 @@ end Strict
 /-! ### Non-vacuity -/
 
 /-- Lemma 7.8 applies to the 2-category of categories: `Cat` is a strict bicategory. -/
+@[paper GL26 "lem:mates_double_cat_iso" "for Cat"]
 def lAdjIsoRAdjCat : DoubleIso (lAdj Cat.{v, u}) (rAdj Cat.{v, u}) := lAdjIsoRAdj _
 
 /-- Both double categories have vertical morphisms and squares at every object: the identity

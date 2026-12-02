@@ -105,6 +105,7 @@ theorem isIso_of_precomp_essentiallyDense₀ (η : Trinatural F G) (L : C ⥤ D)
   exact NatIso.isIso_of_isIso_app η.toNatTrans
 
 /-- **Lemma 2.3(3)**, as an equivalence, in the paper's `add`-density form. -/
+@[paper GL26 "lem:prewhiskering_by_ess_dense_reflects_isos"]
 theorem isIso_iff_of_precomp_essentiallyDense₀ (η : Trinatural F G) (L : C ⥤ D)
     (hL : EssentiallyDense₀ L) :
     IsIso (show F ⟶ G from η.toNatTrans) ↔

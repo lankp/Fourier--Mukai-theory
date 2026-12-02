@@ -134,6 +134,7 @@ Hom(F'HG, K)  ──≅──>  Hom(HG, G'K)
 ```
 commutes.  Paper notation: `F'H = H ⋙ F'`, `KF = F ⋙ K`, `HG = G ⋙ H`,
 `G'K = K ⋙ G'`.  Stated for the 2-category of categories. -/
+@[paper GL26 "lem:mates_bijection1" "for functors"]
 theorem mates_hom_square (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K) :
     matesHomBottom adj' ((matesHomLeft adj).symm α) =
       (matesHomRight adj).symm (matesHomTop adj' α) := by
@@ -141,6 +142,7 @@ theorem mates_hom_square (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F
 
 /-- **Lemma 7.2(1)–(2)** (`lem:mates_bijection`): the diagonal of the square of
 Hom-bijections is the right-mate map `α ↦ (G'Kε) ∘ (G'αG) ∘ (η'HG)`. -/
+@[paper GL26 "lem:mates_bijection2" "for functors"]
 theorem mates_hom_square_eq_mate (adj : F ⊣ G) (adj' : F' ⊣ G')
     (α : H ⋙ F' ⟶ F ⋙ K) :
     (matesHomRight adj).symm (matesHomTop adj' α) = mate adj adj' α :=
@@ -233,6 +235,7 @@ theorem unitSquare_iff_homLadder (adj : F ⊣ G) (adj' : F' ⊣ G')
 commutes; (4) the ladder of Hom-sets commutes for all `c`, `d`.
 
 Stated for the 2-category of categories (in which the paper also has (4)). -/
+@[paper GL26 "lem:morph_adj" "(4)"]
 theorem mate_eq_tfae (adj : F ⊣ G) (adj' : F' ⊣ G')
     (α : H ⋙ F' ⟶ F ⋙ K) (β : G ⋙ H ⟶ K ⋙ G') :
     List.TFAE [mate adj adj' α = β, CounitSquare adj adj' α β,
@@ -254,6 +257,7 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 /-- **Remark 7.5(1)** (`rem:unit_counit_is_mate`), first half: `(id_F, η)` are mates
 under the square with top `1_C`, bottom `F`, left `1_C ⊣ 1_C` and right `F ⊣ G`.
 (`𝟭 C ⋙ 𝟭 C` and `𝟭 C` are identified by the unitor.) -/
+@[paper GL26 "rem:unit_counit_is_mate" "for functors, unit"]
 theorem unit_isMate (adj : F ⊣ G) :
     mate Adjunction.id adj (𝟙 (𝟭 C ⋙ F)) = (𝟭 C).leftUnitor.hom ≫ adj.unit := by
   ext c
@@ -262,6 +266,7 @@ theorem unit_isMate (adj : F ⊣ G) :
 /-- **Remark 7.5(1)** (`rem:unit_counit_is_mate`), second half: `(ε, id_G)` are mates
 under the square with top `G`, bottom `1_D`, left `1_D ⊣ 1_D` and right `F ⊣ G`.
 (`𝟭 D ⋙ 𝟭 D` and `𝟭 D` are identified by the unitor.) -/
+@[paper GL26 "rem:unit_counit_is_mate" "for functors, counit"]
 theorem counit_isMate (adj : F ⊣ G) :
     mate Adjunction.id adj (adj.counit ≫ (𝟭 D).leftUnitor.inv) = 𝟙 (𝟭 D ⋙ G) := by
   ext d
@@ -289,6 +294,7 @@ with respect to `p'^* ⊣ p'_*`, `p^* ⊣ p_*`, and then the right mate with res
 Here the three bijections are given as `Equiv`s and their equality is the
 commutativity of the paper's triangle.  Stated for the 2-category of categories;
 the proof is Mathlib's `iterated_mateEquiv_conjugateEquiv`. -/
+@[paper GL26 "lem:taking_conjugates_is_taking_mates_twice" "for functors"]
 theorem mateEquiv_trans_mateEquiv (adjp : pUpper ⊣ pLower) (adjp' : p'Upper ⊣ p'Lower)
     (adjq : qUpper ⊣ qLower) (adjq' : q'Upper ⊣ q'Lower) :
     (mateEquiv (G := qUpper) (H := q'Upper) adjp adjp').trans
@@ -312,6 +318,7 @@ conjugates, then so is `(α ∘ α', β' ∘ β)` (Mathlib: `(α' ≫ α, β ≫
 This is Mathlib's `conjugateEquiv_comp`, which Mathlib deduces from `mateEquiv_vcomp`, the
 compatibility of mates with horizontal pasting of Lemma 7.8; the first formula is Mathlib's
 `conjugateEquiv_id`. -/
+@[paper GL26 "lem:conjugates_are_functorial" "for functors, composition"]
 theorem conjugateEquiv_comp_of_eq (adj : F ⊣ G) (adj' : F' ⊣ G') (adj'' : F'' ⊣ G'')
     {α : F' ⟶ F} {β : G ⟶ G'} {α' : F'' ⟶ F'} {β' : G' ⟶ G''}
     (h : conjugateEquiv adj adj' α = β) (h' : conjugateEquiv adj' adj'' α' = β') :
@@ -334,6 +341,7 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 paper this is the functoriality of conjugacy (Lemma 7.9, `lem:conjugates_are_functorial`):
 Mathlib's `conjugateEquiv_iso` and `conjugateEquiv_of_iso`, both from `conjugateEquiv_comp` and
 `conjugateEquiv_id`. -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos1" "for functors"]
 theorem isIso_conjugateEquiv_iff (adj : F ⊣ G) (adj' : F' ⊣ G') (α : F' ⟶ F) :
     IsIso (conjugateEquiv adj adj' α) ↔ IsIso α :=
   ⟨fun _ => conjugateEquiv_of_iso adj adj' α, fun _ => inferInstance⟩
@@ -342,6 +350,7 @@ theorem isIso_conjugateEquiv_iff (adj : F ⊣ G) (adj' : F' ⊣ G') (α : F' ⟶
 `\overline{α⁻¹} = \overline{α}⁻¹`: the conjugate of the inverse of an isomorphism is the inverse
 of its conjugate (Mathlib's `conjugateEquiv_comm`, from `conjugateEquiv_comp` and
 `conjugateEquiv_id`, that is, Lemma 7.9). -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos1" "for functors, inverse"]
 theorem conjugateEquiv_inv_eq_inv (adj : F ⊣ G) (adj' : F' ⊣ G') (α : F' ⟶ F) [IsIso α] :
     conjugateEquiv adj' adj (inv α) = inv (conjugateEquiv adj adj' α) :=
   IsIso.eq_inv_of_hom_inv_id (conjugateEquiv_comm adj adj' (IsIso.inv_hom_id α))
@@ -360,6 +369,7 @@ Lemma 7.6 (`mateEquiv_trans_mateEquiv`) for the square of right adjoints `G`, `K
 right mate of `α` is the conjugate of the left mate `α₀ : F'K⁻¹ ⟶ H⁻¹F` of `α` with respect to
 the two adjoint equivalences; conjugation preserves and reflects isomorphisms by (1), and so does
 `α₀ ↦ α` by (2) (`isIso_mate_iff`). -/
+@[paper GL26 "lem:when_mate_correspondence_preserves_isos3" "for functors"]
 theorem isIso_mate_iff_of_isEquivalence (adj : F ⊣ G) (adj' : F' ⊣ G') (α : H ⋙ F' ⟶ F ⋙ K)
     [H.IsEquivalence] [K.IsEquivalence] : IsIso (mate adj adj' α) ↔ IsIso α := by
   -- `H` and `K` have left adjoint quasi-inverses

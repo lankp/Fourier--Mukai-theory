@@ -80,6 +80,7 @@ coproduct of `A` exists in `C` and that `F` and `G` preserve it.  If `η` is
 an isomorphism at every `A i`, then `η` is an isomorphism at `∐ A`.
 
 No finiteness or smallness restriction is imposed on `I`. -/
+@[paper GL26 "lem:subcat_wher_nat_is_iso_is_closed_under_coprod_and_cofacts" "(coproducts)"]
 theorem isIso_app_coproduct {F G : C ⥤ D} (η : F ⟶ G)
     {I : Type w} (A : I → C)
     [HasCoproduct A]
@@ -132,6 +133,7 @@ component at a cofactor is an isomorphism.
 The target category is assumed to have zero morphisms, as in the preadditive
 setting of the paper; these are used to project a coproduct onto one cofactor.
 No finiteness assumption on `I` is needed. -/
+@[paper GL26 "lem:subcat_wher_nat_is_iso_is_closed_under_coprod_and_cofacts" "(cofactors)"]
 theorem NatTrans.isIso_app_of_isIso_coproduct [HasZeroMorphisms D]
     {F G : C ⥤ D} (η : F ⟶ G) {I : Type w} (A : I → C)
     [HasCoproduct A] [PreservesColimit (Discrete.functor A) F]
@@ -174,6 +176,7 @@ transformation is closed under coproducts that the two functors preserve; since 
 is triangulated (`isoLocus_isTriangulated`) and thick
 (`isoLocus_isStableUnderRetracts`), it is a localizing subcategory whenever `C`
 has the relevant coproducts. -/
+@[paper GL26 "lem:subcat_where_trinat_is_iso_is_localizing" "(coproducts)"]
 lemma isIso_app_coprod (η : Trinatural F G) {I : Type w} (A : I → C)
     [HasCoproduct A]
     [PreservesColimit (Discrete.functor A) F]
