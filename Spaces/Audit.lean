@@ -1,6 +1,9 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Affine.WeakApprox
+import Spaces.AppendixA.CompactTStructure
+import Spaces.AppendixA.GluingStandard
 import Spaces.AppendixA.NonVacuity
+import Spaces.AppendixA.PreferredQcqs
 import Spaces.AxiomMathInputs
 import Spaces.NonVacuity
 import Spaces.Statements
@@ -33,7 +36,7 @@ import Spaces.Properness.Theorem13
 import Spaces.Mates.Delta
 import Spaces.Mates.DeltaQc
 import Spaces.Mates.EssentiallyDense
-import Spaces.Mates.ComplexTensorShift
+import Spaces.Mates.CommShiftTwoRestriction
 import Spaces.Mates.DeltaMonoidal
 import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPseudofunctor
@@ -320,6 +323,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Supported.koszulSp_peel
 #print axioms RelativeFM.Spaces.Supported.suppDetectsBelow_of_eds
 #print axioms RelativeFM.Spaces.Supported.suppDetectsBelow
+#print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement_of_suppDetectsBelow
 #print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement
 #print axioms RelativeFM.Spaces.Supported.lemma_A_9_preferred
 #print axioms RelativeFM.Spaces.Supported.lemma_A_9_detectsBelowUniformly
@@ -431,6 +435,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.SatisfiesWA
 #print axioms RelativeFM.Spaces.LP26.SatisfiesStandardWA
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_satisfiesStandardWA
+#print axioms RelativeFM.Spaces.LP26.standardTStructure_le_iStar_of_le
+#print axioms RelativeFM.Spaces.LP26.standardTStructure_le_iLower_of_le
+#print axioms RelativeFM.Spaces.LP26.standardTStructure_le_jShriek_iff
 #print axioms RelativeFM.Spaces.LP26.proposition_5_8
 #print axioms RelativeFM.Spaces.LP26.satisfiesPaperWA_of_forall_isZero
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_isEmpty
@@ -1001,13 +1008,39 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_affine
 #print axioms RelativeFM.Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage
 #print axioms RelativeFM.Spaces.AppendixA.push_mem_dqc_supportedOn
+-- GL26 Lemma A.8, the categorical steps of the manuscript's proof
+-- (`Spaces/AppendixA/GluingStandard.lean`):
+#print axioms RelativeFM.Spaces.AppendixA.le_jStar_of_le
+#print axioms RelativeFM.Spaces.AppendixA.le_gluedLe_of_le
+#print axioms RelativeFM.Spaces.AppendixA.gluedLe_le_le
+#print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_gluedLe
+#print axioms RelativeFM.Spaces.AppendixA.isCompactAb_shift
+#print axioms RelativeFM.Spaces.AppendixA.shiftTail_eq_of_iso
+#print axioms RelativeFM.Spaces.AppendixA.iStarBiprodShiftIso
+#print axioms RelativeFM.Spaces.AppendixA.inPreferredClass_of_recollement
+-- compactly generated `t`-structures for the coproduct universe of `D_qc`
+-- (`Spaces/AppendixA/CompactTStructure.lean`):
+#print axioms RelativeFM.Spaces.AppendixA.exists_tStructure_le_zero_eq_coprod
+#print axioms RelativeFM.Spaces.AppendixA.ge_one_iff_of_le_zero_eq_coprod
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_3_nonVacuity
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_conservative
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_factorization
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_nonVacuity
+#print axioms RelativeFM.Spaces.AppendixA.StdInPreferredClass
 #print axioms RelativeFM.Spaces.AppendixA.PEC
-#print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
+#print axioms RelativeFM.Spaces.AppendixA.StdInPreferredClass.inPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.detectsBelowUniformly_of_tStructureEquivalent
+#print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_of_inPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_iff_inPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.PEC.stdInPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_forall_isClosed
+#print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_isElementaryDistinguishedSquare
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
+#print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_of_isAffineSpace
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_isAffineSpace
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_isEmpty
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_iso
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
 -- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat
@@ -1203,21 +1236,12 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.tensorCommShift₂
 #print axioms RelativeFM.Spaces.Mates.tensorCommShift₂_commShiftObj
 #print axioms RelativeFM.Spaces.Mates.tensorCommShift₂_commShiftFlipObj
-#print axioms RelativeFM.Spaces.Mates.sheafHomCommShift
-#print axioms RelativeFM.Spaces.Mates.tensorSheafHomAdj_commShift
-#print axioms RelativeFM.Spaces.Mates.sheafHom_isTriangulated
-#print axioms RelativeFM.Spaces.Mates.sheafHom_flip_isTriangulated
-#print axioms RelativeFM.Spaces.Mates.qcHomCommShift
-#print axioms RelativeFM.Spaces.Mates.tensorQcRightQcHomAdj_commShift
-#print axioms RelativeFM.Spaces.Mates.qcHomFlip
-#print axioms RelativeFM.Spaces.Mates.qcHomFlip_obj
-#print axioms RelativeFM.Spaces.Mates.qcHomFlipCommShift
-#print axioms RelativeFM.Spaces.Mates.qcHomFlip_isTriangulated
-#print axioms RelativeFM.Spaces.Mates.MonoidalShiftStatement
-#print axioms RelativeFM.Spaces.Mates.mapBifunctorFlipNatIso
-#print axioms RelativeFM.Spaces.Mates.commShift_mapBifunctorFlipNatIso
-#print axioms RelativeFM.Spaces.Mates.mapBifunctorAssociator_shift₃
-#print axioms RelativeFM.Spaces.Mates.mapBifunctorAssociator_shift₁
+#print axioms RelativeFM.Spaces.Mates.tensorQcCompιIso
+#print axioms RelativeFM.Spaces.Mates.tensorQcCommShift₂
+#print axioms RelativeFM.Spaces.Mates.tensorQcCommShift₂_commShiftObj
+#print axioms RelativeFM.Spaces.Mates.tensorQcCommShift₂_commShiftFlipObj
+#print axioms RelativeFM.Spaces.Mates.closedDeltaCategory_dqc
+#print axioms CategoryTheory.Functor.CommShift₂.ofPostcompInt
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom

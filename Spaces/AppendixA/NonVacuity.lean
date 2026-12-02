@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.AppendixA.Support
-import Spaces.AppendixA.Preferred
+import Spaces.AppendixA.PreferredQcqs
 import Spaces.Conservative.NonVacuity
 import WeakApprox.Theorem11PaperNonVacuity
 
@@ -26,7 +26,8 @@ headline statements is satisfiable.
   and quasi-separated) and `E = 0`, for every `X`.
 * `lemma_A_8_nonVacuity`: an elementary distinguished square `(⊤ ⊆ X, ⊤.ι)` with `X = h_{T₀}`
   exists (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it, including P.E.C. for
-  `U` and `Y` (`pec_of_qcqs`).
+  `U` and `Y`, which are affine (`pec_of_isAffineSpace`).  The hypotheses of `pec_of_qcqs`
+  (GL26 Lemma A.9) are those on `X` in this statement.
 * `nonVacuity_instances_all`: the instance arguments (`D_qc(X)` and `D_{qc,T}(X)` triangulated)
   hold for every algebraic space (Stacks 06UQ, `SupportTriangulatedInput`).
 -/
@@ -178,7 +179,7 @@ theorem lemma_A_3_nonVacuity (X : AlgebraicSpaces B S hS) :
 /-- **Non-vacuity of `lemma_A_8`**: at `X = h_{T₀}`, `T₀` affine, `(⊤ ⊆ X, ⊤.ι)` is an elementary
 distinguished square (`EDSTopInput`), and every hypothesis of `lemma_A_8` holds for it: the
 instance arguments (06UQ, `SupportTriangulatedInput`), `X`, `U = ⊤` and `Y = ⊤` quasi-compact and
-quasi-separated, and P.E.C. for `U` and `Y` (`pec_of_qcqs`). -/
+quasi-separated, and P.E.C. for `U` and `Y`, which are affine (`pec_of_isAffineSpace`). -/
 theorem lemma_A_8_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
     (hterm : ContainsTerminalInput.{u}) (hEDS : EDSTopInput B S hS)
     (h06 : Tag06UQInput B S hS) (hsuppT : SupportTriangulatedInput B S hS)
@@ -203,9 +204,13 @@ theorem lemma_A_8_nonVacuity (hqs : AffineQuasiSeparatedInput B S hS)
   obtain ⟨hsq, -, -, -, -, hXqs, hUqc, hUqs, -, -⟩ :=
     lemma_A_6_nonVacuity h06 hsuppT hqs hterm hEDS T₀ hT₀
   obtain ⟨hXqc, -, -, -⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
+  have hTa : IsAffineSpace B S hS (⊤ : Subfunctor (representedSpace T₀).1).toFunctor :=
+    ⟨T₀, hT₀, ⟨asIso (⊤ : Subfunctor (representedSpace T₀).1).ι⟩⟩
   refine ⟨hsq, hXqc, hXqs, hUqc, hUqs, fun {_ _ _ _} => ⟨?_, ?_⟩⟩
-  · exact pec_of_qcqs h08F3 hsum h0GFD I hPQ hqcs (edsOpenSpace hsq) hUqc (hterm B) hUqs
-  · exact pec_of_qcqs h08F3 hsum h0GFD I hPQ hqcs (edsEtaleSpace hsq) hUqc (hterm B) hUqs
+  · exact pec_of_isAffineSpace I.hrange I.hUL I.hKR I.hVW I.hKC I.hKQ I.hKD hPQ h08F3 hsum
+      I.h0AED h0GFD I.hbdd hqcs (hterm B) (edsOpenSpace hsq) hTa
+  · exact pec_of_isAffineSpace I.hrange I.hUL I.hKR I.hVW I.hKC I.hKQ I.hKD hPQ h08F3 hsum
+      I.h0AED h0GFD I.hbdd hqcs (hterm B) (edsEtaleSpace hsq) hTa
 
 end Spaces
 

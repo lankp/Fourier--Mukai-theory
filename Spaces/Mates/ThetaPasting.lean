@@ -107,39 +107,9 @@ theorem isIso_theta_left_app_of_two_decompositions {X'' X₁' X₂' X Y'' Y₁' 
 
 section PushPasting
 
-/-- The composition isomorphism of `push` along a chosen composite `ab = a ≫ b`. -/
-def pushComp' {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z) (w : a ≫ b = ab) :
-    P.push ab ≅ P.push a ⋙ P.push b :=
-  eqToIso (by rw [w]) ≪≫ P.pushComp a b
-
-@[simp]
-lemma pushComp'_rfl {X Y Z : S} (a : X ⟶ Y) (b : Y ⟶ Z) :
-    P.pushComp' a b (a ≫ b) rfl = P.pushComp a b := by
-  ext; simp [pushComp']
-
-/-- Associativity of `push` along chosen composites (componentwise). -/
-lemma pushComp'_assoc_app {W X Y Z : S} (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z) (ab : W ⟶ Y)
-    (bc : X ⟶ Z) (abc : W ⟶ Z) (hab : a ≫ b = ab) (hbc : b ≫ c = bc) (h₁ : ab ≫ c = abc)
-    (h₂ : a ≫ bc = abc) (x : P.obj W) :
-    (P.pushComp' ab c abc h₁).hom.app x ≫ (P.push c).map ((P.pushComp' a b ab hab).hom.app x) =
-      (P.pushComp' a bc abc h₂).hom.app x ≫
-        (P.pushComp' b c bc hbc).hom.app ((P.push a).obj x) := by
-  subst hab hbc h₁
-  have := congr_app (P.push_assoc a b c) x
-  simp only [NatTrans.comp_app, whiskerLeft_app, whiskerRight_app, Functor.associator_hom_app,
-    eqToHom_app, Category.comp_id] at this
-  simp only [this, pushComp', Iso.trans_hom, eqToIso.hom, NatTrans.comp_app,
-    eqToHom_app, Category.assoc, eqToHom_refl, Category.id_comp]
-
-variable {X' X Z' Z : S} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
-
-/-- `ρ_□` through an arbitrary choice of diagonal `d`. -/
-lemma rho_hom_app (sq : CommSq p' q' q p) (d : X' ⟶ Z) (h₁ : q' ≫ p = d) (h₂ : p' ≫ q = d)
-    (x : P.obj X') :
-    (P.rho sq).hom.app x =
-      (P.pushComp' q' p d h₁).inv.app x ≫ (P.pushComp' p' q d h₂).hom.app x := by
-  subst h₁
-  simp [rho, pushComp']
+-- `pushComp'`, `pushComp'_assoc_app` and `rho_hom_app` (the associativity of the
+-- pseudofunctoriality isomorphisms of `R(-)_*` along chosen composites) are in
+-- `FourierMukai/Prelim/BaseChangeMates.lean`.
 
 variable {X₁' X₁ Z₁' Z₁ Z₂' Z₂ : S} {p'₁ : X₁' ⟶ Z₁'} {q'₁ : X₁' ⟶ X₁} {q₁ : Z₁' ⟶ Z₁}
   {p₁ : X₁ ⟶ Z₁} {p'₂ : Z₁' ⟶ Z₂'} {q₂ : Z₂' ⟶ Z₂} {p₂ : Z₁ ⟶ Z₂}

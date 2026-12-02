@@ -36,9 +36,8 @@ The other monoidal clauses of Lemma 2.13: `D_qc(X)` symmetric monoidal (`monoida
 
 ## Elsewhere
 
-The `Δ`-compatibility of `⊗` and `𝐑𝓗om` in each variable ("closed `Δ`-category") is
-`Spaces/Mates/DeltaMonoidal.lean`; that of the constraints (Stacks 0FPK–0FPN) is the statement
-`MonoidalShiftStatement` there, not proved.
+"`D_qc(X)` is a closed `Δ`-category" (Lipman (3.6.7)(c), Definition 3.5.1: `⊗` a `Δ`-functor of
+two variables, (2.4.3)) is `closedDeltaCategory_dqc` (`Spaces/Mates/DeltaMonoidal.lean`).
 
 ## Inputs
 
@@ -206,19 +205,8 @@ product of Stacks 0B6C):
 2. `R(𝟙)_* ≅ 𝟭` and `c_{f,g} : R(f ≫ g)_* ≅ Rf_* ⋙ Rg_*` (Stacks 0D6E) are monoidal;
 3. each adjunction `Lf^* ⊣ Rf_*` is compatible with the monoidal structures
    (`Adjunction.IsMonoidal`).
-`D_qc(X)` closed is `monoidalClosedDqc`; the `Δ` clauses are `Spaces/Mates/DeltaQc.lean` (for
-`d`, `c` and the adjunctions) and `Spaces/Mates/DeltaMonoidal.lean` (for `⊗`, `𝐑𝓗om`; the
-constraints are `MonoidalShiftStatement`, not proved).
-
-Deviation (statement): of "an adjoint pair of monoidal `Δ`-pseudofunctors" with values the closed
-`Δ`-categories `D_qc(X)`, everything is proved (this theorem; `lemma_2_13`; `DeltaQc`;
-`monoidalClosedDqc`; `pullQcBraided`; `DeltaMonoidal`: `⊗` and `𝐑𝓗om` are `Δ`-functors in each
-variable and the tensor–Hom adjunction is compatible with the shifts) except that the
-associativity, unit and symmetry constraints of `D(𝒪_X)` commute with the shifts.  That clause is
-stated, one variable at a time (`MonoidalShiftStatement`), checked at the level of total complexes
-(`Spaces/Mates/ComplexTensorShift.lean`), and not used elsewhere in GL26; it seems obtainable by
-the K-flat descent and the transfer through AxiomMath's `reseat` (docstring of
-`MonoidalShiftStatement`), but was not pursued. -/
+`D_qc(X)` a closed `Δ`-category is `closedDeltaCategory_dqc` (`Spaces/Mates/DeltaMonoidal.lean`);
+the `Δ` clauses for `d`, `c` and the adjunctions are `Spaces/Mates/DeltaQc.lean`. -/
 theorem lemma_2_13_monoidal :
     (∀ Y : Sp B S hS hZ,
       letI := monoidalDqc Y.obj h08F5

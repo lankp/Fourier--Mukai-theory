@@ -367,6 +367,7 @@ approximable for `Type u`-indexed direct sums.  From the affine base case over s
 `exists_fg_eq_zeroLocusPoints`), transported to `D_{qc,T}` (`satisfiesPaperWA_dqcZ_of_dqcSupported`)
 and descended from the Hom universe `u + 1` to `u` (`UniverseDescent.satisfiesPaperWA_of_max`,
 with Stacks 079Q and 08F3). -/
+@[paper Nee24 "3.2" "(iii, iv), affine, weak approximability of D_qc,T over spaces"]
 theorem satisfiesWA_space (hex : Affine.Tag06Z0ExactInput B S hS)
     (hq : Affine.Tag06Z0QcohInput B S hS) (h06Z0 : Affine.Tag06Z0Input B S hS)
     (h07TY : Affine.Tag07TYInput B S hS) (h079Q : Tag079QInput.{u})

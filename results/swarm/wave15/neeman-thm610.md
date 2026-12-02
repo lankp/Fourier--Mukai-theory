@@ -145,3 +145,12 @@ N1.
   (legitimate now that T3 gives étale and flat base change on `D_qc`) makes `Z` affine but leaves
   `X`, `Y` algebraic spaces, so the reduction of [N, Lemma 6.9] to a closed immersion into a
   projective bundle (N4, N5) is still needed.  The one saving: N2 is not needed (see its row).
+
+## AxiomMath anchors found for N4, N5 (wave 15 scoping; all outside the `Spaces` closure, so in `SpacesVerified`)
+
+* `projectiveBundlePullbackIso : 𝐏(g^*ℰ) ≅ 𝐏(ℰ) ×_X X'` with `projectiveBundlePullbackIso_hom_comp_proj`, any `g` (Spaces/ProjectiveBundleSpaceBaseChange.lean; Stacks 01O3/0ERT).
+* `isProper_projectiveBundleProj` (Spaces/ProjectiveBundleProper), `isFlat_projectiveBundleProj`, `hasRelativeDimension_projectiveBundleProj` (Spaces/ProjectiveBundleFlat).
+* Stacks 06C2 for spaces: `isFlat_and_isPerfect_iff_isFlat_and_isLocallyOfFinitePresentation` (Spaces/Morphisms/PseudoCoherent/FinitePresentation.lean); with "π locally of finite presentation" (chart-local, not in AxiomMath) it gives π perfect: the 𝐏(𝒱) side of N5 is about 80–150 lines.
+* Stacks 07UV: `isFiltered_and_nonempty_isColimit_coherentSubobjectCocone` (Spaces/CoherentSubmoduleColimitNoetherian.lean): a quasi-coherent module on a Noetherian space is the directed union of its coherent submodules.
+* 𝐏 of a quasi-coherent module with its universal property (Stacks 0B4I): Spaces/ProjectiveBundle/SectionsClassification.lean; relative Proj for spaces: Spaces/RelativeProj.lean.
+* Every `ProjectiveBundle*` module has `MilnorPatching.Relative` in its closure, so none of this can live in `Spaces`.

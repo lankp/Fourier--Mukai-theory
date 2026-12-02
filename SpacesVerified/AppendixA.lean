@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces
+import SpacesVerified.BaseChange
 import SpacesVerified.Conservative
 import SpacesVerified.Detecting
 import SpacesVerified.Discharge
@@ -7,7 +8,7 @@ import SpacesVerified.LP26Inputs
 import SpacesVerified.Supported
 
 /-!
-# GL26 Appendix A over algebraic spaces, unconditional: Lemmas A.2, A.3, A.7, A.8
+# GL26 Appendix A over algebraic spaces, unconditional: Lemmas A.2, A.3, A.7, A.8, A.9
 
 Guisado Villalgordo–Lank (GL26), Appendix A.  The results of `Spaces/AppendixA/` use only tagged
 inputs that are already proved in `SpacesVerified` (`Discharge.lean`, `LP26Inputs.lean`,
@@ -19,7 +20,8 @@ inputs that are already proved in `SpacesVerified` (`Discharge.lean`, `LP26Input
 * **Lemma A.7** (`lem:pullback_compact_generator`) **for every quasi-affine `f`**:
   `lemma_A_7_unconditional`, from `Spaces.AppendixA.lemma_A_7_of_conservative` and GL26
   Lemma 3.2 (`lemma_3_2_unconditional`, `SpacesVerified/Conservative.lean`);
-* **Lemma A.8** (`lem:etale_nbhd_preferred_class`): `lemma_A_8_unconditional`.
+* **Lemma A.8** (`lem:etale_nbhd_preferred_class`): `lemma_A_8_unconditional`;
+* **Lemma A.9** (`lem:preferred_eq_class`): `pec_of_qcqs_unconditional`.
 
 The triangulated-subcategory instances `(qcohDerived X).IsTriangulated` and
 `(CohomologySupportedOn … T).IsTriangulated`, which the `Spaces` statements take as instance
@@ -107,8 +109,8 @@ theorem lemma_A_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Algeb
 
 /-- **Lemma A.8** (`lem:etale_nbhd_preferred_class`), unconditional: for an elementary
 distinguished square of quasi-compact quasi-separated algebraic spaces, if `U` and `Y` satisfy
-P.E.C. then so does `X` (`Spaces.AppendixA.lemma_A_8` with its inputs proved; as there, `X`
-satisfies P.E.C. outright and the hypotheses on `U`, `Y` are not used). -/
+P.E.C. then so does `X` (`Spaces.AppendixA.lemma_A_8`, the proof of GL26, with its inputs
+proved). -/
 theorem lemma_A_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
@@ -117,8 +119,31 @@ theorem lemma_A_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ Uo.toFunctor)
     (hVqc : IsQuasiCompactSpace B S hS V) (hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V)
     (hU : PEC (edsOpenSpace hsq)) (hV : PEC (edsEtaleSpace hsq)) : PEC X :=
-  lemma_A_8 (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS) (stepInputs B S hS)
-    (perfectQcohSupported B S hS) (quasiCompactSource B S hS) hZ hsq hXqc hXqs hUqc hUqs hVqc
-    hVqs hU hV
+  lemma_A_8 (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+    (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
+    (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
+    (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
+    (compactComplPreimage B S hS) (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS)
+    (tag073BTwo B S hS) (tag08FABound B S hS) (tag08FB B S hS) (flatBaseChange B S hS)
+    (supportEmpty B S hS) (tag0GFD B S hS) (perfectBoundedAboveSupported B S hS)
+    (openSubspaceQuasiCompact B S hS) hZ hsq hXqc hXqs hUqc hUqs hVqc hVqs hU hV
+
+/-- **Lemma A.9** (`lem:preferred_eq_class`), unconditional: any quasi-compact quasi-separated
+algebraic space satisfies P.E.C. (`Spaces.AppendixA.pec_of_qcqs`, the proof of GL26 by the
+induction principle Stacks 09IT, with its inputs proved). -/
+theorem pec_of_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) : PEC X :=
+  pec_of_qcqs (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+    (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
+    (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
+    (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
+    (compactComplPreimage B S hS) (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS)
+    (tag073BTwo B S hS) (tag08FABound B S hS) (tag08FB B S hS) (flatBaseChange B S hS)
+    (supportEmpty B S hS) (tag0GFD B S hS) (perfectBoundedAboveSupported B S hS)
+    (openSubspaceQuasiCompact B S hS) (edsOfComplSubset B S hS) (tag09IT B S hS)
+    (rangeOpenSubspace B S hS) (unitLocusList B S hS) (koszulRestrict B S hS) (vanishesWhereUnit B S hS)
+    (koszulCompact B S hS) (koszulQcoh B S hS) (koszulDetection B S hS)
+    (perfectQcohSupported B S hS) hZ X hXqc hXqs
 
 end RelativeFM.SpacesVerified

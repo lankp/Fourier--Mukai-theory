@@ -1,8 +1,11 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Affine.WeakApprox
+import Spaces.AppendixA.CompactTStructure
 import Spaces.AppendixA.Gluing
+import Spaces.AppendixA.GluingStandard
 import Spaces.AppendixA.NonVacuity
 import Spaces.AppendixA.Preferred
+import Spaces.AppendixA.PreferredQcqs
 import Spaces.AppendixA.Support
 import Spaces.Audit
 import Spaces.AxiomMathInputs
@@ -146,7 +149,7 @@ import Spaces.Mates.EssentiallyDense
 import Spaces.Mates.Inputs
 import Spaces.Mates.MateRestrict
 import Spaces.Mates.Monoidal
-import Spaces.Mates.ComplexTensorShift
+import Spaces.Mates.CommShiftTwoRestriction
 import Spaces.Mates.DeltaMonoidal
 import Spaces.Mates.MonoidalClosed
 import Spaces.Mates.MonoidalPseudofunctor

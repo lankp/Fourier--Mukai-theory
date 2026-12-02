@@ -230,6 +230,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.push_mem_dqc_supportedOn
 #check @RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #check @RelativeFM.SpacesVerified.lemma_A_8_unconditional
+#check @RelativeFM.SpacesVerified.pec_of_qcqs_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_25_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_26_unconditional
 #check @RelativeFM.SpacesVerified.etaleBaseChange
@@ -829,6 +830,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.push_mem_dqc_supportedOn
 #print axioms RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_A_8_unconditional
+#print axioms RelativeFM.SpacesVerified.pec_of_qcqs_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_25_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_26_unconditional
 #print axioms RelativeFM.SpacesVerified.etaleBaseChange
