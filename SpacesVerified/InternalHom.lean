@@ -84,10 +84,49 @@ def internalHomAdj_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (X : Algebr
     tensorQcRight (tag08F5 B S hS) E ⊣ qcHom (coheratorAdj (tag0CR4 B S hS) hZ X hqc hqs) E :=
   tensorQcRightQcHomAdj (tag08F5 B S hS) _ E
 
+/-- **Lemma 2.11** (`lem:internal_hom`), main claim, unconditional, as stated: for an algebraic
+space `X` such that `i : D_qc(X) ⟶ D(X)` has a right adjoint `Q` (`adj : i ⊣ Q`) and
+`E ∈ D_qc(X)`, every right adjoint `R` of `- ⊗^L E` on `D_qc(X)` (GL26's `𝐑𝓗om(E, -)`) satisfies
+`R ≅ Q(R𝓗om(i E, i -))` (`Spaces.lemma_2_11` with Stacks 08F5 proved). -/
+@[paper GL26 "lem:internal_hom" "(main claim)"]
+def qcHomIso {X : AlgebraicSpaces B S hS} {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory}
+    (adj : (Spaces.Dqc X).ι ⊣ Q) (E : (Spaces.Dqc X).FullSubcategory)
+    {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
+    (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) : R ≅ qcHom adj E :=
+  lemma_2_11 (tag08F5 B S hS) adj E adjR
+
+/-- **Lemma 2.11** (`lem:internal_hom`), "in particular", unconditional, as stated: in the
+situation of `qcHomIso`, if `R𝓗om(i E, i L)` has quasi-coherent cohomology, then
+`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.lemma_2_11_of_mem` with Stacks 08F5 proved). -/
+@[paper GL26 "lem:internal_hom" "(in particular)"]
+def qcHomIsoSheafHomObj {X : AlgebraicSpaces B S hS}
+    {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adj : (Spaces.Dqc X).ι ⊣ Q)
+    (E : (Spaces.Dqc X).FullSubcategory)
+    {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
+    (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) (L : (Spaces.Dqc X).FullSubcategory)
+    (hEL : Spaces.Dqc X (sheafHomObj E.obj L.obj)) :
+    (Spaces.Dqc X).ι.obj (R.obj L) ≅ sheafHomObj E.obj L.obj :=
+  lemma_2_11_of_mem (tag08F5 B S hS) adj E adjR L hEL
+
+/-- **Lemma 2.11** (`lem:internal_hom`), last sentence, unconditional, as stated: in the
+situation of `qcHomIso`, for `E` pseudo-coherent and `L ∈ D^+_qc(X)`,
+`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.lemma_2_11_of_isPseudoCoherent` with Stacks 08F5 and
+0A8A proved). -/
+@[paper GL26 "lem:internal_hom" "(last sentence)"]
+def qcHomIsoSheafHomObjOfIsPseudoCoherent {X : AlgebraicSpaces B S hS}
+    {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adj : (Spaces.Dqc X).ι ⊣ Q)
+    (E : (Spaces.Dqc X).FullSubcategory)
+    {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
+    (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) (hE : IsPseudoCoherent X E.obj)
+    (L : (Spaces.Dqc X).FullSubcategory) (hL : DplusQc X L.obj) :
+    (Spaces.Dqc X).ι.obj (R.obj L) ≅ sheafHomObj E.obj L.obj :=
+  lemma_2_11_of_isPseudoCoherent (tag08F5 B S hS) (tag0A8A B S hS) adj E adjR hE L hL
+
 /-- **Lemma 2.11** (`lem:internal_hom`), unconditional, for `X` quasi-compact and
 quasi-separated: for every right adjoint `R` of `- ⊗^L E` on `D_qc(X)` (GL26's `𝐑𝓗om(E, -)`),
 `R ≅ Q(R𝓗om(i E, i -))` for the coherator `Q` (`Spaces.lemma_2_11` with 08F5 and 0CR4
 proved). -/
+@[paper GL26 "lem:internal_hom" "for X qcqs, Q the coherator"]
 def lemma_2_11_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hqc : IsQuasiCompactSpace B S hS X.1) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : (Spaces.Dqc X).FullSubcategory)
@@ -100,6 +139,7 @@ def lemma_2_11_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicS
 quasi-compact and quasi-separated: for `E` pseudo-coherent and `L ∈ D^+_qc(X)`,
 `i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.lemma_2_11_of_isPseudoCoherent` with 08F5, 0CR4 and
 0A8A proved). -/
+@[paper GL26 "lem:internal_hom" "last sentence, for X qcqs, Q the coherator"]
 def lemma_2_11_of_isPseudoCoherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (E : (Spaces.Dqc X).FullSubcategory)
@@ -116,6 +156,7 @@ def lemma_2_11_of_isPseudoCoherent_unconditional (hZ : B.Contains (⊤_ Scheme.{
 morphism of quasi-compact quasi-separated algebraic spaces, with the coherators of Stacks 0CR4,
 `E ∈ Perf(X)` and `G ∈ D_qc(X)`, the canonical morphism `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is
 an isomorphism (`Spaces.lemma_2_16_perfect_qcqs` with 08F4, 0A8A, 08I3 and 0CR4 proved). -/
+@[paper GL26 "lem:gortz_wedhorn_internal_hom" "(1)"]
 theorem lemma_2_16_perfect_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)

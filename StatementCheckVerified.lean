@@ -259,7 +259,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom
 #check @RelativeFM.SpacesVerified.exists_subsingleton_hom_pull_shift_unitD
 #check @RelativeFM.SpacesVerified.lemma_3_6_unconditional
-#check @RelativeFM.SpacesVerified.proposition_3_12_6_1_unconditional
 #check @RelativeFM.SpacesVerified.proposition_3_12_5_1_unconditional
 #check @RelativeFM.SpacesVerified.perfectEtaleCovering
 #check @RelativeFM.SpacesVerified.pseudoCoherentPullback
@@ -618,6 +617,16 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.homBounded_of_fibreBounded
 #check @RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect
 #check @RelativeFM.SpacesVerified.proposition_3_12_4some_1_unconditional
+#check @RelativeFM.SpacesVerified.proposition_3_12_tfae_unconditional
+#check @RelativeFM.SpacesVerified.isPseudoCoherent_pull
+#check @RelativeFM.SpacesVerified.perf_pull
+#check @RelativeFM.SpacesVerified.qcHomIso
+#check @RelativeFM.SpacesVerified.qcHomIsoSheafHomObj
+#check @RelativeFM.SpacesVerified.qcHomIsoSheafHomObjOfIsPseudoCoherent
+#check @RelativeFM.SpacesVerified.pullPushDataQc
+#check @RelativeFM.SpacesVerified.tensorComparisonQc_naturality_left_unconditional
+#check @RelativeFM.SpacesVerified.torIndependent_of_isFlat_or_isFlat
+#check @RelativeFM.SpacesVerified.isQuasiPerfect_qcHom_upperTimes
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -863,7 +872,6 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom
 #print axioms RelativeFM.SpacesVerified.exists_subsingleton_hom_pull_shift_unitD
 #print axioms RelativeFM.SpacesVerified.lemma_3_6_unconditional
-#print axioms RelativeFM.SpacesVerified.proposition_3_12_6_1_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_3_12_5_1_unconditional
 #print axioms RelativeFM.SpacesVerified.perfectEtaleCovering
 #print axioms RelativeFM.SpacesVerified.pseudoCoherentPullback
@@ -1222,3 +1230,13 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.homBounded_of_fibreBounded
 #print axioms RelativeFM.SpacesVerified.isIso_bidualNu_of_isQuasiPerfect
 #print axioms RelativeFM.SpacesVerified.proposition_3_12_4some_1_unconditional
+#print axioms RelativeFM.SpacesVerified.proposition_3_12_tfae_unconditional
+#print axioms RelativeFM.SpacesVerified.isPseudoCoherent_pull
+#print axioms RelativeFM.SpacesVerified.perf_pull
+#print axioms RelativeFM.SpacesVerified.qcHomIso
+#print axioms RelativeFM.SpacesVerified.qcHomIsoSheafHomObj
+#print axioms RelativeFM.SpacesVerified.qcHomIsoSheafHomObjOfIsPseudoCoherent
+#print axioms RelativeFM.SpacesVerified.pullPushDataQc
+#print axioms RelativeFM.SpacesVerified.tensorComparisonQc_naturality_left_unconditional
+#print axioms RelativeFM.SpacesVerified.torIndependent_of_isFlat_or_isFlat
+#print axioms RelativeFM.SpacesVerified.isQuasiPerfect_qcHom_upperTimes

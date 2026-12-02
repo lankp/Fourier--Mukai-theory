@@ -98,6 +98,7 @@ theorem theorem_1_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`) , unconditional
     (`Dbcoh.corollary_6_18` with its inputs proved) . -/
+@[paper GL26 "cor:noetherian_base_change_for_relative_perfectness"]
 theorem corollary_6_18_unconditional :
     corollary_6_18Statement B S hS :=
   Dbcoh.corollary_6_18 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS)
@@ -151,6 +152,7 @@ theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
 (`proposition_6_8_mp_unconditional` and `proposition_6_8_mpr_unconditional`). -/
+@[paper GL26 "prop:preservation_of_dbcoh"]
 theorem proposition_6_8_unconditional : Proposition68Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hf₂ _ hEq hEpc =>
     ⟨fun hrel A hA => proposition_6_8_mp_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel A hA,
@@ -167,6 +169,7 @@ unconditional, as stated: let `S'` be a Noetherian algebraic space, `f₁ : Y₁
 `p ∈ |S'|` has a representative `t : Spec k ⟶ S'` such that `L(t')^*K` is relatively perfect over
 `Y₁ ×_{S'} Spec k`, then `K` is relatively perfect over `Y₁` (`Dbcoh.prop_6_15_3_fst` with its
 inputs proved). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(3), over Y₁"]
 theorem isRelPerfOverFst_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
@@ -196,6 +199,7 @@ theorem isRelPerfOverFst_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
 unconditional, as stated: as `isRelPerfOverFst_of_closedPoints`, with `f₁` proper and flat,
 `f₂` proper, and relative perfectness over `Y₂ ×_{S'} Spec k` and over `Y₂`
 (`Dbcoh.prop_6_15_3_snd` with its inputs proved). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(3), over Y₂"]
 theorem isRelPerfOverSnd_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
@@ -227,6 +231,7 @@ unconditional, as stated: let `S'` be a Noetherian algebraic space, `f₁ : Y₁
 perfect over `Y₁ ×_{S'} Spec k` for every morphism `t : Spec k ⟶ S'` from a field, then `K` is
 relatively perfect over `Y₁`.  Every point has a representative, so this is a case of (3)
 (`isRelPerfOverFst_of_closedPoints`). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(2), over Y₁"]
 theorem isRelPerfOverFst_of_fibres (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
@@ -241,6 +246,7 @@ theorem isRelPerfOverFst_of_fibres (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Proposition 6.15 (2)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`), over `Y₂`,
 unconditional, as stated: as `isRelPerfOverFst_of_fibres`, with `f₁` proper and flat, `f₂`
 proper, and relative perfectness over `Y₂` (a case of `isRelPerfOverSnd_of_closedPoints`). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(2), over Y₂"]
 theorem isRelPerfOverSnd_of_fibres (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
@@ -257,6 +263,7 @@ unconditional, as stated: let `S'` be a Noetherian algebraic space, `f₁ : Y₁
 `f₂ : Y₂ ⟶ S'` proper and flat, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The six conditions of the
 theorem for `Y₁` are equivalent, in GL26's order (`Dbcoh.thm_6_16_fst` with its inputs
 proved). -/
+@[paper GL26 "thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine" "(over Y₁)"]
 theorem tfae_isRelPerfOverFst (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
@@ -302,6 +309,7 @@ theorem tfae_isRelPerfOverFst (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), over `Y₂`,
 unconditional, as stated: as `tfae_isRelPerfOverFst`, with `f₁` proper and flat and `f₂` proper,
 for relative perfectness over `Y₂` (`Dbcoh.thm_6_16_snd` with its inputs proved). -/
+@[paper GL26 "thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine" "(over Y₂)"]
 theorem tfae_isRelPerfOverSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)

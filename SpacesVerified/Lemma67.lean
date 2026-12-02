@@ -181,6 +181,7 @@ open (étale morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_i
 03IR).  Over a field, perfect is bounded (`perf_iff_dbqc_of_representative`).
 
 The Noetherian hypothesis `_hN` is not used by the proof. -/
+@[paper GL26 "lem:perfect_locus_open"]
 theorem lemma_6_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (_hN : IsNoetherianSpace hZ X) {E : D B S hS X} (hE : DbCoh X E) :
     IsOpen {p : Pts X | ∃ s : Representative X, s.Represents p ∧

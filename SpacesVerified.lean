@@ -68,6 +68,7 @@ import SpacesVerified.Lemma102
 import SpacesVerified.Lemma36
 import SpacesVerified.Lemma36Point
 import SpacesVerified.Lemma39
+import SpacesVerified.Proposition312
 import SpacesVerified.Lemma65
 import SpacesVerified.Lemma67
 import SpacesVerified.Lemma720Affine

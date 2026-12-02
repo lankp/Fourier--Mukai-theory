@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.InternalHom.Basic
 import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AssociativityGeneral
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Lemma 2.10 (`lem:rhom_tensor_morphism`)
@@ -136,6 +137,7 @@ perfect and `M ∈ D(X)`.  There is an isomorphism, natural in `L ∈ D(X)`,
 
 as an isomorphism of functors of `L`.  GL26 says "functorial": naturality in `M` and `K` is
 `lemma_2_10_naturality_M`, `lemma_2_10_naturality_K` (`TensorHomNatural.lean`). -/
+@[paper GL26 "lem:rhom_tensor_morphism" "(isomorphism, natural in L)"]
 def lemma_2_10 (K M : D B S hS X) (hK : Perf X K) :
     (sheafHom X).obj (op M) ⋙ (tensor X).obj K ≅ (sheafHom X).obj (op (sheafHomObj K M)) :=
   Functor.isoWhiskerLeft ((sheafHom X).obj (op M))

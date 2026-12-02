@@ -44,6 +44,7 @@ morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom`, `X` qua
 `E ∈ D_qc(Y)` `f`-quasi-perfect and pseudo-coherent.  Then
 `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) ⊣ E ⊗^L Lf^*(-)` as functors `D_qc(Y) ⇄ D_qc(X)`
 (`Spaces.QuasiPerfectRest.theorem_5_18` with every input proved). -/
+@[paper GL26 "thm:adjoint_dqc_for_f-quasi-perfect"]
 def theorem_5_18_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1)
     {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ Q)

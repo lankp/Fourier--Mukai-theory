@@ -239,6 +239,7 @@ if and only if `⟨G⟩‾ = C` (the localizing closure of `G` is everything).
 
 From `RelativeFM.isPaperGenerator_iff_localizingClosure_eq_top`, whose Stacks 09SN hypothesis
 is now a theorem of AxiomMath/Stacks (`tag09SN`). -/
+@[paper GL26 "lem:localizing_iff_cpt_gen"]
 theorem lemma_2_4 {G : C} (hG : IsCompactAb G) :
     IsPaperGenerator G ↔
       RelativeFM.ObjectProperty.localizingClosure.{v₁} (ObjectProperty.singleton G) = ⊤ :=
@@ -270,6 +271,8 @@ exact and `G` preserving small coproducts, `F` is an equivalence iff its restric
 compact objects is.  From
 `RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN`, whose two Stacks 09SN
 hypotheses are now theorems of AxiomMath/Stacks (`tag09SN`). -/
+@[paper GL26 "lem:equivalence_or_fully_faithful_via_compacts"
+  "zero-detection form of compact generation"]
 theorem lemma_2_5 {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
     (GT : C) (hGTc : IsCompactAb GT) (hGTg : IsPaperGenerator GT)
     (GS : D) (hGSc : IsCompactAb GS) (hGSg : IsPaperGenerator GS)

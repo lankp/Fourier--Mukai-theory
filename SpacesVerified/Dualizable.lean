@@ -131,6 +131,9 @@ hypotheses of Stacks 0E55, `X` quasi-compact, coherators `adjY`, `adjX`, `E ∈ 
 isomorphism.  Non-vacuity: with `f = 𝟙` on an affine space and `E = 0`, by
 `lemma_5_10_nonVacuity_unconditional` (`E = 0` is `𝟙`-quasi-perfect) and
 `lemma_5_11_nonVacuity_unconditional` (`IsQcqsHom`, coherators). -/
+@[paper GL26
+  "prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor"
+  "(isomorphism, natural in B)"]
 theorem proposition_5_12_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
@@ -148,12 +151,42 @@ theorem proposition_5_12_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (hPq := perfectQcoh B S hS)
     f hf hXqc adjY adjX E hE G
 
+open MonoidalCategory in
+/-- **Proposition 5.12**
+(`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`), naturality in
+`G`, unconditional: for `g : G ⟶ G'` in `D_qc(X)`, the canonical morphisms of Proposition 5.12 at
+`G` and `G'` commute with `𝐑𝓗om(E, f^×g) ⊗^L Lf^*B` and `𝐑𝓗om(E, f^×(g ⊗^L B))`
+(`QuasiPerfectRest.tensorComparisonQc_naturality_left` with its inputs proved). -/
+@[paper GL26
+  "prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor"
+  "(naturality in G)"]
+theorem tensorComparisonQc_naturality_left_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ Q)
+    (E : (Spaces.Dqc Y).FullSubcategory) {G G' : (Spaces.Dqc X).FullSubcategory} (g : G ⟶ G')
+    (K : (Spaces.Dqc X).FullSubcategory) :
+    letI := monoidalDqc X (tag08F5 B S hS)
+    letI := monoidalDqc Y (tag08F5 B S hS)
+    (qcHom adjY E).map ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).map g) ▷
+          (Spaces.pullQc (tag08F4 B S hS) f).obj K ≫
+        QuasiPerfectRest.tensorComparisonQc (pullTensorAssoc B S hS) (pullTensorBraiding B S hS)
+          (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (tag08IN B S hS) f (tag0E55 B S hS)
+          hf adjY E G' K =
+      QuasiPerfectRest.tensorComparisonQc (pullTensorAssoc B S hS) (pullTensorBraiding B S hS)
+          (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (tag08IN B S hS) f (tag0E55 B S hS)
+          hf adjY E G K ≫
+        (qcHom adjY E).map ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).map (g ▷ K)) :=
+  QuasiPerfectRest.tensorComparisonQc_naturality_left (pullTensorAssoc B S hS)
+    (pullTensorBraiding B S hS) (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS)
+    (tag08IN B S hS) f (tag0E55 B S hS) hf adjY E g K
+
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), unconditional:
 `QuasiPerfectRest.proposition_5_16` with all its inputs proved.  For `f : Y ⟶ X` with the
 hypotheses of Stacks 0E55, a coherator `adjY` and `E ∈ D_qc(Y)` `f`-quasi-perfect, the
 biduality map `E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an isomorphism.  As stated in GL26, with
 `X` not assumed quasi-compact; the special case (proper, Noetherian, pseudo-coherent) is
 `proposition516Statement_holds_unconditional`. -/
+@[paper GL26 "prop:ballard_quasi_perfect_involution" "general form"]
 theorem proposition_5_16_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ Q)
@@ -172,6 +205,7 @@ theorem proposition_5_16_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
 `f`-quasi-perfect.  Then the biduality map `E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an
 isomorphism (for the coherator `adjY` of `D_qc(Y)`).  A corollary of
 `proposition_5_16_unconditional`, which does not need `X` quasi-compact. -/
+@[paper GL26 "prop:ballard_quasi_perfect_involution"]
 theorem isIso_bidualNu_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hYqc : IsQuasiCompactSpace B S hS Y.1)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (_hXqc : IsQuasiCompactSpace B S hS X.1)

@@ -101,6 +101,7 @@ theorem closedPointFiniteType : Points.ClosedPointFiniteTypeStatement B S hS := 
 /-- **Proposition 6.2** (`prop:stacky_all_coincide`), unconditional: `Properness.proposition_6_2`
 with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`. -/
+@[paper GL26 "prop:stacky_all_coincide" "(first claims)"]
 theorem proposition_6_2_unconditional :
     Properness.Proposition62Statement (B := B) (S := S) (hS := hS) :=
   Properness.proposition_6_2 (hassoc := pullTensorAssoc B S hS)
@@ -124,6 +125,7 @@ be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(
 bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect
 (`Properness.isRelativelyPerfect_of_isQuasiPerfect` with its inputs proved; `f` satisfies the
 hypotheses of Stacks 0E55, Stacks 073B). -/
+@[paper GL26 "prop:stacky_all_coincide" "(last claim)"]
 theorem isRelativelyPerfect_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hYqc : IsQuasiCompactSpace B S hS Y.1)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (hXqc : IsQuasiCompactSpace B S hS X.1)

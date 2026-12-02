@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Statements.Notions
 import StacksFrontier.AlgebraicGeometry.Spaces.Decent
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Lemma 2.8: a morphism from a field represents its image point
@@ -135,6 +136,7 @@ variable {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {σ : Spec (.of
 /-- **Lemma 2.8** (`lem:factor_residual_gerbes`): let `X` be an algebraic space.  A morphism
 `t : Spec k ⟶ X` from the spectrum of a field whose image contains `p` represents `p`.  Since
 `|Spec k|` is a point, "contains `p`" is "`t(Spec k) = p`". -/
+@[paper GL26 "lem:factor_residual_gerbes"]
 theorem lemma_2_8_of_mem_range {X : AlgebraicSpaces B S hS} (t : fieldSpace hS hk σ ⟶ X)
     {p : Pts X} (hp : p ∈ Set.range (ptsMap t)) : (ofHom t).Represents p := by
   rw [range_ptsMap t] at hp

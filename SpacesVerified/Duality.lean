@@ -64,6 +64,7 @@ variable {B S hS}
 `(Sp/S)_{Noeth,sep,fp}`.  If `f` is proper, there is an isomorphism `f^× ≅ f^!` on `D_qc`, for
 `f^! = Lj^* ∘ p^×` defined by any Nagata compactification `f = p ∘ j`
 (`Spaces.Duality.lemma_2_22` with its thirteen inputs proved). -/
+@[paper GL26 "lem:neeman187"]
 theorem lemma_2_22_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : Statements.IsProperHom f) (c : Compactification f) :

@@ -97,6 +97,7 @@ variable {B S hS}
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`), unconditional: for `X` quasi-compact
 quasi-separated, `E` is perfect iff `Ls^*E` is perfect for some étale presentation `s : U ⟶ X`
 (`Spaces.PerfectLocality.lemma_3_5` with 08G5 and 08H6 proved). -/
+@[paper GL26 "lem:perf_pullback_characterize" "(first claim)"]
 theorem lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : D B S hS X) :
@@ -120,6 +121,7 @@ for any algebraic space `X`, any étale surjective morphism `s : U ⟶ X` and an
 `Ls^*E` is perfect then `E` is perfect
 (`Spaces.PerfectLocality.perf_of_perf_pull_of_isEtale_of_isSurjective` with the descent of
 perfectness along étale coverings proved). -/
+@[paper GL26 "lem:perf_pullback_characterize" "(second claim)"]
 theorem perf_of_perf_pull_of_etale_surjective {U X : AlgebraicSpaces B S hS} (s : U ⟶ X)
     (hs : IsEtale B S hS s.hom) (hsurj : IsSurjective B S hS s.hom) (E : D B S hS X)
     (h : Spaces.Perf U ((pull s).obj E)) : Spaces.Perf X E :=
@@ -128,12 +130,31 @@ theorem perf_of_perf_pull_of_etale_surjective {U X : AlgebraicSpaces B S hS} (s 
 
 /-! ### Lemma 3.7 -/
 
+/-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), first claim,
+pseudo-coherence, unconditional: for every morphism `f : Y ⟶ X` of algebraic spaces and every
+pseudo-coherent `E ∈ D(X)`, `Lf^*E` is pseudo-coherent (Stacks 08H4 for spaces,
+`pseudoCoherentPullback`). -/
+@[paper GL26
+  "lem:pseudocoherence_affine_faithfully_flat_cover" "(first claim, pseudo-coherence)"]
+theorem isPseudoCoherent_pull {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X}
+    (hE : IsPseudoCoherent X E) : IsPseudoCoherent Y ((pull f).obj E) :=
+  pseudoCoherentPullback B S hS f E hE
+
+/-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), first claim,
+perfectness, unconditional: for every morphism `f : Y ⟶ X` of algebraic spaces and every perfect
+`E ∈ D(X)`, `Lf^*E` is perfect (Stacks 08H6, `perfectPullback`). -/
+@[paper GL26 "lem:pseudocoherence_affine_faithfully_flat_cover" "(first claim, perfectness)"]
+theorem perf_pull {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X}
+    (hE : Spaces.Perf X E) : Spaces.Perf Y ((pull f).obj E) :=
+  perfectPullback B S hS f E hE
+
 /-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), pseudo-coherence, the
 Noetherian case, unconditional: for `f : Y ⟶ X` a flat surjective morphism of Noetherian
 algebraic spaces and `E ∈ D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is
 (`Spaces.PerfectLocality.lemma_3_7` with 0DL1, 03MQ, 08FU, 08H4 and 073B proved).  The second
 claim of Lemma 3.7 in general (`f` flat, surjective and quasi-compact) is
 `PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull`. -/
+@[paper GL26 "lem:pseudocoherence_affine_faithfully_flat_cover" "Noetherian, as an equivalence"]
 theorem lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Spaces.Dqc X E) :
@@ -145,6 +166,7 @@ theorem lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : Algeb
 unconditional: for `f : Y ⟶ X` flat, surjective and quasi-compact and `E ∈ D_qc(X)`, if `Lf^*E` is
 pseudo-coherent then so is `E` (`Spaces.PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull`
 with Stacks 0DL1 and 03MQ proved). -/
+@[paper GL26 "lem:pseudocoherence_affine_faithfully_flat_cover" "(second claim)"]
 theorem isPseudoCoherent_of_pull_of_flat_surjective {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsFlatHom f) (hs : IsSurjective B S hS f.hom) (hqc : IsQuasiCompact B S hS f.hom)
     (E : D B S hS X) (hE : Spaces.Dqc X E) (h : IsPseudoCoherent Y ((pull f).obj E)) :
@@ -158,6 +180,7 @@ theorem isPseudoCoherent_of_pull_of_flat_surjective {X Y : AlgebraicSpaces B S h
 unconditional: for `E` pseudo-coherent and a point `p`, `Li^*E ∈ D^b_coh` for some representative
 `i` of `p` iff for every representative (`Spaces.PerfectLocality.lemma_3_8` with its inputs proved).
 -/
+@[paper GL26 "lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class"]
 theorem lemma_3_8_unconditional {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D B S hS X)
     (hE : IsPseudoCoherent X E) :
     (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔

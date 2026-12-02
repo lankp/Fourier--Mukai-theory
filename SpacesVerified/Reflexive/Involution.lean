@@ -55,6 +55,8 @@ and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E` is an
 `E ⟶ ℝ𝓗om(ℝ𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism; in fact `E` is derived
 `f^!𝒪_X`-reflexive.  As stated in GL26.  This is `Spaces.Reflexive.lemma_8_5` with its premises
 (Lemmas 5.15, 5.7 and 5.3 (3)) and inputs proved. -/
+@[paper GL26
+  "lem:involution_for_f_perfect" "for f separated of finite presentation, with the sheaf Hom"]
 theorem lemma_8_5_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : IsProperHom f) (c : Compactification f) {E : D B S hS Y}

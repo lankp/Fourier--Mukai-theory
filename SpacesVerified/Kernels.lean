@@ -39,6 +39,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **Lemma 2.25** (`lem:funct_on_kernel`), unconditional, as stated: for a proper morphism
 `f : Y ⟶ S'` of algebraic spaces with diagonal `Δ : Y ⟶ Y ×_{S'} Y`, `Φ_{RΔ_*𝒪_Y} ≅ id` on
 `D_qc(Y)` (`Spaces.Kernels.lemma_2_25_of_isProper` with 08F4 and 08IN proved). -/
+@[paper GL26 "lem:funct_on_kernel"]
 theorem nonempty_transformOver_diagKernel_iso {S' Y : AlgebraicSpaces B S hS} (f : Y ⟶ S')
     (hf : IsProperHom f) :
     Nonempty ((Spaces.Dqc Y).ι ⋙ transformOver f f (Kernels.diagKernel f) ≅ (Spaces.Dqc Y).ι) :=
@@ -48,6 +49,7 @@ theorem nonempty_transformOver_diagKernel_iso {S' Y : AlgebraicSpaces B S hS} (f
 `f_i : Y_i ⟶ S'` of algebraic spaces with `f₁` proper and flat and `f₂` proper,
 `K₁ ∈ D_qc(Y₁ ×_{S'} Y₂)` and `K₂ ∈ D_qc(Y₂ ×_{S'} Y₃)`, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on
 `D_qc(Y₁)` (`Spaces.Kernels.lemma_2_26_of` with 0A1K/08IR, 0D6D, 08IN, 08F4 and 08F5 proved). -/
+@[paper GL26 "lem:convolution"]
 theorem nonempty_transformOver_comp_iso_convolution {S' Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
     {f₁ : Y₁ ⟶ S'} {f₂ : Y₂ ⟶ S'} {f₃ : Y₃ ⟶ S'} {K₁ : D B S hS (pullback f₁ f₂)}
     {K₂ : D B S hS (pullback f₂ f₃)} (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)

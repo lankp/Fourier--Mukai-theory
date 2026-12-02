@@ -66,6 +66,7 @@ variable {B S hS}
 /-- **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`), second claim, unconditional: for
 `f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` flat and `t : T ⟶ S'`, the six faces of the base-change cube are
 Tor-independent squares (`Spaces.Dbcoh.lemma_6_10` with Stacks 08IP proved). -/
+@[paper GL26 "lem:fm_cube_locally_finite_tor_dimension" "(second claim)"]
 theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁ : Y₁ ⟶ S'}
     {f₂ : Y₂ ⟶ S'} (hf₁ : IsFlatHom f₁) (hf₂ : IsFlatHom f₂) (t : T ⟶ S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧
@@ -87,6 +88,7 @@ theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁
 /-- **Lemma 6.12** (`lem:pushforward_coherent_support_is_image`), unconditional: for
 `f : Y ⟶ X` proper with `X` Noetherian and `Z ⊆ |Y|` closed,
 `Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)` (`Spaces.Dbcoh.lemma_6_12` with every input proved). -/
+@[paper GL26 "lem:pushforward_coherent_support_is_image"]
 theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hf : IsProperHom f) {Z : Set (Pts Y)}
     (hZc : IsClosed Z) {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
@@ -101,6 +103,7 @@ theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Alge
 unconditional: for `K ∈ D(Y₁ ×_{S'} Y₂)`, `p ∉ (f₁ ∘ p₁)(Supp(K))` (`p₁ = pullback.fst f₁ f₂`) and a
 representative `x` of `p`, `L(t')^*K` is relatively perfect over both factors of the fibre and its
 integral transform vanishes (`Spaces.Dbcoh.lemma_6_13` with Stacks 08GF, 04K5 proved). -/
+@[paper GL26 "lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case" "for K in D(𝒪)"]
 theorem lemma_6_13_unconditional {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') (K : D B S hS (pullback f₁ f₂)) (p : Pts S')
     (hp : p ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K) (x : Representative S')
@@ -118,6 +121,7 @@ unconditional, as stated: let `f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` be morp
 `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} Spec k` and over `Y₂ ×_{S'} Spec k`;
 moreover `L(t')^*K ≅ 0`, and `Φ_{L(t')^*K}(E) ≅ 0` for every `E ∈ D_qc(Y₁ ×_{S'} Spec k)`.  A
 corollary of `lemma_6_13_unconditional`, which holds for every `K` and `E` in `D(𝒪)`. -/
+@[paper GL26 "lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case"]
 theorem baseChangeKernel_trivial_of_not_mem_image_supp {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (K : D B S hS (pullback f₁ f₂)) (_hK : Spaces.Dqc _ K)
     (p : Pts S') (hp : p ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K) (x : Representative S')

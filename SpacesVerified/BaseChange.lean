@@ -108,6 +108,7 @@ unconditional: in a cube of algebraic spaces (Setup 2.20, `FMCube`) with
 natural transformation `α^K : L t₂^* ∘ Φ_K ⟶ Φ_{L(t')^*K} ∘ L t₁^*` is invertible at every object
 of `D_qc(Y₁)`.  `Spaces.BaseChange.lemma_6_11_of_isFlat` with its tagged inputs (0A1K/08IR, 0D6D,
 08F4, 08F5) proved. -/
+@[paper GL26 "lem:fm_cube_flat_base_change_natural_isomorphism"]
 theorem lemma_6_11_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     (hfl : IsFlat B S hS C.f'₁.hom) (hqc : IsQuasiCompact B S hS C.f'₁.hom)
     (hqs : IsQuasiSeparated B S hS C.f'₁.hom) {K : Spaces.D B S hS C.Y₁₂}

@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Functors
+import FourierMukai.Tags.Attribute
 
 /-!
 # `f`-perfect and `f`-quasi-perfect objects over algebraic spaces
@@ -43,12 +44,14 @@ variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **Definition 4.1** (`def:relative_perf_stacks`): `E ∈ D_qc(Y)` is *`f`-perfect*
 (perfect relative to `f : Y ⟶ X`) if `E ⊗^L Lf^*A ∈ D^b_qc(Y)` for every `A ∈ D^b_qc(X)`. -/
+@[paper GL26 "def:relative_perf_stacks"]
 def IsRelativelyPerfect (f : Y ⟶ X) (E : D B S hS Y) : Prop :=
   Dqc Y E ∧ ∀ A : D B S hS X, Dbqc X A → Dbqc Y (tensorObj E ((pull f).obj A))
 
 /-- **Definition 5.1** (`def:quasi_perf`): `E ∈ D_qc(Y)` is *`f`-quasi-perfect* if
 `Rf_*(E ⊗^L P) ∈ Perf(X)` for every `P ∈ Perf(Y)`.  GL26 states it for `f` a morphism of
 qcqs algebraic spaces; the condition is the same. -/
+@[paper GL26 "def:quasi_perf"]
 def IsQuasiPerfect (f : Y ⟶ X) (E : D B S hS Y) : Prop :=
   Dqc Y E ∧ ∀ P : D B S hS Y, Perf Y P → Perf X ((push f).obj (tensorObj E P))
 

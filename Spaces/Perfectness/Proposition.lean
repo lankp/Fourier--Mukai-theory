@@ -1,11 +1,12 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Perfectness.Affine
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Proposition 3.12 over algebraic spaces: what is proved
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §3
-(`sec:perfectness`): **Definition 3.10**, finite flat dimension (no TeX label), and
+(`sec:perfectness`): **Definition 3.10** (`def:finite_flat_dimension`), finite flat dimension, and
 **Proposition 3.12** (`prop:perfectness`), the pointwise characterization of perfectness.  Let
 `X` be a quasi-compact quasi-separated algebraic space and `E ∈ D^b_qc(X)` pseudo-coherent.
 GL26 states that the following are equivalent:
@@ -22,8 +23,10 @@ GL26 states that the following are equivalent:
 9. `R𝓗om(E, Ri_*𝒪_{Spec k}) ∈ D^b_qc(X)` for every representative `i` of every point
    (`HomPointBounded`).
 
-(GL26 numbers them (1), (2), (3), (4), (4'), (4''), (4'''), (5), (6) in the order above; the
-docstrings below use GL26's labels `prop:perfectness1`, …, `prop:perfectness6`.)
+(GL26's item labels are `prop:perfectness1`, …, `prop:perfectness4`, `prop:perfectness4_some`,
+`prop:perfectness4_any_closed`, `prop:perfectness4_some_closed`, `prop:perfectness5`,
+`prop:perfectness6`, in the order above.  The declaration names below keep an older numbering:
+`4some`, `4closed`, `4someclosed`, `5`, `6` stand for (5), (6), (7), (8), (9).)
 
 ## What is proved here
 
@@ -74,9 +77,9 @@ section Conditions
 
 variable (X : AlgebraicSpaces B S hS) (E : D B S hS X)
 
-/-- **Definition 3.10** (no TeX label; `main.tex`, after `lem:pullback_is_perfect_iff_closed_pt`,
-before `rmk:topological_fact_for_stacks` and `prop:perfectness`): an object `E ∈ D_qc(X)` has
+/-- **Definition 3.10** (`def:finite_flat_dimension`): an object `E ∈ D_qc(X)` has
 **finite flat dimension** if `E ⊗^L A ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`. -/
+@[paper GL26 "def:finite_flat_dimension"]
 def HasFiniteFlatDimension : Prop :=
   Dqc X E ∧ ∀ A : D B S hS X, Dbqc X A → Dbqc X (tensorObj E A)
 

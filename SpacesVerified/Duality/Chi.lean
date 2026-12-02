@@ -123,6 +123,7 @@ theorem chi_naturality {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqs
 
 /-- **`χ` as a natural transformation of bifunctors** `D_qc(Y) × D_qc(Y) ⥤ D_qc(X)`:
 `(E, G) ↦ (Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G))`. -/
+@[paper GL26 "lem:neeman189" "(χ, bifunctorial)"]
 def chiNat {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f) :
     (pullQc f).prod (upperTimes f hf) ⋙ Functor.uncurry.obj (tensorQcBi B S hS X) ⟶
       Functor.uncurry.obj (tensorQcBi B S hS Y) ⋙ upperTimes f hf where
@@ -140,6 +141,7 @@ theorem chi_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f
 /-- **Lemma 2.24, `χ`** (`lem:neeman189`): for `f : X ⟶ Y` satisfying the hypotheses of Stacks
 0E55 and `E, G ∈ D_qc(Y)` with `E` perfect, `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)` is an
 isomorphism (Stacks 0E5Q). -/
+@[paper GL26 "lem:neeman189" "(χ, E perfect)"]
 theorem lemma_2_24_chi {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f)
     (E G : (Spaces.Dqc Y).FullSubcategory) (hE : Spaces.Perf Y E.obj) : IsIso (chi f hf E G) :=
   isIso_quasicoherentDerivedCompareWithPullbackTensor_of_isPerfect hZ f hf.srcQc hf.srcQs

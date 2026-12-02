@@ -89,6 +89,7 @@ variable {B S hS}
 hypotheses of Stacks 0E55 (`IsQcqsHom`), coherators `adjX`, `adjY` of `X`, `Y` and `E ∈ D_qc(Y)`,
 `Rf_* 𝐑𝓗om(E, f^× P) ≅ 𝐑𝓗om(Rf_* E, P)` naturally in `P ∈ D_qc(X)`
 (`Spaces.QuasiPerfect.lemma_5_9` with its inputs proved). -/
+@[paper GL26 "lem:neeman23lem5_3" "natural in P"]
 def gl26_lemma_5_9_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {QX : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adjX : (Spaces.Dqc X).ι ⊣ QX)
@@ -101,6 +102,7 @@ def gl26_lemma_5_9_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : Alge
     (tag0E55 B S hS) f hf adjX adjY E
 
 /-- **Lemma 5.9** (`lem:neeman23lem5_3`) at one object `P ∈ D_qc(X)`, unconditional. -/
+@[paper GL26 "lem:neeman23lem5_3"]
 def gl26_lemma_5_9_app_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {QX : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adjX : (Spaces.Dqc X).ι ⊣ QX)
@@ -117,6 +119,7 @@ def gl26_lemma_5_9_app_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
 /-- **Lemma 5.3**, claim (1) (`lem:quasi-perfect_bounded`), unconditional: for `E`
 `f`-quasi-perfect and `Q` perfect, `E ⊗^L Q` is `f`-quasi-perfect
 (`Spaces.QuasiPerfect.lemma_5_3_tensor` with 08F5, 08G8 and 09JB proved). -/
+@[paper GL26 "lem:quasi-perfect_bounded" "(first claim)"]
 theorem lemma_5_3_tensor_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     {E Q : D B S hS Y} (hE : IsQuasiPerfect f E) (hQ : Spaces.Perf Y Q) :
     IsQuasiPerfect f (tensorObj E Q) :=
@@ -124,6 +127,7 @@ theorem lemma_5_3_tensor_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶
 
 /-- **Lemma 5.3**, claim (2) (`lem:quasi-perfect_bounded`), as stated in GL26 (any `P ∈ D^b_qc(X)`),
 unconditional (`Spaces.QuasiPerfect.lemma_5_3_bounded_of_bounded` with its inputs proved). -/
+@[paper GL26 "lem:quasi-perfect_bounded" "(second claim)"]
 theorem lemma_5_3_bounded_of_bounded_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
@@ -179,6 +183,7 @@ theorem lemma_5_3_pseudoCoherent_unconditional {hZ : B.Contains (⊤_ Scheme.{u}
 /-- **Lemma 5.3** (`lem:quasi-perfect_bounded`), third claim with its parenthetical, unconditional:
 under the hypotheses of `lemma_5_3_pseudoCoherent_unconditional`,
 `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_coh(Y)` (claims (2) and (3)). -/
+@[paper GL26 "lem:quasi-perfect_bounded" "(last claim)"]
 theorem lemma_5_3_dbCoh_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)

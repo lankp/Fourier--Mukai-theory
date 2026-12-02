@@ -382,6 +382,7 @@ Proof (GL26's, steps 1–7):
 
 Steps 4–6 are carried out on the rings `R → R_u → R_v → κ(v)` of the chart rather than on the
 spaces `Spec 𝒪_{U,u}`, `Spec 𝒪_{U,v}`, `Spec κ(v)`; they are the same derived base changes. -/
+@[paper GL26 "lem:pullback_is_perfect_iff_closed_pt"]
 theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (p : Pts X) (E : D B S hS X) (hE : Dbqc X E)

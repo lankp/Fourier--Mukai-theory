@@ -329,6 +329,7 @@ in the proof of Lemma 9.1 (`lem:base_change_relative_formula`, second part, case
 morphisms; `BaseChangeAdjoints.lemma_9_1` uses this theorem).  The first part, case (1), seems
 obtainable from Neeman, arXiv:1406.7599, Proposition 11.13 (i), through his Theorem 6.10, by the
 route of `results/swarm/archive/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+@[paper GL26 "lem:neeman188" "second part (1), f perfect"]
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)
