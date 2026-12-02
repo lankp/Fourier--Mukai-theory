@@ -1,4 +1,4 @@
-import FourierMukai.Scheme.IdealKoszulM4
+import FourierMukai.Scheme.PrincipalKoszulM4
 import FourierMukai.Scheme.AffineNeemanEndpointM3
 import WeakApprox.CompactVanishing
 

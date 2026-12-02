@@ -3,8 +3,8 @@ Zero detection by a projective abelian-category separator.
 
 This is the generator condition used by Neeman and Lank--Pauwels.  It must not
 be confused with `WeakApprox.IsGenerator`, which additionally separates every
-morphism; `GeneratorCounterexampleM5` shows that the latter fails for the
-regular module over the integers.
+morphism; the latter fails for the regular module over the integers (its shifts do not
+separate `ℤ --2--> ℤ`).
 
 The proof represents a nonzero cohomology class by a chain map from a single
 complex.  Projectivity of the source makes that chain map nonzero in the
