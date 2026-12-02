@@ -225,8 +225,7 @@ theorem proposition_10_11_two_unconditional :
     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
 
 /-- **Theorem 10.13** (`thm:descent_ascent`), unconditional: `DescentAscent.theorem_10_13_of`
-with every premise (Lemma 9.2, Corollary 9.4, Lemma 12.2, closed points of finite type) and
-input proved. -/
+with every premise (Lemma 9.2, Corollary 9.4, closed points of finite type) and input proved. -/
 theorem theorem_10_13_unconditional :
     theorem_10_13Statement B S hS :=
   DescentAscent.theorem_10_13_of (h06 := tag06UQ B S hS) (h08F3 := tag08F3 B S hS)
@@ -255,8 +254,7 @@ theorem theorem_10_13_unconditional :
     (hfl := isFlatId B S hS) (hqs := affineQuasiSeparatedYoneda B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (hfin := closedPointFiniteType B S hS)
-    (h122 := lemma_12_2_unconditional B S hS)
-     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
+    (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
 
 /-- **Theorem 1.6** (`introthm:descent_ascent`), unconditional: `DescentAscent.theorem_1_6_of`
 with every premise (Lemma 9.2 among them) and input proved. -/
@@ -288,8 +286,7 @@ theorem theorem_1_6_unconditional :
     (hfl := isFlatId B S hS) (hqs := affineQuasiSeparatedYoneda B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (hfin := closedPointFiniteType B S hS)
-    (h122 := lemma_12_2_unconditional B S hS)
-     (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
+    (h94 := BaseChangeAdjoints.corollary_9_4_unconditional B S hS)
 
 /-- **Corollary 12.4** (`cor:deform`), unconditional: `Openness.corollary_12_4_of` with Lemma 12.2
 proved (`lemma_12_2_unconditional`).  In Setup 2.20, for `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent

@@ -938,10 +938,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Openness.isRelativelyPerfect_pull_of_isoSquare
 #print axioms RelativeFM.Spaces.Openness.isRelPerfOverFst_baseChangeKernel_comp
 #print axioms RelativeFM.Spaces.Openness.isRelPerfOverSnd_baseChangeKernel_comp
-#print axioms RelativeFM.Spaces.Openness.exists_common_representative
-#print axioms RelativeFM.Spaces.Openness.isQuasiAffineHom_fieldMap
-#print axioms RelativeFM.Spaces.Openness.isFlatHom_fieldMap
-#print axioms RelativeFM.Spaces.Openness.isSurjective_fieldMap
+#print axioms RelativeFM.Spaces.Points.exists_common_representative
+#print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_fieldMap
+#print axioms RelativeFM.Spaces.Points.isFlatHom_fieldMap
+#print axioms RelativeFM.Spaces.Points.isSurjective_fieldMap
 #print axioms RelativeFM.Spaces.Openness.fFOrEquivOn_fibreTransform_of_point_eq
 #print axioms RelativeFM.Spaces.Openness.lemma_12_2_fullyFaithful
 #print axioms RelativeFM.Spaces.Openness.lemma_12_2_of

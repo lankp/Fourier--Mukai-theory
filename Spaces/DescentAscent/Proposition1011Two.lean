@@ -16,12 +16,16 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   unit is invertible at the objects of `P` restricts to a fully faithful functor `P → Q`.
 * `isIso_of_isIso_pull_closedPt`: for `f : Y ⟶ S'` proper, `S'` Noetherian, a morphism
   `φ : E ⟶ F` of `D^b_coh(Y)` is invertible as soon as `Lt^*φ` is, for every finite-type
-  representative `x : Spec k ⟶ S'` of a closed point and `t : Y ×_{S'} Spec k ⟶ Y`.  Its cone `C`
-  lies in `D^b_coh(Y)` (`Dbcoh.dbCoh_obj₃`), so `f(Supp C)` is closed (Stacks 07TZ, `|f|`
-  closed); if it were nonempty it would contain a closed point `[x]`
-  (`Points.exists_isClosedPt_of_isClosed`),
-  with `x` of finite type (`ClosedPointFiniteTypeStatement`), and `Lt^*C ≅ 0` would put `[x]`
-  outside `f(Supp C)` (`Openness.isZero_pull_fst_iff`, Lemma 2.9).  So `Supp C = ∅` and `C ≅ 0`.
+  representative `x : Spec k ⟶ S'` of a closed point and `t : Y ×_{S'} Spec k ⟶ Y`.  This is
+  GL26's argument for `cone(η_P)`: the cone `C` lies in `D^b_coh(Y)` (`Dbcoh.dbCoh_obj₃`), so
+  `f(Supp C)` is closed (Stacks 07TZ, `|f|` closed); if it were nonempty it would contain a closed
+  point `s` (`rmk:topological_fact_for_stacks`, `Points.exists_isClosedPt_of_isClosed`) with a
+  finite-type representative `x` (`ClosedPointFiniteTypeStatement`, Stacks 0H1U, 06QX), and
+  `Lt^*C ≅ 0`.  For
+  `q ∈ Supp C` over `s`, a representative `y` of `q` factors as `y = t ∘ h` after a field extension
+  (Stacks 03BT, 03BU, `Dbcoh.exists_representative_over`), so `Ly^*C ≅ Lh^*Lt^*C ≅ 0` and
+  `q ∉ Supp C` by Lemma 2.9 (`Openness.isZero_pull_fst_iff`, "⇒"), which is absurd.  So
+  `Supp C = ∅` and `C ≅ 0`.
 * **`Proposition1011TwoStatement`, `proposition_10_11_two_of`: Proposition 10.11 (2)**, both
   cases.  As in GL26: the unit `η_P` of `Φ_K ⊣ Φ_{K'}` (`descentAdj`) at `P ∈ D^b_coh(Y₁)`, and
   for equivalences the counit `ε_Q` at `Q ∈ D^b_coh(Y₂)`, are invertible after pulling back to
@@ -41,13 +45,6 @@ GL26) and `hfin` (`Points.ClosedPointFiniteTypeStatement`).
 over `Spec k ⟶ S'` (not flat) only `D_qc` is used: the fibre kernel `L(x')^*K` is pseudo-coherent
 (Stacks 08H4) and relatively perfect over both factors (`isRelPerfOver*_baseChangeKernel`, `x`
 quasi-affine by Stacks 09TF), which is what Lemma 10.9 over `Spec k` needs.
-
-## Deviations
-
-Deviation (proof): In part (2), the vanishing of `Ly^*(cone η_P)` at a point `q` of
-`Supp(cone η_P)` over the closed point `s = f₁(q)` is obtained from `Lt₁^*(cone η_P) ≅ 0` with
-`Openness.isZero_pull_fst_iff`, in place of GL26's factorization `y = t₁ ∘ h` of a representative
-of `q` (Stacks 03BT, 03BU).
 -/
 
 noncomputable section

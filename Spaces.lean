@@ -194,6 +194,7 @@ import Spaces.Properness.NonVacuity
 import Spaces.Properness.Proposition62
 import Spaces.Properness.Theorem13
 import Spaces.Points.ClosedPoints
+import Spaces.Points.CommonRepresentative
 import Spaces.Points.DerivedFibreTensor
 import Spaces.Points.DerivedNakayama
 import Spaces.Points.NonVacuity
