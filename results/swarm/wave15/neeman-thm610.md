@@ -1,4 +1,34 @@
-# The finite-Tor-dimension clauses of GL26 §2.3: plan (Neeman's Theorem 6.10 for algebraic spaces)
+# Wave 15 task `neeman-thm610`: the finite-Tor-dimension clauses of GL26 Lemmas 2.21, 2.23, 2.24
+
+Maintainer (2 December 2026): these lemmas are used in their full generality in other preprints,
+so they are formalized as stated, through Neeman's Theorem 6.10.  Hard rule 3 applies: the
+declarations tagged as printed have exactly the manuscript's hypotheses ("of finite
+tor-dimension", not "perfect").
+
+Session: one that keeps the full AxiomMath build (all pieces live in `SpacesVerified`).  Branch
+`wave15/neeman-thm610` from the latest `formalization`.  Read `00-preamble.md` first.
+
+Targets (GL26, TeX labels):
+
+* Lemma 2.21 (`lem:neeman186`), case (1): T1 below;
+* Lemma 2.23 (`lem:neeman188`), first part, case (1): T2; second part, case (1) in the form
+  "finite tor-dimension": T3 with the bridge N0 (Stacks 068B / 069C for spaces);
+* Lemma 2.24 (`lem:neeman189`), last sentence: T4.
+* Lemma 2.23, case (2) of both parts for a flat `v` that is neither open nor étale (on `D^+_qc`):
+  T5, from flat base change for `f^!` on `D^+` (Stacks 0E9U; check AxiomMath's
+  `upperShriekFlatBaseChangeIso` and its closure first).
+
+Order: N0 is done by the verifier (Lemma 2.23, second part, case (1)); here T5 first (short),
+then N4 and N5 (independent), N6, N7, N8.  Report after each piece
+with its size; report at once a piece whose estimate doubles.  Files: new modules under
+`SpacesVerified/Duality/` and `SpacesVerified/PerfectLocus/`, `SpacesVerified.lean`,
+`SpacesVerified/Audit.lean`, `SpacesVerified/Tags.lean`, `StatementCheckVerified.lean`; source
+`Nee23` in `sources.toml` (tag the results of [N] that are formalized: `@[paper Nee23 "6.10"]`,
+...).
+
+The plan below was written in wave 14; its "done" entries are in the tree.
+
+## Plan (Neeman's Theorem 6.10 for algebraic spaces)
 
 Source: Neeman, *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599
 (GL26's `Neeman:2023`), cited below as [N] by result number.  GL26 quotes [N, Theorem 1.8.6–1.8.9]
