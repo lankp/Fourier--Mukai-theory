@@ -39,11 +39,11 @@ variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive 
   (e : G ⋙ (whiskeringRight C C D).obj ι ≅ H)
 
 /-- The component `G.obj X ⋙ ι ≅ H.obj X` of `e`. -/
-abbrev objIso (X : C) : G.obj X ⋙ ι ≅ H.obj X := e.app X
+abbrev postcompObjIso (X : C) : G.obj X ⋙ ι ≅ H.obj X := e.app X
 
 /-- The isomorphism `G.flip.obj Y ⋙ ι ≅ H.flip.obj Y` given by the components of `e`. -/
 @[simps!]
-def flipIso (Y : C) : G.flip.obj Y ⋙ ι ≅ H.flip.obj Y :=
+def postcompFlipIso (Y : C) : G.flip.obj Y ⋙ ι ≅ H.flip.obj Y :=
   NatIso.ofComponents (fun X ↦ (e.app X).app Y) fun f ↦ congr_app (e.hom.naturality f) Y
 
 /-- **A bifunctor whose composite with a fully faithful shift-compatible functor commutes with
@@ -53,41 +53,41 @@ transported along `e` (`Functor.CommShift.ofComp`), and the sign condition of `H
 to `G`. -/
 @[instance_reducible]
 def ofPostcompInt : G.CommShift₂Int where
-  commShiftObj X := CommShift.ofComp (objIso e X) ℤ
+  commShiftObj X := CommShift.ofComp (postcompObjIso e X) ℤ
   commShift_map {X X'} f := by
-    let := CommShift.ofComp (objIso e X) ℤ
-    let := CommShift.ofComp (objIso e X') ℤ
-    have := CommShift.ofComp_compatibility (objIso e X) ℤ
-    have := CommShift.ofComp_compatibility (objIso e X') ℤ
+    let := CommShift.ofComp (postcompObjIso e X) ℤ
+    let := CommShift.ofComp (postcompObjIso e X') ℤ
+    have := CommShift.ofComp_compatibility (postcompObjIso e X) ℤ
+    have := CommShift.ofComp_compatibility (postcompObjIso e X') ℤ
     refine NatTrans.commShift_of_whiskerRight _ ι
-      (NatTrans.commShift_of_eq_conj (objIso e X) (objIso e X') (H.map f) ?_)
+      (NatTrans.commShift_of_eq_conj (postcompObjIso e X) (postcompObjIso e X') (H.map f) ?_)
     ext Y
     simp
-  commShiftFlipObj Y := CommShift.ofComp (flipIso e Y) ℤ
+  commShiftFlipObj Y := CommShift.ofComp (postcompFlipIso e Y) ℤ
   commShift_flip_map {Y Y'} g := by
-    let := CommShift.ofComp (flipIso e Y) ℤ
-    let := CommShift.ofComp (flipIso e Y') ℤ
-    have := CommShift.ofComp_compatibility (flipIso e Y) ℤ
-    have := CommShift.ofComp_compatibility (flipIso e Y') ℤ
+    let := CommShift.ofComp (postcompFlipIso e Y) ℤ
+    let := CommShift.ofComp (postcompFlipIso e Y') ℤ
+    have := CommShift.ofComp_compatibility (postcompFlipIso e Y) ℤ
+    have := CommShift.ofComp_compatibility (postcompFlipIso e Y') ℤ
     refine NatTrans.commShift_of_whiskerRight _ ι
-      (NatTrans.commShift_of_eq_conj (flipIso e Y) (flipIso e Y') (H.flip.map g) ?_)
+      (NatTrans.commShift_of_eq_conj (postcompFlipIso e Y) (postcompFlipIso e Y') (H.flip.map g) ?_)
     ext X
     simp
   comm X Y m n := by
-    let := CommShift.ofComp (objIso e (X⟦m⟧)) ℤ
-    let := CommShift.ofComp (objIso e X) ℤ
-    let := CommShift.ofComp (flipIso e Y) ℤ
-    let := CommShift.ofComp (flipIso e (Y⟦n⟧)) ℤ
+    let := CommShift.ofComp (postcompObjIso e (X⟦m⟧)) ℤ
+    let := CommShift.ofComp (postcompObjIso e X) ℤ
+    let := CommShift.ofComp (postcompFlipIso e Y) ℤ
+    let := CommShift.ofComp (postcompFlipIso e (Y⟦n⟧)) ℤ
     apply ι.map_injective
     have h := H.commShift₂_comm .int X Y m n
     have h₁ : ι.map (((G.obj (X⟦m⟧)).commShiftIso n).hom.app Y) = _ :=
-      CommShift.OfComp.map_iso_hom_app (objIso e (X⟦m⟧)) n Y
+      CommShift.OfComp.map_iso_hom_app (postcompObjIso e (X⟦m⟧)) n Y
     have h₂ : ι.map (((G.obj X).commShiftIso n).hom.app Y) = _ :=
-      CommShift.OfComp.map_iso_hom_app (objIso e X) n Y
+      CommShift.OfComp.map_iso_hom_app (postcompObjIso e X) n Y
     have h₃ : ι.map (((G.flip.obj Y).commShiftIso m).hom.app X) = _ :=
-      CommShift.OfComp.map_iso_hom_app (flipIso e Y) m X
+      CommShift.OfComp.map_iso_hom_app (postcompFlipIso e Y) m X
     have h₄ : ι.map (((G.flip.obj (Y⟦n⟧)).commShiftIso m).hom.app X) = _ :=
-      CommShift.OfComp.map_iso_hom_app (flipIso e (Y⟦n⟧)) m X
+      CommShift.OfComp.map_iso_hom_app (postcompFlipIso e (Y⟦n⟧)) m X
     have hs : ∀ {A B : C} (f : A ⟶ B) (k : ℤ), ι.map (f⟦k⟧') =
         (ι.commShiftIso k).hom.app A ≫ (ι.map f)⟦k⟧' ≫ (ι.commShiftIso k).inv.app B := by
       intro A B f k
@@ -102,7 +102,7 @@ def ofPostcompInt : G.CommShift₂Int where
     rw [hcD] at h
     rw [hcC, Functor.map_comp, Functor.map_comp, Functor.map_comp, Functor.map_comp,
       ι.map_shiftFunctorComm_hom_app]
-    simp only [Functor.map_comp, h₁, h₂, h₃, h₄, hs, objIso, flipIso_hom_app, flipIso_inv_app,
+    simp only [Functor.map_comp, h₁, h₂, h₃, h₄, hs, postcompObjIso, postcompFlipIso_hom_app, postcompFlipIso_inv_app,
       CatCenter.app_neg_one_zpow, CommShift₂Setup.int_ε, Units.smul_def, Functor.map_zsmul,
       Functor.map_id, Category.assoc, Iso.app_hom, Iso.app_inv, Functor.comp_obj,
       Iso.inv_hom_id_app_assoc, Functor.flip_obj_obj] at h ⊢
