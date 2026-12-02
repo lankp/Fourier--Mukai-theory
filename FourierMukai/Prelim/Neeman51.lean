@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.Lemma25
 import WeakApprox.SumUniverse
 
@@ -228,6 +231,7 @@ compact objects is zero; compactness against `Type w`-indexed direct sums), and 
 `Type w`-indexed coproducts.  Then `G` preserves `Type w`-indexed coproducts iff `F` sends
 compact objects to compact objects.  (`F` is additive, being a left adjoint out of a
 pretriangulated category.) -/
+@[paper Nee96 "5.1"]
 theorem preservesColimitsOfShape_iff [HasCoproducts.{w} C] [HasCoproducts.{w} D]
     (hgen : ∀ Y : C, (∀ (A : C), SumUniverse.IsCompactAb.{w} A → ∀ g : A ⟶ Y, g = 0) →
       IsZero Y) :
@@ -255,6 +259,7 @@ coproducts, `G` preserves `Type v`-indexed coproducts iff `F` sends compact
 objects (`IsCompactAb`) to compact objects.  Reduces to `preservesColimitsOfShape_of_detects`
 through `ObjectProperty.isIso_of_localizingGenerator_postcomp_bijective` (`Prelim/Lemma25.lean`)
 and `SumUniverse.isCompactAb_iff`. -/
+@[paper Nee96 "5.1" "for a singly compactly generated source"]
 theorem preservesColimitsOfShape_iff_of_singlyCompactlyGenerated {C D : Type u₁}
     [Category.{v} C] [Category.{v} D] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
     [Preadditive D] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]

@@ -55,7 +55,7 @@ Then reading and publication (`results/SWARM.md`, "Current state").
    prefer the shortest correct route; report a dead end quickly instead of working around it.
 5. **Clean code and architecture.**  One directory per topic, small modules, no duplicated
    definitions or inputs (reuse, do not redefine), no dead code, no scratch files, docstrings
-   that state the result and every deviation from the paper.  Refactor duplication when found.
+   that state the result.  Refactor duplication when found.
 
 6. **Write for publication.**  The repository will become open source, with a site modelled
    on the Stacks Project (https://stacks.math.columbia.edu/) and AxiomMath's
@@ -135,12 +135,15 @@ scripts/check_statements.sh             # pinned statements (also --spaces, --ve
    AxiomMath theorem; no result of a paper as a premise.  The named hypotheses left in the older
    layers (`results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`) are open items, not permitted
    inputs.
-3. **The Lean follows the manuscripts** (maintainer, 2 December 2026).  Statements are those of
-   the manuscripts in `manuscripts/`: no `True` hypothesis, no rewording to fit what is
-   available; a more general form is a separate lemma, with the manuscript's statement as its
-   corollary.  Proofs follow the manuscript's route (the same intermediate results, citing the
-   same lemmas).  A difference that remains says how and why in the docstring.  A false
-   rendering is refuted or removed, not kept.
+3. **The Lean follows the manuscripts, with no differences** (maintainer, 2 December 2026).
+   Every numbered result has a declaration whose statement is the manuscript's (no `True`
+   hypothesis, no rewording to fit what is available), proved along the manuscript's route (the
+   same intermediate results, citing the same lemmas and tags, in the same form).  A more
+   general form is a separate lemma, tagged as a variant, with the manuscript's statement as
+   its corollary.  A documented difference is not an accepted end state: where the Lean cannot
+   follow the text, the missing mathematics is formalized (principle 2), or the precise point
+   is put to the maintainer, who may change the manuscript; until then the result is an open
+   item of `results/TODO.md`.  A false rendering is refuted or removed, not kept.
 4. **Pinned statements do not change.**  The baselines in `results/statement-baseline*.txt` are
    re-recorded only by the orchestrator, or by the verifier for additions only.
 5. **Mathlib first, then AxiomMath.**  Reduce to what exists and say so in the docstring.
@@ -170,9 +173,8 @@ Report the outcome of each step; say which were skipped.
   paper, result number and TeX label, what is proved, what is used, and any deviation.
 * Namespace `RelativeFM` (sub-namespace per topic).  Each rendered result has a docstring
   beginning `**Lemma 7.4** (`lem:morph_adj`)`, with the label checked in the manuscript.
-  A difference from the paper is one paragraph of that docstring starting `Deviation (statement):`,
-  `Deviation (proof):` or `Deviation (stronger):`, attached to the first result named in that
-  docstring, in a form an author can act on (the paper's version, the Lean version, what is used).
+  The result carries its tag (principle 7); a more general form carries the same tag with a
+  variant string.
 * Add the module to its root import file and an `#print axioms` line to the library's
   `Audit.lean`; pin headline results in the matching `StatementCheck*.lean`.
 
@@ -191,13 +193,11 @@ Report the outcome of each step; say which were skipped.
   (`scripts/todo.py`) and `PROGRESS.md` (`scripts/progress.py`), updates `SWARM.md` and
   `README.md`, pushes, and gives the worker its next direct task or archives it.
   `python3 scripts/check_docs.py` must report no problem.
-* **Deviations.**  Every place where a Lean statement or proof differs from the papers is
-  recorded in the docstring of the result, as `Deviation (statement):`, `Deviation (proof):` or
-  `Deviation (stronger):`; a worker names the deviations of its results in its report.
-  `results/SUGGESTIONS.md` (written by hand, not generated) collects them, with LaTeX where it
-  helps.  When a wave session ends, the orchestrator checks that the
-  docstrings are current and adds what is new to that file.  Both describe differences from the
-  manuscripts in `manuscripts/`: an entry or paragraph whose difference no longer exists is removed.
+* **Differences.**  At the end of a task no `Deviation (statement):` or `Deviation (proof):`
+  paragraph remains in its docstrings (hard rule 3).  While work is in progress, a difference
+  that is not yet removed is one paragraph of the docstring, in a form an author can act on
+  (the paper's version, the Lean version, what is missing), is named in the worker's report,
+  and is listed by the orchestrator in `results/TODO.md`.
 * **Usage** (maintainer, 30 November 2026: no limit in the five-hour window for now).
   At most six sessions work at once, the persistent verifier included; Opus by default, Fable
   for the hardest proofs or when the maintainer says so.  No extra usage: a session stopped by

@@ -327,7 +327,7 @@ A strictly full subcategory $\mathcal{A} \subseteq \mathcal{T}$ is an \textbf{ai
 Given a $t$-structure $(\mathcal{T}^{\leq 0}, \mathcal{T}^{\geq 0})$, the subcategory $\mathcal{T}^{\leq 0}$ is an aisle. 
 By \cite[\S 1, Proposition]{Keller/Vossieck:1988}, any aisle $\mathcal{A}$ determines a $t$-structure $(\mathcal{A}, \mathcal{A}^\perp[1])$, where
 \begin{displaymath}
-	\mathcal{A}^\perp := \{ T \in \mathcal{T} : \operatorname{Hom}(A,T) = 0 \text{ for all } A \in \mathcal{A} \}.
+	\mathcal{A}^\perp := \{ T \in \mathcal{T} : \operatorname{Hom}(A,T) = 0 \textrm{ for all } A \in \mathcal{A} \}.
 \end{displaymath}
 The subcategories $\mathcal{T}^{\leq 0}$ and $\mathcal{T}^{\geq 0}$ are called the \textbf{aisle} and \textbf{coaisle} of the $t$-structure, respectively. 
 More generally, a \textbf{preaisle} is a strictly full subcategory closed under positive shifts and extensions. 
@@ -408,8 +408,8 @@ It is possible to `glue' these aisles to obtain a new $t$-structure on $\mathcal
 Specifically, the glued $t$-structure is given by 
 \begin{displaymath}
 	\begin{aligned}
-		\mathcal{D}^{\leq 0} &\colonequals  \left\{ E\in \mathcal{D} : i^\ast E \in \mathcal{D}_Z^{\leq 0}, j^\ast E \in \mathcal{D}_U^{\leq 0} \right\},
-		\\ \mathcal{D}^{\geq 0} &\colonequals  \left\{ E\in \mathcal{D} : i^! E \in \mathcal{D}_Z^{\geq 0}, j^\ast E \in \mathcal{D}_U^{\geq 0} \right\}.
+		\mathcal{D}^{\leq 0} &:= \left\{ E\in \mathcal{D} : i^\ast E \in \mathcal{D}_Z^{\leq 0}, j^\ast E \in \mathcal{D}_U^{\leq 0} \right\},
+		\\ \mathcal{D}^{\geq 0} &:= \left\{ E\in \mathcal{D} : i^! E \in \mathcal{D}_Z^{\geq 0}, j^\ast E \in \mathcal{D}_U^{\geq 0} \right\}.
 	\end{aligned}
 \end{displaymath}
 Moreover, a few general facts include: $i^\ast$ and $j_!$ are right $t$-exact;  $i_\ast$ and $j^\ast$ are $t$-exact; and $i^!$ and $j_\ast$ are left $t$-exact.
@@ -470,11 +470,11 @@ For a morphism $f\colon Y\to X$ of quasi-compact quasi-separated algebraic space
 \label{sec:prelim_stacks_support}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-For $M \in \operatorname{Qcoh}(X)$, let $\operatorname{supp}(M) := p\big(\operatorname{supp}(p^\ast M)\big) \subseteq |X|$ where $p \colon U \to X$ is any \'{e}tale presentation. 
+For $M \in \operatorname{Qcoh}(X)$, let $\operatorname{supp}(M) := p(\operatorname{supp}(p^\ast M)) \subseteq |X|$ where $p \colon U \to X$ is any \'{e}tale presentation. 
 This definition is independent of the choice of $p$. 
 More generally, given $E \in D_{\operatorname{qc}}(X)$, let
 \begin{displaymath}
-	\operatorname{supp}(E) := \bigcup_{j \in \mathbb{Z}} \operatorname{supp}\big(\mathcal{H}^j(E)\big) \subseteq |X|.
+	\operatorname{supp}(E) := \bigcup_{j \in \mathbb{Z}} \operatorname{supp}(\mathcal{H}^j(E)) \subseteq |X|.
 \end{displaymath}
 This is called the \textbf{support} of $E$. 
 Given an open immersion $j\colon U \to X$, $D_{\operatorname{qc},Z}(X):=\ker (\mathbf{L}j^\ast)$ where $Z=|X|\setminus |U|$. 
@@ -529,9 +529,9 @@ We use the analogous notation with coherent cohomology.
 	Taking the direct sum of these distinguished triangles yields a distinguished triangle 
 	\begin{displaymath}
 		\begin{aligned}
-			A\bigoplus A^\prime \bigoplus 0 
-			\to B \bigoplus A^\prime \bigoplus C^\prime
-			\to C \bigoplus 0 \bigoplus C^\prime \to A[1]\bigoplus A^\prime[1] \bigoplus 0.
+			A\oplus A^\prime \oplus 0 
+			\to B \oplus A^\prime \oplus C^\prime
+			\to C \oplus 0 \oplus C^\prime \to A[1]\oplus A^\prime[1] \oplus 0.
 		\end{aligned}
 	\end{displaymath}
 	See \cite[Proposition 1.2.1]{Neeman:2001}. 
@@ -607,7 +607,7 @@ We use the analogous notation with coherent cohomology.
 	This implies $\{E : \operatorname{Hom}(E,Y)=0\}$ is closed under extensions.
 	Moreover, if $A\oplus B \in \{E : \operatorname{Hom}(E,Y)=0\}$, then 
 	\begin{displaymath}
-		\operatorname{Hom}(A\oplus B,Y)\cong \operatorname{Hom}(A,Y) \bigoplus \operatorname{Hom}(B,Y) \cong 0.
+		\operatorname{Hom}(A\oplus B,Y)\cong \operatorname{Hom}(A,Y) \oplus \operatorname{Hom}(B,Y) \cong 0.
 	\end{displaymath} 
 	Thus, $\{E : \operatorname{Hom}(E,Y)=0\}$ is closed under direct summands. 
 	The hypothesis asserts that $H[a,b]\subseteq \{E : \operatorname{Hom}(E,Y)=0\}$.
@@ -820,7 +820,7 @@ We use the analogous notation with coherent cohomology.
 	Denote by $(\mathcal{D}^{\leq 0},\mathcal{D}^{\geq 0})$ the glued $t$-structure.
 	For every $n\in \mathbb{Z}$,
 	\begin{displaymath}
-		\mathcal{D}^{\leq n} = \{E\in \mathcal{D} :\ i^\ast E\in \mathcal{D}_Z^{\leq n}\ \text{and}\ j^\ast E\in \mathcal{D}_U^{\leq n}\}.
+		\mathcal{D}^{\leq n} = \{E\in \mathcal{D} :\ i^\ast E\in \mathcal{D}_Z^{\leq n}\ \textrm{and}\ j^\ast E\in \mathcal{D}_U^{\leq n}\}.
 	\end{displaymath}
 	In particular,
 	\begin{displaymath}
@@ -838,7 +838,7 @@ We use the analogous notation with coherent cohomology.
 	If $n=0$, then this is the definition of the glued aisle.
 	Since $i^\ast$ and $j^\ast$ commute with shifts, 
 	\begin{displaymath}
-		\mathcal{D}^{\leq n} = \{E\in \mathcal{D} :\ i^\ast E\in \mathcal{D}_Z^{\leq n}\ \text{and}\ j^\ast E\in \mathcal{D}_U^{\leq n}\}.
+		\mathcal{D}^{\leq n} = \{E\in \mathcal{D} :\ i^\ast E\in \mathcal{D}_Z^{\leq n}\ \textrm{and}\ j^\ast E\in \mathcal{D}_U^{\leq n}\}.
 	\end{displaymath}
 	Moreover, the functors $i^\ast, j^\ast, i_\ast, j_!$ are right $t$-exact for the $n=0$ case.
 	After shifting, the desired containments follow.
@@ -936,7 +936,7 @@ We use the analogous notation with coherent cohomology.
 
 	Since $i^\ast$ is exact, $i^\ast(G[n])$ can be identified with $(i^\ast G)[n]$.
 	Hence, $f^\prime$ yields a morphism $i^\ast(G[n])\to i^\ast Y$.
-	Denote by $\eta$ the unit and $\overline{\varepsilon}$ the counit of $i^\ast\dashv i_\ast$.
+	Denote by $\eta$ the unit and $\overline{\epsilon}$ the counit of $i^\ast\dashv i_\ast$.
 
 	Set $M := j^\ast Y$.
 	By \Cref{lem:glued}, $M\in \mathcal{D}_U^{\leq K}$, and so $M[K]\in \mathcal{D}_U^{\leq 0}$.
@@ -959,7 +959,7 @@ We use the analogous notation with coherent cohomology.
 	Moreover, $W\in \mathcal{D}_U^{\leq 0}[-K] = \mathcal{D}_U^{\leq K}$ and $V\in \mathcal{D}_U^{\leq -3A-1}[-K] = \mathcal{D}_U^{\leq -2A}$.
 
 	Now let $g\colon G[n]\to i_\ast i^\ast Y$ be the adjunct of $f^\prime$.
-	That is, $g = i_\ast(f^\prime)\circ \eta_{G[n]}$, and so $f^\prime = \overline{\varepsilon}_{i^\ast Y}\circ i^\ast(g)$.
+	That is, $g = i_\ast(f^\prime)\circ \eta_{G[n]}$, and so $f^\prime = \overline{\epsilon}_{i^\ast Y}\circ i^\ast(g)$.
 	Set
 	\begin{displaymath}
 		\varphi := \varphi_Y\colon i_\ast i^\ast Y\to j_! M[1]
@@ -1024,11 +1024,11 @@ We use the analogous notation with coherent cohomology.
 		0\to i^\ast Q\xrightarrow{\theta} i^\ast(G[n])\to 0[1],
 	\end{displaymath}
 	and so $\theta$ is an isomorphism.
-	Moreover, applying $i^\ast$ to $\eta_Y\circ q = g\circ \beta$ and using the triangle identity $\overline{\varepsilon}_{i^\ast Y}\circ i^\ast(\eta_Y) = 1_{i^\ast Y}$, it follows that
+	Moreover, applying $i^\ast$ to $\eta_Y\circ q = g\circ \beta$ and using the triangle identity $\overline{\epsilon}_{i^\ast Y}\circ i^\ast(\eta_Y) = 1_{i^\ast Y}$, it follows that
 	\begin{displaymath}
 		i^\ast q
-		= \overline{\varepsilon}_{i^\ast Y}\circ i^\ast(\eta_Y)\circ i^\ast q
-		= \overline{\varepsilon}_{i^\ast Y}\circ i^\ast(g)\circ i^\ast\beta
+		= \overline{\epsilon}_{i^\ast Y}\circ i^\ast(\eta_Y)\circ i^\ast q
+		= \overline{\epsilon}_{i^\ast Y}\circ i^\ast(g)\circ i^\ast\beta
 		= f^\prime\circ \theta.
 	\end{displaymath}
 
@@ -1073,11 +1073,11 @@ We use the analogous notation with coherent cohomology.
 	Next we show that $\mathcal{C}$ is closed under small coproducts.
 	Choose a set $\Lambda$.
 	Pick some $E^\prime_\lambda\in \mathcal{C}$ for each $\lambda\in \Lambda$.
-	Put $E^\prime := \bigoplus_{\lambda\in \Lambda} E^\prime_\lambda$.
+	Put $E^\prime := \oplus_{\lambda\in \Lambda} E^\prime_\lambda$.
 	Denote by $\iota_\lambda\colon E^\prime_\lambda\to E^\prime$ the inclusions.
 	Fix $f^\prime\colon E^\prime\to i^\ast Y$ such that $Y\in \mathcal{D}^{\leq K}$.
 	For each $\lambda \in \Lambda$, there exists a $\mathcal{P}$-lift $(q_\lambda\colon E_\lambda\to Y,\theta_\lambda)$ of $f^\prime\circ \iota_\lambda$.
-	Define $E := \bigoplus_{\lambda\in \Lambda} E_\lambda$.
+	Define $E := \oplus_{\lambda\in \Lambda} E_\lambda$.
 	Set $\kappa_\lambda\colon E_\lambda\to E$ to be the inclusions for each $\lambda \in \Lambda$.
 	Since $\mathcal{P}$ is closed under small coproducts, $E\in \mathcal{P}$.
 	Denote by $q\colon E\to Y$ the morphism with $q\circ \kappa_\lambda = q_\lambda$ for each $\lambda \in \Lambda$.
@@ -1382,18 +1382,14 @@ We use the analogous notation with coherent cohomology.
 \end{lemma}
 
 \begin{proof}
-	By \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, $G$ is perfect. 
-	Moreover, \cite[\href{https://stacks.math.columbia.edu/tag/08J7}{Tag 08J7}]{StacksProject} yields 
-	\begin{displaymath}
-		\operatorname{Hom}(G,G[n])
-		\cong \operatorname{Hom}(\mathcal{O}_X, \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])).
-	\end{displaymath}
-	Note that $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])$ is perfect \cite[\href{https://stacks.math.columbia.edu/tag/08JJ}{Tag 08JJ}]{StacksProject}.
-	Applying \cite[\href{https://stacks.math.columbia.edu/tag/0GFH}{Tags 0GFH} and \href{https://stacks.math.columbia.edu/tag/0GFI}{0GFI}]{StacksProject}, it follows that 
-	\begin{displaymath}
-		\operatorname{Hom}(\mathcal{O}_X, \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])) \cong 0.
-	\end{displaymath}
-	for $|n| \gg 0$.
+	One can argue via the derived sheaf Hom, using that $\operatorname{Hom}(G,G[n]) \cong \operatorname{Hom}(\mathcal{O}_X, \operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n]))$ with $\operatorname{\mathbb{R}\mathcal{H}\! \mathit{om}}(G,G[n])$ perfect \cite[\href{https://stacks.math.columbia.edu/tag/08J7}{Tags 08J7}, \href{https://stacks.math.columbia.edu/tag/08JJ}{08JJ}, \href{https://stacks.math.columbia.edu/tag/0GFH}{0GFH}, and \href{https://stacks.math.columbia.edu/tag/0GFI}{0GFI}]{StacksProject}, but we provide a different argument.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, $G$ is perfect.
+	As $X$ is quasi-compact, $G$ has bounded cohomology.
+	Choose an integer $m$ with $G\in D^{\leq m}_{\operatorname{qc}}(X)$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09MB}{Tag 09MB}]{StacksProject}, there exist integers $a\leq b$ such that $\operatorname{Hom}(G,L)=0$ for every $L\in D_{\operatorname{qc}}(X)$ whose cohomology sheaves vanish in degrees $a,\ldots,b$.
+	Set $N:=m-a$.
+	If $n>N$, then $G[n]\in D^{\leq m-n}_{\operatorname{qc}}(X)$ with $m-n<a$, and so the cohomology sheaves of $G[n]$ vanish in all degrees $\geq a$.
+	Hence, $\operatorname{Hom}(G,G[n])=0$ for every $n>N$.
 	This completes the proof.
 \end{proof}
 
@@ -1450,7 +1446,6 @@ We use the analogous notation with coherent cohomology.
 	\end{displaymath}
 	Pick $E\in D^{\leq 0}_{\operatorname{qc}}(U)$.
 	As $s^\prime$ is flat, $\mathbf{L}(s^\prime)^\ast E\in D^{\leq 0}_{\operatorname{qc}}(U\times_{X} W)$.
-	%%CHECK: Tag 08IR not read directly; it should give the base change isomorphism for a tor-independent (e.g. flat) base change of a quasi-compact quasi-separated morphism, without hypotheses on X.
 	By \cite[\href{https://stacks.math.columbia.edu/tag/08IR}{Tag 08IR}]{StacksProject}, $\mathbf{L}s^\ast \mathbf{R}j_\ast E \cong \mathbf{R}j^\prime_\ast \mathbf{L}(s^\prime)^\ast E$, which lies in $D^{\leq r}_{\operatorname{qc}}(W)$.
 	Since $s$ is \'{e}tale, $\mathcal{H}^i(\mathbf{L}s^\ast \mathbf{R}j_\ast E)$ is the restriction of $\mathcal{H}^i(\mathbf{R}j_\ast E)$ to $W$.
 	As $s$ is surjective, a sheaf on $X$ whose restriction to $W$ vanishes is zero.
@@ -1519,7 +1514,7 @@ We use the analogous notation with coherent cohomology.
 
 	Suppose that $U$ and $Y$ satisfy standard W.A.
 	By \cite[Facts 1.26(i)]{Neeman:2026}, the standard $t$-structures on the two outside terms lie in their respective preferred equivalence classes. For the term supported on $T\cap S$, use the $t$-exact equivalence induced by $\mathbf{L}f^\ast$.
-	Denote by $\mathcal{D}^{\leq 0}_{\mathrm{gl}}$ the aisle obtained by gluing these two standard $t$-structures.
+	Denote by $\mathcal{D}^{\leq 0}_{\operatorname{gl}}$ the aisle obtained by gluing these two standard $t$-structures.
 
 	In the proof of \Cref{thm:glueing_weak_approx}, the $t$-structure
 	used on $D_{\operatorname{qc},S}(X)$ is glued from $t$-structures
@@ -1528,11 +1523,11 @@ We use the analogous notation with coherent cohomology.
 	Replacing either outside $t$-structure by an equivalent one changes the glued $t$-structure only up to equivalence. 
 	Indeed, this follows from the description of its aisle in \Cref{lem:glued}, with the maximum of the two bounds. 
 	%%NOTE: Shift bounds
-	Hence, $\mathcal{D}^{\leq 0}_{\mathrm{gl}}$ is in the preferred equivalence class of $D_{\operatorname{qc},S}(X)$.
+	Hence, $\mathcal{D}^{\leq 0}_{\operatorname{gl}}$ is in the preferred equivalence class of $D_{\operatorname{qc},S}(X)$.
 
 	We compare this glued $t$-structure with the standard one.
 	By \Cref{lem:qcqs_open_pushforward}, there exists $r\geq 0$ such that $\mathbf{R}j_\ast D^{\leq 0}_{\operatorname{qc},|U|\cap S}(U) \subseteq D^{\leq r}_{\operatorname{qc},S}(X)$.
-	If $E\in\mathcal{D}^{\leq 0}_{\mathrm{gl}}$, the recollement triangle
+	If $E\in\mathcal{D}^{\leq 0}_{\operatorname{gl}}$, the recollement triangle
 	\begin{displaymath}
 		i_\ast i^! E\to E\to
 		\mathbf{R}j_\ast\mathbf{L}j^\ast E\to (i_\ast i^! E)[1]
@@ -1543,7 +1538,7 @@ We use the analogous notation with coherent cohomology.
 	D^{\leq 0}_{\operatorname{qc},|U|\cap S}(U)$, it follows that
 	\begin{displaymath}
 		D^{\leq 0}_{\operatorname{qc},S}(X)
-		\subseteq \mathcal{D}^{\leq r+1}_{\mathrm{gl}}
+		\subseteq \mathcal{D}^{\leq r+1}_{\operatorname{gl}}
 		\subseteq D^{\leq 2r+1}_{\operatorname{qc},S}(X).
 	\end{displaymath}
 	Hence, the glued and standard $t$-structures are equivalent.

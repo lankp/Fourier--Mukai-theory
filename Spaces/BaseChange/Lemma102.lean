@@ -32,7 +32,8 @@ right mate of `α^K` on `D(𝒪)`.  Here the statement is made **on `D_qc`, as i
   `L t₁^* ⊣ R(t₁)_*`, `L t₂^* ⊣ R(t₂)_*` on `D_qc` (no flatness needed);
 * `isIso_alphaQc`, `isIso_betaQc`: they are isomorphisms (Lemmas 6.11 and 10.1);
 * **`lemma_10_2_iso_qc`**: both are isomorphisms and they are mates;
-  `lemma_10_2_counitSquare_qc`, `lemma_10_2_unitSquare_qc`: the equivalent conditions (2), (3) of Lemma 7.4 (`lem:morph_adj`),
+  `lemma_10_2_counitSquare_qc`, `lemma_10_2_unitSquare_qc`: the equivalent conditions (2), (3) of
+  Lemma 7.4 (`lem:morph_adj`),
   the first being the square the paper's proof verifies;
 * **`lemma_10_2_qc_of_isFlat`**: the same from AxiomMath's theorems only (tagged inputs), with the
   hypotheses on the cube used for Lemmas 6.11 and 10.1.
@@ -251,14 +252,14 @@ theorem lemma_10_2_iso_qc (h₂ : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E �
 theorem lemma_10_2_counitSquare_qc :
     CounitSquare (adjQc h4 hFA C.t₁ hC.qc_t₁ hC.qs_t₁) (adjQc h4 hFA C.t₂ hC.qc_t₂ hC.qs_t₂)
       (alphaQc h4 h5 hFA hC hK) (betaQc h4 h5 hFA hC hK) :=
-  ((lemma_7_4 _ _ _ _).out 1 2).1 (lemma_10_2_qc h4 h5 hFA hC hK)
+  ((mate_eq_tfae _ _ _ _).out 1 2).1 (lemma_10_2_qc h4 h5 hFA hC hK)
 
 /-- **Lemma 10.2**, condition (3) of Lemma 7.4 (`lem:morph_adj`): the unit square of `α^K` and
 `β^K` on `D_qc` commutes. -/
 theorem lemma_10_2_unitSquare_qc :
     UnitSquare (adjQc h4 hFA C.t₁ hC.qc_t₁ hC.qs_t₁) (adjQc h4 hFA C.t₂ hC.qc_t₂ hC.qs_t₂)
       (alphaQc h4 h5 hFA hC hK) (betaQc h4 h5 hFA hC hK) :=
-  ((lemma_7_4 _ _ _ _).out 1 3).1 (lemma_10_2_qc h4 h5 hFA hC hK)
+  ((mate_eq_tfae _ _ _ _).out 1 3).1 (lemma_10_2_qc h4 h5 hFA hC hK)
 
 /-- **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`) for algebraic spaces, from
 AxiomMath's theorems only: in a cube of algebraic spaces (Setup 2.20) with `f'₁`, `f'₂` flat and

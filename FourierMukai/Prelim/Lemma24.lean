@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.Lemma25
 import FourierMukai.Prelim.Stacks09SN
 import WeakApprox.GeneratorBridge
@@ -14,8 +17,7 @@ in a compactly generated triangulated category `T`, a compact object `G`
 compactly generates `T` if and only if the smallest localizing subcategory
 containing `G` is all of `T`.
 
-## Rendering
-
+## Implementation notes
 * "`G ∈ T^c`" is `RelativeWeakApprox.IsCompactAb G` (additive compactness).
 * "`G` compactly generates `T`" is zero detection by the shifts of `G`:
   `RelativeWeakApprox.IsPaperGenerator G`, i.e. `Hom(G⟦n⟧, E) = 0` for all `n : ℤ`
@@ -30,14 +32,15 @@ containing `G` is all of `T`.
   `IsLocalizingGenerator P ↔ localizingClosure P = ⊤`
   (`isLocalizingGenerator_iff_localizingClosure_eq_top`).
 
-## What is proved, and what is assumed
+## Main results
 
 * `isPaperGenerator_of_isLocalizingGenerator`: `⟨G⟩‾ = T ⇒ G detects zero`,
   unconditionally (no compactness, no coproducts, no compact generation).  For
   fixed `E`, the objects `A` with `Hom(A, E⟦n⟧) = 0` for all `n` form a localizing
   subcategory; this is `IsLocalizingGenerator.isZero_of_rightOrthogonal` of
   `Prelim/Lemma25.lean`, applied to the shift closure of `G`.
-* `lemma_2_4` (headline): for a compact `G` (`RelativeWeakApprox.IsCompactAb`) in a
+* `isPaperGenerator_iff_localizingClosure_eq_top` (headline): for a compact `G`
+(`RelativeWeakApprox.IsCompactAb`) in a
   pretriangulated category with small coproducts, `IsPaperGenerator G ↔ ⟨G⟩‾ = T`.  The
   converse direction is `StacksInterface.isLocalizingGenerator_of_tag09SN`
   (`Prelim/Stacks09SN.lean`), from the tagged input `StacksInterface.Tag09SN C`
@@ -45,7 +48,8 @@ containing `G` is all of `T`.
   object is a homotopy colimit of cells built from sums of shifts of `G`, hence lies in
   every localizing subcategory containing `G`.  This replaces the paper's appeal to
   Neeman's Bousfield localization; the paper's §2.1 cites 09SN for the related fact.
-* `singlyCompactlyGenerated_iff` and `lemma_2_5_of_tag09SN`: under 09SN, the rendering
+* `singlyCompactlyGenerated_iff` and
+`isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN`: under 09SN, the rendering
   `SinglyCompactlyGenerated` of Lemma 2.5 is the paper's "compact and detects zero", and
   Lemma 2.5 holds with the paper's hypothesis.
 * The secondary route from the named input `HasBousfieldTriangles G` (Bousfield
@@ -166,7 +170,8 @@ with small (`Type v₁`-indexed) coproducts satisfying Stacks 09SN, and `G` a co
 the shifts of `G`, `IsPaperGenerator G`) if and only if `⟨G⟩‾ = C`.
 
 The comparison with the paper is recorded at `Spaces.Stacks.lemma_2_4`. -/
-theorem lemma_2_4 [HasCoproducts.{v₁} C] (h09SN : Tag09SN C)
+@[paper GL26 "lem:localizing_iff_cpt_gen" "Stacks 09SN as a hypothesis"]
+theorem isPaperGenerator_iff_localizingClosure_eq_top [HasCoproducts.{v₁} C] (h09SN : Tag09SN C)
     {G : C} (hG : IsCompactAb G) :
     IsPaperGenerator G ↔
       ObjectProperty.localizingClosure.{v₁} (ObjectProperty.singleton G) = ⊤ :=
@@ -198,9 +203,13 @@ are compact (`IsCompactAb`) and detect zero objects through their shifts
 (`IsPaperGenerator`).  Both categories have small coproducts and satisfy Stacks 09SN
 (tagged input), which is the paper's own justification that every object is built from
 compacts.  `F ⊣ G` with `F` exact and `G` preserving small coproducts; then `F` is an
-equivalence iff its restriction to compact objects is.  Reduced to `lemma_2_5` through
+equivalence iff its restriction to compact objects is.  Reduced to
+`isEquivalence_iff_compactRestriction_isEquivalence` through
 `singlyCompactlyGenerated_iff`. -/
-theorem lemma_2_5_of_tag09SN [HasCoproducts.{v₁} C] [HasCoproducts.{v₁} D]
+@[paper GL26 "lem:equivalence_or_fully_faithful_via_compacts"
+  "zero-detection form, Stacks 09SN as a hypothesis"]
+theorem isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN [HasCoproducts.{v₁} C]
+[HasCoproducts.{v₁} D]
     (h09SN_C : Tag09SN C) (h09SN_D : Tag09SN D)
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
     (GT : C) (hGTc : IsCompactAb GT) (hGTg : IsPaperGenerator GT)
@@ -208,7 +217,8 @@ theorem lemma_2_5_of_tag09SN [HasCoproducts.{v₁} C] [HasCoproducts.{v₁} D]
     [∀ (J : Type v₁), PreservesColimitsOfShape (Discrete J) G]
     [F.CommShift ℤ] [F.IsTriangulated] :
     F.IsEquivalence ↔ (Adjunction.compactRestriction adj).IsEquivalence :=
-  lemma_2_5 adj GT ((singlyCompactlyGenerated_iff h09SN_C GT).2 ⟨hGTc, hGTg⟩)
+  isEquivalence_iff_compactRestriction_isEquivalence adj GT
+    ((singlyCompactlyGenerated_iff h09SN_C GT).2 ⟨hGTc, hGTg⟩)
     GS ((singlyCompactlyGenerated_iff h09SN_D GS).2 ⟨hGSc, hGSg⟩)
 
 end Lemma25Paper

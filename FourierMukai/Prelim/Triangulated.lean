@@ -1,9 +1,10 @@
 /-
-Copyright (c) 2026 Relative Fourier--Mukai formalization project.
+Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Triangulated.Subcategory
 import Mathlib.CategoryTheory.Triangulated.Functor
+import FourierMukai.Tags.Attribute
 
 /-!
 # Trinatural transformations and the iso-locus of a natural transformation
@@ -47,7 +48,9 @@ namespace RelativeFM
 
 open CategoryTheory Limits Pretriangulated
 
-variable {C D : Type*} [Category* C] [Category* D]
+universe v₁ v₂ u₁ u₂
+
+variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]
   [Preadditive C] [Preadditive D]
   [∀ (n : ℤ), (shiftFunctor C n).Additive] [∀ (n : ℤ), (shiftFunctor D n).Additive]
@@ -99,7 +102,7 @@ def comp {F G H : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ] [H.CommShift ℤ]
     (η : Trinatural F G) (θ : Trinatural G H) : Trinatural F H where
   toNatTrans := NatTrans.vcomp η.toNatTrans θ.toNatTrans
   comm_shift X n := by
-    show (F.commShiftIso n).hom.app X ≫
+    change (F.commShiftIso n).hom.app X ≫
         (shiftFunctor D n).map (η.toNatTrans.app X ≫ θ.toNatTrans.app X) =
       (η.toNatTrans.app (X⟦n⟧) ≫ θ.toNatTrans.app (X⟦n⟧)) ≫
         (H.commShiftIso n).hom.app X
@@ -122,28 +125,32 @@ def comp {F G H : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ] [H.CommShift ℤ]
     obtain ⟨θ₁, h₁, h₂, h₃⟩ := η.triangle_lift T hT
     obtain ⟨θ₂, k₁, k₂, k₃⟩ := θ.triangle_lift T hT
     refine ⟨θ₁ ≫ θ₂, ?_, ?_, ?_⟩
-    · show θ₁.hom₁ ≫ θ₂.hom₁ = η.toNatTrans.app T.obj₁ ≫ θ.toNatTrans.app T.obj₁
+    · change θ₁.hom₁ ≫ θ₂.hom₁ = η.toNatTrans.app T.obj₁ ≫ θ.toNatTrans.app T.obj₁
       rw [h₁, k₁]
-    · show θ₁.hom₂ ≫ θ₂.hom₂ = η.toNatTrans.app T.obj₂ ≫ θ.toNatTrans.app T.obj₂
+    · change θ₁.hom₂ ≫ θ₂.hom₂ = η.toNatTrans.app T.obj₂ ≫ θ.toNatTrans.app T.obj₂
       rw [h₂, k₂]
-    · show θ₁.hom₃ ≫ θ₂.hom₃ = η.toNatTrans.app T.obj₃ ≫ θ.toNatTrans.app T.obj₃
+    · change θ₁.hom₃ ≫ θ₂.hom₃ = η.toNatTrans.app T.obj₃ ≫ θ.toNatTrans.app T.obj₃
       rw [h₃, k₃]
 
+omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D] in
 @[simp] lemma id_app (F : C ⥤ D) [F.CommShift ℤ] (X : C) :
     (id F).toNatTrans.app X = 𝟙 _ := rfl
 
+omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D] in
 @[simp] lemma comp_app {F G H : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ] [H.CommShift ℤ]
     (η : Trinatural F G) (θ : Trinatural G H) (X : C) :
     (η.comp θ).toNatTrans.app X = η.toNatTrans.app X ≫ θ.toNatTrans.app X := rfl
 
 variable (η : Trinatural F G)
 
-omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
-  [F.IsTriangulated] [G.IsTriangulated] in
+omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D] [F.IsTriangulated] [G.IsTriangulated] in
 lemma isoLocus_def (X : C) : η.isoLocus X ↔ IsIso (η.toNatTrans.app X) := Iff.rfl
 
-omit [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
-  [F.IsTriangulated] [G.IsTriangulated] in
+omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D] [F.IsTriangulated] [G.IsTriangulated] in
 /-- The iso-locus is stable under shifts.  This is where compatibility with the
 translation (paper, (B.1)) is used. -/
 lemma isIso_app_shift (X : C) (n : ℤ) (hX : IsIso (η.toNatTrans.app X)) :
@@ -201,6 +208,7 @@ instance isoLocus_isTriangulatedClosed₂ : η.isoLocus.IsTriangulatedClosed₂ 
 /-- **Lemma 2.3(2)** (triangulated part): for a trinatural transformation `η`
 between triangulated functors, the full subcategory of objects at which `η` is an
 isomorphism is a triangulated subcategory. -/
+@[paper GL26 "lem:subcat_where_trinat_is_iso_is_localizing" "(triangulated)"]
 instance isoLocus_isTriangulated : η.isoLocus.IsTriangulated := {}
 
 end Trinatural

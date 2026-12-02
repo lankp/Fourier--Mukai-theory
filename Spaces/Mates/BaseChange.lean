@@ -57,7 +57,8 @@ GL26 §7.2 on `D(𝒪)`, objectwise on `D_qc`, without quasi-compactness of the 
   `smallEtaleDerivedModuleBaseChangeMap` (`BaseChange.theta_app_eq_baseChangeMap`); see
   `isIso_theta_of_forall_app`.
 * **`β_□`** is description (1) of Lemma-Definition 7.15 (the right mate of `θ_□⁻¹`); by
-  `PullPushData.lemma_7_15` it is also the composite (7.x) `eq:base_change_mate_formula` of
+  `PullPushData.betaLeftMate_eq_beta` it is also the composite (7.x) `eq:base_change_mate_formula`
+  of
   Stacks 0E5D.
 * Mathlib conventions as in `Prelim/BaseChangeMates.lean` (diagrammatic composition, `CommSq`
   orientation, explicit associators).
