@@ -9,9 +9,8 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.Summands
 /-!
 # Tagged AxiomMath inputs for LP26 §5 (`sec:proof_of_results`)
 
-The AxiomMath/Stacks theorems that `Spaces/LP26/HomVanishing.lean` (LP26 Lemmas 5.5
-`lem:compact_ext_vanishing` and 5.6 `lem:perf_vanishing`) and
-`Spaces/LP26/OpenPushforward.lean` (LP26 Lemma 5.7 `lem:qcqs_open_pushforward`) use.  Each is a
+The AxiomMath/Stacks theorems that the LP26 files over algebraic spaces use (`Spaces/LP26/`:
+Lemmas 5.5 to 5.9, Proposition 5.8, Corollary 1.2, and GL26 Lemmas A.4, A.6).  Each is a
 `Prop` whose statement is AxiomMath's verbatim, with the conventions of
 `Spaces/AxiomMathInputs.lean` and `Spaces/Supported/Inputs.lean` (CLAUDE.md rule 2,
 `results/STACKS_POLICY.md`): the AxiomMath modules below are theorem modules outside
@@ -637,8 +636,7 @@ def EDSTopInput : Prop :=
 /-- **A module with empty support is zero** (Stacks 04K5): the support of the abelian sheaf
 underlying an `𝒪_X`-module is empty iff the module is zero.  AxiomMath:
 `AlgebraicGeometry.Space.supportOfSheaf_eq_empty_iff_isZero B S hS X F`
-(`Spaces/WeaklyAssociatedVanishingConverse.lean`), verbatim at the module universe `m = u`.  Used
-only for non-vacuity. -/
+(`Spaces/WeaklyAssociatedVanishingConverse.lean`), verbatim at the module universe `m = u`. -/
 def SupportEmptyInput : Prop :=
   ∀ (X : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS X.1 X.2),
     supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F) = ∅ ↔ IsZero F

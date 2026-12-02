@@ -2173,41 +2173,92 @@ Replacement statement:
 
 ## LP26
 
-### Lem 5.6 (`lem:perf_vanishing`) — Hypotheses can be weakened
+### Cor 1.2 (`cor:weak_approx_spaces`) — Please check; alternative proof
 
-The generation hypothesis on $G^\prime$ is not used: the vanishing holds for every compact object of $D_{\operatorname{qc},T}(X)$.
+The proof starts the induction principle (Stacks 09IT) at the schematic locus $W$ of $X$.  Stacks 09IT starts from a quasi-compact open subspace, and Neeman's Theorem 3.2 is stated for quasi-compact quasi-separated schemes; the proof does not say why $W$ is quasi-compact.  To settle: whether $W$ is quasi-compact, or whether the induction may start elsewhere.  The formalization starts at the empty open subspace, which satisfies standard W.A. because every $D_{\operatorname{qc},S}(\emptyset)$ is zero; then only affine schemes enter.
 
-Replacement statement:
+Replacement for the first two paragraphs of the proof:
 
 ```latex
-\begin{lemma}
-	\label{lem:perf_vanishing}
-	Let $X$ be a quasi-compact quasi-separated algebraic space.
-	Choose $S\subseteq |X|$ closed with quasi-compact complement.
-	If $G^\prime$ is a compact object of $D_{\operatorname{qc},S}(X)$, then $\operatorname{Hom}(G^\prime,G^\prime[n])=0$ for $n\gg 0$.
-\end{lemma}
+\begin{proof}
+	[Proof of \Cref{cor:weak_approx_spaces}]
+	We establish standard W.A., which is stronger than the first claim.
+	Fix $X$ as in the statement.
+	Let $P$ be the property that an algebraic space satisfies standard W.A.
+	We apply the induction principle \cite[\href{https://stacks.math.columbia.edu/tag/09IT}{Tag 09IT}]{StacksProject}, starting from the empty open subspace of $X$.
+	It satisfies standard W.A.\ because $D_{\operatorname{qc},S}(\emptyset)$ is zero for every $S$.
+
+	Consider an elementary distinguished square $(W_1 \subseteq W_2,f\colon V \to W_2)$ such that each $W_i$ is a quasi-compact open subspace of $X$, $V$ is affine, and $P$ holds for $W_1$.
+	By \cite[Theorem 3.2(iii,iv)]{Neeman:2024}, $V$ satisfies standard W.A.
+	Thus, \Cref{prop:A8} implies $W_2$ satisfies standard W.A.
+	Consequently, $X$ satisfies standard W.A.
+	Hence, the first claim follows, and the case $S=|X|$ gives the second.
 ```
 
-### Lem 5.7 (`lem:qcqs_open_pushforward`) — Hypotheses can be weakened
+### Lem 5.5 (`lem:compact_ext_vanishing`) — Alternative proof
 
-$U$ and $X$ need not be quasi-separated, $U$ need not be quasi-compact, and $V$ can be any open subset.
+Stacks 08J7, 08JJ, 0GFH and 0GFI are not needed: a perfect object is bounded above, and Stacks 09MB bounds the degrees in which it has nonzero morphisms to $D_{\operatorname{qc}}(X)$.
+
+Replacement proof:
+
+```latex
+\begin{proof}
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, $G$ is perfect, so $G\in D^{\leq m}_{\operatorname{qc}}(X)$ for some integer $m$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/09MB}{Tag 09MB}]{StacksProject}, there is an integer $N_0$ such that $\operatorname{Hom}(G,L)=0$ for every $L\in D^{\leq -N_0}_{\operatorname{qc}}(X)$.
+	If $n>m+N_0$, then $G[n]\in D^{\leq m-n}_{\operatorname{qc}}(X)\subseteq D^{\leq -N_0}_{\operatorname{qc}}(X)$, and so $\operatorname{Hom}(G,G[n])=0$.
+\end{proof}
+```
+
+### Lem 5.6 (`lem:perf_vanishing`) — Alternative proof
+
+A citation only: the formalization uses Stacks 0AED (a compact object of $D_{\operatorname{qc},S}(X)$ is perfect) where the proof cites GL26 Remark A.5 (the inclusion of $D_{\operatorname{qc},S}(X)$ preserves compact objects).
+
+Replacement proof:
+
+```latex
+\begin{proof}
+	By \cite[\href{https://stacks.math.columbia.edu/tag/0AED}{Tag 0AED}]{StacksProject}, $G^\prime$ is perfect, and so compact in $D_{\operatorname{qc}}(X)$ \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}.
+	Hence, \Cref{lem:compact_ext_vanishing} applies.
+\end{proof}
+```
+
+### Lem 5.7 (`lem:qcqs_open_pushforward`) — Alternative proof
+
+The bound on an affine chart (Lipman, Proposition 3.9.2) and the flat base change along $s$ and along $V \to X$ (Stacks 08IR, marked `%%CHECK` in the manuscript) can be replaced by the uniform bound of Stacks 08FA and by Stacks 0AFJ for the supports.
+
+Replacement proof:
+
+```latex
+\begin{proof}
+	As $j$ is a quasi-compact open immersion, it is quasi-compact and quasi-separated.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/08FA}{Tag 08FA}]{StacksProject}, $\mathbf{R}j_\ast$ maps $D_{\operatorname{qc}}(U)$ into $D_{\operatorname{qc}}(X)$, and, as $X$ is quasi-compact, there is an integer $r\geq 0$ such that $\mathbf{R}j_\ast D^{\leq 0}_{\operatorname{qc}}(U) \subseteq D^{\leq r}_{\operatorname{qc}}(X)$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/08FB}{Tag 08FB}]{StacksProject}, $\mathbf{R}j_\ast$ preserves small coproducts.
+	This proves the first two claims.
+
+	We show the last claim.
+	As $j$ is an open immersion, $V$ is open in $|X|$, and the inverse image of the closed subset $|X|\setminus V$ under $j$ is $|U|\setminus V$.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/0AFJ}{Tag 0AFJ}]{StacksProject}, $\mathbf{R}j_\ast$ maps $D_{\operatorname{qc},|U|\setminus V}(U)$ into $D_{\operatorname{qc},|X|\setminus V}(X)$.
+	As the cohomology sheaves of a small coproduct are the direct sums of the cohomology sheaves, $D_{\operatorname{qc},|U|\setminus V}(U)$ and $D_{\operatorname{qc},|X|\setminus V}(X)$ are closed under small coproducts in $D_{\operatorname{qc}}(U)$ and $D_{\operatorname{qc}}(X)$.
+	Thus, the first two claims give the last.
+\end{proof}
+```
+
+### Lem 5.9 (`lem:characterize_T-_c`) — Please check; hypotheses can be weakened
+
+A sentence to fix: the first paragraph of the proof reads "By By [Tag 09M8], $G$ is perfect. , $D$ is perfect, and hence, pseudocoherent [Tag 08G8]"; presumably "By [Tag 0AED], $D$ is perfect, and hence, pseudocoherent [Tag 08G8]" (the formalization uses Stacks 0AED).
+
+Standard W.A. is used only to place the standard $t$-structure in the preferred equivalence class.  Computed for the standard $t$-structure, the characterization holds for every quasi-compact quasi-separated $X$.  Both forms are formalized.
 
 Replacement statement:
 
 ```latex
 \begin{lemma}
-	\label{lem:qcqs_open_pushforward}
-	Let $j\colon U \to X$ be a quasi-compact open immersion of algebraic spaces with $X$ quasi-compact. Then
-	$\mathbf{R}j_\ast\colon D_{\operatorname{qc}}(U) \to
-	D_{\operatorname{qc}}(X)$ preserves small coproducts.
-	There is an integer $r\geq 0$ such that
-	\begin{displaymath}
-		\mathbf{R}j_\ast D^{\leq 0}_{\operatorname{qc}}(U)
-		\subseteq D^{\leq r}_{\operatorname{qc}}(X).
-	\end{displaymath}
-	For any open subset $V\subseteq |U|$, the same
-	statements hold for the restricted functor
-	$\mathbf{R}j_\ast\colon D_{\operatorname{qc},|U|\setminus V}(U) \to
-	D_{\operatorname{qc},|X|\setminus V}(X)$.
+	\label{lem:characterize_T-_c}
+	Let $X$ be a quasi-compact quasi-separated algebraic space.
+	Fix a closed subset $S\subseteq|X|$ with quasi-compact complement.
+	Set $\mathcal{T}:=D_{\operatorname{qc},S}(X)$, and compute $\mathcal{T}^-_c$ and $\mathcal{T}^b_c$ with respect to the standard $t$-structure.
+	Then $\mathcal{T}^-_c$ consists of the objects of $\mathcal{T}$ that are pseudocoherent in $D(X)$ and supported on $S$.
+	If $X$ is Noetherian, $\mathcal{T}^?_c = D^?_{\operatorname{coh},S}(X)$ for $?\in \{-,b\}$.
+	If $X$ satisfies standard W.A., the standard $t$-structure lies in the preferred equivalence class, and so the same holds for $\mathcal{T}^-_c$ and $\mathcal{T}^b_c$ computed with respect to any $t$-structure in it.
 \end{lemma}
 ```

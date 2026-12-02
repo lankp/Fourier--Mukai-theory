@@ -1,13 +1,14 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.LP26.Lemma59
 import Spaces.LP26.StandardWA
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Corollary 1.2, last clause: `D_{qc,S}(X)` is coherent for `X` Noetherian
 
 Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), **Corollary 1.2**
 (`cor:weak_approx_spaces`), last sentence: if `X` is a Noetherian algebraic space and `S ⊆ |X|` is
-closed with quasi-compact complement, then `D_{qc,S}(X)` is **coherent** in the sense of LP26 §2
+closed with quasi-compact complement, then `D_{qc,S}(X)` is **coherent** in the sense of LP26 §2.1.5
 (`sec:prelim_weak_approx`, after Definition 2.1; CHNS, Definition 10.1.1).
 
 ## Main definitions and results
@@ -23,7 +24,7 @@ closed with quasi-compact complement, then `D_{qc,S}(X)` is **coherent** in the 
   equivalence class of the `t`-structure (CHNS, Remark 4.1.5, for the class used there).
 * `tStructureEquivalent_of_inPreferredClass`: every `t`-structure of the preferred class is
   equivalent to the `t`-structure of any weak approximation data (Neeman, Facts 1.26(i) and
-  Remark 2.11; Stacks 09SR is AxiomMath's theorem), and `inPreferredClass_of_paperData`: the
+  Remark 2.11; Stacks 09SR is AxiomMath's theorem), and `inPreferredClass_of_paperData_univ`: the
   `t`-structure of weak approximation data is in the preferred class.
 * `isCoherent_of_restricts`: **the coherence criterion** (CHNS, Example 10.1.2, as LP26 uses it:
   "a weakly approximable category is coherent if some `t`-structure in the preferred class
@@ -31,11 +32,14 @@ closed with quasi-compact complement, then `D_{qc,S}(X)` is **coherent** in the 
   `W.t`-bounded-above objects and is stable under the truncations of `W.t`, then `C` is coherent.
 * `inPreferredClass_standardTStructure`: under standard W.A., the standard `t`-structure of
   `D_{qc,T}(X)` is in the preferred class (the first step of LP26's proof of Lemma 5.9,
-  `lem:characterize_T-_c`), and `standardMinusC_eq_minusC`: `𝒯^-_c` for any `t`-structure of the
-  preferred class is the standard one's, the identification that `Spaces/LP26/Lemma59.lean`
-  records as a gap.
-* `standardMinusC_truncLE`, `standardMinusC_truncGE`: for `X` Noetherian, the standard
-  `t`-structure restricts to `𝒯^-_c = D^-_{coh,T}(X)` (Lemma 5.9).
+  `lem:characterize_T-_c`), and `minusC_boundedC_eq_standard`: `𝒯^-_c` and `𝒯^b_c` for any
+  `t`-structure of the preferred class are the standard one's.
+* `minusC_iff_isPseudoCoherent_of_inPreferredClass`,
+  `minusC_boundedC_iff_coherent_of_inPreferredClass`: **Lemma 5.9** as LP26 states it (under
+  standard W.A., for a `t`-structure of the preferred class), from `lemma_5_9` and its Noetherian
+  clauses (`Spaces/LP26/Lemma59.lean`, for the standard `t`-structure).
+* `standardMinusC_trunc`: for `X` Noetherian, the standard `t`-structure restricts to
+  `𝒯^-_c = D^-_{coh,T}(X)` (Lemma 5.9).
 * `corollary_1_2_coherent`: **Corollary 1.2, last clause**, over algebraic spaces.
 * `corollary_1_2_coherent_nonVacuity`: non-vacuity, for the base `S` affine and locally
   Noetherian (for instance `Spec ℤ`).
@@ -96,7 +100,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
 variable (C) in
-/-- **Coherence** (LP26 §2, `sec:prelim_weak_approx`, after Definition 2.1; CHNS, Definition
+/-- **Coherence** (LP26 §2.1.5, `sec:prelim_weak_approx`, after Definition 2.1; CHNS, Definition
 10.1.1), for a coproduct universe `w`: `C` is weakly approximable and, for any `t`-structure `t` in
 the preferred equivalence class, there is an integer `N > 0` such that every `Y ∈ 𝒯^-_c` admits a
 distinguished triangle `X → Y → Z → X[1]` with `X ∈ 𝒯^-_c ∩ 𝒯^{≤ N}` and `Z ∈ 𝒯^b_c ∩ 𝒯^{≥ 0}`
@@ -404,9 +408,9 @@ theorem inPreferredClass_standardTStructure (h079Q : Tag079QInput.{u})
 /-- **`𝒯^-_c` may be computed for the standard `t`-structure** (LP26, proof of Lemma 5.9: "Hence,
 we compute `𝒯^-_c` and `𝒯^b_c` with respect to it"): under standard W.A., for every `t`-structure
 `t` of the preferred class of `D_{qc,T}(X)`, `𝒯^-_c` and `𝒯^b_c` for `t` are those for the
-standard `t`-structure.  This removes the gap recorded in `Spaces/LP26/Lemma59.lean`
-("Rendering"): `lemma_5_9` and its Noetherian clauses hold for every `t`-structure of the
-preferred class. -/
+standard `t`-structure, so `lemma_5_9` and its Noetherian clauses hold for every `t`-structure of
+the preferred class (`minusC_iff_isPseudoCoherent_of_inPreferredClass`,
+`minusC_boundedC_iff_coherent_of_inPreferredClass`). -/
 theorem minusC_boundedC_eq_standard (h079Q : Tag079QInput.{u})
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
     (h : SatisfiesStandardWA X) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
@@ -419,6 +423,53 @@ theorem minusC_boundedC_eq_standard (h079Q : Tag079QInput.{u})
   have he : TStructureEquivalent t (standardTStructure X T) :=
     hW ▸ tStructureEquivalent_of_inPreferredClass W ht
   exact ⟨minusC_eq_of_tStructureEquivalent _ he, boundedC_eq_of_tStructureEquivalent _ he⟩
+
+/-- **Lemma 5.9** (`lem:characterize_T-_c`), first claim, as stated in LP26: let `X` be a
+quasi-compact quasi-separated algebraic space satisfying standard W.A., `T ⊆ |X|` closed with
+quasi-compact complement (LP26's `S`), `𝒯 = D_{qc,T}(X)`, and `t` a `t`-structure of the
+preferred class of `𝒯`.  Then an object of `𝒯` lies in `𝒯^-_c` (computed for `t`) iff it is
+pseudo-coherent in `D(𝒪_X)`.  From `minusC_boundedC_eq_standard` and `lemma_5_9`. -/
+@[paper LP26 "lem:characterize_T-_c" "(first claim)"]
+theorem minusC_iff_isPseudoCoherent_of_inPreferredClass (h079Q : Tag079QInput.{u})
+    (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
+    (h0AED : Tag0AEDInput B S hS) (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
+    (h073B : Tag073BInput B S hS) (hqcs : OpenSubspaceQuasiCompactInput B S hS)
+    (hZ : B.Contains (⊤_ Scheme.{u})) (hqc : IsQuasiCompactSpace B S hS X.1)
+    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (h : SatisfiesStandardWA X)
+    (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ) (t : TStructure (DqcZ X T))
+    (ht : SumUniverse.InPreferredClass.{u} t) (E : DqcZ X T) :
+    minusC t (fun D => IsCompactObject.{u} D) E ↔
+      (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E.obj.obj := by
+  rw [(minusC_boundedC_eq_standard X T h079Q h08F3 hsum h hT hTc t ht).1]
+  exact lemma_5_9 X h0AED hpqc h08HP h073B hqcs hZ hqc hqs T hT hTc E
+
+/-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, as stated in LP26: if moreover `X` is
+Noetherian, then `𝒯^-_c = D^-_{coh,T}(X)` and `𝒯^b_c = D^b_{coh,T}(X)` for every `t`-structure
+`t` of the preferred class: an object of `𝒯` lies in `𝒯^-_c` (resp. `𝒯^b_c`) iff it is bounded
+above (resp. bounded) with coherent cohomology sheaves.  From `minusC_boundedC_eq_standard`,
+`lemma_5_9_minus_noetherian` and `lemma_5_9_bounded_noetherian`. -/
+@[paper LP26 "lem:characterize_T-_c" "(second claim)"]
+theorem minusC_boundedC_iff_coherent_of_inPreferredClass (h079Q : Tag079QInput.{u})
+    (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
+    (h0AED : Tag0AEDInput B S hS) (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS)
+    (h073B : Tag073BInput B S hS) (hqcs : OpenSubspaceQuasiCompactInput B S hS)
+    (h08IK : Tag08IKInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hN : IsNoetherian B S hS hZ X.1) (h : SatisfiesStandardWA X) (hT : IsClosed T)
+    (hTc : _root_.IsCompact Tᶜ) (t : TStructure (DqcZ X T))
+    (ht : SumUniverse.InPreferredClass.{u} t) (E : DqcZ X T) :
+    (minusC t (fun D => IsCompactObject.{u} D) E ↔
+        DerivedCategoryB.IsBoundedAbove E.obj.obj ∧
+          ∀ i : ℤ, SheafOfModules.IsCoherentOnSite
+            ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) i).obj E.obj.obj)) ∧
+      (boundedC t (fun D => IsCompactObject.{u} D) E ↔
+        DerivedCategoryB.IsBounded E.obj.obj ∧
+          ∀ i : ℤ, SheafOfModules.IsCoherentOnSite
+            ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) i).obj
+              E.obj.obj)) := by
+  obtain ⟨hm, hb⟩ := minusC_boundedC_eq_standard X T h079Q h08F3 hsum h hT hTc t ht
+  rw [hm, hb]
+  exact ⟨lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcs h08IK hZ hN T hT hTc E,
+    lemma_5_9_bounded_noetherian X h0AED hpqc h08HP h073B hqcs h08IK hZ hN T hT hTc E⟩
 
 end Preferred
 
@@ -442,6 +493,7 @@ Noetherian
 (LP26's): standard W.A. (`corollary_1_2_standard`), Lemma 5.9 (`lemma_5_9_minus_noetherian`),
 the restriction of the standard `t`-structure to `𝒯^-_c` (`standardMinusC_trunc`) and the
 criterion of CHNS, Example 10.1.2 (`isCoherent_of_restricts`), proved here. -/
+@[paper LP26 "cor:weak_approx_spaces" "(third claim)"]
 theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
