@@ -7,7 +7,7 @@ import WeakApprox.CompactThick
 # Direct sums indexed by a universe independent of the Hom universe
 
 Source: Lank--Pauwels, *Gluing weak approximability along recollements* (LP26), §2.1.2
-(`sec:prelim_t-structures_compact_generation`) and Definition 2.1 (`def:weak_approx`).
+(`sec:prelim_generation`) and Definition 2.1 (`def:weak_approx`).
 
 The repository's `Coprod`, `envelope`, `IsCompactAb`, `PaperWeakApproximationData`,
 `SatisfiesPaperWA` and `IsClassicalGeneratorOnCompacts` index direct sums by the Hom universe

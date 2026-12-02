@@ -6,6 +6,7 @@ import WeakApprox.Aisle
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import Mathlib.CategoryTheory.Shift.CommShift
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 4.2: degrees and right `t`-exactness for a glued `t`-structure
@@ -92,6 +93,7 @@ Setup 4.1, then for every integer `n` its degree-`n` aisle is detected by
 
 The existence of `tD` is assumed; only its degree-zero gluing identity is
 needed. -/
+@[paper LP26 "lem:glued" "(aisles)"]
 theorem lemma_4_2 (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
@@ -102,6 +104,7 @@ theorem lemma_4_2 (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
   exact gluedLe_zero_shift_iff iStar jStar tZ tU n E
 
 /-- **Lemma 4.2, first containment:** `i^* D^{≤n} ⊆ D_Z^{≤n}`. -/
+@[paper LP26 "lem:glued" "(i^*)"]
 theorem lemma_4_2_iStar (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
@@ -111,6 +114,7 @@ theorem lemma_4_2_iStar (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
   exact hE.1
 
 /-- **Lemma 4.2, second containment:** `j^* D^{≤n} ⊆ D_U^{≤n}`. -/
+@[paper LP26 "lem:glued" "(j^*)"]
 theorem lemma_4_2_jStar (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
@@ -122,6 +126,7 @@ theorem lemma_4_2_jStar (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
 /-- **Lemma 4.2, third containment:** `i_* D_Z^{≤n} ⊆ D^{≤n}`.
 The counit of `i^* ⊣ i_*` is an isomorphism because `i_*` is fully faithful,
 and `j^*i_*` vanishes. -/
+@[paper LP26 "lem:glued" "(i_*)"]
 theorem lemma_4_2_iLower (iStar : D ⥤ DZ) (iLower : DZ ⥤ D) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)
@@ -138,6 +143,7 @@ theorem lemma_4_2_iLower (iStar : D ⥤ DZ) (iLower : DZ ⥤ D) (jStar : D ⥤ D
 /-- **Lemma 4.2, fourth containment:** `j_! D_U^{≤n} ⊆ D^{≤n}`.
 The unit of `j_! ⊣ j^*` is an isomorphism because `j_!` is fully faithful,
 and `i^*j_!` vanishes. -/
+@[paper LP26 "lem:glued" "(j_!)"]
 theorem lemma_4_2_jShriek (iStar : D ⥤ DZ) (jShriek : DU ⥤ D) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
     (tD : TStructure D) (tZ : TStructure DZ) (tU : TStructure DU)

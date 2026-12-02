@@ -2,6 +2,7 @@
 import WeakApprox.WeakApproxBounds
 import WeakApprox.PaperLemma43M2
 import FourierMukai.Scheme.OpenClosedCompletion
+import FourierMukai.Tags.Attribute
 
 /-!
 # LP26 Theorem 1.1 with the paper's hypotheses
@@ -39,7 +40,7 @@ derives all of them from the paper's hypotheses and applies the pinned theorem.
 
 * recollement (Setup 4.1, `setup:recollement`): `Recollement DZ D DU`; the three
   categories are triangulated (`IsTriangulated`) with small coproducts
-  `HasCoproducts.{v}` (in LP26 §2.1.4 compactly generated categories are taken to
+  `HasCoproducts.{v}` (in LP26 §2.1.2 compactly generated categories are taken to
   have small coproducts), all with Hom universe `v`.
 * compact generator `G'` of `D` (§2.1.2): `IsCompactAb G'` (`Hom(G', -)` to
   abelian groups preserves small coproducts) and `IsPaperGenerator G'` (every `E`
@@ -261,6 +262,7 @@ Both directions apply the pinned `PaperSetupMainMinimal.theorem_1_1` to the
 setup built by `exists_paperSetupMainMinimal`; for the forward direction the
 eventual vanishing needed to build the setup is first obtained from the weak
 approximation data of `D` (the argument of `theorem_1_1_forward`). -/
+@[paper LP26 "thm:glueing_weak_approx"]
 theorem theorem_1_1_paper (R : Recollement DZ D DU)
     (hZ : SatisfiesPaperWA DZ) (hU : SatisfiesPaperWA DU)
     (G' : D) (hG'c : IsCompactAb G') (hG'g : IsPaperGenerator G')

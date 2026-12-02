@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Basic
 import Mathlib.CategoryTheory.Triangulated.Triangulated
+import FourierMukai.Tags.Attribute
 
 /-!
 # Remark 3.2(2): the cocone triangle of a composition
@@ -79,6 +80,7 @@ include f g a b c d e k hf hg hgf in
 /-- **Remark 3.2(2), existential form.**  For composable `f : X ⟶ Y` and
 `g : Y ⟶ Z` and chosen cocone triangles for `f`, `g`, and `f ≫ g`, there is a
 distinguished triangle `F_f ⟶ F_gf ⟶ F_g ⟶ F_f⟦1⟧`. -/
+@[paper LP26 "rmk:octahedralof"]
 theorem remark_3_2_2 :
     ∃ (p : F_f ⟶ F_gf) (q : F_gf ⟶ F_g),
       Triangle.mk p q (c ≫ b) ∈ distTriang C := by
