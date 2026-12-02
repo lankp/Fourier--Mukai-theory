@@ -1,6 +1,6 @@
 # LaTeX conventions for the manuscripts
 
-From the maintainer (1 December 2026).  Every piece of LaTeX written for the manuscripts in this
+From the maintainer (1 December 2026, updated 2 December 2026).  Every piece of LaTeX written for the manuscripts in this
 repository (the replacement statements and proofs of `results/SUGGESTIONS.md`, and anything a
 task prepares for the papers) follows them.  The citation key for the Stacks Project in the
 current manuscripts is `StacksProject`.
@@ -41,6 +41,8 @@ current manuscripts is `StacksProject`.
 - Layout: `\begin{displaymath}`, then `\begin{tikzcd}` indented 4 spaces, then the diagram body
   indented 4 more (with the rule on tabs above: one tab per level).
 - `\to`, not `\longrightarrow`.
+- `\begin{aligned}`, not `\begin{align*}` (inside `displaymath`); `&&` for side alignments; start
+  each new line with `\\&`.
 
 ## Maps and symbols
 
@@ -76,6 +78,9 @@ current manuscripts is `StacksProject`.
 - Quotation marks: `` `...' `` (no Unicode quotes, no `"`).
 - Numerals in compound terms are in math: `$2$-category`, `$1$-morphism`, `$(2,1)$-category`.
 - "if, and only if," and not "if and only if".
+- "Let $x$, $y$, and $z$", not "let $x$, let $y$, and let $z$".
+- Simple, plain English.
+- Restrict the use of the semicolon.
 
 ## References
 
