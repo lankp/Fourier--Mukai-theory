@@ -46,7 +46,9 @@ suffices that `Rf'_*(θ_E ⊗^L L(g')^*P₀)` is invertible.  With `K = P₀^∨
 evaluations exhibiting internal Homs from `Lg^*Rf_*K` to `𝒪_{S'}` (`isIso_map_whiskerRight_of_mates`:
 the uniqueness of internal Homs, the relative cup product as the lax monoidal structure of `Rf_*`,
 `ϑ` the mate of a monoidal isomorphism, and the trace compatibility `mateEquiv_inv_trace` from `β`
-being the mate of `ϑ⁻¹`).  `β_{f,g}(𝒪_S)` is not assumed invertible.
+being the mate of `ϑ⁻¹`).  `β_{f,g}(𝒪_S)` is not assumed invertible.  GL26 identifies
+`θ_E ⊗^L L(g')^*P₀` with `θ_K` and argues with `θ_K`; here `θ_K` is not named and the twisted
+morphism `θ_E ⊗^L L(g')^*P₀` is treated directly, by the same characterization through evaluations.
 
 ## Inputs
 

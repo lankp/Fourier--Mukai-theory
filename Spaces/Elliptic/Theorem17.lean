@@ -300,9 +300,9 @@ spectrum of a field).
 
 The fibre statement is the twist theorem of Seidel–Thomas for the spherical object `𝒪` of the
 fibre over the residue field (`EllipticFibreStatement`, `ellipticFibreStatement_of`,
-`Spaces/Elliptic/EllipticFibre.lean`), as in GL26.  Theorem 10.13 is applied to the kernel `C_f`
-and the shift to `𝓘_{Δ_f} = C_f[-1]` is made at the end (`isEquivalenceOn_transformOver_shift`);
-GL26 makes the shift on the fibre (`Φ_{C_π[-1]} ≅ Φ_{C_π}[-1]`). -/
+`Spaces/Elliptic/EllipticFibre.lean`), as in GL26.  GL26 shifts on the fibre
+(`Φ_{C_π[-1]} ≅ Φ_{C_π}[-1]`); here Theorem 10.13 is applied to `C_f` and the shift to
+`𝓘_{Δ_f} = C_f[-1]` is made at the end (`isEquivalenceOn_transformOver_shift`). -/
 theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
     (hfib : EllipticFibreStatement B S hS) : theorem_1_7SpacesStatement B S hS := by
   intro hZ X Y f hf
