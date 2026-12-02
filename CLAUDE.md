@@ -136,9 +136,12 @@ scripts/check_statements.sh             # pinned statements (also --spaces, --ve
    AxiomMath theorem; no result of a paper as a premise.  The named hypotheses left in the older
    layers (`results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`) are open items, not permitted
    inputs.
-3. **Statements are faithful.**  No `True` hypothesis, no rewording to fit what is available.
-   A Lean statement that differs from the paper's says how in its docstring.  A false rendering
-   is refuted or removed, not kept.
+3. **The Lean follows the manuscripts** (maintainer, 2 December 2026).  Statements are those of
+   the manuscripts in `manuscripts/`: no `True` hypothesis, no rewording to fit what is
+   available; a more general form is a separate lemma, with the manuscript's statement as its
+   corollary.  Proofs follow the manuscript's route (the same intermediate results, citing the
+   same lemmas).  A difference that remains says how and why in the docstring.  A false
+   rendering is refuted or removed, not kept.
 4. **Pinned statements do not change.**  The baselines in `results/statement-baseline*.txt` are
    re-recorded only by the orchestrator, or by the verifier for additions only.
 5. **Mathlib first, then AxiomMath.**  Reduce to what exists and say so in the docstring.
