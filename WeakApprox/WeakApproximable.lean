@@ -5,13 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import WeakApprox.Basic
 
 /-!
-# Weak and standard weak approximability
+# Weak approximability, categorical form
 
-This file gives the categorical rendering of Definition 5.3 and Remark 5.4
-requested for this layer of *Gluing weak approximability along recollements*.
-Weak approximability is exactly the existence of the weak approximation data of
-Definition 2.1.  Standard weak approximability additionally prescribes the
-`t`-structure used by those data.
+This file gives the categorical form of weak approximability (LP26 Definition 2.1,
+`def:weak_approx`), which LP26 Definition 5.3 (`def:wa_spaces`) asks of every `D_qc,S(X)`:
+the existence of weak approximation data.
 
 ## Rendering
 
@@ -38,9 +36,9 @@ open CategoryTheory.Pretriangulated CategoryTheory.Triangulated
 
 universe v u
 
-/-- **Definition 5.3, categorical form.** A triangulated category is weakly
-approximable when it admits weak approximation data in the sense of Definition
-2.1.
+/-- **Weak approximability** (Definition 2.1, `def:weak_approx`), in the `IsGenerator` form: a
+triangulated category is weakly approximable when it admits weak approximation data in the
+sense of `WeakApproximationData`.
 
 This is a re-rendering for a bare triangulated category: the additional
 support-set quantification in the geometric definition of W.A. is not encoded.

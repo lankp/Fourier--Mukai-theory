@@ -534,7 +534,7 @@ theorem proposition_5_8_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4I
   let G' := hgen.choose
   have hG'c : IsCompactObject.{u} G' := hgen.choose_spec.2.1
   have hG'g : IsPaperGenerator G' := hgen.choose_spec.2.2
-  obtain ⟨N, hN⟩ := lemma_5_6_dqcZ h09M8 hbd h09MB h0AED hZ X hXqc hXqs W hW hWc G' hG'c hG'g
+  obtain ⟨N, hN⟩ := lemma_5_6_dqcZ h09M8 hbd h09MB h0AED hZ X hXqc hXqs W hW hWc G' hG'c
   have : LocallySmall.{u} (DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)) :=
     locallySmall_dqcZ h079Q _ _
   have : LocallySmall.{u} (DqcZ X W) := locallySmall_dqcZ h079Q X W
@@ -896,7 +896,10 @@ proof establishes ("We establish standard W.A., which is stronger than the first
 
 Proof: LP26's induction (Stacks 09IT), with Proposition 5.8 in its
 standard form (`proposition_5_8_standard`), the affine case `satisfiesStandardWA_space` and
-`satisfiesStandardWA_of_iso`. -/
+`satisfiesStandardWA_of_iso`.
+
+Deviation (proof): as for `corollary_1_2`, the induction starts at the empty open subspace, not
+at the schematic locus of `X`. -/
 theorem corollary_1_2_standard (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

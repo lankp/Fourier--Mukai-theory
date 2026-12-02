@@ -92,10 +92,10 @@ theorem nonVacuity_lemma_5_6 (h08F3 : Tag08F3Input B S hS)
   obtain ⟨-, ⟨P, -, hPc, hPg, -⟩, -⟩ :=
     lemma_A_9 h08F3 hsum h0AEC h0AED h0GFD X hqc hZ hqs Set.univ hcl hco
   exact ⟨hcl, hco, P, hPc, hPg,
-    lemma_5_6 h09M8 hbd h09MB h0AED hZ X hqc hqs Set.univ hcl hco P hPc hPg⟩
+    lemma_5_6 h09M8 hbd h09MB h0AED hZ X hqc hqs Set.univ hcl hco P hPc⟩
 
-/-- The instance arguments of `nonVacuity_lemma_5_6` (and of `lemma_5_6`) hold for every `X` and
-`T`, from Stacks 06UQ and `SupportTriangulatedInput`. -/
+/-- The instance arguments of `nonVacuity_lemma_5_6` (and of `lemma_5_6_dqcZ`) hold for every
+`X` and `T`, from Stacks 06UQ and `SupportTriangulatedInput`. -/
 theorem nonVacuity_lemma_5_6_instances (h06 : Tag06UQInput B S hS)
     (hsupp : SupportTriangulatedInput B S hS) (X : AlgebraicSpaces B S hS)
     (T : Set (points B S hS X.1)) :

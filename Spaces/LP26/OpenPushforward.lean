@@ -6,12 +6,12 @@ import Spaces.Supported.CompactGeneration
 # LP26 Lemma 5.7: `Rj_*` along a quasi-compact open immersion, over algebraic spaces
 
 Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), **Lemma 5.7**
-(`lem:qcqs_open_pushforward`): for `j : U ⟶ X` a quasi-compact open immersion of
-quasi-compact quasi-separated algebraic spaces,
+(`lem:qcqs_open_pushforward`): for `j : U ⟶ X` a quasi-compact open immersion of algebraic
+spaces with `X` quasi-compact,
 
 1. `Rj_* : D_qc(U) ⥤ D_qc(X)` (it lands in `D_qc(X)`) preserves small coproducts;
 2. there is `r ≥ 0` with `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}_qc(X)`;
-3. for `V ⊆ |U|` a quasi-compact open, the same holds for the restriction
+3. for any open `V ⊆ |U|`, the same holds for the restriction
    `Rj_* : D_{qc,|U| ∖ V}(U) ⥤ D_{qc,|X| ∖ V}(X)`.
 
 `lemma_5_7` states 1–2 and the fact that `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into
@@ -20,10 +20,12 @@ quasi-compact quasi-separated algebraic spaces,
 ## Proof
 
 LP26 proves the bound in 2 from Lipman's Proposition 3.9.2 on an affine étale chart, flat base
-change (Stacks 08IR) and GL26 Lemma 2.15.  AxiomMath proves the uniform bound of Stacks 08FA (2)
-for every quasi-compact quasi-separated morphism with quasi-compact target
-(`Tag08FABoundInput`), which is used here instead.  1 is Stacks 08FB (`Tag08FBInput`), and the
-support statement is Stacks 0AFJ (`Tag0AFJInput`) for the closed set `|X| ∖ j(V)`: `j(V)` is open
+change (Stacks 08IR) and the étale-local nature of cohomology sheaves.  AxiomMath proves the
+uniform bound of Stacks 08FA (2) for every quasi-compact quasi-separated morphism with
+quasi-compact target (`Tag08FABoundInput`), which is used here instead.  1 is Stacks 08FB
+(`Tag08FBInput`), as in LP26.  LP26 proves the support statement by flat base change along the
+open immersion `V ⟶ X`; here it is Stacks 0AFJ (`Tag0AFJInput`) for the closed set
+`|X| ∖ j(V)`: `j(V)` is open
 because the points map of an open immersion is open, and its preimage is `V` because the points
 map of a monomorphism is injective (Stacks 06RV); both are AxiomMath theorems in the import
 closure.  An open immersion is a monomorphism, hence quasi-separated
@@ -136,9 +138,10 @@ immersion of algebraic spaces with `X` quasi-compact.  Then
 
 The restricted functor of LP26's last clause is `lemma_5_7_supported`.
 
-Deviation (stronger): `U` and `X` are not assumed quasi-separated, `U` is not assumed
-quasi-compact, and `V` is any open subset; LP26 assumes `U`, `X` quasi-compact quasi-separated and
-`V` quasi-compact. -/
+Deviation (proof): LP26 bounds `Rj_*` on an affine étale chart `W ⟶ X` (Lipman, Proposition
+3.9.2, and Stacks 08IR) and proves the support clause by flat base change along `V ⟶ X`.  Here
+the bound is the uniform bound of Stacks 08FA (2) (`Tag08FABoundInput`) and the support clause is
+Stacks 0AFJ (`Tag0AFJInput`), both AxiomMath theorems. -/
 theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h0AFJ : Tag0AFJInput B S hS)
     {U X : AlgebraicSpaces B S hS} (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom)

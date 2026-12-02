@@ -353,7 +353,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5
 #print axioms RelativeFM.Spaces.LP26.eq_zero_of_ambient
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5_dqc
-#print axioms RelativeFM.Spaces.LP26.lemma_5_6_of_isCompactObject
 #print axioms RelativeFM.Spaces.LP26.lemma_5_6
 #print axioms RelativeFM.Spaces.LP26.lemma_5_6_dqcZ
 #print axioms RelativeFM.Spaces.LP26.isQuasiCompact_of_isIso'
@@ -471,6 +470,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.standardMinusC_trunc
 #print axioms RelativeFM.Spaces.LP26.inPreferredClass_standardTStructure
 #print axioms RelativeFM.Spaces.LP26.minusC_boundedC_eq_standard
+#print axioms RelativeFM.Spaces.LP26.minusC_iff_isPseudoCoherent_of_inPreferredClass
+#print axioms RelativeFM.Spaces.LP26.minusC_boundedC_iff_coherent_of_inPreferredClass
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2_coherent
 #print axioms RelativeFM.Spaces.LP26.corollary_1_2_coherent_nonVacuity
 

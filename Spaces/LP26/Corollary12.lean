@@ -29,7 +29,7 @@ closed with quasi-compact complement, `D_{qc,S}(X)` is weakly approximable; in p
   sums indexed by the Hom universe `Type (u + 1)` of `D(𝒪_X)`, to the coproduct universe `u` of
   Definition 5.3 and Proposition 5.8.  Mathlib only.
 
-## Proof (LP26's induction)
+## Proof (LP26's induction, started at the empty subspace)
 
 Let `P(W)` say that the quasi-compact open subspace `W ⊆ X` satisfies W.A.  By the induction
 principle Stacks 09IT (AxiomMath's `qcqs_induction_on_enlargement`, `Tag09ITInput`), started at
@@ -37,7 +37,8 @@ the empty open subspace, it suffices that `P(∅)` holds (no points, `satisfiesW
 that for an elementary distinguished square `(W₁ ⊆ W₂, f : V ⟶ W₂)` with `V` affine, `P(W₁)`
 implies `P(W₂)`: the open part of the square is isomorphic to `W₁`, `V` to an affine `h_T`, both
 satisfy W.A. (`P(W₁)`, `satisfiesWA_space`, `satisfiesWA_of_iso`), and Proposition 5.8
-(`prop:A8`, `proposition_5_8`) gives W.A. for `W₂`.
+(`prop:A8`, `proposition_5_8`) gives W.A. for `W₂`.  LP26 starts the induction at the schematic
+locus of `X` instead (see the docstring of `corollary_1_2`).
 
 ## Rendering
 
@@ -45,15 +46,16 @@ Weak approximability is `SumUniverse.SatisfiesPaperWA.{u}`: LP26 Definition 2.1 
 and coproducts for `Type u`-indexed direct sums, the sums of AxiomMath's model (as in
 `proposition_5_8`).  Its `t`-structure is existential, as in LP26 Definition 2.1.
 
-## What is not proved
+## The other claims
 
 * **Standard W.A.** (Definition 5.3: weak approximation data whose `t`-structure is the standard
-  one) is proved in `Spaces/LP26/StandardWA.lean` (`corollary_1_2_standard`, wave 9), from the
-  standard part of Proposition 5.8 and standard W.A. of affine spaces.
-* **Coherence** (third claim: `D_{qc,S}(X)` is coherent when `X` is Noetherian).  LP26 derives it
-  from standard W.A., LP26 Lemma 5.9 (`lem:characterize_T-_c`, `Spaces/LP26/Lemma59.lean`) and
-  Canonaco–Haesemeyer–Neeman–Stellari, Example 10.1.2; neither standard W.A. nor that example (nor
-  the notion of a coherent triangulated category) is in the tree.  Nothing is assumed about it.
+  one), which LP26's proof establishes, is `corollary_1_2_standard`
+  (`Spaces/LP26/StandardWA.lean`), from the standard part of Proposition 5.8 and standard W.A. of
+  affine spaces.
+* **Coherence** (last claim: `D_{qc,S}(X)` is coherent when `X` is Noetherian) is
+  `corollary_1_2_coherent` (`Spaces/LP26/Coherence.lean`), by LP26's argument: standard W.A.,
+  Lemma 5.9 (`lem:characterize_T-_c`) and Canonaco–Haesemeyer–Neeman–Stellari, Example 10.1.2,
+  proved there.
 
 ## Assumptions
 
@@ -455,14 +457,19 @@ quasi-compact quasi-separated algebraic space `X` satisfies W.A. (Definition 5.3
 closed `S ⊆ |X|` with quasi-compact complement, `D_{qc,S}(X)` is weakly approximable
 (`SumUniverse.SatisfiesPaperWA.{u}`: LP26 Definition 2.1 with `Type u`-indexed direct sums).
 
-The induction starts at the empty open subspace, so only affine spaces enter.  LP26's proof
-gives standard W.A.; only W.A. is proved here (module docstring, "What is not proved").
+LP26's proof gives standard W.A., which is `corollary_1_2_standard`
+(`Spaces/LP26/StandardWA.lean`).
 
 Proof (LP26's induction): `P(W)`: the quasi-compact open subspace `W` satisfies W.A.  `P(∅)`:
 `satisfiesWA_of_isEmpty`.  Step: an elementary distinguished square `(W₁ ⊆ W₂, f : V ⟶ W₂)` with
 `V` affine; the open part is isomorphic to `W₁` and `V` to an affine `h_T`, which satisfy W.A.
 (`P(W₁)`, `satisfiesWA_space`; transported by `satisfiesWA_of_iso`), so `W₂` does by Proposition
-5.8 (`proposition_5_8`).  Stacks 09IT (`Tag09ITInput`) gives `P(X)`. -/
+5.8 (`proposition_5_8`).  Stacks 09IT (`Tag09ITInput`) gives `P(X)`.
+
+Deviation (proof): LP26 starts the induction at the schematic locus `W` of `X` (Stacks 06NH),
+which satisfies standard W.A. by Neeman, Theorem 3.2(iii,iv).  Here it starts at the empty open
+subspace, so that only affine schemes enter (the affine base case `satisfiesWA_space`).  Stacks
+09IT, as AxiomMath states it, starts from a quasi-compact open subspace. -/
 theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)

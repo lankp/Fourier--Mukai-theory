@@ -128,16 +128,16 @@ theorem lemma_5_5_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   lemma_5_5_dqc (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs G hG
 
 /-- **LP26 Lemma 5.6** (`lem:perf_vanishing`), unconditional: for `X` quasi-compact and
-quasi-separated, `T ⊆ |X|` closed with quasi-compact complement and `G'` a compact generator of
+quasi-separated, `T ⊆ |X|` closed with quasi-compact complement and `G'` a compact object of
 `D_{qc,T}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0` (`Spaces.LP26.lemma_5_6`). -/
 theorem lemma_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (T : Set (points B S hS X.1))
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') (hgen : RelativeWeakApprox.IsPaperGenerator G') :
+    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
   lemma_5_6 (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag0AED B S hS) hZ X
-    hqc hqs T hT hTc G' hG' hgen
+    hqc hqs T hT hTc G' hG'
 
 /-- **LP26 Lemma 5.6** (`lem:perf_vanishing`) in `D_{qc,T}(X)` itself, unconditional
 (`Spaces.LP26.lemma_5_6_dqcZ`). -/
@@ -145,10 +145,10 @@ theorem lemma_5_6_dqcZ_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (T : Set (points B S hS X.1))
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') (hgen : RelativeWeakApprox.IsPaperGenerator G') :
+    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G' ⟶ G'⟦n⟧, f = 0 :=
   lemma_5_6_dqcZ (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag0AED B S hS)
-    hZ X hqc hqs T hT hTc G' hG' hgen
+    hZ X hqc hqs T hT hTc G' hG'
 
 /-! ### LP26 Lemma 5.7 -/
 

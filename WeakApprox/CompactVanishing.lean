@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Boundedness cannot replace Stacks 09SR in Lemma 4.3
 
-The paper's §4.3 proof of `lem:normalize` (Lemma 4.3) propagates positive
+The proof of Lemma 4.3 (`lem:normalize`) propagates positive
 self-Hom vanishing from a compact generator to all compacts through the finite
 thick envelope supplied by Stacks 09SR (§2.1.2).  The proposed alternative
 was to replace this by two-sided boundedness for a `t`-structure.

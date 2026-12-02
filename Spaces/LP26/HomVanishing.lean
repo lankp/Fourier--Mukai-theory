@@ -12,9 +12,9 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5
   space and `G` a compact object of `D_qc(X)`, there is `N` with `Hom(G, G[n]) = 0` for all
   `n > N` (`lemma_5_5`, and `lemma_5_5_dqc` with the morphisms taken in `D_qc(X)`).
 * **Lemma 5.6** (`lem:perf_vanishing`): for `S ⊆ |X|` closed with quasi-compact complement and
-  `G'` a compact generator of `D_{qc,S}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0` (`lemma_5_6`, and
-  `lemma_5_6_dqcZ` with the morphisms taken in `D_{qc,S}(X)`).  Only the compactness of `G'` is
-  used (`lemma_5_6_of_isCompactObject`).
+  `G'` a compact object of `D_{qc,S}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0` (`lemma_5_6`, and
+  `lemma_5_6_dqcZ` with the morphisms taken in `D_{qc,S}(X)`).  The closed subset is written `T`
+  in Lean, `S` being the base scheme.
 
 ## Proof
 
@@ -76,8 +76,12 @@ theorem qcohDerived_shift (X : AlgebraicSpaces B S hS)
 
 /-- **Lemma 5.5** (`lem:compact_ext_vanishing`), with the morphisms in `D(𝒪_X)`: for `X` a
 quasi-compact quasi-separated algebraic space and `G` a compact object of `D_qc(X)`, there is an
-integer `N` such that every morphism `G ⟶ G[n]` with `n > N` is zero.  From Stacks 09M8, the
-boundedness of perfect objects and half of Stacks 09MB (1) (module docstring). -/
+integer `N` such that every morphism `G ⟶ G[n]` with `n > N` is zero.
+
+Deviation (proof): LP26 writes `Hom(G, G[n]) = Hom(𝒪_X, RHom(G, G[n]))` (Stacks 08J7, 08JJ) and
+concludes by Stacks 0GFH, 0GFI.  Here `G` is perfect (Stacks 09M8), hence bounded above, and half
+of Stacks 09MB (1) bounds the degrees `n` with `Hom(G, L) ≠ 0` for `L ∈ D_qc(X)` (module
+docstring, "Proof"). -/
 theorem lemma_5_5 (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
     (h09MB : Tag09MBInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
@@ -115,13 +119,17 @@ theorem lemma_5_5_dqc (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveIn
   obtain ⟨N, hN⟩ := lemma_5_5 h09M8 hbd h09MB hZ X hqc hqs G hG
   exact ⟨N, fun n hn f => eq_zero_of_ambient (qcohDerived X).ι G n (hN n hn) f⟩
 
-/-- **Lemma 5.6** (`lem:perf_vanishing`), from compactness alone, with the morphisms in `D(𝒪_X)`:
-for `X` quasi-compact quasi-separated, `T ⊆ |X|` closed with quasi-compact complement and `G'`
-a compact object of `D_{qc,T}(X)`, there is `N` with `Hom(G', G'[n]) = 0` for all `n > N`.
-From Stacks 0AED, 09M8 and Lemma 5.5. -/
-theorem lemma_5_6_of_isCompactObject (h09M8 : Tag09M8Input B S hS)
-    (hbd : PerfectBoundedAboveInput B S hS) (h09MB : Tag09MBInput B S hS)
-    (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+/-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms in `D(𝒪_X)`: for `X` a
+quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement
+(LP26's `S`) and `G'` a compact object of `D_{qc,T}(X)`, there is an integer `N` such that every
+morphism `G' ⟶ G'[n]` with `n > N` is zero.  From Stacks 0AED, 09M8 and Lemma 5.5.
+
+Deviation (proof): LP26 cites GL26 Remark A.5
+(`rmk:stacky_recollement_compacts_preserved_by_ishriek`) for the step "`G'` is compact in
+`D_qc(X)`"; here `G'` is perfect by Stacks 0AED (`Tag0AEDInput`), hence compact in `D_qc(X)` by
+Stacks 09M8. -/
+theorem lemma_5_6 (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
+    (h09MB : Tag09MBInput B S hS) (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
@@ -130,29 +138,10 @@ theorem lemma_5_6_of_isCompactObject (h09M8 : Tag09M8Input B S hS)
   lemma_5_5 h09M8 hbd h09MB hZ X hqc hqs G'.obj
     ((h09M8 hZ X hqc hqs G'.obj).2 ((h0AED hZ X hqc hqs T hT hTc G').1 hG'))
 
-/-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms in `D(𝒪_X)`: for `X` a
-quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement and
-`G'` a compact generator of `D_{qc,T}(X)` (compact, `IsCompactObject.{u}`, and generating,
-`IsPaperGenerator`), `Hom(G', G'[n]) = 0` for `n ≫ 0`.
-
-Deviation (stronger): The generation hypothesis on `G'` is not used: the vanishing holds for every
-compact object of `D_{qc,T}(X)` (`lemma_5_6_of_isCompactObject`). -/
-theorem lemma_5_6 (h09M8 : Tag09M8Input B S hS)
-    (hbd : PerfectBoundedAboveInput B S hS) (h09MB : Tag09MBInput B S hS)
-    (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
-    (hqc : IsQuasiCompactSpace B S hS X.1)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (T : Set (points B S hS X.1))
-    [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-    (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G')
-    (_hgen : RelativeWeakApprox.IsPaperGenerator G') :
-    ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  lemma_5_6_of_isCompactObject h09M8 hbd h09MB h0AED hZ X hqc hqs T hT hTc G' hG'
-
 /-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms and the shift of `D_{qc,T}(X)`:
-for `G'` a compact generator of `D_{qc,T}(X)`, `Hom_{D_{qc,T}(X)}(G', G'[n]) = 0` for `n ≫ 0`. -/
+for `G'` a compact object of `D_{qc,T}(X)`, `Hom_{D_{qc,T}(X)}(G', G'[n]) = 0` for `n ≫ 0`.  The
+triangulated structure of `D_{qc,T}(X)` is given by the two `Prop` instances of
+`Spaces/Supported/CompactGeneration.lean`. -/
 theorem lemma_5_6_dqcZ (h09M8 : Tag09M8Input B S hS)
     (hbd : PerfectBoundedAboveInput B S hS) (h09MB : Tag09MBInput B S hS)
     (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -162,10 +151,9 @@ theorem lemma_5_6_dqcZ (h09M8 : Tag09M8Input B S hS)
     (T : Set (points B S hS X.1))
     [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G')
-    (hgen : RelativeWeakApprox.IsPaperGenerator G') :
+    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G' ⟶ G'⟦n⟧, f = 0 := by
-  obtain ⟨N, hN⟩ := lemma_5_6 h09M8 hbd h09MB h0AED hZ X hqc hqs T hT hTc G' hG' hgen
+  obtain ⟨N, hN⟩ := lemma_5_6 h09M8 hbd h09MB h0AED hZ X hqc hqs T hT hTc G' hG'
   exact ⟨N, fun n hn f => eq_zero_of_ambient (ιZ X T) G' n (hN n hn) f⟩
 
 end RelativeFM.Spaces.LP26

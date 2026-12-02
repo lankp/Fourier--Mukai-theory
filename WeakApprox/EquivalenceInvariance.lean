@@ -41,7 +41,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 /-- Transport of a `t`-structure along a triangulated equivalence.  The aisle
 and co-aisle in degree `n` consist of the objects whose image under `F.inv`
 lies in the corresponding aisle or co-aisle of the source `t`-structure.
-This is the t-structure invariance needed for Remark 5.4 of Lank--Pauwels. -/
+This is the invariance used in the proof of LP26 Proposition 5.8 (`prop:A8`), which cites
+Canonaco--Neeman--Stellari, Remark 3.4(i). -/
 noncomputable def transportTStructure (F : C ⥤ D) [F.IsEquivalence]
     [F.CommShift ℤ] [F.IsTriangulated] (t : TStructure C) : TStructure D := by
   letI : F.asEquivalence.functor.CommShift ℤ := by
@@ -93,13 +94,13 @@ noncomputable def transportTStructure (F : C ⥤ D) [F.IsEquivalence]
             (by simp [Triangle.mk, Functor.mapTriangle])) }
 
 /-- Membership in a transported aisle is, definitionally, membership after
-applying the quasi-inverse.  This accompanies Remark 5.4's invariance statement. -/
+applying the quasi-inverse (used in the proof of LP26 Proposition 5.8, `prop:A8`). -/
 theorem transportTStructure_le (F : C ⥤ D) [F.IsEquivalence]
     [F.CommShift ℤ] [F.IsTriangulated] (t : TStructure C) (n : ℤ) (Y : D) :
     (transportTStructure F t).le n Y ↔ t.le n (F.inv.obj Y) := Iff.rfl
 
 /-- Membership in a transported co-aisle is, definitionally, membership after
-applying the quasi-inverse.  This accompanies Remark 5.4's invariance statement. -/
+applying the quasi-inverse (used in the proof of LP26 Proposition 5.8, `prop:A8`). -/
 theorem transportTStructure_ge (F : C ⥤ D) [F.IsEquivalence]
     [F.CommShift ℤ] [F.IsTriangulated] (t : TStructure C) (n : ℤ) (Y : D) :
     (transportTStructure F t).ge n Y ↔ t.ge n (F.inv.obj Y) := Iff.rfl
