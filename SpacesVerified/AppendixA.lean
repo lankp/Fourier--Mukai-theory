@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces
+import SpacesVerified.BaseChange
 import SpacesVerified.Conservative
 import SpacesVerified.Detecting
 import SpacesVerified.Discharge
@@ -115,9 +116,9 @@ theorem lemma_A_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
     (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
     (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
     (compactComplPreimage B S hS) (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS)
-    (tag073BTwo B S hS) (tag08FABound B S hS) (tag0GFD B S hS)
-    (perfectBoundedAboveSupported B S hS) (openSubspaceQuasiCompact B S hS) hZ hsq hXqc hXqs
-    hUqc hUqs hVqc hVqs hU hV
+    (tag073BTwo B S hS) (tag08FABound B S hS) (tag08FB B S hS) (flatBaseChange B S hS)
+    (supportEmpty B S hS) (tag0GFD B S hS) (perfectBoundedAboveSupported B S hS)
+    (openSubspaceQuasiCompact B S hS) hZ hsq hXqc hXqs hUqc hUqs hVqc hVqs hU hV
 
 /-- **Lemma A.9** (`lem:preferred_eq_class`), unconditional: any quasi-compact quasi-separated
 algebraic space satisfies P.E.C. (`Spaces.AppendixA.pec_of_qcqs`, the proof of GL26 by the
@@ -130,10 +131,10 @@ theorem pec_of_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
     (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
     (compactComplPreimage B S hS) (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS)
-    (tag073BTwo B S hS) (tag08FABound B S hS) (tag0GFD B S hS)
-    (perfectBoundedAboveSupported B S hS) (openSubspaceQuasiCompact B S hS)
-    (edsOfComplSubset B S hS) (supportEmpty B S hS) (tag09IT B S hS) (rangeOpenSubspace B S hS)
-    (unitLocusList B S hS) (koszulRestrict B S hS) (vanishesWhereUnit B S hS)
+    (tag073BTwo B S hS) (tag08FABound B S hS) (tag08FB B S hS) (flatBaseChange B S hS)
+    (supportEmpty B S hS) (tag0GFD B S hS) (perfectBoundedAboveSupported B S hS)
+    (openSubspaceQuasiCompact B S hS) (edsOfComplSubset B S hS) (tag09IT B S hS)
+    (rangeOpenSubspace B S hS) (unitLocusList B S hS) (koszulRestrict B S hS) (vanishesWhereUnit B S hS)
     (koszulCompact B S hS) (koszulQcoh B S hS) (koszulDetection B S hS)
     (perfectQcohSupported B S hS) hZ X hXqc hXqs
 

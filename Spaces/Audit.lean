@@ -435,6 +435,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.SatisfiesWA
 #print axioms RelativeFM.Spaces.LP26.SatisfiesStandardWA
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_satisfiesStandardWA
+#print axioms RelativeFM.Spaces.LP26.standardTStructure_le_iStar_of_le
+#print axioms RelativeFM.Spaces.LP26.standardTStructure_le_iLower_of_le
+#print axioms RelativeFM.Spaces.LP26.standardTStructure_le_jShriek_iff
 #print axioms RelativeFM.Spaces.LP26.proposition_5_8
 #print axioms RelativeFM.Spaces.LP26.satisfiesPaperWA_of_forall_isZero
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_isEmpty
@@ -1033,9 +1036,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_iff_inPreferredClass
 #print axioms RelativeFM.Spaces.AppendixA.PEC.stdInPreferredClass
 #print axioms RelativeFM.Spaces.AppendixA.pec_of_forall_isClosed
-#print axioms RelativeFM.Spaces.AppendixA.stdT_le_iStar_of_le
-#print axioms RelativeFM.Spaces.AppendixA.exists_stdT_le_iLower_of_le
-#print axioms RelativeFM.Spaces.AppendixA.stdT_le_jShriek_iff
 #print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_isElementaryDistinguishedSquare
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
 #print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_of_isAffineSpace

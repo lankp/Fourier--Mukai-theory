@@ -223,7 +223,7 @@ open RelativeFM
 #print axioms RelativeFM.Trans.CatWithTranslation.existsUnique_isAdjunctionInTrans
 #print axioms RelativeFM.Trans.CatWithTranslation.nonempty_transadjunction_transequivalence_id
 #print axioms RelativeFM.isTrinatural_iff
-#print axioms RelativeFM.isTrinatural_iff_of_isTriangulated
+#print axioms RelativeFM.isTrinaturalTriangulated_iff
 #print axioms RelativeFM.isTrinatural_tfae
 #print axioms RelativeFM.natTransCommShift_of_one
 #print axioms RelativeFM.isTriangulated_rightAdjoint_and_isTrinatural

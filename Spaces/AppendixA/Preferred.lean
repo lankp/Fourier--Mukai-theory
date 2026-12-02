@@ -43,8 +43,10 @@ It is the proof of GL26.  Let `Z = |X| ∖ |U|`, `v : V → X` a quasi-compact o
 1. The recollement `D_{qc,|U| ∩ W}(U) → D_{qc,W}(X) → D_{qc,Z ∩ W}(X)` of GL26 Lemma A.4
    (`LP26.lemma_A_4`).
 2. The bound `eq:i_shriek_right_amplitude` for `i^!`: `Lj^*` is right `t`-exact (`j` is flat),
-   `Rj_*` has amplitude `a ≥ 0` on `D_qc` (Stacks 08FA (2), `LP26.Tag08FABoundInput`), and `i_*`
-   is the inclusion (`le_jStar_of_le`).
+   `Rj_*` has amplitude `a ≥ 0` on `D_qc` (after base change along an étale presentation, by
+   Lipman's Proposition 3.9.2: `LP26.lemma_5_7`), and `i_*` is the inclusion (`le_jStar_of_le`;
+   the three bounds are `LP26.standardTStructure_le_iStar_of_le`,
+   `LP26.standardTStructure_le_iLower_of_le`, `LP26.standardTStructure_le_jShriek_iff`).
 3. A compact generator `P` of `D_{qc,W}(X)`, perfect (Stacks 0AEC), shifted into
    `D^{≤ 0}_{qc,W}(X)`; `Lj^* P` compactly generates `D_{qc,|U| ∩ W}(U)` (GL26 Lemma A.7,
    `lemma_A_7_of_conservative`, `j` being an open immersion); a compact generator `P_Z` of
@@ -73,7 +75,7 @@ It is the proof of GL26.  Let `Z = |X| ∖ |U|`, `v : V → X` a quasi-compact o
 ## Assumptions
 
 Tagged AxiomMath inputs only: those of `LP26.lemma_A_4`, `LP26.lemma_A_6_aux`,
-`lemma_A_7_of_conservative`, and Stacks 08FA (2), 0AEC, 0AED, 0GFD, 079Q, 08F3, 073B, 06RV
+`lemma_A_7_of_conservative`, `LP26.lemma_5_7`, and Stacks 0AEC, 0AED, 0GFD, 079Q, 08F3, 073B, 06RV
 (`OpenSubspaceQuasiCompactInput`), the boundedness of perfect complexes
 (`PerfectBoundedAboveInput`) and `QuasiCompactSourceInput`, all named in the hypotheses.
 -/
@@ -249,63 +251,6 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 variable {X : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
 
-section Bounds
-
-variable {U X : AlgebraicSpaces B S hS} [(qcohDerived U).IsTriangulated]
-  [(qcohDerived X).IsTriangulated]
-  [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS U.1 U.2 T)]
-  [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-  (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom) (W : Set (points B S hS X.1))
-  (R : Recollement (DqcZ U (pointsMap B S hS U.1 j.hom ⁻¹' W)) (DqcZ X W)
-    (DqcZ X (W ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ)))
-
-include hj in
-/-- In the recollement of GL26 Lemma A.4 (`LP26.lemma_A_4`), `i^* = Lj^*` preserves the standard
-aisles: the open immersion `j` is flat.  (Proof of GL26 Lemma A.8, the first step of the bound
-`eq:i_shriek_right_amplitude`.) -/
-theorem stdT_le_iStar_of_le (eS : R.iStar ⋙ ιZ U _ ≅ ιZ X W ⋙ pull j) (n : ℤ) (E : DqcZ X W)
-    (hE : (stdT X W).le n E) : (stdT U _).le n (R.iStar.obj E) := by
-  rw [standardTStructure_le_iff_ιZ] at hE ⊢
-  refine (DerivedCategory.TStructure.t.le n).prop_of_iso (eS.app E).symm ?_
-  rw [TStructure.le_iff_isLE] at hE ⊢
-  change ((pull j).obj ((ιZ X W).obj E)).IsLE n
-  change ((ιZ X W).obj E).IsLE n at hE
-  rw [DerivedCategory.isLE_iff] at hE ⊢
-  exact fun i hi => isZero_homology_pull_of_isEtale j (isEtale_of_isOpenImmersion B S hS hj) _ i
-    (hE i hi)
-
-include hj in
-/-- In the recollement of GL26 Lemma A.4 (`LP26.lemma_A_4`), `i_* = Rj_*` has finite amplitude
-for the standard `t`-structures: there is `a ≥ 0`, independent of the object, with
-`Rj_* D^{≤ n}_{qc,|U| ∩ W}(U) ⊆ D^{≤ n + a}_{qc,W}(X)` (Stacks 08FA (2),
-`LP26.Tag08FABoundInput`).  (Proof of GL26 Lemma A.8, the second step of the bound
-`eq:i_shriek_right_amplitude`.) -/
-theorem exists_stdT_le_iLower_of_le (h08FAb : Tag08FABoundInput B S hS)
-    (hjqc : IsQuasiCompact B S hS j.hom) (hXqc : IsQuasiCompactSpace B S hS X.1)
-    (eL : R.iLower ⋙ ιZ X W ≅ ιZ U _ ⋙ push j) :
-    ∃ a : ℤ, 0 ≤ a ∧ ∀ (n : ℤ) (M : DqcZ U (pointsMap B S hS U.1 j.hom ⁻¹' W)),
-      (stdT U _).le n M → (stdT X W).le (n + a) (R.iLower.obj M) := by
-  obtain ⟨N₀, hN₀⟩ := h08FAb j hjqc (isQuasiSeparated_of_isOpenImmersion j hj) hXqc
-  refine ⟨max N₀ 0, le_max_right _ _, fun n M hM => ?_⟩
-  rw [standardTStructure_le_iff_ιZ] at hM ⊢
-  have h₀ : ((push j).obj ((ιZ _ _).obj M)).IsLE (n + N₀) :=
-    hN₀ _ M.obj.property n ((DerivedCategory.TStructure.t.le_iff_isLE _ n).1 hM)
-  exact (DerivedCategory.TStructure.t.le (n + max N₀ 0)).prop_of_iso (eL.app M).symm
-    (DerivedCategory.TStructure.t.le_monotone (add_le_add_right (le_max_left N₀ 0) n) _
-      ((DerivedCategory.TStructure.t.le_iff_isLE _ _).2 h₀))
-
-/-- In the recollement of GL26 Lemma A.4 (`LP26.lemma_A_4`), `j_!` is the natural inclusion
-`D_{qc,Z ∩ W}(X) ⊆ D_{qc,W}(X)` (the functor `i_*` of the proof of GL26 Lemma A.8): it preserves
-and reflects the standard aisles. -/
-theorem stdT_le_jShriek_iff (eJ : R.jShriek ⋙ ιZ X W ≅ ιZ X _) (n : ℤ)
-    (M : DqcZ X (W ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ)) :
-    (stdT X W).le n (R.jShriek.obj M) ↔ (stdT X _).le n M := by
-  rw [standardTStructure_le_iff_ιZ, standardTStructure_le_iff_ιZ]
-  exact ⟨fun h => (DerivedCategory.TStructure.t.le n).prop_of_iso (eJ.app M) h,
-    fun h => (DerivedCategory.TStructure.t.le n).prop_of_iso (eJ.app M).symm h⟩
-
-end Bounds
-
 /-- The step of the proof of GL26 **Lemma A.8** (`lem:etale_nbhd_preferred_class`) through the
 `t`-exact equivalence of GL26 **Lemma A.6** (`lem:etale_nbhd_preferred_class_equivalences`).  Let
 `(U ⊆ X, f : Y ⟶ X)` be an elementary distinguished square with `X` quasi-separated and `Y`
@@ -387,8 +332,9 @@ theorem lemma_A_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (hqcs : QuasiCompactSourceInput B S hS) (hcpt : CompactComplPreimageInput B S hS)
     (h08GGu : Tag08GGUnitInput B S hS) (h08GGc : Tag08GGCounitInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
-    (h08FAb : Tag08FABoundInput B S hS) (h0GFD : Tag0GFDInput B S hS)
-    (hbdd : Supported.PerfectBoundedAboveInput B S hS)
+    (h08FAb : Tag08FABoundInput B S hS) (h08FB : Tag08FBInput B S hS)
+    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h0GFD : Tag0GFDInput B S hS) (hbdd : Supported.PerfectBoundedAboveInput B S hS)
     (hqcO : OpenSubspaceQuasiCompactInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
     [(qcohDerived X).IsTriangulated]
@@ -443,12 +389,17 @@ theorem lemma_A_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
   let sU := stdT X (W ∩ T)
   -- flatness of `j`: `Lj^*` preserves the standard aisles
   have hI : ∀ (n : ℤ) (E : DqcZ X W), sD.le n E → sZ.le n (R.iStar.obj E) :=
-    stdT_le_iStar_of_le j hj W R eS
-  -- `Rj_* D^{≤ c}_qc(U) ⊆ D^{≤ c + a}(X)` with `a ≥ 0` independent of `c`
-  obtain ⟨a, ha0, hL⟩ := exists_stdT_le_iLower_of_le j hj W R h08FAb hjqc hXqc eL
+    standardTStructure_le_iStar_of_le j W R hj eS
+  -- `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ a}(X)` with `a ≥ 0` independent of the object: after base change
+  -- along an étale presentation, by Lipman's Proposition 3.9.2 (LP26 Lemma 5.7)
+  obtain ⟨-, -, ⟨a, ha0, hab⟩, -⟩ :=
+    lemma_5_7 h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hXqc
+  have hL : ∀ (n : ℤ) (M : DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)),
+      sZ.le n M → sD.le (n + a) (R.iLower.obj M) :=
+    standardTStructure_le_iLower_of_le j W R hab eL
   -- `i_*` is the natural inclusion: it preserves and reflects the standard aisles
   have hJ : ∀ (n : ℤ) (M : DqcZ X (W ∩ T)), sD.le n (R.jShriek.obj M) ↔ sU.le n M :=
-    stdT_le_jShriek_iff j W R eJ
+    standardTStructure_le_jShriek_iff j W R eJ
   -- a compact generator `P ∈ D_{qc,W}(X) ∩ Perf(X)`, shifted into `D^{≤ 0}_{qc,W}(X)`
   obtain ⟨P₀, hP₀p, hP₀c, hP₀g⟩ := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs W hW hWc
   obtain ⟨b, hb⟩ := hbdd hXqc _ hP₀p
