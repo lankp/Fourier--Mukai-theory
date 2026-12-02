@@ -13,7 +13,8 @@ Guisado Villalgordo–Lank (GL26), Appendix A.  The results of `Spaces/AppendixA
 inputs that are already proved in `SpacesVerified` (`Discharge.lean`, `LP26Inputs.lean`,
 `Supported.lean`, `Detecting.lean`); here they are stated with those inputs filled in:
 
-* **Lemma A.2** (`lem:support_for_pullback`): `pull_mem_dqc_supportedOn_preimage`;
+* **Lemma A.2** (`lem:support_for_pullback`): `pull_mem_dqc_supportedOn_preimage_of_isClosed`
+  (general form, any subset: `pull_mem_dqc_supportedOn_preimage`);
 * **Lemma A.3** (`lem:support_for_pushforward`): `push_mem_dqc_supportedOn`;
 * **Lemma A.7** (`lem:pullback_compact_generator`) **for every quasi-affine `f`**:
   `lemma_A_7_unconditional`, from `Spaces.AppendixA.lemma_A_7_of_conservative` and GL26
@@ -50,11 +51,10 @@ open RelativeFM.Spaces RelativeFM.Spaces.Supported RelativeFM.Spaces.LP26
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Lemma A.2** (`lem:support_for_pullback`), unconditional: for a morphism `f : Y ⟶ X` of
-algebraic spaces and `Z ⊆ |X|`, `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)`
-(`Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage` with Stacks 08F4, 08GF proved).
-
-Deviation (stronger): `Z` is any subset of `|X|`; GL26 takes `Z` closed. -/
+/-- **Supports along `Lf^*`** (the general form of Lemma A.2, for any subset), unconditional: for
+a morphism `f : Y ⟶ X` of algebraic spaces and any `Z ⊆ |X|`,
+`Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)` (`Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage` with
+Stacks 08F4, 08GF proved). -/
 theorem pull_mem_dqc_supportedOn_preimage {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (Z : Set (points B S hS X.1)) (E : D B S hS X) (hE : Spaces.Dqc X E)
     (hEZ : CohomologySupportedOn B S hS X.1 X.2 Z E) :
@@ -62,6 +62,16 @@ theorem pull_mem_dqc_supportedOn_preimage {Y X : AlgebraicSpaces B S hS} (f : Y 
       CohomologySupportedOn B S hS Y.1 Y.2 (pointsMap B S hS Y.1 f.hom ⁻¹' Z) ((pull f).obj E) :=
   Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage (tag08F4 B S hS) (pullbackSupport B S hS) f
     Z E hE hEZ
+
+/-- **Lemma A.2** (`lem:support_for_pullback`), unconditional: for a morphism `f : Y ⟶ X` of
+algebraic spaces and a closed subset `Z ⊆ |X|`, `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)`.  The case
+of `pull_mem_dqc_supportedOn_preimage`. -/
+theorem pull_mem_dqc_supportedOn_preimage_of_isClosed {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (Z : Set (points B S hS X.1)) (_hZ : IsClosed Z) (E : D B S hS X) (hE : Spaces.Dqc X E)
+    (hEZ : CohomologySupportedOn B S hS X.1 X.2 Z E) :
+    Spaces.Dqc Y ((pull f).obj E) ∧
+      CohomologySupportedOn B S hS Y.1 Y.2 (pointsMap B S hS Y.1 f.hom ⁻¹' Z) ((pull f).obj E) :=
+  pull_mem_dqc_supportedOn_preimage f Z E hE hEZ
 
 /-- **Lemma A.3** (`lem:support_for_pushforward`), unconditional: for a quasi-compact
 quasi-separated morphism `f : Y ⟶ X` of algebraic spaces and a closed `Z ⊆ |X|`,

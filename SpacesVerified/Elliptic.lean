@@ -24,8 +24,10 @@ and the ideal sheaf `𝓘_{Δ_f}` of the diagonal; statement of
 `Spaces/Elliptic/IdealSheafResults.lean` `proposition_11_4_idealSheaf`) and
 `proposition_11_4_cone_unconditional` (the same for the cone `C_f`).
 
-Deviation (stronger): in Lemma 11.1, `Y` is not assumed quasi-compact and quasi-separated; in
-Proposition 11.4, `t` is any morphism (GL26: `t` affine).
+The manuscript's statements are `isRelativelyPerfect_fst_snd_diagCone_of_qcqs` (Lemma 11.1) and
+`nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom` (Proposition 11.4); the general forms
+(any `Y`, any `t`) are `isRelativelyPerfect_fst_snd_diagCone` and
+`nonempty_baseChangeKernel_idealSheaf_iso`.
 
 Non-vacuity: `f = t = 𝟙` of the base space over an affine locally Noetherian `S`
 (`setup_hypotheses_satisfiable_unconditional`).
@@ -55,18 +57,26 @@ theorem pullUnitComp : Elliptic.PullUnitCompInput B S hS := fun f g =>
 
 variable {B S hS} {X Y T : AlgebraicSpaces B S hS} (f : Y ⟶ X) (t : T ⟶ X)
 
-/-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`), unconditional.  Let `f : Y ⟶ X` be a
-proper flat morphism of algebraic spaces and `C_f` the cone of the unit
-`𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y`.  Then `C_f` is relatively perfect for both projections
-`p, q : Y ×_X Y ⟶ Y` (`Elliptic.lemma_11_1_of` with Stacks 06UQ, 08F4, 08FA, 08IN, 08F7/073H and
-the exactness of flat pullback proved).
-
-Deviation (stronger): `Y` is not assumed quasi-compact and quasi-separated (GL26 assumes it). -/
+/-- **`C_f` is relatively perfect over both factors** (the general form of Lemma 11.1, for any `Y`),
+unconditional: for `f : Y ⟶ X` proper and flat, `C_f = cone(𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y)` is
+relatively perfect for both projections `p, q : Y ×_X Y ⟶ Y` (`Elliptic.lemma_11_1_of` with Stacks
+06UQ, 08F4, 08FA, 08IN, 08F7/073H and the exactness of flat pullback proved). -/
 theorem isRelativelyPerfect_fst_snd_diagCone (hf : IsProperHom f) (hfl : IsFlatHom f) :
     IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
       IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=
   Elliptic.lemma_11_1_of f (tag06UQ B S hS) (tag08F4 B S hS) (tag08FA B S hS) (tag08IN B S hS)
     (flatPullbackExact B S hS) (affinePushIsLE B S hS) hf hfl
+
+/-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`), unconditional.  Let `f : Y ⟶ X` be a
+proper flat morphism of algebraic spaces with `Y` quasi-compact and quasi-separated, and `C_f` the
+cone of the unit `𝒪_{Y ×_X Y} ⟶ R(Δ_f)_*𝒪_Y`.  Then `C_f` is relatively perfect for both
+projections `p, q : Y ×_X Y ⟶ Y`.  The case of `isRelativelyPerfect_fst_snd_diagCone`. -/
+theorem isRelativelyPerfect_fst_snd_diagCone_of_qcqs (hZ : B.Contains (⊤_ Scheme.{u}))
+    (_hYqc : IsQuasiCompactSpace B S hS Y.1) (_hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
+    (hf : IsProperHom f) (hfl : IsFlatHom f) :
+    IsRelativelyPerfect (pullback.fst f f) (diagCone f) ∧
+      IsRelativelyPerfect (pullback.snd f f) (diagCone f) :=
+  isRelativelyPerfect_fst_snd_diagCone f hf hfl
 
 /-- **Proposition 11.4 for the cone `C_f`**, unconditional: for `f` proper and flat,
 `L(t')^*C_f ≅ C_{f'}` (`Elliptic.proposition_11_4_cone_of` with every input proved). -/
@@ -75,16 +85,27 @@ theorem proposition_11_4_cone_unconditional (hf : IsProperHom f) (hfl : IsFlatHo
   Elliptic.proposition_11_4_cone_of f t (tag08IR B S hS) (pullUnitComp B S hS)
     (torIndependentSymm B S hS) (isFlatId B S hS) hf hfl
 
-/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`), unconditional.  Let
-`t : T ⟶ X` be a morphism and `f : Y ⟶ X` a proper flat morphism of algebraic spaces, and let
-`𝓘_{Δ_f}` be the ideal sheaf of the diagonal `Δ_f : Y ⟶ Y ×_X Y`, in degree zero.  Then
-`L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, with `f' : Y ×_X T ⟶ T` and `t' : Y ×_X Y ×_X T ⟶ Y ×_X Y`
-(`Elliptic.proposition_11_4_idealSheaf` with every input proved).
-
-Deviation (stronger): `t` is any morphism; GL26 assumes `t` affine. -/
+/-- **The derived pullback of the ideal sheaf of the diagonal** (the general form of Proposition
+11.4, for any `t`), unconditional: for `t : T ⟶ X` and `f : Y ⟶ X` proper and flat,
+`L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, with `𝓘_{Δ_f}` the ideal sheaf of the diagonal in degree zero,
+`f' : Y ×_X T ⟶ T` and `t' : Y ×_X Y ×_X T ⟶ Y ×_X Y` (`Elliptic.proposition_11_4_idealSheaf`
+with every input proved). -/
 theorem nonempty_baseChangeKernel_idealSheaf_iso (hf : IsProperHom f) (hfl : IsFlatHom f) :
     Nonempty (baseChangeKernel f f t (idealSheaf f) ≅ idealSheaf (pullback.snd f t)) :=
   Elliptic.proposition_11_4_idealSheaf (tag08IR B S hS) (pullUnitComp B S hS)
     (torIndependentSymm B S hS) (isFlatId B S hS) f t hf hfl
+
+/-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`), unconditional.  Let `X` be an
+algebraic space, `t : T ⟶ X` an affine morphism and `f : Y ⟶ X` a proper flat morphism of
+algebraic spaces, and let `𝓘_{Δ_f}` (resp. `𝓘_{Δ_{f'}}`) be the ideal sheaf of the diagonal
+`Δ_f : Y ⟶ Y ×_X Y` (resp. `Δ_{f'} : Y ×_X T ⟶ Y ×_X Y ×_X T`), in degree zero.  Then
+`L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  The case of `nonempty_baseChangeKernel_idealSheaf_iso`.
+
+Deviation (proof): Tor independent base change (Stacks 0CTQ, 08IR), not GL26's argument through
+the affineness of `t` (Stacks 07U8, `t'` affine). -/
+theorem nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
+    (_ht : IsAffineHom B S hS t.hom) (hf : IsProperHom f) (hfl : IsFlatHom f) :
+    Nonempty (baseChangeKernel f f t (idealSheaf f) ≅ idealSheaf (pullback.snd f t)) :=
+  nonempty_baseChangeKernel_idealSheaf_iso f t hf hfl
 
 end RelativeFM.SpacesVerified

@@ -132,17 +132,14 @@ theorem lemma_10_1_of_flatBaseChange (C : FMCube (AlgebraicSpaces B S hS))
       IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
   lemma_10_1_of C h (tag08IN B S hS) (tag08F4 B S hS) hqc hqs hK
 
-/-- **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces,
-unconditional: in a cube of algebraic spaces (Setup 2.20, `FMCube`) with `f'₂ : Y₁ ×_S Y₂ ⟶ Y₁`
-flat, `t₁ : Y₁ ×_S T ⟶ Y₁` and `t' : Y₁ ×_S Y₂ ×_S T ⟶ Y₁ ×_S Y₂` quasi-compact and
-quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
+/-- **`β^K` is invertible on `D_qc`** (the general form of GL26 Lemma 10.1), unconditional: in a
+cube of algebraic spaces (`FMCube`) with `f'₂ : Y₁ ×_S Y₂ ⟶ Y₁` flat, `t₁ : Y₁ ×_S T ⟶ Y₁` and
+`t' : Y₁ ×_S Y₂ ×_S T ⟶ Y₁ ×_S Y₂` quasi-compact and quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)`
+the natural transformation
 `β^K : Φ_K ∘ R(t₁)_* ⟶ R(t₂)_* ∘ Φ_{L(t')^*K}` is invertible at every object of `D_qc(Y₁ ×_S T)`.
 `lemma_10_1_of_flatBaseChange` with its hypothesis proved (`flatBaseChangeLeftQc_of_isFlat`).
-GL26 assumes `p₁ = f'₂` flat and `p₂`, `q₂`, `t₁`, `t₂`, `t'` quasi-compact and
-quasi-separated.
-
-Deviation (stronger): only `f'₂` flat and `t₁`, `t'` quasi-compact and quasi-separated are
-assumed; the functors are defined on the whole derived categories. -/
+The functors are defined on the whole derived categories, so only `f'₂` flat and `t₁`, `t'`
+quasi-compact and quasi-separated are needed. -/
 theorem lemma_10_1_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     (hfl : IsFlat B S hS C.f'₂.hom) (ht₁qc : IsQuasiCompact B S hS C.t₁.hom)
     (ht₁qs : IsQuasiSeparated B S hS C.t₁.hom) (hqc : IsQuasiCompact B S hS C.t'.hom)
@@ -151,6 +148,24 @@ theorem lemma_10_1_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     ∀ E : Spaces.D B S hS C.Y₁T, Spaces.Dqc C.Y₁T E →
       IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
   lemma_10_1_of_flatBaseChange C (flatBaseChangeLeftQc_of_isFlat C hfl ht₁qc ht₁qs) hqc hqs hK
+
+/-- **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`), unconditional: let
+`t : T ⟶ S`, `f₁ : Y₁ ⟶ S`, `f₂ : Y₂ ⟶ S` be morphisms of algebraic spaces and `C` the commutative
+diagram obtained by base change along `t` (`FMCube`), with `p₁ = f'₂` flat and `p₂ = f'₁`,
+`q₂ = g'₁`, `t₁`, `t₂`, `t'` quasi-compact and quasi-separated.  For `K ∈ D_qc(Y₁ ×_S Y₂)` there
+is a natural isomorphism `β^K : Φ_K ∘ R(t₁)_* ⟶ R(t₂)_* ∘ Φ_{L(t')^*K}` on `D_qc`: `β^K` is
+invertible at every object of `D_qc(Y₁ ×_S T)`.  The case of `lemma_10_1_unconditional`. -/
+theorem isIso_beta_app_of_qcqs (C : FMCube (AlgebraicSpaces B S hS))
+    (hfl : IsFlat B S hS C.f'₂.hom) (_hp₂qc : IsQuasiCompact B S hS C.f'₁.hom)
+    (_hp₂qs : IsQuasiSeparated B S hS C.f'₁.hom) (_hq₂qc : IsQuasiCompact B S hS C.g'₁.hom)
+    (_hq₂qs : IsQuasiSeparated B S hS C.g'₁.hom) (ht₁qc : IsQuasiCompact B S hS C.t₁.hom)
+    (ht₁qs : IsQuasiSeparated B S hS C.t₁.hom) (_ht₂qc : IsQuasiCompact B S hS C.t₂.hom)
+    (_ht₂qs : IsQuasiSeparated B S hS C.t₂.hom) (hqc : IsQuasiCompact B S hS C.t'.hom)
+    (hqs : IsQuasiSeparated B S hS C.t'.hom) {K : Spaces.D B S hS C.Y₁₂}
+    (hK : Spaces.Dqc C.Y₁₂ K) :
+    ∀ E : Spaces.D B S hS C.Y₁T, Spaces.Dqc C.Y₁T E →
+      IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
+  lemma_10_1_unconditional C hfl ht₁qc ht₁qs hqc hqs hK
 
 /-- Non-vacuity of Lemma 6.11, unconditional: the identity cube on any algebraic space, at a zero
 kernel (`Spaces.BaseChange.lemma_6_11_id` with 08F4, 08F5 proved). -/
@@ -190,6 +205,7 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.flatBaseChangePulled
 #print axioms RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_qcqs
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_id_unconditional

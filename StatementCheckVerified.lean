@@ -50,6 +50,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.flatBaseChangePulled
 #check @RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
 #check @RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#check @RelativeFM.SpacesVerified.isIso_beta_app_of_qcqs
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
 #check @RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
 #check @RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
@@ -225,6 +226,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_6_13_unconditional
 #check @RelativeFM.SpacesVerified.proposition_6_8_mp_unconditional
 #check @RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage
+#check @RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage_of_isClosed
 #check @RelativeFM.SpacesVerified.push_mem_dqc_supportedOn
 #check @RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #check @RelativeFM.SpacesVerified.lemma_A_8_unconditional
@@ -572,6 +574,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX
 #check @RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity
 #check @RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone
+#check @RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone_of_qcqs
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
 #check @RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
@@ -595,6 +598,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.pullUnitComp
 #check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso
+#check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
 #check @RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
 #check @RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
 #check @RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
@@ -647,6 +651,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.flatBaseChangePulled
 #print axioms RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_qcqs
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
@@ -822,6 +827,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_6_13_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_6_8_mp_unconditional
 #print axioms RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage
+#print axioms RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage_of_isClosed
 #print axioms RelativeFM.SpacesVerified.push_mem_dqc_supportedOn
 #print axioms RelativeFM.SpacesVerified.lemma_A_7_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_A_8_unconditional
@@ -1169,6 +1175,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX
 #print axioms RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity
 #print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone
+#print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone_of_qcqs
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
 #print axioms RelativeFM.SpacesVerified.globalFunctionsIsField_of_isField
@@ -1192,6 +1199,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
 #print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
 #print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso
+#print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_of_isAffineHom
 #print axioms RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
 #print axioms RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
 #print axioms RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
