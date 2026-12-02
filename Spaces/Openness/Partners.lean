@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Openness.Corollary125
 import Spaces.Openness.Remark27
 
@@ -32,7 +35,8 @@ argument ("In particular"); the use of Remark 2.7 is implicit there.
 
 ## Premises
 
-Those of `corollary_12_5` (Proposition 10.12, Theorem 10.13, Corollary 12.4, Corollary 9.4) and
+Those of `fFOrEquivOn_dbCoh_baseChange_and_surjective_descent` (Proposition 10.12, Theorem 10.13,
+Corollary 12.4, Corollary 9.4) and
 of `remark_2_7_dqc` (Corollary 1.4, Lemma 6.1).
 
 ## Non-vacuity
@@ -113,11 +117,11 @@ Fourier–Mukai `T`-partners; the kernel is `L(t')^*K`.
 From Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4, `h14`, and Lemma 6.1, `h61`),
 Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4
 (`h124`) and Corollary 9.4 (`h94`); module docstring. -/
-theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
+theorem areFourierMukaiPartners_baseChange (h14 : RelativelyPerfectIffPreservesStatement B S hS)
     (h61 : Lemma61Statement B S hS) (hpush : ProperPushforwardMinusCohInput B S hS)
-    (h1012 : Proposition1012Statement B S hS) (h1013 : theorem_10_13Statement B S hS)
-    (h124 : corollary_12_4Statement B S hS)
-    (h94 : BaseChangeAdjoints.Corollary94Statement B S hS)
+    (h1012 : AscentDbCohQuasiAffineStatement B S hS) (h1013 : DescentAscentTFAEStatement B S hS)
+    (h124 : FMLociBaseChangeStatement B S hS)
+    (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
     (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     (h : AreFourierMukaiPartners f₁ f₂) :
@@ -131,14 +135,16 @@ theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
     h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂
     (Properness.dminusCoh_of_isPseudoCoherent h08IKp hZ hW hK.1.2 hK.2) hKe
   -- `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9)
-  have hL := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
+  have hL := tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
+      h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
     hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ hK.1.2 hK.2 h1 h2
   have hKb : IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) :=
     ((hL.2.2 h94).out 1 2).1 hKe
   -- so is `Φ_{L(t')^*K}` (Corollary 12.5 (1))
   have hKtb : IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) :=
-    (corollary_12_5 h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK
+    (fFOrEquivOn_dbCoh_baseChange_and_surjective_descent h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55
+        h0CR4 h312 h4 h5 h08H4 h08IK
       h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
       hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hZ f₁ f₂ t h1012
       h1013 h124 hS' hT hf₁ hfl₁ hf₂ hfl₂ hK.1.2 hK.2 h1 h2 true (fun _ => h94)).1 hKb
@@ -149,7 +155,8 @@ theorem areFourierMukaiPartners_baseChange (h14 : Corollary14Statement B S hS)
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hKtq : Dqc _ (baseChangeKernel f₁ f₂ t K) := h4 (cubeMap f₁ f₂ t) K hK.1.2
   have hKtpc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 (cubeMap f₁ f₂ t) K hK.2
-  have hLT := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
+  have hLT := tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
+      h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
     hLE hGE hGEt hLEt hpp hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hT
     (isNoetherianSpace_of_isProperHom hN hZ _ hT (isProperHom_snd hf₁))

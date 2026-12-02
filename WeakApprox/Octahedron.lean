@@ -12,9 +12,8 @@ import FourierMukai.Tags.Attribute
 This file formalizes Remark 3.2(2) of Lank--Pauwels, *Gluing weak
 approximability along recollements*.
 
-Found by a member of the Ultramath run `smwun9hk2` (direction D3).  Given chosen cocone triangles
-for composable morphisms `f`, `g`, and `f ≫ g`, the octahedron axiom supplies a distinguished
-triangle on their cocones.
+Given chosen cocone triangles for composable morphisms `f`, `g`, and `f ≫ g`, the octahedron
+axiom supplies a distinguished triangle on their cocones.
 
 There is no weakening of the statement.  We use Mathlib's rotated octahedron
 `Octahedron'`, whose three input triangles have precisely the cocone

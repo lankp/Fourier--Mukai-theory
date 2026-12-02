@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.FlatPerfectBaseChange
 import SpacesVerified.Duality.NonVacuity
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityRightAdjointBaseChangeAffineIso
@@ -18,7 +21,8 @@ X' --g---> X
 ```
 
 with `f` proper, flat and of finite presentation, the base change morphism of Stacks 0E5D,
-`L(g')^* f^× E ⟶ (f')^× Lg^* E`, is an isomorphism for every `E ∈ D_qc(X)` (`lemma_9_1`).
+`L(g')^* f^× E ⟶ (f')^× Lg^* E`, is an isomorphism for every `E ∈ D_qc(X)`
+(`isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper`).
 (GL26 writes `S` for `X`; for `f` proper, `f^! ≅ f^×`, GL26 Lemma 2.22.)
 
 ## Rendering
@@ -28,11 +32,14 @@ independence of `X'` and `Y` over `X` given by the flatness of `f`; `g` is arbit
 map GL26 states: GL26 defines the base change morphisms of upper shriek functors as those of
 Stacks 0E5D, through `f^× ≅ f^!` for proper `f` (Lemma 2.22).  It is equal to
 `Spaces.BaseChangeAdjoints.upperTimesBeta` (the mate of `θ⁻¹`, GL26 Lemma-Definition 7.15, used
-by `Spaces.BaseChangeAdjoints.lemma_9_1_of` and inside Lemma 9.2):
+by `Spaces.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_etaleChartBaseChange` and inside Lemma
+9.2):
 `upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap` in
 `BaseChangeAdjoints/BetaBaseChangeMap.lean`, from the generic
 `rightAdjointBaseChange_map_eq_mateEquiv_inv` below (the 0E5D map is the mate of `θ⁻¹`).  There,
-`lemma_9_1` discharges the premises of `lemma_9_1_of` (`lemma_9_1_of_unconditional`).
+`isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper` discharges the premises of
+`isIso_upperTimesBeta_app_of_etaleChartBaseChange`
+(`isIso_upperTimesBeta_app_of_isProper_unconditional`).
 
 **Proof** (GL26's, with the two étale charts composed): choose an affine étale surjective chart
 `s : U ⟶ X` and an affine étale surjective chart `r : W ⟶ X' ×_X U`, and put `t = r ≫ pr₁ : W ⟶ X'`,
@@ -117,7 +124,9 @@ proper, flat and of finite presentation, `L(g')^* f^× E ⟶ (f')^× Lg^* E` is 
 every `E ∈ D_qc(X)`.  Proof: module docstring.
 
 Rendering: module docstring (the map of Stacks 0E5D, for `f^×`). -/
-theorem lemma_9_1 {X Y X' Y' : AlgebraicSpaces B S hS} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'}
+@[paper GL26 "lem:base_change_relative_formula"]
+theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper {X Y X' Y' :
+    AlgebraicSpaces B S hS} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'}
     {g' : Y' ⟶ Y} (sq : IsPullback g' f' f g) (hXN : IsNoetherian B S hS hZ X.1)
     (hX'N : IsNoetherian B S hS hZ X'.1) (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
@@ -252,8 +261,10 @@ variable (B S hS) in
 /-- **Non-vacuity of Lemma 9.1** (`lem:base_change_relative_formula`), unconditionally: over an
 affine, locally Noetherian base `S`, the square of identities of `h_S` has `h_S` Noetherian and
 `f = 𝟙` proper, flat and of finite presentation, so it satisfies every hypothesis of
-`lemma_9_1`, whose conclusion holds at every `E ∈ D_qc(h_S)`. -/
-theorem lemma_9_1_nonVacuity [IsAffine S] [IsLocallyNoetherian S] :
+`isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper`, whose conclusion holds at
+every `E ∈ D_qc(h_S)`. -/
+theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper_nonVacuity [IsAffine S]
+    [IsLocallyNoetherian S] :
     ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
         (𝟙 (baseSpace B S hS))) (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
       (hf : IsProper B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom)
@@ -272,13 +283,14 @@ theorem lemma_9_1_nonVacuity [IsAffine S] [IsLocallyNoetherian S] :
   have hfp : IsFinitePresentation B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom :=
     ⟨isLocallyOfFinitePresentation_id B S hS (baseSpace B S hS).2, hq.qc, hq.qs⟩
   exact ⟨IsPullback.of_id_fst, hN, hp, hfl, hfp, fun E =>
-    lemma_9_1 hZ IsPullback.of_id_fst hN hN hp hfl hfp E⟩
+    isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper hZ IsPullback.of_id_fst hN
+        hN hp hfl hfp E⟩
 
 end RelativeFM.SpacesVerified.BaseChangeAdjoints
 
 #print axioms
   RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper
 #print axioms
   RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper_nonVacuity

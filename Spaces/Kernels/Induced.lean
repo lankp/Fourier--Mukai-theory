@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.IntegralTransform
 import Spaces.LP26.Recollement
 import Spaces.Mates.Qcqs
@@ -83,7 +86,8 @@ variable {Y₁ Y₂ Z : AlgebraicSpaces B S hS} (g₁ : Y₁ ⟶ Z) (g₂ : Y₂
 /-- **Definition C.3** (`cmp:def:induced`): the 2-morphism `Φ_w : Φ_M ⇒ Φ_N` induced by a
 morphism of kernels `w : M ⟶ N` in `D(𝒪_{Y₁ ×_Z Y₂})`, with components
 `(Φ_w)_A = R(f'₁)_*(L(f'₂)^*A ⊗^L w)` (`transformOverMap_app`; `f'₂ = pullback.fst g₁ g₂`,
-`f'₁ = pullback.snd g₁ g₂`). -/
+`f'₁ = pullback.snd g₁ g₂`).  Defined for any morphisms `g_i` and on all of `D(𝒪)`. -/
+@[paper GL26 "cmp:def:induced" "on D(𝒪), for any morphisms g_i"]
 def transformOverMap {M N : D B S hS (pullback g₁ g₂)} (w : M ⟶ N) :
     transformOver g₁ g₂ M ⟶ transformOver g₁ g₂ N :=
   spanTransformMap (pullback.fst g₁ g₂) (pullback.snd g₁ g₂) w

@@ -232,9 +232,9 @@ def trivialRecollement : Recollement (ZeroSub D) D D where
   jStarAdj := Adjunction.id
   kernel X := ⟨fun ⟨e⟩ => ⟨⟨X, IsZero.of_iso (isZero_zero D) e⟩, ⟨Iso.refl _⟩⟩,
     fun ⟨Y, ⟨e⟩⟩ => ⟨e ≪≫ Y.property.isoZero⟩⟩
-  jStar_iLower := (Functor.isZero _ fun Y => Y.property).isoZero
-  iShriek_jUpper := (Functor.isZero _ fun _ => zeroSub_isZero _).isoZero
-  iStar_jShriek := (Functor.isZero _ fun _ => zeroSub_isZero _).isoZero
+  iLowerCompJStarIso := (Functor.isZero _ fun Y => Y.property).isoZero
+  jUpperCompIShriekIso := (Functor.isZero _ fun _ => zeroSub_isZero _).isoZero
+  jShriekCompIStarIso := (Functor.isZero _ fun _ => zeroSub_isZero _).isoZero
   firstConnecting := 0
   secondConnecting := 0
   first_distinguished X := by

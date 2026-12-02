@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 import Spaces.BaseChangeAdjoints.InternalHomBaseChange
@@ -35,7 +38,8 @@ in the form required by the categorical core `isIso_map_of_evaluation`
 * `isIso_pushQc_map_whiskerRight_relativeDualBaseChange`: **`Rf'_*(θ_E ⊗ L(g')^*P₀)` is an
   isomorphism** for perfect `P₀` with `Rf_*K` perfect, `K = P₀^∨ ⊗ E`: it identifies with
   `Rf'_*(θ_K)` (`isIso_map_whiskerRight_of_isIso_map`).
-* `lemma_9_2_of`: **Lemma 9.2** (`Lemma92Statement`) from Lemma A.7 (`LemmaA7Statement`) and
+* `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`: **Lemma 9.2**
+  (`RelativeDualBaseChangeStatement`) from Lemma A.7 (`PullbackCompactGeneratorStatement`) and
   Lemma 5.7 (`Properness.Lemma57Statement`), both proved in `SpacesVerified`: twist by the pullback
   of a compact generator and apply Lemma 5.13 (`isIso_of_isIso_pushTensor`).  Lemma 9.1 is not
   used.
@@ -56,14 +60,16 @@ invertible.
 
 Those of `RelativeDual.lean`, `Mates.PullTensorAssocInput`, `Mates.PullTensorBraidingInput`,
 `Mates.PullTensorCompInput`, `BaseChange.CompIsoAgreeInput`, `BaseChange.Tag08INInput`,
-`Mates.TensorHomDiagonalPerfectInput`, `Spaces.Tag0A8AInput`; for `lemma_9_2_of` those of
+`Mates.TensorHomDiagonalPerfectInput`, `Spaces.Tag0A8AInput`; for
+`isIso_relativeDualBaseChange_of_pullbackCompactGenerator` those of
 `BoxGeneration.exists_isCompactGeneratorQc`, `isCompactGeneratorQc_pullQc` and
 `QuasiPerfectRest.isIso_of_isIso_pushTensor`.  Premises (statements, not inputs): Lemma A.7 and
 Lemma 5.7.
 
 ## Non-vacuity
 
-`Spaces/BaseChangeAdjoints/NonVacuity.lean` (`lemma_9_2_nonVacuity`): the identity square of a
+`Spaces/BaseChangeAdjoints/NonVacuity.lean` (`isIso_relativeDualBaseChange_nonVacuity`): the
+identity square of a
 quasi-compact quasi-separated space with coherators satisfies the hypotheses.
 -/
 
@@ -206,7 +212,8 @@ variable (hcomp : PullTensorCompInput B S hS) (hA : CompIsoAgreeInput B S hS)
 set_option maxRecDepth 10000 in
 include hassoc h08F5 hbraid hcomp hA h08IN hT h0A8A in
 /-- **GL26 Lemma 9.2, `R f'_*(θ_K)` is an isomorphism**
-(`lem:base_change_relative_dualizing_complex`, the step of the proof through diagram `diag:relative_dual_base_change_compatibility`): for
+(`lem:base_change_relative_dualizing_complex`, the step of the proof through diagram
+  `diag:relative_dual_base_change_compatibility`): for
 `K ∈ D_qc(Y)` with `Rf_*K` perfect, `Rf'_*(θ_K)` is an isomorphism, where
 `θ_K : L(g')^*𝐑𝓗om(K, f^×𝒪) ⟶ 𝐑𝓗om(L(g')^*K, (f')^×𝒪)` (`relativeDualBaseChange`).
 
@@ -312,12 +319,12 @@ variable (h06 : Tag06UQInput B S hS) (hsuppT : Supported.SupportTriangulatedInpu
 set_option maxRecDepth 10000 in
 include hassoc h08F5 hbraid h08IN hcomp hA hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq hpp in
 /-- **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`), from Lemma A.7
-(`lem:pullback_compact_generator`, `LemmaA7Statement`) and Lemma 5.7
+(`lem:pullback_compact_generator`, `PullbackCompactGeneratorStatement`) and Lemma 5.7
 (`lem:f_perf_implies_perf_preserved`, `Properness.Lemma57Statement`): for a fibered square
 `g' ≫ f = f' ≫ g` of Noetherian algebraic spaces with `f` proper and flat, `g` quasi-affine and
 invertible base change map `θ_□`, and `E ∈ D^b_coh(Y)` `f`-perfect, the morphism
 `θ_E : L(g')^*𝐑𝓗om(E, f^×𝒪_X) ⟶ 𝐑𝓗om(L(g')^*E, (f')^×𝒪_{X'})` is an isomorphism
-(`Lemma92Statement`).
+(`RelativeDualBaseChangeStatement`).
 
 GL26's proof.  Let `P₀` be a compact generator of `D_qc(Y)` (`exists_isCompactGeneratorQc`); it is
 perfect (compact objects of `D_qc(Y)` are the perfect ones, Stacks 09M8), hence so is its dual
@@ -332,9 +339,10 @@ a compact generator of `D_qc(Y')` (Lemma A.7, `isCompactGeneratorQc_pullQc`), an
 
 **The proof does not use Lemma 9.1**: `β_□` is not assumed invertible.  The flatness of `f` is not
 used beyond the hypothesis `hθ` (`θ_□` invertible by flat base change, Stacks 08IR), as in GL26. -/
-theorem lemma_9_2_of (hA7 : LemmaA7Statement h08F4 hpb)
+theorem isIso_relativeDualBaseChange_of_pullbackCompactGenerator (hA7 :
+    PullbackCompactGeneratorStatement h08F4 hpb)
     (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS)) :
-    Lemma92Statement h08F4 h08FA h0E55 := by
+    RelativeDualBaseChangeStatement h08F4 h08FA h0E55 := by
   intro hZ Y X X' Y' f g f' g' sq hX hY _ _ hfp _ hg hθ QY adjY QY' adjY' E hE hrel
   obtain ⟨P, hP⟩ := BoxGeneration.exists_isCompactGeneratorQc h06 hsuppT h0AEC h0AED h09M8 Y.obj
     Y.property.1 hZ Y.property.2

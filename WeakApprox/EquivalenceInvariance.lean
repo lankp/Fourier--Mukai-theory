@@ -18,8 +18,6 @@ image under the quasi-inverse lies in that of `C` (`transportTStructure_le`,
 moving weak approximation data between equivalent models of `D_qc`; the two categories share the
 hom universe `v`, because `IsCompactAb` and `Coprod` are indexed by it.
 
-Found by a member of the Ultramath run `smwur4wqg` (direction D5).
-
 ## Main definitions
 
 * `RelativeWeakApprox.transportTStructure`: Transport of a `t`-structure along a triangulated

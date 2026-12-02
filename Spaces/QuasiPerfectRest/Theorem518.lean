@@ -21,7 +21,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `tensorQcRight K₀ ⋙ pushQc f ⊣ pullQc f ⋙ tensorQc E`, `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`
   (`(qcHom adjY E).obj (dualizingQc f)`, the internal Hom of `D_qc(Y)` for a coherator `adjY`).
   This is the shape of the premise `adj518` of `Spaces/BaseChangeAdjoints/Transform.lean`
-  (`lemma_9_5_of`, `prop_9_6_of`), which it discharges there.
+  (`transformLeftAdjOfPushTensorAdj`, `baseChangeTransformLeftAdjOfPushTensorAdj`), which it
+  discharges there.
 * `rhomUpperDualIso`: `𝐑𝓗om(K₀, f^×(-)) ≅ E ⊗^L Lf^*(-)`.
 * `isQuasiPerfect_qcHom_dualizing`: `𝐑𝓗om(E, f^×𝒪_X)` is `f`-quasi-perfect (Lemma 5.10,
   `lem:Ballard_relative_perf_implies_dual_is_such`, at `P = 𝒪_X`, read through Lemma 2.11).

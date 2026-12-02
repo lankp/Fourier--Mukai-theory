@@ -40,20 +40,20 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.tag0GFD
 #check @RelativeFM.SpacesVerified.affineQuasiSeparatedYoneda
 #check @RelativeFM.SpacesVerified.containsTerminal
-#check @RelativeFM.SpacesVerified.lemma_A_9_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_9_affine_univ_unconditional
+#check @RelativeFM.SpacesVerified.dqcZ_compactlyGenerated_unconditional
+#check @RelativeFM.SpacesVerified.dqcZ_compactlyGenerated_nonVacuity_unconditional
 #check @RelativeFM.SpacesVerified.compIsoAgree
 #check @RelativeFM.SpacesVerified.flatBaseChange
 #check @RelativeFM.SpacesVerified.tag08IN
 #check @RelativeFM.SpacesVerified.lemma_6_11_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_1_of_flatBaseChange
+#check @RelativeFM.SpacesVerified.isIso_beta_app_of_flatBaseChangeLeftQc_unconditional
 #check @RelativeFM.SpacesVerified.flatBaseChangePulled
 #check @RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
-#check @RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#check @RelativeFM.SpacesVerified.isIso_beta_app_of_isFlat_unconditional
 #check @RelativeFM.SpacesVerified.isIso_beta_app_of_qcqs
-#check @RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
+#check @RelativeFM.SpacesVerified.isIso_beta_app_of_isFlat_unconditional_nonVacuity
 #check @RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
+#check @RelativeFM.SpacesVerified.isIso_beta_app_id_unconditional
 #check @RelativeFM.SpacesVerified.tag0GFI
 #check @RelativeFM.SpacesVerified.perfectBoundedAboveSupported
 #check @RelativeFM.SpacesVerified.tag09M8
@@ -102,10 +102,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.proposition_5_8_unconditional
 #check @RelativeFM.SpacesVerified.corollary_1_2_unconditional
 #check @RelativeFM.SpacesVerified.corollary_1_2_dqc_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_4_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_6_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_6_bounded_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_9_preferred_univ_unconditional
+#check @RelativeFM.SpacesVerified.exists_recollement_dqcZ_of_isOpenImmersion_unconditional
+#check @RelativeFM.SpacesVerified.isIso_edsAdj_unit_counit_and_tExact_unconditional
+#check @RelativeFM.SpacesVerified.isBounded_pullZ_iff_and_isBounded_pushZ_edsEtaleMap_unconditional
+#check @RelativeFM.SpacesVerified.tStructureEquivalent_stdT_univ_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_5_5_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_5_6_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_lemma_5_7_unconditional
@@ -114,8 +114,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.proposition_5_8_nonVacuity_unconditional
 #check @RelativeFM.SpacesVerified.corollary_1_2_nonVacuity_unconditional
 #check @RelativeFM.SpacesVerified.corollary_1_2_int_witness_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_4_nonVacuity_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_6_nonVacuity_unconditional
+#check @RelativeFM.SpacesVerified.exists_recollement_dqcZ_of_isOpenImmersion_nonVacuity_unconditional
+#check @RelativeFM.SpacesVerified.isIso_edsAdj_unit_counit_and_tExact_nonVacuity_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_unconditional
 #check @RelativeFM.SpacesVerified.koszulSp_eq_koszul
 #check @RelativeFM.SpacesVerified.vanishesWhereUnitSp_eq
@@ -141,8 +141,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.supportPullbackEtale
 #check @RelativeFM.SpacesVerified.stepInputs
 #check @RelativeFM.SpacesVerified.supportedDetectsBelowStatement_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_9_preferred_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_9_detectsBelowUniformly_unconditional
+#check @RelativeFM.SpacesVerified.tStructureEquivalent_stdT_unconditional
+#check @RelativeFM.SpacesVerified.detectsBelowUniformly_stdT_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_unconditional
 #check @RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_general_unconditional
 #check @RelativeFM.SpacesVerified.proposition_5_8_standard_unconditional
@@ -228,8 +228,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage
 #check @RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage_of_isClosed
 #check @RelativeFM.SpacesVerified.push_mem_dqc_supportedOn
-#check @RelativeFM.SpacesVerified.lemma_A_7_unconditional
-#check @RelativeFM.SpacesVerified.lemma_A_8_unconditional
+#check @RelativeFM.SpacesVerified.isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional
+#check @RelativeFM.SpacesVerified.pec_of_isElementaryDistinguishedSquare_unconditional
 #check @RelativeFM.SpacesVerified.pec_of_qcqs_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_25_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_26_unconditional
@@ -309,18 +309,18 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.tag08IR
 #check @RelativeFM.SpacesVerified.torIndependentOfFlat
 #check @RelativeFM.SpacesVerified.torIndependentSymm
-#check @RelativeFM.SpacesVerified.lemma_7_20_three_imp_one_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_19_unconditional
+#check @RelativeFM.SpacesVerified.isIso_theta_of_torIndep_unconditional
+#check @RelativeFM.SpacesVerified.isIso_theta_of_isEtale_unconditional
 #check @RelativeFM.SpacesVerified.isIso_theta_of_isFlat_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_20_one_iff_two_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_20_three_imp_two_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_21_one_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_21_two_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_21_unconditional
+#check @RelativeFM.SpacesVerified.isIso_theta_iff_isIso_upperTimesXi_unconditional
+#check @RelativeFM.SpacesVerified.isIso_upperTimesXi_of_torIndep_unconditional
+#check @RelativeFM.SpacesVerified.isPullback_and_torIndep_vert_comp_unconditional
+#check @RelativeFM.SpacesVerified.beta_vert_comp_qc_unconditional
+#check @RelativeFM.SpacesVerified.isPullback_and_torIndep_and_beta_vert_comp_unconditional
 #check @RelativeFM.SpacesVerified.nonempty_sp_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_19_id_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_20_id_unconditional
-#check @RelativeFM.SpacesVerified.lemma_7_21_id_unconditional
+#check @RelativeFM.SpacesVerified.isIso_theta_of_isEtale_id_unconditional
+#check @RelativeFM.SpacesVerified.torIndep_and_isIso_theta_and_isIso_upperTimesXi_id_unconditional
+#check @RelativeFM.SpacesVerified.isPullback_and_torIndep_vert_comp_id_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_10_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_11_unconditional
 #check @RelativeFM.SpacesVerified.lemma_5_10_nonVacuity_unconditional
@@ -353,11 +353,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
 #check @RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
-#check @RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#check @RelativeFM.SpacesVerified.mateEquiv_alphaQc_eq_betaQc_unconditional
+#check @RelativeFM.SpacesVerified.counitSquare_alphaQc_betaQc_unconditional
+#check @RelativeFM.SpacesVerified.unitSquare_alphaQc_betaQc_unconditional
+#check @RelativeFM.SpacesVerified.isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat_unconditional
+#check @RelativeFM.SpacesVerified.isIso_alphaQc_betaQc_and_mateEquiv_eq_id_unconditional
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
@@ -400,8 +400,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
 #check @RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional
 #check @RelativeFM.SpacesVerified.Lemma720Charts.essentialDensity_unconditional
-#check @RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_unconditional
-#check @RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity
+#check @RelativeFM.SpacesVerified.Lemma720Charts.torIndep_of_isIso_theta_unconditional
+#check @RelativeFM.SpacesVerified.Lemma720Charts.torIndep_of_isIso_theta_nonVacuity
 #check @RelativeFM.SpacesVerified.Lemma65.isNoetherianSpace_representedSpace
 #check @RelativeFM.SpacesVerified.Lemma65.isClosedImmersion_residueRep
 #check @RelativeFM.SpacesVerified.Lemma65.isPseudoCoherent_push_unit
@@ -441,16 +441,16 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.thm_6_16_snd_of_one_unconditional
 #check @RelativeFM.SpacesVerified.Section6.thm_6_16_fst_one_iff_six_unconditional
 #check @RelativeFM.SpacesVerified.Section6.thm_6_16_snd_one_iff_six_unconditional
-#check @RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional
+#check @RelativeFM.SpacesVerified.Section6.transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect_unconditional
 #check @RelativeFM.SpacesVerified.closedPointResidue
 #check @RelativeFM.SpacesVerified.proposition_6_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_1_3_unconditional
+#check @RelativeFM.SpacesVerified.isRelativelyPerfect_tfae_unconditional
 #check @RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
 #check @RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
 #check @RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
-#check @RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
+#check @RelativeFM.SpacesVerified.Section6.isRelPerfOver_baseChangeKernel_tfae_unconditional
 #check @RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
-#check @RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
+#check @RelativeFM.SpacesVerified.Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional
 #check @RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
 #check @RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional
 #check @RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
@@ -461,7 +461,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Section6.isOpen_relPerfLocusSnd
 #check @RelativeFM.SpacesVerified.theorem_5_18_unconditional
 #check @RelativeFM.SpacesVerified.theorem_5_18_nonVacuity
-#check @RelativeFM.SpacesVerified.proposition_10_5_unconditional
+#check @RelativeFM.SpacesVerified.isIso_mateEquiv_symm_alphaQc_unconditional
 #check @RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
 #check @RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
 #check @RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
@@ -487,12 +487,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
 #check @RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
-#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition93KernelStatement_unconditional
-#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.corollary_9_4_unconditional
-#check @RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
-#check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
-#check @RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_unconditional
-#check @RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointKernelBoundedPseudoCoherentStatement_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointPreservesDbCoh_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.ascent_dbCoh_quasiAffine_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.descent_dbCoh_quasiAffine_faithfullyFlat_unconditional
+#check @RelativeFM.SpacesVerified.DescentAscent.fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional
 #check @RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
@@ -538,33 +538,33 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
-#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
-#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper_nonVacuity
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.theta_eq_squareBaseChange
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_iff
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.etaleChartBaseChange_of_isProper
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.affineBaseChange_of_isProper
-#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_isProper_unconditional
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap
-#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional_nonVacuity
+#check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_isProper_unconditional_nonVacuity
 #check @RelativeFM.SpacesVerified.fieldDual
 #check @RelativeFM.SpacesVerified.lemma61Statement
 #check @RelativeFM.SpacesVerified.remark_2_6_unconditional
 #check @RelativeFM.SpacesVerified.remark_2_7_unconditional
-#check @RelativeFM.SpacesVerified.lemma_12_2_unconditional
+#check @RelativeFM.SpacesVerified.fFOrEquivOn_fibreTransform_iff_of_point_eq_unconditional
 #check @RelativeFM.SpacesVerified.isOpen_FMLocus_and_preimage_FMLocus_eq
-#check @RelativeFM.SpacesVerified.theorem_1_2_unconditional
-#check @RelativeFM.SpacesVerified.theorem_12_3_unconditional
-#check @RelativeFM.SpacesVerified.proposition_10_11_two_unconditional
-#check @RelativeFM.SpacesVerified.theorem_10_13_unconditional
-#check @RelativeFM.SpacesVerified.theorem_1_6_unconditional
-#check @RelativeFM.SpacesVerified.lemma_9_2_unconditional
+#check @RelativeFM.SpacesVerified.isOpen_FMLocus_fmLocus_and_preimage_eq_unconditional
+#check @RelativeFM.SpacesVerified.isOpen_FMLocus_and_isOpen_fmLocus_unconditional
+#check @RelativeFM.SpacesVerified.descent_dbCoh_closedFibres_unconditional
+#check @RelativeFM.SpacesVerified.tfae_descentAscent_unconditional
+#check @RelativeFM.SpacesVerified.tfae_descentAscent_closedFibres_unconditional
+#check @RelativeFM.SpacesVerified.isIso_relativeDualBaseChange_unconditional
 #check @RelativeFM.SpacesVerified.pullTensorComp
-#check @RelativeFM.SpacesVerified.lemmaA7Statement
-#check @RelativeFM.SpacesVerified.corollary_12_4_unconditional
-#check @RelativeFM.SpacesVerified.corollary_12_5_unconditional
+#check @RelativeFM.SpacesVerified.pullbackCompactGeneratorStatement_unconditional
+#check @RelativeFM.SpacesVerified.preimage_fmLocus_eq_and_preimage_FMLocus_eq_unconditional
+#check @RelativeFM.SpacesVerified.fFOrEquivOn_dbCoh_baseChange_and_surjective_descent_unconditional
 #check @RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional
 #check @RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #check @RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
@@ -573,7 +573,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.ratPoint_hom
 #check @RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX
 #check @RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity
-#check @RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone
+#check @RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone_unconditional
 #check @RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone_of_qcqs
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
 #check @RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
@@ -596,8 +596,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField
 #check @RelativeFM.SpacesVerified.fieldPointCoherentFree
 #check @RelativeFM.SpacesVerified.pullUnitComp
-#check @RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
-#check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso
+#check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_diagCone_iso_unconditional
+#check @RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_unconditional
 #check @RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
 #check @RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
 #check @RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
@@ -612,8 +612,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.serreVanishing
 #check @RelativeFM.SpacesVerified.structureExtOne
 #check @RelativeFM.SpacesVerified.ellipticFibreStatement
-#check @RelativeFM.SpacesVerified.theorem_1_7_unconditional
-#check @RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional
+#check @RelativeFM.SpacesVerified.isEquivalenceOn_transformOver_diagIdeal_unconditional
+#check @RelativeFM.SpacesVerified.isEquivalenceOn_transformOver_idealSheaf_unconditional
 #print axioms RelativeFM.SpacesVerified.tag06UQ
 #print axioms RelativeFM.SpacesVerified.tag08F4
 #print axioms RelativeFM.SpacesVerified.tag08F5
@@ -640,20 +640,20 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.tag0GFD
 #print axioms RelativeFM.SpacesVerified.affineQuasiSeparatedYoneda
 #print axioms RelativeFM.SpacesVerified.containsTerminal
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_affine_univ_unconditional
+#print axioms RelativeFM.SpacesVerified.dqcZ_compactlyGenerated_unconditional
+#print axioms RelativeFM.SpacesVerified.dqcZ_compactlyGenerated_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.compIsoAgree
 #print axioms RelativeFM.SpacesVerified.flatBaseChange
 #print axioms RelativeFM.SpacesVerified.tag08IN
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_1_of_flatBaseChange
+#print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_flatBaseChangeLeftQc_unconditional
 #print axioms RelativeFM.SpacesVerified.flatBaseChangePulled
 #print axioms RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
-#print axioms RelativeFM.SpacesVerified.lemma_10_1_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_isFlat_unconditional
 #print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_qcqs
-#print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_10_1_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_isFlat_unconditional_nonVacuity
 #print axioms RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_1_id_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_beta_app_id_unconditional
 #print axioms RelativeFM.SpacesVerified.tag0GFI
 #print axioms RelativeFM.SpacesVerified.perfectBoundedAboveSupported
 #print axioms RelativeFM.SpacesVerified.tag09M8
@@ -702,10 +702,10 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.proposition_5_8_unconditional
 #print axioms RelativeFM.SpacesVerified.corollary_1_2_unconditional
 #print axioms RelativeFM.SpacesVerified.corollary_1_2_dqc_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_4_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_6_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_6_bounded_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_preferred_univ_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_recollement_dqcZ_of_isOpenImmersion_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_edsAdj_unit_counit_and_tExact_unconditional
+#print axioms RelativeFM.SpacesVerified.isBounded_pullZ_iff_and_isBounded_pushZ_edsEtaleMap_unconditional
+#print axioms RelativeFM.SpacesVerified.tStructureEquivalent_stdT_univ_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_5_5_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_5_6_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_lemma_5_7_unconditional
@@ -714,8 +714,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.proposition_5_8_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.corollary_1_2_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.corollary_1_2_int_witness_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_4_nonVacuity_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_6_nonVacuity_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_recollement_dqcZ_of_isOpenImmersion_nonVacuity_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_edsAdj_unit_counit_and_tExact_nonVacuity_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_unconditional
 #print axioms RelativeFM.SpacesVerified.koszulSp_eq_koszul
 #print axioms RelativeFM.SpacesVerified.vanishesWhereUnitSp_eq
@@ -741,8 +741,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.supportPullbackEtale
 #print axioms RelativeFM.SpacesVerified.stepInputs
 #print axioms RelativeFM.SpacesVerified.supportedDetectsBelowStatement_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_preferred_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_detectsBelowUniformly_unconditional
+#print axioms RelativeFM.SpacesVerified.tStructureEquivalent_stdT_unconditional
+#print axioms RelativeFM.SpacesVerified.detectsBelowUniformly_stdT_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_general_unconditional
 #print axioms RelativeFM.SpacesVerified.proposition_5_8_standard_unconditional
@@ -828,8 +828,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage
 #print axioms RelativeFM.SpacesVerified.pull_mem_dqc_supportedOn_preimage_of_isClosed
 #print axioms RelativeFM.SpacesVerified.push_mem_dqc_supportedOn
-#print axioms RelativeFM.SpacesVerified.lemma_A_7_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_8_unconditional
+#print axioms RelativeFM.SpacesVerified.isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional
+#print axioms RelativeFM.SpacesVerified.pec_of_isElementaryDistinguishedSquare_unconditional
 #print axioms RelativeFM.SpacesVerified.pec_of_qcqs_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_25_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_26_unconditional
@@ -909,18 +909,18 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.tag08IR
 #print axioms RelativeFM.SpacesVerified.torIndependentOfFlat
 #print axioms RelativeFM.SpacesVerified.torIndependentSymm
-#print axioms RelativeFM.SpacesVerified.lemma_7_20_three_imp_one_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_19_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_theta_of_torIndep_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_theta_of_isEtale_unconditional
 #print axioms RelativeFM.SpacesVerified.isIso_theta_of_isFlat_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_20_one_iff_two_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_20_three_imp_two_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_21_one_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_21_two_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_21_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_theta_iff_isIso_upperTimesXi_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_upperTimesXi_of_torIndep_unconditional
+#print axioms RelativeFM.SpacesVerified.isPullback_and_torIndep_vert_comp_unconditional
+#print axioms RelativeFM.SpacesVerified.beta_vert_comp_qc_unconditional
+#print axioms RelativeFM.SpacesVerified.isPullback_and_torIndep_and_beta_vert_comp_unconditional
 #print axioms RelativeFM.SpacesVerified.nonempty_sp_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_19_id_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_20_id_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_7_21_id_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_theta_of_isEtale_id_unconditional
+#print axioms RelativeFM.SpacesVerified.torIndep_and_isIso_theta_and_isIso_upperTimesXi_id_unconditional
+#print axioms RelativeFM.SpacesVerified.isPullback_and_torIndep_vert_comp_id_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_10_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_11_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_5_10_nonVacuity_unconditional
@@ -953,11 +953,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pullId_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushComp_unconditional
 #print axioms RelativeFM.SpacesVerified.lemma_2_13_delta_pushId_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_2_counitSquare_qc_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_2_unitSquare_qc_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_of_isFlat_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_10_2_qc_id_unconditional
+#print axioms RelativeFM.SpacesVerified.mateEquiv_alphaQc_eq_betaQc_unconditional
+#print axioms RelativeFM.SpacesVerified.counitSquare_alphaQc_betaQc_unconditional
+#print axioms RelativeFM.SpacesVerified.unitSquare_alphaQc_betaQc_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_alphaQc_betaQc_and_mateEquiv_eq_id_unconditional
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isOpenImmersion
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isPerfect_pull
@@ -1000,8 +1000,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Lemma720Charts.charts_unconditional
 #print axioms RelativeFM.SpacesVerified.Lemma720Charts.essentialDensity_unconditional
-#print axioms RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_unconditional
-#print axioms RelativeFM.SpacesVerified.Lemma720Charts.lemma_7_20_one_imp_three_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Lemma720Charts.torIndep_of_isIso_theta_unconditional
+#print axioms RelativeFM.SpacesVerified.Lemma720Charts.torIndep_of_isIso_theta_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Lemma65.isNoetherianSpace_representedSpace
 #print axioms RelativeFM.SpacesVerified.Lemma65.isClosedImmersion_residueRep
 #print axioms RelativeFM.SpacesVerified.Lemma65.isPseudoCoherent_push_unit
@@ -1041,16 +1041,16 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_snd_of_one_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_fst_one_iff_six_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_snd_one_iff_six_unconditional
-#print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_mp_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect_unconditional
 #print axioms RelativeFM.SpacesVerified.closedPointResidue
 #print axioms RelativeFM.SpacesVerified.proposition_6_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_3_unconditional
+#print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_tfae_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_2_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.prop_6_15_3_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.thm_6_16_unconditional
-#print axioms RelativeFM.SpacesVerified.Section6.theorem_1_5_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.isRelPerfOver_baseChangeKernel_tfae_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.corollary_6_18_unconditional
-#print axioms RelativeFM.SpacesVerified.Section6.corollary_1_4_unconditional
+#print axioms RelativeFM.SpacesVerified.Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_mpr_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.proposition_6_8_unconditional
 #print axioms RelativeFM.SpacesVerified.Section6.etalePullbackSheafHom
@@ -1061,7 +1061,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Section6.isOpen_relPerfLocusSnd
 #print axioms RelativeFM.SpacesVerified.theorem_5_18_unconditional
 #print axioms RelativeFM.SpacesVerified.theorem_5_18_nonVacuity
-#print axioms RelativeFM.SpacesVerified.proposition_10_5_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_mateEquiv_symm_alphaQc_unconditional
 #print axioms RelativeFM.SpacesVerified.Duality.derivedCategoryBPlus_twistedInverseImage_of_isProper
 #print axioms RelativeFM.SpacesVerified.Duality.isZero_representedZariskiPullback_iff
 #print axioms RelativeFM.SpacesVerified.Duality.coh_iff_isCoherent
@@ -1087,12 +1087,12 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_unconditional
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_8_5_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Reflexive.lemma_5_3_pseudoCoherentStatement_unconditional
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.proposition93KernelStatement_unconditional
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.corollary_9_4_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointKernelBoundedPseudoCoherentStatement_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointPreservesDbCoh_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.ascent_dbCoh_quasiAffine_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.descent_dbCoh_quasiAffine_faithfullyFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional
 #print axioms RelativeFM.SpacesVerified.Duality.isPerfect_of_isFlat_of_isLocallyOfFinitePresentation
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity
@@ -1138,33 +1138,33 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper_nonVacuity
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.rightAdjointBaseChange_map_eq_mateEquiv_inv
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.theta_eq_squareBaseChange
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_iff
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.etaleChartBaseChange_of_isProper
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.affineBaseChange_of_isProper
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_isProper_unconditional
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap
-#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional_nonVacuity
+#print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_isProper_unconditional_nonVacuity
 #print axioms RelativeFM.SpacesVerified.fieldDual
 #print axioms RelativeFM.SpacesVerified.lemma61Statement
 #print axioms RelativeFM.SpacesVerified.remark_2_6_unconditional
 #print axioms RelativeFM.SpacesVerified.remark_2_7_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_12_2_unconditional
+#print axioms RelativeFM.SpacesVerified.fFOrEquivOn_fibreTransform_iff_of_point_eq_unconditional
 #print axioms RelativeFM.SpacesVerified.isOpen_FMLocus_and_preimage_FMLocus_eq
-#print axioms RelativeFM.SpacesVerified.theorem_1_2_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_12_3_unconditional
-#print axioms RelativeFM.SpacesVerified.proposition_10_11_two_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_10_13_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_6_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_9_2_unconditional
+#print axioms RelativeFM.SpacesVerified.isOpen_FMLocus_fmLocus_and_preimage_eq_unconditional
+#print axioms RelativeFM.SpacesVerified.isOpen_FMLocus_and_isOpen_fmLocus_unconditional
+#print axioms RelativeFM.SpacesVerified.descent_dbCoh_closedFibres_unconditional
+#print axioms RelativeFM.SpacesVerified.tfae_descentAscent_unconditional
+#print axioms RelativeFM.SpacesVerified.tfae_descentAscent_closedFibres_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_relativeDualBaseChange_unconditional
 #print axioms RelativeFM.SpacesVerified.pullTensorComp
-#print axioms RelativeFM.SpacesVerified.lemmaA7Statement
-#print axioms RelativeFM.SpacesVerified.corollary_12_4_unconditional
-#print axioms RelativeFM.SpacesVerified.corollary_12_5_unconditional
+#print axioms RelativeFM.SpacesVerified.pullbackCompactGeneratorStatement_unconditional
+#print axioms RelativeFM.SpacesVerified.preimage_fmLocus_eq_and_preimage_FMLocus_eq_unconditional
+#print axioms RelativeFM.SpacesVerified.fFOrEquivOn_dbCoh_baseChange_and_surjective_descent_unconditional
 #print axioms RelativeFM.SpacesVerified.areFourierMukaiPartners_baseChange_unconditional
 #print axioms RelativeFM.SpacesVerified.isUnit_Δ_curveXCubedMinusX
 #print axioms RelativeFM.SpacesVerified.isGenusOneCurve_nonVacuity
@@ -1173,7 +1173,7 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.ratPoint_hom
 #print axioms RelativeFM.SpacesVerified.isEllipticFibration_ellipticFibrationXCubedMinusX
 #print axioms RelativeFM.SpacesVerified.isEllipticFibration_nonVacuity
-#print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone
+#print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone_unconditional
 #print axioms RelativeFM.SpacesVerified.isRelativelyPerfect_fst_snd_diagCone_of_qcqs
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv
 #print axioms RelativeFM.SpacesVerified.representedGlobalSectionsRingEquiv_compat
@@ -1196,8 +1196,8 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.isFiniteSumOf_unit_of_isField
 #print axioms RelativeFM.SpacesVerified.fieldPointCoherentFree
 #print axioms RelativeFM.SpacesVerified.pullUnitComp
-#print axioms RelativeFM.SpacesVerified.proposition_11_4_cone_unconditional
-#print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso
+#print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_diagCone_iso_unconditional
+#print axioms RelativeFM.SpacesVerified.nonempty_baseChangeKernel_idealSheaf_iso_unconditional
 #print axioms RelativeFM.SpacesVerified.unit_hom_ext_of_isTerminal
 #print axioms RelativeFM.SpacesVerified.surjective_structureMapApp_of_surjective
 #print axioms RelativeFM.SpacesVerified.surjective_terminalChartPullback_schemeSpaceMap
@@ -1212,5 +1212,5 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.serreVanishing
 #print axioms RelativeFM.SpacesVerified.structureExtOne
 #print axioms RelativeFM.SpacesVerified.ellipticFibreStatement
-#print axioms RelativeFM.SpacesVerified.theorem_1_7_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_7_idealSheaf_unconditional
+#print axioms RelativeFM.SpacesVerified.isEquivalenceOn_transformOver_diagIdeal_unconditional
+#print axioms RelativeFM.SpacesVerified.isEquivalenceOn_transformOver_idealSheaf_unconditional

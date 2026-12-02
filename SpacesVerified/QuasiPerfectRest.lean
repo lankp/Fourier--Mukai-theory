@@ -31,7 +31,8 @@ Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The resul
 * **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`): `lemma_5_14_unconditional`;
 * **Proposition 5.6** (`prop:preservation_of_perfect`): `proposition_5_6_unconditional`;
 * **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`):
-  `proposition_6_8_mpr_of_theorem_1_3`, **conditional on GL26 Theorem 1.3** (`theorem_1_3Statement`, not proved in the tree), every
+  `proposition_6_8_mpr_of_theorem_1_3`, **conditional on GL26 Theorem 1.3**
+  (`IsRelativelyPerfectTFAEStatement`, not proved in the tree), every
   other premise proved.
 
 The statements are those of `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean`.
@@ -162,12 +163,13 @@ theorem proposition_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     hS'qc hS'qs hY₁qc hY₁qs hY₂qc hY₂qs E hE
 
 /-- **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`), **conditional on GL26
-Theorem 1.3** (`h13 : theorem_1_3Statement`, not proved in the tree); every other premise,
+Theorem 1.3** (`h13 : IsRelativelyPerfectTFAEStatement`, not proved in the tree); every other
+premise,
 Lemma 5.4 included, proved: for `S'` Noetherian, `f_i : Y_i ⟶ S'` proper and
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent, if `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` then `E` is
 `p₁`-perfect (`Spaces.Dbcoh.proposition_6_8_mpr`). -/
 theorem proposition_6_8_mpr_of_theorem_1_3 (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h13 : Statements.theorem_1_3Statement B S hS)
+    (h13 : Statements.IsRelativelyPerfectTFAEStatement B S hS)
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : Statements.IsNoetherianSpace hZ S') (hf₁ : Statements.IsProperHom f₁)
     (hf₂ : Statements.IsProperHom f₂)

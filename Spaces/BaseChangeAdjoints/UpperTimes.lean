@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.BetaCube
 import Spaces.Mates.BaseChange
 import Spaces.RelPerfect.Locality
@@ -27,7 +30,8 @@ with `f` proper, finitely presented and flat, the base change morphism (Stacks 0
   through this isomorphism ("the base change morphisms involving upper shriek functors are the
   base change morphisms of 0E5D induced from these natural isomorphisms").  The lemma is
   therefore a statement about `f^×`, and is rendered for `f^× = Mates.upperTimes`;
-  `lemma_9_1_of_iso` transports it along any isomorphisms `f^× ≅ F`, `(f')^× ≅ F'`.
+  `isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso` transports it along any isomorphisms
+  `f^× ≅ F`, `(f')^× ≅ F'`.
 * `β` is the `^*`-`^×` base change map of GL26 Lemma-Definition 7.15
   (`def:upper_star_upper_cross_bc`, `PullPushData.beta` for `Mates.lemma_2_13`), the mate of
   `θ⁻¹` for the adjunctions `Rf_* ⊣ f^×`: `upperTimesBeta`.  This is the definition of Stacks
@@ -37,7 +41,8 @@ with `f` proper, finitely presented and flat, the base change morphism (Stacks 0
 
 ## What is proved
 
-`lemma_9_1_of`: Lemma 9.1 **from the two results of the literature that GL26's proof quotes**,
+`isIso_upperTimesBeta_app_of_etaleChartBaseChange`: Lemma 9.1 **from the two results of the
+literature that GL26's proof quotes**,
 stated as explicit premises about `f` and its base changes:
 
 * `EtaleChartBaseChange f` (GL26 **Lemma 2.23**, `lem:neeman188`, second part, case (1), in the
@@ -63,7 +68,7 @@ Stacks 0E5I for those base changes.  Neither is available in the import closure 
 The premises are discharged in `SpacesVerified/BaseChangeAdjoints/BetaBaseChangeMap.lean`, for `f`
 proper, flat and of finite presentation, with the identification of `upperTimesBeta` with
 AxiomMath's map (both are mates of `θ⁻¹`); the result is
-`SpacesVerified.BaseChangeAdjoints.lemma_9_1_of_unconditional`.
+`SpacesVerified.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_isProper_unconditional`.
 
 ## Proof
 
@@ -79,9 +84,9 @@ change of `t`, is flat and surjective, so `L(t')^*` reflects isomorphisms of `D_
 cube over `W` directly needs Lemma 2.23 only for étale maps from affine schemes, and one
 application less.
 
-## Deviations
+## Generality
 
-Deviation (stronger): "`f` proper and of finite presentation" enters only through the two
+"`f` proper and of finite presentation" enters only through the two
 premises; the proof uses that `f` is flat and that `S`, `S'` are Noetherian (to apply the first
 premise), and `Y`, `Y'` are quasi-compact and quasi-separated (objects of `Sp`), not assumed
 Noetherian.
@@ -138,7 +143,7 @@ abbrev upperTimesBeta {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p
 case (1), in the form used by Lemma 9.1): for every base change `f_T : Y_T ⟶ T` of `f` to a
 Noetherian space `T` and every fibered square over an étale morphism `v : U ⟶ T` from an affine
 scheme, `β_{f_T,v}(E) : L(v')^* f_T^× E ⟶ f_U^× Lv^* E` is invertible for all `E ∈ D_qc(T)`.  A
-premise of `lemma_9_1_of`; see the module docstring. -/
+premise of `isIso_upperTimesBeta_app_of_etaleChartBaseChange`; see the module docstring. -/
 def EtaleChartBaseChange {Y X : Sp B S hS hZ} (f : Y ⟶ X) : Prop :=
   ∀ {T YT U YU : Sp B S hS hZ} (t : T ⟶ X) (t' : YT ⟶ Y) (fT : YT ⟶ T) (v : U ⟶ T)
     (v' : YU ⟶ YT) (fU : YU ⟶ U), IsPullback t'.hom fT.hom f.hom t.hom →
@@ -151,7 +156,7 @@ def EtaleChartBaseChange {Y X : Sp B S hS hZ} (f : Y ⟶ X) : Prop :=
 Lemma 9.1): for every base change `f_U : Y_U ⟶ U` of `f` to an affine scheme `U` and every
 fibered square over a morphism `c : W ⟶ U` of affine schemes,
 `β_{f_U,c}(E) : L(c')^* f_U^× E ⟶ f_W^× Lc^* E` is invertible for all `E ∈ D_qc(U)`.  A premise of
-`lemma_9_1_of`; see the module docstring. -/
+`isIso_upperTimesBeta_app_of_etaleChartBaseChange`; see the module docstring. -/
 def AffineBaseChange {Y X : Sp B S hS hZ} (f : Y ⟶ X) : Prop :=
   ∀ {U YU W YW : Sp B S hS hZ} (s : U ⟶ X) (s' : YU ⟶ Y) (fU : YU ⟶ U) (c : W ⟶ U)
     (c' : YW ⟶ YU) (fW : YW ⟶ W), IsPullback s'.hom fU.hom f.hom s.hom →
@@ -231,8 +236,11 @@ quasi-separated algebraic spaces `g' : Y' ⟶ Y`, `f' : Y' ⟶ S'`, `f : Y ⟶ S
 satisfy `EtaleChartBaseChange` (Lemma 2.23 (1)) and `AffineBaseChange` (Stacks 0E5I (1)), as
 they do for `f` proper, flat and of finite presentation.  Then the base change morphism
 `β_{f,g}(E) : L(g')^* f^× E ⟶ (f')^× Lg^* E` is an isomorphism for every `E ∈ D_qc(S)`.
-(`f^× ≅ f^!` for proper `f`, Lemma 2.22; `lemma_9_1_of_iso`.) -/
-theorem lemma_9_1_of {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X}
+(`f^× ≅ f^!` for proper `f`, Lemma 2.22; `isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso`.)
+-/
+@[paper GL26 "lem:base_change_relative_formula" "from Lemma 2.23 (1) and Stacks 0E5I as premises"]
+theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g :
+    X' ⟶ X}
     {f' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom)
     (hXN : IsNoetherian B S hS hZ X.obj.1) (hX'N : IsNoetherian B S hS hZ X'.obj.1)
     (hfl : IsFlat B S hS f.hom.hom) (hét : EtaleChartBaseChange h08F4 h08FA h0E55 f)
@@ -287,9 +295,9 @@ theorem lemma_9_1_of {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X}
   -- flatness and the `^*`-`_*` base change maps
   have hf'fl : IsFlat B S hS f'.hom.hom := isFlat_of_isPullback' sq hfl
   have hbfl : IsFlat B S hS b.hom.hom := isFlat_of_isPullback' sq₂ hfl
-  have hθ₁ := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sq₁ (hTF f'.hom t.hom hf'fl)
-  have hθ₂ := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sq₂ (hTF f.hom s.hom hfl)
-  have hθ₃ := lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sq₃ (hTF b.hom c.hom hbfl)
+  have hθ₁ := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq₁ (hTF f'.hom t.hom hf'fl)
+  have hθ₂ := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq₂ (hTF f.hom s.hom hfl)
+  have hθ₃ := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq₃ (hTF b.hom c.hom hbfl)
   have hθ₁₀ := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sq₁)
     (commSq_of_isPullback sq)
   have hθ₃₂ := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sq₃)
@@ -315,7 +323,8 @@ include h08IR hA hTF hsrc haffqs hex hsupp hempty h06UQ in
 `(f')^×`, e.g. `f^!` and `(f')^!` for proper `f` (Lemma 2.22, `Duality.lemma_2_22`): the base
 change morphism `L(g')^* F E ⟶ F' Lg^* E` induced by `β_{f,g}` through isomorphisms `e : f^× ≅ F`
 and `e' : (f')^× ≅ F'` is an isomorphism. -/
-theorem lemma_9_1_of_iso {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X}
+theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶
+    X} {g : X' ⟶ X}
     {f' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom)
     (hXN : IsNoetherian B S hS hZ X.obj.1) (hX'N : IsNoetherian B S hS hZ X'.obj.1)
     (hfl : IsFlat B S hS f.hom.hom) (hét : EtaleChartBaseChange h08F4 h08FA h0E55 f)
@@ -328,7 +337,8 @@ theorem lemma_9_1_of_iso {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X}
     IsIso (((lemma_2_13 hZ h08F4 h08FA).pull g').map (e.inv.app E) ≫
       (upperTimesBeta h08F4 h08FA h0E55 sq hθ).app E ≫
         e'.hom.app (((lemma_2_13 hZ h08F4 h08FA).pull g).obj E)) := by
-  have h := lemma_9_1_of h08F4 h08FA h0E55 h08IR hA hTF hsrc haffqs hex hsupp hempty h06UQ sq hXN
+  have h := isIso_upperTimesBeta_app_of_etaleChartBaseChange h08F4 h08FA h0E55 h08IR hA hTF hsrc
+      haffqs hex hsupp hempty h06UQ sq hXN
     hX'N hfl hét haff hθ E
   exact @IsIso.comp_isIso _ _ _ _ _ _ _
     (Iso.isIso_hom (((lemma_2_13 hZ h08F4 h08FA).pull g').mapIso (e.symm.app E)))

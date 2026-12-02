@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.BaseChange
 import SpacesVerified.Discharge
@@ -24,19 +27,22 @@ With them and the discharges of 08F4, 08FA (`SpacesVerified/Discharge.lean`), 0D
 (`compIsoAgree`, `SpacesVerified/BaseChange.lean`) and 0E55 (`SpacesVerified/Duality.lean`), the
 results of `Spaces/Mates/BaseChange.lean` hold with no hypothesis beyond GL26's:
 
-* **Lemma 7.19** (`lem:etale_presen_bc`): `lemma_7_19_unconditional`
+* **Lemma 7.19** (`lem:etale_presen_bc`): `isIso_theta_of_isEtale_unconditional`
   (and the flat case `isIso_theta_of_isFlat_unconditional`);
 * **Lemma 7.20** (`lem:characterize_tor-independence`), (3) ⇒ (1), (1) ⇔ (2),
-  (3) ⇒ (2): `lemma_7_20_three_imp_one_unconditional`, `lemma_7_20_one_iff_two_unconditional`,
-  `lemma_7_20_three_imp_two_unconditional`;
+  (3) ⇒ (2): `isIso_theta_of_torIndep_unconditional`,
+  `isIso_theta_iff_isIso_upperTimesXi_unconditional`,
+  `isIso_upperTimesXi_of_torIndep_unconditional`;
 * **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`; parts `lem:tor-independence_pastes`,
-  `lem:upper_star_upper_cross_pastes_horizontally`): `lemma_7_21_one_unconditional`,
-  `lemma_7_21_two_unconditional`, `lemma_7_21_unconditional`.
+  `lem:upper_star_upper_cross_pastes_horizontally`):
+  `isPullback_and_torIndep_vert_comp_unconditional`,
+  `beta_vert_comp_qc_unconditional`, `isPullback_and_torIndep_and_beta_vert_comp_unconditional`.
 
 The statements are those of `Spaces/Mates/BaseChange.lean` (the squares are fibered, as there);
 Lemma 7.20, (1) ⇒ (3) is not covered.  Non-vacuity (CLAUDE.md step 5): the identity squares of
-`Spaces/Mates/NonVacuity.lean` satisfy all hypotheses (`lemma_7_19_id_unconditional`,
-`lemma_7_20_id_unconditional`, `lemma_7_21_id_unconditional`), and `Sp` is not empty over an affine
+`Spaces/Mates/NonVacuity.lean` satisfy all hypotheses (`isIso_theta_of_isEtale_id_unconditional`,
+`torIndep_and_isIso_theta_and_isIso_upperTimesXi_id_unconditional`,
+`isPullback_and_torIndep_vert_comp_id_unconditional`), and `Sp` is not empty over an affine
 locally Noetherian base (`nonempty_sp_unconditional`).
 -/
 
@@ -92,25 +98,29 @@ variable {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'
 /-- **Lemma 7.20, (3) ⇒ (1)** (`lem:characterize_tor-independence`), unconditional: for a
 fibered Tor independent square of quasi-compact quasi-separated algebraic spaces, the `^*`-`_*`
 base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an
-isomorphism (`Spaces.Mates.lemma_7_20_three_imp_one` with its inputs proved). -/
-theorem lemma_7_20_three_imp_one_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
+isomorphism (`Spaces.Mates.isIso_theta_of_torIndep` with its inputs proved). -/
+@[paper GL26 "lem:characterize_tor-independence" "(3) ⇒ (1)"]
+theorem isIso_theta_of_torIndep_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
     (hTor : TorIndep p.hom q.hom) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq)) :=
-  lemma_7_20_three_imp_one (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
+  isIso_theta_of_torIndep (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
     (compIsoAgree B S hS) sq hTor
 
 /-- **Lemma 7.19** (`lem:etale_presen_bc`), unconditional: for a
 fibered square of quasi-compact quasi-separated algebraic spaces with `q` étale, the `^*`-`_*`
 base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an
-isomorphism (`Spaces.Mates.lemma_7_19` with its inputs proved). -/
-theorem lemma_7_19_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
+isomorphism (`Spaces.Mates.isIso_theta_of_isEtale` with its inputs proved). -/
+@[paper GL26 "lem:etale_presen_bc"]
+theorem isIso_theta_of_isEtale_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
     (hq : IsEtale B S hS q.hom.hom) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq)) :=
-  lemma_7_19 (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
+  isIso_theta_of_isEtale (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
     (torIndependentOfFlat B S hS) (torIndependentSymm B S hS) sq hq
 
-/-- **Lemma 7.19, flat case**, unconditional: as `lemma_7_19_unconditional`, with `q` flat
+/-- **Lemma 7.19, flat case**, unconditional: as `isIso_theta_of_isEtale_unconditional`, with `q`
+flat
 (`Spaces.Mates.isIso_theta_of_isFlat` with its inputs proved). -/
+@[paper GL26 "lem:etale_presen_bc" "q flat"]
 theorem isIso_theta_of_isFlat_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
     (hq : IsFlat B S hS q.hom.hom) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq)) :=
@@ -120,23 +130,25 @@ theorem isIso_theta_of_isFlat_unconditional (sq : IsPullback q'.hom p'.hom p.hom
 /-- **Lemma 7.20, (1) ⇔ (2)** (`lem:characterize_tor-independence`), unconditional: for a
 commutative square of quasi-compact quasi-separated algebraic spaces, `θ_□` is an isomorphism iff
 the `_*`-`^×` base change map `ξ_□ : Rq'_* (p')^× ⟶ p^× Rq_*` is one
-(`Spaces.Mates.lemma_7_20_one_iff_two` with its inputs proved). -/
-theorem lemma_7_20_one_iff_two_unconditional (sq : CommSq p' q' q p) :
+(`Spaces.Mates.isIso_theta_iff_isIso_upperTimesXi` with its inputs proved). -/
+@[paper GL26 "lem:characterize_tor-independence" "(1) ⇔ (2) for any commutative square"]
+theorem isIso_theta_iff_isIso_upperTimesXi_unconditional (sq : CommSq p' q' q p) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta sq) ↔
       IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).xi sq
         (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) p)
         (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) p')) :=
-  lemma_7_20_one_iff_two (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sq
+  isIso_theta_iff_isIso_upperTimesXi (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sq
 
 /-- **Lemma 7.20, (3) ⇒ (2)** (`lem:characterize_tor-independence`), unconditional: for a
 fibered Tor independent square of quasi-compact quasi-separated algebraic spaces, `ξ_□` is an
-isomorphism (`Spaces.Mates.lemma_7_20_three_imp_two` with its inputs proved). -/
-theorem lemma_7_20_three_imp_two_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
+isomorphism (`Spaces.Mates.isIso_upperTimesXi_of_torIndep` with its inputs proved). -/
+@[paper GL26 "lem:characterize_tor-independence" "(3) ⇒ (2)"]
+theorem isIso_upperTimesXi_of_torIndep_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
     (hTor : TorIndep p.hom q.hom) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).xi (commSq_of_isPullback sq)
       (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) p)
       (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) p')) :=
-  lemma_7_20_three_imp_two (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (tag08IR B S hS)
+  isIso_upperTimesXi_of_torIndep (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (tag08IR B S hS)
     (compIsoAgree B S hS) sq hTor
 
 end Square
@@ -149,8 +161,9 @@ variable {X'' X' X Y'' Y' Y : Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h'
 /-- **Lemma 7.21 (2)** (`lem:upper_star_upper_cross_pastes_horizontally`), unconditional: for
 commutative squares of quasi-compact quasi-separated algebraic spaces with invertible `^*`-`_*`
 base change maps, `β_rect = (β_l Lh^*) ∘ (L(g')^* β_r)` under the pseudofunctorial
-identifications (`Spaces.Mates.lemma_7_21_two` with its inputs proved). -/
-theorem lemma_7_21_two_unconditional (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
+identifications (`Spaces.Mates.beta_vert_comp_qc` with its inputs proved). -/
+@[paper GL26 "lem:upper_star_upper_cross_pastes_horizontally" "for squares with invertible θ"]
+theorem beta_vert_comp_qc_unconditional (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
     [IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta sl)]
     [IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta sr)]
     [IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (sl.vert_comp sr))] :
@@ -172,7 +185,7 @@ theorem lemma_7_21_two_unconditional (sl : CommSq f'' g' h' f') (sr : CommSq f' 
         (Functor.associator _ _ _).inv ≫
         whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
           (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
-  lemma_7_21_two (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sl sr
+  beta_vert_comp_qc (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sl sr
 
 end Pasting
 
@@ -187,15 +200,16 @@ theorem nonempty_sp_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine 
 variable (X : Sp B S hS hZ)
 
 /-- **Lemma 7.19 applies**, unconditional: the identity square on any object of `Sp`. -/
-theorem lemma_7_19_id_unconditional :
+theorem isIso_theta_of_isEtale_id_unconditional :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback (isPullback_id X))) :=
-  lemma_7_19_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
+  isIso_theta_of_isEtale_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S
+      hS)
     (torIndependentOfFlat B S hS) (torIndependentSymm B S hS)
 
 /-- **Lemma 7.20 applies**, unconditional: for the identity square on any object of `Sp`, (3)
 holds, hence (1) and (2). -/
-theorem lemma_7_20_id_unconditional :
+theorem torIndep_and_isIso_theta_and_isIso_upperTimesXi_id_unconditional :
     TorIndep (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom ∧
       IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
         (commSq_of_isPullback (isPullback_id X))) ∧
@@ -203,7 +217,8 @@ theorem lemma_7_20_id_unconditional :
         (commSq_of_isPullback (isPullback_id X))
         (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (𝟙 X))
         (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) (𝟙 X))) :=
-  lemma_7_20_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
+  torIndep_and_isIso_theta_and_isIso_upperTimesXi_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B
+      S hS) (compIsoAgree B S hS)
     (torIndependentOfFlat B S hS) (tag0E55 B S hS)
 
 end RelativeFM.SpacesVerified

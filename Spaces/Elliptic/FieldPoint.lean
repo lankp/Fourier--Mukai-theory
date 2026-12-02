@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.DerivedSplitting
 import Spaces.Elliptic.ExtUnit
 import Spaces.Elliptic.Inputs
@@ -18,7 +21,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   shifts `𝒪[n]`.
 
 These are the premises `FieldPointExtStatement` and `FieldPointSplitStatement` of
-`theorem_1_7_of` (`Spaces/Elliptic/SphericalFibre.lean`): `fieldPointExt_of`, `fieldPointSplit_of`.
+`isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`
+(`Spaces/Elliptic/SphericalFibre.lean`): `fieldPointExt_of`, `fieldPointSplit_of`.
 
 ## Proof
 

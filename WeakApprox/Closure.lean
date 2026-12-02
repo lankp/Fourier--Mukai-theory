@@ -24,9 +24,7 @@ independently of the paper:
 * the retract closure of a class closed under extensions is closed under
   extensions (`ObjectProperty.retractClosure_isTriangulatedClosed₂`).
 
-Found by a member of the Ultramath run `smwufzlp4` (direction D1); the generic
-lemmas are kept verbatim and the six items of the lemma are restated for the
-official `envelope` of `WeakApprox/Basic.lean`.
+The six items of the lemma are stated for the `envelope` of `WeakApprox/Basic.lean`.
 
 ## Main results
 

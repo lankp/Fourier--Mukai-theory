@@ -29,7 +29,8 @@ use GL26 Theorem 1.3, with every input proved:
   (1) ⟹ (5) and (1) ⟺ (6), over `Y₁` and `Y₂`: `thm_6_16_fst_of_one_unconditional`,
   `thm_6_16_snd_of_one_unconditional`, `thm_6_16_fst_one_iff_six_unconditional`,
   `thm_6_16_snd_one_iff_six_unconditional`;
-* **Corollary 1.4, (1) ⟹ (2)** (`cor:preservation`): `corollary_1_4_mp_unconditional`.
+* **Corollary 1.4, (1) ⟹ (2)** (`cor:preservation`):
+  `transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect_unconditional`.
 
 The comparison with GL26 is recorded at the `Spaces` statements (see their docstrings). Non-vacuity:
 the hypotheses on spaces and morphisms hold for the base space over an affine locally Noetherian `S`
@@ -196,11 +197,13 @@ theorem thm_6_16_snd_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}
 
 end Theorem616
 
-/-- **Corollary 1.4, (1) ⟹ (2)** (`cor:preservation`), unconditional (`Dbcoh.corollary_1_4_mp`
+/-- **Corollary 1.4, (1) ⟹ (2)** (`cor:preservation`), unconditional
+(`Dbcoh.transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect`
 with its inputs proved): for a Noetherian algebraic space `S'`, proper `f_i : Y_i ⟶ S'` and
 `E ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, if `E` is `p₁`-perfect then `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`, and if
 `E` is `p₂`-perfect then `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`. -/
-theorem corollary_1_4_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect_unconditional (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {E : D B S hS (pullback f₁ f₂)} (hE : DminusCoh _ E) :
@@ -208,7 +211,8 @@ theorem corollary_1_4_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
         ∀ A : D B S hS Y₁, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ E).obj A)) ∧
       (IsRelativelyPerfect (pullback.snd f₁ f₂) E →
         ∀ A : D B S hS Y₁, Spaces.Perf Y₁ A → Spaces.Perf Y₂ ((transformOver f₁ f₂ E).obj A)) :=
-  Dbcoh.corollary_1_4_mp (h312 := proposition312_3_1 B S hS) (h08F4 := tag08F4 B S hS)
+  Dbcoh.transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect (h312 := proposition312_3_1 B S
+      hS) (h08F4 := tag08F4 B S hS)
     (h08F5 := tag08F5 B S hS) (h08H4 := pseudoCoherentPullback B S hS)
     (h08IK := tag08IK B S hS) (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS)
     (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)

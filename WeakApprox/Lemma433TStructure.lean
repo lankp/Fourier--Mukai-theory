@@ -19,8 +19,6 @@ preceding aisles.  Two consequences are recorded here.
   of `tD`, and `eq_of_le_zero_eq_gluedLe` states that the compactly generated
   `t`-structure is literally the glued one.
 
-Found by a member of the Ultramath run `smwur4wqg` (direction D6).
-
 ## Main definitions
 
 * `RelativeWeakApprox.gluedGe`: The degree-`n` co-aisle associated with the glued aisles: maps into

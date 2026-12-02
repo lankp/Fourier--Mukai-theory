@@ -18,8 +18,6 @@ the paper's compacts), exactly as in Lemma 4.3(4).  Neither an upper aisle bound
 for `j_!G_U` nor a separate vanishing argument for each biproduct summand is
 needed.
 
-Found by a member of the Ultramath run `smwur4wqg` (direction D2).
-
 ## Main results
 
 * `RelativeWeakApprox.exists_nonneg_le_of_eventuallyHomZero`: Boundedness criterion used in Lemma

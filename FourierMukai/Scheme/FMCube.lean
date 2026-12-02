@@ -13,11 +13,12 @@ E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for algebrai
 * **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`): `FMCube.alpha`,
   `FMCube.lemma_6_11`, the natural isomorphism `α^K : L t₂^* ∘ Φ_K ≅ Φ_{L(t')^*K} ∘ L t₁^*`;
 * **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`): `FMCube.beta`,
-  `FMCube.lemma_10_1`, the natural isomorphism `β^K : Φ_K ∘ R(t₁)_* ≅ R(t₂)_* ∘ Φ_{L(t')^*K}`;
-* **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`): `FMCube.lemma_10_2`,
+  `FMCube.nonempty_betaIso`, the natural isomorphism `β^K : Φ_K ∘ R(t₁)_* ≅ R(t₂)_* ∘ Φ_{L(t')^*K}`;
+* **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`):
+  `FMCube.mateEquiv_alpha_eq_beta`,
   `β^K` is the (right) mate of `α^K` under the square with horizontal sides `Φ_K`,
   `Φ_{L(t')^*K}` and vertical adjunctions `L t₁^* ⊣ R(t₁)_*`, `L t₂^* ⊣ R(t₂)_*`
-  (equivalently, `α^K` is the left mate of `β^K`: `lemma_10_2'`).
+  (equivalently, `α^K` is the left mate of `β^K`: `mateEquiv_symm_beta_eq_alpha`).
 
 ## Setting (six-functor form)
 
@@ -264,7 +265,7 @@ for every `K ∈ D_qc(Y₁ ×_S Y₂)` there is a natural isomorphism
 `Φ_K ∘ R(t₁)_* ≅ R(t₂)_* ∘ Φ_{L(t')^*K}` (namely `betaIso`).  Inputs: flat base change
 (Stacks 08IR) for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` and the projection formula (Stacks 08EU,
 08IN) for `t'`. -/
-theorem lemma_10_1 (h : C.FlatBaseChangeLeft P) (hp : C.ProjectionFormula P)
+theorem nonempty_betaIso (h : C.FlatBaseChangeLeft P) (hp : C.ProjectionFormula P)
     (K : P.obj C.Y₁₂) :
     Nonempty (P.push C.t₁ ⋙ C.Φ P K ≅ C.ΦT P K ⋙ P.push C.t₂) :=
   ⟨C.betaIso P h hp K⟩
@@ -284,7 +285,7 @@ are vertical pastings of mates (Mathlib `mateEquiv_vcomp`, the part of GL26 Lemm
 the mate of `λ_{sq₁}` is `θ₁` by Lemma-Definition 7.13(2) (definition of `theta`), the mate of
 monoidality is the projection map (definition of `projMap`), and the mate of `θ₂` is `ρ_{sq₂}`
 by Lemma 7.13 (`PullPushData.thetaLeftMate_eq_theta`). -/
-theorem lemma_10_2 (K : P.obj C.Y₁₂) :
+theorem mateEquiv_alpha_eq_beta (K : P.obj C.Y₁₂) :
     mateEquiv (P.adj C.t₁) (P.adj C.t₂) (C.alpha P K) = C.beta P K := by
   have h₁ := mateEquiv_vcomp (P.adj C.t₁) (P.adj C.t') (P.adj C.t₂) (P.lam C.sq₁).hom
     (TwoSquare.hComp (P.pullTensorRight C.t' K).hom (P.theta C.sq₂))
@@ -295,16 +296,17 @@ theorem lemma_10_2 (K : P.obj C.Y₁₂) :
 
 /-- **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`), the other half: `α^K` is
 the left mate of `β^K`. -/
-theorem lemma_10_2' (K : P.obj C.Y₁₂) :
+theorem mateEquiv_symm_beta_eq_alpha (K : P.obj C.Y₁₂) :
     (mateEquiv (P.adj C.t₁) (P.adj C.t₂)).symm (C.beta P K) = C.alpha P K := by
-  rw [← C.lemma_10_2 P K]
+  rw [← C.mateEquiv_alpha_eq_beta P K]
   exact Equiv.symm_apply_apply _ _
 
 /-- **Lemma 10.2** for the isomorphisms of Lemmas 6.11 and 10.1. -/
-theorem lemma_10_2_iso (h : C.FlatBaseChangeRight P) (h' : C.FlatBaseChangeLeft P)
+theorem mateEquiv_alphaIso_hom_eq_betaIso_hom (h : C.FlatBaseChangeRight P) (h' :
+    C.FlatBaseChangeLeft P)
     (hp : C.ProjectionFormula P) (K : P.obj C.Y₁₂) :
     mateEquiv (P.adj C.t₁) (P.adj C.t₂) (C.alphaIso P h K).hom = (C.betaIso P h' hp K).hom :=
-  C.lemma_10_2 P K
+  C.mateEquiv_alpha_eq_beta P K
 
 end FMCube
 

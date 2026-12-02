@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.NonVacuity
 import Spaces.Stacks.Bridges
 import WeakApprox.Recollement
@@ -29,18 +32,23 @@ distinguished square `(U ⊆ X, f : V ⟶ X)` and `Z = |X| ∖ |U|`, the restric
   `ker i^* = ess. im. j_!`, form a recollement (`RelativeWeakApprox.Recollement`): the two gluing
   triangles are constructed, with natural connecting maps (`exists_distinguished`,
   `exists_natural_connecting`), and `j_*` is fully faithful by `Adjunction.Triple`.
-* `lemma_A_4`: **GL26 Lemma A.4**, the recollement with supports (the first claim of the lemma is
+* `exists_recollement_dqcZ_of_isOpenImmersion`: **GL26 Lemma A.4**, the recollement with supports
+  (the first claim of the lemma is
   the case `W = |X|`).
 * `pushFullyFaithful`: `Rj_*` is fully faithful on `D(𝒪_U)` for an open immersion `j`.
-* `lemma_A_6`: **GL26 Lemma A.6**, clause (1), for every closed `W ⊆ Z` (LP26's proof of
+* `isIso_edsAdj_unit_counit_and_tExact`: **GL26 Lemma A.6**, clause (1), for every closed `W ⊆ Z`
+  (LP26's proof of
   Proposition 5.8 uses `W = T ∩ S`): the unit and counit of the restricted adjunction
   `Lf^* ⊣ Rf_*` (`edsAdj`) are invertible and both functors are `t`-exact (Mathlib's
-  `Functor.TExact`) for the standard `t`-structures (`standardTStructure`).  `lemma_A_6_bounded`
-  is clause (2), `lemma_A_6_aux` the elementary form.
+  `Functor.TExact`) for the standard `t`-structures (`standardTStructure`).
+  `isBounded_pullZ_iff_and_isBounded_pushZ_edsEtaleMap`
+  is clause (2), `isIso_edsAdj_unit_counit_and_preserves_isLE_isGE` the elementary form.
 * `isLE_isGE_rightAdjoint_of_equivalence` (no geometry): the inverse of a `t`-exact equivalence is
   `t`-exact.
-* `lemma_A_6_nonVacuity`: the hypotheses of `lemma_A_6` hold for `(⊤ ⊆ X, ⊤.ι)`, `X` affine.
-* `lemma_A_4_nonVacuity`: every hypothesis of `lemma_A_4` holds for `X` affine, `j = 𝟙_X`,
+* `isIso_edsAdj_unit_counit_and_tExact_nonVacuity`: the hypotheses of
+  `isIso_edsAdj_unit_counit_and_tExact` hold for `(⊤ ⊆ X, ⊤.ι)`, `X` affine.
+* `exists_recollement_dqcZ_of_isOpenImmersion_nonVacuity`: every hypothesis of
+  `exists_recollement_dqcZ_of_isOpenImmersion` holds for `X` affine, `j = 𝟙_X`,
   `W = |X|`.
 
 ## Rendering
@@ -87,9 +95,11 @@ existential (unique up to isomorphism).
 
 The tagged AxiomMath inputs `Spaces.Tag08FAInput`, `Spaces.Tag08F4Input`, and those of
 `Spaces/LP26/Inputs.lean` and `Spaces/Supported/Inputs.lean` named in the hypotheses of
-`lemma_A_4`; nothing else.  The two `Prop` instances that make the categories triangulated
+`exists_recollement_dqcZ_of_isOpenImmersion`; nothing else.  The two `Prop` instances that make the
+categories triangulated
 (`(qcohDerived X).IsTriangulated`, `ObjectProperty.IsTriangulated (CohomologySupportedOn …)`) are
-instance arguments, as in `Spaces/Supported/CompactGeneration.lean`; `lemma_A_4_nonVacuity`
+instance arguments, as in `Spaces/Supported/CompactGeneration.lean`;
+`exists_recollement_dqcZ_of_isOpenImmersion_nonVacuity`
 produces them from 06UQ and `SupportTriangulatedInput`.
 -/
 
@@ -231,12 +241,12 @@ structure Data where
   jStar : D ⥤ DU
   /-- `j_*` -/
   jUpper : DU ⥤ D
-  [iStar_commShift : iStar.CommShift ℤ]
-  [iLower_commShift : iLower.CommShift ℤ]
-  [iShriek_commShift : iShriek.CommShift ℤ]
-  [jShriek_commShift : jShriek.CommShift ℤ]
-  [jStar_commShift : jStar.CommShift ℤ]
-  [jUpper_commShift : jUpper.CommShift ℤ]
+  [iStarCommShift : iStar.CommShift ℤ]
+  [iLowerCommShift : iLower.CommShift ℤ]
+  [iShriekCommShift : iShriek.CommShift ℤ]
+  [jShriekCommShift : jShriek.CommShift ℤ]
+  [jStarCommShift : jStar.CommShift ℤ]
+  [jUpperCommShift : jUpper.CommShift ℤ]
   [iStar_exact : iStar.IsTriangulated]
   [iLower_exact : iLower.IsTriangulated]
   [iShriek_exact : iShriek.IsTriangulated]
@@ -260,8 +270,8 @@ structure Data where
   /-- `i^* j_! = 0` on objects. -/
   isZero_iStar_jShriek (Y : DU) : IsZero (iStar.obj (jShriek.obj Y))
 
-attribute [instance] Data.iStar_commShift Data.iLower_commShift Data.iShriek_commShift
-  Data.jShriek_commShift Data.jStar_commShift Data.jUpper_commShift Data.iStar_exact
+attribute [instance] Data.iStarCommShift Data.iLowerCommShift Data.iShriekCommShift
+  Data.jShriekCommShift Data.jStarCommShift Data.jUpperCommShift Data.iStar_exact
   Data.iLower_exact Data.iShriek_exact Data.jShriek_exact Data.jStar_exact Data.jUpper_exact
   Data.iLower_full Data.iLower_faithful Data.jShriek_full Data.jShriek_faithful
 
@@ -403,9 +413,9 @@ def toRecollement [CategoryTheory.IsTriangulated DZ] [CategoryTheory.IsTriangula
       exact ⟨_, ⟨asIso (R.iStarAdj.unit.app X)⟩⟩
     · rintro ⟨Y, ⟨e⟩⟩
       exact ⟨((R.isZero_jStar_iLower Y).of_iso (R.jStar.mapIso e)).isoZero⟩
-  jStar_iLower := (Functor.isZero _ fun Z => R.isZero_jStar_iLower Z).isoZero
-  iShriek_jUpper := (Functor.isZero _ fun M => R.isZero_iShriek_jUpper M).isoZero
-  iStar_jShriek := (Functor.isZero _ fun Y => R.isZero_iStar_jShriek Y).isoZero
+  iLowerCompJStarIso := (Functor.isZero _ fun Z => R.isZero_jStar_iLower Z).isoZero
+  jUpperCompIShriekIso := (Functor.isZero _ fun M => R.isZero_iShriek_jUpper M).isoZero
+  jShriekCompIStarIso := (Functor.isZero _ fun Y => R.isZero_iStar_jShriek Y).isoZero
   firstConnecting := R.firstConnecting
   secondConnecting := R.secondConnecting
   first_distinguished := R.first_distinguished
@@ -762,7 +772,8 @@ localization sequence (Gao–Psaroudakis, Lemma 2.2) instead; any two right adjo
 The two gluing triangles and their natural connecting maps are then constructed from the adjoint
 triples (`RecollementOfAdjoints.Data.toRecollement`). -/
 @[paper GL26 "lem:spacey_recollement"]
-theorem lemma_A_4 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem exists_recollement_dqcZ_of_isOpenImmersion (h08FA : Tag08FAInput B S hS) (h08F4 :
+    Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -1063,8 +1074,9 @@ abbrev edsAdj :=
 include h08GGu h08GGc in
 /-- Lemma A.6 in elementary form: the unit and counit of the restricted adjunction
 `Lf^* ⊣ Rf_*` are invertible, and both functors preserve `D^{≤ n}` and `D^{≥ n}` of the standard
-`t`-structures.  `lemma_A_6` packages it. -/
-theorem lemma_A_6_aux (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
+`t`-structures.  `isIso_edsAdj_unit_counit_and_tExact` packages it. -/
+theorem isIso_edsAdj_unit_counit_and_preserves_isLE_isGE (hWZ : W ⊆ (Set.range (pointsMap B S hS
+    Uo.toFunctor Uo.ι))ᶜ) :
     IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).unit ∧
       IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).counit ∧
       (∀ (E : DqcZ X W) (n : ℤ), ((standardTStructure X W).IsLE E n →
@@ -1138,7 +1150,8 @@ the restrictions of `Lf^*` and `Rf_*` are inverse equivalences between `D_{qc,W}
 equivalence.  (`X` quasi-separated and `V` quasi-compact quasi-separated make `f` quasi-compact
 and quasi-separated, Stacks 073B, so that `Rf_*` preserves `D_qc`.) -/
 @[paper GL26 "lem:etale_nbhd_preferred_class_equivalences" "(1)"]
-theorem lemma_A_6 (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
+theorem isIso_edsAdj_unit_counit_and_tExact (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor
+    Uo.ι))ᶜ) :
     IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).unit ∧
       IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).counit ∧
       (pullZ h08F4 hpb (edsEtaleMap hsq) W).TExact (standardTStructure X W)
@@ -1146,7 +1159,8 @@ theorem lemma_A_6 (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))
       (pushZ h08FA h0AFJ (edsEtaleMap hsq) W (isQuasiCompact_edsEtaleMap h073B hsq hZ hXqs hVqc)
         (isQuasiSeparated_edsEtaleMap h073B2 hsq hZ hVqs) hW).TExact
         (standardTStructure (edsEtaleSpace hsq) (edsW hsq W)) (standardTStructure X W) := by
-  have h := lemma_A_6_aux h08FA h08F4 h0AFJ hpb h08GGu h08GGc h073B h073B2 hsq hZ hXqs hVqc hVqs
+  have h := isIso_edsAdj_unit_counit_and_preserves_isLE_isGE h08FA h08F4 h0AFJ hpb h08GGu h08GGc
+      h073B h073B2 hsq hZ hXqs hVqc hVqs
     W hW hWZ
   have hL := h.2.2.1
   have hR := h.2.2.2
@@ -1160,11 +1174,13 @@ theorem lemma_A_6 (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))
 set_option maxHeartbeats 400000 in
 include h08GGu h08GGc in
 /-- **Lemma A.6** (`lem:etale_nbhd_preferred_class_equivalences`), clause (2): the equivalence of
-`lemma_A_6` restricts to the bounded objects `D^b_{qc,W}(X)` and `D^b_{qc,|f|⁻¹ W}(V)` (bounded
+`isIso_edsAdj_unit_counit_and_tExact` restricts to the bounded objects `D^b_{qc,W}(X)` and
+`D^b_{qc,|f|⁻¹ W}(V)` (bounded
 for the standard `t`-structures): an object `E` of `D_{qc,W}(X)` is bounded iff `Lf^* E` is, and
 `Rf_*` sends bounded objects to bounded objects. -/
 @[paper GL26 "lem:etale_nbhd_preferred_class_equivalences" "(2)"]
-theorem lemma_A_6_bounded (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
+theorem isBounded_pullZ_iff_and_isBounded_pushZ_edsEtaleMap (hWZ : W ⊆ (Set.range (pointsMap B S hS
+    Uo.toFunctor Uo.ι))ᶜ) :
     (∀ E : DqcZ X W, (∃ a b : ℤ, (standardTStructure X W).IsGE E a ∧
         (standardTStructure X W).IsLE E b) ↔
       ∃ a b : ℤ, (standardTStructure (edsEtaleSpace hsq) (edsW hsq W)).IsGE
@@ -1180,7 +1196,8 @@ theorem lemma_A_6_bounded (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor
           (standardTStructure X W).IsLE ((pushZ h08FA h0AFJ (edsEtaleMap hsq) W
             (isQuasiCompact_edsEtaleMap h073B hsq hZ hXqs hVqc)
             (isQuasiSeparated_edsEtaleMap h073B2 hsq hZ hVqs) hW).obj F) b := by
-  have h := lemma_A_6_aux h08FA h08F4 h0AFJ hpb h08GGu h08GGc h073B h073B2 hsq hZ hXqs hVqc hVqs
+  have h := isIso_edsAdj_unit_counit_and_preserves_isLE_isGE h08FA h08F4 h0AFJ hpb h08GGu h08GGc
+      h073B h073B2 hsq hZ hXqs hVqc hVqs
     W hW hWZ
   have hu := h.1
   have hL := h.2.2.1
@@ -1210,12 +1227,14 @@ theorem lemma_A_6_bounded (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor
   exact ⟨a, b, (standardTStructure X W).isGE_of_iso e.symm a,
     (standardTStructure X W).isLE_of_iso e.symm b⟩
 
-/-- **Non-vacuity of `lemma_A_6`**: at an affine `X = h_{T₀}` (for instance the base `S` itself
+/-- **Non-vacuity of `isIso_edsAdj_unit_counit_and_tExact`**: at an affine `X = h_{T₀}` (for
+instance the base `S` itself
 when `S` is affine), the open subspace `⊤ ⊆ X` and the identity `⊤.ι` form an elementary
-distinguished square (`EDSTopInput`), and every hypothesis of `lemma_A_6` holds for it with
+distinguished square (`EDSTopInput`), and every hypothesis of `isIso_edsAdj_unit_counit_and_tExact`
+holds for it with
 `W = ∅` (the two pairs of instance arguments from 06UQ and `SupportTriangulatedInput`; `X`
 quasi-separated, `V = ⊤ ≅ X` quasi-compact and quasi-separated). -/
-theorem lemma_A_6_nonVacuity (h06 : Tag06UQInput B S hS)
+theorem isIso_edsAdj_unit_counit_and_tExact_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) (hqs : AffineQuasiSeparatedInput B S hS)
     (hterm : ContainsTerminalInput.{u}) (hEDS : EDSTopInput B S hS)
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
@@ -1250,13 +1269,15 @@ end LemmaA6Statement
 
 section NonVacuity
 
-/-- **Non-vacuity of `lemma_A_4`**: at an affine `X = h_{T₀}` (for instance the base `S` itself
+/-- **Non-vacuity of `exists_recollement_dqcZ_of_isOpenImmersion`**: at an affine `X = h_{T₀}` (for
+instance the base `S` itself
 when `S` is affine, e.g. `S = Spec ℤ`, `Supported.nonVacuity_base`), with `U = X`, `j = 𝟙_X` and
-`W = |X|`, every hypothesis of `lemma_A_4` holds: the two instance arguments (from 06UQ and
+`W = |X|`, every hypothesis of `exists_recollement_dqcZ_of_isOpenImmersion` holds: the two instance
+arguments (from 06UQ and
 `SupportTriangulatedInput`), `X` quasi-compact and quasi-separated, `j` a quasi-compact open
 immersion, `W` closed with quasi-compact (empty) complement.  The lemma then gives the recollement
 `D_{qc}(X) → D_{qc}(X) → D_{qc,∅}(X)`. -/
-theorem lemma_A_4_nonVacuity (h06 : Tag06UQInput B S hS)
+theorem exists_recollement_dqcZ_of_isOpenImmersion_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) (hqs : AffineQuasiSeparatedInput B S hS)
     (hterm : ContainsTerminalInput.{u})
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :

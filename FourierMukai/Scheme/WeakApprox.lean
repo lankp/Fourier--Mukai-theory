@@ -31,8 +31,6 @@ Math. 233 (2024), 239--284, Theorem 3.2(i)--(iv), for qcqs schemes: compacts are
 supported perfect complexes, there is a single compact generator, the standard
 `t`-structure is preferred, and `D_qc,Z(X)` is weakly approximable.
 https://doi.org/10.4310/ACTA.2024.v233.n2.a2 .  Noetherianity is not needed.
-
-Found by a member of the Ultramath run `smwuyellz` (direction D5).
 -/
 
 @[expose] public section

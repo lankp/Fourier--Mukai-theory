@@ -45,11 +45,12 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline st
   morphism from a field to a quasi-separated space is quasi-affine,
   `Points.Representative.isQuasiAffineHom_hom`).
   The statement hypothesis `RelPerfect.Lemma44Statement` is proved in `SpacesVerified`.
-* **Corollary 1.4** (`Corollary14Statement`, `Spaces/Dbcoh/Corollary14.lean`): the base space is
+* **Corollary 1.4** (`RelativelyPerfectIffPreservesStatement`, `Spaces/Dbcoh/Corollary14.lean`): the
+  base space is
   Noetherian and its identity proper (`nonVacuity_proposition_6_8`), and the zero kernel lies in
   `D^-_coh` (`nonVacuity_lemma_6_14`).
 * **Corollary 6.18** (`corollary_6_18`, `Spaces/Dbcoh/Corollary618.lean`) and **Theorem 1.5**
-  (`theorem_1_5`, `Spaces/Dbcoh/Theorem15.lean`): Setup 2.20 is satisfiable
+  (`isRelPerfOver_baseChangeKernel_tfae`, `Spaces/Dbcoh/Theorem15.lean`): Setup 2.20 is satisfiable
   (`Statements.setup_hypotheses_satisfiable`), the zero kernel lies in `D^b_coh` and is relatively
   perfect over both factors (`nonVacuity_lemma_6_14`), and the four conditions of Theorem 1.5
   hold for it (`nonVacuity_prop_6_15`, `nonVacuity_faithfullyFlat`).  A Noetherian algebraic

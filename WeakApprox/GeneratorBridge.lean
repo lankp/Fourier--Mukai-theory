@@ -22,8 +22,6 @@ determines the exact relation.
   nonzero ghost (`isGenerator_iff_no_isGhostFromShifts`), and zero detection only covers
   the case where all maps into the target vanish.
 
-Found by a member of the Ultramath run `smwur4wqg` (direction D3).
-
 ## Main definitions
 
 * `RelativeWeakApprox.IsPaperGenerator`: The generation condition in Section 2.1.2 of Lank--Pauwels:

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Locus.Proposition128
 import Spaces.Dbcoh.NonVacuity
 import Spaces.Conservative.NonVacuity
@@ -9,11 +12,13 @@ import Spaces.Conservative.NonVacuity
 CLAUDE.md, verification step 5: every hypothesis-carrying notion of `Spaces/Locus/` is
 satisfiable.
 
-* **Proposition 12.8** (`proposition_12_8`, `prop:relatively_perfect_locus`): its hypotheses are
+* **Proposition 12.8** (`isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`,
+  `prop:relatively_perfect_locus`): its hypotheses are
   those of Setup 2.20, satisfiable by `Statements.setup_hypotheses_satisfiable` (the base space of
   an affine locally Noetherian scheme, identity morphisms), with the zero kernel
   `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`; for it both loci are all of `|S'|`
-  (`nonVacuity_proposition_12_8`), so the loci are not empty for trivial reasons.
+  (`isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd_nonVacuity`), so the loci are not empty for
+  trivial reasons.
 * **Lemma 6.7** (`Lemma67Statement`, a premise): its hypotheses hold for `E = 0` on every
   Noetherian algebraic space, and then the set in its conclusion is all of `|X|`
   (`perfectFibreLocus_of_isZero`).
@@ -46,7 +51,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Non-vacuity of Proposition 12.8**: a zero kernel lies in `D^b_coh(Y₁ ×_{S'} Y₂)` and both
 of its relatively perfect loci are all of `|S'|`. -/
-theorem nonVacuity_proposition_12_8 {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
+theorem isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd_nonVacuity {S' Y₁ Y₂ : AlgebraicSpaces B S
+    hS} (f₁ : Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) :
     DbCoh _ K ∧ relPerfLocusFst f₁ f₂ K = Set.univ ∧ relPerfLocusSnd f₁ f₂ K = Set.univ := by
   refine ⟨DbCoh_of_isZero hK, Set.eq_univ_of_forall fun p => ?_, Set.eq_univ_of_forall fun p => ?_⟩

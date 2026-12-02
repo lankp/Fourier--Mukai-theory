@@ -23,8 +23,8 @@ default check.
 #check @RelativeFM.Spaces.Stacks.isWeakTriangulatedGenerator_singleton_iff
 #check @RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs
 #check @RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs
-#check @RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
-#check @RelativeFM.Spaces.Elliptic.theorem_1_7_of
+#check @RelativeFM.Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator
+#check @RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre
 #check @RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel
 #check @RelativeFM.Spaces.BaseChangeAdjoints.rightAdjointKernel_baseChange
 #check @RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel
@@ -38,8 +38,8 @@ default check.
 #print axioms RelativeFM.Spaces.Stacks.isWeakTriangulatedGenerator_singleton_iff
 #print axioms RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs
 #print axioms RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of
-#print axioms RelativeFM.Spaces.Elliptic.theorem_1_7_of
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator
+#print axioms RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.rightAdjointKernel_baseChange
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel

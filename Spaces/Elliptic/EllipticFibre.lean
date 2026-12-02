@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.SphericalFibre
 import Spaces.Elliptic.FibreCohomology
 import Spaces.Elliptic.Central
@@ -12,7 +15,8 @@ import Spaces.Elliptic.FibreGorenstein
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26),
 **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`), first paragraph of the proof, and
 Reminder 11.2 (`rem:elliptic_fibration`): the reduction of `EllipticFibreStatement`
-(`Spaces/Elliptic/SphericalFibre.lean`), the fibre premise of `theorem_1_7_of`, to statements about
+(`Spaces/Elliptic/SphericalFibre.lean`), the fibre premise of
+`isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`, to statements about
 a proper curve of genus one over a field.
 
 * `StructureEndPullbackStatement` (S5): on a proper genus-one curve `π : W ⟶ Spec k` over a

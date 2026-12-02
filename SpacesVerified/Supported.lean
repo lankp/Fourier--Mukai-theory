@@ -16,8 +16,8 @@ The eight tagged AxiomMath inputs of `Spaces/Supported/Inputs.lean` are proved h
 AxiomMath/Stacks declarations they name (commit `f56a316`), so that **GL26 Lemma A.9**
 (`lem:preferred_eq_class`), in the form of `Spaces.Supported.dqcZ_compactlyGenerated` (direct sums, a single
 compact perfect generator whose thick envelope is the compact objects, compact = perfect), holds
-with nothing assumed: `lemma_A_9_unconditional`, with the non-vacuity witness
-`lemma_A_9_affine_univ_unconditional`.
+with nothing assumed: `dqcZ_compactlyGenerated_unconditional`, with the non-vacuity witness
+`dqcZ_compactlyGenerated_nonVacuity_unconditional`.
 
 | input | Stacks | proved by |
 |---|---|---|
@@ -114,7 +114,7 @@ compact objects are exactly the perfect complexes.  `Spaces.Supported.dqcZ_compa
 inputs (08F3, 0AEC, 0AED, 0GFD and the direct-sum remark) and its two instance arguments
 (06UQ, `SupportTriangulatedInput`) proved.  The preferred-equivalence-class clause is
 `Spaces.Supported.tStructureEquivalent_stdT`. -/
-theorem lemma_A_9_unconditional (X : AlgebraicSpaces B S hS)
+theorem dqcZ_compactlyGenerated_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -132,7 +132,7 @@ theorem lemma_A_9_unconditional (X : AlgebraicSpaces B S hS)
 /-- **Non-vacuity of GL26 Lemma A.9**, unconditional: at an affine `X = h_{T₀}` with `Z = |X|`
 every hypothesis holds, and `D_{qc,|X|}(X)` has small direct sums and a compact perfect object
 (`Spaces.Supported.dqcZ_compactlyGenerated_nonVacuity` with its inputs proved). -/
-theorem lemma_A_9_affine_univ_unconditional
+theorem dqcZ_compactlyGenerated_nonVacuity_unconditional
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     HasCoproducts.{u} (DqcZ (representedSpace T₀) Set.univ) ∧
       ∃ P : DqcZ (representedSpace T₀) Set.univ,
@@ -152,5 +152,5 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.tag0GFD
 #print axioms RelativeFM.SpacesVerified.affineQuasiSeparatedYoneda
 #print axioms RelativeFM.SpacesVerified.containsTerminal
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_affine_univ_unconditional
+#print axioms RelativeFM.SpacesVerified.dqcZ_compactlyGenerated_unconditional
+#print axioms RelativeFM.SpacesVerified.dqcZ_compactlyGenerated_nonVacuity_unconditional

@@ -22,7 +22,8 @@ compact object of `D_{qc,S}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0`.
 * `isCompactObject_obj_of_isCompactObject_dqcZ`: **GL26 Remark A.5**
   (`rmk:stacky_recollement_compacts_preserved_by_ishriek`) in the case used here: a compact object
   of `D_{qc,S}(X)` is compact in `D_qc(X)`.  The recollement is that of GL26 Lemma A.4
-  (`lemma_A_4`) for the open subspace with points `|X| ∖ S` and `W = |X|`; the inclusion of
+  (`exists_recollement_dqcZ_of_isOpenImmersion`) for the open subspace with points `|X| ∖ S` and
+  `W = |X|`; the inclusion of
   `D_{qc,S}(X)` is its `j_!` (GL26's `i_*`), whose right adjoint (GL26's `i^!`) preserves small
   coproducts.
 * `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ`,
@@ -48,7 +49,8 @@ open subspace of `X`.
 
 ## Assumptions
 
-The tagged AxiomMath inputs of `lemma_A_4` and of `exists_hom_obj_shift_eq_zero_of_isCompactObject`,
+The tagged AxiomMath inputs of `exists_recollement_dqcZ_of_isOpenImmersion` and of
+`exists_hom_obj_shift_eq_zero_of_isCompactObject`,
 and `OpenSubspaceQuasiCompactInput`, `Tag073BInput` (the open immersion with image `|X| ∖ T` is
 quasi-compact, `isQuasiCompact_ι_compl`); nothing else.
 -/
@@ -131,7 +133,8 @@ variable [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
 
 /-- **GL26 Remark A.5** (`rmk:stacky_recollement_compacts_preserved_by_ishriek`), for a given
 open immersion: if `j : U ⟶ X` is a quasi-compact open immersion with image `|X| ∖ T`, a compact
-object of `D_{qc,T}(X)` is compact in `D_qc(X)`.  The recollement of GL26 Lemma A.4 (`lemma_A_4`)
+object of `D_{qc,T}(X)` is compact in `D_qc(X)`.  The recollement of GL26 Lemma A.4
+(`exists_recollement_dqcZ_of_isOpenImmersion`)
 for `j` and `W = |X|` has `D_{qc,T}(X)` as its closed part and the inclusion as its `j_!`
 (GL26's `i_*`), which preserves compact objects (`Recollement.isCompactObject_jShriek_obj`);
 `D_{qc,|X|}(X) ≃ D_qc(X)`. -/
@@ -150,7 +153,8 @@ theorem isCompactObject_obj_of_isCompactObject_dqcZ_of_openImmersion (h08FA : Ta
     (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') : IsCompactObject.{u} G'.obj := by
   have hset : T = Set.univ ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ := by
     rw [hrange, compl_compl, Set.univ_inter]
-  obtain ⟨R, -, -, ⟨e⟩⟩ := lemma_A_4 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum
+  obtain ⟨R, -, -, ⟨e⟩⟩ := exists_recollement_dqcZ_of_isOpenImmersion h08FA h08F4 h0AFJ hpb hdisj
+      hres hcounit hperf h08F3 hsum
     h0AEC h0AED h079Q h0A8G hRAC hqcs hcpt hZ hXqc hXqs j hj hjqc Set.univ isClosed_univ
     (by rw [Set.compl_univ]; exact isCompact_empty)
   let G'' : DqcZ X (Set.univ ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ) :=
@@ -189,6 +193,26 @@ theorem isCompactObject_obj_of_isCompactObject_dqcZ (h08FA : Tag08FAInput B S hS
     hres hcounit hperf h08F3 hsum h0AEC h0AED h079Q h0A8G hRAC hqcs hcpt hZ hXqc hXqs
     (U := ⟨Uo.1.toFunctor, Uo.2.1⟩) (ObjectProperty.homMk Uo.1.ι) Uo.2.2
     (isQuasiCompact_ι_compl hqcO h073B hZ X hXqs T hT hTc) T hrange G' hG'
+
+/-- **Remark A.5** (`rmk:stacky_recollement_compacts_preserved_by_ishriek`).  In Lemma A.4
+(`lem:spacey_recollement`): for a quasi-compact open immersion `j : U ⟶ X` and `W ⊆ |X|` closed
+(`W = |X|` for the first recollement of the lemma), let `R` be a recollement
+`D_{qc,|j|⁻¹ W}(U) → D_{qc,W}(X) → D_{qc,W ∩ Z}(X)`, `Z = |X| ∖ |U|`, such as the one that
+`exists_recollement_dqcZ_of_isOpenImmersion` constructs for `X` quasi-compact quasi-separated and
+`W` with quasi-compact complement.  Then `i^!` preserves small coproducts, and so `i_*` preserves
+compact objects.  In `Recollement`'s notation GL26's `i_*` is `R.jShriek` and `i^!` is
+`R.jStar`: `R.jStar` has the right adjoint `R.jUpper`, and
+`Recollement.isCompactObject_jShriek_obj` (Neeman 1996, the proof of `⟹` of Theorem 5.1, which
+does not use compact generation). -/
+@[paper GL26 "rmk:stacky_recollement_compacts_preserved_by_ishriek"]
+theorem preservesColimitsOfShape_jStar_and_isCompactObject_jShriek_obj
+    {U X : AlgebraicSpaces B S hS} (j : U ⟶ X) (W : Set (points B S hS X.1))
+    (R : Recollement (DqcZ U (pointsMap B S hS U.1 j.hom ⁻¹' W)) (DqcZ X W)
+      (DqcZ X (W ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ))) :
+    (∀ J : Type u, PreservesColimitsOfShape (Discrete J) R.jStar) ∧
+      ∀ M, IsCompactObject.{u} M → IsCompactObject.{u} (R.jShriek.obj M) := by
+  have := R.jStarAdj.leftAdjoint_preservesColimits.{u, u}
+  exact ⟨fun J => inferInstance, fun M hM => R.isCompactObject_jShriek_obj hM⟩
 
 /-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms in `D(𝒪_X)`: for `X` a
 quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement

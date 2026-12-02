@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.EvaluationOfAdjunction
 import Mathlib.CategoryTheory.Triangulated.Subcategory
 
@@ -112,8 +115,8 @@ theorem res_distinguished
     change (Q.ι.map ((resConn Q hG hT γ).app A) ≫
         (Q.ι.commShiftIso (1 : ℤ)).hom.app ((resFunctor Q G hG).obj A)) ≫
           (shiftFunctor D₀ (1 : ℤ)).map (𝟙 (G.obj A.obj)) = 𝟙 (T.obj A.obj) ≫ γ.app A.obj
-    refine (congrArg (fun t => (t ≫ (Q.ι.commShiftIso (1 : ℤ)).hom.app ((resFunctor Q G hG).obj A)) ≫
-      (shiftFunctor D₀ (1 : ℤ)).map (𝟙 (G.obj A.obj))) h).trans ?_
+    refine (congrArg (fun t => (t ≫ (Q.ι.commShiftIso (1 : ℤ)).hom.app ((resFunctor Q G hG).obj A))
+      ≫ (shiftFunctor D₀ (1 : ℤ)).map (𝟙 (G.obj A.obj))) h).trans ?_
     refine (congrArg (_ ≫ ·) ((shiftFunctor D₀ (1 : ℤ)).map_id _)).trans
       ((Category.comp_id _).trans ((Category.assoc _ _ _).trans ?_))
     exact (congrArg (γ.app A.obj ≫ ·) ((Q.ι.commShiftIso (1 : ℤ)).inv_hom_id_app _)).trans

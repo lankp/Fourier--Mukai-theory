@@ -38,8 +38,6 @@ on sheaves of modules over schemes and proves, at the sheaf level:
 `OpenClosedRecollement` and `ConcreteOpenClosedRecollement` then package the
 open/closed data on top of `WeakApprox.Recollement`, including both gluing
 triangles, with concrete comparison isomorphisms for the three open functors.
-
-Found by a member of the Ultramath run `smwuyku7t` (direction R3).
 -/
 
 @[expose] public section

@@ -56,7 +56,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 set_option maxHeartbeats 400000 in
 -- `Φ_K = Rp₂_* ∘ (- ⊗ K) ∘ Lp₁^*` on `D_qc`, its shift structure and its right adjoint are large
 set_option synthInstance.maxHeartbeats 400000 in
--- the shift structure of `Φ_K` (as in `lemma_10_9_core`)
+-- the shift structure of `Φ_K` (as in `tfae_fFOrEquivOn_dqc_dbCoh_perf_core`)
 /-- **Remark 2.7** (`rem:rel_perfect_is_free`), from Remark 2.6 (`h26`), Corollary 1.4 (`h14`) and
 Lemma 6.1 (`h61`): for `f_i : Y_i ⟶ S'` proper morphisms of Noetherian algebraic spaces and
 `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, if `Φ_K` induces an equivalence on `D_qc`, `D^-_coh`, `D^b_coh` or
@@ -64,7 +64,7 @@ Lemma 6.1 (`h61`): for `f_i : Y_i ⟶ S'` proper morphisms of Noetherian algebra
 adjoint on `D_qc`, so Remark 2.6 applies and reduces to the case of `D_qc`
 (`Openness.remark_2_7_dqc`). -/
 theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
-    (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
+    (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
     (hpush : ProperPushforwardMinusCohInput B S hS) (h06 : Tag06UQInput B S hS)
     (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : SupportTriangulatedInput B S hS)
     (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h08F4 : Tag08F4Input B S hS)

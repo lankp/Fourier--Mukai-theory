@@ -121,7 +121,7 @@ noncomputable def jShriekAdj (A : Type u) [CommRing A] (f : A) :
 
 /-- Shift compatibility of local cohomology, inherited from the supported
 inclusion through the adjunction. -/
-noncomputable instance jStar_commShift (A : Type u) [CommRing A] (f : A) :
+noncomputable instance jStarCommShift (A : Type u) [CommRing A] (f : A) :
     (jStar A f).CommShift ℤ :=
   (jShriekAdj A f).rightAdjointCommShift ℤ
 
@@ -159,7 +159,7 @@ noncomputable instance derivedFunctor_exact (A : Type u) [CommRing A] (f : A) :
 #print axioms jStar
 #print axioms jStarFactors
 #print axioms jShriekAdj
-#print axioms jStar_commShift
+#print axioms jStarCommShift
 #print axioms jShriekAdj_commShift
 #print axioms jStar_exact
 #print axioms derivedFunctor_commShift

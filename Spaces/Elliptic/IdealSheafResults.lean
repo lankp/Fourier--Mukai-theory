@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.DescentPremises
 import Spaces.Elliptic.Proposition114
@@ -16,11 +19,14 @@ proofs handle it; `nonempty_diagIdeal_iso` (`Spaces/Elliptic/IdealSheaf.lean`) i
 for `f` proper.  This file transports the three results along that isomorphism (relative
 perfectness, derived pullback and `Φ` are invariant under isomorphisms of kernels):
 
-* `lemma_11_1_idealSheaf`: **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) for `𝓘_{Δ_f}`;
-* `proposition_11_4_idealSheaf`: **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) for
+* `isRelativelyPerfect_fst_snd_idealSheaf`: **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`)
+  for `𝓘_{Δ_f}`;
+* `nonempty_baseChangeKernel_idealSheaf_iso`: **Proposition 11.4**
+  (`prop:derived_pullback_ideal_sheaf`) for
   `𝓘_{Δ_f}` (`f` proper and flat, any `t`);
-* `theorem_1_7_idealSheaf`: **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`) for
-  `𝓘_{Δ_f}`, from `Statements.theorem_1_7SpacesStatement`.
+* `isEquivalenceOn_transformOver_idealSheaf_of_diagIdeal`: **Theorem 1.7**
+  (`thm:elliptic_fibration_autoequivalence`) for
+  `𝓘_{Δ_f}`, from `Statements.EllipticFibrationAutoequivalenceStatement`.
 -/
 
 noncomputable section
@@ -60,25 +66,29 @@ variable (h06UQ : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
 include h06UQ h08F4 h08FA hIN hex hle in
 /-- **Lemma 11.1** (`lem:ideal_sheaf_relatively_perfect`) for the ideal sheaf: for `f : Y ⟶ X`
 proper and flat, `𝓘_{Δ_f}` is relatively perfect for both projections `Y ×_X Y ⟶ Y`.  From
-`lemma_11_1_of` (for `C_f`), the shift `𝓘 ≅ C_f[-1]` and `nonempty_diagIdeal_iso`.
+`isRelativelyPerfect_fst_snd_diagCone` (for `C_f`), the shift `𝓘 ≅ C_f[-1]` and
+`nonempty_diagIdeal_iso`.
 
-Deviation (stronger): as `lemma_11_1_of`, `Y` is not assumed quasi-compact and
-quasi-separated. -/
-theorem lemma_11_1_idealSheaf {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsProperHom f)
+As for `isRelativelyPerfect_fst_snd_diagCone`, `Y` is not assumed quasi-compact and quasi-separated.
+-/
+@[paper GL26 "lem:ideal_sheaf_relatively_perfect" "for the ideal sheaf, Y not assumed qcqs"]
+theorem isRelativelyPerfect_fst_snd_idealSheaf {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf :
+    IsProperHom f)
     (hfl : IsFlatHom f) :
     IsRelativelyPerfect (pullback.fst f f) (idealSheaf f) ∧
       IsRelativelyPerfect (pullback.snd f f) (idealSheaf f) := by
   obtain ⟨e⟩ := nonempty_diagIdeal_iso f hf
-  have h := lemma_11_1_of f h06UQ h08F4 h08FA hIN hex hle hf hfl
+  have h := isRelativelyPerfect_fst_snd_diagCone f h06UQ h08F4 h08FA hIN hex hle hf hfl
   exact ⟨isRelativelyPerfect_of_iso _ e (isRelativelyPerfect_shift h06UQ _ h.1 (-1)),
     isRelativelyPerfect_of_iso _ e (isRelativelyPerfect_shift h06UQ _ h.2 (-1))⟩
 
 /-- **Proposition 11.4** (`prop:derived_pullback_ideal_sheaf`) for the ideal sheaf: for
 `f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}` with
-`f' : Y ×_X T ⟶ T`.  From `proposition_11_4_of` (for `diagIdeal`) and `nonempty_diagIdeal_iso`
+`f' : Y ×_X T ⟶ T`.  From `nonempty_baseChangeKernel_diagIdeal_iso` (for `diagIdeal`) and
+`nonempty_diagIdeal_iso`
 for `f` and for `f'` (proper by base change).  This is the statement as printed. -/
 @[paper GL26 "prop:derived_pullback_ideal_sheaf"]
-theorem proposition_11_4_idealSheaf (hIR : Mates.Tag08IRInput B S hS)
+theorem nonempty_baseChangeKernel_idealSheaf_iso (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) {X Y T : AlgebraicSpaces B S hS} (f : Y ⟶ X) (t : T ⟶ X)
     (hf : IsProperHom f) (hfl : IsFlatHom f) :
@@ -87,14 +97,16 @@ theorem proposition_11_4_idealSheaf (hIR : Mates.Tag08IRInput B S hS)
     (isProper_isStableUnderBaseChange B S hS).of_isPullback (IsPullback.of_hasPullback f t) hf
   obtain ⟨e⟩ := nonempty_diagIdeal_iso f hf
   obtain ⟨e'⟩ := nonempty_diagIdeal_iso (pullback.snd f t) hf'
-  obtain ⟨κ⟩ := proposition_11_4_of f t hIR hU hsymm hid hf hfl
+  obtain ⟨κ⟩ := nonempty_baseChangeKernel_diagIdeal_iso f t hIR hU hsymm hid hf hfl
   exact ⟨(pull (cubeMap f f t)).mapIso e.symm ≪≫ κ ≪≫ e'⟩
 
 /-- **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`) for the ideal sheaf: if
-`theorem_1_7SpacesStatement` holds (stated for `diagIdeal f = C_f[-1]`), then for every elliptic
+`EllipticFibrationAutoequivalenceStatement` holds (stated for `diagIdeal f = C_f[-1]`), then for
+every elliptic
 `X`-fibration `f : Y ⟶ X`, `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`, with
 `𝓘_{Δ_f}` the ideal sheaf of the diagonal in degree zero. -/
-theorem theorem_1_7_idealSheaf (h : theorem_1_7SpacesStatement B S hS)
+theorem isEquivalenceOn_transformOver_idealSheaf_of_diagIdeal (h :
+    EllipticFibrationAutoequivalenceStatement B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsEllipticFibration hZ f) :
     IsEquivalenceOn (DbCoh Y) (DbCoh Y) (transformOver f f (idealSheaf f)) :=

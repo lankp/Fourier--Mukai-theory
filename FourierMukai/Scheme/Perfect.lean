@@ -30,8 +30,6 @@ import Mathlib.CategoryTheory.Triangulated.Subcategory
   envelope of the structure sheaf, `AffinePerfectCharacterization` stating the
   two agree, and `affineThickGenerated_le_perfect` proving one inclusion under
   the interfaces.  The equality itself is explicitly not proved.
-
-Found by a member of the Ultramath run `smwuyku7t` (direction R2).
 -/
 
 @[expose] public section

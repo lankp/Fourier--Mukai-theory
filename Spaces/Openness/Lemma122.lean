@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Openness.CubeComposition
 import Spaces.DescentAscent.Proposition1011
 import Spaces.Dbcoh.Theorem616
@@ -18,11 +21,14 @@ over each `Y_i`.  The condition that `Φ_K` is fully faithful (resp. an equivale
 
 ## What is proved
 
-* `lemma_12_2_of : Statements.lemma_12_2Statement B S hS`, the statement of
+* `fFOrEquivOn_fibreTransform_iff_of_point_eq_of_descent :
+  Statements.FibreRepresentativeIndependenceStatement B S hS`, the statement of
   `Spaces/Statements/Main.lean`, from Proposition 10.11 (1)
-  (`DescentAscent.Proposition1011OneStatement`, a premise) and Corollary 9.4
-  (`BaseChangeAdjoints.Corollary94Statement`, a premise used only for "an equivalence").
-* `lemma_12_2_fullyFaithful`: the fully faithful case, without Corollary 9.4.
+  (`DescentAscent.DescentDbCohQuasiAffineFaithfullyFlatStatement`, a premise) and Corollary 9.4
+  (`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`, a premise used only for "an
+  equivalence").
+* `fFOrEquivOn_fibreTransform_iff_of_point_eq_fullyFaithful`: the fully faithful case, without
+  Corollary 9.4.
 * `fFOrEquivOn_fibreTransform_of_point_eq`: the implication for two representatives.
 
 ## Proof (GL26's)
@@ -47,8 +53,9 @@ stated for both cases this is the same argument as for full faithfulness, Lemma 
 
 ## Premises
 
-`DescentAscent.Proposition1011OneStatement` (Proposition 10.11 (1));
-`BaseChangeAdjoints.Corollary94Statement` (equivalences only); `h312`, `h44`, `h32` (GL26
+`DescentAscent.DescentDbCohQuasiAffineFaithfullyFlatStatement` (Proposition 10.11 (1));
+`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement` (equivalences only); `h312`, `h44`, `h32`
+(GL26
 Proposition 3.12, Lemma 4.4, Lemma 3.2, proved in `SpacesVerified`); the tagged AxiomMath inputs
 of `Spaces/DescentAscent/Proposition1012.lean` and `Supported.AffineQuasiSeparatedInput`.
 
@@ -107,7 +114,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h32 : Conservative.Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
-  (h1011 : Proposition1011OneStatement B S hS)
+  (h1011 : DescentDbCohQuasiAffineFaithfullyFlatStatement B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
@@ -123,7 +130,7 @@ theorem fFOrEquivOn_fibreTransform_of_point_eq (hS' : IsNoetherianSpace hZ S')
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
     (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) (equiv : Bool)
-    (h94 : equiv = true → BaseChangeAdjoints.Corollary94Statement B S hS)
+    (h94 : equiv = true → BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
     (x y : Representative S') (hxy : x.point = y.point)
     (h : FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) :
     FFOrEquivOn equiv (Dqc _) (Dqc _) (fibreTransform f₁ f₂ y.hom K) := by
@@ -185,7 +192,8 @@ theorem fFOrEquivOn_fibreTransform_of_point_eq (hS' : IsNoetherianSpace hZ S')
   have hYb₂ := isNoetherianSpace_of_isProperHom hN hZ
     (pullback.snd (pullback.snd f₂ y.hom) (fieldMap b)) hr (isProperHom_snd (isProperHom_snd hf₂))
   -- Lemma 10.9 over `Spec ℓ` and over `Spec k'`
-  have hLr := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
+  have hLr := tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
+      h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
     hLE hGE hGEt hLEt hpp hZ (pullback.snd (pullback.snd f₁ y.hom) (fieldMap b))
     (pullback.snd (pullback.snd f₂ y.hom) (fieldMap b)) hr hYb₁ hYb₂
@@ -194,7 +202,8 @@ theorem fFOrEquivOn_fibreTransform_of_point_eq (hS' : IsNoetherianSpace hZ S')
     (isProperHom_snd (isProperHom_snd hf₂))
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback _ _) hfly₂)
     (h4 (cubeMap _ _ (fieldMap b)) _ hKyq) (h08H4 (cubeMap _ _ (fieldMap b)) _ hKypc) hKb₁ hKb₂
-  have hLy := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
+  have hLy := tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
+      h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO
     hLE hGE hGEt hLEt hpp hZ (pullback.snd f₁ y.hom) (pullback.snd f₂ y.hom) hy hYy₁ hYy₂
     (isProperHom_snd hf₁) hfly₁ (isProperHom_snd hf₂) hfly₂ hKyq hKypc hKy₁ hKy₂
@@ -218,7 +227,8 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h0
 let `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`.  For two
 representatives `x`, `y` of one point of `|S'|`, the fibre transform at `x` is fully faithful on
 `D_qc` iff the fibre transform at `y` is.  From Proposition 10.11 (1) (`h1011`). -/
-theorem lemma_12_2_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem fFOrEquivOn_fibreTransform_iff_of_point_eq_fullyFaithful (hS' : IsNoetherianSpace hZ S')
+    (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
     (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K)
@@ -275,8 +285,10 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h0
 only for "an equivalence"): in Setup 2.20, for `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and
 relatively perfect over each `Y_i`, whether `Φ_K` is fully faithful (resp. an equivalence) at
 `p ∈ |S'|` does not depend on the representative of `p`. -/
-theorem lemma_12_2_of (h1011 : Proposition1011OneStatement B S hS)
-    (h94 : BaseChangeAdjoints.Corollary94Statement B S hS) : lemma_12_2Statement B S hS :=
+theorem fFOrEquivOn_fibreTransform_iff_of_point_eq_of_descent (h1011 :
+    DescentDbCohQuasiAffineFaithfullyFlatStatement B S hS)
+    (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS) :
+        FibreRepresentativeIndependenceStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ _ hKq hKpc h1 h2 equiv x y hxy =>
     ⟨fFOrEquivOn_fibreTransform_of_point_eq h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
         h312 h4 h5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA

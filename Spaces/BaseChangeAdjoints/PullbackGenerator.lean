@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.AppendixA.Support
 import Spaces.Dbcoh.Converse
 import Spaces.BoxGeneration.Lemma54
@@ -10,8 +13,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`): "since `g'` is quasi-affine,
 `L(g')^*P` is a compact generator of `D_qc(X')` by Lemma A.7 (`lem:pullback_compact_generator`)".
 
-* `LemmaA7Statement`: GL26 Lemma A.7 as a statement, with the binders of
-  `SpacesVerified.lemma_A_7_unconditional` (where it is proved).  Elaborated in the instance
+* `PullbackCompactGeneratorStatement`: GL26 Lemma A.7 as a statement, with the binders of
+  `SpacesVerified.isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`
+  (where it is proved).  Elaborated in the instance
   environment of `Spaces/AppendixA/`.
 * `isCompactGeneratorQc_pullQc`: its case `W = |X|`, in the language of `IsCompactGeneratorQc`
   (`BoxGeneration`, used by Lemma 5.13): `Lf^*P` is a compact generator of `D_qc(Y)` for `f`
@@ -51,11 +55,14 @@ variable (h08F4 : Tag08F4Input B S hS) (hpb : PullbackSupportInput B S hS)
 /-- **Lemma A.7** (`lem:pullback_compact_generator`), as a statement: for `f : Y ⟶ X` quasi-affine
 between quasi-compact quasi-separated algebraic spaces and `W ⊆ |X|` closed with quasi-compact
 complement, if `G` is a compact generator of `D_{qc,W}(X)` then `Lf^*G` is a compact generator of
-`D_{qc,f⁻¹(W)}(Y)`.  The binders are those of `SpacesVerified.lemma_A_7_unconditional`, with the
+`D_{qc,f⁻¹(W)}(Y)`.  The binders are those of
+`SpacesVerified.isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`,
+with the
 inputs `Tag08F4Input`, `PullbackSupportInput` of `pullZ` and the triangulated-subcategory instances
-as arguments (as in `AppendixA.lemma_A_7_of_conservative`); `SpacesVerified` proves it
-(`lemma_A_7_unconditional`). -/
-def LemmaA7Statement : Prop :=
+as arguments (as in `AppendixA.isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative`);
+`SpacesVerified` proves it
+(`isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`). -/
+def PullbackCompactGeneratorStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     [(qcohDerived Y).IsTriangulated] [(qcohDerived X).IsTriangulated]
     [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS Y.1 Y.2 T)]
@@ -75,8 +82,8 @@ include h06 hsuppT h0AED h09M8 hpp in
 /-- **Lemma A.7 at `W = |X|`**: for `f : Y ⟶ X` quasi-affine between quasi-compact quasi-separated
 algebraic spaces, `Lf^*P` is a compact generator of `D_qc(Y)` (`IsCompactGeneratorQc`) whenever `P`
 is one of `D_qc(X)`.  Compactness: `Lf^*P` is perfect (Stacks 08H6) and Stacks 09M8; generation:
-`LemmaA7Statement` at `W = |X|` (`D_{qc,|X|}(X) = D_qc(X)`). -/
-theorem isCompactGeneratorQc_pullQc (hA7 : LemmaA7Statement h08F4 hpb)
+`PullbackCompactGeneratorStatement` at `W = |X|` (`D_{qc,|X|}(X) = D_qc(X)`). -/
+theorem isCompactGeneratorQc_pullQc (hA7 : PullbackCompactGeneratorStatement h08F4 hpb)
     (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)

@@ -21,7 +21,8 @@ and with every input and premise proved:
 * `isPseudoCoherent_push_of_isProper_unconditional`: proper pushforward preserves pseudo-coherence
   (`Openness.isPseudoCoherent_push_of_isProper`);
 * **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`), `remark_2_7_dqc_unconditional`:
-  `Openness.remark_2_7_dqc` with Corollary 1.4 (`Section6.corollary_1_4_unconditional`) and
+  `Openness.remark_2_7_dqc` with Corollary 1.4
+  (`Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional`) and
   Lemma 6.1 (`Dbcoh.lemma61Statement_of_lemma_6_1` with its inputs proved).
 
 Statements are those of `Spaces/Openness/`.  Non-vacuity: `Spaces/Openness/NonVacuity.lean`
@@ -84,7 +85,9 @@ theorem remark_2_7_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K)
     (hKe : IsEquivalenceOn (Spaces.Dqc Y₁) (Spaces.Dqc Y₂) (transformOver f₁ f₂ K)) :
     IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K :=
-  Openness.remark_2_7_dqc (h14 := Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
+  Openness.remark_2_7_dqc (h14 :=
+      Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional (B := B) (S := S) (hS
+          := hS))
     (h61 := Dbcoh.lemma61Statement_of_lemma_6_1 (tag08F3 B S hS) (supportedDirectSums B S hS)
       (tag0GFD B S hS) (stepInputs B S hS) (perfectQcohSupported B S hS)
       (supportTriangulated B S hS))

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.BaseChangeMates
 
 /-!
@@ -14,7 +17,7 @@ commutative squares pasted horizontally, with right adjoints `f^×`, `(f')^×`, 
 
 * `θ_rect` is invertible (`isIso_theta_vert_comp`, from Lemma 7.17 (1)), and
 * `β_rect = (β_l Lh^*) ∘ (L(g')^* β_r)` under `L(g' ≫ g)^* ≅ L(g')^* Lg^*` and
-  `L(h' ≫ h)^* ≅ L(h')^* Lh^*` (`lemma_7_21_beta`).
+  `L(h' ≫ h)^* ≅ L(h')^* Lh^*` (`beta_vert_comp`).
 
 Proof: the paper's first proof.  By Lemma-Definition 7.15 (1), `β` is the right mate of `θ⁻¹` with
 respect to `Rf_* ⊣ f^×`; by Lemma 7.17 (1), `θ_rect⁻¹` is the pasting of `θ_r⁻¹` and `θ_l⁻¹`; and
@@ -27,7 +30,7 @@ spaces, is in `Spaces/Mates/BaseChange.lean`.
 ## Non-vacuity
 
 The constant `PullPushData` (`constPullPushData`) has invertible `θ` for every square and right
-adjoints `𝟭`; `lemma_7_21_beta_const` applies the lemma to it.
+adjoints `𝟭`; `beta_vert_comp_const` applies the lemma to it.
 -/
 
 noncomputable section
@@ -77,7 +80,7 @@ invertible `θ_l`, `θ_r`: the `^*`-`^×` base change map of the rectangle is, u
 Proof (the paper's first proof): `β` is the right mate of `θ⁻¹` (Lemma-Definition 7.15 (1)),
 `θ_rect⁻¹` is the pasting of `θ_r⁻¹` and `θ_l⁻¹` (Lemma 7.17 (1)), and mates commute with
 pasting (Mathlib's `mateEquiv_vcomp`, the part of Lemma 7.8 used). -/
-theorem lemma_7_21_beta (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
+theorem beta_vert_comp (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
     (cf : P.push f ⊣ Cf) (cf' : P.push f' ⊣ Cf') (cf'' : P.push f'' ⊣ Cf'')
     [IsIso (P.theta sl)] [IsIso (P.theta sr)] [IsIso (P.theta (sl.vert_comp sr))] :
     P.beta (sl.vert_comp sr) cf cf'' =
@@ -105,7 +108,7 @@ universe v u v₁ u₁
 /-- **Non-vacuity of Lemma 7.21 (2)**: in the constant `PullPushData` every `θ` is invertible and
 `𝟭 ⊣ 𝟭` is a right adjoint of every `Rf_*`, so the lemma applies to every pair of composable
 commutative squares. -/
-theorem lemma_7_21_beta_const (S : Type u) [Category.{v} S] (C : Type u₁) [Category.{v₁} C]
+theorem beta_vert_comp_const (S : Type u) [Category.{v} S] (C : Type u₁) [Category.{v₁} C]
     {X'' X' X Y'' Y' Y : S} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'} {h : Y' ⟶ Y}
     {f'' : X'' ⟶ Y''} {f' : X' ⟶ Y'} {f : X ⟶ Y} (sl : CommSq f'' g' h' f')
     (sr : CommSq f' g h f) :
@@ -121,6 +124,6 @@ theorem lemma_7_21_beta_const (S : Type u) [Category.{v} S] (C : Type u₁) [Cat
               (Adjunction.id (C := C)) (Adjunction.id (C := C))) ≫
             (Functor.associator _ _ _).inv ≫
             whiskerRight ((constPullPushData S C).pullComp h' h).inv (𝟭 C) :=
-  (constPullPushData S C).lemma_7_21_beta sl sr Adjunction.id Adjunction.id Adjunction.id
+  (constPullPushData S C).beta_vert_comp sl sr Adjunction.id Adjunction.id Adjunction.id
 
 end RelativeFM.BaseChangeMates

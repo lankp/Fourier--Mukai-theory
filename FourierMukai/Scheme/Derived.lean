@@ -22,8 +22,6 @@ Proved: iso-, zero- and shift-closure, and closure under cones and retracts when
 `Qcoh(X)` is a Serre class (instance arguments); the affine case `Qcoh(Spec R)` is proved
 closed under coproducts outright.  `QCohSerre.lean` reduces the cone closure to extension
 closure alone (Stacks 01LA(6)); arbitrary subobject closure fails for `Spec ℤ`.
-
-Found by a member of the Ultramath run `smwuyku7t` (direction R1).
 -/
 
 noncomputable section

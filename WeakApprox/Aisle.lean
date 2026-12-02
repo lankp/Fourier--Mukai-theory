@@ -15,7 +15,7 @@ Lemma 3.3 of
 in a distinguished triangle `E ⟶ F ⟶ D ⟶ E⟦1⟧` with `F ∈ T^{≤0}` and
 `D ∈ T^{≤-m}` for some `m ≥ 1`, one has `E ∈ T^{≤0}`.
 
-The proof, found by a member of the Ultramath run `smwufzlp4`, is one application
+The proof is one application
 of `TStructure.isLE₂` to the inversely rotated triangle `D⟦-1⟧ ⟶ E ⟶ F`.
 
 ## Main results

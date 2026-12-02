@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.Inputs
 import Spaces.BaseChangeAdjoints.MonoidalMate
 import Spaces.Mates.MonoidalPull
@@ -27,7 +30,8 @@ of `L(-)^*` is monoidal (GL26 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`, monoida
 
 ## Inputs
 
-* `Mates.PullTensorCompInput` (`Spaces/Mates/Inputs.lean`): Stacks 07A4 is compatible with the compositors of 0D6D;
+* `Mates.PullTensorCompInput` (`Spaces/Mates/Inputs.lean`): Stacks 07A4 is compatible with the
+  compositors of 0D6D;
   AxiomMath's `smallEtaleDerivedPullbackTensorIso_comp`.
 * `Mates.PullTensorAssocInput` (for `pullMonoidal`), `BaseChange.CompIsoAgreeInput` (two
   spellings of 0D6D), Stacks 08F4, 08F5, 08FA (for `D_qc`).

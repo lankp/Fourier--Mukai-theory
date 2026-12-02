@@ -42,8 +42,6 @@ rendering used in Lemma 4.3(2).
   coproducts;
 * `isCompactAb_leftAdjoint_obj'`: Neeman's adjoint criterion in the `Ab`
   rendering.
-
-Found by a member of the Ultramath run `smwuoh1xz` (direction D1).
 -/
 
 @[expose] public section

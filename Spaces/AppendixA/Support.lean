@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.AppendixA.Gluing
 import Spaces.LP26.Recollement
 import Spaces.Conservative.QuasiAffine
@@ -19,9 +22,11 @@ Appendix A, over algebraic spaces.
 * **Lemma A.7** (`lem:pullback_compact_generator`): for `f` quasi-affine and `W ⊆ |X|` closed
   with quasi-compact complement, `Lf^* G` compactly generates `D_{qc,f⁻¹(W)}(Y)` whenever `G`
   compactly generates `D_{qc,W}(X)`.  Proved for every `f` such that `Rf_*` is conservative on
-  `D_qc(Y)` (`lemma_A_7_of_conservative`, the form of GL26's proof), hence for every `f` given
+  `D_qc(Y)` (`isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative`, the form of GL26's
+  proof), hence for every `f` given
   with a factorization `f = j ≫ p`, `j` a quasi-compact open immersion and `p` affine
-  (`lemma_A_7_of_factorization`, through `Conservative.lemma_3_2_of_factorization`).
+  (`isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization`, through
+  `Conservative.lemma_3_2_of_factorization`).
 
 ## Proofs
 
@@ -38,8 +43,10 @@ Appendix A, over algebraic spaces.
 ## Scope
 
 A.7 is proved here for a quasi-affine `f` given with a factorization `f = j ≫ p`
-(`lemma_A_7_of_factorization`), and for `f` with `Rf_*` conservative on `D_qc`
-(`lemma_A_7_of_conservative`): GL26's Lemma 3.2 is unconditional only in `SpacesVerified`
+(`isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization`), and for `f` with `Rf_*`
+conservative on `D_qc`
+(`isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative`): GL26's Lemma 3.2 is
+unconditional only in `SpacesVerified`
 (`lemma_3_2_unconditional`, Stacks 081X and 086S, whose modules are outside the `Spaces` import
 closure), where the unconditional form is assembled.
 
@@ -48,7 +55,8 @@ closure), where the unconditional form is assembled.
 Tagged AxiomMath inputs only: `Spaces.Tag08F4Input`, `Spaces.Tag08FAInput`,
 `LP26.PullbackSupportInput`, `LP26.Tag0AFJInput`, `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`,
 `LP26.PerfectPullbackInput`, `LP26.CompactComplPreimageInput`, `Supported.Tag0AEDInput`, and for
-`lemma_A_7_of_factorization` those of `Conservative.lemma_3_2_of_factorization`.
+`isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization` those of
+`Conservative.lemma_3_2_of_factorization`.
 -/
 
 noncomputable section
@@ -75,9 +83,10 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-! ### Lemma A.2 -/
 
 /-- **Lemma A.2** (`lem:support_for_pullback`).  Let `f : Y ⟶ X` be a morphism of algebraic
-spaces and `Z ⊆ |X|`.  Then `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)` (Stacks 08F4, 08GF).
-
-Deviation (stronger): `Z` is any subset of `|X|`; GL26 takes `Z` closed. -/
+spaces and `Z ⊆ |X|` any subset (GL26 takes `Z` closed).  Then
+`Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)` (Stacks 08F4, 08GF).  The statement as printed is
+`SpacesVerified.pull_mem_dqc_supportedOn_preimage_of_isClosed`. -/
+@[paper GL26 "lem:support_for_pullback" "any subset Z"]
 theorem pull_mem_dqc_supportedOn_preimage (h08F4 : Tag08F4Input B S hS)
     (hpb : PullbackSupportInput B S hS) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (Z : Set (points B S hS X.1)) (E : D B S hS X) (hE : Dqc X E)
@@ -110,7 +119,8 @@ quasi-affine), and `W ⊆ |X|` closed with quasi-compact complement.  If `G` is 
 of `D_{qc,W}(X)`, then `Lf^* G` is a compact generator of `D_{qc,f⁻¹(W)}(Y)`.  This is GL26's
 proof; for quasi-affine `f` see the module docstring. -/
 @[paper GL26 "lem:pullback_compact_generator" "given the conservativity of Rf_*"]
-theorem lemma_A_7_of_conservative (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative (h08FA : Tag08FAInput B S hS)
+    (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (hperf : PerfectPullbackInput B S hS) (hcpt : CompactComplPreimageInput B S hS)
@@ -148,7 +158,8 @@ docstring).  For `Y`, `X` quasi-compact quasi-separated and `W ⊆ |X|` closed w
 complement, `L(j ≫ p)^* G` compactly generates `D_{qc,(j ≫ p)⁻¹(W)}(Y)` whenever `G` compactly
 generates `D_{qc,W}(X)`.  Conservativity: `Conservative.lemma_3_2_of_factorization`. -/
 @[paper GL26 "lem:pullback_compact_generator" "given a factorization"]
-theorem lemma_A_7_of_factorization (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization (h08FA : Tag08FAInput B S
+    hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (hperf : PerfectPullbackInput B S hS) (hcpt : CompactComplPreimageInput B S hS)
@@ -167,7 +178,8 @@ theorem lemma_A_7_of_factorization (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F
     (G : DqcZ X W) (hGc : IsCompactObject.{u} G) (hGg : IsPaperGenerator G) :
     IsCompactObject.{u} ((pullZ h08F4 hpb (j ≫ p) W).obj G) ∧
       IsPaperGenerator ((pullZ h08F4 hpb (j ≫ p) W).obj G) :=
-  lemma_A_7_of_conservative h08FA h08F4 h0AFJ hpb h073B h073B2 hperf hcpt h0AED hZ hYqc hYqs
+  isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative h08FA h08F4 h0AFJ hpb h073B h073B2
+      hperf hcpt h0AED hZ hYqc hYqs
     hXqc hXqs (j ≫ p)
     (fun E hE h => Conservative.lemma_3_2_of_factorization h08FA hcounit haff j p hj hjqc hp E hE h)
     W hW hWc G hGc hGg

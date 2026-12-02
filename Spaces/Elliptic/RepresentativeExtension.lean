@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 import StacksFrontier.AlgebraicGeometry.Spaces.PrimeResidueFieldSite
 
@@ -11,9 +14,9 @@ algebraically closed field.  A representative `x : Spec k ⟶ X` of a point `p �
 and a field extension `K / k` with `Spec K` in the site give the representative
 `Spec K ⟶ Spec k ⟶ X` (`Representative.extend`), which represents the same point
 (`Representative.extend_represents`, Stacks 03BU: it is a common extension of itself and `x`).
-For `K` an algebraic closure of `k`, `Spec K` is in the site (`Representative.algClosure`; AxiomMath's
-`BigFppfSite.contains_spec_algebraicClosure`, in the `Spaces` import closure), with no hypothesis on
-the site.
+For `K` an algebraic closure of `k`, `Spec K` is in the site (`Representative.algClosure`;
+AxiomMath's `BigFppfSite.contains_spec_algebraicClosure`, in the `Spaces` import closure), with
+no hypothesis on the site.
 -/
 
 noncomputable section

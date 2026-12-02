@@ -14,9 +14,11 @@ algebraic spaces (`Spaces/Mates/Qcqs.lean`, `Spaces/Mates/BaseChange.lean`).
   contains a zero object (`Spaces.Dqc_of_isZero`).
 * For every `X` in `Sp`, the identity square on `X` is fibered (`isPullback_id`), its edge
   `q = 𝟙` is étale (AxiomMath's `isEtale_of_isIso`), and it is Tor independent (`torIndep_id`,
-  from the tagged input "flat ⟹ Tor independent"): the hypotheses of `lemma_7_19`,
-  `lemma_7_20_three_imp_one`, `lemma_7_20_three_imp_two` and (two copies) of `lemma_7_21` hold
-  (`lemma_7_19_id`, `lemma_7_20_id`, `lemma_7_21_id`).
+  from the tagged input "flat ⟹ Tor independent"): the hypotheses of `isIso_theta_of_isEtale`,
+  `isIso_theta_of_torIndep`, `isIso_upperTimesXi_of_torIndep` and (two copies) of
+  `isPullback_and_torIndep_and_beta_vert_comp` hold
+  (`isIso_theta_of_isEtale_id`, `torIndep_and_isIso_theta_and_isIso_upperTimesXi_id`,
+  `isPullback_and_torIndep_vert_comp_id`).
 
 The tagged inputs used are AxiomMath theorems (`Spaces/Mates/Inputs.lean`,
 `Spaces/BaseChange/Inputs.lean`, `Spaces/AxiomMathInputs.lean`, `Spaces/Duality/Inputs.lean`,
@@ -80,30 +82,31 @@ variable (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
 
 include h08IR hA hTF hTS in
 /-- **Lemma 7.19 applies**: the identity square on any object of `Sp`. -/
-theorem lemma_7_19_id :
+theorem isIso_theta_of_isEtale_id :
     IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback (isPullback_id X))) :=
-  lemma_7_19 h08F4 h08FA h08IR hA hTF hTS (isPullback_id X) (isEtale_id X)
+  isIso_theta_of_isEtale h08F4 h08FA h08IR hA hTF hTS (isPullback_id X) (isEtale_id X)
 
 include h08IR hA hTF in
 /-- **Lemma 7.20 applies**: for the identity square on any object of `Sp`, (3) holds, hence (1)
 and (2). -/
-theorem lemma_7_20_id :
+theorem torIndep_and_isIso_theta_and_isIso_upperTimesXi_id :
     TorIndep (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom ∧
       IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback (isPullback_id X))) ∧
       IsIso ((lemma_2_13 hZ h08F4 h08FA).xi (commSq_of_isPullback (isPullback_id X))
         (upperTimesAdj h08F4 h08FA h0E55 (𝟙 X)) (upperTimesAdj h08F4 h08FA h0E55 (𝟙 X))) :=
   ⟨torIndep_id X hTF,
-    lemma_7_20_three_imp_one h08F4 h08FA h08IR hA (isPullback_id X) (torIndep_id X hTF),
-    lemma_7_20_three_imp_two h08F4 h08FA h0E55 h08IR hA (isPullback_id X) (torIndep_id X hTF)⟩
+    isIso_theta_of_torIndep h08F4 h08FA h08IR hA (isPullback_id X) (torIndep_id X hTF),
+    isIso_upperTimesXi_of_torIndep h08F4 h08FA h0E55 h08IR hA (isPullback_id X) (torIndep_id X hTF)⟩
 
 include h08F4 h08FA h0E55 h08IR hA hTF in
 /-- **Lemma 7.21 applies**: the pasting of two identity squares on any object of `Sp`; the outer
 rectangle is fibered and Tor independent (given Lemma 7.20, (1) ⟹ (3), `h720`). -/
-theorem lemma_7_21_id (h720 : Lemma720OneImpThreeStatement hZ h08F4 h08FA) :
+theorem isPullback_and_torIndep_vert_comp_id (h720 : TorIndepOfIsIsoThetaStatement hZ h08F4 h08FA) :
     IsPullback ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom
         ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom ∧
       TorIndep (𝟙 X : X ⟶ X).hom ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom :=
-  (lemma_7_21 h08F4 h08FA h0E55 h08IR hA h720 (isPullback_id X) (isPullback_id X)
+  (isPullback_and_torIndep_and_beta_vert_comp h08F4 h08FA h0E55 h08IR hA h720 (isPullback_id X)
+      (isPullback_id X)
     (torIndep_id X hTF) (torIndep_id X hTF)).1
 
 end RelativeFM.Spaces.Mates

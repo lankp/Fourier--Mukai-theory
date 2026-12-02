@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.Corollary94
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.Reflexive.Involution
@@ -14,35 +17,44 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 ## What is proved
 
-* `prop_9_3_of_lemma_9_2`: **Proposition 9.3** (`prop:right_adjoint_pullback`) on the fibered
-  square `(t', g'₁, f'₁, t₂)` of Setup 2.20, from **Lemma 9.2** (`Lemma92Statement`, proved as
-  `lemma_9_2_of` from Lemma A.7 and Lemma 5.7, `Lemma92.lean`) and the proved **Proposition 5.12**
+* `baseChangeTransformAdjOfRelativeDualBaseChange`: **Proposition 9.3**
+  (`prop:right_adjoint_pullback`) on the fibered
+  square `(t', g'₁, f'₁, t₂)` of Setup 2.20, from **Lemma 9.2** (`RelativeDualBaseChangeStatement`,
+  proved as
+  `isIso_relativeDualBaseChange_of_pullbackCompactGenerator` from Lemma A.7 and Lemma 5.7,
+  `Lemma92.lean`) and the proved **Proposition 5.12**
   (`QuasiPerfectRest.proposition_5_12`):
-  `prop_9_3_of` with both premises discharged.  The geometric hypotheses are those under which
+  `baseChangeTransformAdjOfIsIso` with both premises discharged.  The geometric hypotheses are those
+  under which
   Lemma 9.2 applies, together with `L(t')^*K` being `g'₁`-quasi-perfect (GL26: from Theorem 6.16,
   `thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`, and Proposition 6.2,
-  `thm:stacky_all_coincide`), which is a hypothesis here, as in `prop_9_6_of_lemma_9_2`.
-* `prop_9_6_of_lemma92Statement`: **Proposition 9.6** (`prop:left_adjoint_pullback`) from
-  Lemma 9.2 (`Lemma92Statement`): `prop_9_6_of_lemma_9_2` with `θ_K` invertible by Lemma 9.2.
-* `corollary_9_4_of_lemma_5_15`: **Corollary 9.4**
+  `thm:stacky_all_coincide`), which is a hypothesis here, as in `baseChangeTransformLeftAdjOfIsIso`.
+* `baseChangeTransformLeftAdjOfRelativeDualBaseChange`: **Proposition 9.6**
+  (`prop:left_adjoint_pullback`) from
+  Lemma 9.2 (`RelativeDualBaseChangeStatement`): `baseChangeTransformLeftAdjOfIsIso` with `θ_K`
+  invertible by Lemma 9.2.
+* `rightAdjointPreservesDbCoh_of_upperShriekCoherent`: **Corollary 9.4**
   (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`) from Lemma 5.15 (and
-  Lemma 5.3 (3)): `corollary_9_4_of` with `proposition93KernelStatement_of`.
-* `proposition93KernelStatement_of`: the clause at `t = 1`, `Proposition93KernelStatement`
+  Lemma 5.3 (3)): `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel` with
+  `rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`.
+* `rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`: the clause at `t = 1`,
+  `RightAdjointKernelBoundedPseudoCoherentStatement`
 (`Corollary94.lean`), from
 * **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`, `Reflexive.Lemma515Statement`, open), and
-* **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`, `Reflexive.lemma_5_3_pseudoCoherentStatement`),
+* **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
+  `Reflexive.lemma_5_3_pseudoCoherentStatement`),
   proved in `SpacesVerified` (`lemma_5_3_pseudoCoherent_unconditional`, whose binders these are)
   but not in `Spaces`.
 
 ## Proof
 
 GL26's ("the second claim follows from Lemmas 5.15 and 5.3").  Put `p = f'₁ : Y₁ ×_S Y₂ ⟶ Y₂`,
-proper (Stacks 04WP), between Noetherian spaces, hence separated of finite presentation (Stacks 06G4,
-AxiomMath's `isFinitePresentation_of_isFiniteType`).  `K` is `p`-quasi-perfect (Proposition 6.2,
-`Properness.proposition_6_2`, and Stacks 08IK).  With the trivial compactification `p = p ∘ 𝟙`,
-Lemma 2.22 gives `p^×𝒪 ≅ p^!𝒪`, which lies in `D^+_coh` by Lemma 5.15 (`𝒪_{Y₂}` is coherent,
-Stacks 07UB).  Lemma 5.3 (2) and (3) give `R𝓗om(K, p^×𝒪) ∈ D^b_coh`, and Lemma 2.11 (the counit of
-the coherator is invertible on `D_qc`) carries this to `𝐑𝓗om(K, p^×𝒪)`.
+proper (Stacks 04WP), between Noetherian spaces, hence separated of finite presentation (Stacks
+06G4, AxiomMath's `isFinitePresentation_of_isFiniteType`).  `K` is `p`-quasi-perfect (Proposition
+6.2, `Properness.proposition_6_2`, and Stacks 08IK).  With the trivial compactification `p = p ∘ 𝟙`,
+Lemma 2.22 gives `p^×𝒪 ≅ p^!𝒪`, which lies in `D^+_coh` by Lemma 5.15 (`𝒪_{Y₂}` is coherent, Stacks
+07UB).  Lemma 5.3 (2) and (3) give `R𝓗om(K, p^×𝒪) ∈ D^b_coh`, and Lemma 2.11 (the counit of the
+coherator is invertible on `D_qc`) carries this to `𝐑𝓗om(K, p^×𝒪)`.
 
 ## Inputs
 
@@ -104,7 +116,8 @@ between Noetherian algebraic spaces and `E ∈ D_qc(W)` pseudo-coherent and `p`-
 Proof (module docstring): `p^×𝒪 ≅ p^!𝒪` (Lemma 2.22) lies in `D^+_coh` (Lemma 5.15, `h515`);
 `E` is `p`-quasi-perfect (Proposition 6.2); Lemma 5.3 (2) and (3) (`h53`). -/
 theorem dbCoh_qcHom_upperTimes_structure
-    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
+    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4
+      h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
       Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)
     {hZ : B.Contains (⊤_ Scheme.{u})} {W X : AlgebraicSpaces B S hS} (p : W ⟶ X)
@@ -140,15 +153,17 @@ theorem dbCoh_qcHom_upperTimes_structure
 include h08F4 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
   h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
 /-- **Proposition 9.3** (`prop:right_adjoint_pullback`), **"in particular" clause at `t = 1`**
-(`Proposition93KernelStatement`), from **Lemma 5.15** (`h515`) and Lemma 5.3, claim (3) (`h53`),
+(`RightAdjointKernelBoundedPseudoCoherentStatement`), from **Lemma 5.15** (`h515`) and Lemma 5.3,
+claim (3) (`h53`),
 both proved in `SpacesVerified`: for `K ∈ D_qc(Y₁ ×_S Y₂)` pseudo-coherent and relatively perfect
 over `Y₂`, `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and pseudo-coherent
 (`dbCoh_qcHom_upperTimes_structure` for `f'₁`). -/
-theorem proposition93KernelStatement_of
-    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
+theorem rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent
+    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4
+      h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
       Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO) :
-    Proposition93KernelStatement h08FA h0E55 := by
+    RightAdjointKernelBoundedPseudoCoherentStatement h08FA h0E55 := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ _ hf₂ _ K hKpc hKrp hp Q adjZ
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
@@ -158,7 +173,8 @@ theorem proposition93KernelStatement_of
 
 section Corollary94
 
-variable (hassoc : Mates.PullTensorAssocInput B S hS) (hbraid : Mates.PullTensorBraidingInput B S hS)
+variable (hassoc : Mates.PullTensorAssocInput B S hS)
+  (hbraid : Mates.PullTensorBraidingInput B S hS)
   (h08IN : BaseChange.Tag08INInput B S hS) (hT : Mates.TensorHomDiagonalPerfectInput B S hS)
   (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
@@ -176,21 +192,25 @@ include hassoc hbraid h08IN hT h06 h08F3 h0AEC h0AED h0CR4 h09JB hGEt hpt h08IK 
   h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`) from
 **Lemma 5.15** (`h515`, open) and Lemma 5.3, claim (3) (`h53`, proved in `SpacesVerified`):
-`corollary_9_4_of` with the "in particular" clause of Proposition 9.3 given by
-`proposition93KernelStatement_of`. -/
-theorem corollary_9_4_of_lemma_5_15
-    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
+`rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel` with the "in particular" clause of
+Proposition 9.3 given by
+`rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`. -/
+theorem rightAdjointPreservesDbCoh_of_upperShriekCoherent
+    (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4
+      h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
       Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO) :
-    Corollary94Statement B S hS :=
-  corollary_9_4_of (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4) (h08F5 := h08F5)
+    RightAdjointPreservesDbCohStatement B S hS :=
+  rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (hassoc := hassoc) (hbraid := hbraid)
+      (h08F4 := h08F4) (h08F5 := h08F5)
     (h08FA := h08FA) (h08IN := h08IN) (h0E55 := h0E55) (hT := hT) (h0A8A := h0A8A) (h06 := h06)
     (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC) (h0AED := h0AED)
     (hPq := hPq) (h0CR4 := h0CR4) (h08FAb := h08FAb) (htr := htr) (h09JB := h09JB) (hGEt := hGEt)
     (hpt := hpt) (h08IK := h08IK) (h08IKp := h08IKp) (h08H4 := h08H4) (h08HP := h08HP)
     (h073B := h073B) (hqcs := hosqc) (hiso := hcoi) (hle := hle) (h08GK := h08GK)
     (hps := hps) (hft := hft) (hN := hN) (h62 := h62)
-    (proposition93KernelStatement_of h08FA h08F4 h0E55 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A
+    (rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent h08FA h08F4 h0E55 hqcs
+        hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A
       h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj
       h0AFJ h515 h53)
 
@@ -229,7 +249,8 @@ quasi-affine, `K ∈ D^b_coh(Y)` `f`-perfect (relatively perfect over `Y₂`) an
 
 on `D_qc`.  GL26 derives the quasi-perfectness of `L(t')^*K` from `K` pseudo-coherent and
 relatively perfect over `Y₂` (Theorem 6.16 and Proposition 6.2); here it is a hypothesis. -/
-def prop_9_3_of_lemma_9_2 (h92 : Lemma92Statement h08F4 h08FA h0E55)
+def baseChangeTransformAdjOfRelativeDualBaseChange (h92 : RelativeDualBaseChangeStatement h08F4
+    h08FA h0E55)
     (hXN : IsNoetherianSpace hZ X.obj) (hYN : IsNoetherianSpace hZ Y.obj)
     (hX'N : IsNoetherianSpace hZ X'.obj) (hY'N : IsNoetherianSpace hZ Y'.obj)
     (hfp : IsProperHom f.hom) (hfl : IsFlatHom f.hom)
@@ -243,7 +264,7 @@ def prop_9_3_of_lemma_9_2 (h92 : Lemma92Statement h08F4 h08FA h0E55)
           (QuasiPerfectRest.structureQcObj X.obj)))) ⋙
         pushQc h08FA q.hom (Mates.isQcqsHom q).qc (Mates.isQcqsHom q).qs :=
   let adjX' := coheratorAdj h0CR4 hZ X'.obj X'.property.1 X'.property.2
-  prop_9_3_of hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 sq hθ adjY adjY' q K
+  baseChangeTransformAdjOfIsIso hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 sq hθ adjY adjY' q K
     (h92 hZ sq hXN hYN hX'N hY'N hfp hfl hg hθ adjY adjY' K hK hKrp)
     (fun A => by
       haveI := QuasiPerfectRest.proposition_5_12 (hassoc := hassoc) (hbraid := hbraid)
@@ -257,7 +278,7 @@ def prop_9_3_of_lemma_9_2 (h92 : Lemma92Statement h08F4 h08FA h0E55)
         ((pullQc h08F4 g'.hom).obj K) (QuasiPerfectRest.structureQcObj X'.obj)) A)
 
 /-- **Proposition 9.6** (`prop:left_adjoint_pullback`) from **Lemma 9.2** (`h92`):
-`prop_9_6_of_lemma_9_2` with `θ_K` invertible by Lemma 9.2.  On the fibered square
+`baseChangeTransformLeftAdjOfIsIso` with `θ_K` invertible by Lemma 9.2.  On the fibered square
 `g' = t' : Y' ⟶ Y`, `f' = g'₂ : Y' ⟶ X'`, `f = f'₂ : Y ⟶ X`, `g = t₁ : X' ⟶ X` of Setup 2.20
 (`Y = Y₁ ×_S Y₂`, `X = Y₁`, `X' = Y₁ ×_S T`), with `q = g'₁ : Y' ⟶ W = Y₂ ×_S T`: let the four
 spaces be Noetherian, `f` proper and flat, `g` quasi-affine, `K ∈ D^b_coh(Y)` `f`-perfect
@@ -265,8 +286,9 @@ spaces be Noetherian, `f` proper and flat, `g` quasi-affine, `K ∈ D^b_coh(Y)` 
 `K' := 𝐑𝓗om(K, f^×𝒪_X)`, `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` on `D_qc`.  GL26 derives the last two
 conditions from `K` pseudo-coherent and relatively perfect over `Y₁` (Stacks 08H4,
 `Dbcoh.isRelPerfOverFst_baseChangeKernel`, Lemma 5.7); here they are hypotheses, as in
-`prop_9_6_of_lemma_9_2`. -/
-def prop_9_6_of_lemma92Statement (h92 : Lemma92Statement h08F4 h08FA h0E55)
+`baseChangeTransformLeftAdjOfIsIso`. -/
+def baseChangeTransformLeftAdjOfRelativeDualBaseChange (h92 : RelativeDualBaseChangeStatement h08F4
+    h08FA h0E55)
     (hXN : IsNoetherianSpace hZ X.obj) (hYN : IsNoetherianSpace hZ Y.obj)
     (hX'N : IsNoetherianSpace hZ X'.obj) (hY'N : IsNoetherianSpace hZ Y'.obj)
     (hfp : IsProperHom f.hom) (hfl : IsFlatHom f.hom)
@@ -280,7 +302,8 @@ def prop_9_6_of_lemma92Statement (h92 : Lemma92Statement h08F4 h08FA h0E55)
             (QuasiPerfectRest.structureQcObj X.obj)))) ⊣
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj K) ⋙
         pushQc h08FA q.hom (Mates.isQcqsHom q).qc (Mates.isQcqsHom q).qs :=
-  prop_9_6_of_lemma_9_2 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4) (h08F5 := h08F5)
+  baseChangeTransformLeftAdjOfIsIso (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4) (h08F5 :=
+      h08F5)
     (h08FA := h08FA) (h08IN := h08IN) (h0E55 := h0E55) (h0CR4 := h0CR4) (h0A8A := h0A8A)
     (h08FAb := h08FAb) (htr := htr) (hPq := hPq) (h09JB := h09JB) (hGEt := hGEt) (hpt := hpt)
     (hT := hT) (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)

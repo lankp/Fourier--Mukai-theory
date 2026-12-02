@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.BetaPasting
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
@@ -14,7 +17,7 @@ and counits of `Rp_* ⊣ p^×`, `Rp'_* ⊣ (p')^×` are invertible, and `β_□`
 isomorphism `θ_□⁻¹` between adjoint equivalences.  Mathlib only; nothing is assumed.
 
 Used for the non-vacuity of GL26 Lemma 9.1 (`Spaces/BaseChangeAdjoints/NonVacuity.lean`): the
-premises of `lemma_9_1_of` hold for an isomorphism `f`.
+premises of `isIso_upperTimesBeta_app_of_etaleChartBaseChange` hold for an isomorphism `f`.
 -/
 
 noncomputable section

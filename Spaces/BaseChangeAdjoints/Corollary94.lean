@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.Ballard
@@ -21,7 +24,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 ## What is proved
 
-* `Corollary94Statement`: the statement.  It renders "`Φ_{K^r}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)`" for
+* `RightAdjointPreservesDbCohStatement`: the statement.  It renders
+  "`Φ_{K^r}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)`" for
   **every** right adjoint `R` of **every** functor `F : D_qc(Y₁) ⥤ D_qc(Y₂)` representing `Φ_K`
   on `D_qc` (`F ⋙ ι ≅ ι ⋙ Φ_K`).  Right adjoints are unique up to isomorphism and `D^b_coh` is
   closed under isomorphisms, so this is GL26's statement about the right adjoint `Φ_{K^r}` of
@@ -29,21 +33,25 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `Φ_{K^r}` and the adjunction on `D^b_coh` are
   `SpacesVerified.BaseChangeAdjoints.dbCoh_obj_of_rightAdjointKernel` and
   `SpacesVerified.BaseChangeAdjoints.exists_adjunction_dbCoh_rightAdjointKernel`.
-* `Proposition93KernelStatement`: the "in particular" clause of **Proposition 9.3**
+* `RightAdjointKernelBoundedPseudoCoherentStatement`: the "in particular" clause of **Proposition
+  9.3**
   (`prop:right_adjoint_pullback`) at `t = 1`: `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and
   pseudo-coherent.  GL26 derives it from Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,
   open here) and `lem:quasi-perfect_bounded`; it is a premise here, and is derived from
-  `Reflexive.Lemma515Statement` in `Proposition93.lean` (`proposition93KernelStatement_of`).
-* **`corollary_9_4_of`: Corollary 9.4**, from `Proposition93KernelStatement` (open: it rests on
+  `Reflexive.Lemma515Statement` in `Proposition93.lean`
+  (`rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`).
+* **`rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`: Corollary 9.4**, from
+  `RightAdjointKernelBoundedPseudoCoherentStatement` (open: it rests on
   Lemma 5.15) and Proposition 6.2 (`Properness.Proposition62Statement`, premise `h62`, proved:
   `Properness.proposition_6_2`), by GL26's proof:
-  1. `K` is `f'₁`-quasi-perfect (Proposition 6.2, "⇒"), so Proposition 5.12 at `G = 𝒪` identifies the right
-     adjoint of `Φ_K` with `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)` (`transformAdjOfIso`; Lemma 9.2 is
-     not needed at `t = 1`);
+  1. `K` is `f'₁`-quasi-perfect (Proposition 6.2, "⇒"), so Proposition 5.12 at `G = 𝒪` identifies
+     the right adjoint of `Φ_K` with `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)` (`transformAdjOfIso`;
+     Lemma 9.2 is not needed at `t = 1`);
   2. `K'` is `f'₁`-quasi-perfect by Lemma 5.10 (Ballard, with `𝒪 ∈ Perf`,
      `QuasiPerfectRest.perf_structureObj`; `K'` is the sheaf `R𝓗om` of Lemma 5.10 through the
      counit of the coherator, Lemma 2.11), hence `f'₁`-perfect by Proposition 6.2, `K'` being
-     pseudo-coherent (`Proposition93KernelStatement`), so in `D^-_coh` (Stacks 08IK);
+     pseudo-coherent (`RightAdjointKernelBoundedPseudoCoherentStatement`), so in `D^-_coh` (Stacks
+     08IK);
   3. so `K' ⊗^L L(f'₁)^*A ∈ D^b_coh(Y₁ ×_S Y₂)` for `A ∈ D^b_coh(Y₂)` (relative perfectness and
      Stacks 09J9), and `R(f'₂)_*` preserves `D^b_coh` (`f'₂` proper, Stacks 08GK): the
      proof of Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`.
@@ -54,11 +62,12 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 `f^!` is written `f^×` (`f'₁` is proper; Lemma 2.22, as in GL26's proof of Proposition 9.3).
 `𝐑𝓗om(K, -)` is `qcHom adjZ K` for a coherator `adjZ` of `Y₁ ×_S Y₂` (Lemma 2.11);
-`Proposition93KernelStatement` quantifies over the coherator.
+`RightAdjointKernelBoundedPseudoCoherentStatement` quantifies over the coherator.
 
 ## Inputs
 
-The statements and helpers use none.  `corollary_9_4_of`: those of Proposition 5.12
+The statements and helpers use none.  `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`:
+those of Proposition 5.12
 (`QuasiPerfectRest.proposition_5_12`), Lemma 5.10 and of the proof of Proposition 6.8 (Stacks 08IK,
 08GK, 09J9 and the support inputs); premises `h62` (proved) and `h93` (open).
 -/
@@ -83,7 +92,8 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 `t = 1_{S'}`), and `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudocoherent and relatively perfect over each `Y_i`.
 For every functor `F : D_qc(Y₁) ⥤ D_qc(Y₂)` representing `Φ_K` on `D_qc` and every right adjoint
 `R` of `F`, `R(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)`.  (Module docstring: `R ≅ Φ_{K'}` by Proposition 9.3.) -/
-def Corollary94Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def RightAdjointPreservesDbCohStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' →
@@ -137,7 +147,8 @@ Setup 2.20 (`S'` Noetherian, `f_i` proper flat), for `K ∈ D_qc(Y₁ ×_{S'} Y�
 relatively perfect over `Y₂`, the kernel `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` of the right adjoint of
 `Φ_K` is bounded and pseudo-coherent.  `𝐑𝓗om` is `qcHom adjZ` for any coherator `adjZ` (Lemma
 2.11); `f'₁ = pullback.snd f₁ f₂`.  GL26: from Lemma 5.15 and `lem:quasi-perfect_bounded`. -/
-def Proposition93KernelStatement (h08FA : Tag08FAInput B S hS) (h0E55 : Tag0E55Input B S hS) :
+def RightAdjointKernelBoundedPseudoCoherentStatement (h08FA : Tag08FAInput B S hS) (h0E55 :
+    Tag0E55Input B S hS) :
     Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
@@ -191,8 +202,9 @@ by GL26's proof (module docstring): Proposition 5.12 identifies the right adjoin
 `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)`; `K'` is `f'₁`-quasi-perfect (Lemma 5.10), hence `f'₁`-perfect
 (Proposition 6.2, `h62`, proved: `Properness.proposition_6_2`); then the argument of
 Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`. -/
-theorem corollary_9_4_of (h93 : Proposition93KernelStatement h08FA h0E55) :
-    Corollary94Statement B S hS := by
+theorem rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (h93 :
+    RightAdjointKernelBoundedPseudoCoherentStatement h08FA h0E55) :
+    RightAdjointPreservesDbCohStatement B S hS := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc _ h2 F e R adj A hA
   have hY₁ := isNoetherianSpace_of_isProperHom hN hZ f₁ hS' hf₁
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂

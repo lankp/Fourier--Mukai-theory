@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Openness.Inputs
 import Spaces.Equivalences.Intrinsic
 import Spaces.DescentAscent.Lemma109
@@ -50,7 +53,8 @@ used.
 
 ## Premises and inputs
 
-`h14 : Dbcoh.Corollary14Statement` (GL26 Corollary 1.4), `h61 : Dbcoh.Lemma61Statement` (GL26
+`h14 : Dbcoh.RelativelyPerfectIffPreservesStatement` (GL26 Corollary 1.4),
+`h61 : Dbcoh.Lemma61Statement` (GL26
 Lemma 6.1, proved by `Dbcoh.lemma61Statement_of_lemma_6_1`), `ProperPushforwardMinusCohInput`
 and the tagged inputs of the lemmas quoted.
 
@@ -82,7 +86,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Remark
 
-variable (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
+variable (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
   (h06 : Tag06UQInput B S hS) (h09M8 : LP26.Tag09M8Input B S hS)
   (hsuppT : SupportTriangulatedInput B S hS) (h0AEC : Tag0AECInput B S hS)
@@ -104,7 +108,7 @@ set_option maxHeartbeats 400000 in
 -- `Φ_K = Rp₂_* ∘ (- ⊗ K) ∘ Lp₁^*` on `D_qc` is a large term: its shift structure, the equivalence
 -- and the transport of compact objects are elaborated in one proof
 set_option synthInstance.maxHeartbeats 400000 in
--- the shift structure of `Φ_K` (as in `lemma_10_9_core`)
+-- the shift structure of `Φ_K` (as in `tfae_fFOrEquivOn_dqc_dbCoh_perf_core`)
 include h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IK h08IKp hPq h08HP
   h073B hqcs hiso hle hpt hN hGEt hLEt hO in
 /-- **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`): let `f_i : Y_i ⟶ S'` be

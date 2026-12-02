@@ -140,6 +140,7 @@ import Spaces.Locus.NonVacuity
 import Spaces.Locus.OpenSubspace
 import Spaces.Locus.Proposition128
 import Spaces.Mates.BaseChange
+import Spaces.Mates.BaseChangeMorphisms
 import Spaces.Mates.BetaPasting
 import Spaces.Mates.BraidedPull
 import Spaces.Mates.ClopenSplit

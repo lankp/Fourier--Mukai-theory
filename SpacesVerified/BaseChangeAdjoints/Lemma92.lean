@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.AppendixA
 import SpacesVerified.Properness
 import SpacesVerified.Dualizable
@@ -13,10 +16,12 @@ The input of `Spaces/Mates/Inputs.lean` that Lemma 9.2 uses, proved from AxiomMa
 * `pullTensorComp : Mates.PullTensorCompInput` (Stacks 07A4 is compatible with the composition of
   pullbacks): AxiomMath's `smallEtaleDerivedPullbackTensorIso_comp`;
 
-and **Lemma 9.2** (`lemma_9_2_unconditional`): `Spaces.BaseChangeAdjoints.lemma_9_2_of` with its
-premises proved, Lemma A.7 (`lemmaA7Statement`, from `lemma_A_7_unconditional`) and Lemma 5.7
+and **Lemma 9.2** (`isIso_relativeDualBaseChange_unconditional`):
+`Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator` with its
+premises proved, Lemma A.7 (`pullbackCompactGeneratorStatement_unconditional`, from
+`isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`) and Lemma 5.7
 (`gl26_lemma_5_7_unconditional`), and every input proved.  The statement is
-`BaseChangeAdjoints.Lemma92Statement`, with the deviations from GL26 recorded there.
+`BaseChangeAdjoints.RelativeDualBaseChangeStatement`, with the deviations from GL26 recorded there.
 Non-vacuity: `Spaces.BaseChangeAdjoints` (the identity square of the base space, `E = 0`).
 -/
 
@@ -43,17 +48,23 @@ theorem pullTensorComp : Mates.PullTensorCompInput B S hS := fun f g =>
   smallEtaleDerivedPullbackTensorIso_comp f g
 
 /-- **Lemma A.7** (`lem:pullback_compact_generator`) in the form
-`BaseChangeAdjoints.LemmaA7Statement`: `lemma_A_7_unconditional`. -/
-theorem lemmaA7Statement :
-    LemmaA7Statement (tag08F4 B S hS) (pullbackSupport B S hS) :=
+`BaseChangeAdjoints.PullbackCompactGeneratorStatement`:
+`isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`. -/
+theorem pullbackCompactGeneratorStatement_unconditional :
+    PullbackCompactGeneratorStatement (tag08F4 B S hS) (pullbackSupport B S hS) :=
   fun hZ _ _ _ _ _ _ hYqc hYqs hXqc hXqs f hf W hW hWc G hGc hGg =>
-    lemma_A_7_unconditional hZ hYqc hYqs hXqc hXqs f hf W hW hWc G hGc hGg
+    isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional hZ hYqc hYqs
+        hXqc hXqs f hf W hW hWc G hGc hGg
 
-/-- **Lemma 9.2**, unconditional: `BaseChangeAdjoints.lemma_9_2_of` with Lemma A.7, Lemma 5.7 and
+/-- **Lemma 9.2**, unconditional:
+`BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator` with Lemma A.7, Lemma
+5.7 and
 every input proved. -/
-theorem lemma_9_2_unconditional :
-    Lemma92Statement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) :=
-  BaseChangeAdjoints.lemma_9_2_of (hassoc := pullTensorAssoc B S hS) (h08F4 := tag08F4 B S hS)
+@[paper GL26 "lem:base_change_relative_dualizing_complex"]
+theorem isIso_relativeDualBaseChange_unconditional :
+    RelativeDualBaseChangeStatement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) :=
+  BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator (hassoc :=
+      pullTensorAssoc B S hS) (h08F4 := tag08F4 B S hS)
     (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS)
     (hbraid := pullTensorBraiding B S hS) (h08IN := tag08IN B S hS)
     (hcomp := pullTensorComp B S hS) (hA := compIsoAgree B S hS)
@@ -61,6 +72,6 @@ theorem lemma_9_2_unconditional :
     (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
     (h0GFD := tag0GFD B S hS) (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS)
     (hpb := pullbackSupport B S hS) (hpp := perfectPullback B S hS)
-    (lemmaA7Statement B S hS) gl26_lemma_5_7_unconditional
+    (pullbackCompactGeneratorStatement_unconditional B S hS) gl26_lemma_5_7_unconditional
 
 end RelativeFM.SpacesVerified

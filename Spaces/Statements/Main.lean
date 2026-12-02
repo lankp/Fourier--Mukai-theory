@@ -53,7 +53,7 @@ are equivalent: (1) `E` is `f`-perfect; (2) `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for e
 `A ∈ D^b_coh(X)`; (3) `E` is `f`-quasi-perfect.
 
 Supersedes `RelativeFM.theorem_1_3` of `Paper/Statements.lean`.  No gap. -/
-def theorem_1_3Statement : Prop :=
+def IsRelativelyPerfectTFAEStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X),
     IsNoetherianSpace hZ X → IsNoetherianSpace hZ Y → IsProperHom f →
     ∀ E : D B S hS Y, Dqc Y E → IsPseudoCoherent Y E →
@@ -99,8 +99,8 @@ pseudocoherent and relatively perfect over each `Y_i`.  The following are equiva
 `Φ_K` itself is `fibreTransform` along `𝟙 S'` up to the canonical identification of
 `Y_i ×_{S'} S'` with `Y_i`; item 1 is stated for `transformOver f₁ f₂ K` directly.
 Supersedes `RelativeFM.theorem_1_6` of `Paper/Statements.lean` (together with
-`theorem_1_6Statement`).  No gap. -/
-def theorem_10_13Statement : Prop :=
+`DescentAscentClosedFibresTFAEStatement`).  No gap. -/
+def DescentAscentTFAEStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' →
@@ -128,7 +128,7 @@ closed point; (3) every closed point has a representative `t` with `Φ_{L(t')^*K
 
 Supersedes `RelativeFM.theorem_1_6` of `Paper/Statements.lean`, whose two `True` hypotheses
 are here the relative perfectness of `K` over `Y₁` and over `Y₂`.  No gap. -/
-def theorem_1_6Statement : Prop :=
+def DescentAscentClosedFibresTFAEStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' →
@@ -153,7 +153,7 @@ faithful (resp. an equivalence) on `D_qc` iff `Φ_{L(t_y')^*K}` is.
 
 Supersedes `RelativeFM.lemma_12_2` of `Paper/Statements.lean` (whose two `True` hypotheses are
 here the relative perfectness of `K`).  No gap. -/
-def lemma_12_2Statement : Prop :=
+def FibreRepresentativeIndependenceStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' →
@@ -169,7 +169,7 @@ def lemma_12_2Statement : Prop :=
 `FM(K)` and `fm(K)` (Definition 12.1) are open in `|S'|`.
 
 Supersedes `RelativeFM.theorem_12_3` of `Paper/Statements.lean`.  No gap. -/
-def theorem_12_3Statement : Prop :=
+def FMLociIsOpenStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' →
@@ -186,7 +186,7 @@ over each `Y_i`.  Then `|t|⁻¹(fm(K)) = fm(L(t')^*K)` and `|t|⁻¹(FM(K)) = F
 
 Supersedes `RelativeFM.theorem_1_2_baseChange` of `Paper/Statements.lean` in the relatively
 perfect case.  No gap. -/
-def corollary_12_4Statement : Prop :=
+def FMLociBaseChangeStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),
     IsNoetherianSpace hZ S' →
@@ -229,7 +229,8 @@ Noetherian algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` i
 any of `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect over each `Y_i`.
 
 GL26 deduces it from Corollary 1.4 (`cor:preservation`) and Remark 2.6
-(`rmk:equivalences_induced`).  A premise of Theorem 12.9 (`Openness.theorem_12_9`), which uses
+(`rmk:equivalences_induced`).  A premise of Theorem 12.9
+(`Openness.isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq`), which uses
 the case of `D_qc` for the fibres over fields.  No gap. -/
 def remark_2_7Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
@@ -250,7 +251,7 @@ change: `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'` of al
 
 Supersedes `RelativeFM.theorem_1_2_open` and `RelativeFM.theorem_1_2_baseChange` of
 `Paper/Statements.lean`.  No gap. -/
-def theorem_12_9Statement : Prop :=
+def FMLocusIsOpenAndBaseChangeStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
@@ -270,7 +271,7 @@ Theorem 12.9 and the `fm` clause from Theorem 12.3 and Corollary 12.4.
 
 Supersedes `RelativeFM.theorem_1_2_open` and `RelativeFM.theorem_1_2_baseChange` of
 `Paper/Statements.lean`.  No gap. -/
-def theorem_1_2Statement : Prop :=
+def FMLociIsOpenAndBaseChangeStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →

@@ -16,13 +16,18 @@ projections.  For `E ∈ D^-_coh(Y₁ ×_S Y₂)` the following are equivalent:
 
 ## What is proved
 
-* `Corollary14Statement`: the statement, as in GL26.
-* `corollary_1_4_of_theorem_1_3`: **Corollary 1.4 from Theorem 1.3**
-  (`h13 : Statements.theorem_1_3Statement`, GL26 `thm:stacky_all_coincide`; reduced to one open
-  step in `Spaces/Properness/Theorem13.lean`, `Properness.theorem_1_3_of`), by GL26's proof:
+* `RelativelyPerfectIffPreservesStatement`: the statement, as in GL26.
+* `isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae`: **Corollary 1.4
+  from Theorem 1.3**
+  (`h13 : Statements.IsRelativelyPerfectTFAEStatement`, GL26 `thm:stacky_all_coincide`; reduced to
+  one open
+  step in `Spaces/Properness/Theorem13.lean`,
+  `Properness.isRelativelyPerfect_tfae_of_closedPointResidue`), by GL26's proof:
   "combine Propositions 5.6, 6.2 and 6.8".
-* `corollary_1_4_mp`: the implications (1) ⇒ (2), **without Theorem 1.3**.
-* `corollary_1_4_snd`: the `p₂` half ("`p₂`-perfect iff `Φ_E(Perf) ⊆ Perf`"), from
+* `transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect`: the implications (1) ⇒ (2), **without
+  Theorem 1.3**.
+* `isRelativelyPerfect_snd_iff_transformOver_preserves_perf`: the `p₂` half ("`p₂`-perfect iff
+  `Φ_E(Perf) ⊆ Perf`"), from
   Proposition 6.2, which is proved (`Properness.proposition_6_2`); Theorem 1.3 is not used.
 
 ## Proof
@@ -73,8 +78,9 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and `E ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, `E` is
 `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`, and `E` is `p₂`-perfect iff
 `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`.  No gap.  Proved from Theorem 1.3 in
-`corollary_1_4_of_theorem_1_3`. -/
-def Corollary14Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+`isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae`. -/
+def RelativelyPerfectIffPreservesStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
+    S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' → IsProperHom f₁ → IsProperHom f₂ →
@@ -112,7 +118,8 @@ algebraic space `S'`, proper `f_i : Y_i ⟶ S'` and `E ∈ D^-_coh(Y₁ ×_{S'} 
 `p₁`-perfect then `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`, and if `E` is `p₂`-perfect then
 `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)` (Proposition 6.8 (1) ⇒ (2); Lemma 5.7 and Proposition 5.6
 (1) ⇒ (2)). -/
-theorem corollary_1_4_mp (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
+theorem transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {E : D B S hS (pullback f₁ f₂)} (hE : DminusCoh _ E) :
     (IsRelativelyPerfect (pullback.fst f₁ f₂) E →
@@ -143,7 +150,8 @@ proper `f_i : Y_i ⟶ S'` and `E ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, `E` is `p₂`-
 `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`.  From Proposition 6.2 (`h62 : Properness.Proposition62Statement`,
 proved by `Properness.proposition_6_2`) and Proposition 5.6 (`h54`, Lemma 5.4, is proved in
 `SpacesVerified`): `p₂`-perfect ⇔ `p₂`-quasi-perfect ⇔ `Φ_E(Perf) ⊆ Perf`. -/
-theorem corollary_1_4_snd (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
+theorem isRelativelyPerfect_snd_iff_transformOver_preserves_perf (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {E : D B S hS (pullback f₁ f₂)} (hE : DminusCoh _ E) :
     IsRelativelyPerfect (pullback.snd f₁ f₂) E ↔
@@ -156,7 +164,7 @@ theorem corollary_1_4_snd (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : Al
       h073B2 hsrc hsuppT h08F3 h0AEC h0AED h0GFD (h54 hZ) hS'.1 hS'.2.1 hY₁.1 hY₁.2.1 hY₂.1
       hY₂.2.1 E (dqc_of_dminusCoh hE))
 
-variable (h13 : theorem_1_3Statement B S hS)
+variable (h13 : IsRelativelyPerfectTFAEStatement B S hS)
   (hsum : Supported.SupportedDirectSumsInput B S hS)
   (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
   (h08I3 : Tag08I3PerfectInput B S hS)
@@ -165,17 +173,19 @@ include h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN
   hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt hpp h13 h08F3 hsum h0GFD I hPQs h54 h08I3 h06 hsuppT
   h0AEC h0AED h09M8 h09JB h073B2 hsrc in
 /-- **Corollary 1.4** (`cor:preservation`), the statement of the paper, **conditional on
-Theorem 1.3** (`h13 : Statements.theorem_1_3Statement`; `h54`, `h312` are proved in
+Theorem 1.3** (`h13 : Statements.IsRelativelyPerfectTFAEStatement`; `h54`, `h312` are proved in
 `SpacesVerified`).  GL26's proof: Proposition 6.8 for `p₁`; for `p₂`, Proposition 5.6 and
 Proposition 6.2 (Lemma 5.7 for "⇒", Theorem 1.3 (3) ⇒ (1) for "⇐"). -/
-theorem corollary_1_4_of_theorem_1_3 : Corollary14Statement B S hS := by
+theorem isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae :
+    RelativelyPerfectIffPreservesStatement B S hS := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hf₂ E hE
   have hY₁ := isNoetherianSpace_of_isProperHom hN hZ f₁ hS' hf₁
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hP := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   have hEq : Dqc _ E := dqc_of_dminusCoh hE
   have hEpc : IsPseudoCoherent _ E := isPseudoCoherent_of_dminusCoh h08IKp hZ hP hE
-  have hmp := corollary_1_4_mp h312 h08F4 h08F5 h08H4 h08IK h08IKp hPq h08HP h073B hqcs
+  have hmp := transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect h312 h08F4 h08F5 h08H4 h08IK
+      h08IKp hPq h08HP h073B hqcs
     hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hf₁
     hf₂ hE
   refine ⟨proposition_6_8 h13 h08F3 hsum h0GFD I hPQs h54 h08F4 h08F5 h08H4 h08IK hPq h08HP
