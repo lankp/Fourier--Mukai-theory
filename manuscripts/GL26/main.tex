@@ -294,7 +294,7 @@ Our main result is the following.
 		\item \label{thm:fm_locus1} $\operatorname{FM}(K)$ is an open subset of $|S|$
 		\item \label{thm:fm_locus2} $\operatorname{FM}(K)$ commutes with arbitrary base change.
 	\end{enumerate}
-	If $K$ is relatively perfect over both $Y_i$, then $\operatorname{fm}(K)$ is an open subset of $|S|$ and commutes with arbitrary Noetherian base change.
+	If $K$ is relatively perfect over both $Y_i$, then $\operatorname{fm}(K)$ is an open subset of $|S|$ and commutes with arbitrary base change.
 \end{theorem}
 
 \begin{proof}
@@ -6706,7 +6706,7 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 
 \begin{corollary}
 	\label{cor:deform}
-	Consider \Cref{setup:fm_cube_pullback}.
+	Let $S$ be a Noetherian algebraic space, let $f_1\colon Y_1 \to S$ and $f_2\colon Y_2 \to S$ be proper flat morphisms of algebraic spaces, and let $t\colon T \to S$ be a morphism of algebraic spaces, with induced morphism $t^\prime\colon Y_1\times_S Y_2\times_S T \to Y_1\times_S Y_2$.
 	Let $K\in D_{\operatorname{qc}}(Y_1 \times_{S}  Y_2 )$ be pseudocoherent and relatively perfect over each $Y_i$.
 	Then
 	\begin{displaymath}
@@ -6721,7 +6721,7 @@ We redirect the reader to \Cref{sec:mates} for definitions.
 \begin{proof}
 	Let $q\in |T|$ and let $z\colon \operatorname{Spec}(k) \to T$ be a representative of $q$.
 	Then $t\circ z$ is a representative of $t(q)$.
-	For $i=1,2$, there are canonical isomorphisms $(Y_i\times_S T)\times_T \operatorname{Spec}(k)\cong Y_i\times_S \operatorname{Spec}(k)$, under which the cube of \Cref{setup:fm_cube_pullback} for $\mathbf{L}(t^\prime)^\ast K$ and the base change along $z$ is identified with the cube for $K$ and the base change along $t\circ z$, and, by pseudofunctoriality, the derived pullback of $\mathbf{L}(t^\prime)^\ast K$ along the base change of $z$ is identified with the derived pullback of $K$ along the base change of $t\circ z$.
+	For $i=1,2$, there are canonical isomorphisms $(Y_i\times_S T)\times_T \operatorname{Spec}(k)\cong Y_i\times_S \operatorname{Spec}(k)$, under which the cube obtained as in \eqref{diag:fm_cube_pullback} for $\mathbf{L}(t^\prime)^\ast K$ and the base change along $z$ is identified with the cube for $K$ and the base change along $t\circ z$, and, by pseudofunctoriality, the derived pullback of $\mathbf{L}(t^\prime)^\ast K$ along the base change of $z$ is identified with the derived pullback of $K$ along the base change of $t\circ z$.
 	Hence, the fiber of $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ at $z$ is fully faithful (resp.\ an equivalence) on $D_{\operatorname{qc}}$ if, and only if, the fiber of $\Phi_{K}$ at $t\circ z$ is.
 
 	Suppose $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$.
