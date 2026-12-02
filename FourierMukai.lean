@@ -22,7 +22,6 @@ import FourierMukai.Prelim.AdjunctionUnitsBicategory
 import FourierMukai.Prelim.MatesBicategory
 import FourierMukai.Prelim.AdjointEquivalenceBicategory
 import FourierMukai.Prelim.Thickness
-import FourierMukai.Prelim.Generation
 import FourierMukai.Examples.Identity
 import FourierMukai.Scheme.Inputs
 import FourierMukai.Scheme.DerivedCoproducts

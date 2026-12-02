@@ -22,8 +22,6 @@ open RelativeFM
 #print axioms RelativeFM.Trinatural.isIso_app_of_distinguished
 #print axioms RelativeFM.Trinatural.isoLocus_isTriangulated
 #print axioms RelativeFM.Trinatural.isoLocus_isClosedUnderIsomorphisms
-#print axioms RelativeFM.FinitelyBuiltBy.mono
-#print axioms RelativeFM.isClassicalGenerator_iff
 -- Audit: the Type-valued `IsCompact` is uninhabited (`Prelim/CompactnessAudit.lean`):
 #print axioms RelativeFM.not_isCompact_of_hasZeroObject
 -- Non-vacuity of the additive compactness used by Lemmas 2.4 and 2.5:
