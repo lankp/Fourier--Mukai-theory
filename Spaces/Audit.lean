@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Affine.WeakApprox
+import Spaces.AppendixA.CompactTStructure
 import Spaces.AppendixA.GluingStandard
 import Spaces.AppendixA.NonVacuity
 import Spaces.AxiomMathInputs
@@ -999,6 +1000,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.le_gluedLe_of_le
 #print axioms RelativeFM.Spaces.AppendixA.gluedLe_le_le
 #print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_gluedLe
+-- compactly generated `t`-structures for the coproduct universe of `D_qc`
+-- (`Spaces/AppendixA/CompactTStructure.lean`):
+#print axioms RelativeFM.Spaces.AppendixA.exists_tStructure_le_zero_eq_coprod
+#print axioms RelativeFM.Spaces.AppendixA.ge_one_iff_of_le_zero_eq_coprod
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_2_general
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_2
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_3_general
