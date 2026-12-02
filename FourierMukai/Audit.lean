@@ -210,6 +210,11 @@ open RelativeFM
 #print axioms RelativeFM.Triang.instStrict
 #print axioms RelativeFM.Triang.toTrans
 #print axioms RelativeFM.Triang.toTrans_map₂_bijective
+-- GL26 Definition B.1(1), Lemma B.2 with autoequivalences (`Prelim/TransTwoCategory.lean`):
+#print axioms RelativeFM.Trans.CatWithTranslation.instBicategory
+#print axioms RelativeFM.Trans.CatWithTranslation.instStrict
+#print axioms RelativeFM.Trans.CatWithTranslation.forget
+#print axioms RelativeFM.Trans.CatWithTranslation.forget_map₂_injective
 #print axioms RelativeFM.isTrinatural_iff
 #print axioms RelativeFM.isTrinatural_tfae
 #print axioms RelativeFM.natTransCommShift_of_one

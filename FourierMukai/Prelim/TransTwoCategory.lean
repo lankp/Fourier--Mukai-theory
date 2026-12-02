@@ -6,6 +6,7 @@ import FourierMukai.Prelim.AppendixB
 import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
+import Mathlib.CategoryTheory.Bicategory.InducedBicategory
 
 /-!
 # The 2-category `Trans` of categories with translation
@@ -39,7 +40,10 @@ This file formalizes, from
   to it.
 * Lemma B.5(1) restated with adjunctions in `Trans`: `Trans.existsUnique_isAdjunctionInTrans`.
 
-Nothing is assumed: no Stacks field, no hypothesis beyond the paper's.
+* The 2-category of the statement of Lemma B.2, whose objects have an autoequivalence as
+  translation (Definition B.1(1)): `Trans.CatWithTranslation`, with
+  `Trans.CatWithTranslation.instBicategory`, `instStrict`, `forget` and
+  `forget_map₂_injective`; it is the full sub-bicategory of `Trans.instBicategory`.
 
 ## Implementation notes
 * Objects are bundled at fixed universe levels: `TransCat.{v, u}` has underlying category in
@@ -65,9 +69,10 @@ open CategoryTheory Category Functor Bicategory
 
 set_option linter.checkUnivs false in
 /-- An object of the 2-category `Trans` (GL26, Definition B.1(1), `def:cat_with_trans`): a
-category `base` with a translation endofunctor `T`.  The paper asks `T` to be an
-autoequivalence; see the module docstring. -/
-@[paper GL26 "def:cat_with_trans" "(1)"]
+category `base` with a translation endofunctor `T`, in the generality of the remark after
+Lemma B.5.  The objects of the paper, with `T` an autoequivalence, are
+`CatWithTranslation`. -/
+@[paper GL26 "def:cat_with_trans" "(1), with an arbitrary endofunctor"]
 structure TransCat where
   /-- The underlying category. -/
   base : Cat.{v, u}
@@ -209,12 +214,10 @@ their composition are those of Definition B.1; 2-cells are transnatural transfor
 and all 2-cell operations (identities, vertical composition, whiskerings, associators,
 unitors) are computed in `Cat`.
 
-Deviation (stronger): An object of `Trans` is a category with an arbitrary endofunctor `T`; the
-paper (Definition B.1, `def:cat_with_trans`) asks `T` to be an autoequivalence.  This is the
-generality of the remark after Lemma B.5 in GL26 (Lemma B.2 does not use that the translations
-are autoequivalences); the full sub-bicategory on the objects with `T` an equivalence is the
-paper's `Trans`, with the same structure. -/
-@[paper GL26 "lem:trans_is_2-cat"]
+This is the form for arbitrary endofunctors `T` (GL26, the remark after Lemma B.5); the
+2-category of the statement, on the objects with `T` an autoequivalence, is the full
+sub-bicategory `CatWithTranslation.instBicategory`. -/
+@[paper GL26 "lem:trans_is_2-cat" "arbitrary endofunctors"]
 instance instBicategory : Bicategory.{max u v, max u v} TransCat.{v, u} where
   homCategory := homCategory
   whiskerLeft f _ _ η := ⟨Functor.whiskerLeft f.F η.τ, IsTransnatural.whiskerLeft f.ξ η.transnat⟩
@@ -273,7 +276,7 @@ lemma Hom.ext_of_eq {X Y : TransCat.{v, u}} {f g : X ⟶ Y} (hF : f.F = g.F)
 /-- **Lemma B.2** (`lem:trans_is_2-cat`): `Trans` is a *strict* 2-category: composition of
 1-morphisms is associative and unital on the nose, and the associators and unitors are
 identities. -/
-@[paper GL26 "lem:trans_is_2-cat" "(strict)"]
+@[paper GL26 "lem:trans_is_2-cat" "arbitrary endofunctors, strict"]
 instance instStrict : Bicategory.Strict TransCat.{v, u} where
   id_comp f := Hom.ext rfl (heq_of_eq (by ext c; simp))
   comp_id f := Hom.ext rfl (heq_of_eq (by ext c; simp))
@@ -314,7 +317,7 @@ def forget : StrictPseudofunctor TransCat.{v, u} Cat.{v, u} :=
 
 /-- **Lemma B.2** (`lem:trans_is_2-cat`): the forgetful 2-functor is faithful on
 2-morphisms (a transnatural transformation is a natural transformation with a property). -/
-@[paper GL26 "lem:trans_is_2-cat" "(faithful)"]
+@[paper GL26 "lem:trans_is_2-cat" "arbitrary endofunctors, faithful"]
 theorem forget_map₂_injective {X Y : TransCat.{v, u}} (f g : X ⟶ Y) :
     Function.Injective (fun η : f ⟶ g => forget.map₂ η) := by
   intro η θ h
@@ -519,6 +522,58 @@ theorem existsUnique_isAdjunctionInTrans [T.IsEquivalence] [T'.IsEquivalence] :
   exact huniq ζ' ((isTransAdjunction_iff (Hom.of F ξ) (Hom.of G ζ') adj).2 h)
 
 end B4
+
+/-! ### The 2-category of the paper: translations are autoequivalences -/
+
+set_option linter.checkUnivs false in
+/-- **Definition B.1(1)** (`def:cat_with_trans`): a **category with translation** is a category
+equipped with an autoequivalence `T`. -/
+@[paper GL26 "def:cat_with_trans" "(1)"]
+structure CatWithTranslation where
+  /-- The underlying category with its translation. -/
+  toTransCat : TransCat.{v, u}
+  [isEquivalence : toTransCat.T.IsEquivalence]
+
+attribute [instance] CatWithTranslation.isEquivalence
+
+namespace CatWithTranslation
+
+/-- **Lemma B.2** (`lem:trans_is_2-cat`): categories with translation, their 1-morphisms and the
+transnatural transformations form a 2-category `Trans`: the full sub-bicategory (Mathlib's
+`InducedBicategory`) of `Trans.instBicategory` on the objects whose translation is an
+autoequivalence. -/
+@[paper GL26 "lem:trans_is_2-cat"]
+instance instBicategory : Bicategory.{max u v, max u v} CatWithTranslation.{v, u} :=
+  inferInstanceAs (Bicategory (InducedBicategory TransCat.{v, u} toTransCat))
+
+/-- **Lemma B.2** (`lem:trans_is_2-cat`): `Trans` is a strict 2-category. -/
+@[paper GL26 "lem:trans_is_2-cat" "(strict)"]
+instance instStrict : Bicategory.Strict CatWithTranslation.{v, u} :=
+  inferInstanceAs (Bicategory.Strict (InducedBicategory TransCat.{v, u} toTransCat))
+
+/-- The inclusion of the 2-category of the paper into the one with arbitrary endofunctors. -/
+def toTrans : StrictPseudofunctor CatWithTranslation.{v, u} TransCat.{v, u} :=
+  InducedBicategory.forget (F := toTransCat)
+
+/-- **Lemma B.2** (`lem:trans_is_2-cat`): the forgetful 2-functor `Trans → Cat`. -/
+def forget : StrictPseudofunctor CatWithTranslation.{v, u} Cat.{v, u} :=
+  toTrans.comp Trans.forget
+
+/-- **Lemma B.2** (`lem:trans_is_2-cat`): the forgetful 2-functor `Trans → Cat` is faithful on
+2-morphisms. -/
+@[paper GL26 "lem:trans_is_2-cat" "(faithful)"]
+theorem forget_map₂_injective {X Y : CatWithTranslation.{v, u}} (f g : X ⟶ Y) :
+    Function.Injective (fun η : f ⟶ g => forget.map₂ η) := by
+  intro η θ h
+  apply InducedBicategory.hom₂_ext
+  exact Trans.forget_map₂_injective _ _ h
+
+/-- Non-vacuity: every category, with the identity as translation, is a category with
+translation. -/
+abbrev ofId (C : Cat.{v, u}) : CatWithTranslation.{v, u} where
+  toTransCat := ⟨C, 𝟭 C⟩
+
+end CatWithTranslation
 
 /-! ### Non-vacuity -/
 
