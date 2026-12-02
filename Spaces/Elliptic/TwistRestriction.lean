@@ -16,7 +16,7 @@ invertible on `Q` (the transforms with kernels `𝒪`, `RΔ_*𝒪`, `C_π` and L
   restricted functors, and `res_distinguished`: `G F ⟶ F ⟶ T F ⟶ (G F)[1]` is distinguished;
 * `isEquivalence_resFunctor_of_twist`: with evaluation data for `G` from an adjunction
   (`adjunctionEvaluationData`), a spherical family and a right adjoint of `T`, the restriction of
-  `T` is an equivalence (the twist theorem, `EvaluationData.isEquivalence_of_family`).
+  `T` is an equivalence (the twist theorem, `EvaluationData.isEquivalence_of_isSphericalFamily`).
 -/
 
 noncomputable section
@@ -121,10 +121,10 @@ theorem res_distinguished
 
 include hτ in
 /-- **The restricted twist is an equivalence** (the twist theorem of Seidel–Thomas,
-`EvaluationData.isEquivalence_of_family`, for the restricted functors): if the restriction of `G`
-with `resEval` carries the evaluation data of an adjunction `L ⊣ R` (`adjunctionEvaluationData`)
-for a spherical family `X n ≅ L (N n)`, and the restriction of `T` has a right adjoint, then the
-restriction of `T` is an equivalence. -/
+`EvaluationData.isEquivalence_of_isSphericalFamily`, for the restricted functors): if the
+restriction of `G` with `resEval` carries the evaluation data of an adjunction `L ⊣ R`
+(`adjunctionEvaluationData`) for a spherical family `X n ≅ L (N n)`, and the restriction of `T`
+has a right adjoint, then the restriction of `T` is an equivalence. -/
 theorem isEquivalence_resFunctor_of_twist
     (hdist : ∀ A, Q A → Triangle.mk (α.app A) (β.app A) (γ.app A) ∈ distTriang D₀)
     {P₀ : Type*} [Category P₀] [Preadditive P₀] {L : P₀ ⥤ Q.FullSubcategory}
@@ -139,7 +139,8 @@ theorem isEquivalence_resFunctor_of_twist
       Nonempty (IsColimit (Cofan.mk (R.obj A) c)))
     {d : ℤ} {θ : ∀ k : ℤ, X k ⟶ X (k + d)} (hX : IsSphericalFamily X d θ)
     [(resFunctor Q T hT).IsLeftAdjoint] : (resFunctor Q T hT).IsEquivalence :=
-  (adjunctionEvaluationData adj (resEval Q hG α τ) lam hlam j hvan hfull hdec).isEquivalence_of_family
+  (adjunctionEvaluationData adj (resEval Q hG α τ) lam hlam j hvan hfull
+      hdec).isEquivalence_of_isSphericalFamily
     (resFunctor Q T hT) (resUnit Q hT β τ hτ) (resConn Q hG hT γ)
     (res_distinguished Q hG hT α β γ τ hτ hdist) hX
 

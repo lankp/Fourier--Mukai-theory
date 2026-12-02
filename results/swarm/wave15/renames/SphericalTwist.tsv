@@ -1,0 +1,18 @@
+# Rename table of FourierMukai/SphericalTwist/ (wave15/mathlib-pilot): old<TAB>new, fully
+# qualified.  Read by scripts/check_renames.py and scripts/apply_renames.py.
+#
+# Removed, not renamed (replaced by Mathlib's Module.finBasis over a division ring, through the
+# new RelativeFM.SphericalTwist.moduleEndLeft; exists_dual_family keeps its statement):
+#   RelativeFM.SphericalTwist.Spans, RelativeFM.SphericalTwist.Independent, RelativeFM.SphericalTwist.Spans.erase, RelativeFM.SphericalTwist.exists_spans_independent, RelativeFM.SphericalTwist.Independent.eq,
+#   RelativeFM.SphericalTwist.NonVacuity.spans_singleton_id, RelativeFM.SphericalTwist.NonVacuity.independent_singleton_id
+#   (the last two replaced by RelativeFM.SphericalTwist.NonVacuity.exists_finset_forall_eq_sum_comp).
+RelativeFM.SphericalTwist.orth_shift_neg_one	RelativeFM.SphericalTwist.hom_shift_neg_one_eq_zero
+RelativeFM.SphericalTwist.eq_zero_of_distTriang	RelativeFM.SphericalTwist.hom_eq_zero_of_distTriang
+RelativeFM.SphericalTwist.EvaluationData.exists_decomp	RelativeFM.SphericalTwist.EvaluationData.exists_id_eq_sum_comp_coev
+RelativeFM.SphericalTwist.EvaluationData.exists_coev_add	RelativeFM.SphericalTwist.EvaluationData.exists_eq_coev_add
+RelativeFM.SphericalTwist.EvaluationData.eq_zero_of_hom_G	RelativeFM.SphericalTwist.EvaluationData.hom_G_obj_eq_zero
+RelativeFM.SphericalTwist.EvaluationData.eq_zero_of_hom_G_shift	RelativeFM.SphericalTwist.EvaluationData.hom_shift_G_obj_eq_zero
+RelativeFM.SphericalTwist.EvaluationData.isIso_of_orth	RelativeFM.SphericalTwist.EvaluationData.isIso_app_of_orth
+RelativeFM.SphericalTwist.EvaluationData.bijective_map_orth	RelativeFM.SphericalTwist.EvaluationData.bijective_map_of_orth
+RelativeFM.SphericalTwist.EvaluationData.isEquivalence_of_family	RelativeFM.SphericalTwist.EvaluationData.isEquivalence_of_isSphericalFamily
+RelativeFM.SphericalTwist.shift_hom_eq_zero	RelativeFM.SphericalTwist.hom_shift_eq_zero

@@ -160,7 +160,7 @@ RelativeFM.AffineSupportedSchemeBaseM1.neemanSupportedWeakApproximability_of_isA
         RelativeFM.SchemeWeakApproxStatementM1.NeemanSupportedWeakApproximability X Z
 RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg : ∀ (A : Type u_1) [inst : CommRing A] (I : Ideal A),
   I.FG → RelativeWeakApprox.PaperM2.SatisfiesPaperWA (RelativeFM.NeemanFiniteSupportM4.AffineDZIdeal A I)
-@RelativeFM.SphericalTwist.isEquivalence_twist : ∀ {C : Type u_1} [inst : CategoryTheory.Category.{u_2, u_1} C]
+@RelativeFM.SphericalTwist.isEquivalence_twist : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C]
   [inst_1 : CategoryTheory.Preadditive C] [inst_2 : CategoryTheory.Limits.HasZeroObject C]
   [inst_3 : CategoryTheory.HasShift C ℤ] [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
   [inst_5 : CategoryTheory.Pretriangulated C] (E : C) (d : ℤ),
