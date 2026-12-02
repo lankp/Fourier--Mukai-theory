@@ -1241,7 +1241,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.tensorQcCommShift₂_commShiftObj
 #print axioms RelativeFM.Spaces.Mates.tensorQcCommShift₂_commShiftFlipObj
 #print axioms RelativeFM.Spaces.Mates.closedDeltaCategory_dqc
-#print axioms CategoryTheory.Functor.CommShift₂.ofPostcompInt
+#print axioms RelativeFM.Functor.CommShift₂.ofPostcompInt
 #print axioms RelativeFM.Spaces.Mates.ιMonoidalDqc
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal
 #print axioms RelativeFM.Spaces.Mates.liftMonoidal_μ_hom

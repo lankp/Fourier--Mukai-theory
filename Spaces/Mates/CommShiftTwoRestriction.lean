@@ -21,15 +21,15 @@ under it (Lipman, *Notes on derived functors and Grothendieck duality*, (2.4.3))
 
 ## Main definitions
 
-* `CategoryTheory.Functor.CommShift₂.ofPostcompInt`: the structure on `G`; the shift structures
+* `RelativeFM.Functor.CommShift₂.ofPostcompInt`: the structure on `G`; the shift structures
   of `G.obj X` and `G.flip.obj Y` are those transported along `e` (`Functor.CommShift.ofComp`).
 -/
 
 noncomputable section
 
-open CategoryTheory Category
+open CategoryTheory CategoryTheory.Functor Category
 
-namespace CategoryTheory.Functor.CommShift₂
+namespace RelativeFM.Functor.CommShift₂
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   [HasShift C ℤ] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -91,7 +91,7 @@ def ofPostcompInt : G.CommShift₂Int where
     have hs : ∀ {A B : C} (f : A ⟶ B) (k : ℤ), ι.map (f⟦k⟧') =
         (ι.commShiftIso k).hom.app A ≫ (ι.map f)⟦k⟧' ≫ (ι.commShiftIso k).inv.app B := by
       intro A B f k
-      rw [← Functor.commShiftIso_hom_naturality_assoc]
+      rw [← CategoryTheory.Functor.commShiftIso_hom_naturality_assoc]
       simp
     have hcC : ∀ (Z : C), (shiftComm Z m n).inv = (shiftFunctorComm C n m).hom.app Z := fun Z => by
       simp only [shiftComm, Iso.app_inv]
@@ -100,12 +100,15 @@ def ofPostcompInt : G.CommShift₂Int where
       simp only [shiftComm, Iso.app_inv]
       rw [← Iso.symm_hom, shiftFunctorComm_symm]
     rw [hcD] at h
-    rw [hcC, Functor.map_comp, Functor.map_comp, Functor.map_comp, Functor.map_comp,
+    rw [hcC, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
       ι.map_shiftFunctorComm_hom_app]
-    simp only [Functor.map_comp, h₁, h₂, h₃, h₄, hs, postcompObjIso, postcompFlipIso_hom_app, postcompFlipIso_inv_app,
-      CatCenter.app_neg_one_zpow, CommShift₂Setup.int_ε, Units.smul_def, Functor.map_zsmul,
-      Functor.map_id, Category.assoc, Iso.app_hom, Iso.app_inv, Functor.comp_obj,
-      Iso.inv_hom_id_app_assoc, Functor.flip_obj_obj] at h ⊢
+    simp only [CategoryTheory.Functor.map_comp, h₁, h₂, h₃, h₄, hs, postcompObjIso,
+      postcompFlipIso_hom_app, postcompFlipIso_inv_app, CatCenter.app_neg_one_zpow,
+      CommShift₂Setup.int_ε, Units.smul_def, CategoryTheory.Functor.map_zsmul,
+      CategoryTheory.Functor.map_id, Category.assoc, Iso.app_hom, Iso.app_inv,
+      CategoryTheory.Functor.comp_obj, Iso.inv_hom_id_app_assoc,
+      CategoryTheory.Functor.flip_obj_obj] at h ⊢
     have hee : ∀ (Z W : C), (e.inv.app Z).app W ≫ (e.hom.app Z).app W = 𝟙 _ := fun Z W => by
       rw [← NatTrans.comp_app, ← NatTrans.comp_app, Iso.inv_hom_id, NatTrans.id_app,
         NatTrans.id_app]
@@ -123,4 +126,4 @@ def ofPostcompInt : G.CommShift₂Int where
     simp only [hee', hI, reassoc_of% h, hnat,
       Preadditive.comp_zsmul, Preadditive.zsmul_comp, Category.id_comp, Category.comp_id]
 
-end CategoryTheory.Functor.CommShift₂
+end RelativeFM.Functor.CommShift₂
