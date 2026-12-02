@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.NeemanPreferred
 import StacksFrontier.CategoryTheory.Triangulated.CompactObjects.ThickSubcategory
 import WeakApprox.CompactlyGeneratedTStructure
@@ -177,7 +180,8 @@ instance : (bndFrom G).IsStableUnderRetracts where
     rintro ⟨m, hm⟩
     refine ⟨m, fun Z hZ n hn f => ?_⟩
     have key : f = (r.i⟦n⟧') ≫ (r.r⟦n⟧' ≫ f) := by
-      rw [← Category.assoc, ← CategoryTheory.Functor.map_comp, r.retract, CategoryTheory.Functor.map_id,
+      rw [← Category.assoc, ← CategoryTheory.Functor.map_comp, r.retract,
+        CategoryTheory.Functor.map_id,
         Category.id_comp]
     rw [key, hm Z hZ n hn (r.r⟦n⟧' ≫ f), comp_zero]
 
@@ -250,7 +254,8 @@ theorem compactTStructure_hypotheses [HasCoproducts.{v} C] (G : C) (hG : IsCompa
       (∀ Y : C, (CompactTStructureW6.compactTStructure G hG).ge 1 Y ↔ genCoaisle G Y) ∧
       DetectsBelowUniformly (CompactTStructureW6.compactTStructure G hG) G := by
   have hge := CompactTStructureW6.ge_one_iff_of_compactlyGenerated G
-    (CompactTStructureW6.compactTStructure G hG) (CompactTStructureW6.compactTStructure_le_zero G hG)
+    (CompactTStructureW6.compactTStructure G hG)
+    (CompactTStructureW6.compactTStructure_le_zero G hG)
   refine ⟨⟨?_⟩, hge, ⟨1, fun Y hY => ⟨(hge Y).2 hY⟩⟩⟩
   rw [CompactTStructureW6.compactTStructure_le_zero]
   exact Coprod.of_mem G ⟨0, le_rfl, ⟨(shiftFunctorZero C ℤ).symm.app G⟩⟩

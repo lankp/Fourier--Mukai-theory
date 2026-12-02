@@ -18,6 +18,14 @@ deleted `SetupMainMinimal.theorem_1_1`, were deleted in wave 8
 `WeakApprox/PaperGeneratorM2.lean`.
 
 Found by a member of the Ultramath run `smwuoh1xz` (direction D5, second run).
+
+## Main results
+
+* `RelativeWeakApprox.EventuallyHomZero.of_retract`: Eventual Hom-vanishing is a retract invariant:
+  if `X` is a retract of `Y` through `i : X ⟶ Y` and `r : Y ⟶ X` with `i ≫ r = 𝟙 X`, then `Y`'s
+  self-vanishing bounds `X`'s.
+* `RelativeWeakApprox.EventuallyHomZero.shift`: Eventual Hom-vanishing of an object is invariant
+  under shifts.
 -/
 
 @[expose] public section
@@ -34,6 +42,7 @@ section Closure
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
 /-- Eventual Hom-vanishing is a retract invariant: if `X` is a retract of `Y`
 through `i : X ⟶ Y` and `r : Y ⟶ X` with `i ≫ r = 𝟙 X`, then `Y`'s
 self-vanishing bounds `X`'s, with the same cutoff. -/
@@ -48,7 +57,7 @@ theorem EventuallyHomZero.of_retract {X Y : C} (i : X ⟶ Y) (r : Y ⟶ X)
     _ = 0 := by rw [hf, zero_comp, comp_zero]
 
 /-- Eventual Hom-vanishing of an object is invariant under shifts. -/
-theorem EventuallyHomZero.shift [CategoryTheory.IsTriangulated C] {X : C}
+theorem EventuallyHomZero.shift {X : C}
     (h : EventuallyHomZero X X) (k : ℤ) : EventuallyHomZero (X⟦k⟧) (X⟦k⟧) := by
   have hbase : (ObjectProperty.singleton X).triangEnvelope X :=
     ObjectProperty.le_triangEnvelope _ _ ((ObjectProperty.singleton_iff _ _).2 rfl)

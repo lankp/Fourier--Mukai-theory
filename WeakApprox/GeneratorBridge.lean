@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.NineSR
 import Mathlib.CategoryTheory.Generator.Preadditive
 
@@ -23,6 +26,29 @@ So `IsGenerator` is strictly stronger than the paper's condition; the direction
 the paper uses is separation ⟹ zero detection.
 
 Found by a member of the Ultramath run `smwur4wqg` (direction D3).
+
+## Main definitions
+
+* `RelativeWeakApprox.IsPaperGenerator`: The generation condition in Section 2.1.2 of Lank--Pauwels:
+  an object receiving only zero maps from every integer shift of `G` is zero.
+* `RelativeWeakApprox.IsShiftClassZeroDetector`: Zero detection using every object of the strictly
+  full shift-class of `G`.
+* `RelativeWeakApprox.SeparatesMorphismsFromShifts`: The direct morphism-separation form of the
+  shift-class in Section 2.1.2. A nonzero morphism satisfying the premise is a ghost for the shifts
+  of `G`.
+* `RelativeWeakApprox.IsGhostFromShifts`: A nonzero ghost for the shifts of `G`, in the terminology
+  relevant to the bridge in Section 2.1.2: all composites from shifts of `G` vanish.
+
+## Main results
+
+* `RelativeWeakApprox.rightOrthogonal_shiftClosure_singleton_iff`: Section 2.1.2: the paper's
+  zero-detection condition is equivalent to orthogonality to the whole strictly full shift-class.
+* `RelativeWeakApprox.isPaperGenerator_iff_isShiftClassZeroDetector`: Section 2.1.2: zero detection
+  by the displayed shifts of `G` and zero detection by its whole strictly full shift-class are
+  equivalent.
+* `RelativeWeakApprox.isGenerator_iff_separatesMorphismsFromShifts`: Section 2.1.2: separation by
+  maps from a strictly full shift-class is equivalent to separation by maps from its displayed
+  representatives.
 -/
 
 @[expose] public section

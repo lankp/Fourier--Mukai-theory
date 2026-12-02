@@ -52,7 +52,7 @@ universe v u uZ uD uU
 #check AlgebraicGeometry.IsNoetherian
 #check AlgebraicGeometry.IsOpenImmersion
 #check AlgebraicGeometry.Scheme.Hom.opensRange
-#check RelativeWeakApprox.exists_setup_4_4_3_of_compactHomZeroAtTop
+#check RelativeWeakApprox.exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop
 #check RelativeWeakApprox.recollement_jShriek_compact
 #check RelativeWeakApprox.CompactHomZeroAtTop
 #check RelativeWeakApprox.compactHomZeroAtTop_of_isClassicalGeneratorOnCompacts

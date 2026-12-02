@@ -21,6 +21,10 @@ this is pushed through coproducts, extensions and retracts.
 
 Found by a member of the Ultramath run `smwufzlp4` (direction D3), ported to the
 `Coprod`/`envelope` of `WeakApprox/Basic.lean`.
+
+## Main results
+
+* `RelativeWeakApprox.envelope_add_map_obj`: Lemma 3.1(3).
 -/
 
 @[expose] public section
@@ -39,6 +43,8 @@ variable {D : Type u2} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ]
 
 /-! ### Shifting through the closure -/
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [Preadditive C] in
 /-- Elementwise form of `H[a,b]⟦s⟧ = H[a-s,b-s]`. -/
 lemma shiftInterval_shift' {H : C} {a b : ℤ} (s : ℤ) {X : C}
     (hX : shiftInterval H a b X) : shiftInterval H (a - s) (b - s) (X⟦s⟧) := by
@@ -106,7 +112,8 @@ lemma extension_retractClosure {P : ObjectProperty C} {X Y Z : C}
 
 /-- An exact functor preserving small coproducts carries `Coprod P` into the
 retract closure of `Coprod Q` whenever it carries `P` there. -/
-lemma map_coprod [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ] [G.IsTriangulated]
+lemma map_coprod [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ]
+    [G.IsTriangulated]
     [∀ (ι : Type v), PreservesColimitsOfShape (Discrete ι) G]
     {P : ObjectProperty C} {Q : ObjectProperty D}
     (h : ∀ Y, P Y → (Coprod Q).retractClosure (G.obj Y)) {X : C}
@@ -124,7 +131,8 @@ lemma map_coprod [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.Co
       exact extension_retractClosure _ _ _ (G.map_distinguished T hT) ih₁ ih₃
 
 /-- Same, for the retract closure. -/
-lemma map_retractClosure [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ] [G.IsTriangulated]
+lemma map_retractClosure [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ]
+    [G.IsTriangulated]
     [∀ (ι : Type v), PreservesColimitsOfShape (Discrete ι) G]
     {P : ObjectProperty C} {Q : ObjectProperty D}
     (h : ∀ Y, P Y → (Coprod Q).retractClosure (G.obj Y)) {X : C}
@@ -134,7 +142,8 @@ lemma map_retractClosure [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ 
 
 /-- **Lemma 3.1(3).** -/
 @[paper LP26 "lem:closures3"]
-theorem lemma_3_1_3 [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ] [G.IsTriangulated]
+theorem envelope_add_map_obj [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ]
+    [G.IsTriangulated]
     [∀ (ι : Type v), PreservesColimitsOfShape (Discrete ι) G]
     (H : C) (H' : D) (a b c d : ℤ) (hF : envelope H' c d (G.obj H)) {X : C}
     (hX : envelope H a b X) : envelope H' (a + c) (b + d) (G.obj X) := by

@@ -57,7 +57,8 @@ universe v u u'
 
 /-- The canonical additive map from the finite-support direct sum to the point of a
 cocone in `AddCommGrpCat`. -/
-noncomputable def abCofanSum {J : Type v} [DecidableEq J] {f : J → AddCommGrpCat.{v}} (c : Cofan f) :
+noncomputable def abCofanSum {J : Type v} [DecidableEq J] {f : J → AddCommGrpCat.{v}}
+    (c : Cofan f) :
     AddCommGrpCat.of (DFinsupp (fun j => f j)) ⟶ c.pt :=
   AddCommGrpCat.ofHom (DFinsupp.sumAddHom fun j => (c.inj j).hom)
 
@@ -69,7 +70,7 @@ lemma abCofanSum_single {J : Type v} [DecidableEq J] {f : J → AddCommGrpCat.{v
 
 /-- A discrete cocone of abelian groups is a colimit as soon as its canonical
 map from the finite-support direct sum is bijective. -/
-noncomputable def isColimitCofan_of_bijective_abCofanSum {J : Type v} [DecidableEq J]
+noncomputable def isColimitCofanOfBijectiveAbCofanSum {J : Type v} [DecidableEq J]
     {f : J → AddCommGrpCat.{v}} (c : Cofan f)
     (h : Function.Bijective (abCofanSum c)) : IsColimit c := by
   classical
@@ -113,7 +114,7 @@ lemma isCompactAb_of_iso {X Y : C} (e : X ≅ Y) (hX : IsCompactAb X) :
     IsCompactAb Y := by
   constructor
   intro J
-  letI : PreservesColimitsOfShape (Discrete J) (preadditiveCoyoneda.obj (.op X)) :=
+  let : PreservesColimitsOfShape (Discrete J) (preadditiveCoyoneda.obj (.op X)) :=
     hX.preserves J
   exact preservesColimitsOfShape_of_natIso (preadditiveCoyoneda.mapIso e.symm.op)
 
@@ -133,15 +134,15 @@ lemma isCompactAb_leftAdjoint_obj' {F : C ⥤ D} {G : D ⥤ C} [F.Additive]
     IsCompactAb (F.obj X) := by
   constructor
   intro J
-  letI : PreservesColimitsOfShape (Discrete J) G := hG J
-  letI : PreservesColimitsOfShape (Discrete J) (preadditiveCoyoneda.obj (.op X)) :=
+  let : PreservesColimitsOfShape (Discrete J) G := hG J
+  let : PreservesColimitsOfShape (Discrete J) (preadditiveCoyoneda.obj (.op X)) :=
     hX.preserves J
   exact preservesColimitsOfShape_of_natIso (preadditiveCompCoyonedaIso adj X).symm
 
 /-- Shifts preserve `Ab`-valued compactness. -/
 lemma isCompactAb_shift [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] (X : C) (n : ℤ)
     (hX : IsCompactAb X) : IsCompactAb (X⟦n⟧) := by
-  letI : (shiftEquiv C n).functor.Additive := by
+  let : (shiftEquiv C n).functor.Additive := by
     change (shiftFunctor C n).Additive
     infer_instance
   exact isCompactAb_leftAdjoint_obj' (shiftEquiv C n).toAdjunction hX
@@ -182,7 +183,7 @@ lemma coproductProjection_comp {J : Type v} [DecidableEq J] {C : Type u}
 `Type`-valued `Hom` does so.  Unlike the incorrect argument using preservation
 by `forget AddCommGrpCat`, this proof uses projections to detect each component
 of the finite-support direct sum. -/
-noncomputable def isColimitCofan_preadditiveCoyoneda {J : Type v} [DecidableEq J] {C : Type u}
+noncomputable def isColimitCofanPreadditiveCoyoneda {J : Type v} [DecidableEq J] {C : Type u}
     [Category.{v} C] [Preadditive C] (H : C) {f : J → C} {P : C}
     (g : ∀ j, f j ⟶ P) (hc : IsColimit (Cofan.mk P g))
     (hType : IsColimit (Cofan.mk (H ⟶ P) (fun j => ↾(fun q : H ⟶ f j => q ≫ g j)) :
@@ -193,7 +194,7 @@ noncomputable def isColimitCofan_preadditiveCoyoneda {J : Type v} [DecidableEq J
   classical
   let c : Cofan (fun j => (abCoyoneda H).obj (f j)) :=
     Cofan.mk _ (fun j => (abCoyoneda H).map (g j))
-  apply isColimitCofan_of_bijective_abCofanSum c
+  apply isColimitCofanOfBijectiveAbCofanSum c
   constructor
   · intro x y hxy
     ext j
@@ -240,9 +241,9 @@ lemma isCompactAb_of_isCoproductCompact {C : Type u} [Category.{v} C]
   constructor
   intro J
   classical
-  letI : PreservesColimitsOfShape (Discrete J) (coyoneda.obj (.op H)) := hH.preserves J
-  haveI : PreservesColimitsOfShape (Discrete J) (abCoyoneda H) := by
-    letI : ∀ (f : J → C), PreservesColimit (Discrete.functor f) (abCoyoneda H) :=
+  let : PreservesColimitsOfShape (Discrete J) (coyoneda.obj (.op H)) := hH.preserves J
+  have : PreservesColimitsOfShape (Discrete J) (abCoyoneda H) := by
+    let : ∀ (f : J → C), PreservesColimit (Discrete.functor f) (abCoyoneda H) :=
       fun f =>
         { preserves := fun {c} hc => ⟨by
             let c0 : Cofan f := Cofan.mk c.pt (fun j => c.ι.app (Discrete.mk j))
@@ -253,7 +254,8 @@ lemma isCompactAb_of_isCoproductCompact {C : Type u} [Category.{v} C]
             have hc0 : IsColimit c0 := hc.ofIsoColimit e.symm
             have hType := (Cofan.isColimitMapCoconeEquiv (coyoneda.obj (.op H)) f c)
               (isColimitOfPreserves (coyoneda.obj (.op H)) hc)
-            have hAb := isColimitCofan_preadditiveCoyoneda H (fun j => c.ι.app (Discrete.mk j)) hc0 hType
+            have hAb := isColimitCofanPreadditiveCoyoneda H (fun j => c.ι.app (Discrete.mk j)) hc0
+              hType
             exact (Cofan.isColimitMapCoconeEquiv (abCoyoneda H) f c).symm hAb⟩ }
     exact preservesColimitsOfShape_of_discrete _
   exact preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive H)
@@ -271,7 +273,7 @@ lemma bijective_abCofanSum_of_isColimit {J : Type v} [DecidableEq J]
     Function.Bijective (abCofanSum c) := by
   let d := dfinsuppCofan f
   have hd : IsColimit d := by
-    apply isColimitCofan_of_bijective_abCofanSum d
+    apply isColimitCofanOfBijectiveAbCofanSum d
     change Function.Bijective (DFinsupp.sumAddHom
       (fun j => DFinsupp.singleAddHom (fun j => f j) j))
     rw [DFinsupp.sumAddHom_singleAddHom]
@@ -285,7 +287,7 @@ lemma bijective_abCofanSum_of_isColimit {J : Type v} [DecidableEq J]
     simpa [d, dfinsuppCofan, Cofan.inj] using DFunLike.congr_fun
       (congrArg AddCommGrpCat.Hom.hom
         (IsColimit.comp_coconePointUniqueUpToIso_hom hd hc (Discrete.mk j))) x
-  haveI : IsIso (abCofanSum c) := by
+  have : IsIso (abCofanSum c) := by
     rw [← he]
     change IsIso e.hom
     infer_instance
@@ -293,7 +295,7 @@ lemma bijective_abCofanSum_of_isColimit {J : Type v} [DecidableEq J]
 
 /-- Finite-support functions into a product are the product of the two
 families of finite-support functions. -/
-noncomputable def dfinsuppProdAddEquiv {J : Type v} [DecidableEq J]
+noncomputable def dfinsuppProdAddEquiv {J : Type v}
     (A B : J → Type v) [∀ j, AddCommGroup (A j)] [∀ j, AddCommGroup (B j)] :
     (DFinsupp (fun j => A j × B j)) ≃+
       (DFinsupp A) × (DFinsupp B) where
@@ -348,7 +350,7 @@ noncomputable def abPairIsoProd {C : Type u} [Category.{v} C] (F G : C ⥤ AddCo
 
 /-- A binary product of colimit cofans in `AddCommGrpCat`, over the same
 discrete shape, is again a colimit cofan. -/
-noncomputable def isColimitCofan_abPair {J : Type v} [DecidableEq J] {C : Type u}
+noncomputable def isColimitCofanAbPair {J : Type v} [DecidableEq J] {C : Type u}
     [Category.{v} C] {F G : C ⥤ AddCommGrpCat.{v}} {f : J → C} {P : C}
     (g : ∀ j, f j ⟶ P)
     (hF : IsColimit (Cofan.mk (F.obj P) (fun j => F.map (g j)) :
@@ -367,14 +369,18 @@ noncomputable def isColimitCofan_abPair {J : Type v} [DecidableEq J] {C : Type u
       (AddEquiv.ofBijective _ (bijective_abCofanSum_of_isColimit hF))
       (AddEquiv.ofBijective _ (bijective_abCofanSum_of_isColimit hG))
   let e := eD.trans eFG
-  apply isColimitCofan_of_bijective_abCofanSum cP
+  apply isColimitCofanOfBijectiveAbCofanSum cP
   have he : (abCofanSum cP).hom = e.toAddMonoidHom := by
     apply DFinsupp.addHom_ext
     intro j p
     rcases p with ⟨x, y⟩
     change abCofanSum cP (DFinsupp.single j (x, y)) = e (DFinsupp.single j (x, y))
     rw [abCofanSum_single]
-    simp [e, eD, eFG, cP, dfinsuppProdAddEquiv, AddEquiv.ofBijective, Equiv.ofBijective, AddEquiv.prodCongr]
+    simp only [Cofan.mk_pt, cofan_mk_inj, ConcreteCategory.hom_ofHom, AddMonoidHom.coe_prodMap,
+      Prod.map_apply, dfinsuppProdAddEquiv, AddEquiv.prodCongr, AddEquiv.ofBijective,
+      Equiv.ofBijective, AddEquiv.toEquiv_eq_coe, AddEquiv.trans_apply, AddEquiv.coe_mk,
+      Equiv.coe_fn_mk, DFinsupp.mapRange_single, Equiv.prodCongr_apply, EquivLike.coe_coe,
+      Prod.mk.injEq, cP, e, eD, eFG]
     exact ⟨(abCofanSum_single (Cofan.mk (F.obj P) (fun j => F.map (g j)) :
         Cofan fun j => F.obj (f j)) j x).symm,
       (abCofanSum_single (Cofan.mk (G.obj P) (fun j => G.map (g j)) :
@@ -392,12 +398,12 @@ lemma preservesColimitsOfShape_abPair {C : Type u} [Category.{v} C]
     [PreservesColimitsOfShape (Discrete J) G] :
     PreservesColimitsOfShape (Discrete J) (abPair F G) := by
   classical
-  letI : ∀ (f : J → C), PreservesColimit (Discrete.functor f) (abPair F G) :=
+  let : ∀ (f : J → C), PreservesColimit (Discrete.functor f) (abPair F G) :=
     fun f =>
       { preserves := fun {c} hc => ⟨by
           have hF := (Cofan.isColimitMapCoconeEquiv F f c) (isColimitOfPreserves F hc)
           have hG := (Cofan.isColimitMapCoconeEquiv G f c) (isColimitOfPreserves G hc)
-          have hP := isColimitCofan_abPair (F := F) (G := G)
+          have hP := isColimitCofanAbPair (F := F) (G := G)
             (fun j => c.ι.app (Discrete.mk j)) hF hG
           exact (Cofan.isColimitMapCoconeEquiv (abPair F G) f c).symm hP⟩ }
   exact preservesColimitsOfShape_of_discrete _
@@ -465,13 +471,13 @@ lemma isCompactAb_biprod {C : Type u} [Category.{v} C] [Preadditive C]
     (hX : IsCompactAb X) (hY : IsCompactAb Y) : IsCompactAb (X ⊞ Y) := by
   constructor
   intro J
-  letI : PreservesColimitsOfShape (Discrete J) (abCoyoneda X) :=
+  let : PreservesColimitsOfShape (Discrete J) (abCoyoneda X) :=
     preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive X).symm
-  letI : PreservesColimitsOfShape (Discrete J) (abCoyoneda Y) :=
+  let : PreservesColimitsOfShape (Discrete J) (abCoyoneda Y) :=
     preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive Y).symm
-  letI : PreservesColimitsOfShape (Discrete J)
+  let : PreservesColimitsOfShape (Discrete J)
       (abPair (abCoyoneda X) (abCoyoneda Y)) := preservesColimitsOfShape_abPair _ _ J
-  letI : PreservesColimitsOfShape (Discrete J) (abCoyoneda (X ⊞ Y)) :=
+  let : PreservesColimitsOfShape (Discrete J) (abCoyoneda (X ⊞ Y)) :=
     preservesColimitsOfShape_of_natIso (abCoyonedaBiprodIso X Y).symm
   exact preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive (X ⊞ Y))
 
@@ -483,7 +489,7 @@ lemma preservesColimitsOfShape_prod {C : Type u} [Category.{v} C]
     [PreservesColimitsOfShape (Discrete J) F]
     [PreservesColimitsOfShape (Discrete J) G] :
     PreservesColimitsOfShape (Discrete J) (Limits.prod F G) := by
-  letI : PreservesColimitsOfShape (Discrete J) (abPair F G) :=
+  let : PreservesColimitsOfShape (Discrete J) (abPair F G) :=
     preservesColimitsOfShape_abPair F G J
   exact preservesColimitsOfShape_of_natIso (abPairIsoProd F G)
 

@@ -355,7 +355,7 @@ theorem idealSupportedH0Cover (A : Type u) [CommRing A] (fs : List A)
     rw [← shiftInterval_inverseImage_ideal A (functionIdeal A fs) G 0 0]
     exact hEpre
   have hEnv : envelope G (-N) N E := by
-    apply lemma31_2_mono G (a := 0) (b := 0) (a' := -N) (b' := N) (by omega) (by omega)
+    apply envelope_mono G (a := 0) (b := 0) (a' := -N) (b' := N) (by omega) (by omega)
     exact ObjectProperty.le_retractClosure _ E hEcop
   have hEb : (affineDZIdealStandardTStructure A (functionIdeal A fs)).le 0 E := by
     let t₀ := affineDZIdealStandardTStructure A (functionIdeal A fs)

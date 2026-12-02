@@ -1,28 +1,42 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.HomVanishing
 import Spaces.LP26.OpenPushforward
 
 /-!
 # Non-vacuity of LP26 Lemmas 5.5 and 5.7 over algebraic spaces
 
-CLAUDE.md, verification step 5: the hypotheses of `lemma_5_5` and `lemma_5_7`
-(`Spaces/LP26/HomVanishing.lean`, `Spaces/LP26/OpenPushforward.lean`) are satisfiable.  The
-witness is an affine object `T₀` of the big fppf site (for instance the identity of an affine base
-`S`, e.g. `S = Spec ℤ`, see `Supported.nonVacuity_base` and `Supported.isAffine_terminal`) and the
-algebraic space `h_{T₀}` it represents, which is quasi-compact and quasi-separated
-(`Supported.nonVacuity_affine_univ`):
+CLAUDE.md, verification step 5: the hypotheses of `exists_hom_obj_shift_eq_zero_of_isCompactObject`
+and `push_of_isOpenImmersion` (`Spaces/LP26/HomVanishing.lean`, `Spaces/LP26/OpenPushforward.lean`)
+are satisfiable.  The witness is an affine object `T₀` of the big fppf site (for instance the
+identity of an affine base `S`, e.g. `S = Spec ℤ`, see `Supported.nonVacuity_base` and
+`Supported.isAffine_terminal`) and the algebraic space `h_{T₀}` it represents, which is
+quasi-compact and quasi-separated (`Supported.nonVacuity_affine_univ`):
 
-* `nonVacuity_lemma_5_5`: `D_qc(h_{T₀})` has a compact object (a perfect generator of
-  `D_{qc,|X|}(X) = D_qc(X)`, Stacks 0AEC, compact by 09M8), and Lemma 5.5 applies to it;
-* `nonVacuity_lemma_5_6_instances`: the instance arguments of Lemma 5.6 hold for every `X`
-  (the non-vacuity of Lemma 5.6 itself is `nonVacuity_lemma_5_6`,
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_nonVacuity`: `D_qc(h_{T₀})` has a compact object
+  (a perfect generator of `D_{qc,|X|}(X) = D_qc(X)`, Stacks 0AEC, compact by 09M8), and Lemma 5.5
+  applies to it;
+* `isTriangulated_qcohDerived_and_cohomologySupportedOn`: the instance arguments of Lemma 5.6 hold
+  for every `X` (the non-vacuity of Lemma 5.6 itself is
+  `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity`,
   `Spaces/LP26/PerfVanishing.lean`);
-* `nonVacuity_lemma_5_7`: the identity of `h_{T₀}` is a quasi-compact open immersion into a
-  quasi-compact space, so Lemma 5.7 applies (for every open `V`).
+* `push_of_isOpenImmersion_nonVacuity`: the identity of `h_{T₀}` is a quasi-compact open immersion
+  into a quasi-compact space, so Lemma 5.7 applies (for every open `V`).
 
 The inputs are tagged AxiomMath theorems (`Spaces/LP26/Inputs.lean`,
 `Spaces/Supported/Inputs.lean`, `Spaces/BaseChange/Inputs.lean`, `Spaces.Tag06UQInput`,
 `Spaces.Tag08FAInput`, `Spaces.Tag08F4Input`).
+
+## Main results
+
+* `RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject_nonVacuity`: Non-vacuity
+  of Lemma 5.5: on the affine space `X = h_{T₀}` (quasi-compact and quasi-separated), `D_qc(X)` has
+  a compact object `G`.
+* `RelativeFM.Spaces.LP26.push_of_isOpenImmersion_nonVacuity`: Non-vacuity of Lemma 5.7: the
+  identity of the affine space `X = h_{T₀}` is a quasi-compact open immersion into a quasi-compact
+  space.
 -/
 
 noncomputable section
@@ -46,9 +60,9 @@ open Supported
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Non-vacuity of Lemma 5.5**: on the affine space `X = h_{T₀}` (quasi-compact and
-quasi-separated), `D_qc(X)` has a compact object `G`, and `lemma_5_5` gives
-`Hom(G, G[n]) = 0` for `n ≫ 0`. -/
-theorem nonVacuity_lemma_5_5 (h06 : Tag06UQInput B S hS)
+quasi-separated), `D_qc(X)` has a compact object `G`, and
+`exists_hom_obj_shift_eq_zero_of_isCompactObject` gives `Hom(G, G[n]) = 0` for `n ≫ 0`. -/
+theorem exists_hom_obj_shift_eq_zero_of_isCompactObject_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsupp : SupportTriangulatedInput B S hS) (h08F3 : Tag08F3Input B S hS)
     (hsum : SupportedDirectSumsInput B S hS) (h0AEC : Tag0AECInput B S hS)
     (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
@@ -64,13 +78,15 @@ theorem nonVacuity_lemma_5_5 (h06 : Tag06UQInput B S hS)
           ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G.obj ⟶ G.obj⟦n⟧, f = 0 := by
   obtain ⟨hqc, hqs', -, -⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
   obtain ⟨-, P, hP, -⟩ :=
-    lemma_A_9_affine_univ h06 hsupp h08F3 hsum h0AEC h0AED h0GFD hqs hterm T₀ hT₀
+    dqcZ_compactlyGenerated_nonVacuity h06 hsupp h08F3 hsum h0AEC h0AED h0GFD hqs hterm T₀ hT₀
   have hG := (h09M8 (hterm B) _ hqc hqs' P.obj).2 hP
-  exact ⟨hqc, hqs', P.obj, hG, lemma_5_5 h09M8 hbd h09MB (hterm B) _ hqc hqs' P.obj hG⟩
+  exact ⟨hqc, hqs', P.obj, hG, exists_hom_obj_shift_eq_zero_of_isCompactObject h09M8 hbd h09MB
+    (hterm B) _ hqc hqs' P.obj hG⟩
 
-/-- The instance arguments of `lemma_5_6` and `nonVacuity_lemma_5_6` hold for every `X` and
-`T`, from Stacks 06UQ and `SupportTriangulatedInput`. -/
-theorem nonVacuity_lemma_5_6_instances (h06 : Tag06UQInput B S hS)
+/-- The instance arguments of `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ` and
+`exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity` hold for every `X` and `T`, from
+Stacks 06UQ and `SupportTriangulatedInput`. -/
+theorem isTriangulated_qcohDerived_and_cohomologySupportedOn (h06 : Tag06UQInput B S hS)
     (hsupp : SupportTriangulatedInput B S hS) (X : AlgebraicSpaces B S hS)
     (T : Set (points B S hS X.1)) :
     (qcohDerived X).IsTriangulated ∧
@@ -90,8 +106,9 @@ theorem isOpenImmersion_id (X : AlgebraicSpaces B S hS) :
   exact MorphismProperty.id_mem _ _
 
 /-- **Non-vacuity of Lemma 5.7**: the identity of the affine space `X = h_{T₀}` is a quasi-compact
-open immersion into a quasi-compact space, so `lemma_5_7` applies to it. -/
-theorem nonVacuity_lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
+open immersion into a quasi-compact space, so `push_of_isOpenImmersion` applies to it. -/
+theorem push_of_isOpenImmersion_nonVacuity (h08FA : Tag08FAInput B S hS)
+    (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -106,6 +123,6 @@ theorem nonVacuity_lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput
   have hjqc : IsQuasiCompact B S hS j.hom := isQuasiCompact_of_isIso' (𝟙 (representedSpace T₀).1)
   have hX := isQuasiCompact_yoneda_of_compact B S hS T₀ inferInstance
   exact ⟨j, hj, hjqc, hX,
-    (lemma_5_7 h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX).2.2.1⟩
+    (push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX).2.2.1⟩
 
 end RelativeFM.Spaces.LP26

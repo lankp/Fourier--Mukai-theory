@@ -109,7 +109,7 @@ theorem lemma_A_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Algeb
 
 /-- **Lemma A.8** (`lem:etale_nbhd_preferred_class`), unconditional: for an elementary
 distinguished square of quasi-compact quasi-separated algebraic spaces, if `U` and `Y` satisfy
-P.E.C. then so does `X` (`Spaces.AppendixA.lemma_A_8`, the proof of GL26, with its inputs
+P.E.C. then so does `X` (`Spaces.AppendixA.pec_of_isElementaryDistinguishedSquare`, the proof of GL26, with its inputs
 proved). -/
 theorem lemma_A_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
@@ -119,7 +119,7 @@ theorem lemma_A_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ Uo.toFunctor)
     (hVqc : IsQuasiCompactSpace B S hS V) (hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V)
     (hU : PEC (edsOpenSpace hsq)) (hV : PEC (edsEtaleSpace hsq)) : PEC X :=
-  lemma_A_8 (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+  pec_of_isElementaryDistinguishedSquare (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
     (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
     (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
     (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)

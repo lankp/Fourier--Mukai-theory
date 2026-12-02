@@ -119,7 +119,7 @@ theorem isCompactAb_of_factorsFinitelyOfSize (H : C) (h : FactorsFinitelyOfSize.
             let d : Cofan (fun j => (abCoyoneda H).obj (f j)) :=
               Cofan.mk ((abCoyoneda H).obj c.pt) (fun j => (abCoyoneda H).map (g j))
             have hd : IsColimit d := by
-              apply isColimitCofan_of_bijective_abCofanSum d
+              apply isColimitCofanOfBijectiveAbCofanSum d
               constructor
               · intro x y hxy
                 ext j

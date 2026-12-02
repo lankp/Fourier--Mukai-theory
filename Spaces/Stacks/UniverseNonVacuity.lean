@@ -24,7 +24,7 @@ This file checks CLAUDE.md verification step 5 for them at `w = u`, `v = u + 1`.
   direct sums (AxiomMath's, Stacks 08F3) and a single generator `P` that is compact in the
   sense of `SumUniverse.IsCompactAb.{u}`, detects zero objects through its shifts, and
   classically generates the compact objects (`SumUniverse.IsClassicalGeneratorOnCompacts.{u}`).
-  From `Spaces.Supported.lemma_A_9` through the bridges of `Spaces/Stacks/Bridges.lean`.
+  From `Spaces.Supported.dqcZ_compactlyGenerated` through the bridges of `Spaces/Stacks/Bridges.lean`.
 * `lemma_A_9_sumUniverse_affine`: at an affine `X = h_{T₀}` and `T = |X|`, with every
   hypothesis discharged, `D_{qc}(X)` has `Type u`-indexed direct sums and an
   `IsCompactAb.{u}` object (the perfect generator).
@@ -33,7 +33,7 @@ This file checks CLAUDE.md verification step 5 for them at `w = u`, `v = u + 1`.
 
 `theorem_1_1_univ_zero_D` and `isCompactAb_zero_D`: none.  `lemma_A_9_sumUniverse` and
 `lemma_A_9_sumUniverse_affine`: the tagged AxiomMath inputs of `Spaces/Supported/Inputs.lean`
-and `Spaces.Tag06UQInput` already used by `Spaces.Supported.lemma_A_9` (08F3, 0AEC, 0AED,
+and `Spaces.Tag06UQInput` already used by `Spaces.Supported.dqcZ_compactlyGenerated` (08F3, 0AEC, 0AED,
 0GFD, the two remarks preceding 0AED, 03JX, `BigFppfSite.contains_terminal`), all AxiomMath
 theorems discharged in `SpacesVerified` or to be.  No new input.
 -/
@@ -98,7 +98,7 @@ closed with `|X| ∖ T` quasi-compact, `D_{qc,T}(X)` (morphisms in `Type (u + 1)
 `Type u`-indexed direct sums and a generator `P` that is compact for those sums
 (`SumUniverse.IsCompactAb.{u}`), detects zero objects through its shifts, and classically
 generates the compact objects (`SumUniverse.IsClassicalGeneratorOnCompacts.{u}`).  From
-`Spaces.Supported.lemma_A_9` (Stacks 08F3, 0AEC, 0AED, 0GFD) and the bridges
+`Spaces.Supported.dqcZ_compactlyGenerated` (Stacks 08F3, 0AEC, 0AED, 0GFD) and the bridges
 `isCompactObject_iff_sumUniverse_isCompactAb`,
 `isClassicalGeneratorOnCompacts_iff_triangEnvelope_eq_univ`.  The preferred-class clause of
 Lemma A.9 is not included (`Spaces/Supported/CompactGeneration.lean`). -/
@@ -116,7 +116,7 @@ theorem lemma_A_9_sumUniverse (h08F3 : Tag08F3Input B S hS)
       ∃ P : DqcZ X T, SumUniverse.IsCompactAb.{u} P ∧ IsPaperGenerator P ∧
         SumUniverse.IsClassicalGeneratorOnCompacts.{u} P := by
   obtain ⟨hcop, ⟨P, -, hPc, hPg, htri⟩, -⟩ :=
-    lemma_A_9 h08F3 hsum h0AEC h0AED h0GFD X hXqc hZ hXqs T hT hTc
+    dqcZ_compactlyGenerated h08F3 hsum h0AEC h0AED h0GFD X hXqc hZ hXqs T hT hTc
   have := hcop
   have hPc' := (isCompactObject_iff_sumUniverse_isCompactAb P).1 hPc
   exact ⟨hcop, P, hPc', hPg,

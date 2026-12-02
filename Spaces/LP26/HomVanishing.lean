@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Inputs
 import Spaces.Supported.CompactGeneration
 import Spaces.LP26.StandardTStructure
@@ -12,7 +15,8 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5
 
 * **Lemma 5.5** (`lem:compact_ext_vanishing`): for `X` a quasi-compact quasi-separated algebraic
   space and `G` a compact object of `D_qc(X)`, there is `N` with `Hom(G, G[n]) = 0` for all
-  `n > N` (`lemma_5_5`, and `lemma_5_5_dqc` with the morphisms taken in `D_qc(X)`).
+  `n > N` (`exists_hom_obj_shift_eq_zero_of_isCompactObject`, and
+  `exists_hom_shift_eq_zero_of_isCompactObject` with the morphisms taken in `D_qc(X)`).
 
 Lemma 5.6 (`lem:perf_vanishing`), which needs GL26 Lemma A.4, is in
 `Spaces/LP26/PerfVanishing.lean`.
@@ -34,9 +38,10 @@ which receives no nonzero morphism from `G ∈ D^{≤ m}`, by `τ^{≤ -N₀} L 
 
 * `D_qc(X)` is AxiomMath's `QuasicoherentDerivedCategory`; "compact" is `IsCompactObject.{u}`
   (direct sums indexed by `Type u`, Stacks 07LS), as in `Spaces/Supported/CompactGeneration.lean`.
-* The first form (`lemma_5_5`) takes the morphisms `G ⟶ G[n]` in `D(𝒪_X)`; since `D_qc(X)` is
-  a full triangulated subcategory, these are the morphisms of the paper, and `lemma_5_5_dqc`
-  states it with the morphisms and the shift of `D_qc(X)`.
+* The first form (`exists_hom_obj_shift_eq_zero_of_isCompactObject`) takes the morphisms `G ⟶ G[n]`
+  in `D(𝒪_X)`; since `D_qc(X)` is a full triangulated subcategory, these are the morphisms of the
+  paper, and `exists_hom_shift_eq_zero_of_isCompactObject` states it with the morphisms and the
+  shift of `D_qc(X)`.
 * `X` quasi-separated is `IsAbsolutelyQuasiSeparated B S hS hZ X.1`, as in
   `Spaces/Supported/CompactGeneration.lean`.
 
@@ -118,7 +123,8 @@ integer `N` such that every morphism `G ⟶ G[n]` with `n > N` is zero.  LP26's 
 perfect (Stacks 09M8) with bounded cohomology, `G ∈ D^{≤ m}`; Stacks 09MB (1) gives `a ≤ b`
 (`exists_window_hom_eq_zero`); `N := m - a`. -/
 @[paper LP26 "lem:compact_ext_vanishing"]
-theorem lemma_5_5 (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
+theorem exists_hom_obj_shift_eq_zero_of_isCompactObject (h09M8 : Tag09M8Input B S hS)
+    (hbd : PerfectBoundedAboveInput B S hS)
     (h09MB : Tag09MBInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -145,14 +151,16 @@ for `X` a quasi-compact quasi-separated algebraic space and `G` a compact object
 `Hom_{D_qc(X)}(G, G[n]) = 0` for all `n > N`.  The triangulated structure of `D_qc(X)` is the
 `Prop` instance of Stacks 06UQ (`Supported.isTriangulated_qcohDerived`). -/
 @[paper LP26 "lem:compact_ext_vanishing" "morphisms in D_qc(X)"]
-theorem lemma_5_5_dqc (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
+theorem exists_hom_shift_eq_zero_of_isCompactObject (h09M8 : Tag09M8Input B S hS)
+    (hbd : PerfectBoundedAboveInput B S hS)
     (h09MB : Tag09MBInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
     (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (G : QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2) (hG : IsCompactObject.{u} G) :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G ⟶ G⟦n⟧, f = 0 := by
-  obtain ⟨N, hN⟩ := lemma_5_5 h09M8 hbd h09MB hZ X hqc hqs G hG
+  obtain ⟨N, hN⟩ := exists_hom_obj_shift_eq_zero_of_isCompactObject h09M8 hbd h09MB hZ X hqc hqs G
+    hG
   exact ⟨N, fun n hn f => eq_zero_of_ambient (qcohDerived X).ι G n (hN n hn) f⟩
 
 end RelativeFM.Spaces.LP26

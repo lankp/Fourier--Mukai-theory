@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.Lemma4323
 import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
 import Mathlib.Tactic
@@ -11,12 +14,26 @@ from the shift axiom and the co-aisles are the right orthogonals of the
 preceding aisles.  Two consequences are recorded here.
 
 * `TStructure.ext_le_zero` is the extensionality principle itself.
-* `lemma_4_3_3_tStructure` strengthens Lemma 4.3(3) of Lank--Pauwels from an
+* `le_eq_gluedLe_and_ge_eq_gluedGe` strengthens Lemma 4.3(3) of Lank--Pauwels from an
   equality of degree-zero aisles to a description of *every* aisle and co-aisle
-  of `tD`, and `lemma_4_3_3_tStructure_eq` states that the compactly generated
+  of `tD`, and `eq_of_le_zero_eq_gluedLe` states that the compactly generated
   `t`-structure is literally the glued one.
 
 Found by a member of the Ultramath run `smwur4wqg` (direction D6).
+
+## Main definitions
+
+* `RelativeWeakApprox.gluedGe`: The degree-`n` co-aisle associated with the glued aisles: maps into
+  an object vanish from every object of the glued aisle in degree `n - 1`.
+
+## Main results
+
+* `RelativeWeakApprox.TStructure.ext_le_zero`: Extensionality of `t`-structures: Two `t`-structures
+  with the same degree-zero aisle are equal.
+* `RelativeWeakApprox.le_eq_gluedLe_and_ge_eq_gluedGe`: Lemma 4.3(3), canonical `t`-structure form:
+  Under exactly the four compact-generation hypotheses of `le_zero_eq_gluedLe_of_le_zero_eq_coprod`.
+* `RelativeWeakApprox.eq_of_le_zero_eq_gluedLe`: Lemma 4.3(3), uniqueness of the glued
+  `t`-structure: If `tGlued` has the degree-zero glued aisle.
 -/
 
 @[expose] public section
@@ -122,7 +139,7 @@ theorem ge_eq_gluedGe (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     (hzero : tD.le 0 = gluedLe iStar jStar tZ tU 0) :
     tD.ge = gluedGe iStar jStar tZ tU := by
   have hle : tD.le = gluedLe iStar jStar tZ tU :=
-    funext (lemma_4_2 iStar jStar tD tZ tU hzero)
+    funext (le_eq_gluedLe iStar jStar tD tZ tU hzero)
   funext n
   ext X
   rw [TStructure.ge_iff_rightOrthogonal_le_pred]
@@ -132,11 +149,10 @@ theorem ge_eq_gluedGe (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
 variable (R : Recollement DZ D DU)
 
 /-- **Lemma 4.3(3), canonical `t`-structure form.**  Under exactly the four
-compact-generation hypotheses of `lemma_4_3_3`, every aisle of `tD` is the
-corresponding glued aisle and every co-aisle is the right orthogonal of the
-preceding glued aisle.  Thus all of `tD`, not merely `tD.le 0`, is determined
-by the gluing data. -/
-theorem lemma_4_3_3_tStructure (tD : TStructure D) (tZ : TStructure DZ)
+compact-generation hypotheses of `le_zero_eq_gluedLe_of_le_zero_eq_coprod`, every aisle of `tD` is
+the corresponding glued aisle and every co-aisle is the right orthogonal of the preceding glued
+aisle.  Thus all of `tD`, not merely `tD.le 0`, is determined by the gluing data. -/
+theorem le_eq_gluedLe_and_ge_eq_gluedGe (tD : TStructure D) (tZ : TStructure DZ)
     (tU : TStructure DU) (G' : D) (GU : DU) (m : ℤ)
     (hjG' : tU.le m (R.jStar.obj G'))
     (hgenD : tD.le 0 = Coprod (shiftTail (G'⟦m⟧ ⊞ R.jShriek.obj GU) 0))
@@ -145,14 +161,14 @@ theorem lemma_4_3_3_tStructure (tD : TStructure D) (tZ : TStructure DZ)
     (hgenU : tU.le 0 = Coprod (shiftTail GU 0)) :
     tD.le = gluedLe R.iStar R.jStar tZ tU ∧
       tD.ge = gluedGe R.iStar R.jStar tZ tU := by
-  have hzero := lemma_4_3_3 R tD tZ tU G' GU m hjG' hgenD hgenZ hgenU
-  exact ⟨funext (lemma_4_2 R.iStar R.jStar tD tZ tU hzero),
+  have hzero := le_zero_eq_gluedLe_of_le_zero_eq_coprod R tD tZ tU G' GU m hjG' hgenD hgenZ hgenU
+  exact ⟨funext (le_eq_gluedLe R.iStar R.jStar tD tZ tU hzero),
     ge_eq_gluedGe R.iStar R.jStar tD tZ tU hzero⟩
 
 /-- **Lemma 4.3(3), uniqueness of the glued `t`-structure.**  If `tGlued` has
 the degree-zero glued aisle, then the compactly generated `t`-structure `tD`
 from Lemma 4.3(3) is literally equal to `tGlued`. -/
-theorem lemma_4_3_3_tStructure_eq (tD tGlued : TStructure D)
+theorem eq_of_le_zero_eq_gluedLe (tD tGlued : TStructure D)
     (tZ : TStructure DZ) (tU : TStructure DU) (G' : D) (GU : DU) (m : ℤ)
     (hglued : tGlued.le 0 = gluedLe R.iStar R.jStar tZ tU 0)
     (hjG' : tU.le m (R.jStar.obj G'))
@@ -162,7 +178,8 @@ theorem lemma_4_3_3_tStructure_eq (tD tGlued : TStructure D)
     (hgenU : tU.le 0 = Coprod (shiftTail GU 0)) :
     tD = tGlued := by
   apply TStructure.ext_le_zero
-  exact (lemma_4_3_3 R tD tZ tU G' GU m hjG' hgenD hgenZ hgenU).trans hglued.symm
+  exact (le_zero_eq_gluedLe_of_le_zero_eq_coprod R tD tZ tU G' GU m hjG' hgenD hgenZ hgenU).trans
+    hglued.symm
 
 end GluedTStructure
 

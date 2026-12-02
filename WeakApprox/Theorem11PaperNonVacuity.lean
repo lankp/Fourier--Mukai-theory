@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.Theorem11Paper
 import WeakApprox.CompactThick
 import WeakApprox.SumUniverse
@@ -7,8 +10,8 @@ import WeakApprox.SumUniverse
 # Non-vacuity of LP26 Theorem 1.1 with the paper's hypotheses
 
 Source: Lank--Pauwels (LP26), Theorem 1.1 (`thm:glueing_weak_approx`).  This file
-checks CLAUDE.md verification step 5 for `PaperHypothesesW6.theorem_1_1_paper`:
-its hypotheses can be met.
+checks CLAUDE.md verification step 5 for
+`PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`: its hypotheses can be met.
 
 ## What is constructed
 
@@ -24,9 +27,10 @@ its hypotheses can be met.
 
 ## Instances of the headline
 
-* `theorem_1_1_paper_zero`: every hypothesis of `theorem_1_1_paper`, including
-  the two Stacks 09SR hypotheses, is discharged for `trivialRecollement (ZeroSub C)`.
-* `theorem_1_1_paper_affine`: for the trivial recollement
+* `satisfiesPaperWA_iff_zeroSub`: every hypothesis of
+  `satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`, including the two Stacks 09SR hypotheses, is
+  discharged for `trivialRecollement (ZeroSub C)`.
+* `satisfiesPaperWA_iff_smallAffineD`: for the trivial recollement
   `0 → D(A) → D(A)` of the small-Hom affine derived category `D(A)` of any
   commutative ring `A` (which has small coproducts and the proved regular-module
   weak approximation data), every hypothesis except Stacks 09SR for `D(A)` is
@@ -249,13 +253,14 @@ end Trivial
 
 /-- **Non-vacuity, all hypotheses.**  For any triangulated `C`, the trivial
 recollement `0 → ZeroSub C → ZeroSub C` satisfies every hypothesis of
-`theorem_1_1_paper`, including both Stacks 09SR hypotheses. -/
-theorem theorem_1_1_paper_zero (C : Type u) [Category.{v} C] [Preadditive C]
+`satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`, including both Stacks 09SR hypotheses. -/
+theorem satisfiesPaperWA_iff_zeroSub (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] [CategoryTheory.IsTriangulated C] :
     SatisfiesPaperWA (ZeroSub C) ↔ ∃ N : ℤ, ∀ n : ℤ, N ≤ n →
       ∀ f : (⟨0, isZero_zero C⟩ : ZeroSub C) ⟶ (⟨0, isZero_zero C⟩ : ZeroSub C)⟦n⟧, f = 0 :=
-  theorem_1_1_paper (trivialRecollement (ZeroSub C)) (zeroSub_satisfiesPaperWA _)
+  satisfiesPaperWA_iff_eventually_hom_shift_eq_zero (trivialRecollement (ZeroSub C))
+    (zeroSub_satisfiesPaperWA _)
     (zeroSub_satisfiesPaperWA C) _ (isCompactAb_of_isZero (zeroSub_isZero _))
     (fun {E} _ => zeroSub_isZero E) (zeroSub_tag09SR C) (zeroSub_tag09SR _)
 
@@ -263,17 +268,18 @@ theorem theorem_1_1_paper_zero (C : Type u) [Category.{v} C] [Preadditive C]
 abbrev DInt : Type 1 :=
   RelativeFM.SmallAffineD ℤ (RelativeFM.Spaltenstein.affineSpaltensteinInput ℤ)
 
-/-- A concrete instance of `theorem_1_1_paper_zero`: `C = D(ℤ)`. -/
+/-- A concrete instance of `satisfiesPaperWA_iff_zeroSub`: `C = D(ℤ)`. -/
 example : SatisfiesPaperWA (ZeroSub DInt) ↔ ∃ N : ℤ, ∀ n : ℤ, N ≤ n →
     ∀ f : (⟨0, isZero_zero DInt⟩ : ZeroSub DInt) ⟶ (⟨0, isZero_zero DInt⟩ : ZeroSub DInt)⟦n⟧,
       f = 0 :=
-  theorem_1_1_paper_zero DInt
+  satisfiesPaperWA_iff_zeroSub DInt
 
 /-- **Non-vacuity, nonzero middle term.**  For any commutative ring `A`, the
 trivial recollement `0 → D(A) → D(A)` of the small-Hom affine derived category,
-with `G'` the ring object, meets every hypothesis of `theorem_1_1_paper` except
-Stacks 09SR for `D(A)`, which is the remaining (Stacks-allowed) argument. -/
-theorem theorem_1_1_paper_affine (A : Type u) [CommRing A]
+with `G'` the ring object, meets every hypothesis of
+`satisfiesPaperWA_iff_eventually_hom_shift_eq_zero` except Stacks 09SR for `D(A)`, which is the
+remaining (Stacks-allowed) argument. -/
+theorem satisfiesPaperWA_iff_smallAffineD (A : Type u) [CommRing A]
     (h09SR : ∀ (G : RelativeFM.SmallAffineD A (RelativeFM.Spaltenstein.affineSpaltensteinInput A)),
       IsPaperGenerator G → IsCompactAb G → IsClassicalGeneratorOnCompacts G) :
     SatisfiesPaperWA
@@ -287,7 +293,8 @@ theorem theorem_1_1_paper_affine (A : Type u) [CommRing A]
   let W := RelativeFM.AffineNeemanEndpointM3.smallRegularModulePaperData A H
   have : HasCoproducts.{u} (RelativeFM.SmallAffineD A H) :=
     RelativeFM.smallAffineHasCoproductsOfUnivLE A H
-  exact theorem_1_1_paper (trivialRecollement _) (zeroSub_satisfiesPaperWA _) ⟨W⟩ W.G
+  exact satisfiesPaperWA_iff_eventually_hom_shift_eq_zero (trivialRecollement _)
+    (zeroSub_satisfiesPaperWA _) ⟨W⟩ W.G
     W.G_compact W.G_paperGenerates h09SR (zeroSub_tag09SR _)
 
 end
@@ -297,5 +304,5 @@ end RelativeWeakApprox.PaperHypothesesW6.NonVacuity
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.trivialRecollement
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.zeroSub_satisfiesPaperWA
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.zeroSub_satisfiesPaperWA_univ
-#print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.theorem_1_1_paper_zero
-#print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.theorem_1_1_paper_affine
+#print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_zeroSub
+#print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_smallAffineD

@@ -19,6 +19,16 @@ the shift), as opposed to Mathlib's preimage operation `ObjectProperty.shift`.
 
 Found by a member of the Ultramath run `smwufzlp4` (direction D2); the proof was
 ported to the `Coprod`/`envelope` definitions of `WeakApprox/Basic.lean`.
+
+## Main definitions
+
+* `RelativeWeakApprox.shiftImage`: The isomorphism-closed image of an object property under the
+  shift by `s`, i.e. the paper's notation `P⟦s⟧`.
+
+## Main results
+
+* `RelativeWeakApprox.shiftImage_envelope`: Lemma 3.1(2), shift formula.
+* `RelativeWeakApprox.envelope_mono`: Lemma 3.1(2), enlargement of the interval.
 -/
 
 @[expose] public section
@@ -43,6 +53,8 @@ instance (P : ObjectProperty C) (s : ℤ) : (shiftImage P s).IsClosedUnderIsomor
     rintro ⟨Y, hY, ⟨e'⟩⟩
     exact ⟨Y, hY, ⟨e.symm.trans e'⟩⟩
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [Preadditive C] in
 lemma shiftImage_shiftInterval (H : C) (a b s : ℤ) :
     shiftImage (shiftInterval H a b) s = shiftInterval H (a - s) (b - s) := by
   ext X
@@ -56,7 +68,8 @@ lemma shiftImage_shiftInterval (H : C) (a b s : ℤ) :
     refine ⟨H⟦-(k + s)⟧, ⟨k + s, by omega, by omega, ⟨Iso.refl _⟩⟩, ⟨?_⟩⟩
     exact eX.trans ((shiftFunctorAdd' C (-(k + s)) s (-k) (by omega)).app H)
 
-omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [Preadditive C] in
 lemma shiftImage_shiftImage_neg_le (P : ObjectProperty C) [P.IsClosedUnderIsomorphisms]
     (s : ℤ) : shiftImage (shiftImage P s) (-s) ≤ P := by
   rintro X ⟨Y, ⟨Z, hZ, ⟨eY⟩⟩, ⟨eX⟩⟩
@@ -92,7 +105,7 @@ lemma map_shift_envelope (H : C) (a b s : ℤ) {X : C}
 
 /-- **Lemma 3.1(2), shift formula.** -/
 @[paper LP26 "lem:closures2" "(shift)"]
-theorem lemma31_2_shift (H : C) (a b s : ℤ) :
+theorem shiftImage_envelope (H : C) (a b s : ℤ) :
     shiftImage (envelope H a b) s = envelope H (a - s) (b - s) := by
   ext X
   constructor
@@ -105,7 +118,7 @@ theorem lemma31_2_shift (H : C) (a b s : ℤ) :
 
 /-- **Lemma 3.1(2), enlargement of the interval.** -/
 @[paper LP26 "lem:closures2" "(enlargement)"]
-theorem lemma31_2_mono (H : C) {a b a' b' : ℤ} (ha : a' ≤ a) (hb : b ≤ b') :
+theorem envelope_mono (H : C) {a b a' b' : ℤ} (ha : a' ≤ a) (hb : b ≤ b') :
     envelope H a b ≤ envelope H a' b' := by
   unfold envelope
   exact ObjectProperty.monotone_retractClosure

@@ -29,10 +29,10 @@ Regenerate after an intentional change:
 
 /-! ## LP (gluing weak approximability) Theorem 1.1 -/
 
-#check @RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.theorem_1_1
-#check @RelativeWeakApprox.PaperHypothesesW6.theorem_1_1_paper
-#print axioms RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.theorem_1_1
-#print axioms RelativeWeakApprox.PaperHypothesesW6.theorem_1_1_paper
+#check @RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff
+#check @RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero
+#print axioms RelativeWeakApprox.PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff
+#print axioms RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero
 
 /-! ## Neeman's weak approximability: the affine supported base -/
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.AxiomMathInputs
 import StacksFrontier.CategoryTheory.Triangulated.CompactObjects.ThickSubcategory
 
@@ -13,18 +16,34 @@ complement.  Each is a `Prop` whose statement is AxiomMath's verbatim, with the 
 modules below are theorem modules outside `scripts/axiommath/spaces-imports.txt`, and
 `SpacesVerified` discharges each input by the AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag08F3Input` | 08F3 | `AlgebraicGeometry.Space.hasCoproducts_quasicoherentDerivedCategory_ringUniverse` | `Spaces/QuasicoherentDerivedDirectSums.lean` |
-| `SupportTriangulatedInput` | 0AED (remark preceding it), 08GF | `AlgebraicGeometry.Space.isTriangulated_cohomologySupportedOn` (instance) | `Spaces/Perfect/SupportedQuasicoherentDerived.lean` |
-| `SupportedDirectSumsInput` | 0AED (remark preceding it) | `AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_quasicoherentDerivedSupportedOn` | `Spaces/Perfect/SupportedQuasicoherentDerived.lean` |
-| `Tag0AECInput` | 0AEC | `AlgebraicGeometry.Space.exists_isPerfect_generator_of_supported` | `Spaces/Perfect/SupportedPerfectGenerator.lean` |
-| `Tag0AEDInput` | 0AED | `AlgebraicGeometry.Space.isCompactObject_iff_isPerfect_of_supported` | `Spaces/Perfect/SupportedCompactPerfect.lean` |
-| `Tag0GFDInput` | 0GFD | `AlgebraicGeometry.Space.triangEnvelope_singleton_eq_isPerfect_of_supported` | `Spaces/Perfect/SupportedPerfectClassicalGenerator.lean` |
-| `AffineQuasiSeparatedInput` | 03JX (ι), 03BS (3) | `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_yoneda_of_isAffine` | `Spaces/AbsolutelyQuasiSeparatedAffine.lean` |
-| `ContainsTerminalInput` | (none; 021R's site contains `Spec ℤ`) | `AlgebraicGeometry.BigFppfSite.contains_terminal` | `Spaces/FiniteEtaleAtlasQuasiSeparated.lean` |
-| `Tag0GFIInput` | 0GFI ((7) ⇒ (1)) | `AlgebraicGeometry.Space.exists_isGE_of_lowHomVanishingOnCompact` | `Spaces/Perfect/DetectingBoundedBelow.lean` |
-| `PerfectBoundedAboveInput` | (none; 08G5 with 08GP, a step of 0GFI) | `AlgebraicGeometry.Space.exists_isLE_of_isPerfect` | `Spaces/Perfect/DetectingBoundedBelow.lean` |
+Each entry: the input, the Stacks tag, the AxiomMath declaration, the AxiomMath file.
+
+* `Tag08F3Input`: 08F3;
+  `AlgebraicGeometry.Space.hasCoproducts_quasicoherentDerivedCategory_ringUniverse`,
+  `Spaces/QuasicoherentDerivedDirectSums.lean`
+* `SupportTriangulatedInput`: 0AED (remark preceding it), 08GF;
+  `AlgebraicGeometry.Space.isTriangulated_cohomologySupportedOn` (instance),
+  `Spaces/Perfect/SupportedQuasicoherentDerived.lean`
+* `SupportedDirectSumsInput`: 0AED (remark preceding it);
+  `AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_quasicoherentDerivedSupportedOn`,
+  `Spaces/Perfect/SupportedQuasicoherentDerived.lean`
+* `Tag0AECInput`: 0AEC; `AlgebraicGeometry.Space.exists_isPerfect_generator_of_supported`,
+  `Spaces/Perfect/SupportedPerfectGenerator.lean`
+* `Tag0AEDInput`: 0AED; `AlgebraicGeometry.Space.isCompactObject_iff_isPerfect_of_supported`,
+  `Spaces/Perfect/SupportedCompactPerfect.lean`
+* `Tag0GFDInput`: 0GFD;
+  `AlgebraicGeometry.Space.triangEnvelope_singleton_eq_isPerfect_of_supported`,
+  `Spaces/Perfect/SupportedPerfectClassicalGenerator.lean`
+* `AffineQuasiSeparatedInput`: 03JX (ι), 03BS (3);
+  `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_yoneda_of_isAffine`,
+  `Spaces/AbsolutelyQuasiSeparatedAffine.lean`
+* `ContainsTerminalInput`: (none; 021R's site contains `Spec ℤ`);
+  `AlgebraicGeometry.BigFppfSite.contains_terminal`, `Spaces/FiniteEtaleAtlasQuasiSeparated.lean`
+* `Tag0GFIInput`: 0GFI ((7) ⇒ (1));
+  `AlgebraicGeometry.Space.exists_isGE_of_lowHomVanishingOnCompact`,
+  `Spaces/Perfect/DetectingBoundedBelow.lean`
+* `PerfectBoundedAboveInput`: (none; 08G5 with 08GP, a step of 0GFI);
+  `AlgebraicGeometry.Space.exists_isLE_of_isPerfect`, `Spaces/Perfect/DetectingBoundedBelow.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
