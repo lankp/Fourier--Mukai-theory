@@ -19,19 +19,15 @@ representative of `p`, is open (`lemma_6_7_unconditional`; independent of the re
 * Over a field point, perfect is bounded (`perf_iff_dbqc_of_representative`: perfect objects are
   bounded on a quasi-compact space, `isBounded_of_perf`; conversely Proposition 3.12, (4) ⟹ (1),
   on `Spec k`, whose single point is represented by the identity, with Lemma 3.8).
-* At `p`, an affine étale chart `U = Spec R` with `z` over `p`; `K = RΓ(U, u^*E)` is
-  pseudo-coherent and bounded below, and its fibre at `z` is bounded (Lemma 3.8 and the fibre
-  comparison `Lemma39.isZero_homology_pull_chartRepresentative_iff`).  Stacks 0BYP (AxiomMath's
-  `exists_away_bounded_free_complex_representing_of_fibre_vanishing_below`; the content of
-  Letz, Proposition 2.5, which GL26 cites) gives `f ∉ 𝔮_z` with `K_f` perfect, so every fibre over
-  `D(f)` is bounded (`exists_basicOpen_isBounded`).
+* At `p`, an affine étale chart `U = Spec R` with a point `z` over `p` (GL26 takes one affine
+  étale presentation, which has such a point for every `p`); `K = RΓ(U, u^*E)` is pseudo-coherent
+  and bounded below, and its derived fibre at `z` is bounded (Lemma 3.8 and the fibre comparison
+  `Lemma39.isZero_homology_pull_chartRepresentative_iff`).  Stacks 0BYP (AxiomMath's
+  `exists_away_bounded_free_complex_representing_of_fibre_vanishing_below`) gives `f ∉ 𝔮_z` with
+  `K_f` perfect, so every fibre over `D(f)` is bounded (`exists_basicOpen_isBounded`).
 * The image of `D(f)` in `|X|` is open (Stacks 03IR, AxiomMath's `isOpenMap_pointsMap_of_isEtale`)
   and lies in the locus.
 
-Deviation (proof): The proof works with the derived fibres at residue-field points of an affine
-étale chart and Stacks 0BYP (Letz, Proposition 2.5) to find `D(f) ∋ z` on which every fibre is
-perfect; GL26 works with the stalks `(Lπ^*E)_u` on the chart and Stacks 068W.  The two conditions
-are equivalent by 068W.
 -/
 
 noncomputable section
@@ -110,10 +106,10 @@ open CochainComplex.DerivedExtensionScalars RelativeFM.SpacesVerified.PointsSupp
 
 variable {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1) [IsAffine (chartScheme U)]
 
-/-- **Openness on an affine chart** (Stacks 0BYP, the algebraic content of Letz, Proposition 2.5):
-let `E` be pseudo-coherent, quasi-coherent and bounded below.  If the derived fibre of `E` at the
-residue field point of `z ∈ U` is bounded, there is `f ∈ Γ(U, 𝒪)` not vanishing at `z` such that
-the derived fibre at the residue field point of every `z'` with `f(z') ≠ 0` is bounded.  On rings:
+/-- **Openness on an affine chart** (Stacks 0BYP): let `E` be pseudo-coherent, quasi-coherent
+and bounded below.  If the derived fibre of `E` at the residue field point of `z ∈ U` is bounded,
+there is `f ∈ Γ(U, 𝒪)` not vanishing at `z` such that the derived fibre at the residue field
+point of every `z'` with `f(z') ≠ 0` is bounded.  On rings:
 `K = RΓ(U, u^*E)` is pseudo-coherent and bounded below, AxiomMath's
 `exists_away_bounded_free_complex_representing_of_fibre_vanishing_below` gives `f` with `K_f`
 perfect, and `K ⊗ᴸ κ(z') = K_f ⊗ᴸ κ(z')` is then perfect, hence bounded. -/
@@ -175,10 +171,10 @@ read as "every").
 
 Proof (GL26's): at `p`, an affine étale chart `U` with a point `z` over `p`
 (`PointsSupport.exists_chart_at`); the derived fibre at the residue field point of `z` is perfect
-(Lemma 3.8), and Stacks 0BYP on the chart (Letz, Proposition 2.5; `exists_basicOpen_isBounded`)
-gives an open `D(f) ∋ z` of `U` on which every derived fibre is perfect; its image in `|X|` is
-open (étale morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_isEtale`, Stacks
-03IR).  Over a field, perfect is bounded (`perf_iff_dbqc_of_representative`).
+(Lemma 3.8), and Stacks 0BYP on the chart (`exists_basicOpen_isBounded`) gives an open
+`D(f) ∋ z` of `U` on which every derived fibre is perfect; its image in `|X|` is open (étale
+morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_isEtale`, Stacks 03IR).  Over
+a field, perfect is bounded (`perf_iff_dbqc_of_representative`).
 
 The Noetherian hypothesis `_hN` is not used by the proof. -/
 @[paper GL26 "lem:perfect_locus_open"]

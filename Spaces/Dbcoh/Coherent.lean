@@ -239,7 +239,7 @@ morphism of algebraic spaces with `X` Noetherian and `Z ⊆ |Y|` a closed subset
 
 GL26's proof: `Rf_*E ∈ D^b_coh(X)` by Stacks 08GK (`dbCoh_push_of_isProper`); `f(Z)` is closed
 since `f` is proper; `Supp(E) ⊆ Z ⊆ f⁻¹(f(Z))`, so Lemma A.3 (`lem:support_for_pushforward`,
-`AppendixA.lemma_A_3_general`, for the quasi-compact quasi-separated `f`) gives
+`AppendixA.push_mem_dqc_supportedOn`, for the quasi-compact quasi-separated `f`) gives
 `Rf_*E ∈ D_{qc,f(Z)}(X)`.  `Y` is Noetherian since `X` is (module docstring, "Rendering").
 Inputs: Stacks 08GK, 08IK, 08FA, 0AFJ, and the permanence inputs of `dbCoh_push_of_isProper`. -/
 theorem lemma_6_12 (h08FA : Tag08FAInput B S hS) (h0AFJ : LP26.Tag0AFJInput B S hS)
@@ -249,7 +249,7 @@ theorem lemma_6_12 (h08FA : Tag08FAInput B S hS) (h0AFJ : LP26.Tag0AFJInput B S 
   refine ⟨dbCoh_push_of_isProper h08IK h08GK hps hft hN hZ f hX hf hE.1, ?_⟩
   have hT : IsClosed (ptsMap f '' Z) := isClosedMap_ptsMap_of_isProperHom f hf Z hZc
   refine (cohomologySupportedOn_iff_supp_subset X _ _).1
-    (AppendixA.lemma_A_3_general h08FA h0AFJ f (Kernels.isQuasiCompact_of_isProper hf)
+    (AppendixA.push_mem_dqc_supportedOn h08FA h0AFJ f (Kernels.isQuasiCompact_of_isProper hf)
       (Kernels.isQuasiSeparated_of_isProper hf) (ptsMap f '' Z) hT E hE.1.1.2 ?_).2
   exact (cohomologySupportedOn_iff_supp_subset Y _ E).2
     (hE.2.trans (Set.subset_preimage_image _ _))
