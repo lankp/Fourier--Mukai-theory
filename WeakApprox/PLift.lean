@@ -3,6 +3,7 @@ Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Basic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Definition 4.5: lifts through an object property
@@ -40,6 +41,7 @@ variable {DZ : Type uZ} {D : Type uD}
 /-- **Definition 4.5.** A `P`-lift of `f' : E' ⟶ iStar.obj Y` consists of an
 object `source` in `P`, a morphism `q : source ⟶ Y`, and an isomorphism
 `θ : iStar.obj source ≅ E'` such that `iStar.map q = θ.hom ≫ f'`. -/
+@[paper LP26 "def:lift"]
 structure PLift (iStar : D ⥤ DZ) (P : ObjectProperty D)
     {E' : DZ} {Y : D} (f' : E' ⟶ iStar.obj Y) where
   /-- The source of the lift. -/

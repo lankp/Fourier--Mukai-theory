@@ -58,6 +58,14 @@ doi = "10.4310/ACTA.2024.v233.n2.a2"
 zbmath = "7983480"
 version = "Acta Math. 233 (2024), no. 2, 239-284"
 
+[Lip09]
+authors = ["Joseph Lipman"]
+title = "Notes on derived functors and Grothendieck duality"
+arxiv = ""
+doi = "10.1007/978-3-540-85420-3"
+zbmath = "1163.14001"
+version = "Foundations of Grothendieck duality for diagrams of schemes, Lecture Notes in Math. 1960 (2009)"
+
 [Lan26c]
 authors = ["Pat Lank"]
 title = "Dualizing complexes and t-structures for algebraic spaces"

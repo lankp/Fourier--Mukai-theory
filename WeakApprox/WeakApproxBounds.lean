@@ -6,7 +6,7 @@ import WeakApprox.PaperGeneratorM2
 # Bounds from weak approximation data: BNP Corollary 3.10(1) and the preferred class
 
 Sources: Lank--Pauwels, *Gluing weak approximability along recollements* (LP26),
-§2.1.4 (`def:weak_approx`), the proof of Lemma 4.3(1) (`lem:normalize`) and
+Definition 2.1 (`def:weak_approx`, §2.1.5), the proof of Lemma 4.3(1) (`lem:normalize`) and
 Setup 4.4 (`setup:standing`); Burke--Neeman--Pauwels, *Gluing approximable
 triangulated categories* (2023), Corollary 3.10(1) and Lemma 3.7; Neeman,
 Proposition 3.6 / Remark 1.19 (the `t`-structure of weak approximation data lies

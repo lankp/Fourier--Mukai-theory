@@ -81,8 +81,8 @@ theorem proposition_5_8_standard_unconditional {X : AlgebraicSpaces B S hS}
     (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) tag079Q tag0A8G
     rightAdjointCoproducts (quasiCompactSource B S hS) (compactComplPreimage B S hS)
     (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS) (tag073BTwo B S hS)
-    (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag08FABound B S hS) hsq hZ
-    hXqc hXqs hUqc hVqc hVqs hU hY
+    (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag08FABound B S hS)
+    (openSubspaceQuasiCompact B S hS) hsq hZ hXqc hXqs hUqc hVqc hVqs hU hY
 
 /-- **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), first claim in LP26's stronger form,
 unconditional: a quasi-compact quasi-separated algebraic space `X` satisfies **standard W.A.**

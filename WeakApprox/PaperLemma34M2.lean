@@ -8,6 +8,7 @@ import WeakApprox.Closure
 import WeakApprox.Shift
 import Mathlib.CategoryTheory.Triangulated.Triangulated
 import Mathlib.Tactic
+import FourierMukai.Tags.Attribute
 
 /-!
 # Lemma 3.4: iterated weak approximation
@@ -51,6 +52,7 @@ distinguished triangle with the stated envelope and aisle bounds.
 
 The additional `[IsTriangulated C]` assumption (compared with the bare
 `PaperWeakApproximationData` structure) is the paper's octahedron axiom. -/
+@[paper LP26 "lem:iterate"]
 theorem lemma_3_4 (W : PaperWeakApproximationData C) [IsTriangulated C]
     {F : C} (hF : W.t.le 0 F) {m : ℤ} (hm : 1 ≤ m) :
     ∃ (E D : C) (a : E ⟶ F) (f : F ⟶ D) (b : D ⟶ E⟦(1 : ℤ)⟧),

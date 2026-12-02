@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Basic
 import Mathlib.CategoryTheory.Triangulated.Functor
+import FourierMukai.Tags.Attribute
 
 /-!
 # Recollements and their two gluing triangles
@@ -40,6 +41,7 @@ The three zero-composite conditions and the two distinguished gluing triangles
 are fields, as required for the subsequent development.  Naturality of the
 connecting transformations is the third-square functoriality condition; the
 other two squares follow from naturality of the adjunction (co)units. -/
+@[paper LP26 "setup:recollement"]
 structure Recollement (DZ : Type uZ) (D : Type uD) (DU : Type uU)
     [Category.{vZ} DZ] [Category.{vD} D] [Category.{vU} DU]
     [Preadditive DZ] [Preadditive D] [Preadditive DU]

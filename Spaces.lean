@@ -128,6 +128,7 @@ import Spaces.LP26.Inputs
 import Spaces.LP26.Lemma59
 import Spaces.LP26.NonVacuity
 import Spaces.LP26.OpenPushforward
+import Spaces.LP26.PerfVanishing
 import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import WeakApprox.Basic
 import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
+import FourierMukai.Tags.Attribute
 
 /-!
 # Aisles are closed under extensions (Lemma 3.3)
@@ -33,6 +34,7 @@ variable {T : Type u} [Category.{v} T] [Preadditive T] [HasZeroObject T]
 /-- **Lemma 3.3**: an aisle is closed under extensions.  In a distinguished
 triangle `E ⟶ F ⟶ D ⟶ E⟦1⟧`, if `F` is in degree `≤ 0` and `D` is in degree
 `≤ -m` with `1 ≤ m`, then `E` is in degree `≤ 0`. -/
+@[paper LP26 "lem:aisle"]
 theorem mem_le_zero_of_distinguished_triangle
     (t : TStructure T) {E F D : T} (f : E ⟶ F) (g : F ⟶ D) (h : D ⟶ E⟦(1 : ℤ)⟧)
     (hT : Triangle.mk f g h ∈ distTriang T) {m : ℤ} (hm : 1 ≤ m)
