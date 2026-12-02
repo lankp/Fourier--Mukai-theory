@@ -10,7 +10,7 @@ differences are recorded in the Lean docstrings (`Deviation (statement):`, `Devi
 
 The LaTeX blocks are in the manuscripts' macros, labels and citation keys and follow the
 maintainer's conventions (`manuscripts/LATEX_CONVENTIONS.md`), to be pasted in place
-of the current statement or proof (51 statements, 23 proofs).  They were written from the Lean
+of the current statement or proof (43 statements, 17 proofs).  They were written from the Lean
 statements and proofs and checked for syntax only: nobody has yet read them mathematically
 against the Lean code, so read each one before adopting it.  Where an entry says "No LaTeX
 prepared", none was written.
@@ -20,28 +20,19 @@ Each entry is marked **Please check**, **Hypotheses can be weakened**, **Alterna
 
 ## Overview
 
-### Please check (6)
+### Please check (4)
 
-1. **Proposition 12.8** (`prop:relatively_perfect_locus`): a possible gap in the proof.  For
-   $|S|\setminus S_1\subseteq |f_1|(|Y_1|\setminus U)$ the paper applies Proposition 3.12 on the
-   fibre $Y_1^p$ to $\mathbf{L}(t_1^p)^\ast M$, which is pseudocoherent but need not be bounded
-   ($t_1^p$ is not flat), while Proposition 3.12 is for $D^b_{\operatorname{coh}}$.  A replacement
-   proof (by contrapositive, on $Y_1$) and a statement with explicit hypotheses are given.
-2. **Proposition 5.6** (`prop:preservation_of_perfect`): a hypothesis to add.  The paper assumes
+1. **Proposition 5.6** (`prop:preservation_of_perfect`): a hypothesis to add.  The paper assumes
    only $S$ quasi-compact quasi-separated; Definition 5.1 and the proof need $Y_1$, $Y_2$
    quasi-compact quasi-separated.
-3. **Proposition 9.3** (`prop:right_adjoint_pullback`): a sentence to settle.  "The kernel of the
-   right adjoint is a bounded pseudocoherent complex": literally that kernel is
-   $\mathbf{L}(t^\prime)^\ast K^\prime$, while the proof treats $K^\prime$; they agree for $t=1$.  Both are true and
-   formalized.
-4. **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`): a source comment.  "Use that t and t_i
+2. **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`): a source comment.  "Use that t and t_i
    are of finite tor-dimension" is not needed; case (2) of Lemma 2.23 applies.
-5. **Lemma 2.23** (`lem:neeman188`): wording.  "Perfect" (formalized) versus "of finite Tor
+3. **Lemma 2.23** (`lem:neeman188`): wording.  "Perfect" (formalized) versus "of finite Tor
    dimension" (paper) in the second part, case (1); they agree by Stacks 068B, not formalized.
-6. **Lemma 2.11** (`lem:internal_hom`): wording.  "Locally bounded below" versus
+4. **Lemma 2.11** (`lem:internal_hom`): wording.  "Locally bounded below" versus
    $L\in D^+_{\operatorname{qc}}(X)$.
 
-### Hypotheses that can be weakened (55; 17 also have a new proof)
+### Hypotheses that can be weakened (47; 17 also have a new proof)
 
 | Result | What can go |
 |---|---|
@@ -65,7 +56,7 @@ Each entry is marked **Please check**, **Hypotheses can be weakened**, **Alterna
 | Prop 5.16 | proper, Noetherian, pseudo-coherent |
 | Thm 5.18, Prop 6.2 "⇐" | proper, Noetherian |
 | Lem 6.10 | only $f_1$, $f_2$ flat |
-| Lem 6.11, 10.1 | only the flat / quasi-compact quasi-separated properties the proof uses |
+| Lem 6.11 | only the flat / quasi-compact quasi-separated properties the proof uses |
 | Lem 6.12 | "flat" |
 | Lem 6.13 | all of Setup 2.20 and $K\in D^b_{\operatorname{coh}}$ |
 | Prop 6.15, Thm 6.16 | over $Y_1$: only $f_1$ proper, $f_2$ proper flat |
@@ -73,23 +64,18 @@ Each entry is marked **Please check**, **Hypotheses can be weakened**, **Alterna
 | Lem 7.12, 7.17 | quasi-compact quasi-separated and $D_{\operatorname{qc}}$: any commutative square, on $D(\mathcal{O})$ |
 | Lem 8.5 | "flat" |
 | Lem 9.1 | $Y$, $Y^\prime$ Noetherian (quasi-compact quasi-separated suffices) |
-| Lem 9.5 | holds under "$K$ is $p_1$-quasi-perfect" |
-| Prop 10.5 | holds for any $K$, $K^\prime$ and any pair of adjunctions |
-| Lem 11.1, Prop 11.4 | Noetherian; in 11.4 also "$t$ affine" |
+| Lem 9.5 | holds under "$K$ is $p_1$-quasi-perfect" (not adopted in the revision) |
+| Prop 10.5 | holds for any $K$, $K^\prime$ and any pair of adjunctions (not adopted in the revision) |
+| Prop 11.4 | "$t$ affine" |
 | Lem 12.7 | $S$ Noetherian, $f_i$ proper; any representative |
-| Thm 12.9 | "$T$ Noetherian" in (2) |
-| Lem A.1 | existence of the $t$-structure and two side hypotheses |
-| Lem A.2, A.3 | most hypotheses on $f$, $X$, $j$ |
-| Lem A.6 | holds for every closed $W\subseteq Z$ |
 | Lem B.2, B.4, B.5 | $T$ need not be an autoequivalence |
 | Lem B.7 | $F$, $G$ need not be triangulated |
-| Lem B.10 | uniqueness needs only $\eta$ trinatural |
 | LP26 Lem 5.6 | the generation hypothesis on $G^\prime$ |
 | LP26 Lem 5.7 | quasi-separatedness, quasi-compactness of $U$, $V$ |
 
-### Alternative proofs (28)
+### Alternative proofs (25)
 
-With unchanged statements (11):
+With unchanged statements (8):
 
 * **Thm 1.7**: no algebraic closure; the Seidel–Thomas twist in place of the cited Prop. 2.16.
 * **Rmk 2.7**: without Remark 2.6.
@@ -97,11 +83,8 @@ With unchanged statements (11):
 * **Lem 6.7**: derived fibres and Stacks 0BYP in place of stalks.
 * **Lem 6.14**: without Corollary 1.4 or a classical generator.
 * **Lem 9.2**: without Lemma 9.1.
-* **Lem 10.9**: with the right adjoint; without Lemma 9.5, Theorem 5.18, Lemma 5.15.
-* **Prop 10.11**: unit and counit on $D_{\operatorname{qc}}$, then Lemma 10.9.
-* **Prop 10.12**: without Proposition 9.3 and Lemma 9.2.
-* **Thm 12.3**: without Lemma 12.2.
-* **Cor 12.4**: from Lemma 12.2 directly.
+* **Prop 10.11**: in (2), without the factorization through Tags 03BT, 03BU.
+* **Prop 12.8**: any compact generator; Lemma 5.7 and Proposition 6.2 in place of Theorem 1.3.
 
 Together with weakened hypotheses (17): Lem 2.4, Rmk 2.6, Lem 2.8, 2.15, 3.4, 3.7, Thm 4.8,
 Prop 6.2, Lem 6.10, 6.12, 6.13, Prop 6.15, Thm 6.16, Cor 6.18, Lem 7.17, 8.5, B.4.
@@ -1577,13 +1560,11 @@ In the form proved for the base change map $\beta$ of Lemma-Definition 7.15, $Y$
 
 Lemma 9.1 is not needed: $\beta_\square$ need not be assumed invertible if the compact generator is twisted as $\mathbf{L}(g^\prime)^\ast P_0$ with $\mathbf{R}f_\ast(P_0^\vee\otimes^{\mathbf{L}}E)$ perfect (Lemma 5.7), in place of $\mathbf{R}f_\ast(P\otimes^{\mathbf{L}}E)$, before Lemma 5.13 is applied. No LaTeX prepared.
 
-### Prop 9.3 (`prop:right_adjoint_pullback`) — Please check
-
-A sentence to settle. The last sentence of the statement reads "In particular, the kernel of the right adjoint is a bounded pseudocoherent complex". Read literally, the kernel of the right adjoint is $\mathbf{L}(t^\prime)^\ast K^\prime$ on $Y_1\times_S Y_2\times_S T$, while the proof (Lemmas 5.15 and 5.3) shows that $K^\prime$ on $Y_1\times_S Y_2$ is bounded and pseudocoherent; the two agree for $t=1$. Both readings are true and both are formalized (the one for $\mathbf{L}(t^\prime)^\ast K^\prime$ through Lemma 9.2 and Lemmas 5.15, 5.3 applied to $\mathbf{L}(t^\prime)^\ast K$). To decide: which object is meant, and if it is $\mathbf{L}(t^\prime)^\ast K^\prime$, add a sentence to the proof for general $t$.
-
 ### Lem 9.5 (`lem:left_adjoint`) — Hypotheses can be weakened
 
 The lemma holds under the conclusion the paper draws from its hypotheses: $K$ is $p_1$-quasi-perfect, with $p_1$ as in Stacks 0E55 and $Y_1$ quasi-compact. Setup 2.20 and "relatively perfect over $Y_1$" are used only to get there (Corollary 1.4, Lemma 5.7).
+
+Not adopted in the revision of 2 December 2026, which keeps "relatively perfect over $Y_1$" and adds that $K^\ell$ is bounded pseudocoherent (the Lean form with GL26's hypotheses is `exists_adjunction_leftAdjointKernel`). The statement below uses the notation of the previous version ($K^\prime$, $f^\prime_2$ for $K^\ell$, $p_1$).
 
 Replacement statement:
 
@@ -1596,13 +1577,11 @@ Replacement statement:
 \end{lemma}
 ```
 
-### Lem 10.1 (`lem:fm_cube_pullback_natural_isomorphism`) — Hypotheses can be weakened
-
-What the proof uses is: $f_2^\prime$ flat, and $t_1$, $t^\prime$ quasi-compact and quasi-separated; these follow from Setup 2.20. No LaTeX prepared.
-
 ### Prop 10.5 (`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`) — Hypotheses can be weakened
 
 The statement holds for every $K,K^\prime\in D_{\operatorname{qc}}$ and every pair of adjunctions $\Phi_K\dashv\Phi_{K^\prime}$, $\Phi_{\mathbf{L}(t^\prime)^\ast K}\dashv\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}$; "$t$ quasi-affine", "$K\in D^b_{\operatorname{coh}}$ relatively perfect over $Y_2$" and the specific $K^\prime$ of Proposition 9.3 are one way to obtain such adjunctions.
+
+Not adopted in the revision of 2 December 2026: the authors keep their statement. The statement below uses the notation of the previous version ($K^\prime$, $f^\prime_i$, $g^\prime_i$ for $K^r$, $p_i$, $q_i$).
 
 Replacement statement:
 
@@ -1642,494 +1621,21 @@ Replacement statement:
 \end{proposition}
 ```
 
-### Lem 10.9 (`lem:equivalences_induced`) — Alternative proof
-
-"Fully faithful on $\operatorname{Perf}$ $\Rightarrow$ fully faithful on $D_{\operatorname{qc}}$" can be proved with the right adjoint $R$ of $\Phi_K$ (the unit at a perfect $P$ is invertible because $\operatorname{Hom}(A,P)\to\operatorname{Hom}(A,R\Phi_KP)$ is $\Phi_K$ on morphisms for perfect $A$; $R$ preserves coproducts by Neeman 1996, Thm. 5.1). Then Lemma 9.5, Theorem 5.18 and Lemma 5.15 are not needed here.
-
-Replacement proof:
-
-```latex
-\begin{proof}
-	[Proof of \Cref{lem:equivalences_induced}]
-	Set $K^\prime := \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} (K,(f_1^\prime)^! \mathcal{O}_{Y_2})$ to be the kernel of the integral transform obtained in \Cref{prop:right_adjoint_pullback} which is right adjoint to $\Phi_K$ on $D_{\operatorname{qc}}$.
-	We start with full faithfulness.
-
-	As $K$ is relatively perfect over both $Y_i$, \Cref{lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine} implies $\Phi_K$ restricts to a functor on $D^b_{\operatorname{coh}}$ and $\operatorname{Perf}$.
-	This shows $\eqref{lem:equivalences_induced1} \implies \eqref{lem:equivalences_induced2} \implies \eqref{lem:equivalences_induced3}$.
-
-	Assume \eqref{lem:equivalences_induced3} holds.
-	We are in the situation where $\Phi_K$ restricts to a fully faithful functor on $\operatorname{Perf}$.
-	Set $\eta\colon 1 \to \Phi_{K^\prime}\circ\Phi_K$ to be the unit of the adjoint pair $\Phi_K$ and $\Phi_{K^\prime}$.
-	Let $P\in \operatorname{Perf}(Y_1)$.
-	For every $A\in \operatorname{Perf}(Y_1)$, the map
-	\begin{displaymath}
-		\operatorname{Hom}(A,P) \xrightarrow{\eta_P\circ -} \operatorname{Hom}(A,(\Phi_{K^\prime}\circ\Phi_K)(P))
-	\end{displaymath}
-	is the composite of $\operatorname{Hom}(A,P) \to \operatorname{Hom}(\Phi_K(A),\Phi_K(P))$, $a\mapsto \Phi_K(a)$, which is bijective by hypothesis, and of the adjunction bijection $\operatorname{Hom}(\Phi_K(A),\Phi_K(P))\cong \operatorname{Hom}(A,(\Phi_{K^\prime}\circ\Phi_K)(P))$.
-	As $\operatorname{Perf}(Y_1)$ is closed under shifts, the long exact sequence of $\operatorname{Hom}(A,-)$ applied to a distinguished triangle on $\eta_P$ shows $\operatorname{Hom}(A,\operatorname{cone}(\eta_P))=0$ for all $A\in \operatorname{Perf}(Y_1)$.
-	Since $\operatorname{Perf}(Y_1)$ contains a compact generator of $D_{\operatorname{qc}}(Y_1)$, $\operatorname{cone}(\eta_P)\cong 0$; that is, $\eta_P$ is an isomorphism for all $P\in \operatorname{Perf}(Y_1)$.
-	Moreover, $\Phi_K$ preserves compact objects, as these coincide with perfect complexes \cite[\href{https://stacks.math.columbia.edu/tag/09M8}{Tag 09M8}]{StacksProject}, and so $\Phi_{K^\prime}$ preserves small coproducts \cite[Theorem 5.1]{Neeman:1996}.
-
-	Consider the strictly full subcategory $\mathcal{T}$ of objects $B\in D_{\operatorname{qc}}(Y_1)$ such that $\eta_B$ is an isomorphism.
-	It is a localizing subcategory by \Cref{lem:subcat_where_trinat_is_iso_is_localizing}, as $\Phi_K$ and $\Phi_{K^\prime}$ preserve small coproducts.
-	Coupled with the above, $\operatorname{Perf}(Y_1)\subseteq \mathcal{T}$.
-	Yet, $D_{\operatorname{qc}}(Y_1)$ is compactly generated, and so \Cref{lem:localizing_iff_cpt_gen} implies $D_{\operatorname{qc}}(Y_1) = \mathcal{T}$.
-	Then \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject} says $\Phi_K$ is fully faithful on $D_{\operatorname{qc}}$.
-
-	Next, we prove the case for equivalence.
-	By \Cref{lem:equivalence_or_fully_faithful_via_compacts}, $\eqref{lem:equivalences_induced1} \iff \eqref{lem:equivalences_induced3}$.
-	From \Cref{cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh}, $\Phi_K$ and $\Phi_{K^\prime}$ restrict to an adjoint pair on $D^b_{\operatorname{coh}}$.
-
-	Assume $\eqref{lem:equivalences_induced1}$ holds.
-	The unit and counit the adjoint pair $\Phi_K$ and $\Phi_{K^\prime}$ for objects in $D^b_{\operatorname{coh}}$ remain bounded and pseudocoherent.
-	Hence, \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject} yields $\eqref{lem:equivalences_induced1} \implies \eqref{lem:equivalences_induced2}$.
-
-	Next, suppose \eqref{lem:equivalences_induced2} holds.
-	Since $\Phi_K$ restricts to a functor on $\operatorname{Perf}$, it is a fully faithful functor on $\operatorname{Perf}$.
-	By the fully faithful case, we know that $\Phi_K$ is fully faithful on $D_{\operatorname{qc}}$.
-	Set $\mathcal{S}$ to be the strictly full subcategory of $B\in D_{\operatorname{qc}}(Y_2)$ such the counit $\epsilon_B\colon (\Phi_K \circ \Phi_{K^\prime})(B) \to B$ is an isomorphism.
-	Then $\mathcal{S}$ is localizing.
-	Note that $\epsilon_B$ is a morphism of $D^b_{\operatorname{coh}}(Y_2)$ for all $B\in D^b_{\operatorname{coh}}(Y_2)$.
-	It follows that $D^b_{\operatorname{coh}}(Y_2) \subseteq \mathcal{S}$.
-	Thus, $\operatorname{Perf}(Y_2)\subseteq \mathcal{S}$, and so \Cref{lem:localizing_iff_cpt_gen} implies $\mathcal{S}=D_{\operatorname{qc}}(Y_2)$.
-	Consequently, $\eqref{lem:equivalences_induced2} \implies \eqref{lem:equivalences_induced1}$.
-
-	We prove the last claim.
-	Set $\eta\colon 1 \to \Phi_{K^\prime}\circ\Phi_K$ and $\epsilon\colon \Phi_K\circ \Phi_{K^\prime} \to 1$ respectively for the unit and counit.
-	For $i=1,2$, choose a compact generator $G_i$ of $D_{\operatorname{qc}}(Y_i)$.
-	We claim that $\Phi_K$ is fully faithful (resp.\ an equivalence) if, and only if, $\eta_{G_1}$ is an isomorphism (resp.\ both $\eta_{G_1}$ and $\epsilon_{G_2}$ are isomorphisms).
-	To see, let $\mathcal{T}^\prime\subseteq D_{\operatorname{qc}}(Y_1)$ and $\mathcal{S}^\prime\subseteq D_{\operatorname{qc}}(Y_2)$ be the strictly full subcategories where $\eta$ and $\epsilon$ are isomorphisms.
-	By \Cref{lem:subcat_where_trinat_is_iso_is_localizing}, $\mathcal{T}^\prime$ and $\mathcal{S}^\prime$ are closed under shifts, iterated cones, and small coproducts (hence, homotopy colimits).
-	Hence, \cite[\href{https://stacks.math.columbia.edu/tag/09SN}{Tag 09SN}]{StacksProject} says the condition implies $\mathcal{T}^\prime = D_{\operatorname{qc}}(Y_1)$
-	(resp.\ $\mathcal{T}^\prime = D_{\operatorname{qc}}(Y_1)$ and $\mathcal{S}^\prime = D_{\operatorname{qc}}(Y_2)$).
-\end{proof}
-```
-
 ### Prop 10.11 (`prop:descent`) — Alternative proof
 
-* The unit and counit of $\Phi_K\dashv\Phi_{K^\prime}$ can be shown invertible on $D_{\operatorname{qc}}$, and Lemma 10.9 then transfers the conclusion to $D^b_{\operatorname{coh}}$, as in the proof of Proposition 10.12, in place of the argument with cones on $D^b_{\operatorname{coh}}$.
-* In part (2), take a finite-type representative of the closed point $f_1(p)\in|S^\prime|$ directly, in place of $t:=f_1\circ s$ and the factorization through $h$.
-
-Replacement proof:
-
-```latex
-\begin{proof}
-	We first recall some properties satisfied by any morphism $t$ appearing in the statement.
-	In \eqref{prop:descent2_closed}, every morphism from a field to $S$ is affine \cite[\href{https://stacks.math.columbia.edu/tag/09TF}{Tag 09TF}]{StacksProject}, and hence quasi-affine.
-	By \Cref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine}, $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over each $Y_i \times_{S} T$. By \Cref{prop:right_adjoint_pullback}, $\Phi_K$ and $\Phi_{K^\prime}$, as well as $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}$, form adjoint pairs on $D_{\operatorname{qc}}$. Denote by $\eta$ (resp.\ $\eta^\prime$) the unit and by $\epsilon$ (resp.\ $\epsilon^\prime$) the counit of the adjunction $\Phi_K$ and $\Phi_{K^\prime}$ (resp.\ $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K^\prime}$) on $D_{\operatorname{qc}}$.
-	By \Cref{cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh}, these adjoint pairs restrict to $D^b_{\operatorname{coh}}$. Moreover, \Cref{cor:preservation} implies that $\Phi_K$ and $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restrict to functors on $\operatorname{Perf}$.
-	By \Cref{lem:pseudocoherence_affine_faithfully_flat_cover}, $\mathbf{L}(t^\prime)^\ast K$ is pseudocoherent.
-	Hence, by \Cref{prop:stacky_all_coincide}, $K$ and $\mathbf{L}(t^\prime)^\ast K$ have bounded cohomology, so \Cref{lem:equivalences_induced} applies to $K$ over $S$ and to $\mathbf{L}(t^\prime)^\ast K$ over $T$.
-	Since $\lambda^K$ and $\alpha^{K^\prime}$ are isomorphisms, \eqref{eq:ff_descent1} and \eqref{eq:ff_descent2} imply that, for $E\in D_{\operatorname{qc}}(Y_1)$ and $A\in D_{\operatorname{qc}}(Y_2)$,
-	\begin{equation}
-		\label{eq:descent_unit_counit}
-		\begin{aligned}
-			\mathbf{L}t_1^\ast (\eta_E) \textrm{ is an isomorphism} &\iff \eta^\prime_{\mathbf{L}t_1^\ast E} \textrm{ is an isomorphism},
-			\\ \mathbf{L}t_2^\ast (\epsilon_A) \textrm{ is an isomorphism} &\iff \epsilon^\prime_{\mathbf{L}t_2^\ast A} \textrm{ is an isomorphism}.
-		\end{aligned}
-	\end{equation}
-
-	We start by proving \eqref{prop:descent1}.
-	Suppose $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restricts to a fully faithful functor on $D^b_{\operatorname{coh}}$.
-	By \Cref{lem:equivalences_induced}, $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ is fully faithful on $D_{\operatorname{qc}}$, and so $\eta^\prime$ is an isomorphism \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject}.
-	Let $E\in D_{\operatorname{qc}}(Y_1)$.
-	By \eqref{eq:descent_unit_counit}, $\mathbf{L}t_1^\ast (\eta_E)$ is an isomorphism, that is, $\mathbf{L}t_1^\ast \operatorname{cone}(\eta_E)\cong 0$.
-	Since $t$ is faithfully flat, $t_1$ is as well, and so \Cref{lem:faithfully_flat_is_conservative} implies that $\operatorname{cone}(\eta_E)\cong 0$.
-	As $E$ was arbitrary, $\eta$ is an isomorphism, and so $\Phi_K$ is fully faithful on $D_{\operatorname{qc}}$ \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject}.
-	Hence, by \Cref{lem:equivalences_induced}, $\Phi_K$ restricts to a fully faithful functor on $D^b_{\operatorname{coh}}$.
-	If $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restricts to an equivalence on $D^b_{\operatorname{coh}}$, then by \Cref{lem:equivalences_induced} it is an equivalence on $D_{\operatorname{qc}}$, so $\eta^\prime$ and $\epsilon^\prime$ are isomorphisms.
-	The argument above shows $\eta$ is an isomorphism, and the same argument with \eqref{eq:descent_unit_counit} for $\epsilon$ and the faithfully flat morphism $t_2$ shows $\epsilon$ is an isomorphism.
-	Thus, $\Phi_K$ is an equivalence on $D_{\operatorname{qc}}$, and so it restricts to an equivalence on $D^b_{\operatorname{coh}}$ by \Cref{lem:equivalences_induced}.
-
-	Lastly we check \eqref{prop:descent2_closed}.
-	We prove the claim for full faithfulness.
-	Choose any $P\in D^b_{\operatorname{coh}}(Y_1)$.
-	Since $\Phi_K$ and $\Phi_{K^\prime}$ restrict to functors on $D^b_{\operatorname{coh}}$, we know that $\operatorname{cone}(\eta_P) \in D^b_{\operatorname{coh}}(Y_1)$.
-	Let $t\colon \operatorname{Spec}(k) \to S$ be a finite type representative of a closed point of $|S|$.
-	By hypothesis, $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ restricts to a fully faithful functor on $D^b_{\operatorname{coh}}$, and so it is fully faithful on $D_{\operatorname{qc}}$ (see \Cref{lem:equivalences_induced}); that is, $\eta^\prime$ is an isomorphism.
-	By \eqref{eq:descent_unit_counit}, $\mathbf{L}t_1^\ast (\eta_P)$ is an isomorphism, and so
-	\begin{equation}
-		\label{eq:descent_closed_fibre_vanishing}
-		\mathbf{L}t_1^\ast \operatorname{cone}(\eta_P) \cong 0.
-	\end{equation}
-	As $\operatorname{cone}(\eta_P)$ is a bounded pseudocoherent complex, $\operatorname{Supp}(\operatorname{cone}(\eta_P))$ is closed.
-	Then properness of $f_1$ implies $f_1(\operatorname{Supp}(\operatorname{cone}(\eta_P))) \subseteq |S|$ is closed.
-	Suppose it is nonempty.
-	Since $|S|$ is a spectral space \cite[\href{https://stacks.math.columbia.edu/tag/0A4G}{Tag 0A4G}]{StacksProject}, it contains a closed point $s$ of $|S|$.
-	Let $t\colon \operatorname{Spec}(k) \to S$ be a finite type representative of $s$ \cite[\href{https://stacks.math.columbia.edu/tag/0H1U}{Tags 0H1U} and \href{https://stacks.math.columbia.edu/tag/06QX}{06QX}]{StacksProject}.
-	Choose $q\in \operatorname{Supp}(\operatorname{cone}(\eta_P))$ with $f_1(q)=s$, and a representative $y_0\colon \operatorname{Spec}(\ell_0) \to Y_1$ of $q$.
-	As $f_1\circ y_0$ and $t$ both represent $s$, there exist a field $\ell$ and morphisms $a\colon \operatorname{Spec}(\ell) \to \operatorname{Spec}(k)$ and $b\colon \operatorname{Spec}(\ell) \to \operatorname{Spec}(\ell_0)$ with $t\circ a = f_1\circ y_0\circ b$ \cite[\href{https://stacks.math.columbia.edu/tag/03BT}{Tags 03BT} and \href{https://stacks.math.columbia.edu/tag/03BU}{03BU}]{StacksProject}.
-	Then $y:=y_0\circ b$ represents $q$, and $f_1\circ y = t\circ a$, so $y$ factors as $y = t_1\circ h$ for a morphism $h\colon \operatorname{Spec}(\ell) \to Y_1 \times_S \operatorname{Spec}(k)$.
-	By \eqref{eq:descent_closed_fibre_vanishing},
-	\begin{displaymath}
-		\mathbf{L}y^\ast \operatorname{cone}(\eta_P) \cong \mathbf{L}h^\ast \mathbf{L}t_1^\ast \operatorname{cone}(\eta_P) \cong 0.
-	\end{displaymath}
-	By \Cref{lem:support_is_cohomological_for_finite_type_cohomology}, we see that $q\not\in \operatorname{Supp}(\operatorname{cone}(\eta_P))$, which is absurd.
-	Therefore, $f_1(\operatorname{Supp}(\operatorname{cone}(\eta_P)))=\emptyset$, and so $\operatorname{Supp}(\operatorname{cone}(\eta_P))=\emptyset$.
-	In other words, $\operatorname{cone}(\eta_P)$ is the zero object, which completes the proof for full faithfulness.
-
-	To prove the last claim for an equivalence, the same argument above can be adapted with the counit of the adjoint pair.
-	This completes the proof.
-\end{proof}
-```
-
-### Prop 10.12 (`prop:ascending`) — Alternative proof
-
-The proof can avoid the base-changed right-adjoint kernel $\mathbf{L}(t^\prime)^\ast K^\prime$ (so Proposition 9.3 and Lemma 9.2): test the unit of any right adjoint of $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ on the essential image of $\mathbf{L}t_1^\ast$, which detects zero by Lemma 3.2, using only $\alpha^K$, $\beta^K$ (Lemmas 6.11, 10.1, 10.2).
-
-Replacement proof:
-
-```latex
-\begin{proof}
-	By \Cref{thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine}, $\mathbf{L}(t^\prime)^\ast K$ is relatively perfect over each $Y_i \times_{S} T$, and it is pseudocoherent by \Cref{lem:pseudocoherence_affine_faithfully_flat_cover}.
-	Hence, by \Cref{prop:stacky_all_coincide}, $K$ and $\mathbf{L}(t^\prime)^\ast K$ have bounded cohomology, so \Cref{lem:equivalences_induced} applies to $K$ over $S$ and to $\mathbf{L}(t^\prime)^\ast K$ over $T$.
-	By base change, $t_1$ and $t_2$ are quasi-affine.
-	Write $\Phi := \Phi_K$ and $\Phi^\prime := \Phi_{\mathbf{L}(t^\prime)^\ast K}$ on $D_{\operatorname{qc}}$, and let $R^\prime$ be a right adjoint of $\Phi^\prime$ on $D_{\operatorname{qc}}$, with unit $\eta^\prime\colon 1 \to R^\prime\circ \Phi^\prime$ and counit $\epsilon^\prime\colon \Phi^\prime\circ R^\prime \to 1$ (for instance, $R^\prime = \mathbf{R}(g^\prime_2)_\ast \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}}(\mathbf{L}(t^\prime)^\ast K, (g^\prime_1)^\times(-))$, the composite of the right adjoints of $\mathbf{L}(g^\prime_2)^\ast$, $(-)\otimes^{\mathbf{L}}\mathbf{L}(t^\prime)^\ast K$ and $\mathbf{R}(g^\prime_1)_\ast$).
-
-	We use two facts.
-	First, for $i=1,2$, the essential image of $\mathbf{L}t_i^\ast$ is closed under shifts and detects zero objects: if $\operatorname{Hom}(\mathbf{L}t_i^\ast B, Y)=0$ for all $B$, then $\operatorname{Hom}(B, \mathbf{R}(t_i)_\ast Y)=0$ for all $B$, so $\mathbf{R}(t_i)_\ast Y\cong 0$, and $Y\cong 0$ by \Cref{lem:quasi-affine_is_conservative}.
-	Consequently, a morphism $u\colon X \to X^\prime$ in $D_{\operatorname{qc}}(Y_i\times_S T)$ is an isomorphism as soon as $u\circ -\colon \operatorname{Hom}(A,X) \to \operatorname{Hom}(A,X^\prime)$ is bijective for all $A$ in the essential image of $\mathbf{L}t_i^\ast$; indeed, the long exact sequence of $\operatorname{Hom}(A,-)$ then shows $\operatorname{Hom}(A, \operatorname{cone}(u)) = 0$ for all such $A$.
-	Second, by \Cref{lem:fm_cube_flat_base_change_natural_isomorphism,lem:fm_cube_pullback_natural_isomorphism,lem:integral_transform_is_morphism_of_adjoints}, the isomorphisms $\alpha^K$ and $\beta^K$ are mates under the adjunctions $\mathbf{L}t_i^\ast\dashv \mathbf{R}(t_i)_\ast$.
-	Hence, by \Cref{lem:morph_adj4}, for $B_0\in D_{\operatorname{qc}}(Y_1)$ and $X\in D_{\operatorname{qc}}(Y_1\times_S T)$, the composite
-	\begin{displaymath}
-		\operatorname{Hom}(\mathbf{L}t_1^\ast B_0, X)
-		\xrightarrow{\Phi^\prime} \operatorname{Hom}(\Phi^\prime \mathbf{L}t_1^\ast B_0, \Phi^\prime X)
-		\xrightarrow{(\alpha^K_{B_0})^\ast} \operatorname{Hom}(\mathbf{L}t_2^\ast \Phi B_0, \Phi^\prime X)
-		\cong \operatorname{Hom}(\Phi B_0, \mathbf{R}(t_2)_\ast \Phi^\prime X)
-	\end{displaymath}
-	equals the composite
-	\begin{displaymath}
-		\operatorname{Hom}(\mathbf{L}t_1^\ast B_0, X)
-		\cong \operatorname{Hom}(B_0, \mathbf{R}(t_1)_\ast X)
-		\xrightarrow{\Phi} \operatorname{Hom}(\Phi B_0, \Phi \mathbf{R}(t_1)_\ast X)
-		\xrightarrow{(\beta^K_{X})_\ast} \operatorname{Hom}(\Phi B_0, \mathbf{R}(t_2)_\ast \Phi^\prime X).
-	\end{displaymath}
-
-	Suppose $\Phi_K$ is fully faithful on $D^b_{\operatorname{coh}}$.
-	By \Cref{lem:equivalences_induced}, $\Phi$ is fully faithful on $D_{\operatorname{qc}}$.
-	As $\alpha^K$ and $\beta^K$ are isomorphisms, the comparison above shows that $\Phi^\prime\colon \operatorname{Hom}(\mathbf{L}t_1^\ast B_0, X) \to \operatorname{Hom}(\Phi^\prime \mathbf{L}t_1^\ast B_0, \Phi^\prime X)$ is bijective for all $B_0$ and $X$.
-	Let $X\in D_{\operatorname{qc}}(Y_1\times_S T)$ and $A\cong \mathbf{L}t_1^\ast B_0$ in the essential image of $\mathbf{L}t_1^\ast$.
-	The map $\eta^\prime_X\circ -\colon \operatorname{Hom}(A,X) \to \operatorname{Hom}(A, R^\prime \Phi^\prime X)$ is the composite of $\Phi^\prime\colon \operatorname{Hom}(A,X) \to \operatorname{Hom}(\Phi^\prime A, \Phi^\prime X)$ with the adjunction bijection, hence it is bijective.
-	By the first fact, $\eta^\prime_X$ is an isomorphism.
-	Thus, $\eta^\prime$ is an isomorphism, and $\Phi^\prime$ is fully faithful on $D_{\operatorname{qc}}$ \cite[\href{https://stacks.math.columbia.edu/tag/07RB}{Tag 07RB}]{StacksProject}.
-	Hence, \Cref{lem:equivalences_induced} implies that $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ is fully faithful on $D^b_{\operatorname{coh}}$.
-
-	Suppose $\Phi_K$ is an equivalence on $D^b_{\operatorname{coh}}$.
-	By \Cref{lem:equivalences_induced}, $\Phi$ is an equivalence on $D_{\operatorname{qc}}$, and by the above $\Phi^\prime$ is fully faithful on $D_{\operatorname{qc}}$.
-	Let $Y\in D_{\operatorname{qc}}(Y_2\times_S T)$ and $A\cong \mathbf{L}t_2^\ast B_1$ in the essential image of $\mathbf{L}t_2^\ast$.
-	As $\Phi$ is essentially surjective, $B_1 \cong \Phi A_0$ for some $A_0\in D_{\operatorname{qc}}(Y_1)$, and so $A \cong \mathbf{L}t_2^\ast \Phi A_0 \cong \Phi^\prime \mathbf{L}t_1^\ast A_0$ via $\alpha^K_{A_0}$.
-	Hence, $A\cong \Phi^\prime A^\prime$ with $A^\prime := \mathbf{L}t_1^\ast A_0$, and the map $\epsilon^\prime_Y\circ -\colon \operatorname{Hom}(\Phi^\prime A^\prime, \Phi^\prime R^\prime Y) \to \operatorname{Hom}(\Phi^\prime A^\prime, Y)$ is the composite of the inverse of $\Phi^\prime\colon \operatorname{Hom}(A^\prime, R^\prime Y) \to \operatorname{Hom}(\Phi^\prime A^\prime, \Phi^\prime R^\prime Y)$, which is bijective, with the adjunction bijection $\operatorname{Hom}(A^\prime, R^\prime Y)\cong \operatorname{Hom}(\Phi^\prime A^\prime, Y)$.
-	By the first fact, $\epsilon^\prime_Y$ is an isomorphism.
-	Thus, $\epsilon^\prime$ and $\eta^\prime$ are isomorphisms, and $\Phi^\prime$ is an equivalence on $D_{\operatorname{qc}}$.
-	Hence, \Cref{lem:equivalences_induced} implies that $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ is an equivalence on $D^b_{\operatorname{coh}}$.
-\end{proof}
-```
-
-### Lem 11.1 (`lem:ideal_sheaf_relatively_perfect`) — Hypotheses can be weakened
-
-Only "$f$ proper and flat" is needed (the proof uses that $f$ is separated and flat); "Noetherian" can be dropped.
-
-Replacement statement:
-
-```latex
-\begin{lemma}
-	\label{lem:ideal_sheaf_relatively_perfect}
-	Let $f\colon Y \to X$ be proper flat morphism of algebraic spaces.
-	Denote by $C_f$ the cone of the unit $\mathcal{O}_{Y \times_{X} Y} \to \mathbf{R} (\Delta_f)_\ast \mathcal{O}_{Y}$ where $\Delta_f\colon Y \to Y \times_{X} Y$ is the diagonal.
-	Set $p,q\colon Y \times_{X} Y \to Y$ the canonical morphisms.
-	Then $C_f$ is relatively perfect for $p$ and $q$.
-\end{lemma}
-```
+In part (2), the vanishing of $\mathbf{L}y^\ast\operatorname{cone}(\eta_P)$ at a point $q$ of $\operatorname{Supp}(\operatorname{cone}(\eta_P))$ over the closed point $s=f_1(q)$ can be read off from $\mathbf{L}t_1^\ast\operatorname{cone}(\eta_P)\cong0$ directly (a pseudocoherent complex on the fibre vanishes if it vanishes at every point), in place of the factorization $y=t_1\circ h$ through Tags 03BT and 03BU. No LaTeX prepared.
 
 ### Prop 11.4 (`prop:derived_pullback_ideal_sheaf`) — Hypotheses can be weakened
 
-No Noetherian hypothesis is needed and $t$ can be arbitrary (the paper: $X$, $T$, $Y$ Noetherian, $t$ affine). No LaTeX prepared.
-
-### Thm 12.3 (`thm:openness_for_equivalence_fullfaithful_dbcoh`) — Alternative proof
-
-Lemma 12.2 is not needed here: compare the arrows (the identity `eq:ff_descent`) instead of identifying $\mathbf{L}t_i^\ast C_i$ with the cones of $\eta^\prime$, $\epsilon^\prime$; step 2 then holds for every representative, and independence of the representative is that of $\mathbf{L}t_i^\ast C_i\cong0$.
-
-Replacement proof:
-
-```latex
-\begin{proof}
-	By \Cref{sec:base_change_for_adjoints}, there exists $K^\prime\in D^b_{\operatorname{coh}}(Y_1 \times_{S} Y_2)$ such that $\Phi_K$ is a left adjoint of $\Phi_{K^\prime}$ on $D_{\operatorname{qc}}$.
-	In fact, the adjoint pair restricts to $D^b_{\operatorname{coh}}$.
-	Denote by $\epsilon\colon \Phi_K \circ \Phi_{K^\prime} \to 1$ the counit and $\eta\colon 1 \to \Phi_{K^\prime} \circ \Phi_K$ the unit for this adjunction.
-	Choose compact generators $G_i$ for $D_{\operatorname{qc}}(Y_i)$.
-	Set $C_1 := \operatorname{cone}(\eta_{G_1})$ and $C_2 := \operatorname{cone}(\epsilon_{G_2})$.
-	We claim that
-	\begin{displaymath}
-		f_1 (\operatorname{Supp}(C_1)) = |S|\setminus \operatorname{fm}(K; Y_1,Y_2,S)
-	\end{displaymath}
-	and
-	\begin{displaymath}
-		|S| \setminus \operatorname{FM}(K; Y_1,Y_2,S) = f_1 (\operatorname{Supp}(C_1))  \cup f_2 (\operatorname{Supp}(C_2)) .
-	\end{displaymath}
-	Since $\Phi_K$ and $\Phi_{K^\prime}$ restrict to an adjoint pair on $D^b_{\operatorname{coh}}$, each $C_1$ and $C_2$ are bounded pseudocoherent.
-	Thus, as each $f_i$ is a closed morphism, the desired claim would follow.
-
-	We prove the desired claim. Let $p\in |S|$ and let $t\colon \operatorname{Spec}(k) \to S$ be any representative of $p$.
-	Denote by $\epsilon^\prime\colon \Phi_{\mathbf{L} (t^\prime)^\ast K} \circ \Phi_{\mathbf{L} (t^\prime)^\ast K^\prime} \to 1$ the counit and $\eta^\prime\colon 1 \to \Phi_{\mathbf{L} (t^\prime)^\ast K^\prime} \circ \Phi_{\mathbf{L} (t^\prime)^\ast K}$ the unit for the adjoint pair $\Phi_{\mathbf{L} (t^\prime)^\ast K}$ and $\Phi_{\mathbf{L} (t^\prime)^\ast K^\prime}$.
-	See \Cref{prop:right_adjoint_pullback}.
-	Since $\lambda^K$ and $\alpha^{K^\prime}$ are isomorphisms, \eqref{eq:ff_descent1} and \eqref{eq:ff_descent2} imply that $\mathbf{L} t_1^\ast (\eta_{G_1})$ is an isomorphism if, and only if, $\eta^\prime_{\mathbf{L} t_1^\ast G_1}$ is, and that $\mathbf{L} t_2^\ast (\epsilon_{G_2})$ is an isomorphism if, and only if, $\epsilon^\prime_{\mathbf{L} t_2^\ast G_2}$ is.
-	As $\mathbf{L} t_1^\ast C_1$ and $\mathbf{L} t_2^\ast C_2$ are cones of $\mathbf{L} t_1^\ast (\eta_{G_1})$ and $\mathbf{L} t_2^\ast (\epsilon_{G_2})$, it follows that $\mathbf{L} t_1^\ast C_1\cong 0$ if, and only if, $\eta^\prime_{\mathbf{L} t_1^\ast G_1}$ is an isomorphism, and $\mathbf{L} t_2^\ast C_2\cong 0$ if, and only if, $\epsilon^\prime_{\mathbf{L} t_2^\ast G_2}$ is an isomorphism.
-	Since $\mathbf{L}t_i^\ast G_i$ are compact generators of $D_{\operatorname{qc}}(Y_i \times_S \operatorname{Spec}(k))$, \Cref{lem:equivalences_induced} gives
-	\begin{displaymath}
-		\mathbf{L} t_1^\ast C_1 \cong 0 \iff \Phi_{\mathbf{L} (t^\prime)^\ast K} \textrm{ is fully faithful}
-	\end{displaymath}
-	and
-	\begin{displaymath}
-		\mathbf{L} t_1^\ast C_1 \cong 0 \textrm{ and }\mathbf{L} t_2^\ast C_2 \cong 0 \iff \Phi_{\mathbf{L} (t^\prime)^\ast K} \textrm{ is an equivalence}.
-	\end{displaymath}
-	These equivalences hold for every representative $t$ of $p$.
-
-	It remains to show that $\mathbf{L} t_i^\ast C_i \cong 0$ if, and only if, $p\not\in f_i (\operatorname{Supp}(C_i))$; we treat $i=1$.
-	The image of $|t|$ is $\{p\}$ and $f_1\circ t_1 = t\circ g_1$, so $|t_1|$ maps $|Y_1\times_S \operatorname{Spec}(k)|$ into $|f_1|^{-1}(p)$.
-	Suppose $\mathbf{L} t_1^\ast C_1 \cong 0$, and let $q\in |Y_1|$ with $f_1(q)=p$.
-	Choose a representative $y_0\colon \operatorname{Spec}(\ell_0) \to Y_1$ of $q$.
-	As $f_1\circ y_0$ and $t$ both represent $p$, there exist a field $\ell$ and morphisms $a\colon \operatorname{Spec}(\ell) \to \operatorname{Spec}(k)$ and $b\colon \operatorname{Spec}(\ell) \to \operatorname{Spec}(\ell_0)$ with $t\circ a = f_1\circ y_0\circ b$ \cite[\href{https://stacks.math.columbia.edu/tag/03BT}{Tags 03BT} and \href{https://stacks.math.columbia.edu/tag/03BU}{03BU}]{StacksProject}.
-	Then $y:=y_0\circ b$ represents $q$ and factors as $y = t_1\circ h$ for some $h\colon \operatorname{Spec}(\ell) \to Y_1\times_S \operatorname{Spec}(k)$, so $\mathbf{L}y^\ast C_1 \cong \mathbf{L}h^\ast \mathbf{L}t_1^\ast C_1\cong 0$.
-	By \Cref{lem:support_is_cohomological_for_finite_type_cohomology}, $q\not\in \operatorname{Supp}(C_1)$.
-	Hence, $p\not\in f_1 (\operatorname{Supp}(C_1))$.
-	Conversely, suppose $p\not\in f_1 (\operatorname{Supp}(C_1))$.
-	Let $q^\prime \in |Y_1\times_S \operatorname{Spec}(k)|$ with representative $z$.
-	Then $t_1\circ z$ represents $|t_1|(q^\prime)$, which lies over $p$, hence not in $\operatorname{Supp}(C_1)$.
-	By \Cref{lem:support_is_cohomological_for_finite_type_cohomology}, $\mathbf{L}z^\ast \mathbf{L}t_1^\ast C_1 \cong \mathbf{L}(t_1\circ z)^\ast C_1 \cong 0$.
-	As $\mathbf{L}t_1^\ast C_1$ is pseudocoherent (\Cref{lem:pseudocoherence_affine_faithfully_flat_cover}) on the Noetherian algebraic space $Y_1\times_S \operatorname{Spec}(k)$, \Cref{lem:support_is_cohomological_for_finite_type_cohomology} shows $\operatorname{Supp}(\mathbf{L}t_1^\ast C_1)=\emptyset$, that is, $\mathbf{L}t_1^\ast C_1\cong 0$.
-	Consequently, $p\in \operatorname{fm}(K; Y_1,Y_2,S)$ if, and only if, $p\not\in f_1 (\operatorname{Supp}(C_1))$, and $p\in \operatorname{FM}(K; Y_1,Y_2,S)$ if, and only if, $p\not\in f_1 (\operatorname{Supp}(C_1))  \cup f_2 (\operatorname{Supp}(C_2))$, which is the claim.
-\end{proof}
-```
-
-### Cor 12.4 (`cor:deform`) — Alternative proof
-
-Lemma 12.2 applied to the representative $t\circ z$ of $t(q)$ gives the result; the residue fields $\kappa(q)\to\kappa(t(q))$ (Stacks 0EMV), Corollary 6.18, Theorem 10.13 and Proposition 10.11 are not needed beyond their use in Lemma 12.2.
-
-Replacement proof:
-
-```latex
-\begin{proof}
-	Let $q\in |T|$ and let $z\colon \operatorname{Spec}(k) \to T$ be a representative of $q$.
-	Then $t\circ z$ is a representative of $t(q)$.
-	For $i=1,2$, there are canonical isomorphisms $(Y_i\times_S T)\times_T \operatorname{Spec}(k)\cong Y_i\times_S \operatorname{Spec}(k)$, under which the cube of \Cref{setup:fm_cube_pullback} for $\mathbf{L}(t^\prime)^\ast K$ and the base change along $z$ is identified with the cube for $K$ and the base change along $t\circ z$, and, by pseudofunctoriality, the derived pullback of $\mathbf{L}(t^\prime)^\ast K$ along the base change of $z$ is identified with the derived pullback of $K$ along the base change of $t\circ z$.
-	Hence, the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful (resp.\ an equivalence) on $D_{\operatorname{qc}}$ if, and only if, the integral transform of $K$ at $t\circ z$ is.
-
-	Suppose $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$, and choose $z$ such that the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful on $D_{\operatorname{qc}}$.
-	Then the integral transform of $K$ at the representative $t\circ z$ of $t(q)$ is fully faithful on $D_{\operatorname{qc}}$, and so $t(q)\in \operatorname{fm}(K)$.
-	Conversely, suppose $t(q)\in \operatorname{fm}(K)$, and let $z$ be any representative of $q$.
-	By \Cref{lem:independence_for_rep_with_ff_or_eq}, the integral transform of $K$ at the representative $t\circ z$ of $t(q)$ is fully faithful on $D_{\operatorname{qc}}$.
-	Hence, the integral transform of $\mathbf{L}(t^\prime)^\ast K$ at $z$ is fully faithful on $D_{\operatorname{qc}}$, and so $q\in \operatorname{fm}(\mathbf{L}(t^\prime)^\ast K)$.
-	Thus, the claim follows for full faithfulness.
-	The proof for equivalences is similar.
-\end{proof}
-```
+$t$ can be any morphism of algebraic spaces (the paper: $t$ affine). The proof then shows $\mathbf{L}(t^\prime)^\ast\mathbf{R}(\Delta_f)_\ast\mathcal{O}_Y\cong\mathbf{R}(\Delta_{f^\prime})_\ast\mathcal{O}_{Y\times_XT}$ by tor-independent base change: $Y$ and $Y\times_XY\times_XT$ are tor-independent over $Y\times_XY$ (Stacks 0CTQ, $f$ flat), and Stacks 08IR applies to the fibered square of $\Delta_{f^\prime}$ over $\Delta_f$. No LaTeX prepared.
 
 ### Lem 12.7 — Hypotheses can be weakened
 
 The lemma holds for every representative of a point (not only the residue-field morphism $t_p$) and for $f_i$ flat only ($S$ Noetherian and $f_i$ proper are not used). No LaTeX prepared.
 
-### Prop 12.8 (`prop:relatively_perfect_locus`) — Please check
+### Prop 12.8 (`prop:relatively_perfect_locus`) — Alternative proof
 
-**Please check this one: a possible gap in the paper's proof.** For the inclusion $|S|\setminus S_1\subseteq|f_1|(|Y_1|\setminus U)$, the paper applies Proposition 3.12 on the fibre $Y_1^p$ to $\mathbf{L}(t_1^p)^\ast M$. That object is pseudocoherent but need not be bounded, since $t_1^p$ is not flat, and Proposition 3.12 is stated for $D^b_{\operatorname{coh}}$. The replacement proof argues by contrapositive and stays on $Y_1$: if $|f_1|^{-1}(p)\subseteq U$, then $t_1^p$ factors through the open subspace $j\colon U^\prime\to Y_1$ with underlying set $U$ (Stacks 03BZ); $\mathbf{L}j^\ast M\in D^b_{\operatorname{coh}}(U^\prime)$ is perfect by Proposition 3.12, hence $\mathbf{L}(t_1^p)^\ast M$ is perfect and $p\in S_1$.
-
-Also:
-* In the Lean proof, $G$ is any compact generator of $D_{\operatorname{qc}}(Y_1\times_S Y_2)$ ($\mathbf{L}(t_p^\prime)^\ast G$ is one since $t_p^\prime$ is quasi-affine), so Lemma 5.4 is not needed, and "relatively perfect iff quasi-perfect" comes from Lemma 5.7 and Proposition 6.2 in place of Theorem 1.3. The LaTeX below keeps the paper's choice of $G_1$, $G_2$ and changes only the inclusion discussed above.
-* Openness over $Y_1$ uses only $f_1$ proper and $f_2$ proper and flat; over $Y_2$ only $f_1$ proper and flat and $f_2$ proper. The replacement statement makes the hypotheses explicit (the current statement has none of its own).
-
-Replacement statement:
-
-```latex
-\begin{proposition}
-	\label{prop:relatively_perfect_locus}
-	Let $S$ be a Noetherian algebraic space, and let $f_1\colon Y_1 \to S$ and $f_2\colon Y_2 \to S$ be proper morphisms of algebraic spaces with $f_2$ (resp.\ $f_1$) flat.
-	Let $K\in D^b_{\operatorname{coh}}(Y_1 \times_S Y_2)$.
-	Then the collection of $p\in |S|$ such that $\mathbf{L}(t^\prime_p)^\ast K$ is relatively perfect over $Y_1^p$ (resp.\ $Y_2^p$) forms an open subset.
-\end{proposition}
-```
-
-Replacement proof:
-
-```latex
-\begin{proof}
-	We prove the case for $Y_1$ because the other is symmetric.
-	Denote by $S_1$ the collection of $p\in |S|$ such that $\mathbf{L}(t^\prime_p)^\ast K$ is relatively perfect over $Y_1^p$.
-	Choose a compact generator $G_i$ of $D_{\operatorname{qc}}(Y_i)$ for each $i$.
-	Since $\mathbf{L}(g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2 \in \operatorname{Perf}(Y_1\times_S Y_2)$ and $K$ is bounded pseudocoherent, it follows that
-	\begin{displaymath}
-		K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2 \in D^b_{\operatorname{coh}}(Y_1 \times_S Y_2).
-	\end{displaymath}
-	Properness of $g_1$ yields that
-	\begin{displaymath}
-		M := \mathbf{R}(g_1)_\ast (K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2) \in D^b_{\operatorname{coh}}(Y_1).
-	\end{displaymath}
-	By \Cref{lem:perfect_locus_open}, the collection $U$ of $y\in |Y_1|$ such that $\mathbf{L}h^\ast M \in D^b_{\operatorname{coh}}(k)$, where $h\colon \operatorname{Spec}(k) \to Y_1$ represents $y$, is an open subset of $|Y_1|$.
-	Moreover, $f_1$ being proper implies $|f_1|(|Y_1| \setminus U) \subseteq |S|$ is closed.
-	It suffices to show that $|f_1|(|Y_1|\setminus U) = |S| \setminus S_1$.
-
-	Let $p\in |S|$.
-	Consider the fibered square
-	\begin{displaymath}
-		\begin{tikzcd}
-			{Y^p_1} &&& {\operatorname{Spec}(\kappa(p))} \\
-			\\
-			{Y_1} &&& {S.}
-			\arrow["{f^p_1}", from=1-1, to=1-4]
-			\arrow["{t^p_1}"{pos=0.7}, from=1-1, to=3-1]
-			\arrow["{t_p}", from=1-4, to=3-4]
-			\arrow["{f_1}"', from=3-1, to=3-4]
-		\end{tikzcd}
-	\end{displaymath}
-	Since $\mathbf{L}(t^p_1 \circ g^p_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(t^p_2 \circ g^p_2)^\ast G_2$ is a compact generator (see \Cref{lem:neeman2023cor5_10}), \Cref{thm:stacky_all_coincide} implies $\mathbf{L}(t^\prime_p)^\ast K$ is relatively perfect over $Y^p_1$ if, and only if,
-	\begin{displaymath}
-		\mathbf{R}(g^p_1)_\ast  \mathbf{L} (t^\prime_p)^\ast (K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2)
-	\end{displaymath}
-	is perfect.
-	By tor-independent base change \cite[\href{https://stacks.math.columbia.edu/tag/08IQ}{Tags 08IQ} and \href{https://stacks.math.columbia.edu/tag/08IR}{08IR}]{StacksProject},
-	\begin{displaymath}
-		\mathbf{R}(g^p_1)_\ast  \mathbf{L} (t^\prime_p)^\ast (K\otimes^{\mathbf{L}} \mathbf{L} (g_1)^\ast G_1 \otimes^{\mathbf{L}} \mathbf{L}(g_2)^\ast G_2) \cong \mathbf{L}(t^p_1)^\ast M.
-	\end{displaymath}
-	Hence,
-	\begin{equation}
-		\label{eq:relatively_perfect_locus_criterion}
-		p\in S_1 \iff \mathbf{L}(t^p_1)^\ast M \in \operatorname{Perf}(Y^p_1).
-	\end{equation}
-	Note that $\mathbf{L}(t^p_1)^\ast M$ is pseudocoherent, but it need not have bounded cohomology as $t^p_1$ is not flat.
-
-	First, we show $|S| \setminus S_1 \subseteq |f_1|(|Y_1|\setminus U)$ by proving the contrapositive.
-	Let $p\in |S|$ be such that $p \not\in |f_1|(|Y_1|\setminus U)$; that is, $|f_1|^{-1}(p) \subseteq U$.
-	Let $j\colon U^\prime \to Y_1$ be the open subspace whose underlying set of points is $U$ \cite[\href{https://stacks.math.columbia.edu/tag/03BZ}{Tag 03BZ}]{StacksProject}.
-	Then $U^\prime$ is a Noetherian algebraic space; in particular, it is quasi-compact and quasi-separated.
-	As $j$ is flat, $\mathbf{L}j^\ast M \in D^b_{\operatorname{coh}}(U^\prime)$, and so it is a pseudocoherent object of $D^b_{\operatorname{qc}}(U^\prime)$.
-	Let $u\in |U^\prime|$ and $h\colon \operatorname{Spec}(k) \to U^\prime$ be a representative of $u$.
-	By \Cref{lem:factor_residual_gerbes}, $j\circ h$ represents $|j|(u)\in U$, so the definition of $U$ gives
-	\begin{displaymath}
-		\mathbf{L}h^\ast \mathbf{L}j^\ast M \cong \mathbf{L}(j\circ h)^\ast M \in D^b_{\operatorname{coh}}(k).
-	\end{displaymath}
-	Therefore, \Cref{prop:perfectness} implies $\mathbf{L}j^\ast M$ is perfect.
-	Next, $f_1 \circ t^p_1 = t_p \circ f^p_1$ and the image of $|t_p|$ is $\{p\}$, so the image of $|t^p_1|$ is contained in $|f_1|^{-1}(p)\subseteq U$.
-	Hence, $t^p_1$ factors through the open subspace $U^\prime$; that is, there is a morphism $v\colon Y^p_1 \to U^\prime$ with $t^p_1 = j\circ v$.
-	Consequently,
-	\begin{displaymath}
-		\mathbf{L}(t^p_1)^\ast M \cong \mathbf{L}v^\ast \mathbf{L}j^\ast M
-	\end{displaymath}
-	is perfect, being the derived pullback of a perfect complex.
-	Thus, $p\in S_1$ by \eqref{eq:relatively_perfect_locus_criterion}.
-
-	Conversely, let $p\in |f_1|(|Y_1|\setminus U)$.
-	Choose $q\in |Y_1|\setminus U$ such that $|f_1| (q)=p$.
-	By \cite[\href{https://stacks.math.columbia.edu/tag/03H4}{Tag 03H4}]{StacksProject}, there exists $q^\prime \in |Y^p_1|$ such that $|t^p_1| (q^\prime)=q$.
-	Indeed, $(q,\{pt\})\in |Y_1| \times_{|S|} |\operatorname{Spec}(\kappa(p))|$ is a lift of $q$ along the natural map $|Y_1| \times_{|S|} |\operatorname{Spec}(\kappa(p))|\to |Y_1|$, through which $|t^p_1|$ factors, and \cite[\href{https://stacks.math.columbia.edu/tag/03H4}{Tag 03H4}]{StacksProject} gives a lift of $(q,\{pt\})$ to $|Y^p_1|$.
-	Let $s\colon \operatorname{Spec}(\ell) \to Y^p_1$ be a representative of $q^\prime$.
-	By \Cref{lem:factor_residual_gerbes}, $t^p_1 \circ s$ represents $q$.
-	Since $q\not\in U$,
-	\begin{displaymath}
-		\mathbf{L}s^\ast \mathbf{L}(t^p_1)^\ast M \cong \mathbf{L}(t^p_1\circ s)^\ast M \not\in D^b_{\operatorname{coh}}(\ell).
-	\end{displaymath}
-	The derived pullback of a perfect complex is perfect, and every perfect complex on $\operatorname{Spec}(\ell)$ belongs to $D^b_{\operatorname{coh}}(\ell)$.
-	Hence, $\mathbf{L}(t^p_1)^\ast M \not\in \operatorname{Perf}(Y^p_1)$.
-	Thus, $p\not\in S_1$ by \eqref{eq:relatively_perfect_locus_criterion}, and so $|f_1|(|Y_1|\setminus U) \subseteq |S| \setminus S_1$.
-\end{proof}
-```
-
-### Thm 12.9 (`thm:fm_locus_weak_approx`) — Hypotheses can be weakened
-
-In (2), $T$ can be any algebraic space; "Noetherian" is not needed.
-
-Replacement statement:
-
-```latex
-\begin{theorem}
-	\label{thm:fm_locus_weak_approx}
-	Consider proper flat morphisms $f_1\colon Y_1 \to S$ and $f_2\colon Y_2 \to S$ of Noetherian algebraic spaces.
-	Let $E\in D_{\operatorname{coh}}^b(Y_1 \times_{S}  Y_2 )$.
-	Then:
-	\begin{enumerate}
-		\item \label{thm:fm_locus_weak_approx1} $\operatorname{FM}(E)$ is an open subset of $|S|$
-		\item \label{thm:fm_locus_weak_approx2} $\operatorname{FM}(E)$ commutes with arbitrary base change: for every morphism $t\colon T \to S$ of algebraic spaces, with induced map $t^\prime$ on the product, $t^{-1}(\operatorname{FM}(E))=\operatorname{FM}(\mathbf{L}(t^\prime)^\ast E)$.
-	\end{enumerate}
-\end{theorem}
-```
-
-### Lem A.1 (`lem:BNP_weak_version_for_glueing`) — Hypotheses can be weakened
-
-The aisle equality $\operatorname{Coprod}(\{G[n]\})=$ (the glued aisle) holds without assuming that a $t$-structure with that aisle exists, and without the hypotheses $\operatorname{Hom}(G^\prime[-n],G^\prime)=0$ for $n\gg0$, $m>0$ and "$G_U$ generates".
-
-Replacement statement:
-
-```latex
-\begin{lemma}
-	\label{lem:BNP_weak_version_for_glueing}
-	Consider a recollement of triangulated categories
-	\begin{displaymath}
-		\begin{tikzcd}[ampersand replacement=\&]
-			{\mathcal{D}_Z} \&\& {\mathcal{D}} \&\& {\mathcal{D}_U}\rlap{ .}
-			\arrow["{i_\ast}" description, from=1-1, to=1-3]
-			\arrow["{i^!}", bend left=30, from=1-3, to=1-1]
-			\arrow["{i^\ast}"', bend right=30, from=1-3, to=1-1]
-			\arrow["{j^\ast}" description, from=1-3, to=1-5]
-			\arrow["{j_!}"', bend right=30, from=1-5, to=1-3]
-			\arrow["{j_\ast}", bend left=30, from=1-5, to=1-3]
-		\end{tikzcd}
-	\end{displaymath}
-	Let $G_U$ be a compact object of $\mathcal{D}_U$. Assume that $\mathcal{D}$ admits a compact generator $G^\prime$ such that $j^\ast G^\prime\in \mathcal{D}_U^{\leq m}$ for some $m\in\mathbb{Z}$ (here, $\mathcal{D}_U^{\leq 0}$ is the aisle of the $t$-structure on $\mathcal{D}_U$ compactly generated by $G_U$).
-	There exists a compact generator $G\in \mathcal{D}$, which can be taken to be $G^\prime[m] \oplus j_! G_U$, such that the $t$-structure on $\mathcal{D}$ compactly generated by $G$ is the gluing of the $t$-structure on $\mathcal{D}_Z$ compactly generated by $i^\ast G$ and the $t$-structure on $\mathcal{D}_U$ compactly generated by $G_U$.
-	In particular, the glued $t$-structure is in the preferred equivalence class.
-\end{lemma}
-```
-
-### Lem A.2 (`lem:support_for_pullback`) — Hypotheses can be weakened
-
-None of the hypotheses on $f$, $X$, $Y$, $j$ is used: the inclusion holds for every morphism $f$ and every subset $Z\subseteq|X|$.
-
-Replacement statement:
-
-```latex
-\begin{lemma}
-	\label{lem:support_for_pullback}
-	Let $f\colon Y \to X$ be a morphism of algebraic spaces.
-	Let $Z\subseteq |X|$ be a subset.
-	Then
-	\begin{displaymath}
-		\mathbf{L}f^\ast (D_{\operatorname{qc},Z}(X))\subseteq D_{\operatorname{qc},f^{-1}(Z)}(Y).
-	\end{displaymath}
-\end{lemma}
-```
-
-### Lem A.3 (`lem:support_for_pushforward`) — Hypotheses can be weakened
-
-Quasi-compactness of $X$ and of $j$ is not used: the statement holds for every quasi-compact quasi-separated $f$ and every closed $Z$.
-
-Replacement statement:
-
-```latex
-\begin{lemma}
-	\label{lem:support_for_pushforward}
-	Let $f\colon Y \to X$ be a quasi-compact quasi-separated morphism of algebraic spaces.
-	Let $Z\subseteq |X|$ be a closed subset. Then
-	\begin{displaymath}
-		\mathbf{R}f_\ast (D_{\operatorname{qc},f^{-1}(Z)}(Y))\subseteq D_{\operatorname{qc},Z}(X).
-	\end{displaymath}
-\end{lemma}
-```
-
-### Lem A.6 (`lem:etale_nbhd_preferred_class_equivalences`) — Hypotheses can be weakened
-
-The lemma holds for every closed $W\subseteq Z$, not only $W=Z$ (LP26 applies it that way in the proof of Proposition 5.8, with $W=T\cap S$). Of "qcqs algebraic spaces" only this is used: $X$ quasi-separated, $V$ quasi-compact and quasi-separated.
-
-Replacement statement:
-
-```latex
-\begin{lemma}
-	\label{lem:etale_nbhd_preferred_class_equivalences}
-	Consider an elementary distinguished square $j\colon U \to X$ and $f\colon V \to X$ where $X$ is quasi-separated and $V$ is quasi-compact and quasi-separated.
-	Set $Z:= |X|\setminus |U|$, and let $W\subseteq Z$ be a closed subset.
-	Then the restrictions of $\mathbf{L}f^\ast$ and $\mathbf{R}f_\ast$ yield $t$-exact equivalences:
-	\begin{enumerate}
-		\item $D_{\operatorname{qc},f^{-1}(W)}(V)$ and $D_{\operatorname{qc},W}(X)$
-		\item $D_{\operatorname{qc},f^{-1}(W)}^b(V)$ and $D_{\operatorname{qc},W}^b(X)$.
-	\end{enumerate}
-\end{lemma}
-```
+$G$ can be any compact generator of $D_{\operatorname{qc}}(Y_1\times_S Y_2)$ ($\mathbf{L}(t_p^\prime)^\ast G$ is one since $t_p^\prime$ is quasi-affine, Lemma A.7), so Lemma 5.4 is not needed, and "relatively perfect iff quasi-perfect" comes from Lemma 5.7 and Proposition 6.2 in place of Theorem 1.3. No LaTeX prepared.
 
 ### Lem A.9 (`lem:preferred_eq_class`) — Nothing to change
 
@@ -2249,30 +1755,6 @@ Replacement statement:
 ### Def B.8 (`def:triang`) — Nothing to change
 
 Nothing to change. $\mathbf{Triang}$ was formalized as a bicategory with the associators and unitors of $\mathbf{Cat}$; strictness was not proved formally. "$\mathbf{Triang}$ is a 2-subcategory of $\mathbf{Trans}$" is rendered as faithfulness of the forgetful 2-functor on 2-morphisms, with Lemma B.7.
-
-### Lem B.10 (`lem:triadjoint_iff_adjoint`) — Hypotheses can be weakened
-
-Uniqueness holds among all commutation isomorphisms $\zeta$ on $G$ for which the unit $\eta$ alone is trinatural; the paper asks that $(G,\zeta)$ be triangulated and that both $\eta$ and $\epsilon$ be trinatural. (Recall also the typo you confirmed earlier: the displayed "$(G,\zeta)\dashv(F,\xi)$" should read "$(F,\xi)\dashv(G,\zeta)$".)
-
-Replacement statement:
-
-```latex
-\begin{lemma}
-	Let $(F,\xi)$ be a triangulated functor of triangulated categories.
-	\begin{enumerate}[label=(\arabic*), ref=\thelemma(\arabic*)]
-		\item \label[lemma]{lem:triadjoint_iff_adjoint}
-		$F$ has a right adjoint in $\mathbf{Cat}$ if, and only if, it has a right adjoint in $\mathbf{Triang}$.
-		Actually, a right adjoint to $F$ in $\mathbf{Cat}$ promotes to a right adjoint in $\mathbf{Triang}$ in a unique way.
-		Namely, let $G$ be a right adjoint to $F$ in $\mathbf{Cat}$ with unit $\eta\colon \operatorname{id} \to GF$ and counit $\epsilon\colon FG \to \operatorname{id}$.
-		Then there is a unique natural isomorphism $\zeta\colon GT\cong TG$ such that $\eta$ is trinatural.
-		Moreover, $(G,\zeta)$ is a triangulated functor and $\epsilon$ is trinatural.
-		Therefore, $(G,\zeta)\dashv(F,\xi)$ in $\mathbf{Triang}$ with unit and counit $\eta$ and $\epsilon$.
-		There is a similar statement for left adjoints.
-		\item \label[lemma]{lem:triequiv_iff_equiv}
-		$F$ is an equivalence in $\mathbf{Cat}$ if, and only if, it is an equivalence in $\mathbf{Triang}$.
-	\end{enumerate}
-\end{lemma}
-```
 
 ## LP26
 

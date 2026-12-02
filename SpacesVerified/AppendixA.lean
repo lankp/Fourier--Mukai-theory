@@ -13,8 +13,8 @@ Guisado Villalgordo–Lank (GL26), Appendix A.  The results of `Spaces/AppendixA
 inputs that are already proved in `SpacesVerified` (`Discharge.lean`, `LP26Inputs.lean`,
 `Supported.lean`, `Detecting.lean`); here they are stated with those inputs filled in:
 
-* **Lemma A.2** (`lem:support_for_pullback`): `lemma_A_2_unconditional`;
-* **Lemma A.3** (`lem:support_for_pushforward`): `lemma_A_3_unconditional`;
+* **Lemma A.2** (`lem:support_for_pullback`): `pull_mem_dqc_supportedOn_preimage`;
+* **Lemma A.3** (`lem:support_for_pushforward`): `push_mem_dqc_supportedOn`;
 * **Lemma A.7** (`lem:pullback_compact_generator`) **for every quasi-affine `f`**:
   `lemma_A_7_unconditional`, from `Spaces.AppendixA.lemma_A_7_of_conservative` and GL26
   Lemma 3.2 (`lemma_3_2_unconditional`, `SpacesVerified/Conservative.lean`);
@@ -50,33 +50,30 @@ open RelativeFM.Spaces RelativeFM.Spaces.Supported RelativeFM.Spaces.LP26
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Lemma A.2** (`lem:support_for_pullback`), unconditional: for `f : Y ⟶ X`, `j : U ⟶ X` and
-`Z = |X| ∖ |U|`, `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)` (`Spaces.AppendixA.lemma_A_2` with
-Stacks 08F4, 08GF proved).  None of GL26's hypotheses on `f`, `X`, `Y`, `j` is needed. -/
-theorem lemma_A_2_unconditional {Y X U : AlgebraicSpaces B S hS} (f : Y ⟶ X) (j : U ⟶ X)
-    (E : D B S hS X) (hE : Spaces.Dqc X E)
-    (hEZ : CohomologySupportedOn B S hS X.1 X.2 (Set.range (pointsMap B S hS U.1 j.hom))ᶜ E) :
-    Spaces.Dqc Y ((pull f).obj E) ∧
-      CohomologySupportedOn B S hS Y.1 Y.2
-        (pointsMap B S hS Y.1 f.hom ⁻¹' (Set.range (pointsMap B S hS U.1 j.hom))ᶜ)
-        ((pull f).obj E) :=
-  lemma_A_2 (tag08F4 B S hS) (pullbackSupport B S hS) f j E hE hEZ
+/-- **Lemma A.2** (`lem:support_for_pullback`), unconditional: for a morphism `f : Y ⟶ X` of
+algebraic spaces and `Z ⊆ |X|`, `Lf^*(D_{qc,Z}(X)) ⊆ D_{qc,f⁻¹(Z)}(Y)`
+(`Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage` with Stacks 08F4, 08GF proved).
 
-/-- **Lemma A.3** (`lem:support_for_pushforward`), unconditional: for `f : Y ⟶ X` with `Y`
-quasi-compact quasi-separated and `X` quasi-separated, `j : U ⟶ X` an open immersion and
-`Z = |X| ∖ |U|`, `Rf_*(D_{qc,f⁻¹(Z)}(Y)) ⊆ D_{qc,Z}(X)` (`Spaces.AppendixA.lemma_A_3` with its
-inputs proved). -/
-theorem lemma_A_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X U : AlgebraicSpaces B S hS}
-    (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
-    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (f : Y ⟶ X) (j : U ⟶ X)
-    (hj : IsOpenImmersion B S hS j.hom) (E : D B S hS Y) (hE : Spaces.Dqc Y E)
-    (hEZ : CohomologySupportedOn B S hS Y.1 Y.2
-      (pointsMap B S hS Y.1 f.hom ⁻¹' (Set.range (pointsMap B S hS U.1 j.hom))ᶜ) E) :
-    Spaces.Dqc X ((push f).obj E) ∧
-      CohomologySupportedOn B S hS X.1 X.2 (Set.range (pointsMap B S hS U.1 j.hom))ᶜ
-        ((push f).obj E) :=
-  lemma_A_3 (tag08FA B S hS) (tag0AFJ B S hS) (tag073B B S hS) (tag073BTwo B S hS) hZ hYqc hYqs
-    hXqs f j hj E hE hEZ
+Deviation (stronger): `Z` is any subset of `|X|`; GL26 takes `Z` closed. -/
+theorem pull_mem_dqc_supportedOn_preimage {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (Z : Set (points B S hS X.1)) (E : D B S hS X) (hE : Spaces.Dqc X E)
+    (hEZ : CohomologySupportedOn B S hS X.1 X.2 Z E) :
+    Spaces.Dqc Y ((pull f).obj E) ∧
+      CohomologySupportedOn B S hS Y.1 Y.2 (pointsMap B S hS Y.1 f.hom ⁻¹' Z) ((pull f).obj E) :=
+  Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage (tag08F4 B S hS) (pullbackSupport B S hS) f
+    Z E hE hEZ
+
+/-- **Lemma A.3** (`lem:support_for_pushforward`), unconditional: for a quasi-compact
+quasi-separated morphism `f : Y ⟶ X` of algebraic spaces and a closed `Z ⊆ |X|`,
+`Rf_*(D_{qc,f⁻¹(Z)}(Y)) ⊆ D_{qc,Z}(X)` (`Spaces.AppendixA.push_mem_dqc_supportedOn` with Stacks
+08FA, 0AFJ proved). -/
+theorem push_mem_dqc_supportedOn {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+    (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
+    (Z : Set (points B S hS X.1)) (hZ : IsClosed Z) (E : D B S hS Y) (hE : Spaces.Dqc Y E)
+    (hEZ : CohomologySupportedOn B S hS Y.1 Y.2 (pointsMap B S hS Y.1 f.hom ⁻¹' Z) E) :
+    Spaces.Dqc X ((push f).obj E) ∧ CohomologySupportedOn B S hS X.1 X.2 Z ((push f).obj E) :=
+  Spaces.AppendixA.push_mem_dqc_supportedOn (tag08FA B S hS) (tag0AFJ B S hS) f hfqc hfqs Z hZ E
+    hE hEZ
 
 /-- **Lemma A.7** (`lem:pullback_compact_generator`), unconditional, **for every quasi-affine
 `f`**: for `f : Y ⟶ X` quasi-affine between quasi-compact quasi-separated algebraic spaces and

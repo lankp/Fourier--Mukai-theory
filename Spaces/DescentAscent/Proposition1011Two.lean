@@ -44,10 +44,10 @@ quasi-affine by Stacks 09TF), which is what Lemma 10.9 over `Spec k` needs.
 
 ## Deviations
 
-Deviation (proof): In part (2), GL26 represents a closed point `p ∈ |Y₁|` of `Supp(cone η_P)` by a
-finite-type `s : Spec k ⟶ Y₁` and uses `t := f₁ ∘ s`; here a finite-type representative `x` of the
-closed point `f₁(p) ∈ |S'|` is taken directly, and the vanishing of `Lt₁^*(cone η_P)` is tested
-with `Openness.isZero_pull_fst_iff` in place of the factorization through `h`.
+Deviation (proof): In part (2), the vanishing of `Ly^*(cone η_P)` at a point `q` of
+`Supp(cone η_P)` over the closed point `s = f₁(q)` is obtained from `Lt₁^*(cone η_P) ≅ 0` with
+`Openness.isZero_pull_fst_iff`, in place of GL26's factorization `y = t₁ ∘ h` of a representative
+of `q` (Stacks 03BT, 03BU).
 -/
 
 noncomputable section

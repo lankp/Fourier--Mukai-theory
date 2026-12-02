@@ -61,8 +61,8 @@ include h06UQ h08F4 h08FA hIN hex hle in
 proper and flat, `𝓘_{Δ_f}` is relatively perfect for both projections `Y ×_X Y ⟶ Y`.  From
 `lemma_11_1_of` (for `C_f`), the shift `𝓘 ≅ C_f[-1]` and `nonempty_diagIdeal_iso`.
 
-Deviation (stronger): as `lemma_11_1_of`, `f` is not assumed to be a morphism of Noetherian
-spaces. -/
+Deviation (stronger): as `lemma_11_1_of`, `Y` is not assumed quasi-compact and
+quasi-separated. -/
 theorem lemma_11_1_idealSheaf {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsProperHom f)
     (hfl : IsFlatHom f) :
     IsRelativelyPerfect (pullback.fst f f) (idealSheaf f) ∧
@@ -77,8 +77,7 @@ theorem lemma_11_1_idealSheaf {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf :
 `f' : Y ×_X T ⟶ T`.  From `proposition_11_4_of` (for `diagIdeal`) and `nonempty_diagIdeal_iso`
 for `f` and for `f'` (proper by base change).
 
-Deviation (stronger): as `proposition_11_4_of`, no Noetherian hypothesis and `t` arbitrary (GL26:
-`X`, `T`, `Y` Noetherian, `t` affine). -/
+Deviation (stronger): as `proposition_11_4_of`, `t` is any morphism (GL26: `t` affine). -/
 theorem proposition_11_4_idealSheaf (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) {X Y T : AlgebraicSpaces B S hS} (f : Y ⟶ X) (t : T ⟶ X)

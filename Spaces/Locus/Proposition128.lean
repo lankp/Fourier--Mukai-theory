@@ -13,9 +13,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 (`sec:loci__weak_approx`), over algebraic spaces.
 
 **Proposition 12.8** (`prop:relatively_perfect_locus`): let `S` be a Noetherian algebraic space,
-`f_i : Y_i ⟶ S` proper flat morphisms and `K ∈ D^b_coh(Y₁ ×_S Y₂)`.  Then the collection of
-`p ∈ |S|` such that `L(t'_p)^*K` is relatively perfect over `Y₁^p` (resp. `Y₂^p`) forms an open
-subset.
+`f_i : Y_i ⟶ S` proper morphisms with `f₂` (resp. `f₁`) flat, and `K ∈ D^b_coh(Y₁ ×_S Y₂)`.  Then
+the collection of `p ∈ |S|` such that `L(t'_p)^*K` is relatively perfect over `Y₁^p` (resp.
+`Y₂^p`) forms an open subset.
 
 ## What is proved
 
@@ -23,8 +23,9 @@ subset.
   `|S|`: the `p` such that `L(t')^*K` is relatively perfect over `Y_i ×_S Spec k` for *some*
   representative `t : Spec k ⟶ S` of `p` (as for `Statements.fmLocus`; GL26 takes the residue
   field representative `t_p`).
-* `proposition_12_8`: both loci are open.  `isOpen_relPerfLocusFst`, `isOpen_relPerfLocusSnd`:
-  each locus is open, with flatness of the other morphism only.
+* `isOpen_relPerfLocusFst`, `isOpen_relPerfLocusSnd`: Proposition 12.8, each locus is open
+  (with flatness of the other morphism).  `proposition_12_8`: both loci are open for `f₁`, `f₂`
+  proper and flat (the form Theorem 12.9 uses).
 * `relPerfLocusFst_eq_forall`, `relPerfLocusSnd_eq_forall`: "some representative" may be read as
   "every representative", so the choice of `t_p` is immaterial.
 * `isRelativelyPerfect_baseChange_iff`: the criterion behind both, for one proper flat morphism
@@ -54,20 +55,10 @@ is closed because `f` is proper.
 
 ## Deviations
 
-Deviation (proof): For the inclusion `|S| ∖ S₁ ⊆ |f₁|(|Y₁| ∖ U)`, the Lean proof shows the
-contrapositive: if `|f₁|⁻¹(p) ⊆ U`, then `t^p_1 : Y^p_1 ⟶ Y₁` factors through the open subspace
-`j : U' ⟶ Y₁` with underlying set `U` (Stacks 03BZ); `Lj^*M ∈ D^b_coh(U')` (`j` is flat) is
-perfect by Proposition 3.12 (`prop:perfectness`), so `L(t^p_1)^*M` is perfect and `p ∈ S₁`.  GL26
-applies Proposition 3.12 on the fibre `Y^p_1` to `L(t^p_1)^*M`, which is pseudocoherent but need
-not be bounded (`t^p_1` is not flat).
-
 Deviation (proof): `G` is any compact generator of `D_qc(Y₁ ×_S Y₂)` (`L(t'_p)^*G` is one since
 `t'_p` is quasi-affine), so Lemma 5.4 (`lem:neeman2023cor5_10`) is not used; and "relatively perfect
 iff quasi-perfect" comes from Lemma 5.7 (`lem:f_perf_implies_perf_preserved`) and Proposition 6.2
 (`prop:stacky_all_coincide`) in place of Theorem 1.3 (`thm:stacky_all_coincide`).
-
-Deviation (stronger): The openness of the locus over `Y₁` uses only `f₁` proper and `f₂` proper
-and flat (`isOpen_relPerfLocusFst`), and over `Y₂` only `f₁` proper and flat and `f₂` proper.
 
 ## Premises
 
@@ -439,8 +430,7 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
 /-- **Proposition 12.8, over `Y₁`** (`prop:relatively_perfect_locus`): let `S'` be a Noetherian
 algebraic space, `f₁ : Y₁ ⟶ S'` proper, `f₂ : Y₂ ⟶ S'` proper and flat and
 `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The set of `p ∈ |S'|` such that `L(t')^*K` is relatively perfect over
-`Y₁ ×_{S'} Spec k`, for a representative `t : Spec k ⟶ S'` of `p`, is open.  GL26 assumes also
-`f₁` flat; not used. -/
+`Y₁ ×_{S'} Spec k`, for a representative `t : Spec k ⟶ S'` of `p`, is open. -/
 theorem isOpen_relPerfLocusFst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) : IsOpen (relPerfLocusFst f₁ f₂ K) := by
@@ -503,11 +493,12 @@ theorem relPerfLocusSnd_eq_forall (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPro
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD in
-/-- **Proposition 12.8** (`prop:relatively_perfect_locus`): let `S'` be a Noetherian algebraic
-space, `f_i : Y_i ⟶ S'` proper flat morphisms and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then the collection
-of `p ∈ |S'|` such that `L(t'_p)^*K` is relatively perfect over `Y₁^p` (resp. `Y₂^p`) forms an
-open subset.  The loci are `relPerfLocusFst`, `relPerfLocusSnd` (for some, equivalently every,
-representative `t` of `p`: `relPerfLocusFst_eq_forall`, `relPerfLocusSnd_eq_forall`). -/
+/-- **Proposition 12.8** (`prop:relatively_perfect_locus`) for `f₁`, `f₂` both proper and flat,
+as Theorem 12.9 uses it: let `S'` be a Noetherian algebraic space, `f_i : Y_i ⟶ S'` proper flat
+morphisms and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then the collections of `p ∈ |S'|` such that
+`L(t'_p)^*K` is relatively perfect over `Y₁^p`, resp. `Y₂^p`, are open.  The loci are
+`relPerfLocusFst`, `relPerfLocusSnd` (for some, equivalently every, representative `t` of `p`:
+`relPerfLocusFst_eq_forall`, `relPerfLocusSnd_eq_forall`). -/
 theorem proposition_12_8 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :

@@ -11,11 +11,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 **Theorem 12.9** (`thm:fm_locus_weak_approx`).  Consider proper flat morphisms `f₁ : Y₁ ⟶ S`
 and `f₂ : Y₂ ⟶ S` of Noetherian algebraic spaces.  Let `E ∈ D^b_coh(Y₁ ×_S Y₂)`.  Then
-(1) `FM(E)` is an open subset of `|S|`; (2) `FM(E)` commutes with arbitrary Noetherian base
-change.
+(1) `FM(E)` is an open subset of `|S|`; (2) `FM(E)` commutes with arbitrary base change: for every
+morphism `t : T ⟶ S` of algebraic spaces, `|t|⁻¹(FM(E)) = FM(L(t')^*E)`.
 
-**Theorem 1.2** (`thm:fm_locus`): the same, and for `fm(E)` when `E` is relatively perfect over
-each `Y_i`.
+**Theorem 1.2** (`thm:fm_locus`): (1) and (2) for Noetherian `T`, and the same for `fm(E)` when `E`
+is relatively perfect over each `Y_i`.
 
 ## What is proved
 
@@ -24,38 +24,33 @@ each `Y_i`.
 * `exists_isOpen_isRelPerf_baseChangeKernel`: there is an open `U ⊆ |S|` containing `FM(E)` such
   that, for the open subspace `j : U ⟶ S`, `E_j = L(j')^*E` is relatively perfect over each
   `Y_i ×_S U` (Proposition 12.8 and Theorem 6.16).
-* `theorem_12_9`, and `theorem_12_9_of : Statements.theorem_12_9Statement`, from the statements
-  of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of Theorem 6.16 and of
-  `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
+* `theorem_12_9` (Theorem 12.9 as stated), and `theorem_12_9_of :
+  Statements.theorem_12_9Statement` (its form for Noetherian `T`, which Theorem 1.2 uses), from
+  the statements of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of
+  Theorem 6.16 and of `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
 * `theorem_1_2_of : Statements.theorem_1_2Statement`, from the statements of Theorem 12.9,
   Theorem 12.3 and Corollary 12.4.
 
-## Proof, and the differences from GL26's
+## Proof (GL26's)
 
 `U = U₁ ∩ U₂`, the relatively perfect loci of Proposition 12.8 (`Locus.proposition_12_8`), is
 open; `FM(E) ⊆ U` by Remark 2.7 (the case of `D_qc`, `Spaces/Openness/Remark27.lean`); `E_j` is
-relatively perfect over each `Y_i ×_S U` by Theorem 6.16, (3) ⇒ (1), on the Noetherian algebraic space `U`, the fibre of `E_j` at
-`a : Spec k ⟶ U` being the fibre of `E` at `j ∘ a` (`isRelPerfOverFst_baseChangeKernel_comp`).
-A representative of a point of `U` factors through `j` (`exists_representative_openSubspace`),
-and the fibre transforms of `E_j` at `a` and of `E` at `j ∘ a` agree
-(`mem_locus_baseChangeKernel_iff`).  Hence `FM(E) = |j|(FM(E_j))`, which is open by Theorem 12.3
-on `U`, `|j|` being open.  This is GL26's proof of (1).
+relatively perfect over each `Y_i ×_S U` by Theorem 6.16, (3) ⇒ (1), on the Noetherian algebraic
+space `U`, the fibre of `E_j` at `a : Spec k ⟶ U` being the fibre of `E` at `j ∘ a`
+(`isRelPerfOverFst_baseChangeKernel_comp`).  A representative of a point of `U` factors through
+`j` (`exists_representative_openSubspace`), and the fibre transforms of `E_j` at `a` and of `E`
+at `j ∘ a` agree (`mem_locus_baseChangeKernel_iff`).  Hence `FM(E) = |j|(FM(E_j))`, which is open
+by Theorem 12.3 on `U`, `|j|` being open.
 
-For (2), GL26 applies Corollary 12.4 to `E_j` and `T ×_S U ⟶ U`.  Here: `FM(L(t')^*E) ⊆
-|t|⁻¹(FM(E))` holds for every kernel (`FMLocus_baseChangeKernel_subset`); conversely, whether the
-fibre transform of `E` at a representative of `p ∈ |S|` is an equivalence does not depend on the
-representative: if it is one at `x`, then `p ∈ U`, every representative of `p` factors through
-`j`, and Lemma 12.2 applies to `E_j` on `U` (`|j|` is injective).  So for `q ∈ |T|` with
-`t(q) ∈ FM(E)` and a representative `z` of `q`, the fibre transform of `E` at `t ∘ z`, which is
-that of `L(t')^*E` at `z`, is an equivalence.  The same ingredients (Lemma 12.2 for `E_j` is what
-Corollary 12.4 for `E_j` rests on), without the algebraic space `T ×_S U`.
+For (2): `FM(L(t')^*E) ⊆ |t|⁻¹(FM(E))` holds for every kernel (`FMLocus_baseChangeKernel_subset`);
+conversely, for `q ∈ |T|` with `t(q) ∈ FM(E) ⊆ U` and a representative `z` of `q`, `t ∘ z`
+factors as `j ∘ a`, and Lemma 12.2 applied to `E_j` on `U` (`|j|` is injective) shows that the
+fibre transform of `E_j` at `a`, which is that of `L(t')^*E` at `z`, is an equivalence.  The same
+argument shows that whether the fibre transform of `E` at a representative of a point is an
+equivalence does not depend on the representative.
 
 The hypotheses "`Y₁`, `Y₂` Noetherian" of the statement follow from `S` Noetherian and `f_i`
 proper.
-
-## Deviations
-
-Deviation (stronger): In (2), `T` is any algebraic space; GL26 states (2) for `T` Noetherian.
 
 ## Non-vacuity
 

@@ -7,8 +7,6 @@ import SpacesVerified.BaseChangeAdjoints.BetaBaseChangeMap
 import SpacesVerified.BaseChangeAdjoints.Corollary94
 import SpacesVerified.BaseChangeAdjoints.Lemma91
 import SpacesVerified.BaseChangeAdjoints.Lemma92
-import SpacesVerified.BaseChangeAdjoints.Lemma95
-import SpacesVerified.BaseChangeAdjoints.Proposition93
 import SpacesVerified.BaseChangeAdjoints.Proposition93AsStated
 import SpacesVerified.Coherence
 import SpacesVerified.CoherenceEtaleLocal
@@ -123,10 +121,9 @@ Corollary 9.4 in `BaseChangeAdjoints/Corollary94.lean`; GL26 Lemma 9.1, for the 
 Stacks 0E5D, in `BaseChangeAdjoints/Lemma91.lean`; the identification of that map with the
 `^*`-`^×` base change map of Lemma-Definition 7.15, and Lemma 9.1 for the latter, in
 `BaseChangeAdjoints/BetaBaseChangeMap.lean`; GL26 Lemma 9.2 in
-`BaseChangeAdjoints/Lemma92.lean`; GL26 Propositions 9.3 and 9.6 in
-`BaseChangeAdjoints/Proposition93.lean` and, with the paper's hypotheses,
-`BaseChangeAdjoints/Proposition93AsStated.lean`; Neeman's Lemma 5.14 in `PerfectLocus/`; GL26 Lemma 9.5 in
-`BaseChangeAdjoints/Lemma95.lean`; GL26 Proposition 10.5 in `DescentAscent/Proposition105.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
+`BaseChangeAdjoints/Lemma92.lean`; GL26 Propositions 9.3, 9.6 and Lemma 9.5 in
+`BaseChangeAdjoints/Proposition93AsStated.lean`; Neeman's Lemma 5.14 in `PerfectLocus/`; GL26
+Proposition 10.5 in `DescentAscent/Proposition105.lean`; GL26 Lemma 10.9, Propositions 10.11 (1)
 and 10.12, Theorem 10.13 (1) ⇔ (2) in `DescentAscent/Equivalences.lean`), so that the
 results over algebraic
 spaces hold unconditionally with axioms `propext`, `Classical.choice`, `Quot.sound` only.

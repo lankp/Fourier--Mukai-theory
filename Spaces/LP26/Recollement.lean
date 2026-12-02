@@ -32,8 +32,8 @@ distinguished square `(U ⊆ X, f : V ⟶ X)` and `Z = |X| ∖ |U|`, the restric
 * `lemma_A_4`: **GL26 Lemma A.4**, the recollement with supports (the first claim of the lemma is
   the case `W = |X|`).
 * `pushFullyFaithful`: `Rj_*` is fully faithful on `D(𝒪_U)` for an open immersion `j`.
-* `lemma_A_6`: **GL26 Lemma A.6**, clause (1), for every closed `W ⊆ Z` (GL26: `W = Z`; LP26's
-  proof of Proposition 5.8 uses `W = T ∩ S`): the unit and counit of the restricted adjunction
+* `lemma_A_6`: **GL26 Lemma A.6**, clause (1), for every closed `W ⊆ Z` (LP26's proof of
+  Proposition 5.8 uses `W = T ∩ S`): the unit and counit of the restricted adjunction
   `Lf^* ⊣ Rf_*` (`edsAdj`) are invertible and both functors are `t`-exact (Mathlib's
   `Functor.TExact`) for the standard `t`-structures (`standardTStructure`).  `lemma_A_6_bounded`
   is clause (2), `lemma_A_6_aux` the elementary form.
@@ -1134,13 +1134,8 @@ the restrictions of `Lf^*` and `Rf_*` are inverse equivalences between `D_{qc,W}
 `D_{qc,|f|⁻¹ W}(V)` (the unit and counit of the restricted adjunction are invertible, Stacks
 08GG (1)(a), (2)(b)), and both are `t`-exact for the standard `t`-structures
 (`Functor.TExact`): `Lf^*` because `f` is étale, `Rf_*` because it is an inverse of a `t`-exact
-equivalence.
-
-Deviation (stronger): The lemma is proved for every closed `W ⊆ Z`, not only `W = Z` (it is
-applied so in LP26, proof of Proposition 5.8, to `W = T ∩ S`), and GL26's hypothesis "of
-quasi-compact quasi-separated algebraic spaces" is used only in the form: `X` quasi-separated,
-`V` quasi-compact and quasi-separated (so that `f` is quasi-compact and quasi-separated, Stacks
-073B, and `Rf_*` preserves `D_qc`). -/
+equivalence.  (`X` quasi-separated and `V` quasi-compact quasi-separated make `f` quasi-compact
+and quasi-separated, Stacks 073B, so that `Rf_*` preserves `D_qc`.) -/
 theorem lemma_A_6 (hWZ : W ⊆ (Set.range (pointsMap B S hS Uo.toFunctor Uo.ι))ᶜ) :
     IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).unit ∧
       IsIso (edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs W hW).counit ∧

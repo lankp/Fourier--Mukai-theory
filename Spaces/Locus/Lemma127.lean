@@ -8,15 +8,15 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 (`sec:loci__weak_approx`), over algebraic spaces.
 
 **Lemma 12.7** (unlabelled in the manuscript; the lemma after the cube of §12.2): let `S` be a
-Noetherian algebraic space, `f_i : Y_i ⟶ S` proper flat morphisms, and for `p ∈ |S|` let
-`t_p : Spec κ(p) ⟶ S` be the canonical morphism.  Each face of the cube of `t_p` is a
-tor-independent square.
+Noetherian algebraic space, `f_i : Y_i ⟶ S` proper morphisms, and for `p ∈ |S|` let
+`t_p : Spec κ(p) ⟶ S` be the canonical morphism.  If `f₁` and `f₂` are flat, then each face of the
+cube of `t_p` is a tor-independent square.
 
 This is Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`, `Dbcoh.lemma_6_10`) for the
 cube of `t = t_p`, as GL26's proof (flatness of `f_i` and `g_i`) is the proof of Lemma 6.10.
 
 The Lean statement is stronger (see the docstring of `lemma_12_7`): every representative of a
-point, and only flatness of `f₁`, `f₂`.
+point, and neither `S` Noetherian nor `f_i` proper.
 
 Input: `Mates.TorIndependentOfFlatInput`, as for Lemma 6.10.
 -/
@@ -42,7 +42,7 @@ face over `g₁`, `g₂`; `Y₁ ×_S Spec k` over `f₁`, `t`; `Y₂ ×_S Spec k
 over `Y₁` through `t'`; the face over `Y₂` through `t'`.
 
 Deviation (stronger): every representative of a point, not only the residue-field morphism `t_p`;
-`f_i` flat only (GL26 also assumes `S` Noetherian and `f_i` proper, unused by the proof). -/
+`S` Noetherian and `f_i` proper (the setting of GL26 §12.2) are not used. -/
 theorem lemma_12_7 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (x : Representative S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧

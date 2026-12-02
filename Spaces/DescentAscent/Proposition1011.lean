@@ -200,12 +200,7 @@ end Transport
 Noetherian, `f_i` proper flat) with `t` quasi-affine and faithfully flat, let
 `K ∈ D_qc(Y₁ ×_{S'} Y₂)` be pseudo-coherent and relatively perfect over each `Y_i`.  If
 `Φ_{L(t')^*K}` is fully faithful (`equiv = false`), resp. an equivalence (`equiv = true`), on
-`D^b_coh`, then so is `Φ_K`.  "Faithfully flat" is rendered as flat and surjective.
-
-Deviation (proof): The unit and counit of `Φ_K ⊣ Φ_{K'}` are shown invertible on `D_qc`, and
-Lemma 10.9 (`lem:equivalences_induced`) transfers the conclusion to `D^b_coh`, as in the proof of
-Proposition 10.12 (`prop:ascending`); GL26 argues with the cones of the unit (counit) on
-`D^b_coh`. -/
+`D^b_coh`, then so is `Φ_K`.  "Faithfully flat" is rendered as flat and surjective. -/
 def Proposition1011OneStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}

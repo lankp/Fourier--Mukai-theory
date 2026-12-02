@@ -138,9 +138,11 @@ flat, `t₁ : Y₁ ×_S T ⟶ Y₁` and `t' : Y₁ ×_S Y₂ ×_S T ⟶ Y₁ ×_
 quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
 `β^K : Φ_K ∘ R(t₁)_* ⟶ R(t₂)_* ∘ Φ_{L(t')^*K}` is invertible at every object of `D_qc(Y₁ ×_S T)`.
 `lemma_10_1_of_flatBaseChange` with its hypothesis proved (`flatBaseChangeLeftQc_of_isFlat`).
-As for Lemma 6.11, the properties of the individual morphisms the proof uses (flatness of `f'₂`,
-quasi-compactness and quasi-separatedness of `t₁`, `t'`) replace Setup 2.20's hypotheses
-(recorded at `Spaces.BaseChange.lemma_10_1_of` and `lemma_6_11_of_isFlat`). -/
+GL26 assumes `p₁ = f'₂` flat and `p₂`, `q₂`, `t₁`, `t₂`, `t'` quasi-compact and
+quasi-separated.
+
+Deviation (stronger): only `f'₂` flat and `t₁`, `t'` quasi-compact and quasi-separated are
+assumed; the functors are defined on the whole derived categories. -/
 theorem lemma_10_1_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     (hfl : IsFlat B S hS C.f'₂.hom) (ht₁qc : IsQuasiCompact B S hS C.t₁.hom)
     (ht₁qs : IsQuasiSeparated B S hS C.t₁.hom) (hqc : IsQuasiCompact B S hS C.t'.hom)

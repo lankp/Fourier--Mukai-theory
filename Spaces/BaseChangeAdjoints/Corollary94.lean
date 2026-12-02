@@ -13,21 +13,22 @@ import Spaces.Kernels.Basic
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §9
 (`sec:base_change_for_adjoints`).
 
-**Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`): in
-Setup 2.20 with `t = 1_S`, let `K ∈ D_qc(Y₁ ×_S Y₂)` be pseudocoherent and relatively perfect over
-each `Y_i`, and let `Φ_{K'}` be the right adjoint of `Φ_K` on `D_qc` (Proposition 9.3).  Then
-`Φ_{K'}` restricts to `D^b_coh`; in particular `Φ_K` and `Φ_{K'}` form an adjoint pair on
-`D^b_coh`.
+**Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`): let
+`f_i : Y_i ⟶ S` be proper flat morphisms of Noetherian algebraic spaces and
+`K ∈ D_qc(Y₁ ×_S Y₂)` pseudocoherent and relatively perfect over each `Y_i`.  The right adjoint
+`Φ_{K^r} : D_qc(Y₂) ⥤ D_qc(Y₁)` of `Φ_K` (Proposition 9.3 (1)) restricts to `D^b_coh`; therefore
+`Φ_K ⊣ Φ_{K^r}` on `D^b_coh`.
 
 ## What is proved
 
-* `Corollary94Statement`: the statement.  It renders "`Φ_{K'}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)`" for
+* `Corollary94Statement`: the statement.  It renders "`Φ_{K^r}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)`" for
   **every** right adjoint `R` of **every** functor `F : D_qc(Y₁) ⥤ D_qc(Y₂)` representing `Φ_K`
   on `D_qc` (`F ⋙ ι ≅ ι ⋙ Φ_K`).  Right adjoints are unique up to isomorphism and `D^b_coh` is
-  closed under isomorphisms, so this is GL26's statement about the right adjoint `Φ_{K'}` of
-  Proposition 9.3, without naming the kernel `K' = 𝐑𝓗om(K, (f'₁)^!𝒪_{Y₂})`.  The "in particular"
-  clause is formal (an adjunction restricts to full subcategories preserved by both functors) and
-  is not rendered.
+  closed under isomorphisms, so this is GL26's statement about the right adjoint `Φ_{K^r}` of
+  Proposition 9.3 (1), without naming the kernel `K^r = 𝐑𝓗om(K, p₂^!𝒪_{Y₂})`; the form for
+  `Φ_{K^r}` and the adjunction on `D^b_coh` are
+  `SpacesVerified.BaseChangeAdjoints.dbCoh_obj_of_rightAdjointKernel` and
+  `SpacesVerified.BaseChangeAdjoints.exists_adjunction_dbCoh_rightAdjointKernel`.
 * `Proposition93KernelStatement`: the "in particular" clause of **Proposition 9.3**
   (`prop:right_adjoint_pullback`) at `t = 1`: `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and
   pseudo-coherent.  GL26 derives it from Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,

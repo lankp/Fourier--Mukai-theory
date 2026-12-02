@@ -989,13 +989,11 @@ open RelativeFM.Spaces
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_1
+#print axioms RelativeFM.Spaces.AppendixA.glued_tStructure_of_recollement
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_zero
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_affine
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_2_general
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_2
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_3_general
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_3
+#print axioms RelativeFM.Spaces.AppendixA.pull_mem_dqc_supportedOn_preimage
+#print axioms RelativeFM.Spaces.AppendixA.push_mem_dqc_supportedOn
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_3_nonVacuity
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_conservative
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_factorization
@@ -1440,8 +1438,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition93KernelStatement_of
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.dbCoh_qcHom_upperTimes_structure
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.nonempty_adjunction_of_isos
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_3
-#print axioms RelativeFM.Spaces.BaseChangeAdjoints.proposition_9_6
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.rightAdjointKernel_baseChange
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel
+#print axioms RelativeFM.Spaces.BaseChangeAdjoints.leftAdjointKernel_baseChange
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.corollary_9_4_of_lemma_5_15
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_3_of_lemma_9_2
 #print axioms RelativeFM.Spaces.BaseChangeAdjoints.prop_9_6_of_lemma92Statement
@@ -1486,13 +1486,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.torIndependent_diagonal_cubeMap
 #print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_cone_of
 #print axioms RelativeFM.Spaces.Elliptic.proposition_11_4_of
-#print axioms RelativeFM.Spaces.Elliptic.proposition_11_4
 #print axioms RelativeFM.Spaces.Dbcoh.dbqc_obj₃
 #print axioms RelativeFM.Spaces.Elliptic.isAffineHom_diagonal
 #print axioms RelativeFM.Spaces.Elliptic.dqc_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_diagCone
 #print axioms RelativeFM.Spaces.Elliptic.lemma_11_1_of
-#print axioms RelativeFM.Spaces.Elliptic.lemma_11_1
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration
 #print axioms RelativeFM.Spaces.Statements.theorem_1_7SpacesStatement
 #print axioms RelativeFM.Spaces.Elliptic.isEmpty_points_of_isEmpty
