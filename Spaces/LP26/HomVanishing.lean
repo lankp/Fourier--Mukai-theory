@@ -3,7 +3,7 @@ import Spaces.LP26.Inputs
 import Spaces.Supported.CompactGeneration
 
 /-!
-# LP26 Lemmas 5.5 and 5.6: `Hom(G, G[n]) = 0` for `n ≫ 0`, over algebraic spaces
+# LP26 Lemma 5.5: `Hom(G, G[n]) = 0` for `n ≫ 0`, over algebraic spaces
 
 Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5
 (`sec:proof_of_results`):
@@ -11,10 +11,9 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5
 * **Lemma 5.5** (`lem:compact_ext_vanishing`): for `X` a quasi-compact quasi-separated algebraic
   space and `G` a compact object of `D_qc(X)`, there is `N` with `Hom(G, G[n]) = 0` for all
   `n > N` (`lemma_5_5`, and `lemma_5_5_dqc` with the morphisms taken in `D_qc(X)`).
-* **Lemma 5.6** (`lem:perf_vanishing`): for `S ⊆ |X|` closed with quasi-compact complement and
-  `G'` a compact object of `D_{qc,S}(X)`, `Hom(G', G'[n]) = 0` for `n ≫ 0` (`lemma_5_6`, and
-  `lemma_5_6_dqcZ` with the morphisms taken in `D_{qc,S}(X)`).  The closed subset is written `T`
-  in Lean, `S` being the base scheme.
+
+Lemma 5.6 (`lem:perf_vanishing`), which needs GL26 Lemma A.4, is in
+`Spaces/LP26/PerfVanishing.lean`.
 
 ## Proof
 
@@ -22,28 +21,22 @@ LP26 deduces Lemma 5.5 from Stacks 09M8 (compact ⇒ perfect), 08J7, 08JJ, 0GFH 
 the argument is shorter and uses what AxiomMath has: `G` is perfect (09M8,
 `Tag09M8Input`), hence bounded above, `G ∈ D^{≤ m}` (`PerfectBoundedAboveInput`); by half of
 Stacks 09MB (1) (`Tag09MBInput`) there is `N₀` with `Hom(G, L) = 0` for every `L ∈ D_qc(X)` with
-`L ∈ D^{≤ -N₀}`; and `G[n] ∈ D^{≤ m - n} ⊆ D^{≤ -N₀}` once `n ≥ m + N₀`.  Lemma 5.6 follows as in
-LP26: a compact object of `D_{qc,S}(X)` is perfect (Stacks 0AED, `Supported.Tag0AEDInput`), hence
-compact in `D_qc(X)` (09M8), and Lemma 5.5 applies.  LP26 cites GL26 Remark A.5 for this step;
-0AED is the statement used here.
+`L ∈ D^{≤ -N₀}`; and `G[n] ∈ D^{≤ m - n} ⊆ D^{≤ -N₀}` once `n ≥ m + N₀`.
 
 ## Rendering
 
-* `D_qc(X)` is AxiomMath's `QuasicoherentDerivedCategory` and `D_{qc,S}(X)` the category
-  `Supported.DqcZ X S` of `Spaces/Supported/CompactGeneration.lean`; "compact" is
-  `IsCompactObject.{u}` (direct sums indexed by `Type u`, Stacks 07LS), as there.
-* The first forms (`lemma_5_5`, `lemma_5_6`) take the morphisms `G ⟶ G[n]` in `D(𝒪_X)`; since
-  `D_qc(X)` and `D_{qc,S}(X)` are full triangulated subcategories, these are the morphisms of the
-  paper, and `lemma_5_5_dqc`, `lemma_5_6_dqcZ` state it with the morphisms and the shift of the
-  subcategory (whose triangulated structure comes from the two `Prop` instances of
-  `Spaces/Supported/CompactGeneration.lean`).
+* `D_qc(X)` is AxiomMath's `QuasicoherentDerivedCategory`; "compact" is `IsCompactObject.{u}`
+  (direct sums indexed by `Type u`, Stacks 07LS), as in `Spaces/Supported/CompactGeneration.lean`.
+* The first form (`lemma_5_5`) takes the morphisms `G ⟶ G[n]` in `D(𝒪_X)`; since `D_qc(X)` is
+  a full triangulated subcategory, these are the morphisms of the paper, and `lemma_5_5_dqc`
+  states it with the morphisms and the shift of `D_qc(X)`.
 * `X` quasi-separated is `IsAbsolutelyQuasiSeparated B S hS hZ X.1`, as in
   `Spaces/Supported/CompactGeneration.lean`.
 
 ## Assumptions
 
 The tagged AxiomMath inputs `Tag09M8Input`, `PerfectBoundedAboveInput`, `Tag09MBInput`
-(`Spaces/LP26/Inputs.lean`) and `Supported.Tag0AEDInput`; nothing else.
+(`Spaces/LP26/Inputs.lean`); nothing else.
 -/
 
 noncomputable section
@@ -118,42 +111,5 @@ theorem lemma_5_5_dqc (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveIn
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G ⟶ G⟦n⟧, f = 0 := by
   obtain ⟨N, hN⟩ := lemma_5_5 h09M8 hbd h09MB hZ X hqc hqs G hG
   exact ⟨N, fun n hn f => eq_zero_of_ambient (qcohDerived X).ι G n (hN n hn) f⟩
-
-/-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms in `D(𝒪_X)`: for `X` a
-quasi-compact quasi-separated algebraic space, `T ⊆ |X|` closed with quasi-compact complement
-(LP26's `S`) and `G'` a compact object of `D_{qc,T}(X)`, there is an integer `N` such that every
-morphism `G' ⟶ G'[n]` with `n > N` is zero.  From Stacks 0AED, 09M8 and Lemma 5.5.
-
-Deviation (proof): LP26 cites GL26 Remark A.5
-(`rmk:stacky_recollement_compacts_preserved_by_ishriek`) for the step "`G'` is compact in
-`D_qc(X)`"; here `G'` is perfect by Stacks 0AED (`Tag0AEDInput`), hence compact in `D_qc(X)` by
-Stacks 09M8. -/
-theorem lemma_5_6 (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
-    (h09MB : Tag09MBInput B S hS) (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
-    ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  lemma_5_5 h09M8 hbd h09MB hZ X hqc hqs G'.obj
-    ((h09M8 hZ X hqc hqs G'.obj).2 ((h0AED hZ X hqc hqs T hT hTc G').1 hG'))
-
-/-- **Lemma 5.6** (`lem:perf_vanishing`), with the morphisms and the shift of `D_{qc,T}(X)`:
-for `G'` a compact object of `D_{qc,T}(X)`, `Hom_{D_{qc,T}(X)}(G', G'[n]) = 0` for `n ≫ 0`.  The
-triangulated structure of `D_{qc,T}(X)` is given by the two `Prop` instances of
-`Spaces/Supported/CompactGeneration.lean`. -/
-theorem lemma_5_6_dqcZ (h09M8 : Tag09M8Input B S hS)
-    (hbd : PerfectBoundedAboveInput B S hS) (h09MB : Tag09MBInput B S hS)
-    (h0AED : Tag0AEDInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
-    (hqc : IsQuasiCompactSpace B S hS X.1)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (T : Set (points B S hS X.1))
-    [ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-    (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
-    (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
-    ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G' ⟶ G'⟦n⟧, f = 0 := by
-  obtain ⟨N, hN⟩ := lemma_5_6 h09M8 hbd h09MB h0AED hZ X hqc hqs T hT hTc G' hG'
-  exact ⟨N, fun n hn f => eq_zero_of_ambient (ιZ X T) G' n (hN n hn) f⟩
 
 end RelativeFM.Spaces.LP26

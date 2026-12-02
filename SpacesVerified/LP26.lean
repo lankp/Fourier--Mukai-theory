@@ -136,8 +136,12 @@ theorem lemma_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
     (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  lemma_5_6 (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag0AED B S hS) hZ X
-    hqc hqs T hT hTc G' hG'
+  lemma_5_6 (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+    (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
+    (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
+    (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
+    (compactComplPreimage B S hS) (openSubspaceQuasiCompact B S hS) (tag073B B S hS)
+    (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs T hT hTc G' hG'
 
 /-- **LP26 Lemma 5.6** (`lem:perf_vanishing`) in `D_{qc,T}(X)` itself, unconditional
 (`Spaces.LP26.lemma_5_6_dqcZ`). -/
@@ -147,8 +151,12 @@ theorem lemma_5_6_dqcZ_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
     (G' : DqcZ X T) (hG' : IsCompactObject.{u} G') :
     ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G' ⟶ G'⟦n⟧, f = 0 :=
-  lemma_5_6_dqcZ (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) (tag0AED B S hS)
-    hZ X hqc hqs T hT hTc G' hG'
+  lemma_5_6_dqcZ (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
+    (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
+    (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
+    (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
+    (compactComplPreimage B S hS) (openSubspaceQuasiCompact B S hS) (tag073B B S hS)
+    (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs T hT hTc G' hG'
 
 /-! ### LP26 Lemma 5.7 -/
 
@@ -271,8 +279,8 @@ theorem proposition_5_8_unconditional {X : AlgebraicSpaces B S hS}
     (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
     (tag0AED B S hS) tag079Q tag0A8G rightAdjointCoproducts (quasiCompactSource B S hS)
     (compactComplPreimage B S hS) (tag08GGUnit B S hS) (tag08GGCounit B S hS) (tag073B B S hS)
-    (tag073BTwo B S hS) (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS) hsq hZ hXqc
-    hXqs hUqc hVqc hVqs hU hY
+    (tag073BTwo B S hS) (tag09M8 B S hS) (perfectBoundedAbove B S hS) (tag09MB B S hS)
+    (openSubspaceQuasiCompact B S hS) hsq hZ hXqc hXqs hUqc hVqc hVqs hU hY
 
 /-- **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), unconditional: a quasi-compact
 quasi-separated algebraic space satisfies weak approximability with support
@@ -434,9 +442,13 @@ theorem nonVacuity_lemma_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
       _root_.IsCompact (Set.univ : Set (points B S hS X.1))ᶜ ∧
       ∃ G' : DqcZ X Set.univ, IsCompactObject.{u} G' ∧ RelativeWeakApprox.IsPaperGenerator G' ∧
         ∃ N : ℤ, ∀ n : ℤ, N < n → ∀ f : G'.obj.obj ⟶ G'.obj.obj⟦n⟧, f = 0 :=
-  nonVacuity_lemma_5_6 (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)
-    (tag0AED B S hS) (tag0GFD B S hS) (tag09M8 B S hS) (perfectBoundedAbove B S hS)
-    (tag09MB B S hS) hZ X hqc hqs
+  nonVacuity_lemma_5_6 (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
+    (pullbackSupport B S hS) (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS)
+    (openImmersionCounit B S hS) (perfectPullback B S hS) (tag08F3 B S hS)
+    (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) tag079Q tag0A8G
+    rightAdjointCoproducts (quasiCompactSource B S hS) (compactComplPreimage B S hS)
+    (openSubspaceQuasiCompact B S hS) (tag073B B S hS) (tag0GFD B S hS) (tag09M8 B S hS)
+    (perfectBoundedAbove B S hS) (tag09MB B S hS) hZ X hqc hqs
 
 /-- Non-vacuity of LP26 Lemma 5.7, unconditional (`Spaces.LP26.nonVacuity_lemma_5_7`). -/
 theorem nonVacuity_lemma_5_7_unconditional

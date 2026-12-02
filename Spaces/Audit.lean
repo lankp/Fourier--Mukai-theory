@@ -48,6 +48,7 @@ import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
 import Spaces.LP26.NonVacuity
+import Spaces.LP26.PerfVanishing
 import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
 import Spaces.LP26.StandardTStructure
@@ -353,6 +354,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5
 #print axioms RelativeFM.Spaces.LP26.eq_zero_of_ambient
 #print axioms RelativeFM.Spaces.LP26.lemma_5_5_dqc
+#print axioms RelativeWeakApprox.Recollement.isCompactObject_jShriek_obj
+#print axioms RelativeFM.Spaces.LP26.isCompactObject_dqcZ_congr
+#print axioms RelativeFM.Spaces.LP26.isCompactObject_obj_of_isCompactObject_dqcZ_of_openImmersion
+#print axioms RelativeFM.Spaces.LP26.isCompactObject_obj_of_isCompactObject_dqcZ
 #print axioms RelativeFM.Spaces.LP26.lemma_5_6
 #print axioms RelativeFM.Spaces.LP26.lemma_5_6_dqcZ
 #print axioms RelativeFM.Spaces.LP26.isQuasiCompact_of_isIso'

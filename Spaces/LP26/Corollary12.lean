@@ -437,7 +437,7 @@ theorem satisfiesWA_of_iso (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B
     exact isCompact_empty)
   exact proposition_5_8 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB
-    hsq hZ hYqc hYqs hUqc hXqc hXqs (satisfiesWA_of_isEmpty hempty _ hUe) h
+    hqcO hsq hZ hYqc hYqs hUqc hXqc hXqs (satisfiesWA_of_isEmpty hempty _ hUe) h
 
 end Iso
 
@@ -550,7 +550,7 @@ theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS
         (satisfiesWA_space hex hq h06Z0 h07TY h079Q h08F3 hsum T)
     exact proposition_5_8 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
       h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB
-      (X := X₂) hsq hZ hqc₂ (qsSub W₂ hW₂.1) hUqc hVqc hVqs hU hY
+      hqcO (X := X₂) hsq hZ hqc₂ (qsSub W₂ hW₂.1) hUqc hVqc hVqs hU hY
   -- Stacks 09IT
   have hTop := h09IT hZ X hXqc hXqs (emptySubspace X).1 (emptySubspace X).2 hEqc P hPE hstep
   have hTqc : IsQuasiCompactSpace B S hS (⊤ : Subfunctor X.1).toFunctor :=
@@ -560,12 +560,6 @@ theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS
     hEDSc hempty hqcO hZ (X := ⟨(⊤ : Subfunctor X.1).toFunctor, (isOpenSubspace_top X.2).1⟩)
     (Y := X) (asIso (⊤ : Subfunctor X.1).ι) hTqc (qsSub ⊤ (isOpenSubspace_top X.2).1)
     hXqc hXqs (hTop (isOpenSubspace_top X.2) hTqc)
-
-/-- The inclusion `D_{qc,|X|}(X) ⥤ D_qc(X)` is an equivalence: every object is supported on
-`|X|` (as `Supported.isEquivalence_ι_univ`, `Spaces/Supported/Preferred.lean`). -/
-instance isEquivalence_ι_univ' (X : AlgebraicSpaces B S hS) :
-    (qcSupportedOn X (Set.univ : Set (points B S hS X.1))).ι.IsEquivalence where
-  essSurj := ⟨fun E => ⟨⟨E, fun _ => Set.subset_univ _⟩, ⟨Iso.refl _⟩⟩⟩
 
 /-- **Corollary 1.2** (`cor:weak_approx_spaces`), second claim ("in particular", the case
 `S = |X|`): for `X` quasi-compact and quasi-separated, `D_qc(X)` (AxiomMath's

@@ -1,6 +1,5 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import Spaces.LP26.Recollement
-import Spaces.LP26.HomVanishing
+import Spaces.LP26.PerfVanishing
 import Spaces.Stacks.Corollaries
 
 /-!
@@ -135,17 +134,13 @@ theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S 
     (h08GGu : Tag08GGUnitInput B S hS) (h08GGc : Tag08GGCounitInput B S hS)
     (h073B : Tag073BInput B S hS) (h073B2 : Tag073BTwoInput B S hS)
     (h09M8 : Tag09M8Input B S hS) (hbd : PerfectBoundedAboveInput B S hS)
-    (h09MB : Tag09MBInput B S hS)
+    (h09MB : Tag09MBInput B S hS) (hqcO : OpenSubspaceQuasiCompactInput B S hS)
     {X : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
-    [(qcohDerived X).IsTriangulated] [(qcohDerived (edsOpenSpace hsq)).IsTriangulated]
-    [(qcohDerived (edsEtaleSpace hsq)).IsTriangulated]
-    [∀ T, ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS X.1 X.2 T)]
-    [∀ T, ObjectProperty.IsTriangulated
-      (CohomologySupportedOn B S hS (edsOpenSpace hsq).1 (edsOpenSpace hsq).2 T)]
-    [∀ T, ObjectProperty.IsTriangulated
-      (CohomologySupportedOn B S hS (edsEtaleSpace hsq).1 (edsEtaleSpace hsq).2 T)]
+    [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
+    [∀ (Y : AlgebraicSpaces B S hS) T,
+      ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS Y.1 Y.2 T)]
     (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
@@ -199,7 +194,8 @@ theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S 
   let G' := hgen.choose
   have hG'c : IsCompactObject.{u} G' := hgen.choose_spec.2.1
   have hG'g : IsPaperGenerator G' := hgen.choose_spec.2.2
-  have hvan := lemma_5_6_dqcZ h09M8 hbd h09MB h0AED hZ X hXqc hXqs W hW hWc G' hG'c
+  have hvan := lemma_5_6_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+    h0AED h079Q h0A8G hRAC hqcs hcpt hqcO h073B h09M8 hbd h09MB hZ X hXqc hXqs W hW hWc G' hG'c
   -- LP26 Theorem 1.1
   have : LocallySmall.{u} (DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)) :=
     locallySmall_dqcZ h079Q _ _
