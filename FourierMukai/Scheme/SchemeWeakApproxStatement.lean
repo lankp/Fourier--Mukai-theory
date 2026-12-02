@@ -25,8 +25,8 @@ full subcategory.
 
 The generator condition is Neeman's zero-detection condition
 `IsPaperGenerator`, through `PaperWeakApproximationData`.  It is deliberately
-**not** `IsGenerator`: `GeneratorCounterexampleM5.lean` proves that the latter
-fails for the regular module over the integers.  The legacy template
+**not** `IsGenerator`, which fails for the regular module over the integers (its shifts do
+not separate `ℤ --2--> ℤ`).  The legacy template
 `Neeman_3_2_iv C = SatisfiesWA C` (deleted on `wave5/neeman-prune`) was
 therefore not the definition used here.
 

@@ -126,7 +126,7 @@ paper's own zero-detection formulation.
 | **compact ⇒ bounded above** (Stacks 07LT's first paragraph) | `Scheme/CompactBoundedAbove.lean` |
 | **the affine base case of Neeman 3.2(iii)–(iv)**, unconditionally for every commutative ring: `SatisfiesPaperWA` and `InPreferredClass` in the small-Hom model | `Scheme/AffineNeemanEndpointM3.lean` |
 | the same package transported to the all-sheaves `D_qc(Spec A)` model, by generic equivalence-invariance lemmas | `Scheme/SchemeNeemanTransport.lean` |
-| closed-support infrastructure for `Z ⊆ X`: support `= V(I)`, Serre closure, triangulated supported category with induced `t`-structure, supported `H⁰` cover and triangle, principal Koszul factorization | `Scheme/NeemanFiniteSupportM4.lean`, `PrincipalChainM4`, `PrincipalKoszulM4`, `IdealKoszulM4`, `DerivedSingleM4`, `ColimitHomologyM4` |
+| closed-support infrastructure for `Z ⊆ X`: support `= V(I)`, Serre closure, triangulated supported category with induced `t`-structure, supported `H⁰` cover and triangle, principal Koszul factorization | `Scheme/NeemanFiniteSupportM4.lean`, `PrincipalChainM4`, `PrincipalKoszulM4`, `DerivedSingleM4` (`IdealKoszulM4`, `ColimitHomologyM4` deleted in wave 15, unused) |
 
 **`compact ⇒ perfect` is proved, unconditionally.**  `Scheme/M4Unconditional.lean`:
 
@@ -167,8 +167,8 @@ supported coproduct `H⁰` assembly, the compact zero-detection generator there,
 `D_qc` construction, which is the obstacle to stating it at all.
 
 **A constraint discovered on the way, which changes the target.**  For `A = ℤ` the
-regular module is **not** `IsGenerator` — `Scheme/GeneratorCounterexampleM5.lean` uses
-the non-split injection `ℤ --2--> ℤ` — so no `WeakApproximationData`
+regular module is **not** `IsGenerator` (the shifts of `ℤ` do not separate the non-split
+injection `ℤ --2--> ℤ`; proved in `GeneratorCounterexampleM5.lean` until wave 15) — so no `WeakApproximationData`
 with `G = ringObject` exists, and the original `G_generates` field had to be replaced
 by the paper's zero detection.  That repair is the `Paper*M2` development above.
 

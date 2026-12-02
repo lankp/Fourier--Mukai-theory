@@ -168,7 +168,7 @@ theorem affine_neeman_3_2_i (A : Type u) [CommRing A] :
 /-- **Neeman 2024, Theorem 3.2(ii)**, affine case, large-Hom model: `A[0]` is a
 compact object detecting zero by its shifts.  No hypothesis.  (The deleted
 template `Neeman_3_2_ii` used the stronger `IsGenerator`, which is false for
-`A[0]` over `ℤ`, see `GeneratorCounterexampleM5`; the paper's notion is
+`A[0]` over `ℤ` (its shifts do not separate `ℤ --2--> ℤ`); the paper's notion is
 `IsPaperGenerator`.) -/
 theorem affine_neeman_3_2_ii (A : Type u) [CommRing A] :
     IsCompactAb (ringObject A) ∧ IsPaperGenerator (ringObject A) :=
