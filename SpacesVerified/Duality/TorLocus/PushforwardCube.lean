@@ -223,8 +223,32 @@ theorem beta_app_push [IsIso (P.theta sq)] [IsIso (P.theta sqt)] [IsIso (P.theta
   erw [Category.comp_id]
   rw [← Functor.map_comp, ← Functor.map_comp, hc]
 
+/-- **Invertibility on an open part descends along the cube** (Neeman, arXiv:1406.7599, proof of
+Lemma 6.7): let `ρ : U ⟶ W` and its base change `ρt : Ut ⟶ Wt` along `θ_W` (square `sqρ`, with
+invertible `θ`).  If `Lρt^*` of the base change map `β̃` of the top face is invertible at `Q`, then
+`Lρ^*` of the base change map `β` of the bottom face is invertible at `Rθ_{Z*}Q`. -/
+theorem isIso_pull_map_beta_app_push [IsIso (P.theta sq)] [IsIso (P.theta sqt)]
+    [IsIso (P.theta sqX)] [IsIso (P.theta sqY)] [IsIso (P.theta sqU)] [IsIso (P.theta sqW)]
+    {U Ut : S} {ρ : U ⟶ W} {ρt : Ut ⟶ Wt} {θU : Ut ⟶ U} (sqρ : CommSq θU ρt ρ θW)
+    [IsIso (P.theta sqρ)] (Q : P.obj Zt)
+    (h : IsIso ((P.pull ρt).map ((P.beta sqt cgt cft).app Q))) :
+    IsIso ((P.pull ρ).map ((P.beta sq cg cf).app ((P.push θZ).obj Q))) := by
+  rw [P.beta_app_push sq sqt sqX sqW sqY sqU cg cf cgt cft Q]
+  have hn := (P.theta sqρ).naturality ((P.beta sqt cgt cft).app Q)
+  have : IsIso ((P.pull ρ).map ((P.push θW).map ((P.beta sqt cgt cft).app Q))) := by
+    have e : (P.pull ρ).map ((P.push θW).map ((P.beta sqt cgt cft).app Q)) =
+        (P.theta sqρ).app _ ≫ (P.push θU).map ((P.pull ρt).map ((P.beta sqt cgt cft).app Q)) ≫
+          inv ((P.theta sqρ).app _) := by
+      rw [← Category.assoc, IsIso.eq_comp_inv]
+      simpa only [Functor.comp_map] using hn
+    rw [e]
+    infer_instance
+  simp only [Functor.map_comp]
+  infer_instance
+
 end Cube
 
 end RelativeFM.BaseChangeMates.PullPushData
 
 #print axioms RelativeFM.BaseChangeMates.PullPushData.beta_app_push
+#print axioms RelativeFM.BaseChangeMates.PullPushData.isIso_pull_map_beta_app_push
