@@ -586,7 +586,7 @@ see \Cref{app:triang_is_2-cat} for the definitions.
 		ref=\thelemma(\arabic*)
 		]
 		\item \label[lemma]{lem:subcat_wher_nat_is_iso_is_closed_under_coprod_and_cofacts}
-		Let $\eta\colon F\Rightarrow G$ be a natural transformation of functors $\mathcal{A}\overset{F}{\underset{G}{\rightrightarrows}}\mathcal{B}$ of categories.
+		Let $\eta\colon F\Rightarrow G$ be a natural transformation of functors $\mathcal{A}\overset{F}{\underset{G}{\rightrightarrows}}\mathcal{B}$ of categories, where $\mathcal{B}$ has zero morphisms (e.g.\ $\mathcal{B}$ is preadditive).
 		Let $I$ be a set.
 		Assume $\mathcal{A}$ has $I$-coproducts and that $F,G$ preserve them.
 		Then the full subcategory
@@ -646,8 +646,11 @@ see \Cref{app:triang_is_2-cat} for the definitions.
 	where the composite $HA_j\hookrightarrow\coprod_{i\in I}HA_i\to H\left(\coprod_{i\in I}A_i\right)$ equals $H(A_j\hookrightarrow\coprod_{i\in I}A_i)$, for $H\in\{F,G\}$.
 	The square commutes and the hypothesis means the top and bottom map are isomorphisms.
 	It follows that $\mathcal{A}_\eta$ is closed under $I$-coproducts.
-	On the other hand, since $\operatorname{Hom}_\mathcal{A}(\coprod_{i\in I}\eta_{A_i},-)\cong\prod_{i\in I}\operatorname{Hom}_\mathcal{A}(\eta_{A_i},-)$,
-	Yoneda lemma implies $\mathcal{A}_\eta$ is closed under $I$-cofactors.
+	On the other hand, fix $j\in I$.
+	Since $\mathcal{B}$ has zero morphisms, there is a morphism $\coprod_{i\in I}HA_i\to HA_j$ which is the identity on the $j$-th summand and zero on the others, for $H\in\{F,G\}$, and these exhibit $\eta_{A_j}$ as a retract of $\coprod_{i\in I}\eta_{A_i}$.
+	A retract of an isomorphism is an isomorphism.
+	Hence, if $\eta_{\coprod_{i\in I}A_i}$ is an isomorphism, then so is $\coprod_{i\in I}\eta_{A_i}$, and so is each $\eta_{A_j}$.
+	This shows that $\mathcal{A}_\eta$ is closed under $I$-cofactors.
 
 	We show the second point.
 	Closedness under shifts follow from the transnaturality condition \eqref{diag:transnat},
@@ -2902,27 +2905,23 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 \end{lemma}
 
 \begin{proof}
-	Choose an \'{e}tale presentation $\pi\colon U \to X$ from an affine scheme.
 	Let $S$ be the collection of $p\in |X|$ such that $\mathbf{L}j_p^\ast E$ is perfect where $j_p\colon \operatorname{Spec}(k)\to X$ represents $p$.
-	Set $S^\prime$ to be the collection of $u\in U$ such that $(\mathbf{L}\pi^\ast E)_u\in \langle \mathcal{O}_{U,u} \rangle$.
-	Applying \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class}, we see that this condition is independent of the choice of representative.
+	By \Cref{lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class}, this condition is independent of the choice of representative.
+	One can argue via stalks, using \cite[\href{https://stacks.math.columbia.edu/tag/068W}{Tag 068W}]{StacksProject} and \cite[Proposition 2.5]{Letz:2021}, but we provide a different argument.
 
-	Let $q\in U$ satisfy $\pi(q)\in S$.
-	Consider the canonical morphisms
-	\begin{displaymath}
-		\operatorname{Spec}(\kappa(q))\xrightarrow{i_q} \operatorname{Spec}(\mathcal{O}_{U,q}) \xrightarrow{t_q} U.
-	\end{displaymath}
-	By hypothesis, $\mathbf{L}(\pi \circ t_q \circ i_q)^\ast E$ is perfect.
-	This implies $\mathbf{L}(\pi \circ t_q)^\ast E\in \operatorname{Perf}(\mathcal{O}_{U,q})$ (see e.g.\ \cite[\href{https://stacks.math.columbia.edu/tag/068W}{Tag 068W}]{StacksProject}).
-	Hence, $\pi^{-1}(S)\subseteq S^\prime$.
+	Choose an \'{e}tale presentation $\pi\colon U \to X$ from an affine scheme $U = \operatorname{Spec}(R)$.
+	For $u\in U$, denote by $i_u\colon \operatorname{Spec}(\kappa(u))\to U$ the canonical morphism.
+	Since $X$ is Noetherian, $\mathbf{L}\pi^\ast E\in D^b_{\operatorname{coh}}(U)$, and so $\mathbf{L}\pi^\ast E$ corresponds to a pseudocoherent complex $K$ of $R$-modules.
 
-	Conversely, let $u\in S^\prime$.
-	Then $\mathbf{L}(\pi \circ t_u)^\ast E\in \operatorname{Perf}(\mathcal{O}_{U,u})$, and so $\mathbf{L}(\pi \circ t_u \circ i_u)^\ast E$ is perfect.
-	Thus, $\pi^{-1}(S) = S^\prime$.
-
-	Since $\pi$ is surjective, it follows that $\pi(S^\prime)=S$.
-	By \cite[Proposition 2.5]{Letz:2021}, $S^\prime$ is Zariski open in $U$ (which can be checked on the small Zariski site \cite[\href{https://stacks.math.columbia.edu/tag/071Q}{Tag 071Q}]{StacksProject}).
-	As $\pi$ is a smooth morphism, it is an open morphism, and so $S$ must be open.
+	Let $u\in U$ with $\pi(u)\in S$.
+	Then $\pi\circ i_u$ represents $\pi(u)$, and so $\mathbf{L}i_u^\ast \mathbf{L}\pi^\ast E \cong \mathbf{L}(\pi\circ i_u)^\ast E$ is perfect.
+	In other words, $K\otimes^{\mathbf{L}}_R \kappa(u)$ has bounded cohomology.
+	By \cite[\href{https://stacks.math.columbia.edu/tag/0BYP}{Tag 0BYP}]{StacksProject}, there exists $f\in R$ with $u\in D(f)$ such that $K_f$ is a perfect complex of $R_f$-modules.
+	Hence, for every $v\in D(f)$, the complex $\mathbf{L}(\pi\circ i_v)^\ast E\cong K_f\otimes^{\mathbf{L}}_{R_f}\kappa(v)$ is perfect, and so $\pi(v)\in S$.
+	Thus, $\pi(D(f))\subseteq S$.
+	As $\pi$ is \'{e}tale, it is an open morphism, and so $\pi(D(f))$ is an open neighborhood of $\pi(u)$ contained in $S$.
+	Since $\pi$ is surjective, every point of $S$ is of the form $\pi(u)$ with $u$ as above.
+	Therefore, $S$ is open.
 \end{proof}
 
 \begin{proof}
