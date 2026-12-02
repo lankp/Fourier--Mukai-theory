@@ -3,6 +3,7 @@ import Spaces.Affine.WeakApprox
 import Spaces.AppendixA.CompactTStructure
 import Spaces.AppendixA.GluingStandard
 import Spaces.AppendixA.NonVacuity
+import Spaces.AppendixA.PreferredQcqs
 import Spaces.AxiomMathInputs
 import Spaces.NonVacuity
 import Spaces.Statements
@@ -321,6 +322,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Supported.koszulSp_peel
 #print axioms RelativeFM.Spaces.Supported.suppDetectsBelow_of_eds
 #print axioms RelativeFM.Spaces.Supported.suppDetectsBelow
+#print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement_of_suppDetectsBelow
 #print axioms RelativeFM.Spaces.Supported.supportedDetectsBelowStatement
 #print axioms RelativeFM.Spaces.Supported.lemma_A_9_preferred
 #print axioms RelativeFM.Spaces.Supported.lemma_A_9_detectsBelowUniformly
@@ -991,7 +993,7 @@ open RelativeFM.Spaces
 -- GL26 Appendix A (Lemmas A.1, A.2, A.3, A.7, A.8)
 #print axioms RelativeFM.Spaces.AppendixA.coprod_shiftTail_of_retract
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_core
-#print axioms RelativeFM.Spaces.AppendixA.lemma_A_1
+#print axioms RelativeFM.Spaces.AppendixA.glued_tStructure_of_recollement
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_zero
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_1_nonVacuity_affine
 -- GL26 Lemma A.8, the categorical steps of the manuscript's proof
@@ -1000,6 +1002,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.le_gluedLe_of_le
 #print axioms RelativeFM.Spaces.AppendixA.gluedLe_le_le
 #print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_gluedLe
+#print axioms RelativeFM.Spaces.AppendixA.isCompactAb_shift
+#print axioms RelativeFM.Spaces.AppendixA.shiftTail_eq_of_iso
+#print axioms RelativeFM.Spaces.AppendixA.iStarBiprodShiftIso
+#print axioms RelativeFM.Spaces.AppendixA.inPreferredClass_of_recollement
 -- compactly generated `t`-structures for the coproduct universe of `D_qc`
 -- (`Spaces/AppendixA/CompactTStructure.lean`):
 #print axioms RelativeFM.Spaces.AppendixA.exists_tStructure_le_zero_eq_coprod
@@ -1012,9 +1018,24 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_conservative
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_of_factorization
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_7_nonVacuity
+#print axioms RelativeFM.Spaces.AppendixA.StdInPreferredClass
 #print axioms RelativeFM.Spaces.AppendixA.PEC
-#print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
+#print axioms RelativeFM.Spaces.AppendixA.StdInPreferredClass.inPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.detectsBelowUniformly_of_tStructureEquivalent
+#print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_of_inPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_iff_inPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.PEC.stdInPreferredClass
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_forall_isClosed
+#print axioms RelativeFM.Spaces.AppendixA.stdT_le_iStar_of_le
+#print axioms RelativeFM.Spaces.AppendixA.exists_stdT_le_iLower_of_le
+#print axioms RelativeFM.Spaces.AppendixA.stdT_le_jShriek_iff
+#print axioms RelativeFM.Spaces.AppendixA.tStructureEquivalent_of_isElementaryDistinguishedSquare
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8
+#print axioms RelativeFM.Spaces.AppendixA.stdInPreferredClass_of_isAffineSpace
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_isAffineSpace
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_isEmpty
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_iso
+#print axioms RelativeFM.Spaces.AppendixA.pec_of_qcqs
 #print axioms RelativeFM.Spaces.AppendixA.lemma_A_8_nonVacuity
 -- GL26 Proposition 5.6, Lemmas 5.13, 5.14 (wave 14, `Spaces/QuasiPerfectRest/`)
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isGE_pull_of_isFlat

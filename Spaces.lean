@@ -5,6 +5,7 @@ import Spaces.AppendixA.Gluing
 import Spaces.AppendixA.GluingStandard
 import Spaces.AppendixA.NonVacuity
 import Spaces.AppendixA.Preferred
+import Spaces.AppendixA.PreferredQcqs
 import Spaces.AppendixA.Support
 import Spaces.Audit
 import Spaces.AxiomMathInputs
