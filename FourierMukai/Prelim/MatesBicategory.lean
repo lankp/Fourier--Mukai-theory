@@ -23,8 +23,9 @@ categories in arbitrary universes in `FourierMukai/Prelim/MatesCalculus.lean`.
   and (3) of Lemma 7.4.
 
 The mate bijection of **Lemma 7.2(2)** (`lem:mates_bijection`) and the mates and conjugates of
-**Definition 7.3** are Mathlib's `Bicategory.mateEquiv` and `Bicategory.conjugateEquiv`, with the
-formulas `Bicategory.mateEquiv_apply'` and `Bicategory.mateEquiv_symm_apply'`.
+**Definition 7.3** (`def:mates`) are Mathlib's `Bicategory.mateEquiv` and
+`Bicategory.conjugateEquiv`, with the formulas `Bicategory.mateEquiv_apply'` and
+`Bicategory.mateEquiv_symm_apply'`.
 
 ## Main results
 
@@ -121,6 +122,18 @@ theorem mateEquiv_eq_homEquiv₁_homEquiv₂ (adj₁ : l₁ ⊣ r₁) (adj₂ : 
   simp [Bicategory.mateEquiv_apply]
 
 end MatesBijection
+
+/-! ### Definition 7.3 and the first formula of Lemma 7.9
+
+Mates and conjugates (**Definition 7.3**, `def:mates`) are Mathlib's bijections
+`Bicategory.mateEquiv` and `Bicategory.conjugateEquiv`, and the first formula of **Lemma 7.9**
+(`lem:conjugates_are_functorial`: `(1, 1)` are conjugates) is Mathlib's
+`Bicategory.conjugateEquiv_id`.  They carry the tags. -/
+
+attribute [paper GL26 "def:mates" "(1)"] CategoryTheory.Bicategory.mateEquiv
+attribute [paper GL26 "def:mates" "(2)"] CategoryTheory.Bicategory.conjugateEquiv
+attribute [paper GL26 "lem:conjugates_are_functorial" "(identity)"]
+  CategoryTheory.Bicategory.conjugateEquiv_id
 
 /-! ### Lemma 7.4 -/
 

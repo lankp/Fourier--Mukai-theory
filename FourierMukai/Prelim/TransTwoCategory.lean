@@ -426,17 +426,19 @@ and counit `ε` of the given adjunction `adj : F ⊣ G` in `Cat`. -/
 def IsAdjunctionInTrans (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) : Prop :=
   ∃ A : Bicategory.Adjunction f g, A.unit.τ = adj.unit ∧ A.counit.τ = adj.counit
 
-/-- **Definition B.3** (1) (no TeX label; `main.tex`, Appendix B, before `lem:equiv_transadj`): a
+/-- **Definition B.3(1)** (`def:transadjunction`): a
 **transadjunction** `f ⊣ g` is an adjunction in the 2-category `Trans` (Mathlib's
 `Bicategory.Adjunction` in `Trans.instBicategory`).  `IsAdjunctionInTrans` asks moreover that its
 unit and counit be those of a given adjunction in `Cat`. -/
+@[paper GL26 "def:transadjunction" "(1)"]
 abbrev Transadjunction (f : X ⟶ Y) (g : Y ⟶ X) :=
   Bicategory.Adjunction f g
 
-/-- **Definition B.3** (2) (no TeX label; `main.tex`, Appendix B, before `lem:equiv_transadj`): a
+/-- **Definition B.3(2)** (`def:transadjunction`): a
 **transequivalence** between `X` and `Y` is an equivalence in the 2-category `Trans` (Mathlib's
 `Bicategory.Equivalence` in `Trans.instBicategory`: 1-morphisms both ways with invertible unit and
 counit satisfying a triangle identity). -/
+@[paper GL26 "def:transadjunction" "(2)"]
 abbrev Transequivalence (X Y : TransCat.{v, u}) :=
   Bicategory.Equivalence X Y
 

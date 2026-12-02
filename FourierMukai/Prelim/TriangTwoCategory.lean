@@ -287,15 +287,31 @@ instance Adjunction.toCat_commShift {f : X ⟶ Y} {g : Y ⟶ X} (A : Bicategory.
     (Adjunction.toCat A).CommShift ℤ :=
   CategoryTheory.Adjunction.CommShift.mk' _ ℤ (inferInstanceAs (NatTrans.CommShift A.unit.τ ℤ))
 
+/-- **Definition B.9(1)** (`def:triadjunction`): a **triadjunction** `f ⊣ g` is an adjunction in
+the 2-category `Triang` (Mathlib's `Bicategory.Adjunction` in `Triang.instBicategory`); `f` is
+left triadjoint to `g` and `g` right triadjoint to `f`. -/
+@[paper GL26 "def:triadjunction" "(1)"]
+abbrev Triadjunction (f : X ⟶ Y) (g : Y ⟶ X) :=
+  Bicategory.Adjunction f g
+
+/-- **Definition B.9(2)** (`def:triadjunction`): a **triequivalence** (triangulated equivalence)
+between `X` and `Y` is an equivalence in the 2-category `Triang` (Mathlib's
+`Bicategory.Equivalence` in `Triang.instBicategory`). -/
+@[paper GL26 "def:triadjunction" "(2)"]
+abbrev Triequivalence (X Y : TriangCat.{v, u}) :=
+  Bicategory.Equivalence X Y
+
 /-- An adjunction `adj : F ⊣ G` in `Cat` between triangulated functors **underlies an
 adjunction in `Triang`** (Definition B.9) if some `Bicategory.Adjunction f g` in `Triang` has
 unit and counit those of `adj`. -/
 def IsAdjunctionInTriang (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) : Prop :=
   ∃ A : Bicategory.Adjunction f g, A.unit.τ = adj.unit ∧ A.counit.τ = adj.counit
 
-/-- **Definition B.9**: an adjunction in `Cat` between triangulated functors underlies an
+/-- **Definition B.9** (`def:triadjunction`): an adjunction in `Cat` between triangulated functors
+underlies an
 adjunction in `Triang` if and only if its unit and counit commute with the shifts (Mathlib's
 `Adjunction.CommShift`; trinatural by Lemma B.7). -/
+@[paper GL26 "def:triadjunction" "triadjunctions with given unit and counit in Cat"]
 theorem isAdjunctionInTriang_iff (f : X ⟶ Y) (g : Y ⟶ X) (adj : f.F ⊣ g.F) :
     IsAdjunctionInTriang f g adj ↔ adj.CommShift ℤ := by
   constructor

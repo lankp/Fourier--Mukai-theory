@@ -64,8 +64,11 @@ which import this file.
   Lemma B.10(1), "`(G, ζ)` is a triangulated functor" therefore needs a whole `CommShift ℤ`
   structure on `G`: it is Mathlib's `Adjunction.rightAdjointCommShift`, and its uniqueness in
   all degrees is the complement named above.
-* The "similar statements for left adjoints" of Lemma B.5(1) and Lemma B.10(1) are not
-  formalized.
+* The "similar statements for left adjoints" of Lemma B.5(1) and Lemma B.10(1) are
+  `RelativeFM.Trans.existsUnique_isTransAdjunction_left`,
+  `RelativeFM.Trans.isRightAdjoint_iff_exists_isTransAdjunction`,
+  `RelativeFM.isTriangulated_leftAdjoint_and_isTrinatural` and
+  `RelativeFM.existsUnique_counitTransnatural`.
 
 ## References
 
@@ -306,6 +309,45 @@ theorem isEquivalence_iff_exists_isTransnatural :
     exact (CategoryTheory.Equivalence.mk F G u v).isEquivalence_functor
 
 end B5
+
+section B5Left
+
+variable {T : C ⥤ C} {T' : C' ⥤ C'} {F : C ⥤ C'} {G : C' ⥤ C} (adj : F ⊣ G)
+  (ζ : T' ⋙ G ≅ G ⋙ T)
+
+/-- **Lemma B.5(1)** (`lem:adj_in_trans`), "there is a similar statement for left adjoints": let
+`(G, ζ) : (C', T') → (C, T)` be a 1-morphism of categories with translation (`T`, `T'`
+autoequivalences) and `adj : F ⊣ G` an adjunction in `Cat`.  There is a unique
+`ξ : F T ≅ T' F` such that `η` and `ε` are transnatural, i.e. `(F, ξ) ⊣ (G, ζ)` in `Trans`.
+By duality: `ξ` is the left mate of `ζ⁻¹`, an isomorphism by Lemma 7.11(3)
+(`isIso_mate_iff_of_isEquivalence`), and uniqueness is Lemma B.4. -/
+@[paper GL26 "lem:adj_in_trans" "(left adjoints, uniqueness)"]
+theorem existsUnique_isTransAdjunction_left [T.IsEquivalence] [T'.IsEquivalence] :
+    ∃! ξ : T ⋙ F ≅ F ⋙ T', IsTransAdjunction adj ξ ζ := by
+  let α : T ⋙ F ⟶ F ⋙ T' := (mateEquiv adj adj).symm ζ.inv
+  have hα : mate adj adj α = ζ.inv := (mateEquiv adj adj).apply_symm_apply ζ.inv
+  have : IsIso (mate adj adj α) := hα ▸ inferInstance
+  have : IsIso α := (isIso_mate_iff_of_isEquivalence adj adj α).1 inferInstance
+  refine ⟨asIso α, ((areMates_tfae_isTransAdjunction adj (asIso α) ζ).out 1 5).1 hα,
+    fun ξ hξ => ?_⟩
+  have h : AreMates adj ξ ζ := ((areMates_tfae_isTransAdjunction adj ξ ζ).out 5 1).1 hξ
+  ext1
+  exact (mateEquiv adj adj).injective (h.trans hα.symm)
+
+/-- **Lemma B.5(1)** (`lem:adj_in_trans`), for left adjoints, first sentence: `G` has a left
+adjoint in `Cat` if and only if `(G, ζ)` has a left adjoint in `Trans`. -/
+@[paper GL26 "lem:adj_in_trans" "(left adjoints)"]
+theorem isRightAdjoint_iff_exists_isTransAdjunction [T.IsEquivalence] [T'.IsEquivalence] :
+    G.IsRightAdjoint ↔
+      ∃ (F : C ⥤ C') (ξ : T ⋙ F ≅ F ⋙ T') (adj : F ⊣ G), IsTransAdjunction adj ξ ζ := by
+  constructor
+  · intro _
+    obtain ⟨ξ, hξ, -⟩ := existsUnique_isTransAdjunction_left (Adjunction.ofIsRightAdjoint G) ζ
+    exact ⟨_, ξ, _, hξ⟩
+  · rintro ⟨F, -, adj, -⟩
+    exact adj.isRightAdjoint
+
+end B5Left
 
 end Trans
 
@@ -588,6 +630,55 @@ theorem isEquivalence_iff_exists_isTrinatural :
     exact (CategoryTheory.Equivalence.mk F G u v).isEquivalence_functor
 
 end B10
+
+section B10Left
+
+variable [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
+  [Pretriangulated D]
+
+variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [G.CommShift ℤ] [G.IsTriangulated]
+
+/-- **Lemma B.10(1)** (`lem:triadjoint_iff_adjoint`), "there is a similar statement for left
+adjoints", existence.  Let `G` be a triangulated functor and `adj : F ⊣ G` an adjunction in
+`Cat`.  With the translation structure `adj.leftAdjointCommShift ℤ` of Mathlib on `F`, the
+functor `F` is triangulated (Mathlib's `Adjunction.isTriangulated_leftAdjoint`), `adj` is an
+adjunction of triangulated functors, and the unit and counit are trinatural (Lemma B.7); so
+`(F, ξ) ⊣ (G, ζ)` in `Triang`. -/
+@[paper GL26 "lem:triadjoint_iff_adjoint" "(left adjoints, existence)"]
+theorem isTriangulated_leftAdjoint_and_isTrinatural :
+    letI := adj.leftAdjointCommShift ℤ
+    F.IsTriangulated ∧ adj.IsTriangulated ∧
+      IsTrinatural (𝟭 C) (F ⋙ G) adj.unit.app ∧ IsTrinatural (G ⋙ F) (𝟭 D) adj.counit.app := by
+  let := adj.leftAdjointCommShift ℤ
+  have := adj.commShift_of_rightAdjoint ℤ
+  have := adj.isTriangulated_leftAdjoint
+  exact ⟨inferInstance, Adjunction.IsTriangulated.mk' adj, isTrinatural_of_commShift _,
+    isTrinatural_of_commShift _⟩
+
+omit [HasZeroObject C] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
+  [Pretriangulated C] [HasZeroObject D] [Preadditive D]
+  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D] [G.IsTriangulated] in
+/-- **Lemma B.10(1)** (`lem:triadjoint_iff_adjoint`), "there is a similar statement for left
+adjoints", uniqueness: for an adjunction `F ⊣ G` in `Cat` with counit `ε`, where `(G, ζ)` is a
+functor of categories with translation, there is a unique natural isomorphism `ξ : F T ≅ T F`
+such that `ε` is transnatural (the dual of the transnaturality of `η` in the statement for
+right adjoints; by Lemma B.4 the two are equivalent).  By duality: `ξ` is the isomorphism of
+Lemma B.5(1) for left adjoints (`Trans.existsUnique_isTransAdjunction_left`), and uniqueness is
+Lemma B.4. -/
+@[paper GL26 "lem:triadjoint_iff_adjoint" "(left adjoints, uniqueness)"]
+theorem existsUnique_counitTransnatural :
+    ∃! ξ : shiftFunctor C (1 : ℤ) ⋙ F ≅ F ⋙ shiftFunctor D (1 : ℤ),
+      Trans.CounitTransnatural adj ξ (G.commShiftIso (1 : ℤ)) := by
+  obtain ⟨ξ, hξ, -⟩ := Trans.existsUnique_isTransAdjunction_left adj (G.commShiftIso (1 : ℤ))
+  refine ⟨ξ, hξ.2, fun ξ' hξ' => ?_⟩
+  have h : Trans.AreMates adj ξ (G.commShiftIso (1 : ℤ)) :=
+    ((Trans.areMates_tfae_isTransAdjunction adj ξ _).out 2 1).1 hξ.2
+  have h' : Trans.AreMates adj ξ' (G.commShiftIso (1 : ℤ)) :=
+    ((Trans.areMates_tfae_isTransAdjunction adj ξ' _).out 2 1).1 hξ'
+  ext1
+  exact (mateEquiv adj adj).injective (h'.trans h.symm)
+
+end B10Left
 
 end Triangulated
 

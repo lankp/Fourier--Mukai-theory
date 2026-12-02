@@ -192,6 +192,18 @@ open RelativeFM
 #print axioms RelativeFM.Trans.homSquare_iff_homLadder
 #print axioms RelativeFM.unitTransnatural_commShiftIso
 #print axioms RelativeFM.existsUnique_unitTransnatural
+-- GL26 Lemma B.5(1), Lemma B.10(1) for left adjoints (`Prelim/AppendixB.lean`); the remark after
+-- Lemma C.1, the action of `Aut(F)` (`Prelim/AdjunctionUnits.lean`):
+#print axioms RelativeFM.Trans.existsUnique_isTransAdjunction_left
+#print axioms RelativeFM.Trans.isRightAdjoint_iff_exists_isTransAdjunction
+#print axioms RelativeFM.isTriangulated_leftAdjoint_and_isTrinatural
+#print axioms RelativeFM.existsUnique_counitTransnatural
+#print axioms RelativeFM.Adjunction.twistLeft
+#print axioms RelativeFM.Adjunction.twistLeft_trans
+#print axioms RelativeFM.Adjunction.existsUnique_twistLeft_eq
+#print axioms RelativeFM.Adjunction.twist_twistLeft
+#print axioms RelativeFM.Bicategorical.twistLeft
+#print axioms RelativeFM.Bicategorical.twist_twistLeft
 #print axioms RelativeFM.isTrinatural_iff
 #print axioms RelativeFM.isTrinatural_tfae
 #print axioms RelativeFM.natTransCommShift_of_one
