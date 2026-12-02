@@ -45,6 +45,9 @@ import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.TorLocus.Pasting
 import SpacesVerified.Duality.TorLocus.PushforwardCube
 import SpacesVerified.Duality.TorLocus.ProjectiveCoproducts
+import SpacesVerified.Duality.TorLocus.Closure
+import SpacesVerified.Duality.TorLocus.Localizing
+import SpacesVerified.Duality.TorLocus.EtaleUpperShriek
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
 import SpacesVerified.EllipticFibrationNonVacuity

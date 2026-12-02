@@ -546,6 +546,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_of_isProper_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.upperTimes_comp_pullQc_coproducts_nonVacuity
+#check @RelativeFM.SpacesVerified.Duality.exists_closure_fibreProduct_of_isOpenImmersion
+#check @RelativeFM.SpacesVerified.Duality.isIso_of_isIso_app_of_isCompactObject
+#check @RelativeFM.SpacesVerified.Duality.isIso_pullQc_map_upperTimesBaseChange_app_of_preservesCoproducts
+#check @RelativeFM.SpacesVerified.Duality.isIso_whiskerRight_upperTimesBaseChange_selfFibreSection
+#check @RelativeFM.SpacesVerified.Duality.upperShriekIsoPullQcOfPreservesCoproducts
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
@@ -1155,6 +1160,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_of_isProper_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimes_comp_pullQc_coproducts_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.exists_closure_fibreProduct_of_isOpenImmersion
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_of_isIso_app_of_isCompactObject
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_pullQc_map_upperTimesBaseChange_app_of_preservesCoproducts
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_whiskerRight_upperTimesBaseChange_selfFibreSection
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriekIsoPullQcOfPreservesCoproducts
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
