@@ -86,7 +86,7 @@ theorem compositionCoconeTriangle_distinguished :
   (compositionCoconeOctahedron f g a b c d e k hf hg hgf).mem
 
 include f g a b c d e k hf hg hgf in
-/-- **Remark 3.2(2), existential form.**  For composable `f : X ⟶ Y` and
+/-- **Remark 3.2(2)** (`rmk:octahedralof`), existential form.  For composable `f : X ⟶ Y` and
 `g : Y ⟶ Z` and chosen cocone triangles for `f`, `g`, and `f ≫ g`, there is a
 distinguished triangle `F_f ⟶ F_gf ⟶ F_g ⟶ F_f⟦1⟧`. -/
 @[paper LP26 "rmk:octahedralof"]

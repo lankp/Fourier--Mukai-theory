@@ -11,20 +11,26 @@ This file formalizes Lemma 2.3(3) of
 
   E. Guisado Villalgordo, P. Lank, *Relative Fourier--Mukai theory for algebraic spaces*.
 
-The paper calls a triangulated functor `L : C ⥤ D` *essentially dense* when every
-object of `D` lies in `⟨L(C)⟩₁`, the closure of the essential image under shifts,
-finite coproducts and retracts.  In Mathlib that closure is stage `0` of the
-triangulated envelope, `L.essImage.triangEnvelopeIter 0`; we call the resulting
-property `EssentiallyDense₀` and prove the lemma for it.  The slightly weaker
-condition "some finite stage `n` of the envelope is everything" (`EssentiallyDense`,
-and the general `isIso_app_of_precomp_triangEnvelopeIter`) is proved at the same
-time and is what the argument uses.
+The paper calls a triangulated functor `L : C ⥤ D` *essentially dense* when for every
+object `B` of `D` there is an object `A` of `C` with `B ∈ ⟨L(A)⟩₁`, the closure of `L(A)` under
+shifts, finite coproducts and direct summands.  Here the hypothesis is
+`EssentiallyDense₀ L`: every object of `D` lies in `⟨L(C)⟩₁`, the same closure of the whole
+essential image, which in Mathlib is stage `0` of the triangulated envelope,
+`L.essImage.triangEnvelopeIter 0`.  The slightly weaker condition "some finite stage `n` of the
+envelope is everything" (`EssentiallyDense`, and the general
+`isIso_app_of_precomp_triangEnvelopeIter`) is proved at the same time and is what the argument
+uses.
+
+Difference with the paper (open): the paper's hypothesis is the per-object condition above; the
+Lean hypothesis is `EssentiallyDense₀ L`.  The two agree, since for an additive `L`
+`⟨L(A₁), …, L(Aₙ)⟩₁ ⊆ ⟨L(A₁ ⊕ ⋯ ⊕ Aₙ)⟩₁`, but neither this equivalence nor the lemma with the
+per-object hypothesis is formalized.
 
 ## Main results
 
 * `RelativeFM.EssentiallyDense`, `RelativeFM.EssentiallyDense₀`
 * `RelativeFM.Trinatural.isIso_app_of_precomp_triangEnvelopeIter`
-* `RelativeFM.Trinatural.isIso_iff_of_precomp_essentiallyDense`
+* `RelativeFM.Trinatural.isIso_iff_of_precomp_essentiallyDense₀`
 -/
 
 @[expose] public section
@@ -103,7 +109,10 @@ theorem isIso_of_precomp_essentiallyDense₀ (η : Trinatural F G) (L : C ⥤ D)
     η.isIso_app_of_precomp_triangEnvelopeIter L 0 hL hη
   exact NatIso.isIso_of_isIso_app η.toNatTrans
 
-/-- **Lemma 2.3(3)**, as an equivalence, in the paper's `add`-density form. -/
+/-- **Lemma 2.3(3)** (`lem:prewhiskering_by_ess_dense_reflects_isos`), as an equivalence, with
+the hypothesis `EssentiallyDense₀ L` (`⟨L(C)⟩₁` is all of `D`) in place of the paper's
+per-object essential density; the two are equivalent, which is not yet formalized (module
+docstring). -/
 @[paper GL26 "lem:prewhiskering_by_ess_dense_reflects_isos"]
 theorem isIso_iff_of_precomp_essentiallyDense₀ (η : Trinatural F G) (L : C ⥤ D)
     (hL : EssentiallyDense₀ L) :

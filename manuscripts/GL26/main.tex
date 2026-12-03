@@ -2870,28 +2870,12 @@ where $p_{ij}\colon Y_1\times_S Y_2\times_S Y_3 \to Y_i\times_S Y_j$ is the proj
 \end{lemma}
 
 \begin{proof}
-	It suffices to prove the claim on the small Zariski site \cite[\href{https://stacks.math.columbia.edu/tag/071Q}{Tag 071Q}]{StacksProject}.
 	By \Cref{prop:perfectness}, if $E$ is perfect, then $E\otimes^{\mathbf{L}}\mathbf{R}i_\ast \mathcal{O}_{\operatorname{Spec}(\kappa(p))}\in D^b_{\operatorname{coh}}(X)$ for all morphisms $i\colon \operatorname{Spec}(\kappa(p)) \to X$ associated to a closed point $p\in X$.
 	We check the converse.
-	Choose a closed point $p\in X$.
-	Denote by $i\colon \operatorname{Spec}(\kappa(p)) \to X$ the associated closed immersion.
-	The morphism $i$ factors via canonical morphisms,
-	\begin{displaymath}
-		% https://q.uiver.app/#q=WzAsMyxbMCwwLCJcXG9wZXJhdG9ybmFtZXtTcGVjfShcXGthcHBhKHApKSJdLFsxLDAsIlxcb3BlcmF0b3JuYW1le1NwZWN9KFxcbWF0aGNhbHtPfV97WCxwfSkiXSxbMiwwLCJYLiJdLFswLDEsImleXFxwcmltZSJdLFsxLDIsInMiXV0=
-		\begin{tikzcd}
-			{\operatorname{Spec}(\kappa(p))} & {\operatorname{Spec}(\mathcal{O}_{X,p})} & {X.}
-			\arrow["{i^\prime}", from=1-1, to=1-2]
-			\arrow["s", from=1-2, to=1-3]
-		\end{tikzcd}
-	\end{displaymath}
-	It follows that
-	\begin{displaymath}
-		\mathbf{L}s^\ast (E\otimes^{\mathbf{L}}\mathbf{R}i_\ast \mathcal{O}_{\operatorname{Spec}(\kappa(p))}) \cong
-		E_p \otimes^{\mathbf{L}}\mathbf{R}i^\prime_\ast \mathcal{O}_{\operatorname{Spec}(\kappa(p))}\in D^b_{\operatorname{coh}}(\mathcal{O}_{X,p}).
-	\end{displaymath}
-	Hence, $E_p$ is perfect.
-	Since $p\in X$ was an arbitrary closed point, this implies $E$ is perfect (see e.g.\ \cite[\href{https://stacks.math.columbia.edu/tag/068W}{Tag 068W}]{StacksProject}).
-	%%NOTE: That is, stalks at closed points is perfect.
+	Let $p\in X$ be a closed point and $i\colon \operatorname{Spec}(\kappa(p)) \to X$ the associated closed immersion.
+	By \Cref{lem:34}, $\mathbf{L}i^\ast E\in D^b_{\operatorname{qc}}(\operatorname{Spec}(\kappa(p)))$.
+	Since $X$ is Noetherian, $E$ is pseudocoherent, and $i$ represents the closed point $p\in |X|$.
+	As $p$ was an arbitrary closed point, \Cref{prop:perfectness} (\eqref{prop:perfectness4_some_closed} $\implies$ \eqref{prop:perfectness1}) shows that $E$ is perfect.
 \end{proof}
 
 \begin{remark}

@@ -37,10 +37,12 @@ For Lemma C.1, with `adj : F ⊣ G` (in `Cat`, except where stated):
   (`unit_eq_iff`, `counit_eq_iff`), so they are equivalent to each other
   and `β` is the unique automorphism satisfying them.  The headline statement is
   `RelativeFM.unitsComparisonIso_spec`.
-* The torsor remark (only the `Aut(G)` half): `twist` is an action of `Aut(G)`
-  (`twist_refl`, `twist_trans`), and it is simply transitive
-  (`existsUnique_twist_eq`).  The dual `Aut(F)`-torsor and the non-commutation of the
-  two actions are not formalized.
+* The torsor remark after Lemma C.1: `twist` is an action of `Aut(G)` (`twist_refl`,
+  `twist_trans`), and it is simply transitive (`existsUnique_twist_eq`); dually `twistLeft`
+  is a simply transitive action of `Aut(F)` (`twistLeft_trans`, `existsUnique_twistLeft_eq`);
+  the two actions commute (`twist_twistLeft`, and `Bicategorical.twist_twistLeft` in a
+  bicategory).  The anti-isomorphism `Aut(F) ≅ Aut(G)ᵒᵖ` by conjugates is in
+  `Prelim/AdjointEquivalenceBicategory.lean`.
 
 For Lemma-Definition 7.10:
 

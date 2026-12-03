@@ -97,8 +97,8 @@ namespace Trans
 variable {C : Type u₁} {C' : Type u₂} {C'' : Type u₃}
   [Category.{v₁} C] [Category.{v₂} C'] [Category.{v₃} C'']
 
-/-- The compatibility isomorphism of the identity 1-morphism `(𝟭, 1_T)` of a category with
-translation `(C, T)` (GL26, Definition B.1(3)). -/
+/-- **Definition B.1(3)** (`def:cat_with_trans`): the compatibility isomorphism of the identity
+1-morphism `(𝟭, 1_T)` of a category with translation `(C, T)`. -/
 @[paper GL26 "def:cat_with_trans" "(3)"]
 def idIso (T : C ⥤ C) : T ⋙ 𝟭 C ≅ 𝟭 C ⋙ T :=
   NatIso.ofComponents (fun c => Iso.refl (T.obj c)) (by intros; simp)
@@ -107,8 +107,8 @@ def idIso (T : C ⥤ C) : T ⋙ 𝟭 C ≅ 𝟭 C ⋙ T :=
 
 @[simp] lemma idIso_inv_app (T : C ⥤ C) (c : C) : (idIso T).inv.app c = 𝟙 (T.obj c) := rfl
 
-/-- The compatibility isomorphism of the composite `(G, ζ)(F, ξ) = (GF, ζ_F · Gξ)` of two
-1-morphisms of categories with translation (GL26, Definition B.1(4)). -/
+/-- **Definition B.1(4)** (`def:cat_with_trans`): the compatibility isomorphism of the composite
+`(G, ζ)(F, ξ) = (GF, ζ_F · Gξ)` of two 1-morphisms of categories with translation. -/
 @[paper GL26 "def:cat_with_trans" "(4)"]
 def compIso {T : C ⥤ C} {T' : C' ⥤ C'} {T'' : C'' ⥤ C''} {F : C ⥤ C'} {G : C' ⥤ C''}
     (ξ : T ⋙ F ≅ F ⋙ T') (ζ : T' ⋙ G ≅ G ⋙ T'') : T ⋙ (F ⋙ G) ≅ (F ⋙ G) ⋙ T'' :=
@@ -123,8 +123,9 @@ def compIso {T : C ⥤ C} {T' : C' ⥤ C'} {T'' : C'' ⥤ C''} {F : C ⥤ C'} {G
     {G : C' ⥤ C''} (ξ : T ⋙ F ≅ F ⋙ T') (ζ : T' ⋙ G ≅ G ⋙ T'') (c : C) :
     (compIso ξ ζ).hom.app c = G.map (ξ.hom.app c) ≫ ζ.hom.app (F.obj c) := rfl
 
-/-- A **transnatural transformation** `(F, ξ) ⇒ (G, ζ)` (GL26, Definition B.1(5), diagram
-`diag:transnat`): a natural transformation `α : F ⟶ G` with `ζ ∘ α_T = T'α ∘ ξ`. -/
+/-- **Definition B.1(5)** (`def:cat_with_trans`), diagram `diag:transnat`: a **transnatural
+transformation** `(F, ξ) ⇒ (G, ζ)` is a natural transformation `α : F ⟶ G` with
+`ζ ∘ α_T = T'α ∘ ξ`. -/
 @[paper GL26 "def:cat_with_trans" "(5)"]
 def IsTransnatural {T : C ⥤ C} {T' : C' ⥤ C'} {F G : C ⥤ C'}
     (ξ : T ⋙ F ≅ F ⋙ T') (ζ : T ⋙ G ≅ G ⋙ T') (α : F ⟶ G) : Prop :=
@@ -254,7 +255,7 @@ noncomputable def rightAdjointIso [T.IsEquivalence] [T'.IsEquivalence] : T' ⋙ 
   haveI := isIso_mate adj ξ
   (asIso (mate adj adj ξ.hom)).symm
 
-/-- **Lemma B.5(1)** (`lem:adj_and_equiv_in_trans`).  Let `(F, ξ) : (C, T) → (C', T')` be a
+/-- **Lemma B.5(1)** (`lem:adj_in_trans`).  Let `(F, ξ) : (C, T) → (C', T')` be a
 1-morphism of categories with translation (`T`, `T'` autoequivalences) and `adj : F ⊣ G` an
 adjunction in `Cat`.  There is a unique `ζ : G T' ≅ T G` such that `η` and `ε` are
 transnatural, i.e. `(F, ξ) ⊣ (G, ζ)` in `Trans` with unit and counit those of `adj`.  It is
@@ -271,7 +272,7 @@ theorem existsUnique_isTransAdjunction [T.IsEquivalence] [T'.IsEquivalence] :
     rw [← Iso.inv_eq_inv]
     exact h
 
-/-- **Lemma B.5(1)** (`lem:adj_and_equiv_in_trans`), first sentence: `F` has a right adjoint
+/-- **Lemma B.5(1)** (`lem:adj_in_trans`), first sentence: `F` has a right adjoint
 in `Cat` if and only if `(F, ξ)` has a right adjoint in `Trans`. -/
 @[paper GL26 "lem:adj_in_trans"]
 theorem isLeftAdjoint_iff_exists_isTransAdjunction [T.IsEquivalence] [T'.IsEquivalence] :
@@ -285,7 +286,7 @@ theorem isLeftAdjoint_iff_exists_isTransAdjunction [T.IsEquivalence] [T'.IsEquiv
   · rintro ⟨G, -, adj, -⟩
     exact adj.isLeftAdjoint
 
-/-- **Lemma B.5(2)** (`lem:adj_and_equiv_in_trans`).  `F` is an equivalence in `Cat` if and
+/-- **Lemma B.5(2)** (`lem:equiv_in_trans`).  `F` is an equivalence in `Cat` if and
 only if `(F, ξ)` is an equivalence in `Trans`: there are `(G, ζ)` and transnatural
 isomorphisms `𝟭 ≅ (G, ζ)(F, ξ)` and `(F, ξ)(G, ζ) ≅ 𝟭`.
   As in the remark after the proof in GL26, `T` and `T'` are

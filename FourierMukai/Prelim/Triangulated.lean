@@ -205,9 +205,9 @@ instance isoLocus_isTriangulatedClosed₃ : η.isoLocus.IsTriangulatedClosed₃ 
 instance isoLocus_isTriangulatedClosed₂ : η.isoLocus.IsTriangulatedClosed₂ :=
   ObjectProperty.IsTriangulatedClosed₂.of_isTriangulatedClosed₃
 
-/-- **Lemma 2.3(2)** (triangulated part): for a trinatural transformation `η`
-between triangulated functors, the full subcategory of objects at which `η` is an
-isomorphism is a triangulated subcategory. -/
+/-- **Lemma 2.3(2)** (`lem:subcat_where_trinat_is_iso_is_localizing`) (triangulated part): for a
+trinatural transformation `η` between triangulated functors, the full subcategory of objects at
+which `η` is an isomorphism is a triangulated subcategory. -/
 @[paper GL26 "lem:subcat_where_trinat_is_iso_is_localizing" "(triangulated)"]
 instance isoLocus_isTriangulated : η.isoLocus.IsTriangulated := {}
 

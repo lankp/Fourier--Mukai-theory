@@ -36,7 +36,7 @@ universe w v u
 variable {T : Type u} [Category.{v} T] [Preadditive T] [HasZeroObject T]
   [HasShift T ℤ] [∀ (n : ℤ), (shiftFunctor T n).Additive] [Pretriangulated T]
 
-/-- **Lemma 3.3**: an aisle is closed under extensions.  In a distinguished
+/-- **Lemma 3.3** (`lem:aisle`): an aisle is closed under extensions.  In a distinguished
 triangle `E ⟶ F ⟶ D ⟶ E⟦1⟧`, if `F` is in degree `≤ 0` and `D` is in degree
 `≤ -m` with `1 ≤ m`, then `E` is in degree `≤ 0`. -/
 @[paper LP26 "lem:aisle"]

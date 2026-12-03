@@ -59,9 +59,9 @@ variable {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
 
 omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
   [Pretriangulated D] [F.IsTriangulated] [G.IsTriangulated] in
-/-- **Lemma 2.3(2), binary direct-summand part.** If a trinatural
-transformation is an isomorphism at `X ⊞ Y`, then it is an isomorphism at `X`.
-The proof uses only naturality and the retract `X ⇄ X ⊞ Y`. -/
+/-- **Lemma 2.3(2)** (`lem:subcat_where_trinat_is_iso_is_localizing`), binary direct-summand part.
+If a trinatural transformation is an isomorphism at `X ⊞ Y`, then it is an isomorphism at `X`. The
+proof uses only naturality and the retract `X ⇄ X ⊞ Y`. -/
 @[paper GL26 "lem:subcat_where_trinat_is_iso_is_localizing" "(direct summands)"]
 lemma isIso_app_of_isIso_app_biprod_left (η : Trinatural F G) (X Y : C)
     [HasBinaryBiproduct X Y] (h : IsIso (η.toNatTrans.app (X ⊞ Y))) :

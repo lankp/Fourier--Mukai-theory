@@ -359,7 +359,7 @@ lemma retract_exists_biprod_complement {X Y : C} (r : Retract X Y) :
   obtain ⟨e, _⟩ := exists_iso_binaryBiproduct_of_distTriang T hT hzero
   exact ⟨X', ⟨e⟩⟩
 
-/-- **Lemma 3.1(5)** for the official `Coprod`: every direct summand of an
+/-- **Lemma 3.1(5)** (`lem:closures5`) for the official `Coprod`: every direct summand of an
 object of `Coprod(H[a,b])` belongs to `Coprod(H[a,b+1])`.  The swindle is
 indexed by `ULift ℕ : Type v`, so it uses exactly the small coproducts in the
 definition of `Coprod`. -/
@@ -444,7 +444,7 @@ theorem coprod_shiftInterval_le_liftableClass (G : D) (A : ℤ)
   rw [L.comm]
   simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc]
 
-/-- **Proposition 4.8**.  The class of objects admitting `P`-lifts is strictly
+/-- **Proposition 4.8** (`prop:closure`).  The class of objects admitting `P`-lifts is strictly
 full, closed under small coproducts and extensions, contains the shifts handled
 by Lemma 4.6, and satisfies the two displayed inclusions.  The target aisle is
 represented by `K` together with `hPK` and `hKshift`; small coproducts are

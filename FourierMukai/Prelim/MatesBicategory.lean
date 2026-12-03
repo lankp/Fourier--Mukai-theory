@@ -90,7 +90,7 @@ section MatesBijection
 variable {c d e f : B} {g : c ⟶ e} {h : d ⟶ f} {l₁ : c ⟶ d} {r₁ : d ⟶ c} {l₂ : e ⟶ f}
   {r₂ : f ⟶ e}
 
-/-- **Lemma 7.2(1)** (`lem:mates_bijection`) in a bicategory.  For adjunctions `l₁ ⊣ r₁` (the
+/-- **Lemma 7.2(1)** (`lem:mates_bijection1`) in a bicategory.  For adjunctions `l₁ ⊣ r₁` (the
 paper's `F ⊣ G`) and `l₂ ⊣ r₂` (`F' ⊣ G'`) and 1-morphisms `g` (`H`), `h` (`K`), the square of
 bijections
 ```
@@ -110,7 +110,7 @@ theorem homEquiv₂_homEquiv₁_eq_homEquiv₁_homEquiv₂ (adj₁ : l₁ ⊣ r�
     Adjunction.homEquiv₁_apply]
   bicategory
 
-/-- **Lemma 7.2(2)** (`lem:mates_bijection`) in a bicategory: the diagonal of the square of
+/-- **Lemma 7.2(2)** (`lem:mates_bijection2`) in a bicategory: the diagonal of the square of
 Lemma 7.2(1) is the mate bijection `α ↦ \overline{α}`, Mathlib's `Bicategory.mateEquiv`.  The
 formulas `\overline{α} = (G'Kε) ∘ (G'αG) ∘ (η'HG)` and
 `\overline{β} = (ε'KF) ∘ (F'βF) ∘ (F'Hη)` for the two mutually inverse maps are Mathlib's

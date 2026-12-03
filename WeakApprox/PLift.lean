@@ -45,7 +45,7 @@ universe vZ uZ vD uD
 variable {DZ : Type uZ} {D : Type uD}
   [Category.{vZ} DZ] [Category.{vD} D]
 
-/-- **Definition 4.5.** A `P`-lift of `f' : E' ⟶ iStar.obj Y` consists of an
+/-- **Definition 4.5** (`def:lift`). A `P`-lift of `f' : E' ⟶ iStar.obj Y` consists of an
 object `source` in `P`, a morphism `q : source ⟶ Y`, and an isomorphism
 `θ : iStar.obj source ≅ E'` such that `iStar.map q = θ.hom ≫ f'`. -/
 @[paper LP26 "def:lift"]

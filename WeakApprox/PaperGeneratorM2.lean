@@ -55,7 +55,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
   [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
   [Pretriangulated C]
 
-/-- Definition 2.1 with the paper's actual zero-detection condition.
+/-- **Definition 2.1** (`def:weak_approx`), weak approximation data `(G, T^{≤0}, A)`, with the
+paper's zero-detection condition on the generator `G` (`IsPaperGenerator`).
 The approximation, compactness, aisle-bound and Hom-vanishing fields are
 literally those of `WeakApproximationData`.
 
@@ -84,7 +85,8 @@ structure PaperWeakApproximationData (C : Type u) [Category.{v} C] [Preadditive 
     ∃ (E D : C) (f : E ⟶ F) (g : F ⟶ D) (h : D ⟶ E⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang C ∧ envelope G (-A) A E ∧ t.le (-1) D
 
-/-- Weak approximability with zero detection, rather than ghost-freeness. -/
+/-- **Definition 2.1** (`def:weak_approx`): `C` is **weakly approximable** if it has weak
+approximation data (with the paper's zero-detection condition, rather than ghost-freeness). -/
 @[paper LP26 "def:weak_approx" "(weakly approximable)"]
 def SatisfiesPaperWA (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]

@@ -49,7 +49,7 @@ universe v u
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- **Lemma 3.4 (iterated weak approximation).**  For weak approximation data
+/-- **Lemma 3.4** (`lem:iterate`), iterated weak approximation.  For weak approximation data
 `W`, every `F` in its degree-zero aisle and every integer `m ≥ 1` admit a
 distinguished triangle with the stated envelope and aisle bounds.
 

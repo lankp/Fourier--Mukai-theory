@@ -100,11 +100,11 @@ lemma map_shift_envelope (H : C) (a b s : ℤ) {X : C}
     have h := map_shift_Coprod (shiftInterval H a b) s hY
     rwa [shiftImage_shiftInterval] at h, ⟨r.map (shiftFunctor C s)⟩⟩
 
-/-- **Lemma 3.1(2), shift formula.**  The paper's `⟨H⟩^{[a,b]}[s] = ⟨H⟩^{[a-s,b-s]}`, with
-`H[a,b] = {H[-k] : a ≤ k ≤ b}`: the paper's shift `[n]` is Mathlib's `⟦n⟧`, its `[s]` on a
-subcategory is `shiftImage _ s` and `⟨H⟩^{[a,b]}` is `envelope H a b`, with the same sign of `s`.
-(`shiftTail H n₀ = {H⟦n⟧ : n ≥ n₀}` instead raises its cutoff to `n₀ + s` under `⟦s⟧`, because it
-is indexed by `H[n]`, not by `H[-k]`.) -/
+/-- **Lemma 3.1(2)** (`lem:closures2`), shift formula.  The paper's
+`⟨H⟩^{[a,b]}[s] = ⟨H⟩^{[a-s,b-s]}`, with `H[a,b] = {H[-k] : a ≤ k ≤ b}`: the paper's shift `[n]` is
+Mathlib's `⟦n⟧`, its `[s]` on a subcategory is `shiftImage _ s` and `⟨H⟩^{[a,b]}` is
+`envelope H a b`, with the same sign of `s`. (`shiftTail H n₀ = {H⟦n⟧ : n ≥ n₀}` instead raises its
+cutoff to `n₀ + s` under `⟦s⟧`, because it is indexed by `H[n]`, not by `H[-k]`.) -/
 @[paper LP26 "lem:closures2" "(shift)"]
 theorem shiftImage_envelope (H : C) (a b s : ℤ) :
     shiftImage (envelope H a b) s = envelope H (a - s) (b - s) := by
@@ -117,7 +117,7 @@ theorem shiftImage_envelope (H : C) (a b s : ℤ) :
     rw [show a - s - -s = a by omega, show b - s - -s = b by omega] at h
     exact ⟨X⟦-s⟧, h, ⟨(shiftNegShift X s).symm⟩⟩
 
-/-- **Lemma 3.1(2), enlargement of the interval.** -/
+/-- **Lemma 3.1(2)** (`lem:closures2`), enlargement of the interval. -/
 @[paper LP26 "lem:closures2" "(enlargement)"]
 theorem envelope_mono (H : C) {a b a' b' : ℤ} (ha : a' ≤ a) (hb : b ≤ b') :
     envelope H a b ≤ envelope H a' b' := by
