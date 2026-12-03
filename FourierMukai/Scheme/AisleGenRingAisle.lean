@@ -1,6 +1,5 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import FourierMukai.Scheme.AffineMain
-import WeakApprox.StatementAudit
 
 /-! # Generation of the standard aisle for a ring (direction dD) -/
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Lemma59
 import Spaces.LP26.StandardWA
 import FourierMukai.Tags.Attribute
@@ -36,26 +39,27 @@ closed with quasi-compact complement, then `D_{qc,S}(X)` is **coherent** in the 
   `t`-structure of the preferred class are the standard one's.
 * `minusC_iff_isPseudoCoherent_of_inPreferredClass`,
   `minusC_boundedC_iff_coherent_of_inPreferredClass`: **Lemma 5.9** as LP26 states it (under
-  standard W.A., for a `t`-structure of the preferred class), from `lemma_5_9` and its Noetherian
-  clauses (`Spaces/LP26/Lemma59.lean`, for the standard `t`-structure).
+  standard W.A., for a `t`-structure of the preferred class), from
+  `standardMinusC_iff_isPseudoCoherent` and its Noetherian clauses (`Spaces/LP26/Lemma59.lean`, for
+  the standard `t`-structure).
 * `standardMinusC_trunc`: for `X` Noetherian, the standard `t`-structure restricts to
   `𝒯^-_c = D^-_{coh,T}(X)` (Lemma 5.9).
-* `corollary_1_2_coherent`: **Corollary 1.2, last clause**, over algebraic spaces.
-* `corollary_1_2_coherent_nonVacuity`: non-vacuity, for the base `S` affine and locally
-  Noetherian (for instance `Spec ℤ`).
+* `isCoherent_dqcZ_of_isNoetherianSpace`: **Corollary 1.2, last clause**, over algebraic spaces.  *
+  `isCoherent_dqcZ_of_isNoetherianSpace_nonVacuity`: non-vacuity, for the base `S` affine and
+  locally Noetherian (for instance `Spec ℤ`).
 
 ## Proof
 
-LP26's: by Corollary 1.2 (standard W.A., `corollary_1_2_standard`) there are weak approximation
+LP26's: by Corollary 1.2 (standard W.A., `satisfiesStandardWA_of_qcqs`) there are weak approximation
 data on `𝒯 = D_{qc,T}(X)` with the standard `t`-structure; by Lemma 5.9 (Noetherian clauses,
-`lemma_5_9_minus_noetherian`) `𝒯^-_c = D^-_{coh,T}(X)` for it, and the standard truncations of an
-object of `D^-_{coh,T}(X)` lie in `D^-_{coh,T}(X)` (their cohomology sheaves are those of the
+`standardMinusC_iff_of_isNoetherian`) `𝒯^-_c = D^-_{coh,T}(X)` for it, and the standard truncations
+of an object of `D^-_{coh,T}(X)` lie in `D^-_{coh,T}(X)` (their cohomology sheaves are those of the
 object or zero).  The criterion (CHNS, Example 10.1.2) is proved here: let `t` be in the preferred
 class, so `t ∼ t₀ := W.t` (Neeman's equivalence, with constant `N₀ ≥ 0`); `𝒯^-_c` and `𝒯^b_c` are
 the same for `t` and `t₀`.  For `Y ∈ 𝒯^-_c` take the `t₀`-truncation triangle
-`τ₀^{≤ N₀ - 1} Y → Y → τ₀^{≥ N₀} Y → ⋯`.  Then `τ₀^{≥ N₀} Y ∈ t₀^{≥ N₀} ⊆ t^{≥ 0}` (the coaisles
-are the right orthogonals of the aisles, and `t^{≤ -1} ⊆ t₀^{≤ N₀ - 1}`), it is `t₀`-bounded (`Y`
-is bounded above) and in `𝒯^-_c` (the restriction), so in `𝒯^b_c`; and
+`τ₀^{≤ N₀ - 1} Y → Y → τ₀^{≥ N₀} Y → ⋯`.  Then `τ₀^{≥ N₀} Y ∈ t₀^{≥ N₀} ⊆ t^{≥ 0}` (the coaisles are
+the right orthogonals of the aisles, and `t^{≤ -1} ⊆ t₀^{≤ N₀ - 1}`), it is `t₀`-bounded (`Y` is
+bounded above) and in `𝒯^-_c` (the restriction), so in `𝒯^b_c`; and
 `τ₀^{≤ N₀ - 1} Y ∈ t₀^{≤ N₀ - 1} ⊆ t^{≤ 2 N₀ - 1} ⊆ t^{≤ N}` with `N = 2 N₀ + 1`, and in `𝒯^-_c`.
 
 ## Rendering, and how the statement differs from LP26's
@@ -75,11 +79,11 @@ is bounded above) and in `𝒯^-_c` (the restriction), so in `𝒯^b_c`; and
 
 ## Assumptions
 
-The tagged AxiomMath inputs of `corollary_1_2_standard` and of the Noetherian clauses of Lemma 5.9
-(`lemma_5_9_minus_noetherian`), and two new ones in `Spaces/LP26/Inputs.lean`:
+The tagged AxiomMath inputs of `satisfiesStandardWA_of_qcqs` and of the Noetherian clauses of Lemma
+5.9 (`standardMinusC_iff_of_isNoetherian`), and two new ones in `Spaces/LP26/Inputs.lean`:
 `CoherentOfIsoInput` (AxiomMath `Stacks.SheafOfModules.isCoherentOnSite_of_iso`) and
-`CoherentOfIsZeroInput` (AxiomMath `Stacks.SheafOfModules.isCoherentOnSite_zero`).  Stacks 09SR
-is AxiomMath's theorem (`Stacks.tag09SR_paperForm`).  Nothing else.
+`CoherentOfIsZeroInput` (AxiomMath `Stacks.SheafOfModules.isCoherentOnSite_zero`).  Stacks 09SR is
+AxiomMath's theorem (`Stacks.tag09SR_paperForm`).  Nothing else.
 -/
 
 noncomputable section
@@ -205,7 +209,7 @@ theorem tStructureEquivalent_of_inPreferredClass
   have : HasCoproducts.{w} D' := SumUniverse.hasCoproducts_of_equivalence eD
   obtain ⟨G, tG, hGc, hGg, htG, heq⟩ :=
     (SumUniverse.inPreferredClass_iff _).1 (SumUniverse.inPreferredClass_transport eD ht)
-  let W' := SumUniverse.paperData_equiv (W.transport eD)
+  let W' := SumUniverse.paperDataEquiv (W.transport eD)
   have h₁ := tStructureEquivalent_compactlyGenerated W' _
     (compactTStructure_le_zero W'.G W'.G_compact)
   have h₂ := tStructureEquivalent_of_isClassicalGeneratorOnCompacts _ _ W'.G G
@@ -232,7 +236,7 @@ theorem inPreferredClass_of_paperData_univ (W : SumUniverse.PaperWeakApproximati
   have : HasCoproducts.{w} D' := SumUniverse.hasCoproducts_of_equivalence eD
   have h' : SumUniverse.InPreferredClass.{w} (W.transport eD).t :=
     (SumUniverse.inPreferredClass_iff _).2
-      (inPreferredClass_of_paperData (SumUniverse.paperData_equiv (W.transport eD)))
+      (inPreferredClass_of_paperData (SumUniverse.paperDataEquiv (W.transport eD)))
   let : eD.symm.functor.CommShift ℤ := inferInstanceAs (eD.inverse.CommShift ℤ)
   let : eD.symm.inverse.CommShift ℤ := inferInstanceAs (eD.functor.CommShift ℤ)
   have : eD.inverse.Additive := eD.toAdjunction.right_adjoint_additive
@@ -364,7 +368,7 @@ theorem coherent_homology_truncLE_truncGE (hiso : CoherentOfIsoInput B S hS)
 /-- **For `X` Noetherian, the standard `t`-structure restricts to `𝒯^-_c = D^-_{coh,T}(X)`**
 (LP26, proof of Corollary 1.2: "The standard `t`-structure restricts to `D^-_{coh,S}(X)`"):
 the standard truncations of an object of `𝒯^-_c` lie in `𝒯^-_c` (Lemma 5.9,
-`lemma_5_9_minus_noetherian`, and `coherent_homology_truncLE_truncGE`). -/
+`standardMinusC_iff_of_isNoetherian`, and `coherent_homology_truncLE_truncGE`). -/
 theorem standardMinusC_trunc (h0AED : Tag0AEDInput B S hS)
     (hpqc : PerfectQcohInput B S hS) (h08HP : Tag08HPInput B S hS) (h073B : Tag073BInput B S hS)
     (hqcs : OpenSubspaceQuasiCompactInput B S hS) (h08IK : Tag08IKInput B S hS)
@@ -374,7 +378,7 @@ theorem standardMinusC_trunc (h0AED : Tag0AEDInput B S hS)
     (n : ℤ) :
     standardMinusC X T (((standardTStructure X T).truncLE n).obj Y) ∧
       standardMinusC X T (((standardTStructure X T).truncGE n).obj Y) := by
-  have h := lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcs h08IK
+  have h := standardMinusC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcs h08IK
     hZ hN T hT hTc
   obtain ⟨hbd, hcoh⟩ := (h Y).1 hY
   obtain ⟨m, hm⟩ := (standardTStructure_minus_iff X T Y).2 hbd
@@ -408,8 +412,8 @@ theorem inPreferredClass_standardTStructure (h079Q : Tag079QInput.{u})
 /-- **`𝒯^-_c` may be computed for the standard `t`-structure** (LP26, proof of Lemma 5.9: "Hence,
 we compute `𝒯^-_c` and `𝒯^b_c` with respect to it"): under standard W.A., for every `t`-structure
 `t` of the preferred class of `D_{qc,T}(X)`, `𝒯^-_c` and `𝒯^b_c` for `t` are those for the
-standard `t`-structure, so `lemma_5_9` and its Noetherian clauses hold for every `t`-structure of
-the preferred class (`minusC_iff_isPseudoCoherent_of_inPreferredClass`,
+standard `t`-structure, so `standardMinusC_iff_isPseudoCoherent` and its Noetherian clauses hold for
+every `t`-structure of the preferred class (`minusC_iff_isPseudoCoherent_of_inPreferredClass`,
 `minusC_boundedC_iff_coherent_of_inPreferredClass`). -/
 theorem minusC_boundedC_eq_standard (h079Q : Tag079QInput.{u})
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
@@ -428,7 +432,8 @@ theorem minusC_boundedC_eq_standard (h079Q : Tag079QInput.{u})
 quasi-compact quasi-separated algebraic space satisfying standard W.A., `T ⊆ |X|` closed with
 quasi-compact complement (LP26's `S`), `𝒯 = D_{qc,T}(X)`, and `t` a `t`-structure of the
 preferred class of `𝒯`.  Then an object of `𝒯` lies in `𝒯^-_c` (computed for `t`) iff it is
-pseudo-coherent in `D(𝒪_X)`.  From `minusC_boundedC_eq_standard` and `lemma_5_9`. -/
+pseudo-coherent in `D(𝒪_X)`.  From `minusC_boundedC_eq_standard` and
+`standardMinusC_iff_isPseudoCoherent`. -/
 @[paper LP26 "lem:characterize_T-_c" "(first claim)"]
 theorem minusC_iff_isPseudoCoherent_of_inPreferredClass (h079Q : Tag079QInput.{u})
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
@@ -441,13 +446,13 @@ theorem minusC_iff_isPseudoCoherent_of_inPreferredClass (h079Q : Tag079QInput.{u
     minusC t (fun D => IsCompactObject.{u} D) E ↔
       (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E.obj.obj := by
   rw [(minusC_boundedC_eq_standard X T h079Q h08F3 hsum h hT hTc t ht).1]
-  exact lemma_5_9 X h0AED hpqc h08HP h073B hqcs hZ hqc hqs T hT hTc E
+  exact standardMinusC_iff_isPseudoCoherent X h0AED hpqc h08HP h073B hqcs hZ hqc hqs T hT hTc E
 
 /-- **Lemma 5.9** (`lem:characterize_T-_c`), second claim, as stated in LP26: if moreover `X` is
 Noetherian, then `𝒯^-_c = D^-_{coh,T}(X)` and `𝒯^b_c = D^b_{coh,T}(X)` for every `t`-structure
 `t` of the preferred class: an object of `𝒯` lies in `𝒯^-_c` (resp. `𝒯^b_c`) iff it is bounded
 above (resp. bounded) with coherent cohomology sheaves.  From `minusC_boundedC_eq_standard`,
-`lemma_5_9_minus_noetherian` and `lemma_5_9_bounded_noetherian`. -/
+`standardMinusC_iff_of_isNoetherian` and `standardBoundedC_iff_of_isNoetherian`. -/
 @[paper LP26 "lem:characterize_T-_c" "(second claim)"]
 theorem minusC_boundedC_iff_coherent_of_inPreferredClass (h079Q : Tag079QInput.{u})
     (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
@@ -468,8 +473,8 @@ theorem minusC_boundedC_iff_coherent_of_inPreferredClass (h079Q : Tag079QInput.{
               E.obj.obj)) := by
   obtain ⟨hm, hb⟩ := minusC_boundedC_eq_standard X T h079Q h08F3 hsum h hT hTc t ht
   rw [hm, hb]
-  exact ⟨lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcs h08IK hZ hN T hT hTc E,
-    lemma_5_9_bounded_noetherian X h0AED hpqc h08HP h073B hqcs h08IK hZ hN T hT hTc E⟩
+  exact ⟨standardMinusC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcs h08IK hZ hN T hT hTc E,
+    standardBoundedC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcs h08IK hZ hN T hT hTc E⟩
 
 end Preferred
 
@@ -490,11 +495,13 @@ Noetherian algebraic space and `T ⊆ |X|` is closed with quasi-compact compleme
 
 Noetherian
 (AxiomMath's `IsNoetherian`, Stacks 03EA) includes quasi-compact and quasi-separated.  Proof
-(LP26's): standard W.A. (`corollary_1_2_standard`), Lemma 5.9 (`lemma_5_9_minus_noetherian`),
-the restriction of the standard `t`-structure to `𝒯^-_c` (`standardMinusC_trunc`) and the
-criterion of CHNS, Example 10.1.2 (`isCoherent_of_restricts`), proved here. -/
+(LP26's): standard W.A. (`satisfiesStandardWA_of_qcqs`), Lemma 5.9
+(`standardMinusC_iff_of_isNoetherian`), the restriction of the standard `t`-structure to `𝒯^-_c`
+(`standardMinusC_trunc`) and the criterion of CHNS, Example 10.1.2 (`isCoherent_of_restricts`),
+proved here. -/
 @[paper LP26 "cor:weak_approx_spaces" "(third claim)"]
-theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem isCoherent_dqcZ_of_isNoetherianSpace (h08FA : Tag08FAInput B S hS)
+    (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -518,7 +525,7 @@ theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Inp
     (hN : IsNoetherian B S hS hZ X.1) (T : Set (points B S hS X.1)) (hT : IsClosed T)
     (hTc : _root_.IsCompact Tᶜ) :
     IsCoherent.{u} (DqcZ X T) := by
-  have hstd := corollary_1_2_standard h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum
+  have hstd := satisfiesStandardWA_of_qcqs h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum
     h0AEC h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb hEDSc
     hempty hqcO h09IT hqsAff hex hq h06Z0 h07TY hZ X hN.1 hN.2.1
   obtain ⟨W, hW⟩ := hstd T hT hTc
@@ -528,7 +535,7 @@ theorem corollary_1_2_coherent (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Inp
     standardMinusC_trunc X T h0AED hpqc h08HP h073B hqcO h08IK hiso hzero
       hZ hN hT hTc Y hY n)
   exact (standardTStructure_minus_iff X T Y).2
-    (((lemma_5_9_minus_noetherian X h0AED hpqc h08HP h073B hqcO h08IK hZ hN
+    (((standardMinusC_iff_of_isNoetherian X h0AED hpqc h08HP h073B hqcO h08IK hZ hN
       T hT hTc Y).1 hY).1)
 
 end Corollary
@@ -540,14 +547,14 @@ section NonVacuity
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
-/-- **Non-vacuity of `corollary_1_2_coherent`**: over an affine, locally Noetherian base scheme
-`S` (for instance `S = Spec ℤ`), the base `X = S` (`baseSpace`) is a Noetherian algebraic space
-(`Statements.isNoetherianSpace_baseSpace`), `T = |S|` is closed with empty (hence compact)
-complement, the two instance arguments hold (Stacks 06UQ, `SupportTriangulatedInput`), and
-`D_{qc,T}(S)` is coherent (for these instances, which are `Prop`s); its preferred class is not empty: it contains the standard
-`t`-structure (`inPreferredClass_standardTStructure`), so the quantifier in `IsCoherent` is not
-vacuous. -/
-theorem corollary_1_2_coherent_nonVacuity (h06 : Tag06UQInput B S hS)
+/-- **Non-vacuity of `isCoherent_dqcZ_of_isNoetherianSpace`**: over an affine, locally Noetherian
+base scheme `S` (for instance `S = Spec ℤ`), the base `X = S` (`baseSpace`) is a Noetherian
+algebraic space (`Statements.isNoetherianSpace_baseSpace`), `T = |S|` is closed with empty (hence
+compact) complement, the two instance arguments hold (Stacks 06UQ, `SupportTriangulatedInput`), and
+`D_{qc,T}(S)` is coherent (for these instances, which are `Prop`s); its preferred class is not
+empty: it contains the standard `t`-structure (`inPreferredClass_standardTStructure`), so the
+quantifier in `IsCoherent` is not vacuous. -/
+theorem isCoherent_dqcZ_of_isNoetherianSpace_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS)
     (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
@@ -592,12 +599,13 @@ theorem corollary_1_2_coherent_nonVacuity (h06 : Tag06UQInput B S hS)
     rw [Set.compl_univ]
     exact isCompact_empty
   refine ⟨_, rfl, hN, hcl, hco, inferInstance, inferInstance, fun {_ _} => ⟨?_, ?_⟩⟩
-  · exact corollary_1_2_coherent h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
-      h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb hEDSc
+  · exact isCoherent_dqcZ_of_isNoetherianSpace h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3
+      hsum h0AEC h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb
+      hEDSc
       hempty hqcO h09IT hqsAff hex hq h06Z0 h07TY hpqc h08HP h08IK hiso
       hzero hZ (baseSpace B S hS) hN Set.univ hcl hco
   · exact inPreferredClass_standardTStructure (baseSpace B S hS) Set.univ h079Q h08F3 hsum
-      (corollary_1_2_standard h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+      (satisfiesStandardWA_of_qcqs h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
         h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB h08FAb hEDSc
         hempty hqcO h09IT hqsAff hex hq h06Z0 h07TY hZ (baseSpace B S hS) hN.1 hN.2.1) hcl hco
 

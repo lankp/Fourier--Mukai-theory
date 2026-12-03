@@ -244,6 +244,7 @@ are equivalent: (1) `E` is derived `A`-reflexive; (2) there is an isomorphism
 `E ≅ R𝓗om(R𝓗om(E, A), A)`; (3) `Ls^*E` is derived `Ls^*A`-reflexive for every étale `s : Y ⟶ X`
 from a scheme; (4) this holds for some étale presentation `s`.  (`Reflexive.lemma_8_3_of_twoImpOne`
 with (2) ⇒ (1), `lemma_8_3_twoImpOne`, and every input proved.) -/
+@[paper GL26 "lem:derived_reflexive_by_covers" "(equivalences)"]
 theorem lemma_8_3_full_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hX : Statements.IsNoetherianSpace hZ X) {E A : D B S hS X}
     (hE : DbCoh X E) (hA : DbCoh X A) (hEb : IsBoundedPseudoCoherent E)

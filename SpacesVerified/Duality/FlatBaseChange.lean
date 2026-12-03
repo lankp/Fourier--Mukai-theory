@@ -184,6 +184,7 @@ The hypotheses of `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects`: the 
 `isIso_smallEtalePushforwardTrace_of_isProper`); `R𝓗om` commutes with the étale pullbacks `Lv^*`,
 `Lu^*` (AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`); `Ru_*` reflects zero
 objects, `u` being quasi-affine (Stacks 03WO; GL26 Lemma 3.2, `lemma_3_2_unconditional`). -/
+@[paper GL26 "lem:neeman188" "second part (2), v étale quasi-affine"]
 theorem isIso_upperTimesBaseChange_app_of_isEtale (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

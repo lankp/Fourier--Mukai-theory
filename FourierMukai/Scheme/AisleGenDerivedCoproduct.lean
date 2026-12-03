@@ -1,5 +1,9 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import WeakApprox.StatementAudit
+import WeakApprox.Setup44
+import WeakApprox.Setup44Vanishing
+import WeakApprox.Lemma4323
+import WeakApprox.Proposition48
+import WeakApprox.Functoriality
 import FourierMukai.Scheme.DerivedCoproducts
 
 /-! # Coproducts of K-projective complexes in a `Coprod` closure -/

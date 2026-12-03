@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.PerfVanishing
 import Spaces.Stacks.Corollaries
 import FourierMukai.Tags.Attribute
@@ -16,8 +19,8 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5:
   (unlabelled), which follows the definition.
 * **Proposition 5.8** (`prop:A8`), W.A. part: for an elementary distinguished square
   `(U ⊆ X, f : Y ⟶ X)` of quasi-compact quasi-separated algebraic spaces, if `U` and `Y` satisfy
-  W.A., so does `X` (`proposition_5_8`).  The standard W.A. part is `proposition_5_8_standard`
-  (`Spaces/LP26/StandardWA.lean`).
+  W.A., so does `X` (`satisfiesWA_of_isElementaryDistinguishedSquare`).  The standard W.A. part is
+  `satisfiesStandardWA_of_isElementaryDistinguishedSquare` (`Spaces/LP26/StandardWA.lean`).
 
 ## Proof (LP26's)
 
@@ -28,16 +31,18 @@ is equivalent to `D_{qc,f⁻¹(S ∩ T)}(Y)` (GL26 Lemma A.6, `lemma_A_6`), whic
 approximable because `Y` does, and weak approximability is invariant under triangulated
 equivalences (`SumUniverse.satisfiesPaperWA_iff_of_equivalence`).  `D_{qc,S}(X)` has a compact
 generator `G'` (Stacks 0AEC, 0AED) with `Hom(G', G'[n]) = 0` for `n ≫ 0` (LP26 Lemma 5.6,
-`lemma_5_6_dqcZ`), so LP26 Theorem 1.1 (`Spaces.Stacks.theorem_1_1_univ`, for the coproduct
-universe `u` of AxiomMath's `D(𝒪_X)`) gives that `D_{qc,S}(X)` is weakly approximable.
+`exists_hom_shift_eq_zero_of_isCompactObject_dqcZ`), so LP26 Theorem 1.1
+(`Spaces.Stacks.theorem_1_1_univ`, for the coproduct universe `u` of AxiomMath's `D(𝒪_X)`) gives
+that `D_{qc,S}(X)` is weakly approximable.
 
 ## Non-vacuity
 
-`proposition_5_8_nonVacuity`: every hypothesis of `proposition_5_8` holds for the square
-`(⊤ ⊆ X, ⊤.ι)` on the empty algebraic space `X` (the open subspace of `∅` in any
-quasi-separated space), whose spaces satisfy W.A. because all their categories `D_{qc,T}` are zero
-(`satisfiesWA_of_isEmpty`).  Non-empty spaces satisfying W.A. are given by LP26 Corollary 1.2
-(`corollary_1_2_nonVacuity`, `Spaces/LP26/Corollary12.lean`).
+`satisfiesWA_of_isElementaryDistinguishedSquare_nonVacuity`: every hypothesis of
+`satisfiesWA_of_isElementaryDistinguishedSquare` holds for the square `(⊤ ⊆ X, ⊤.ι)` on the empty
+algebraic space `X` (the open subspace of `∅` in any quasi-separated space), whose spaces satisfy
+W.A. because all their categories `D_{qc,T}` are zero (`satisfiesWA_of_isEmpty`).  Non-empty spaces
+satisfying W.A. are given by LP26 Corollary 1.2 (`satisfiesWA_of_qcqs_nonVacuity`,
+`Spaces/LP26/Corollary12.lean`).
 
 ## Rendering
 
@@ -54,14 +59,15 @@ quasi-separated space), whose spaces satisfy W.A. because all their categories `
 
 LP26 also proves "if `U` and `Y` satisfy standard W.A., so does `X`", by comparing the standard
 `t`-structure on `D_{qc,S}(X)` with the `t`-structure glued from the standard ones on the outer
-terms.  This is `proposition_5_8_standard` (`Spaces/LP26/StandardWA.lean`), proved through the
-aisles of the glued `t`-structure.
+terms.  This is `satisfiesStandardWA_of_isElementaryDistinguishedSquare`
+(`Spaces/LP26/StandardWA.lean`), proved through the aisles of the glued `t`-structure.
 
 ## Assumptions
 
-The tagged AxiomMath inputs of `lemma_A_4`, `lemma_A_6`, `lemma_5_6_dqcZ` and `Tag073BInput`,
-`Tag0AECInput`, `Tag0AEDInput` (all named in the hypotheses); for non-vacuity also
-`SupportEmptyInput`, `EDSTopInput`, `OpenSubspaceQuasiCompactInput`; nothing else.
+The tagged AxiomMath inputs of `lemma_A_4`, `lemma_A_6`,
+`exists_hom_shift_eq_zero_of_isCompactObject_dqcZ` and `Tag073BInput`, `Tag0AECInput`,
+`Tag0AEDInput` (all named in the hypotheses); for non-vacuity also `SupportEmptyInput`,
+`EDSTopInput`, `OpenSubspaceQuasiCompactInput`; nothing else.
 -/
 
 noncomputable section
@@ -205,9 +211,10 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 /-- **Proposition 5.8** (`prop:A8`), W.A. part, over algebraic spaces.  Let `(U ⊆ X, f : Y ⟶ X)`
 be an elementary distinguished square (Stacks 08GM) of quasi-compact quasi-separated algebraic
 spaces.  If `U` and `Y` satisfy W.A. (Definition 5.3), so does `X`.  The standard W.A. part is
-`proposition_5_8_standard` (`Spaces/LP26/StandardWA.lean`). -/
+`satisfiesStandardWA_of_isElementaryDistinguishedSquare` (`Spaces/LP26/StandardWA.lean`). -/
 @[paper LP26 "prop:A8" "(W.A.)"]
-theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem satisfiesWA_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S hS)
+    (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -274,11 +281,12 @@ theorem proposition_5_8 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S 
   have hTW : SumUniverse.SatisfiesPaperWA.{u} (DqcZ X (W ∩ T)) :=
     (SumUniverse.satisfiesPaperWA_iff_of_equivalence e).2 hVW
   -- the middle term: a compact generator with eventually vanishing self-extensions
-  have hgen := lemma_A_9_generator h0AEC h0AED X hXqc hZ hXqs W hW hWc
+  have hgen := exists_perfect_compact_generator h0AEC h0AED X hXqc hZ hXqs W hW hWc
   let G' := hgen.choose
   have hG'c : IsCompactObject.{u} G' := hgen.choose_spec.2.1
   have hG'g : IsPaperGenerator G' := hgen.choose_spec.2.2
-  have hvan := lemma_5_6_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+  have hvan := exists_hom_shift_eq_zero_of_isCompactObject_dqcZ h08FA h08F4 h0AFJ hpb hdisj hres
+    hcounit hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt hqcO h073B h09M8 hbd h09MB hZ X hXqc hXqs W hW hWc G' hG'c
   -- LP26 Theorem 1.1
   have : LocallySmall.{u} (DqcZ (edsOpenSpace hsq) (pointsMap B S hS _ j.hom ⁻¹' W)) :=
@@ -349,14 +357,15 @@ theorem isEmpty_points_emptySpace (X₀ : AlgebraicSpaces B S hS) :
     rw [emptySubspace, ← openSubspacesOrderIso_apply B S hS X₀.1 X₀.2, OrderIso.apply_symm_apply]
   exact ⟨fun p => (Set.eq_empty_iff_forall_notMem.1 h) _ ⟨p, rfl⟩⟩
 
-/-- **Non-vacuity of `proposition_5_8`**: there is an elementary distinguished square of
-quasi-compact quasi-separated algebraic spaces whose open part and étale part satisfy W.A., so
-that every hypothesis of `proposition_5_8` (with the instance arguments, which 06UQ and
-`SupportTriangulatedInput` give for every space) holds: the empty open subspace `X` of any
-quasi-separated `X₀` (for instance an affine one, `Supported.nonVacuity_affine_univ`), with the
-square `(⊤ ⊆ X, ⊤.ι)`.  (A non-empty example is the affine base case of LP26 Corollary 1.2, the
-task following this one.) -/
-theorem proposition_5_8_nonVacuity (hempty : SupportEmptyInput B S hS)
+/-- **Non-vacuity of `satisfiesWA_of_isElementaryDistinguishedSquare`**: there is an elementary
+distinguished square of quasi-compact quasi-separated algebraic spaces whose open part and étale
+part satisfy W.A., so that every hypothesis of `satisfiesWA_of_isElementaryDistinguishedSquare`
+(with the instance arguments, which 06UQ and `SupportTriangulatedInput` give for every space) holds:
+the empty open subspace `X` of any quasi-separated `X₀` (for instance an affine one,
+`Supported.nonVacuity_affine_univ`), with the square `(⊤ ⊆ X, ⊤.ι)`.  (A non-empty example is the
+affine base case of LP26 Corollary 1.2, the task following this one.) -/
+theorem satisfiesWA_of_isElementaryDistinguishedSquare_nonVacuity
+    (hempty : SupportEmptyInput B S hS)
     (hEDS : EDSTopInput B S hS) (hqcO : OpenSubspaceQuasiCompactInput B S hS)
     [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
     [∀ (Y : AlgebraicSpaces B S hS) T, ObjectProperty.IsTriangulated

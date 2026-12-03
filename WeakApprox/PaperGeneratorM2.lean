@@ -2,7 +2,13 @@
 Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import WeakApprox.MainMinimal
+import WeakApprox.Setup44
+import WeakApprox.Setup44Vanishing
+import WeakApprox.Lemma4323
+import WeakApprox.Proposition48
+import WeakApprox.PLift
+import WeakApprox.Functoriality
+import WeakApprox.Shift
 import WeakApprox.GeneratorBridge
 import FourierMukai.Tags.Attribute
 
@@ -13,6 +19,24 @@ This module isolates the change from morphism separation (`IsGenerator`) to
 zero detection (`IsPaperGenerator`). No other field of Definition 2.1 is
 changed. The transport lemmas are the zero-detection counterparts of the
 generation arguments in Lemma 4.3(2).
+
+## Main definitions
+
+* `RelativeWeakApprox.PaperM2.PaperWeakApproximationData`: Definition 2.1 with the paper's actual
+  zero-detection condition.
+* `RelativeWeakApprox.PaperM2.SatisfiesPaperWA`: Weak approximability with zero detection, rather
+  than ghost-freeness.
+
+## Main results
+
+* `RelativeWeakApprox.PaperM2.eventuallyHomZero_self_of_mem_triangEnvelope`: The forward
+  finite-thick-envelope argument also uses no generation.
+* `RelativeWeakApprox.PaperM2.isPaperGenerator_of_retract`: Zero detection is inherited from a
+  retract, with no separation argument.
+* `RelativeWeakApprox.PaperM2.isPaperGenerator_shift`: A shift of a zero-detecting generator again
+  detects zero.
+* `RelativeWeakApprox.PaperM2.isPaperGenerator_leftAdjoint_obj`: A left adjoint with faithful right
+  adjoint preserves zero detection.
 -/
 
 @[expose] public section
@@ -33,13 +57,23 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- Definition 2.1 with the paper's actual zero-detection condition.
 The approximation, compactness, aisle-bound and Hom-vanishing fields are
-literally those of `WeakApproximationData`. -/
+literally those of `WeakApproximationData`.
+
+The `t`-structure is Mathlib's `TStructure`, read with the paper's shift `[n]` as Mathlib's
+`⟦n⟧`: then `t.le n = (t.le 0)⟦-n⟧` and `t.ge n = (t.ge 0)⟦-n⟧` are the paper's
+`T^{≤ n} := T^{≤ 0}[-n]`, `T^{≥ n} := T^{≥ 0}[-n]` (§2.1.3); Mathlib's rotation of triangles
+(third map `-f⟦1⟧`) is the paper's TR2, its truncation triangle `τ^{≤ 0}A ⟶ A ⟶ τ^{≥ 1}A ⟶` is
+the paper's, and `truncLE n = truncLT (n + 1)`.  So the statements in `le`/`ge` and in shifts are
+the paper's under the single identification `[n] = ⟦n⟧`. -/
 @[paper LP26 "def:weak_approx" "(weak approximation data)"]
 structure PaperWeakApproximationData (C : Type u) [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
     [Pretriangulated C] where
+  /-- The compact generator `G`. -/
   G : C
+  /-- The `t`-structure. -/
   t : TStructure C
+  /-- The integer `A > 0` of the approximation. -/
   A : ℤ
   A_pos : 0 < A
   G_compact : IsCompactAb G
@@ -74,7 +108,7 @@ def PaperWeakApproximationData.monoBound (W : PaperWeakApproximationData C)
     intro F hF
     obtain ⟨E, D, f, g, h, hT, hE, hD⟩ := W.exists_triangle F hF
     exact ⟨E, D, f, g, h, hT,
-      lemma31_2_mono W.G (a := -W.A) (b := W.A) (a' := -A') (b' := A')
+      envelope_mono W.G (a := -W.A) (b := W.A) (a' := -A') (b' := A')
         (by omega) hA E hE, hD⟩
 
 @[simp] lemma PaperWeakApproximationData.monoBound_G
@@ -114,6 +148,7 @@ variable {D : Type u'} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ]
   [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
   [Pretriangulated D]
 
+omit [Pretriangulated C] in
 /-- Zero detection is inherited from a retract, with no separation argument. -/
 lemma isPaperGenerator_of_retract {H G : C} (r : Retract H G)
     (hH : IsPaperGenerator H) : IsPaperGenerator G := by
@@ -123,6 +158,7 @@ lemma isPaperGenerator_of_retract {H G : C} (r : Retract H G)
   rw [← cancel_epi ((shiftFunctor C n).map r.r), comp_zero]
   exact hE n _
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] in
 /-- A shift of a zero-detecting generator again detects zero. -/
 lemma isPaperGenerator_shift (G : C) (m : ℤ) (hG : IsPaperGenerator G) :
     IsPaperGenerator (G⟦m⟧) := by
@@ -134,6 +170,8 @@ lemma isPaperGenerator_shift (G : C) (m : ℤ) (hG : IsPaperGenerator G) :
   rw [← cancel_epi e.inv, comp_zero]
   exact hE (n - m) (e.inv ≫ f)
 
+omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+  [HasZeroObject D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D] in
 /-- A left adjoint with faithful right adjoint preserves zero detection.
 Faithfulness reflects zero objects; shift compatibility identifies the
 adjuncts. -/

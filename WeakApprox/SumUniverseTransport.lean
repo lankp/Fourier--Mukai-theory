@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.SumUniverse
 import WeakApprox.Recollement
 import Mathlib.CategoryTheory.Triangulated.Adjunction
@@ -14,9 +17,9 @@ For a triangulated equivalence `e : C ≌ D` whose two categories may have **dif
 universes**, the notions of `WeakApprox/SumUniverse.lean` for a fixed coproduct universe `w`
 correspond: compactness (`isCompactAb_functor_obj_iff`, in `SumUniverse.lean`), zero detection
 by the shifts (`isPaperGenerator_functor_obj_iff`), `Coprod.{w}` and `envelope.{w}`
-(`Coprod.map_obj`, `envelope_map_obj`), weak approximability (`satisfiesPaperWA_iff_of_equivalence`),
-and recollements (`Recollement.transport`).  With the small model of
-`WeakApprox/SmallModel.lean` this reduces statements about a locally `w`-small category to
+(`Coprod.map_obj`, `envelope_map_obj`), weak approximability
+(`satisfiesPaperWA_iff_of_equivalence`), and recollements (`Recollement.transport`).  With the small
+model of `WeakApprox/SmallModel.lean` this reduces statements about a locally `w`-small category to
 statements about a category with Hom universe `w`.
 
 ## Assumptions
@@ -171,7 +174,6 @@ noncomputable def transportTStructure (t : TStructure C) : TStructure D :=
         (Triangle.isoMk _ _ (Iso.refl _) (e.counitIso.app A).symm (Iso.refl _)
           (by simp) (by simp) (by simp)) }
 
-@[simp]
 theorem transportTStructure_le (t : TStructure C) (n : ℤ) (Y : D) :
     (transportTStructure e t).le n Y ↔ t.le n (e.inverse.obj Y) := Iff.rfl
 

@@ -34,6 +34,8 @@ Then, with every input proved:
   immersion (Stacks 086S, 03KS) and second map affine, and `lemma_4_4_of_factorization`;
 * **Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`) **as stated**
   (`prop_4_5_unconditional`, from `prop_4_5_of_lemma_4_4`);
+* **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`), "Moreover" clause:
+  `isRelativelyPerfect_of_etaleLocallyRelativelyPerfect`;
 * **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`) **as stated** (`thm_4_8_unconditional`,
   from `thm_4_8_of_lemma_4_4`).  Its hypothesis `hqa` (every étale `u : U' ⟶ X` from an affine is
   quasi-affine) is the case of GL26's Lemma 2.19 (`lem:quasi_affine_diagonal`) that the proof
@@ -92,6 +94,7 @@ theorem remark_4_2_1_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) 
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), unconditional: for `f`
 quasi-compact and quasi-separated and `X` quasi-compact, `Rf_*` carries `D^b_qc(Y)` into
 `D^b_qc(X)`. -/
+@[paper GL26 "lem:finite_coh_dim_implies_restriction_to_bounded"]
 theorem lemma_4_3_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : Dbqc Y E) :
@@ -105,6 +108,7 @@ for a quasi-affine morphism `f : Y ⟶ X` of quasi-compact quasi-separated algeb
 reflects boundedness on `D_qc(Y)` (`Spaces.RelPerfect.Lemma44Statement`).  Proof: the canonical
 factorization of Stacks 081X, the first map an open immersion (086S) and quasi-compact (03KS),
 the second affine; then `Spaces.RelPerfect.lemma_4_4_of_factorization`. -/
+@[paper GL26 "lem:quasi_affine_reflects_boundedness"]
 theorem lemma_4_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     RelPerfect.Lemma44Statement B S hS hZ := by
   intro Y X f hf _ hfqa
@@ -138,6 +142,7 @@ unconditional: for `f : Y ⟶ X` a morphism of qcqs spaces, `s : U ⟶ X` flat a
 a qcqs space, and the fibred square `s' : W ⟶ Y`, `f' : W ⟶ U`, if `E` is `f`-perfect then
 `L(s')^*E` is `f'`-perfect (`Spaces.RelPerfect.prop_4_5_of_lemma_4_4` with
 `lemma_4_4_unconditional` and its inputs proved). -/
+@[paper GL26 "prop:relative_perfect_smooth_locality_ascent"]
 theorem prop_4_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) (s : U ⟶ X) {s' : W ⟶ Y} {f' : W ⟶ U}
     (sq : IsPullback s' f' f s)
@@ -154,6 +159,7 @@ theorem prop_4_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`), unconditional: for `s : U
 ⟶ X` flat and surjective and the fibred square, if `L(s')^*E` is `f'`-perfect then `E` is
 `f`-perfect. -/
+@[paper GL26 "prop:relative_perfect_smooth_locality_descent"]
 theorem prop_4_6_unconditional {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) (s : U ⟶ X)
     {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s) (hsfl : IsFlatHom s)
     (hssurj : IsSurjective B S hS s.hom) {E : D B S hS Y} (hE : Spaces.Dqc Y E)
@@ -163,6 +169,7 @@ theorem prop_4_6_unconditional {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) 
 
 /-- **Corollary 4.7** (`cor:smooth_locally_f_perfect_implies_f_perfect`), unconditional
 (`Spaces.RelPerfect.cor_4_7` with its inputs proved). -/
+@[paper GL26 "cor:smooth_locally_f_perfect_implies_f_perfect"]
 theorem cor_4_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)
@@ -197,6 +204,7 @@ quasi-separated morphism.  Then `E ∈ D_qc(Y)` is `f`-perfect iff `Lq^*E` is `g
 commutative square `q ≫ f = g ≫ p` with `p : U ⟶ X`, `q : V ⟶ Y` étale surjective morphisms from
 quasi-compact quasi-separated schemes (`Spaces.RelPerfect.thm_4_8_of_lemma_4_4` with
 `lemma_4_4_unconditional`, `isQuasiAffineHom_of_isEtale_of_isAffine` and its inputs proved). -/
+@[paper GL26 "thm:relative_perf_iff_smooth_locally" "(main claim)"]
 theorem thm_4_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hfqc : IsQuasiCompact B S hS f.hom)
@@ -207,6 +215,22 @@ theorem thm_4_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Algebra
     (tag08FABound B S hS) (flatBaseChange B S hS) (tag08IN B S hS) (tag073BTwo B S hS)
     (affineQuasiSeparatedYoneda B S hS) (lemma_4_4_unconditional hZ) (quasiCompactSource B S hS)
     f hXqc hXqs hfqc hfqs (isQuasiAffineHom_of_isEtale_of_isAffine hZ hXqs) hE
+
+/-- **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`), "Moreover" clause, unconditional:
+let `f : Y ⟶ X` be a morphism of algebraic spaces with `X` quasi-compact quasi-separated and `Y`
+quasi-compact, and `E ∈ D_qc(Y)`.  If `Lq^*E` is `g`-perfect for every commutative square
+`q ≫ f = g ≫ p` with `p`, `q` étale surjective morphisms from quasi-compact quasi-separated
+schemes, then `E` is `f`-perfect (`Spaces.RelPerfect.isRelativelyPerfect_of_etaleLocally` with its
+inputs proved). -/
+@[paper GL26 "thm:relative_perf_iff_smooth_locally" "(moreover)"]
+theorem isRelativelyPerfect_of_etaleLocallyRelativelyPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)
+    {E : D B S hS Y} (hE : Spaces.Dqc Y E) (h : EtaleLocallyRelativelyPerfect f E) :
+    Spaces.IsRelativelyPerfect f E :=
+  RelPerfect.isRelativelyPerfect_of_etaleLocally hZ (tag08F4 B S hS) (tag08F5 B S hS)
+    (flatPullbackExact B S hS) (flatPullbackSupport B S hS) (supportEmpty B S hS)
+    (tag073B B S hS) (quasiCompactSource B S hS) f hXqc hXqs hYqc hE h
 
 /-- **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`) for `X` separated, unconditional
 (`Spaces.RelPerfect.thm_4_8_of_isAbsolutelySeparated` with its inputs proved). -/

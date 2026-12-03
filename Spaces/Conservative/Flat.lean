@@ -148,8 +148,7 @@ theorem isZero_of_isZero_modulePullback {X Y : AlgebraicSpaces B S hS} (f : Y �
 include hex hsupp hempty in
 /-- **Lemma 2.15, last clause** (`lem:zero_object_via_covers`): for `f : Y ⟶ X` faithfully
 flat (flat and surjective) and `E ∈ D(𝒪_X)` with `Hʲ(E)` quasi-coherent, `Hʲ(Lf^*E) ≅ 0`
-implies `Hʲ(E) ≅ 0`.  GL26 states it for `X` quasi-compact quasi-separated and `E ∈ D_qc(X)`;
-neither is needed. -/
+implies `Hʲ(E) ≅ 0`. -/
 theorem lemma_2_15_homology {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (j : ℤ)
     (hE : qcoh X ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) j).obj E))
@@ -200,14 +199,8 @@ equivalent:
 3. `Lf^*E ≅ 0` for some smooth surjective morphism `f : Y ⟶ X`;
 4. `Lf^*E ≅ 0` for some flat surjective morphism `f : Y ⟶ X`.
 
-The last clause of the lemma is `lemma_2_15_homology`.
-
-Deviation (stronger): `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it), and
-the last clause needs only `Hʲ(E)` quasi-coherent.
-
-Deviation (proof): "Faithfully flat" being "flat and surjective", (4) ⇒ (1) is Lemma 2.14
-(`lem:faithfully_flat_is_conservative`) itself; GL26 deduces it by composing with an étale
-presentation. -/
+The last clause of the lemma is `lemma_2_15_homology`.  As in GL26, (4) ⇒ (1) is Lemma 2.14
+(`lem:faithfully_flat_is_conservative`), "faithfully flat" being "flat and surjective". -/
 theorem lemma_2_15 {X : AlgebraicSpaces B S hS} (E : D B S hS X) (hE : Dqc X E) :
     List.TFAE
       [IsZero E,

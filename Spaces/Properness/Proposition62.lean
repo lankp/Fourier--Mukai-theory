@@ -7,7 +7,10 @@ import Spaces.Properness.Lemma57
 Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`), **Proposition 6.2**
 (`prop:stacky_all_coincide`): let `f : Y ⟶ X` be a proper morphism of Noetherian algebraic spaces
 and `E ∈ D^-_coh(Y)`.  Then `E` is `f`-perfect iff it is `f`-quasi-perfect, and in that case `E`
-has bounded cohomology.
+has bounded cohomology.  Moreover, if `f : Y ⟶ X` is any morphism of quasi-compact
+quasi-separated algebraic spaces and `E ∈ D_qc(Y)` is pseudo-coherent, bounded above and
+`f`-quasi-perfect, then `E` is `f`-perfect.  `Proposition62Statement` is the first part; the last
+claim is `isRelativelyPerfect_of_isQuasiPerfect` (`Spaces/Properness/Converse.lean`).
 
 ## What is proved
 
@@ -18,13 +21,14 @@ has bounded cohomology.
 * `isPseudoCoherent_of_dminusCoh`, `dqc_of_dminusCoh`: on a Noetherian space, `D^-_coh ⊆ D_qc` and
   every object of `D^-_coh` is pseudo-coherent (Stacks 08IK); `dminusCoh_of_isPseudoCoherent`:
   the converse.
-* `Proposition62Statement`: the paper's statement, as a `Prop`.
+* `Proposition62Statement`: the paper's statement, first part, as a `Prop`.
 
 ## The converse
 
-**`f`-quasi-perfect ⇒ `f`-perfect** is proved in `Spaces/Properness/Converse.lean`
-(`proposition_6_2_mpr`, and `proposition_6_2 : Proposition62Statement`), from Theorem 5.18
-(`thm:adjoint_dqc_for_f-quasi-perfect`), Lemma 5.10 and Lemma 6.1.
+**`f`-quasi-perfect ⇒ `f`-perfect** is proved in `Spaces/Properness/Converse.lean`: the last
+claim (`isRelativelyPerfect_of_isQuasiPerfect`), from Theorem 5.18
+(`thm:adjoint_dqc_for_f-quasi-perfect`), Lemma 5.10 and Lemma 6.1, and its special case
+`proposition_6_2_mpr`; `proposition_6_2 : Proposition62Statement`.
 
 ## Hypotheses
 
@@ -78,9 +82,10 @@ theorem dminusCoh_of_isPseudoCoherent (h08IK : Tag08IKInput B S hS)
   have h := (h08IK hZ Y hY ⟨E, hEq⟩).1 hE
   ⟨h.1, fun i => ⟨(h.2 i).toIsQuasicoherentOnSite, (h.2 i).toIsCoherentOnSite⟩⟩
 
-/-- **Proposition 6.2** (`prop:stacky_all_coincide`), the paper's statement: for a proper
-morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff
-it is `f`-quasi-perfect, and then `E` has bounded cohomology (`E ∈ D^b_coh(Y)`).  Proved in
+/-- **Proposition 6.2** (`prop:stacky_all_coincide`), the paper's statement, first part (the
+last claim is `isRelativelyPerfect_of_isQuasiPerfect`): for a proper morphism `f : Y ⟶ X` of
+Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect,
+and then `E` has bounded cohomology (`E ∈ D^b_coh(Y)`).  Proved in
 `Spaces/Properness/Converse.lean` (`proposition_6_2`); `proposition_6_2_mp_of_proposition_3_12` is
 the forward implication with the boundedness. -/
 def Proposition62Statement : Prop :=

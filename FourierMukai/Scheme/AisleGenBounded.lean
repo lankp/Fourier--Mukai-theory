@@ -1,6 +1,10 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import FourierMukai.Scheme.AisleGenBrutal
-import WeakApprox.StatementAudit
+import WeakApprox.Setup44
+import WeakApprox.Setup44Vanishing
+import WeakApprox.Lemma4323
+import WeakApprox.Proposition48
+import WeakApprox.Functoriality
 import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 
 /-! # Bounded complexes in a coproduct/extension closure -/

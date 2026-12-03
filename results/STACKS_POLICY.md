@@ -29,11 +29,12 @@ Three levels, coarse to fine:
 1. **`results/ASSUMPTIONS.md`** — the ledger.  Every Stacks input has a row with its
    tag and a status: `P` (proved here), `N` (derived from an explicit Neeman input),
    **`S` (supplied by AxiomMath/Stacks)**, `R` (bibliographic, not consumed).
-2. **`FourierMukai/Scheme/StacksInput.lean`** — the machine-readable register.  A
-   `Prop`-valued field per assumed statement, in `RelativeFM.StacksInterface`, each
-   carrying its tag number and the exact statement.  A file that consumes an assumed
-   Stacks statement takes one of those fields as a hypothesis; the dependency is then
-   visible in the theorem's type, not only in a comment.
+2. **The tagged inputs** — the machine-readable register: a `Prop` per AxiomMath theorem
+   used (`Spaces/AxiomMathInputs.lean`, the `Inputs.lean` of each area), carrying its tag
+   number, the AxiomMath declaration and the exact statement.  A theorem that consumes one
+   takes it as a hypothesis, so the dependency is visible in its type, not only in a comment;
+   `SpacesVerified` discharges it.  (The older register `Scheme/StacksInput.lean`,
+   in `RelativeFM.StacksInterface`, was deleted in wave 15 with no consumer left.)
 3. **Module docstrings** — a file whose mathematics rests on a Stacks tag says so in
    its header, with the tag number.
 
@@ -64,15 +65,15 @@ neither of which is a default build target:
 
 The list of Stacks tags the papers use, with the AxiomMath declaration for each, is
 [`results/AXIOMMATH_TAGS.md`](AXIOMMATH_TAGS.md); the fidelity audit of the definitions
-is [`results/AXIOMMATH_MAP.md`](AXIOMMATH_MAP.md).  The older interface
-`RelativeFM.StacksInterface` (`FourierMukai/Scheme/StacksInput.lean`) serves the
-abstract and affine layers and is retired as their results are restated over spaces.
+is [`results/AXIOMMATH_MAP.md`](AXIOMMATH_MAP.md).  What remains of the older interface
+`RelativeFM.StacksInterface` is `FourierMukai/Prelim/Stacks09SN.lean` (Stacks 09SN, discharged in
+`Spaces/Stacks/Tags.lean`).
 
 ## If Axiom's repository enters Mathlib or Lean
 
 Then the marks become imports, and the update is mechanical:
 
-* replace a `StacksInput` field by the imported declaration of the same statement;
+* replace a tagged input by the imported declaration of the same statement;
 * delete the corresponding `S` row from the ledger and move it to `P` with a note that
   it now comes from the library;
 * the theorems that took the field as a hypothesis lose it, since it is discharged by

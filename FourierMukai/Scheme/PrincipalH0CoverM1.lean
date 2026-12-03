@@ -1,6 +1,5 @@
 import FourierMukai.Scheme.SupportedCoproductM1
 import FourierMukai.Scheme.FreeDerivedCoverM1
-import FourierMukai.Scheme.ColimitHomologyM4
 
 /-!
 # The principal supported Neeman `H⁰` cover
@@ -293,7 +292,7 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
       A f (supportedGenerator A f) 0 0]
     exact hEpre
   have hEnv : envelope (supportedGenerator A f) (-2) 2 E := by
-    apply lemma31_2_mono (supportedGenerator A f) (a := 0) (b := 0)
+    apply envelope_mono (supportedGenerator A f) (a := 0) (b := 0)
       (a' := -2) (b' := 2) (by omega) (by omega)
     exact ObjectProperty.le_retractClosure _ E hEcop
   have hEb : (Recollement.AssemblyM6.affineDZStandardTStructure A f).le 0 E := by

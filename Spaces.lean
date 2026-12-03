@@ -10,6 +10,7 @@ import Spaces.AppendixA.Support
 import Spaces.Audit
 import Spaces.AxiomMathInputs
 import Spaces.BaseChange.Cube
+import Spaces.BaseChange.TorIndependence
 import Spaces.BaseChange.Lemma102
 import Spaces.BaseChange.ThetaSquare
 import Spaces.BaseChangeAdjoints.BetaCube

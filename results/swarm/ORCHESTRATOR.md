@@ -143,11 +143,13 @@ to you.
    `python3 scripts/progress.py` and `python3 scripts/todo.py` whenever a wave closes (and after any merge that
    changes `COVERAGE.md`, the baseline or the SWARM log); commit it with the docs.
 
-14. **Deviations**: each difference between a Lean statement or proof and the manuscripts in
-   `manuscripts/` is a paragraph of the result's docstring
-   (`Deviation (statement|proof|stronger):`), named in the worker's report, and an entry of the
-   hand-written `results/SUGGESTIONS.md`.  When a wave session ends, check that the docstrings
-   of its results are current, add what is new to that file, and remove what no longer holds.
+14. **Differences** (hard rule 3): the Lean follows the manuscripts; a difference is not an end
+   state.  While work is in progress, a difference is one `Deviation (statement|proof):`
+   paragraph of the result's docstring, named in the worker's report and listed in
+   `results/TODO.md`; it is removed by formalizing what is missing or by a change of the
+   manuscript that the maintainer makes.  A more general form is a tagged variant next to the
+   declaration as printed.  When a wave session ends, check that no such paragraph remains in
+   its results.
 
 15. **A new version of a manuscript.**  The manuscripts in `manuscripts/` are the reference.
    When the maintainer sends a new version: (a) replace `manuscripts/<paper>/` in one commit;
@@ -156,9 +158,8 @@ to you.
    label, renumber, and correct the numbers in docstrings (`scripts/check_docs.py`); (d) for
    each statement that differs from its Lean rendering, give a direct task: adapt the Lean
    statement and proof, keep the old declaration only if another result still uses it, re-pin
-   (the orchestrator re-records a changed pin and says so in the commit); (e) remove the entries
-   of `results/SUGGESTIONS.md` and the deviation paragraphs that no longer describe a
-   difference; (f) run `scripts/verify_all.sh` again on the result.  New machinery of a section
+   (the orchestrator re-records a changed pin and says so in the commit); (e) remove the deviation
+   paragraphs that no longer describe a difference; (f) run `scripts/verify_all.sh` again on the result.  New machinery of a section
    is formalized first, then the results that depend on it, and nothing downstream is merged
    until the pins of the results that cite the section are identical or deliberately re-recorded.
 
@@ -209,8 +210,8 @@ to you.
 
 * The `Type`-valued compactness `RelativeFM.IsCompact` is uninhabited; compactness
   is `RelativeWeakApprox.IsCompactAb` (`Prelim/CompactnessAudit.lean`).
-* `StacksInterface.KoszulScalarSupportInput` is false for every nonzero ring
-  (`Scheme/KoszulInputs.lean`); wave 4 repairs the endpoints that used it.
+* `StacksInterface.KoszulScalarSupportInput` was false for every nonzero ring (refuted in wave
+  4, deleted since); a named input can be false: check that it can hold before relying on it.
 * Always check non-vacuity yourself; workers' reports have twice been right about
   everything except whether the hypotheses can hold.
 * Merge conflicts in `FourierMukai.lean`, `FourierMukai/Audit.lean` and

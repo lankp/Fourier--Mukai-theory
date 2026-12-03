@@ -25,6 +25,15 @@ isomorphism.  Thus a source is not asserted to be unique: it can be replaced
 by any isomorphic object belonging to `P`.  The version `isoSource` assumes
 that `P` is closed under isomorphisms; `transportSource` instead takes the
 membership of the new source as an explicit argument.
+
+## Main definitions
+
+* `RelativeWeakApprox.PLift`: Definition 4.5: A `P`-lift of `f' : E' ⟶ iStar.obj Y` consists of an
+  object `source` in `P`, a morphism `q : source ⟶ Y`.
+
+## Main results
+
+* `RelativeWeakApprox.PLift.comm'`: The commuting condition with the isomorphism on the other side.
 -/
 
 @[expose] public section

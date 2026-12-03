@@ -9,9 +9,9 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrian
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §5
 (`sec:quasi-perfect`):
 
-* **Proposition 5.6** (`prop:preservation_of_perfect`): let `S` be a quasi-compact
-  quasi-separated algebraic space, `f_i : Y_i ⟶ S` morphisms and `p_i` the projections of
-  `Y₁ ×_S Y₂`.  For `E ∈ D_qc(Y₁ ×_S Y₂)`: `E` is `p₂`-quasi-perfect iff
+* **Proposition 5.6** (`prop:preservation_of_perfect`): let `S` be a quasi-compact quasi-separated
+  algebraic space, `f_i : Y_i ⟶ S` morphisms of quasi-compact quasi-separated algebraic spaces and
+  `p_i` the projections of `Y₁ ×_S Y₂`.  For `E ∈ D_qc(Y₁ ×_S Y₂)`: `E` is `p₂`-quasi-perfect iff
   `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)` (`proposition_5_6`).
 
 ## What is proved
@@ -40,13 +40,6 @@ product `G = Lp₁^*G₁ ⊗^L Lp₂^*G₂` of compact generators `G_i` of `D_qc
 Stacks 08IN) is perfect (09JB).  By Lemma 5.4, `G` is a compact generator of
 `D_qc(Y₁ ×_S Y₂)`, so its thick envelope is `Perf(Y₁ ×_S Y₂)` (GL26 Lemma A.9: 0GFD with 0AED;
 GL26 cites 09SR and 09M8), and the property holds for every perfect object.
-
-## Deviations
-
-Deviation (statement): `Y₁` and `Y₂` are assumed quasi-compact and quasi-separated; GL26 assumes
-only `S` quasi-compact quasi-separated.  `f`-quasi-perfectness (Definition 5.1, `def:quasi_perf`)
-is defined for morphisms of quasi-compact quasi-separated algebraic spaces, and the proof uses
-compact generators of `D_qc(Y_i)` (Stacks 09IY).
 
 ## Rendering
 
@@ -212,13 +205,13 @@ theorem isQuasiPerfect_of_compactGenerator {Y X : AlgebraicSpaces B S hS} (f : Y
         (Dbcoh.forall_shift_hom_eq_zero_iff Y Set.univ G' F n).1 (hF n) g
     exact IsZero.of_full_of_faithful_of_isZero (ιZ Y Set.univ) F h0
   -- the thick envelope of `G` is `Perf(Y)`
-  have henv := lemma_A_9_triangEnvelope h0AED h0GFD Y hYqc hZ hYqs Set.univ hT hTc G' hGp hGg
+  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hYqc hZ hYqs Set.univ hT hTc G' hGp hGg
   have hle : (ObjectProperty.singleton G').triangEnvelope ≤ pushTensorPerfZ f E := by
     rw [ObjectProperty.triangEnvelope_le_iff, ObjectProperty.singleton_le_iff]
     exact h
   let P' : DqcZ Y Set.univ := ⟨⟨P, hPq Y P hP⟩, fun _ => Set.subset_univ _⟩
   have hP' : IsCompactObject.{u} P' :=
-    (lemma_A_9_isCompactObject_iff h0AED Y hYqc hZ hYqs Set.univ hT hTc P').2 hP
+    (isCompactObject_iff_isPerfect h0AED Y hYqc hZ hYqs Set.univ hT hTc P').2 hP
   exact hle P' (by rw [henv]; exact hP')
 
 end Generator

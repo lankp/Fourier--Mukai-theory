@@ -2,7 +2,7 @@
 Copyright (c) 2026 Formalization of Lank--Pauwels.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import FourierMukai.Prelim.Generation
+import Mathlib.CategoryTheory.Triangulated.Generators
 import FourierMukai.Prelim.Triangulated
 import Mathlib.CategoryTheory.Triangulated.Adjunction
 import Mathlib.CategoryTheory.Adjunction.Limits

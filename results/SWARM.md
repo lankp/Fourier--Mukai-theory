@@ -62,27 +62,25 @@ Briefs of finished waves: `results/swarm/archive/`.
 
 ## Current state
 
-Every numbered result of GL26 and LP26 is proved against the manuscripts in `manuscripts/`
-(`results/COVERAGE.md`); the only open item is the paper's Question 1.1 (`results/TODO.md`).
-The end-to-end verification is recorded in `results/VERIFICATION_RUN.md`.
+Every numbered result of GL26 and LP26 has a Lean declaration with the statement as printed in
+`manuscripts/`, proved along the manuscript's route (`results/COVERAGE.md`).  The open items are
+in `results/TODO.md`: the three finite-tor-dimension clauses of GL26 Lemmas 2.21, 2.23 and 2.24
+(through Neeman's Theorem 6.10), the as-printed forms of Lemma 10.2, Proposition 10.5 and
+Definition C.3, and the remaining tags.  The end-to-end verification is recorded in
+`results/VERIFICATION_RUN.md`.
 
-Wave 15 (briefs in `results/swarm/wave15/`):
+Wave 15 (briefs in `results/swarm/wave15/`; finished ones in `results/swarm/archive/wave15/`).
+Merged: the round trips of GL26 §§2-6, 8, §§1, 7, 9-12 and the appendices, and LP26; Mathlib's
+conventions and tags for `FourierMukai/Prelim/`, `WeakApprox/`, `Spaces/LP26/`,
+`Spaces/Supported/`, `Spaces/AppendixA/`; GL26 Lemmas A.8, A.9 by the manuscript's proofs; LP26
+Lemma 5.7 by LP26's route; the pruning of the older layers (73 modules).
 
 | task | session | content |
 |---|---|---|
-| `wave15/roundtrip-2-6-8` | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) | every result of GL26 §§2–6, 8: Lean statement and docstring read against the manuscript; deviation paragraphs and `results/SUGGESTIONS.md` entries brought in line |
-| `wave15/roundtrip-7-12-app` | `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) | the same for GL26 §§1, 7, 9–12 and the appendices |
-| `wave15/roundtrip-lp26` | `session_0111iGd5nb7MnPH6FhAQCYb3` | the same for every numbered result of LP26 |
-| `wave15/mathlib-prelim` (merged), then `wave15/appendix-a-gluing` | `session_0111iGd9YcbdrvRtNqWY7qrE` | merged: Mathlib's conventions, the manuscript's statements and routes, and tags for `FourierMukai/Prelim/` (48 renames, `renames/Prelim.tsv`); follow-up on `wave15/mathlib-prelim-2`: Lemma 7.17 (1) by the manuscript's route, strictness of `Triang` |
+| `wave15/neeman-thm610` | `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) | Neeman's Theorem 6.10 for Noetherian algebraic spaces and GL26 Lemmas 2.21(1), 2.23 (first part, case (1)), 2.24 (last clause) |
+| `wave15/mathlib-sections-7-12` | `session_0111iGd6z8BVNkQUPrFwevgT` | tags, names, style for GL26 §§1, 7, 9-12 and the appendices; as-printed forms of Definition 12.1, Lemmas 10.2, 12.7, Proposition 10.5, Definition C.3 |
+| verifier | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent, full build) | full builds and the verified baseline at each merge |
 
-| `wave15/appendix-a-gluing` | same session, next | GL26 Lemmas A.8 and A.9 by the manuscript's proofs (gluing, then induction) |
-
-Idle and available: `session_0111iGd6z8BVNkQUPrFwevgT`, `session_0111iGd7qX2NwQjzQentY6ty`.
-
-Next, in this order:
-
-1. `FourierMukai/Prelim/`, then the other Mathlib-only directories, one task per directory (ORCHESTRATOR.md, procedure 16);
-2. `Spaces/` and `SpacesVerified/`, directory by directory, each after the check of its
-   statements against the manuscript is merged;
-3. `scripts/verify_all.sh` on the result;
-4. pruning of the older layers (`FourierMukai/Paper/`, `FourierMukai/Scheme/`) and publication.
+Next: the remaining directories to Mathlib's conventions and tags (ORCHESTRATOR.md, procedure 16),
+`scripts/verify_all.sh` on the result, then the pilot (public verification and tags of GL26 and
+LP26).

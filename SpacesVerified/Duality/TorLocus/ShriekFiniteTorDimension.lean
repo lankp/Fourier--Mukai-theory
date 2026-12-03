@@ -6,6 +6,7 @@ import SpacesVerified.Duality.FlatBoundedBaseChange
 import SpacesVerified.Duality.TorLocus.Localizing
 import SpacesVerified.Duality.TorLocus.CoproductInduction
 import SpacesVerified.PerfectLocus.MorphismDescent
+import SpacesVerified.Duality.FiniteTorDimension
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactPointSpace
 import StacksFrontier.AlgebraicGeometry.Spaces.AlternatingCech.DiagonalComplementQuasiSeparated
 
@@ -23,8 +24,9 @@ base-change theorem and the functor f^!*, arXiv:1406.7599 ([Nee23]), Proposition
 
 The Lean names follow `SpacesVerified/Duality/ShriekBaseChange.lean`: the square is
 `sq : IsPullback u f' f v` with `f : Y ⟶ X` compactified by `c`, `v : X' ⟶ X` flat, and the
-hypothesis is on the base change `f' : Y' ⟶ X'` (GL26's `f`).  "Of finite tor-dimension" is
-rendered as `Space.IsPerfect` (Stacks 068B).
+hypothesis is on the base change `f' : Y' ⟶ X'` (GL26's `f`).  The statement as printed is
+`isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension`; it reduces to the form with `f'`
+perfect by Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`).
 
 ## Proof ([Nee23], Proposition 11.13 (i), through Theorem 6.10)
 
@@ -191,13 +193,12 @@ theorem isIso_shriekBaseChange_app_of_isPerfect (hXN : IsNoetherian B S hS hZ X.
   exact IsIso.comp_isIso' (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ (Iso.isIso_hom _) E) hγ
 
 include hZ in
-/-- **GL26 Lemma 2.23, first part, case (1)** (`lem:neeman188`; [Nee23], Proposition 11.13 (i)):
-for a cartesian square of 1-morphisms of `(Sp/S)_{Noeth,sep,fp}` with `u`, `v` flat and the base
-change `f'` of `f` of finite tor-dimension (rendered as `Space.IsPerfect f'.hom`, Stacks 068B), and
-a compactification `c` of `f` defining `f^!`, the base change morphism `Lu^*f^! ⟶ f'^!Lv^*`
-(`shriekBaseChange`) is an isomorphism on all of `D_qc(X)`
-(`isIso_shriekBaseChange_app_of_isPerfect`; `u` is flat as a base change of `v`). -/
-@[paper GL26 "lem:neeman188" "first part, (1)"]
+/-- **GL26 Lemma 2.23, first part, case (1), for `f'` perfect** (`lem:neeman188`; [Nee23],
+Proposition 11.13 (i)): for a cartesian square of 1-morphisms of `(Sp/S)_{Noeth,sep,fp}` with `u`,
+`v` flat and the base change `f'` of `f` perfect, and a compactification `c` of `f` defining
+`f^!`, the base change morphism `Lu^*f^! ⟶ f'^!Lv^*` (`shriekBaseChange`) is an isomorphism on all
+of `D_qc(X)` (`isIso_shriekBaseChange_app_of_isPerfect`; `u` is flat as a base change of `v`). -/
+@[paper GL26 "lem:neeman188" "first part (1), f perfect"]
 theorem isIso_shriekBaseChange_app_of_isFlat_of_isPerfect (hf : IsNoethSepFpHom hZ f)
     (_hf' : IsNoethSepFpHom hZ f') (hu : IsNoethSepFpHom hZ u) (hv : IsNoethSepFpHom hZ v)
     (_huf : IsFlat B S hS u.hom) (hvf : IsFlat B S hS v.hom)
@@ -206,8 +207,26 @@ theorem isIso_shriekBaseChange_app_of_isFlat_of_isPerfect (hf : IsNoethSepFpHom 
   isIso_shriekBaseChange_app_of_isPerfect sq c hf.noetherian_target hv.noetherian_source
     hf.noetherian_source hu.noetherian_source hvf hv.finitePresentation.1 hf'perf E
 
+include hZ in
+/-- **GL26 Lemma 2.23, first part, case (1)** (`lem:neeman188`; [Nee23], Proposition 11.13 (i)):
+for a cartesian square of 1-morphisms of `(Sp/S)_{Noeth,sep,fp}` with `u`, `v` flat and the base
+change `f'` of `f` of finite tor-dimension, and a compactification `c` of `f` defining `f^!`, the
+base change morphism `Lu^*f^! ⟶ f'^!Lv^*` (`shriekBaseChange`) is an isomorphism on all of
+`D_qc(X)`.  `f'` is perfect by Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`). -/
+@[paper GL26 "lem:neeman188" "(first part, (1))"]
+theorem isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension (hf : IsNoethSepFpHom hZ f)
+    (hf' : IsNoethSepFpHom hZ f') (hu : IsNoethSepFpHom hZ u) (hv : IsNoethSepFpHom hZ v)
+    (huf : IsFlat B S hS u.hom) (hvf : IsFlat B S hS v.hom) (hftd : HasFiniteTorDimension f')
+    (E : (Spaces.Dqc X).FullSubcategory) :
+    IsIso ((shriekBaseChange sq c hf.noetherian_target hv.noetherian_source hvf).app E) :=
+  isIso_shriekBaseChange_app_of_isFlat_of_isPerfect sq c hf hf' hu hv huf hvf
+    (isPerfect_of_hasFiniteTorDimension hZ f' hf'.noetherian_target
+      (isFiniteType_of_isNoethSepFpHom hf').1 hftd) E
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isPerfect_of_isPullback
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat_of_isPerfect
+#print axioms
+  RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension

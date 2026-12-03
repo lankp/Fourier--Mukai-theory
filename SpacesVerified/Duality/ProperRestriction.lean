@@ -370,6 +370,7 @@ with `g : X ⟶ Z` proper between Noetherian spaces and `v : Y ⟶ Z` a quasi-co
 the base change map `Lu^*g^×E ⟶ f^×Lv^*E` (Stacks 0E5D, `upperTimesBaseChange`) is an
 isomorphism for every `E ∈ D^+_qc(Z)`: the fibre of the unit `E ⟶ Rv_*Lv^*E` lies in
 `D^+_qc(Z)` and vanishes on `Y`, so `isZero_pull_upperTimes_of_isProper` applies. -/
+@[paper GL26 "lem:neeman188" "second part (2), v a quasi-compact open immersion"]
 theorem isIso_upperTimesBaseChange_app_of_isOpenImmersion (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hv : IsOpenImmersion B S hS v.hom)

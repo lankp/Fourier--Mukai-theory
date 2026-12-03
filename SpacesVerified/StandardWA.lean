@@ -22,7 +22,7 @@ they hold with axioms `propext`, `Classical.choice`, `Quot.sound` only:
   `corollary_1_2_int_witness_unconditional`).
 
 `Spaces/LP26/StandardWA.lean` adds no tagged input: its inputs are those of
-`Spaces.LP26.proposition_5_8` and `corollary_1_2`, and Stacks 08FA (2) (`Tag08FABoundInput`,
+`Spaces.LP26.satisfiesWA_of_isElementaryDistinguishedSquare` and `satisfiesWA_of_qcqs`, and Stacks 08FA (2) (`Tag08FABoundInput`,
 `tag08FABound`), all proved in `SpacesVerified/LP26Inputs.lean`.  The instance hypotheses that
 `D_QCoh(𝒪_X)` and `D_T(𝒪_X)` are triangulated (Stacks 06UQ and `SupportTriangulatedInput`, both
 proved) are supplied by the local instances `isTriangulated_qcohDerived'`,
@@ -64,7 +64,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 distinguished square `(U ⊆ X, V ⟶ X)` of quasi-compact quasi-separated algebraic spaces, if `U`
 and `V` satisfy standard W.A. (Definition 5.3), so does `X`: for every closed `S ⊆ |X|` with
 quasi-compact complement there are weak approximation data on `D_{qc,S}(X)` whose `t`-structure
-is the standard one (`Spaces.LP26.proposition_5_8_standard` with its inputs proved). -/
+is the standard one (`Spaces.LP26.satisfiesStandardWA_of_isElementaryDistinguishedSquare` with its inputs proved). -/
 theorem proposition_5_8_standard_unconditional {X : AlgebraicSpaces B S hS}
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Uo : Subfunctor X.1} {fV : V ⟶ X.1}
     (hsq : IsElementaryDistinguishedSquare B S hS X.2 Uo fV)
@@ -75,7 +75,7 @@ theorem proposition_5_8_standard_unconditional {X : AlgebraicSpaces B S hS}
     (hU : SatisfiesStandardWA (edsOpenSpace hsq))
     (hY : SatisfiesStandardWA (edsEtaleSpace hsq)) :
     SatisfiesStandardWA X :=
-  proposition_5_8_standard (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
+  satisfiesStandardWA_of_isElementaryDistinguishedSquare (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
     (pullbackSupport B S hS) (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS)
     (openImmersionCounit B S hS) (perfectPullback B S hS) (tag08F3 B S hS)
     (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) tag079Q tag0A8G
@@ -88,12 +88,12 @@ theorem proposition_5_8_standard_unconditional {X : AlgebraicSpaces B S hS}
 unconditional: a quasi-compact quasi-separated algebraic space `X` satisfies **standard W.A.**
 (Definition 5.3): for every closed `S ⊆ |X|` with quasi-compact complement there are weak
 approximation data on `D_{qc,S}(X)` whose `t`-structure is the standard one
-(`Spaces.LP26.corollary_1_2_standard` with its inputs proved). -/
+(`Spaces.LP26.satisfiesStandardWA_of_qcqs` with its inputs proved). -/
 theorem corollary_1_2_standard_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     SatisfiesStandardWA X :=
-  corollary_1_2_standard (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
+  satisfiesStandardWA_of_qcqs (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS)
     (pullbackSupport B S hS) (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS)
     (openImmersionCounit B S hS) (perfectPullback B S hS) (tag08F3 B S hS)
     (supportedDirectSums B S hS) (tag0AEC B S hS) (tag0AED B S hS) tag079Q tag0A8G
@@ -105,7 +105,7 @@ theorem corollary_1_2_standard_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (tag06Z0Qcoh B S hS) (tag06Z0 B S hS) (tag07TY B S hS) hZ X hXqc hXqs
 
 /-- Non-vacuity of `proposition_5_8_standard_unconditional`
-(`Spaces.LP26.proposition_5_8_standard_nonVacuity`): for every quasi-separated `X₀` the square
+(`Spaces.LP26.satisfiesStandardWA_of_isElementaryDistinguishedSquare_nonVacuity`): for every quasi-separated `X₀` the square
 `(⊤ ⊆ X, ⊤.ι)` on the empty open subspace `X` of `X₀` meets every hypothesis. -/
 theorem proposition_5_8_standard_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X₀ : AlgebraicSpaces B S hS) (hX₀qs : IsAbsolutelyQuasiSeparated B S hS hZ X₀.1) :
@@ -115,11 +115,11 @@ theorem proposition_5_8_standard_nonVacuity_unconditional (hZ : B.Contains (⊤_
       IsQuasiCompactSpace B S hS (⊤ : Subfunctor X.1).toFunctor ∧
       IsAbsolutelyQuasiSeparated B S hS hZ (⊤ : Subfunctor X.1).toFunctor ∧
       SatisfiesStandardWA (edsOpenSpace hsq) ∧ SatisfiesStandardWA (edsEtaleSpace hsq) :=
-  proposition_5_8_standard_nonVacuity (supportEmpty B S hS) (edsTop B S hS)
+  satisfiesStandardWA_of_isElementaryDistinguishedSquare_nonVacuity (supportEmpty B S hS) (edsTop B S hS)
     (openSubspaceQuasiCompact B S hS) hZ X₀ hX₀qs
 
 /-- Non-vacuity of `corollary_1_2_standard_unconditional`
-(`Spaces.LP26.corollary_1_2_standard_nonVacuity`): a non-empty affine object `T₀` of the site
+(`Spaces.LP26.satisfiesStandardWA_of_qcqs_nonVacuity`): a non-empty affine object `T₀` of the site
 represents a non-empty quasi-compact quasi-separated algebraic space satisfying standard W.A.;
 such objects exist over `Spec ℤ` (`corollary_1_2_int_witness_unconditional`). -/
 theorem corollary_1_2_standard_nonVacuity_unconditional
@@ -129,7 +129,7 @@ theorem corollary_1_2_standard_nonVacuity_unconditional
       IsQuasiCompactSpace B S hS (Affine.space T₀).1 ∧
       IsAbsolutelyQuasiSeparated B S hS (containsTerminal B) (Affine.space T₀).1 ∧
       SatisfiesStandardWA (Affine.space T₀) :=
-  corollary_1_2_standard_nonVacuity (tag06UQ B S hS) (supportTriangulated B S hS) containsTerminal
+  satisfiesStandardWA_of_qcqs_nonVacuity (tag06UQ B S hS) (supportTriangulated B S hS) containsTerminal
     (tag08FA B S hS) (tag08F4 B S hS) (tag0AFJ B S hS) (pullbackSupport B S hS)
     (pullbackDisjoint B S hS) (etaleRestrictionSupport B S hS) (openImmersionCounit B S hS)
     (perfectPullback B S hS) (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0AEC B S hS)

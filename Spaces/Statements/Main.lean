@@ -62,24 +62,23 @@ def theorem_1_3Statement : Prop :=
           ∀ A : D B S hS X, DbCoh X A → DbCoh Y (tensorObj E ((pull f).obj A)),
           IsQuasiPerfect f E]
 
-/-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`).  In Setup 2.20
-(`t : T ⟶ S'` a morphism of Noetherian algebraic spaces, `f_i : Y_i ⟶ S'` proper flat), if
-`K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` is relatively perfect over `Y₁` (resp. over `Y₂`), then
-`L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` (resp. over `Y₂ ×_{S'} T`), i.e. perfect
-relative to the projection of `(Y₁ ×_{S'} T) ×_T (Y₂ ×_{S'} T)` onto that factor.
+/-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`).  Let
+`t : T ⟶ S'` be a morphism of Noetherian algebraic spaces and `f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'`
+proper morphisms with `f₂` (resp. `f₁`) flat.  If `K ∈ D_qc(Y₁ ×_{S'} Y₂)` is relatively perfect
+over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` (resp. over
+`Y₂ ×_{S'} T`), i.e. perfect relative to the projection of `(Y₁ ×_{S'} T) ×_T (Y₂ ×_{S'} T)`
+onto that factor.
 
 Supersedes `RelativeFM.corollary_6_18` of `Paper/Statements.lean` (an interface rendering over
 an abstract base-change square).  No gap. -/
 def corollary_6_18Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),
-    IsNoetherianSpace hZ S' → IsNoetherianSpace hZ T →
-    IsProperHom f₁ → IsFlatHom f₁ → IsProperHom f₂ → IsFlatHom f₂ →
-    ∀ K : D B S hS (pullback f₁ f₂), DbCoh _ K →
-      (IsRelPerfOverFst f₁ f₂ K →
+    IsNoetherianSpace hZ S' → IsNoetherianSpace hZ T → IsProperHom f₁ → IsProperHom f₂ →
+      (IsFlatHom f₂ → ∀ K : D B S hS (pullback f₁ f₂), Dqc _ K → IsRelPerfOverFst f₁ f₂ K →
           IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)) ∧
-        (IsRelPerfOverSnd f₁ f₂ K →
+        (IsFlatHom f₁ → ∀ K : D B S hS (pullback f₁ f₂), Dqc _ K → IsRelPerfOverSnd f₁ f₂ K →
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K))
 
@@ -206,8 +205,9 @@ on `Perf`.
 
 `Φ` is a functor between the full subcategories `D_qc(Y_i)` of `D(𝒪_{Y_i})`, exact for their
 triangulated structures (Stacks 06UQ; the instances are hypotheses), and "preserves coproducts"
-is for `Type u`-indexed ones.  GL26 quotes Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, and
-Neeman 1996, Theorem 5.1.  No gap. -/
+is for `Type u`-indexed ones.  GL26 proves (1) ⇒ (2) ⇒ (3) ⇒ (4) directly (also citing
+Canonaco–Haesemeyer–Neeman–Stellari, Theorem B) and (4) ⇒ (1) by Neeman 1996, Theorem 5.1, and
+Lemma 2.5. -/
 def remark_2_6Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y₁ Y₂ : AlgebraicSpaces B S hS},
     IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →

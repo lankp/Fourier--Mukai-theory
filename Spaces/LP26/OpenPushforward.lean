@@ -1,6 +1,9 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Inputs
-import Spaces.BaseChange.Inputs
+import Spaces.BaseChange.TorIndependence
 import Spaces.Supported.CompactGeneration
 import StacksFrontier.AlgebraicGeometry.Spaces.EtaleSupportInvariance
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModulePullbackBounded
@@ -18,8 +21,8 @@ spaces with `X` quasi-compact,
 3. for any open `V ⊆ |U|`, the same holds for the restriction
    `Rj_* : D_{qc,|U| ∖ V}(U) ⥤ D_{qc,|X| ∖ V}(X)`.
 
-`lemma_5_7` states 1–2 and the fact that `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into
-`D_{qc,|X| ∖ V}(X)`; `lemma_5_7_supported` states 1–2 for the restricted functor.
+`push_of_isOpenImmersion` states 1–2 and the fact that `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into
+`D_{qc,|X| ∖ V}(X)`; `push_of_isOpenImmersion_supported` states 1–2 for the restricted functor.
 
 ## Proof
 
@@ -36,7 +39,9 @@ LP26's proof, step by step.  An open immersion is a monomorphism, hence quasi-se
   Proposition 3.9.2 (`exists_nonneg_forall_isLE_push_obj`) there is `r ≥ 0` with
   `Rj'_* D^{≤ 0}_qc(U ×_X W) ⊆ D^{≤ r}(W)`.  For `E ∈ D^{≤ 0}_qc(U)`, `L(s')^*E` lies in
   `D^{≤ 0}_qc(U ×_X W)` (Stacks 08F4, `Spaces.Tag08F4Input`, and the right t-exactness of `L(-)^*`),
-  and `Ls^* Rj_* E ≅ Rj'_* L(s')^* E` by Stacks 08IR (`BaseChange.FlatBaseChangeInput`), so
+  and, `s` being flat, the square is Tor independent (Stacks 08IP,
+  `Mates.TorIndependentOfFlatInput`, `Mates.TorIndependentSymmInput`), so `Ls^* Rj_* E ≅ Rj'_* L(s')^* E` by Stacks 08IR
+  (`Mates.Tag08IRInput`) and
   `Ls^* Rj_* E ∈ D^{≤ r}(W)`.  As `s` is étale, `Hⁱ(Ls^* Rj_* E)` is the restriction of
   `Hⁱ(Rj_* E)` to `W` (`smallEtaleDerivedModulePullbackIsoEtale`,
   `Functor.mapDerivedCategoryHomologyIso`); its support
@@ -47,12 +52,12 @@ LP26's proof, step by step.  An open immersion is a monomorphism, hence quasi-se
 * The support (`push_dqcSupported`).  For `E ∈ D_{qc,|U| ∖ V}(U)`, let `ι : V ⟶ U` be the open
   subspace with points `V` (Stacks 03BZ, AxiomMath's `openSubspaceOfPoints`) and `v = ι ≫ j`, the
   open immersion of the open subspace of `X` with points `j(V)`.  As `v` factors through the
-  monomorphism `j`, the base change of `j` along `v` is the identity of `V`; by Stacks 08IR
-  `Lv^* Rj_* E ≅ R(𝟙)_* Lι^* E`, and `Lι^* E`, the restriction of `E` to `V`, is
+  monomorphism `j`, the base change of `j` along `v` is the identity of `V`; `v` being flat (étale),
+  by Stacks 08IR `Lv^* Rj_* E ≅ R(𝟙)_* Lι^* E`, and `Lι^* E`, the restriction of `E` to `V`, is
   zero (Stacks 08GF, 04K5, `PullbackDisjointInput`).  An object whose restriction along the étale
   `v` vanishes is supported off `|v|(|V|) = j(V)` (`EtaleRestrictionSupportInput`).
-* The restricted statements of `lemma_5_7_supported` follow, since coproducts and the bound are
-  computed in `D(𝒪)`.
+* The restricted statements of `push_of_isOpenImmersion_supported` follow, since coproducts and the
+  bound are computed in `D(𝒪)`.
 
 ## Rendering and differences from LP26
 
@@ -70,17 +75,14 @@ LP26's proof, step by step.  An open immersion is a monomorphism, hence quasi-se
   `exists_nonneg_forall_isLE_push_obj` is stated for algebraic spaces, so this is not needed.
   LP26 deduces `L(s')^*E ∈ D^{≤ 0}` from the flatness of `s'`; the derived pullback along any
   morphism is right t-exact (AxiomMath's `isLE_smallEtaleDerivedModulePullback_obj`).
-* LP26 applies Stacks 08IR to the squares above because the base changes `s` and `v` are flat
-  (so the squares are Tor independent).  The AxiomMath form of 08IR used here
-  (`BaseChange.FlatBaseChangeInput`, Stacks 0A1K) asks instead that the pushed morphism `j` be
-  flat, which it is, being an open immersion; the isomorphisms are the same base change maps.
 
 ## Assumptions
 
 `Spaces.Tag08FAInput`, `Spaces.Tag08F4Input`, the tagged AxiomMath inputs `Tag08FBInput`,
 `Tag08FABoundInput`, `SupportEmptyInput`, `PullbackDisjointInput`,
-`EtaleRestrictionSupportInput` (`Spaces/LP26/Inputs.lean`) and `BaseChange.FlatBaseChangeInput`
-(`Spaces/BaseChange/Inputs.lean`); nothing else.
+`EtaleRestrictionSupportInput` (`Spaces/LP26/Inputs.lean`) and `Mates.Tag08IRInput`,
+`Mates.TorIndependentOfFlatInput`, `Mates.TorIndependentSymmInput`
+(`Spaces/BaseChange/TorIndependence.lean`); nothing else.
 -/
 
 noncomputable section
@@ -154,11 +156,12 @@ variable {U X : AlgebraicSpaces B S hS} (j : U ⟶ X)
 /-- **Support under `Rj_*`** (part of Lemma 5.7, `lem:qcqs_open_pushforward`): for `j` a
 quasi-compact open immersion and `V ⊆ |U|` open, `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into
 `D_{qc,|X| ∖ j(V)}(X)`.  LP26's argument: with `v : V ⟶ X` the open subspace with points `j(V)`,
-the base change of `j` along `v` is the identity of `V`, so by flat base change (Stacks 08IR)
+the base change of `j` along `v` is the identity of `V`, and `v` is flat, so by Stacks 08IR
 `Lv^* Rj_* E` is the restriction of `E` to `V`, which is zero; hence `Rj_* E` is supported on
 `|X| ∖ j(V)`.  `Rj_* E ∈ D_qc(X)` is Stacks 08FA (1). -/
-theorem push_dqcSupported (h08FA : Tag08FAInput B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hdisj : PullbackDisjointInput B S hS)
+theorem push_dqcSupported (h08FA : Tag08FAInput B S hS) (h08IR : Mates.Tag08IRInput B S hS)
+    (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hdisj : PullbackDisjointInput B S hS)
     (hres : EtaleRestrictionSupportInput B S hS)
     (hj : IsOpenImmersion B S hS j.hom) (hjqc : IsQuasiCompact B S hS j.hom)
     (V : Set (points B S hS U.1)) (hV : IsOpen V) {E : D B S hS U}
@@ -180,8 +183,9 @@ theorem push_dqcSupported (h08FA : Tag08FAInput B S hS)
     (mono_of_presheaf_isOpenImmersion hj)
   have sq : IsPullback ι (𝟙 V') j (ι ≫ j) :=
     IsPullback.of_vert_isIso_mono ⟨(Category.id_comp _).symm⟩
-  -- flat base change (Stacks 08IR): `Lv^* Rj_* E ≅ R(𝟙)_* Lι^* E`
-  have := h08IR sq hjqc hjqs (isFlat_of_isEtale B S hS hjet) E hE.1
+  -- Stacks 08IR, the square being Tor independent as `v` is flat:
+  -- `Lv^* Rj_* E ≅ R(𝟙)_* Lι^* E`
+  have := h08IR sq hjqc hjqs (hTorSymm (hTorFlat (ι ≫ j) j (isFlat_of_isEtale B S hS hv))) E hE.1
   let e : (pull (ι ≫ j)).obj ((push j).obj E) ≅ (push (𝟙 V')).obj ((pull ι).obj E) :=
     asIso (Stacks.CategoryTheory.BaseChange.map (pullPushAdj j) (pullPushAdj (𝟙 V'))
       (BaseChange.moduleCompIso (𝟙 V') (ι ≫ j))
@@ -209,22 +213,16 @@ immersion of algebraic spaces with `X` quasi-compact.  Then
 3. there is `r ≥ 0` with `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)`;
 4. for every open `V ⊆ |U|`, `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into `D_{qc,|X| ∖ j(V)}(X)`.
 
-The restricted functor of LP26's last clause is `lemma_5_7_supported`.  The proof is LP26's
-(module docstring, "Proof"): 1 and 2 are Stacks 08FA and 08FB; 3 is Lipman's Proposition 3.9.2
-(`exists_nonneg_forall_isLE_push_obj`) on an affine étale presentation `s : W ⟶ X`, transported
-by flat base change (Stacks 08IR) and detected on cohomology sheaves along `s`; 4 is
-`push_dqcSupported`.
-
-Deviation (proof): LP26 applies Stacks 08IR to the squares along `s` and `v` because these base
-changes are flat.  The form of 08IR used here (`BaseChange.FlatBaseChangeInput`, AxiomMath's
-Stacks 0A1K) asks instead that the pushed morphism `j` be flat, which it is, being an open
-immersion; the base change isomorphisms are the same.  LP26's form (`Mates.Tag08IRInput` with
-Tor independence) cannot be imported here: its module brings a second `Modules` into scope and
-breaks the downstream LP26 files. -/
+The restricted functor of LP26's last clause is `push_of_isOpenImmersion_supported`.  The proof is
+LP26's (module docstring, "Proof"): 1 and 2 are Stacks 08FA and 08FB; 3 is Lipman's Proposition
+3.9.2 (`exists_nonneg_forall_isLE_push_obj`) on an affine étale presentation `s : W ⟶ X`,
+transported by Stacks 08IR along the flat `s` and detected on cohomology sheaves along `s`; 4 is
+`push_dqcSupported`. -/
 @[paper LP26 "lem:qcqs_open_pushforward" "(Rj_*)"]
-theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
+theorem push_of_isOpenImmersion (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hempty : SupportEmptyInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     {U X : AlgebraicSpaces B S hS} (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom)
     (hjqc : IsQuasiCompact B S hS j.hom) (hX : IsQuasiCompactSpace B S hS X.1) :
@@ -236,7 +234,7 @@ theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
         DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((push j).obj E)) := by
   have hjqs := isQuasiSeparated_of_isOpenImmersion j hj
   refine ⟨fun E hE => h08FA j hjqc hjqs E hE, fun E hE => h08FB j hjqc hjqs E hE, ?_,
-    fun V hV E hE => push_dqcSupported j h08FA h08IR hdisj hres hj hjqc V hV hE⟩
+    fun V hV E hE => push_dqcSupported j h08FA h08IR hTorFlat hTorSymm hdisj hres hj hjqc V hV hE⟩
   -- an étale surjective presentation `s : W ⟶ X` by an affine scheme (Stacks 03H6)
   obtain ⟨W₀, s₀, hW₀, hs₀surj, hs₀⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.1 X.2).1 hX
@@ -268,9 +266,9 @@ theorem lemma_5_7 (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
   have hE' : Dqc _ ((pull (pullback.fst j s)).obj E) := h08F4 _ E hE
   have h0' : ((pull (pullback.fst j s)).obj E).IsLE 0 :=
     isLE_smallEtaleDerivedModulePullback_obj _ E 0 h0
-  -- flat base change (Stacks 08IR): `Ls^* Rj_* E ≅ Rj'_* L(s')^* E ∈ D^{≤ r}(W)`
-  have hjfl := isFlat_of_isEtale B S hS (isEtale_of_isOpenImmersion B S hS hj)
-  have := h08IR sq hjqc hjqs hjfl E hE
+  -- Stacks 08IR, the square being Tor independent as `s` is flat:
+  -- `Ls^* Rj_* E ≅ Rj'_* L(s')^* E ∈ D^{≤ r}(W)`
+  have := h08IR sq hjqc hjqs (hTorSymm (hTorFlat s j (isFlat_of_isEtale B S hS hs))) E hE
   let e : (pull s).obj ((push j).obj E) ≅ (push (pullback.snd j s)).obj
       ((pull (pullback.fst j s)).obj E) :=
     asIso (Stacks.CategoryTheory.BaseChange.map (pullPushAdj j) (pullPushAdj (pullback.snd j s))
@@ -303,9 +301,11 @@ open immersion with `X` quasi-compact and `V ⊆ |U|` open, the restriction
 coproducts of families of objects of `D_{qc,|U| ∖ V}(U)`, and there is `r ≥ 0` with
 `Rj_* D^{≤ 0}_{qc,|U| ∖ V}(U) ⊆ D^{≤ r}_{qc,|X| ∖ j(V)}(X)`. -/
 @[paper LP26 "lem:qcqs_open_pushforward" "(restricted functor)"]
-theorem lemma_5_7_supported (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
+theorem push_of_isOpenImmersion_supported (h08FA : Tag08FAInput B S hS)
+    (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
-    (h08IR : BaseChange.FlatBaseChangeInput B S hS) (hempty : SupportEmptyInput B S hS)
+    (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
+    (hTorSymm : Mates.TorIndependentSymmInput B S hS) (hempty : SupportEmptyInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     {U X : AlgebraicSpaces B S hS} (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom)
     (hjqc : IsQuasiCompact B S hS j.hom) (hX : IsQuasiCompactSpace B S hS X.1)
@@ -318,7 +318,8 @@ theorem lemma_5_7_supported (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput 
         DqcSupported X (pointsMap B S hS U.1 j.hom '' V)ᶜ ((push j).obj E) ∧
           ((push j).obj E).IsLE r) := by
   obtain ⟨-, hcop, ⟨r, hr, hb⟩, hsupp⟩ :=
-    lemma_5_7 h08FA h08FB h08FAb h08F4 h08IR hempty hdisj hres j hj hjqc hX
+    push_of_isOpenImmersion h08FA h08FB h08FAb h08F4 h08IR hTorFlat hTorSymm hempty hdisj hres j
+      hj hjqc hX
   exact ⟨hsupp V hV, fun E hE => hcop E fun i => (hE i).1,
     ⟨r, hr, fun E hE h0 => ⟨hsupp V hV E hE, hb E hE.1 h0⟩⟩⟩
 

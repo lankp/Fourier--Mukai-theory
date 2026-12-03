@@ -31,12 +31,9 @@ if `E` is perfect.  (The second half, `σ` for `f^!`, is `SpacesVerified/Duality
   `Functor.rightAdjoint` of the same functor; the `IsLeftAdjoint` instances are proofs, equal by
   proof irrelevance), so AxiomMath's theorem applies verbatim.
 
-## Deviations
-
-Deviation (stronger): GL26 states the lemma for `f` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`.
-Here `f` is any morphism satisfying the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact
-and quasi-separated, `X` quasi-separated); a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is one
-(`IsNoethSepFpHom.isQcqsHom`), and `lemma_2_24_chi_noeth` states the paper's case.
+`lemma_2_24_chi` is GL26's statement (`f : Y ⟶ X` with `Y` quasi-compact quasi-separated and `X`
+quasi-separated, `IsQcqsHom`, the hypotheses of Stacks 0E55); `lemma_2_24_chi_noeth` is its case
+for 1-morphisms of `(Sp/S)_{Noeth,sep,fp}` (`IsNoethSepFpHom.isQcqsHom`).
 
 ## Rendering
 
@@ -126,6 +123,7 @@ theorem chi_naturality {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqs
 
 /-- **`χ` as a natural transformation of bifunctors** `D_qc(Y) × D_qc(Y) ⥤ D_qc(X)`:
 `(E, G) ↦ (Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G))`. -/
+@[paper GL26 "lem:neeman189" "(χ, bifunctorial)"]
 def chiNat {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f) :
     (pullQc f).prod (upperTimes f hf) ⋙ Functor.uncurry.obj (tensorQcBi B S hS X) ⟶
       Functor.uncurry.obj (tensorQcBi B S hS Y) ⋙ upperTimes f hf where
@@ -143,13 +141,14 @@ theorem chi_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f
 /-- **Lemma 2.24, `χ`** (`lem:neeman189`): for `f : X ⟶ Y` satisfying the hypotheses of Stacks
 0E55 and `E, G ∈ D_qc(Y)` with `E` perfect, `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)` is an
 isomorphism (Stacks 0E5Q). -/
+@[paper GL26 "lem:neeman189" "(χ, E perfect)"]
 theorem lemma_2_24_chi {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f)
     (E G : (Spaces.Dqc Y).FullSubcategory) (hE : Spaces.Perf Y E.obj) : IsIso (chi f hf E G) :=
   isIso_quasicoherentDerivedCompareWithPullbackTensor_of_isPerfect hZ f hf.srcQc hf.srcQs
     hf.tgtQs E hE G
 
-/-- **Lemma 2.24, `χ`, in the paper's setting** (`lem:neeman189`): for `f : Y ⟶ X` a 1-morphism
-of `(Sp/S)_{Noeth,sep,fp}` and `E, G ∈ D_qc(X)`, the bifunctorial map
+/-- **Lemma 2.24, `χ`, for 1-morphisms of `(Sp/S)_{Noeth,sep,fp}`** (`lem:neeman189`): for
+`f : Y ⟶ X` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` and `E, G ∈ D_qc(X)`, the bifunctorial map
 `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)` is an isomorphism if `E` is perfect. -/
 theorem lemma_2_24_chi_noeth {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsNoethSepFpHom hZ f) (E G : (Spaces.Dqc X).FullSubcategory) (hE : Spaces.Perf X E.obj) :

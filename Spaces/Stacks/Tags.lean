@@ -78,7 +78,7 @@ theorem tag09SRPaper (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObjec
   exact isClassicalGeneratorOnCompacts_of_isPaperGenerator hGc hGg
 
 /-- **Stacks Tag 09SR**, in the hypothesis form of LP26 Theorem 1.1
-(`PaperHypothesesW6.theorem_1_1_paper`, arguments `h09SR`, `h09SRZ`). -/
+(`PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`, arguments `h09SR`, `h09SRZ`). -/
 theorem tag09SR_paperForm (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C]
     [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
     [IsTriangulated C] [HasCoproducts.{v} C] :

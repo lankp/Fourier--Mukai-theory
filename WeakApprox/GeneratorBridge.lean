@@ -1,5 +1,8 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import WeakApprox.NineSR
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import WeakApprox.Lemma43
 import Mathlib.CategoryTheory.Generator.Preadditive
 
 /-!
@@ -15,14 +18,34 @@ determines the exact relation.
 * `IsGenerator G` is equivalent to `SeparatesMorphismsFromShifts G`, i.e. to
   separation using only the displayed shifts as sources, and to the absence of
   nonzero *ghosts* `f` with `a ≫ f = 0` for every `a` out of a shift of `G`.
-* Separation implies zero detection, but not conversely: the converse would have
-  to exclude every nonzero ghost, and zero detection only covers the case where
-  all maps into the target vanish.
-
-So `IsGenerator` is strictly stronger than the paper's condition; the direction
-the paper uses is separation ⟹ zero detection.
+* Zero detection does not imply separation: separation would have to exclude every
+  nonzero ghost (`isGenerator_iff_no_isGhostFromShifts`), and zero detection only covers
+  the case where all maps into the target vanish.
 
 Found by a member of the Ultramath run `smwur4wqg` (direction D3).
+
+## Main definitions
+
+* `RelativeWeakApprox.IsPaperGenerator`: The generation condition in Section 2.1.2 of Lank--Pauwels:
+  an object receiving only zero maps from every integer shift of `G` is zero.
+* `RelativeWeakApprox.IsShiftClassZeroDetector`: Zero detection using every object of the strictly
+  full shift-class of `G`.
+* `RelativeWeakApprox.SeparatesMorphismsFromShifts`: The direct morphism-separation form of the
+  shift-class in Section 2.1.2. A nonzero morphism satisfying the premise is a ghost for the shifts
+  of `G`.
+* `RelativeWeakApprox.IsGhostFromShifts`: A nonzero ghost for the shifts of `G`, in the terminology
+  relevant to the bridge in Section 2.1.2: all composites from shifts of `G` vanish.
+
+## Main results
+
+* `RelativeWeakApprox.rightOrthogonal_shiftClosure_singleton_iff`: Section 2.1.2: the paper's
+  zero-detection condition is equivalent to orthogonality to the whole strictly full shift-class.
+* `RelativeWeakApprox.isPaperGenerator_iff_isShiftClassZeroDetector`: Section 2.1.2: zero detection
+  by the displayed shifts of `G` and zero detection by its whole strictly full shift-class are
+  equivalent.
+* `RelativeWeakApprox.isGenerator_iff_separatesMorphismsFromShifts`: Section 2.1.2: separation by
+  maps from a strictly full shift-class is equivalent to separation by maps from its displayed
+  representatives.
 -/
 
 @[expose] public section
@@ -142,51 +165,9 @@ theorem isGenerator_iff_no_isGhostFromShifts (G : C) :
     by_contra hf0
     exact h f ⟨hf0, hf⟩
 
-omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
-/-- The soft bridge to **Section 2.1.2**: the library's separating-family
-`IsGenerator` implies the paper's zero-detection condition.  This is the
-direction already used at the object level by
-`isZero_of_isGenerator_of_hom_eq_zero`. -/
-theorem isPaperGenerator_of_isGenerator {G : C} (hG : IsGenerator G) :
-    IsPaperGenerator G := by
-  intro E hE
-  exact isZero_of_isGenerator_of_hom_eq_zero hG hE
-
-omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
-/-- The whole-shift-class zero-detection consequence of `IsGenerator`, obtained
-by combining separation with the strictly full formulation of **Section
-2.1.2**. -/
-theorem isShiftClassZeroDetector_of_isGenerator {G : C} (hG : IsGenerator G) :
-    IsShiftClassZeroDetector G :=
-  (isPaperGenerator_iff_isShiftClassZeroDetector G).1
-    (isPaperGenerator_of_isGenerator hG)
-
-omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
-/-- Summary of the valid implications for **Section 2.1.2** and Lemma 4.3(2).
-Separation implies paper-style zero detection; paper-style zero detection is
-equivalent to detection by the whole shift-class; and separation has the
-displayed direct morphismwise characterization.
-
-There is no general converse from the first conclusion to `IsGenerator`: that
-would require proving `SeparatesMorphismsFromShifts G`, i.e. excluding every
-nonzero ghost morphism.  Zero detection only supplies the special case in
-which all maps into the *target object itself* vanish. -/
-theorem isGenerator_zeroDetection_relation (G : C) :
-    (IsGenerator G → IsPaperGenerator G) ∧
-      (IsPaperGenerator G ↔ IsShiftClassZeroDetector G) ∧
-      (IsGenerator G ↔ SeparatesMorphismsFromShifts G) :=
-  ⟨isPaperGenerator_of_isGenerator,
-    isPaperGenerator_iff_isShiftClassZeroDetector G,
-    isGenerator_iff_separatesMorphismsFromShifts G⟩
-
 end RelativeWeakApprox
 
 #print axioms RelativeWeakApprox.rightOrthogonal_shiftClosure_singleton_iff
 #print axioms RelativeWeakApprox.isPaperGenerator_iff_isShiftClassZeroDetector
 #print axioms RelativeWeakApprox.isGenerator_iff_separatesMorphismsFromShifts
 #print axioms RelativeWeakApprox.isGenerator_iff_no_isGhostFromShifts
-#print axioms RelativeWeakApprox.isPaperGenerator_of_isGenerator
-#print axioms RelativeWeakApprox.isGenerator_zeroDetection_relation

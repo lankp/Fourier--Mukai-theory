@@ -38,7 +38,7 @@ computed with these compactifications.
 Case (2) (`g` proper) is `lemma_2_21_proper_g` (`RhoProper.lean`), case (3) (`g ∘ f` proper)
 `lemma_2_21_proper_comp` (`RhoComposite.lean`).  The datum exists for composable separated
 morphisms of finite type (`nonempty_rhoData`, `Nagata.lean`, Stacks 0F4D).  Case (1) (`f` of
-finite tor-dimension) is `isIso_rho_app_of_isPerfect`
+finite tor-dimension) is `exists_rhoData_isIso_rho_of_hasFiniteTorDimension`
 (`SpacesVerified/Duality/TorLocus/RhoFiniteTorDimension.lean`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
@@ -191,6 +191,7 @@ include hXN hYN in
 isomorphism on `D^+_qc(X)`.  The only non-invertible constituent of `ρ` is `Lj₁^*Li^*` of the base
 change map of `(u', p', p₃, j₂)` at `p₂^×E`; `p₂^×E ∈ D^+_qc(Ȳ)` (Stacks 0E56), and that base
 change map is invertible on `D^+_qc` (`isIso_upperTimesBaseChange_app_of_isOpenImmersion`). -/
+@[paper GL26 "lem:neeman186" "(4)"]
 theorem lemma_2_21_dplus (E : (Spaces.Dqc X).FullSubcategory) (hE : DplusQc X E.obj) :
     IsIso ((rho D hXN hYN).app E) := by
   have hF := D.facts hXN hYN

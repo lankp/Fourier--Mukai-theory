@@ -18,13 +18,10 @@ import Mathlib.CategoryTheory.Triangulated.Subcategory
 Mathlib's `SheafOfModules.IsQuasicoherent` and the affine description `tildeEquiv`.
 `Dqc X` is the full subcategory on that property and `dqcι X` its inclusion.
 
-Proved: iso-, zero- and shift-closure, and closure under cones and retracts given
-`QuasicoherentSerreInput` (Stacks 01LA: quasicoherent sheaves are closed under
-extensions); the affine case `Qcoh(Spec R)` is proved closed under coproducts
-outright.  `QuasicoherentSerreInput` is false for `Spec ℤ`
-(`Scheme/RefuteQCohSerre.lean`); its consumer `isDQCohTriangulatedOfInput` and the
-coproduct input `DQCohCoproductInput` were deleted in wave 6 (`results/OPEN_INPUTS.md`
-rows 1.20, 7.10).
+Proved: iso-, zero- and shift-closure, and closure under cones and retracts when
+`Qcoh(X)` is a Serre class (instance arguments); the affine case `Qcoh(Spec R)` is proved
+closed under coproducts outright.  `QCohSerre.lean` reduces the cone closure to extension
+closure alone (Stacks 01LA(6)); arbitrary subobject closure fails for `Spec ℤ`.
 
 Found by a member of the Ultramath run `smwuyku7t` (direction R1).
 -/
@@ -188,13 +185,6 @@ below take precisely these facts as hypotheses; no unproved geometric fact is
 installed globally.
 -/
 
-/-- The geometric input required for the triangulated structure on `D_qc(X)`.
-Its field says that `Qcoh(X)` is a Serre class: it contains zero and is stable
-under subobjects, quotients, and extensions.  This is the content of Stacks Tag
-01LA, items (3), (5), and (6), together with Tag 01LB. -/
-structure QuasicoherentSerreInput (X : Scheme.{u}) : Prop where
-  serreClass : (quasiCoherent X).IsSerreClass
-
 /-- Quasi-coherence is invariant under isomorphism (already proved in Mathlib). -/
 instance quasiCoherent_isClosedUnderIsomorphisms (X : Scheme.{u}) :
     (quasiCoherent X).IsClosedUnderIsomorphisms := by
@@ -265,7 +255,7 @@ instance isDQCoh_isClosedUnderColimitsOfShape
 | quasi-coherence | no new predicate: Mathlib already has `SheafOfModules.IsQuasicoherent`, including affine `tildeEquiv` |
 | `D_qc(X)` | the new `IsDQCoh` and its full subcategory `Dqc` |
 | iso, zero, shift closure | proved; zero uses a presentation with no generators |
-| cone/extension closure | proved from `QuasicoherentSerreInput`; the missing geometric fact is Stacks Tag 01LA(5),(6) |
+| cone/extension closure | proved if `Qcoh(X)` is Serre; from 01LA(6) alone in `QCohSerre.lean` |
 | thickness | proved from subobject closure in `Qcoh(X)` |
 | coproduct/localizing closure | not proved here (the input `DQCohCoproductInput` was deleted in wave 6); the geometric content is Stacks Tag 01LA(3) and coproduct exactness of cohomology |
 

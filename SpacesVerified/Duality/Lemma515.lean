@@ -186,6 +186,7 @@ an affine étale chart, surjective.  `Ls'^*f^!E ≅ f'^!Ls^*E` (Lemma 2.23, `lem
 Stacks 0FWI, Lemma 2.21 case (4), Stacks 0E6E and 0AU1 on the affine chart, the independence of
 the compactification), and `s' ∘ t` is an étale chart of `Y`, surjective, along which `D^+_coh`
 descends (Stacks 07UB). -/
+@[paper GL26 "lem:upper_shriek_coherent_cohomology"]
 theorem lemma_5_15 : Reflexive.Lemma515Statement hZ (tag08FA B S hS) (tag08F4 B S hS)
     (tag0E55 B S hS) (quasiCompactSource B S hS) := by
   intro Y X f hf c E hE

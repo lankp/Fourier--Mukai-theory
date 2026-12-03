@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.Proposition58
 import Spaces.Affine.WeakApprox
 import FourierMukai.Tags.Attribute
@@ -13,10 +16,10 @@ closed with quasi-compact complement, `D_{qc,S}(X)` is weakly approximable; in p
 
 ## Main results
 
-* `corollary_1_2`: `X` quasi-compact and quasi-separated satisfies W.A. (LP26 Definition 5.3,
+* `satisfiesWA_of_qcqs`: `X` quasi-compact and quasi-separated satisfies W.A. (LP26 Definition 5.3,
   `def:wa_spaces`, `SatisfiesWA`): `D_{qc,S}(X)` is weakly approximable for every closed `S` with
   quasi-compact complement (first claim).
-* `corollary_1_2_dqc`: `D_qc(X)` (AxiomMath's `QuasicoherentDerivedCategory`) is weakly
+* `satisfiesPaperWA_dqc_of_qcqs`: `D_qc(X)` (AxiomMath's `QuasicoherentDerivedCategory`) is weakly
   approximable (second claim, the case `S = |X|`).
 * `satisfiesWA_space`: the affine base case in the form of Definition 5.3 (every closed `S` with
   quasi-compact complement of `|Spec R|` is `V(I)`, `I` finitely generated; the affine base case
@@ -38,44 +41,47 @@ the empty open subspace, it suffices that `P(∅)` holds (no points, `satisfiesW
 that for an elementary distinguished square `(W₁ ⊆ W₂, f : V ⟶ W₂)` with `V` affine, `P(W₁)`
 implies `P(W₂)`: the open part of the square is isomorphic to `W₁`, `V` to an affine `h_T`, both
 satisfy W.A. (`P(W₁)`, `satisfiesWA_space`, `satisfiesWA_of_iso`), and Proposition 5.8
-(`prop:A8`, `proposition_5_8`) gives W.A. for `W₂`.  For the affine `V` LP26 cites Neeman 2024,
-Theorem 3.2(iii,iv), which is proved here for affine schemes (`satisfiesWA_space`).
+(`prop:A8`, `satisfiesWA_of_isElementaryDistinguishedSquare`) gives W.A. for `W₂`.  For the affine
+`V` LP26 cites Neeman 2024, Theorem 3.2(iii,iv), which is proved here for affine schemes
+(`satisfiesWA_space`).
 
 ## Rendering
 
 Weak approximability is `SumUniverse.SatisfiesPaperWA.{u}`: LP26 Definition 2.1 with compactness
 and coproducts for `Type u`-indexed direct sums, the sums of AxiomMath's model (as in
-`proposition_5_8`).  Its `t`-structure is existential, as in LP26 Definition 2.1.
+`satisfiesWA_of_isElementaryDistinguishedSquare`).  Its `t`-structure is existential, as in LP26
+Definition 2.1.
 
 ## The other claims
 
 * **Standard W.A.** (Definition 5.3: weak approximation data whose `t`-structure is the standard
-  one), which LP26's proof establishes, is `corollary_1_2_standard`
+  one), which LP26's proof establishes, is `satisfiesStandardWA_of_qcqs`
   (`Spaces/LP26/StandardWA.lean`), from the standard part of Proposition 5.8 and standard W.A. of
   affine spaces.
 * **Coherence** (last claim: `D_{qc,S}(X)` is coherent when `X` is Noetherian) is
-  `corollary_1_2_coherent` (`Spaces/LP26/Coherence.lean`), by LP26's argument: standard W.A.,
-  Lemma 5.9 (`lem:characterize_T-_c`) and Canonaco–Haesemeyer–Neeman–Stellari, Example 10.1.2,
-  proved there.
+  `isCoherent_dqcZ_of_isNoetherianSpace` (`Spaces/LP26/Coherence.lean`), by LP26's argument:
+  standard W.A., Lemma 5.9 (`lem:characterize_T-_c`) and Canonaco–Haesemeyer–Neeman–Stellari,
+  Example 10.1.2, proved there.
 
 ## Assumptions
 
-Only tagged AxiomMath inputs, all named in the hypotheses: those of `proposition_5_8`; of the
-affine base case (`Affine.Tag06Z0ExactInput`, `Affine.Tag06Z0QcohInput`, `Affine.Tag06Z0Input`,
+Only tagged AxiomMath inputs, all named in the hypotheses: those of
+`satisfiesWA_of_isElementaryDistinguishedSquare`; of the affine base case
+(`Affine.Tag06Z0ExactInput`, `Affine.Tag06Z0QcohInput`, `Affine.Tag06Z0Input`,
 `Affine.Tag07TYInput`); `SupportEmptyInput`, `OpenSubspaceQuasiCompactInput`,
 `AffineQuasiSeparatedInput`; and two new ones, `Tag09ITInput` (Stacks 09IT) and
 `EDSOfComplSubsetInput` (Stacks 08GM), in `Spaces/LP26/Inputs.lean`.  For non-vacuity also
 `Tag06UQInput`, `SupportTriangulatedInput`, `ContainsTerminalInput`, `Affine.Tag021RInput`.  The
 instance arguments (`D_qc` and the supports triangulated) are given for every space by Stacks 06UQ
-and `SupportTriangulatedInput` (`corollary_1_2_nonVacuity`).  AxiomMath's
+and `SupportTriangulatedInput` (`satisfiesWA_of_qcqs_nonVacuity`).  AxiomMath's
 `isOpenImmersion_of_isIso` is reproduced (`isOpenImmersion_of_isIso'`), not assumed.
 
 ## Non-vacuity
 
-`corollary_1_2_nonVacuity`: for an object `T₀` of the site with affine, non-empty underlying
+`satisfiesWA_of_qcqs_nonVacuity`: for an object `T₀` of the site with affine, non-empty underlying
 scheme, `X = h_{T₀}` has a point, is quasi-compact and quasi-separated, and satisfies W.A.
-`corollary_1_2_int_witness`: `T₀ = Spec ℤ` in some big fppf site (`Affine.Tag021RInput`) is such
-an object.
+`exists_site_intObject_isAffine_nonempty`: `T₀ = Spec ℤ` in some big fppf site
+(`Affine.Tag021RInput`) is such an object.
 -/
 
 noncomputable section
@@ -410,7 +416,7 @@ variable [∀ Y : AlgebraicSpaces B S hS, (qcohDerived Y).IsTriangulated]
 algebraic spaces.  Proof: for `e : X ≅ Y`, the empty open subspace of `Y` and `e` form an
 elementary distinguished square (`EDSOfComplSubsetInput`: `e` is an open immersion onto all of
 `|Y|`), whose open part satisfies W.A. (it has no points, `satisfiesWA_of_isEmpty`); Proposition
-5.8 (`proposition_5_8`) then passes W.A. from `X` to `Y`. -/
+5.8 (`satisfiesWA_of_isElementaryDistinguishedSquare`) then passes W.A. from `X` to `Y`. -/
 theorem satisfiesWA_of_iso (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
@@ -439,7 +445,8 @@ theorem satisfiesWA_of_iso (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B
       Set.eq_empty_iff_forall_notMem.2 fun _ ⟨p, _⟩ => hUe.elim p
     rw [hr]
     exact isCompact_empty)
-  exact proposition_5_8 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+  exact satisfiesWA_of_isElementaryDistinguishedSquare h08FA h08F4 h0AFJ hpb hdisj hres hcounit
+    hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB
     hqcO hsq hZ hYqc hYqs hUqc hXqc hXqs (satisfiesWA_of_isEmpty hempty _ hUe) h
 
@@ -461,16 +468,17 @@ quasi-compact quasi-separated algebraic space `X` satisfies W.A. (Definition 5.3
 closed `S ⊆ |X|` with quasi-compact complement, `D_{qc,S}(X)` is weakly approximable
 (`SumUniverse.SatisfiesPaperWA.{u}`: LP26 Definition 2.1 with `Type u`-indexed direct sums).
 
-LP26's proof gives standard W.A., which is `corollary_1_2_standard`
+LP26's proof gives standard W.A., which is `satisfiesStandardWA_of_qcqs`
 (`Spaces/LP26/StandardWA.lean`).
 
 Proof (LP26's induction): `P(W)`: the quasi-compact open subspace `W` satisfies W.A.  `P(∅)`:
 `satisfiesWA_of_isEmpty`.  Step: an elementary distinguished square `(W₁ ⊆ W₂, f : V ⟶ W₂)` with
 `V` affine; the open part is isomorphic to `W₁` and `V` to an affine `h_T`, which satisfy W.A.
 (`P(W₁)`, `satisfiesWA_space`; transported by `satisfiesWA_of_iso`), so `W₂` does by Proposition
-5.8 (`proposition_5_8`).  Stacks 09IT (`Tag09ITInput`) gives `P(X)`. -/
+5.8 (`satisfiesWA_of_isElementaryDistinguishedSquare`).  Stacks 09IT (`Tag09ITInput`) gives `P(X)`.
+-/
 @[paper LP26 "cor:weak_approx_spaces" "(first claim)"]
-theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem satisfiesWA_of_qcqs (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -548,7 +556,8 @@ theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS
         hEDSc hempty hqcO hZ (X := Affine.space T) (Y := edsEtaleSpace hsq) eV.symm
         hTqc hTqs hVqc hVqs
         (satisfiesWA_space hex hq h06Z0 h07TY h079Q h08F3 hsum T)
-    exact proposition_5_8 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+    exact satisfiesWA_of_isElementaryDistinguishedSquare h08FA h08F4 h0AFJ hpb hdisj hres hcounit
+      hperf h08F3 hsum h0AEC
       h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB
       hqcO (X := X₂) hsq hZ hqc₂ (qsSub W₂ hW₂.1) hUqc hVqc hVqs hU hY
   -- Stacks 09IT
@@ -564,10 +573,10 @@ theorem corollary_1_2 (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS
 /-- **Corollary 1.2** (`cor:weak_approx_spaces`), second claim ("in particular", the case
 `S = |X|`): for `X` quasi-compact and quasi-separated, `D_qc(X)` (AxiomMath's
 `QuasicoherentDerivedCategory`) is weakly approximable (LP26 Definition 2.1 with `Type u`-indexed
-direct sums).  From `corollary_1_2` at `S = |X|` (closed, with empty complement), along the
+direct sums).  From `satisfiesWA_of_qcqs` at `S = |X|` (closed, with empty complement), along the
 triangulated equivalence `D_{qc,|X|}(X) ≌ D_qc(X)`. -/
 @[paper LP26 "cor:weak_approx_spaces" "(second claim)"]
-theorem corollary_1_2_dqc (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
+theorem satisfiesPaperWA_dqc_of_qcqs (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
     (hdisj : PullbackDisjointInput B S hS) (hres : EtaleRestrictionSupportInput B S hS)
     (hcounit : OpenImmersionCounitInput B S hS) (hperf : PerfectPullbackInput B S hS)
@@ -587,7 +596,7 @@ theorem corollary_1_2_dqc (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B 
     (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     SumUniverse.SatisfiesPaperWA.{u} (QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2) := by
-  have h := corollary_1_2 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+  have h := satisfiesWA_of_qcqs h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB hEDSc hempty hqcO
     h09IT hqsAff hex hq h06Z0 h07TY hZ X hXqc hXqs Set.univ isClosed_univ
     (by rw [Set.compl_univ]; exact isCompact_empty)
@@ -609,12 +618,13 @@ end Corollary
 
 section NonVacuity
 
-/-- **Corollary 1.2** (`cor:weak_approx_spaces`), non-vacuity of `corollary_1_2` (CLAUDE.md, verification step 5): for an object `T₀` of the
-site with affine, non-empty underlying scheme, the affine algebraic space `X = h_{T₀}` is
-non-empty (it has a point), quasi-compact and quasi-separated, the instance arguments hold
-(Stacks 06UQ and `SupportTriangulatedInput`), and `X` satisfies W.A. by `corollary_1_2`.  Such a
-`T₀` exists: `corollary_1_2_int_witness`. -/
-theorem corollary_1_2_nonVacuity (h06 : Tag06UQInput B S hS)
+/-- **Corollary 1.2** (`cor:weak_approx_spaces`), non-vacuity of `satisfiesWA_of_qcqs` (CLAUDE.md,
+verification step 5): for an object `T₀` of the site with affine, non-empty underlying scheme,
+the affine algebraic space `X = h_{T₀}` is non-empty (it has a point), quasi-compact and
+quasi-separated, the instance arguments hold (Stacks 06UQ and `SupportTriangulatedInput`), and
+`X` satisfies W.A. by `satisfiesWA_of_qcqs`.  Such a `T₀` exists:
+`exists_site_intObject_isAffine_nonempty`. -/
+theorem satisfiesWA_of_qcqs_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) (hterm : ContainsTerminalInput.{u})
     (h08FA : Tag08FAInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h0AFJ : Tag0AFJInput B S hS) (hpb : PullbackSupportInput B S hS)
@@ -648,14 +658,14 @@ theorem corollary_1_2_nonVacuity (h06 : Tag06UQInput B S hS)
       ObjectProperty.IsTriangulated (CohomologySupportedOn B S hS Y.1 Y.2 T) :=
     fun Y => isTriangulated_support hsuppT Y
   refine ⟨⟨(schemePointsHomeomorph B S hS T₀).symm hne.some⟩, hqc, hqs', ?_⟩
-  exact corollary_1_2 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
+  exact satisfiesWA_of_qcqs h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC
     h0AED h079Q h0A8G hRAC hqcs hcpt h08GGu h08GGc h073B h073B2 h09M8 hbd h09MB hEDSc hempty hqcO
     h09IT hqsAff hex hq h06Z0 h07TY (hterm B) (Affine.space T₀) hqc hqs'
 
-/-- **A witness for `corollary_1_2_nonVacuity`**: some big fppf site contains `Spec ℤ`
+/-- **A witness for `satisfiesWA_of_qcqs_nonVacuity`**: some big fppf site contains `Spec ℤ`
 (`Affine.Tag021RInput`), and over it the object `Spec ℤ` (`Affine.intObject`) has affine,
 non-empty underlying scheme. -/
-theorem corollary_1_2_int_witness (h021R : Affine.Tag021RInput.{0}) :
+theorem exists_site_intObject_isAffine_nonempty (h021R : Affine.Tag021RInput.{0}) :
     ∃ (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℤ))),
       IsAffine ((BigFppfOver.toScheme B _ hS).obj (Affine.intObject B hS)) ∧
       Nonempty ((BigFppfOver.toScheme B _ hS).obj (Affine.intObject B hS)) := by

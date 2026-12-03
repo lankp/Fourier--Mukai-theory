@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.TorLocus.Localizing
 import SpacesVerified.Duality.TorLocus.CoproductInduction
+import SpacesVerified.Duality.FiniteTorDimension
 
 /-!
 # GL26 Lemma 2.21, case (1): `ρ(f,g)` for `f` of finite tor-dimension
@@ -15,8 +16,9 @@ tor-dimension, `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` is an isomorphism on all 
 *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599 ([Nee23]),
 Proposition 9.12 (i).
 
-"Of finite tor-dimension" is rendered as `Space.IsPerfect f.hom` (for `f` locally of finite type
-into a locally Noetherian space the two agree, Stacks 068B).
+The statement as printed, with `f` of finite tor-dimension, is
+`exists_rhoData_isIso_rho_of_hasFiniteTorDimension`; it reduces to the form with `f` perfect by
+Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`).
 
 ## Proof ([Nee23], Proposition 9.12 (i), through Theorem 6.10)
 
@@ -114,12 +116,12 @@ theorem isIso_rho_app_of_isPerfect (D : RhoData f g) (hXN : IsNoetherian B S hS 
     (IsIso.comp_isIso' ?_ (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ (Iso.isIso_hom _) E)))
   exact hγ'
 
-/-- **GL26 Lemma 2.21, case (1)** (`lem:neeman186`; [Nee23], Proposition 9.12 (i)): for
-composable 1-morphisms `f : Z ⟶ Y`, `g : Y ⟶ X` of `(Sp/S)_{Noeth,sep,fp}` with `f` of finite
-tor-dimension (rendered as `Space.IsPerfect f.hom`, Stacks 068B), compactifications defining
+/-- **GL26 Lemma 2.21, case (1), for `f` perfect** (`lem:neeman186`; [Nee23],
+Proposition 9.12 (i)): for composable 1-morphisms `f : Z ⟶ Y`, `g : Y ⟶ X` of
+`(Sp/S)_{Noeth,sep,fp}` with `f` perfect, compactifications defining
 `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` exist (`nonempty_rhoData`), and `ρ(f,g)` is an isomorphism on
 all of `D_qc(X)` (`isIso_rho_app_of_isPerfect`). -/
-@[paper GL26 "lem:neeman186" "(1)"]
+@[paper GL26 "lem:neeman186" "(1), f perfect"]
 theorem exists_rhoData_isIso_rho_of_isPerfect (hf : IsNoethSepFpHom hZ f)
     (hg : IsNoethSepFpHom hZ g) (hperf : Space.IsPerfect B S hS f.hom) :
     ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory),
@@ -127,7 +129,21 @@ theorem exists_rhoData_isIso_rho_of_isPerfect (hf : IsNoethSepFpHom hZ f)
   obtain ⟨D⟩ := nonempty_rhoData_of_isNoethSepFpHom hZ hf hg
   exact ⟨D, fun E => isIso_rho_app_of_isPerfect D _ _ hf.noetherian_source hperf E⟩
 
+/-- **GL26 Lemma 2.21, case (1)** (`lem:neeman186`; [Nee23], Proposition 9.12 (i)): for
+composable 1-morphisms `f : Z ⟶ Y`, `g : Y ⟶ X` of `(Sp/S)_{Noeth,sep,fp}` with `f` of finite
+tor-dimension, compactifications defining `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` exist, and `ρ(f,g)` is
+an isomorphism on all of `D_qc(X)`.  `f` is perfect by Stacks 068B / 069C
+(`isPerfect_of_hasFiniteTorDimension`). -/
+@[paper GL26 "lem:neeman186" "(1)"]
+theorem exists_rhoData_isIso_rho_of_hasFiniteTorDimension (hf : IsNoethSepFpHom hZ f)
+    (hg : IsNoethSepFpHom hZ g) (hftd : HasFiniteTorDimension f) :
+    ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory),
+      IsIso ((rho D hg.noetherian_target hf.noetherian_target).app E) :=
+  exists_rhoData_isIso_rho_of_isPerfect hf hg (isPerfect_of_hasFiniteTorDimension hZ f
+    hf.noetherian_target (isFiniteType_of_isNoethSepFpHom hf).1 hftd)
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_of_hasFiniteTorDimension

@@ -168,6 +168,7 @@ of finite Tor dimension, coherators `adjX`, `adjY`, `E` pseudo-coherent and `G �
 canonical morphism `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism
 (`Spaces.lemma_2_16_pseudoCoherent_of_isIso` with `ρ_f` invertible,
 `isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`, and 08F4, 0A8A proved). -/
+@[paper GL26 "lem:gortz_wedhorn_internal_hom" "(2), for any coherators"]
 theorem lemma_2_16_pseudoCoherent_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : HasFiniteTorDimension f)
     {QX : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adjX : (Spaces.Dqc X).ι ⊣ QX)
@@ -182,6 +183,7 @@ theorem lemma_2_16_pseudoCoherent_unconditional {X Y : AlgebraicSpaces B S hS} (
 morphism of quasi-compact quasi-separated algebraic spaces of finite Tor dimension, with the
 coherators of Stacks 0CR4, `E` pseudo-coherent on `X` and `G ∈ D^+_qc(X)`, the canonical morphism
 `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism. -/
+@[paper GL26 "lem:gortz_wedhorn_internal_hom" "(2)"]
 theorem lemma_2_16_pseudoCoherent_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : HasFiniteTorDimension f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)

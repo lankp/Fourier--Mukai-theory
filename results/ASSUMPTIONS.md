@@ -20,9 +20,10 @@ and `NeemanPublishedWeakApproximation` are deleted, and their consumers take no 
 09SR (`Tag09SRPaper`) in the small-Hom model (`results/archive/NEEMAN_3_2.md` §5).  The remaining Thm 3.2
 carrier is scheme-level: `SupportedCategoryInput.neeman_3_2_iii` (the
 `CompactsArePerfect` fields of the scheme gluing interfaces were deleted in wave 6,
-`wave6/prune-dead-inputs`: their `Perf` was a free field). The interface is
-`FourierMukai/Scheme/StacksInput.lean`, in `RelativeFM.StacksInterface`; its
-fields record exact statements and tag numbers from AxiomMath/Stacks. See also
+`wave6/prune-dead-inputs`: their `Perf` was a free field). The interface was
+`Scheme/StacksInput.lean`, deleted in wave 15 (`wave15/prune-older-layers`) with no
+consumer left; what remains of `RelativeFM.StacksInterface` is `Prelim/Stacks09SN.lean` (Stacks
+09SN, discharged by AxiomMath) and the proved `StacksInterface.koszulDetectionInput`. See also
 `results/archive/STACKS_INTERFACE.md`.
 
 **Policy (see [`STACKS_POLICY.md`](STACKS_POLICY.md)).**  The formalization and results
@@ -54,9 +55,10 @@ These inputs appear as hypotheses of conditional theorems.  They are **not**
 permitted assumptions: a theorem that takes one is recorded as conditional (C in
 `results/COVERAGE.md`), and the input stays open until it is proved here.
 
-| input | Lean name | used by | source | to discharge |
-|---|---|---|---|---|
-| Pseudofunctoriality of `L(-)^*` and `R(-)_*` as a family indexed by morphisms, with conjugate composition and unit isomorphisms | `DerivedPseudofunctorInput S` (`Scheme/DualityMates.lean`) | GL26 Lemmas 7.12–7.17 for `Duality.lean`'s base-change maps (`DerivedPseudofunctorInput.lemma_7_12`, `coherence`, `lemma_7_15`, `lemma_7_17_*`) | Lipman 2009, (3.6.2); GL26 Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`) | construct `L(-)^*`, `R(-)_*` on the scheme model as pseudofunctors and prove (3.6.2) |
+None remains.  The last one, `DerivedPseudofunctorInput S` (pseudofunctoriality of `L(-)^*`,
+`R(-)_*` with conjugate composition isomorphisms, Lipman (3.6.2)), was deleted in wave 15 with
+`Scheme/DualityMates.lean` and `Scheme/Duality.lean`; over algebraic spaces the conjugacy is proved
+with no input (`Spaces/BaseChange/PullPush.lean`, GL26 Lemmas 7.12–7.17).
 
 `HasBousfieldTriangles G` (Bousfield triangles, the secondary route to GL26 Lemma 2.4)
 was deleted in wave 6 (`wave6/prune-dead-inputs`, `results/OPEN_INPUTS.md` row 6.16)
@@ -64,7 +66,10 @@ together with its two consumers; the headline `lemma_2_4` uses Stacks 09SN (§4)
 
 ## 2. The affine endpoint and what is actually proved
 
-The universe-correct endpoint in `Scheme/SmallAffineAssembly.lean` is
+**Historical** (this endpoint and the large-Hom one below were deleted in wave 7, and the
+structure `SetupMainMinimal` in wave 15; LP26 Theorem 1.1 is `PaperSetupMainMinimal.theorem_1_1`
+and `Spaces.Stacks.theorem_1_1`).  The universe-correct endpoint in
+`Scheme/SmallAffineAssembly.lean` was
 
 ```lean
 RelativeFM.affine_theorem_1_1_small_standard_of_tag09SR
@@ -79,8 +84,8 @@ RelativeFM.affine_theorem_1_1_small_standard_of_tag09SR
 `affine_theorem_1_1_small_standard_neeman_only`).  The large-Hom endpoint
 `RelativeFM.affine_theorem_1_1_unconditional` (formerly the pinned
 `affine_theorem_1_1_neeman_only`) took only `S` and the coproduct package; that package
-is uninhabited for `A ≠ 0` (`Scheme/RefuteLargeCoproducts.lean`), and the endpoint was
-deleted in wave 6.
+is uninhabited for `A ≠ 0` (refuted in wave 6), and the endpoint was deleted in wave 6; the
+package and its refutation were deleted in wave 15.
 
 `H` can be `RelativeFM.Spaltenstein.affineSpaltensteinInput A`; it is not an
 open assumption. Until `wave5/neeman-prune` the last argument was
@@ -101,8 +106,7 @@ ring**: `S` and `hgen` still contain geometric and setup data.
 | Perfect modules and affine vanishing | Thick-envelope and boundedness calculus; model implies `Perf A`; Le--Chen 2.3; `perf_eventuallyHomZero` and its small-model analogue. Compact-to-`Perf` in `D(A-Mod)` is proved with no input (`Stacks07LT.M4.compactToPerfectInput_unconditional`) and from 09SR (`Neeman32Inputs`); in the small model from 09SR. 066S-style retract closure is open (no longer derived from a Neeman input). |
 | Perfect-to-compact reduction | Only thick-envelope closure is proved (`PerfectCompactThick.lean`). Compactness of the regular module is not thereby proved, and the small endpoint does not need it. |
 | Local cohomology and most of the recollement | Concrete `RΓ_Z`, support, open adjunction, `iShriek`, kernel, mixed zero and both triangles. `C = RΓ_Z(A)` is the explicit two-term cone with `H⁰ = ker`, `H¹ = coker`. The last adjunction is below. |
-| Affine diagonal and product generation | Lemma 2.25's categorical computation and Lemma 5.4's abstract cover argument, conditional on their explicit geometric data (`DiagonalIdentity.lean`, `AffineDiagonal.lean`, `Lemma54.lean`).  The two diagonal retraction identities are themselves derived from comparison data for derived pullback/pushforward and `Δ ≫ prᵢ = 𝟙`, in `DiagonalFunctoriality.lean`. |
-| Convolution | Lemma 2.26's categorical core, corrected statement bridge and affine wrapper (`AffineConvolution.lean`), conditional on a derived cube with projection formulas, tensor compatibilities and an invertible 08IR mate. |
+| Affine diagonal, product generation, convolution | Deleted in wave 15 (the conditional interface renderings of Lemmas 2.25, 5.4, 2.26 and their pins); the three lemmas are proved over algebraic spaces (`Spaces/Kernels/Diagonal.lean`, `lemma_5_4_unconditional`, `Spaces/Kernels/Convolution.lean`). |
 
 ## 2b. Neeman's weak approximability: what is now proved
 
@@ -122,7 +126,7 @@ paper's own zero-detection formulation.
 | **compact ⇒ bounded above** (Stacks 07LT's first paragraph) | `Scheme/CompactBoundedAbove.lean` |
 | **the affine base case of Neeman 3.2(iii)–(iv)**, unconditionally for every commutative ring: `SatisfiesPaperWA` and `InPreferredClass` in the small-Hom model | `Scheme/AffineNeemanEndpointM3.lean` |
 | the same package transported to the all-sheaves `D_qc(Spec A)` model, by generic equivalence-invariance lemmas | `Scheme/SchemeNeemanTransport.lean` |
-| closed-support infrastructure for `Z ⊆ X`: support `= V(I)`, Serre closure, triangulated supported category with induced `t`-structure, supported `H⁰` cover and triangle, principal Koszul factorization | `Scheme/NeemanFiniteSupportM4.lean`, `PrincipalChainM4`, `PrincipalKoszulM4`, `IdealKoszulM4`, `DerivedSingleM4`, `ColimitHomologyM4` |
+| closed-support infrastructure for `Z ⊆ X`: support `= V(I)`, Serre closure, triangulated supported category with induced `t`-structure, supported `H⁰` cover and triangle, principal Koszul factorization | `Scheme/NeemanFiniteSupportM4.lean`, `PrincipalChainM4`, `PrincipalKoszulM4`, `DerivedSingleM4` (`IdealKoszulM4`, `ColimitHomologyM4` deleted in wave 15, unused) |
 
 **`compact ⇒ perfect` is proved, unconditionally.**  `Scheme/M4Unconditional.lean`:
 
@@ -147,18 +151,15 @@ retract.
 
 **Consequences.**  The affine case of Neeman's weak approximability now has no unproved
 input: `AffineNeemanEndpointM3.small_affine_neeman_3_2_iii_iv_base` was already
-unconditional, and `Scheme/SmallAffineBridgeM5.lean`, `SmallHomTransportM5.lean` and
-`SmallCompactToPerfectM5.lean` carry compactness and perfection between the large- and
-small-Hom models (`Perf ↔ SmallPerf`, the equivalence triangulated), with the small
-compact ⇔ `SmallPerf` derived from 09SR (the never-inhabited factorization-input route,
-`SmallHomM5.isCompactAb_iff_smallPerf_of_boundedFactorization`, was deleted in wave 6).
+unconditional, and in the small-Hom model compact ⇔ `SmallPerf` is derived from 09SR
+(`Neeman32Inputs.smallPerf_of_isCompactAb`).  The bridges between the large- and small-Hom models
+(`SmallAffineBridgeM5.lean`, `SmallCompactToPerfectM5.lean`) were deleted in wave 15, unused.
 `Scheme/SchemeNeemanTransport.lean` transports the package to the all-sheaves
 `D_qc(Spec A)` model.
 
 **What is not proved.**  066S's model form (retract closure of the bounded
-finite-projective class, amplitude ≥ 2), where
-`Scheme/StupidTruncCounterexample.lean` proves the naive truncation route cannot work
-and `Scheme/Affine066SRetracts.lean` covers strict idempotents and one degree.  The
+finite-projective class, amplitude ≥ 2); the partial results on it
+(`StupidTruncCounterexample.lean`, `Affine066SRetracts.lean`) were deleted in wave 15, unused.  The
 closed-support case `Z ⊊ X` is infrastructure only: the finite tensor Koszul `B_n`, the
 supported coproduct `H⁰` assembly, the compact zero-detection generator there, and
 `SatisfiesWA` are outstanding.  The scheme case beyond `X` affine is a reduction
@@ -166,9 +167,8 @@ supported coproduct `H⁰` assembly, the compact zero-detection generator there,
 `D_qc` construction, which is the obstacle to stating it at all.
 
 **A constraint discovered on the way, which changes the target.**  For `A = ℤ` the
-regular module is **not** `IsGenerator` — `Scheme/GeneratorCounterexampleM5.lean` uses
-the non-split injection `ℤ --2--> ℤ` and `Scheme/AffineNeemanAssembly.lean` uses a
-nonzero `Ext¹(ℤ/2, ℤ)` class, two independent proofs — so no `WeakApproximationData`
+regular module is **not** `IsGenerator` (the shifts of `ℤ` do not separate the non-split
+injection `ℤ --2--> ℤ`; proved in `GeneratorCounterexampleM5.lean` until wave 15) — so no `WeakApproximationData`
 with `G = ringObject` exists, and the original `G_generates` field had to be replaced
 by the paper's zero detection.  That repair is the `Paper*M2` development above.
 
@@ -203,9 +203,9 @@ since 26 November `Tag09SRPaper C` takes `[IsTriangulated C]`, exactly as AxiomM
   `results/OPEN_INPUTS.md` rows 1.9, 1.10): it is superseded by
   `Recollement.JUpperConstruction.affineRecollementInputOfIShriek`.  If 0A6R is ever
   wanted, the AxiomMath source is `LocalCohomology.CechFormula.localCohomologyCechIso`.
-  Shift, exactness and full-faithfulness consequences of `jStar ⊣ jUpper` are proved
-  in `AffineJUpperAdjoint.lean`; the wrong candidate `Rj_* Lj^*` is proved zero in
-  `AffineJUpperCandidateRefuted.lean`.
+  The affine `jUpper` route itself (`AffineJUpper*.lean`, `AffineSecondGluing*.lean`,
+  `affineRecollementInputOfIShriek`) was deleted in wave 15, unused: GL26 Lemma A.4 is proved
+  over algebraic spaces (`Spaces/LP26/Recollement.lean`).
 
 For the ordinary all-sheaves comparison, direct **06Z0** is the shortest allowed
 route. The stronger `AffineDerivedGammaInput` route uses 06Z0/079W/08D4/01XB;
@@ -216,15 +216,13 @@ assumptions.
 
 **Open or incomplete.**
 
-1. Instantiate the inputs of `affineRecollementInputOfIShriek` (the right adjoint
-   `iShriek`, Stacks 0E55) to finish the sole remaining concrete recollement
-   adjunction.
+1. (Closed in wave 15: the affine recollement route was deleted; GL26 Lemma A.4 is proved
+   over algebraic spaces.)
 2. Construct the remaining approximation, normalization, glued-generator and
    large/small transport data from ring data and Neeman. An abstract
    `SetupMainMinimal` argument is not such a construction.
-3. Prove the other GL26 targets against corrected interfaces. The old ten
-   `sorry`s in `FourierMukai/Paper/Statements.lean` are superseded specifications,
-   not dependencies of the affine endpoint.
+3. (Closed: every numbered result of GL26 is proved over algebraic spaces; the interface
+   layer `FourierMukai/Paper/` was deleted in wave 15.)
 
 A proof of all of 066S remains optional and off the paper path; its affine
 consequence used to be N (`Affine066S.lean`, deleted on `wave5/neeman-prune`). Full scheme/algebraic-space GL26 is outside the affine-base claim.
@@ -239,10 +237,10 @@ general Stacks tag. New interface/companion-module tags follow this table.
 |---|---|
 | 0096, 00A6, 00AB, 00NX, 01BD | P: the cited sheaf-level pullback/extension-by-zero, associated-sheaf, and affine-local quasicoherence facts. Derived functors are separate. |
 | 01HV, 01IE | P: exact affine `tilde`; affine extension patching and its extension-closure/triangulated consequences. |
-| 01LA, 01LB | P for active coproduct/kernel/cokernel/extension closure. Arbitrary subobject/quotient closure is **false** (`Scheme/RefuteQCohSerre.lean`); the consumers of the false `QuasicoherentSerreInput`/`QuasicoherentStrongClosureInput` and the coproduct input `DQCohCoproductInput` were deleted in wave 6. |
+| 01LA, 01LB | P for active coproduct/kernel/cokernel/extension closure. Arbitrary subobject/quotient closure is **false** (refuted in wave 6); the consumers of the false `QuasicoherentSerreInput`/`QuasicoherentStrongClosureInput` and the coproduct input `DQCohCoproductInput` were deleted in wave 6, the two structures and their refutation in wave 15. |
 | 01C6 | P for elementary finite-locally-free facts; S for the remaining vector-bundle calculus fields. |
 | 0657, 066R, 066T | P in the module-model development: definitions/elementary retract facts and model implies `Perf A`. |
-| 066S | **Open, off the paper path** (`wave5/neeman-prune`): the N route (`Affine066S.lean`, from `NeemanAffineCompactModelInput`) is deleted. Partial results in `Affine066SRetracts.lean`; lemmas needing it take the retract closure `hR` as an explicit hypothesis. No full-tag proof is claimed. |
+| 066S | **Open, off the paper path** (`wave5/neeman-prune`): the N route (`Affine066S.lean`, from `NeemanAffineCompactModelInput`) is deleted. Lemmas needing it take the retract closure `hR` as an explicit hypothesis (the partial results of `Affine066SRetracts.lean` were deleted in wave 15, unused). No full-tag proof is claimed. |
 | 07LR, 07LT | P for finite-free induction lemmas; compact-to-`Perf` used by the endpoints is **no longer N** (wave 5): P in `D(A-Mod)` (`Stacks07LT.M4.compactToPerfectInput_unconditional`, no input), S through 09SR in the small model (`Neeman32Inputs.smallPerf_of_isCompactAb`); compact-to-*model* (`Stacks07LTCompactModelInput`) stays open and off the paper path. The two 07LR input packages are not silently inhabited. Reverse perfect-to-compact does not follow. |
 | 09M1, 0AED | Affine ring model, `Z = X` (wave 5): no Neeman: `RelativeFM.Neeman32Inputs.affine_neeman_3_2_i A` (compact ⇔ perfect in `D(A-Mod)`, **P**, no input) and `smallAffine_neeman_3_2_i A H h09` (small model, **S** via `h09 : Tag09SRPaper (SmallAffineD A H)`) (the interfaces `CompactPerfectInput`, `SmallNeemanCompactToPerfectInput` are deleted); perfect ⇒ compact is P (`RegularCompact.ringObject_isCompactAb`). S for general supported schemes/spaces. See `results/archive/NEEMAN_3_2.md`. |
 | 09M8 | P for the thick-envelope reduction only; S if full perfect-to-compact is required. |
@@ -261,11 +259,11 @@ general Stacks tag. New interface/companion-module tags follow this table.
 | 08IN, 08IR | P for abstract computations/mates once data is supplied; S for the geometric projection formula and Tor-independent base change. |
 | 08CR, 08CS, 0FPU, 0FPV | S for general perfect-thickness and vector-bundle dual/tensor interfaces. Ring analogues do not inhabit these scheme structures. (The 08CR/08CS/09M1 package `SchemePerfectStacksInput`, whose 09M1 field had a free `compact` predicate, was deleted in wave 6.) |
 | 08J9, 08JJ, 0E55, 0E5D | S for the perfect-duality and exceptional-functor interface fields; categorical consequences after those inputs are P. |
-| 08H4 | S: derived pullback preserves pseudocoherence via `PullbackStacksInput`; its occurrence in `Scheme/Statements.lean` alone proves no target. |
-| 09IY, 07TZ, 09TF | S for future GL26 proofs; currently specification-only in `Scheme/Statements.lean`. |
+| 08H4 | Was S via `PullbackStacksInput` (`StacksInput.lean`, deleted in wave 15; no consumer). |
+| 09IY, 07TZ, 09TF | Were specification-only in `Scheme/Statements.lean` (deleted in wave 15). |
 | 0BY7, 0BY9, 0FD2, 0FW1, 0A26 | S for the elliptic-fibration target; currently specification-only. |
 | 0A6R | **Not used** (wave 6, `wave6/prune-dead-inputs`): the 0A6R route (`AffineCechTensorData`, `AffineStacksInput`, `AffineCech.ComparisonInput`) was deleted as superseded by `affineRecollementInputOfIShriek`. |
-| 07A4, 0D6D, 0D6E | New in `AffineConvolution.lean`: P for the categorical convolution; S for geometric pullback--tensor and pseudofunctoriality data used to build its cube. |
+| 07A4, 0D6D, 0D6E | Were used in `AffineConvolution.lean` (deleted in wave 15); Lemma 2.26 over algebraic spaces uses AxiomMath's theorems directly. |
 | 08IR (`FMCube.lean`) | **S, as named `Prop`s** `RelativeFM.FMCube.FlatBaseChangeLeft`, `FlatBaseChangeRight`: invertibility of the base change map `θ_□` (GL26 Lemma-Definition 7.13) for the two faces `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T`, `Y₁₂T = Y₁₂ ×_{Y₂} Y₂T` of the cube of GL26 Setup 2.20 (Tor-independent since `f'₂`, `f'₁` are flat). Hypotheses of GL26 Lemmas 6.11 (`Right`) and 10.1 (`Left`); Lemma 10.2 uses neither. |
 | 08EU, 08IN (`FMCube.lean`) | **S, as a named `Prop`** `RelativeFM.FMCube.ProjectionFormula`: the projection map `R t'_*E ⊗ K ⟶ R t'_*(E ⊗ L t'^*K)`, defined as the mate of monoidality (`TensorPullPushData.projMap`), is invertible. Hypothesis of GL26 Lemma 10.1 only. |
 
@@ -279,12 +277,12 @@ These were not in the original 57-tag census.
 | 0A8A | S: `RHom(K,L)` has quasicoherent cohomology under either the pseudocoherent/`D^+_qc` or perfect/`D_qc` alternative. |
 | 04LX, 08JB | S: étale-chart site identification and invertibility of derived-`RHom` restriction. 04M1/04M3 are subsidiary references in 04LX, not extra fields. Not used by the small LP endpoint. |
 | 0A6H, 0D0S | S: global 0A6H(1),(2), excluding clauses (3),(4); and coherent bounded-below cohomology of `RHom`, respectively. |
-| 08H6 | S: derived pullback preserves perfectness, companion to 08H4 in `PullbackStacksInput`. |
+| 08H6 | Was S via `PullbackStacksInput` (deleted in wave 15, with 08H4). |
 | 08F5, 0FPQ | S for 08F5: derived tensor preserves quasicoherent cohomology. 0FPQ records construction provenance, not an independent `Prop` field. |
 | 0A8Z | S only for the alternative complex-level internal-Hom/tensor adjunction; unnecessary if the derived package is built directly. |
 | 08J8 (08DI on ringed spaces) | S if derived tensor--Hom is taken from Stacks. The categorical adapter proves internal currying from this adjunction, so currying is not another assumption. |
-| 09IR, 0A9A, 09M1 (affine supported base) | **None (wave 5).** The finite-list affine supported base takes no Stacks input and no named algebraic input. `KoszulScalarSupportInput` (formerly tagged 09IR) is **refuted** for every nonzero ring (`KoszulInputs.not_koszulScalarSupportInput`; not the content of Stacks 09IR) and is no longer an argument of any theorem: `FiniteKoszulM1.koszulListData` uses the proved `KoszulInputs.scalarConeData_isSupported` and `scalarConeData_le_zero`. **Proved:** `IdealSupportedCoproductInput`, `IdealSupportedCompactnessInput` (`KoszulInputs.idealSupportedCoproductInput`, `idealSupportedCompactnessInput`), `KoszulPowerCoprodInput` (Neeman, Construction 7.3; `FiniteKoszulM1.koszulPowerCoprodInput`, via the chain-level swap `KoszulConeSwap.coneSwapIso` and the octahedral axiom) and `KoszulDetectionInput` (finite Koszul zero detection, formerly labelled 0A9A, which it is not; `StacksInterface.koszulDetectionInput`). Headline with no hypothesis: `NeemanAffineSupport.satisfiesPaperWA_idealSupported` (every finite list) and `satisfiesPaperWA_of_fg` (every f.g. ideal), in the module model `D_{V(I)}(A-Mod)`. Still open, and named: `AffineSupportedSchemeComparisonInput` (module/scheme comparison; not a Stacks result), carried only by the scheme forms `AffineSupportedSchemeBaseM1.neemanSupported_*` / `RegularCompact.neemanSupported_*`. |
-| 09SR (open/closed glue, wave 3) | **Discharged (wave 6): `RelativeFM.Spaces.Stacks.tag09SRPaper C` proves `Tag09SRPaper C` from AxiomMath/Stacks for every triangulated `C` (`Spaces/Stacks/Tags.lean`); the comparison of the notions is proved in `Spaces/Stacks/Bridges.lean`. `Tag09SRPaper` itself does not assume `IsTriangulated C` while AxiomMath's theorem does, so the `Prop` is discharged on triangulated categories only; every consumer in the tree is triangulated. Unconditional consumers: `Spaces.Stacks.theorem_1_1` (LP26 Thm 1.1), `theorem_1_1_affine`, `smallAffine_neeman_3_2_i`, `smallPerf_of_isCompactAb`, `smallCompactHomZeroAtTop`, `small_affine_regularGenerator_package`.** History: S, carried as the `Prop` `RelativeFM.OpenClosedCompletionW3.Tag09SRPaper` (a field of `SupportedCategoryInput`), not yet moved into `RelativeFM.StacksInterface`: `RelativeFM.OpenClosedCompletionW3.Tag09SRPaper C` (`Scheme/OpenClosedCompletion.lean`), Stacks 09SR (2) ⇒ (1) for one generator: with small coproducts, a compact zero-detecting object classically generates the compacts. AxiomMath/Stacks `CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated` (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CompactGenerators.lean`), with `IsCompactObject.{v}` read as `IsCompactAb` and `IsWeakTriangulatedGenerator (singleton E)` as `IsPaperGenerator E` (the comparison is now proved, `Spaces/Stacks/Bridges.lean`). Unlike the older `Stacks09SR` it uses zero detection, not `IsGenerator`. Also taken, at the category `SmallAffineD A H`, as the hypothesis `h09` of `RelativeFM.Neeman32Inputs` (`Scheme/Neeman32Inputs.lean`, wave 5), which discharges `CompactPerfectInput A` and `SmallNeemanCompactToPerfectInput A H` (Neeman 3.2(i), affine) from it; its antecedents (coproducts, compactness and zero detection of `A[0]`) are proved there. Taken as the `tag_09SR` field of `SupportedCategoryInput`, a named hypothesis, because `StacksInput.lean` is shared; the orchestrator may move it into `StacksInterface`. The same structure carries **Neeman 2024 Thm 3.2(iii)** (`neeman_3_2_iii`: the restricted standard `t`-structure is in the preferred class), which is not a Stacks result and not the allowed direction of Thm 3.2, so it is a named non-Stacks input (affine `AffineD` analogue proved: `RegularCompact.affine_standard_inPreferredClass`). |
+| 09IR, 0A9A, 09M1 (affine supported base) | **None (wave 5).** The finite-list affine supported base takes no Stacks input and no named algebraic input. `KoszulScalarSupportInput` (formerly tagged 09IR) is **refuted** for every nonzero ring (not the content of Stacks 09IR; the refutation was deleted in wave 15 with `KoszulInputs.lean`) and is no longer an argument of any theorem: `FiniteKoszulM1.koszulListData` uses the proved `KoszulInputs.scalarConeData_isSupported` and `scalarConeData_le_zero`. **Proved:** `IdealSupportedCoproductInput`, `IdealSupportedCompactnessInput` (`KoszulInputs.idealSupportedCoproductInput`, `idealSupportedCompactnessInput`), `KoszulPowerCoprodInput` (Neeman, Construction 7.3; `FiniteKoszulM1.koszulPowerCoprodInput`, via the chain-level swap `KoszulConeSwap.coneSwapIso` and the octahedral axiom) and `KoszulDetectionInput` (finite Koszul zero detection, formerly labelled 0A9A, which it is not; `StacksInterface.koszulDetectionInput`). Headline with no hypothesis: `NeemanAffineSupport.satisfiesPaperWA_idealSupported` (every finite list) and `satisfiesPaperWA_of_fg` (every f.g. ideal), in the module model `D_{V(I)}(A-Mod)`. Still open, and named: `AffineSupportedSchemeComparisonInput` (module/scheme comparison; not a Stacks result), carried only by the scheme forms `AffineSupportedSchemeBaseM1.neemanSupported_*` / `RegularCompact.neemanSupported_*`. |
+| 09SR (open/closed glue, wave 3) | **Discharged (wave 6): `RelativeFM.Spaces.Stacks.tag09SRPaper C` proves `Tag09SRPaper C` from AxiomMath/Stacks for every triangulated `C` (`Spaces/Stacks/Tags.lean`); the comparison of the notions is proved in `Spaces/Stacks/Bridges.lean`. `Tag09SRPaper` itself does not assume `IsTriangulated C` while AxiomMath's theorem does, so the `Prop` is discharged on triangulated categories only; every consumer in the tree is triangulated. Unconditional consumers: `Spaces.Stacks.theorem_1_1` (LP26 Thm 1.1), `theorem_1_1_affine`, `smallAffine_neeman_3_2_i`, `smallPerf_of_isCompactAb`, `smallCompactHomZeroAtTop`, `small_affine_regularGenerator_package`.** History: S, carried as the `Prop` `RelativeFM.OpenClosedCompletionW3.Tag09SRPaper` (a field of `SupportedCategoryInput`), not yet moved into `RelativeFM.StacksInterface`: `RelativeFM.OpenClosedCompletionW3.Tag09SRPaper C` (`Scheme/OpenClosedCompletion.lean`), Stacks 09SR (2) ⇒ (1) for one generator: with small coproducts, a compact zero-detecting object classically generates the compacts. AxiomMath/Stacks `CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated` (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CompactGenerators.lean`), with `IsCompactObject.{v}` read as `IsCompactAb` and `IsWeakTriangulatedGenerator (singleton E)` as `IsPaperGenerator E` (the comparison is now proved, `Spaces/Stacks/Bridges.lean`). Unlike the older `Stacks09SR` (deleted in wave 15) it uses zero detection, not `IsGenerator`. Also taken, at the category `SmallAffineD A H`, as the hypothesis `h09` of `RelativeFM.Neeman32Inputs` (`Scheme/Neeman32Inputs.lean`, wave 5), which discharges `CompactPerfectInput A` and `SmallNeemanCompactToPerfectInput A H` (Neeman 3.2(i), affine) from it; its antecedents (coproducts, compactness and zero detection of `A[0]`) are proved there. Taken as the `tag_09SR` field of `SupportedCategoryInput`, a named hypothesis. The same structure carries **Neeman 2024 Thm 3.2(iii)** (`neeman_3_2_iii`: the restricted standard `t`-structure is in the preferred class), which is not a Stacks result and not the allowed direction of Thm 3.2, so it is a named non-Stacks input (affine `AffineD` analogue proved: `RegularCompact.affine_standard_inPreferredClass`). |
 | 090Z | Definition, not an assumption: `RelativeFM.StacksInterface.IsHomotopyColimit` (`Prelim/Stacks09SN.lean`), verbatim from AxiomMath/Stacks `CategoryTheory.Pretriangulated.IsHomotopyColimit` (`StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean`). |
 | 09SN | **Discharged (wave 6): `RelativeFM.Spaces.Stacks.tag09SN D : Tag09SN D` for every pretriangulated `D` with `HasCoproducts.{v}` (exactly AxiomMath's hypotheses), from AxiomMath `exists_isHomotopyColimit_of_compactlyGenerated` (`Spaces/Stacks/Tags.lean`); unconditional `Spaces.Stacks.lemma_2_4`, `singlyCompactlyGenerated_iff`, `lemma_2_5`, `singlyCompactlyGenerated_smallRingObject`.** History: S: `RelativeFM.StacksInterface.Tag09SN D` (`Prelim/Stacks09SN.lean`), verbatim from AxiomMath/Stacks `CategoryTheory.Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated` (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CellStructure.lean`) with `IsCompactObject.{v}` replaced by `RelativeWeakApprox.IsCompactAb` (same notion: the `AddCommGrpCat` coproduct is the direct sum; the equivalence `isCompactObject_iff_isCompactAb` is now proved, `Spaces/Stacks/Bridges.lean`).  Taken as a hypothesis by `StacksInterface.isLocalizingGenerator_of_tag09SN`, GL26 Lemma 2.4 `RelativeFM.lemma_2_4`, `singlyCompactlyGenerated_iff`, `lemma_2_5_of_tag09SN`, and `singlyCompactlyGenerated_smallRingObject`.  `RelativeFM.lemma_2_5` itself does not take it. |
 

@@ -39,7 +39,7 @@ Then the headline results of `Spaces/Conservative/` with every input proved:
   `lemma_2_15_homology_unconditional`;
 * **Lemma 2.18** (`lem:quasi-affine_via_diagonal`): `lemma_2_18_unconditional`;
 * **Lemma 3.2** (`lem:quasi-affine_is_conservative`) **as stated in GL26**, for every
-  quasi-affine morphism of quasi-compact quasi-separated algebraic spaces:
+  quasi-affine morphism with `Y` quasi-compact quasi-separated and `X` quasi-separated:
   `lemma_3_2_unconditional`.  `Spaces/Conservative/QuasiAffine.lean` proves it only for a
   morphism given with a factorization; here the factorization is GL26's: the canonical
   factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` of Stacks 081X (AxiomMath's
@@ -104,6 +104,7 @@ variable {B S hS}
 /-- **Lemma 2.14** (`lem:faithfully_flat_is_conservative`), unconditional: for `f : Y ⟶ X`
 flat and surjective and `E ∈ D_qc(X)`, `Lf^*E ≅ 0` implies `E ≅ 0`
 (`Spaces.Conservative.lemma_2_14` with its inputs proved). -/
+@[paper GL26 "lem:faithfully_flat_is_conservative" "zero-object form"]
 theorem lemma_2_14_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : Statements.IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X)
     (hE : Spaces.Dqc X E) (h : IsZero ((pull f).obj E)) : IsZero E :=
@@ -112,6 +113,7 @@ theorem lemma_2_14_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 
 /-- **Lemma 2.14** (`lem:faithfully_flat_is_conservative`), as reflection of isomorphisms,
 unconditional (`Spaces.Conservative.lemma_2_14_isIso` with its inputs proved). -/
+@[paper GL26 "lem:faithfully_flat_is_conservative"]
 theorem lemma_2_14_isIso_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : Statements.IsFlatHom f) (hs : IsSurjective B S hS f.hom) {E F : D B S hS X}
     (φ : E ⟶ F) (hE : Spaces.Dqc X E) (hF : Spaces.Dqc X F) (h : IsIso ((pull f).map φ)) :
@@ -122,6 +124,7 @@ theorem lemma_2_14_isIso_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶
 /-- **Lemma 2.15, last clause** (`lem:zero_object_via_covers`), unconditional: for `f` flat and
 surjective and `Hʲ(E)` quasi-coherent, `Hʲ(Lf^*E) ≅ 0` implies `Hʲ(E) ≅ 0`
 (`Spaces.Conservative.lemma_2_15_homology` with its inputs proved). -/
+@[paper GL26 "lem:zero_object_via_covers" "(last claim)"]
 theorem lemma_2_15_homology_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : Statements.IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (j : ℤ)
     (hE : qcoh X ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) j).obj E))
@@ -133,8 +136,8 @@ theorem lemma_2_15_homology_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y 
 
 /-- **Lemma 2.15** (`lem:zero_object_via_covers`), unconditional: for `E ∈ D_qc(X)`, `E ≅ 0`
 iff `Lf^*E ≅ 0` for every flat `f`, iff for some smooth surjective `f`, iff for some flat
-surjective `f` (`Spaces.Conservative.lemma_2_15` with its inputs proved; GL26's qcqs hypothesis
-on `X` is not needed). -/
+surjective `f` (`Spaces.Conservative.lemma_2_15` with its inputs proved). -/
+@[paper GL26 "lem:zero_object_via_covers" "(1)-(4)"]
 theorem lemma_2_15_unconditional {X : AlgebraicSpaces B S hS} (E : D B S hS X)
     (hE : Spaces.Dqc X E) :
     List.TFAE
@@ -153,6 +156,7 @@ theorem lemma_2_15_unconditional {X : AlgebraicSpaces B S hS} (E : D B S hS X)
 /-- **Lemma 2.18** (`lem:quasi-affine_via_diagonal`), unconditional: if `g ≫ f = h` with `h`
 and `Δ_f` quasi-affine then `g` is quasi-affine (`Spaces.Conservative.lemma_2_18` with Stacks
 03WN proved). -/
+@[paper GL26 "lem:quasi-affine_via_diagonal"]
 theorem lemma_2_18_unconditional {X Y Z : AlgebraicSpaces B S hS} (g : Z ⟶ Y) (h : Z ⟶ X)
     (f : Y ⟶ X) (w : g ≫ f = h) (hh : Statements.IsQuasiAffineHom h)
     (hΔ : Statements.IsQuasiAffineHom (pullback.diagonal f)) :
@@ -172,13 +176,13 @@ theorem lemma_3_2_of_factorization_unconditional {Y P X : AlgebraicSpaces B S hS
     (affinePushforwardConservative B S hS) j p hj hjqc hp E hE h
 
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`): let `f : Y ⟶ X` be a quasi-affine
-morphism of quasi-compact quasi-separated algebraic spaces.  Then `Rf_*` is conservative on
+morphism of algebraic spaces with `Y` quasi-compact quasi-separated and `X` quasi-separated.  Then `Rf_*` is conservative on
 `D_qc(Y)`: for `E ∈ D_qc(Y)`, `Rf_*E ≅ 0` implies `E ≅ 0`.
 
 GL26's proof: the canonical factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` (Stacks 081X),
 whose first map is an open immersion (Stacks 086S) and quasi-compact (Stacks 03KS), and whose
-second map is affine; then `lemma_3_2_of_factorization_unconditional`.  The quasi-compactness of
-`X` is not needed, so it is not a hypothesis. -/
+second map is affine; then `lemma_3_2_of_factorization_unconditional`. -/
+@[paper GL26 "lem:quasi-affine_is_conservative"]
 theorem lemma_3_2_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : Statements.IsQuasiAffineHom f)
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)

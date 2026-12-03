@@ -69,8 +69,8 @@ This module removes that dependence.
   with `IsCompactObject.{v}` rendered as `RelativeWeakApprox.IsCompactAb` and
   `IsWeakTriangulatedGenerator (singleton E)` as `IsPaperGenerator E`
   (both are "Hom from all shifts vanishes ⇒ zero").  It is taken as a named
-  hypothesis because `StacksInput.lean` is a shared file; see
-  `results/ASSUMPTIONS.md`.
+  hypothesis; it is discharged by AxiomMath in `Spaces/Stacks/Tags.lean`
+  (`RelativeFM.Spaces.Stacks.tag09SRPaper`).
 * `neeman_3_2_iii` field of `SupportedCategoryInput` -- Neeman 2024,
   Theorem 3.2(iii): the restricted standard `t`-structure on `D_qc,Z(X)` is in
   the preferred equivalence class.  Not a Stacks result and not the allowed
@@ -123,7 +123,7 @@ def BoundedEnvelope (H : C) : ObjectProperty C := fun X =>
   ∃ n : ℤ, 0 ≤ n ∧ envelope H (-n) n X
 
 lemma self_mem_envelope_zero (H : C) : envelope H 0 0 H :=
-  lemma_3_1_1_contains H 0 0 H
+  shiftInterval_le_envelope H 0 0 H
     ⟨0, le_rfl, le_rfl, ⟨by simpa using (shiftFunctorZero C ℤ).symm.app H⟩⟩
 
 lemma zero_mem_envelope_zero (H : C) : envelope H 0 0 (0 : C) := by
@@ -141,14 +141,14 @@ instance (H : C) : (BoundedEnvelope H).IsStableUnderShift ℤ where
     rw [ObjectProperty.prop_shift_iff]
     refine ⟨n + |a|, by positivity, ?_⟩
     have h := map_shift_envelope H (-n) n a hX
-    exact lemma31_2_mono H (by have := le_abs_self a; omega)
+    exact envelope_mono H (by have := le_abs_self a; omega)
       (by have := neg_abs_le a; omega) _ h
 
 instance (H : C) : (BoundedEnvelope H).IsStableUnderRetracts where
   of_retract := by
     intro X Y r hY
     obtain ⟨n, hn, hY⟩ := hY
-    have := lemma_3_1_1_summands H (-n) n
+    have := envelope_isStableUnderRetracts H (-n) n
     exact ⟨n, hn, ObjectProperty.prop_of_retract _ r hY⟩
 
 instance (H : C) : (BoundedEnvelope H).IsTriangulatedClosed₂ := by
@@ -157,11 +157,11 @@ instance (H : C) : (BoundedEnvelope H).IsTriangulatedClosed₂ := by
   obtain ⟨n₁, hn₁, h₁⟩ := h₁
   obtain ⟨n₃, hn₃, h₃⟩ := h₃
   let n := max n₁ n₃
-  have := lemma_3_1_1_extensions H (-n) n
+  have := envelope_isTriangulatedClosed₂ H (-n) n
   refine ⟨n, le_trans hn₁ (le_max_left _ _), ?_⟩
   exact ObjectProperty.ext_of_isTriangulatedClosed₂ _ T hT
-    (lemma31_2_mono H (by have := le_max_left n₁ n₃; omega) (le_max_left _ _) _ h₁)
-    (lemma31_2_mono H (by have := le_max_right n₁ n₃; omega) (le_max_right _ _) _ h₃)
+    (envelope_mono H (by have := le_max_left n₁ n₃; omega) (le_max_left _ _) _ h₁)
+    (envelope_mono H (by have := le_max_right n₁ n₃; omega) (le_max_right _ _) _ h₃)
 
 instance (H : C) : (BoundedEnvelope H).IsTriangulated where
 
@@ -177,14 +177,14 @@ theorem envelope_le_envelope_of_mem [HasCoproducts.{v} C] {G H : C} {n : ℤ}
     (hG : envelope H (-n) n G) (a b : ℤ) :
     envelope G a b ≤ envelope H (a - n) (b + n) := by
   have : ∀ J : Type v, (envelope H (a - n) (b + n)).IsClosedUnderColimitsOfShape
-      (Discrete J) := fun J => lemma_3_1_1_coproducts H (a - n) (b + n) J
-  have := lemma_3_1_1_extensions H (a - n) (b + n)
-  have := lemma_3_1_1_summands H (a - n) (b + n)
-  apply lemma_3_1_1_minimal
+      (Discrete J) := fun J => envelope_isClosedUnderColimitsOfShape_discrete H (a - n) (b + n) J
+  have := envelope_isTriangulatedClosed₂ H (a - n) (b + n)
+  have := envelope_isStableUnderRetracts H (a - n) (b + n)
+  apply envelope_le_of_shiftInterval_le
   rintro X ⟨k, hak, hkb, ⟨e⟩⟩
   have h := map_shift_envelope H (-n) n (-k) hG
   exact (envelope H (a - n) (b + n)).prop_of_iso e.symm
-    (lemma31_2_mono H (by omega) (by omega) _ h)
+    (envelope_mono H (by omega) (by omega) _ h)
 
 /-! ### Eventual Hom vanishing into a `t`-structure -/
 
@@ -279,7 +279,7 @@ theorem exists_changeGenerator
         obtain ⟨E, D, f, g, h, hT, hE, hD⟩ := W.exists_triangle F hF
         refine ⟨E, D, f, g, h, hT, ?_, hD⟩
         have hE' := envelope_le_envelope_of_mem hGn (-W.A) W.A E hE
-        exact lemma31_2_mono H (by omega) (by omega) E hE' }, rfl, rfl⟩
+        exact envelope_mono H (by omega) (by omega) E hE' }, rfl, rfl⟩
 
 /-! ### Stacks 09SR and Neeman's preferred class -/
 
@@ -408,7 +408,7 @@ theorem normalizedGenerator_compact : IsCompactAb F.normalizedGenerator :=
   isCompactAb_normalizedGenerator F.R F.G' F.GU F.m F.G'_compact F.GU_compact
 
 theorem normalizedGenerator_paperGenerates : IsPaperGenerator F.normalizedGenerator :=
-  (lemma_4_3_2_paperGeneration F.R F.G' F.GU F.m F.G'_paperGenerates).1
+  (isPaperGenerator_biprod_shift_jShriek F.R F.G' F.GU F.m F.G'_paperGenerates).1
 
 /-- `i^*` of the normalized generator is compact: `i^*` is left adjoint to
 `i_*`, which preserves coproducts because it is itself a left adjoint
@@ -419,7 +419,7 @@ theorem closedGenerator_compact : IsCompactAb (F.R.iStar.obj F.normalizedGenerat
 
 theorem closedGenerator_paperGenerates :
     IsPaperGenerator (F.R.iStar.obj F.normalizedGenerator) :=
-  (lemma_4_3_2_paperGeneration F.R F.G' F.GU F.m F.G'_paperGenerates).2
+  (isPaperGenerator_biprod_shift_jShriek F.R F.G' F.GU F.m F.G'_paperGenerates).2
 
 /-- Complete a frame with an open approximation package matched exactly. -/
 def toPaperOpenEndpointSetup (WU : PaperWeakApproximationData DU)

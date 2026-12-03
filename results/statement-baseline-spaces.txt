@@ -61,7 +61,7 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
   [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.HasShift C ℤ]
   [inst_2 : CategoryTheory.Preadditive C] (G : C),
   (CategoryTheory.ObjectProperty.singleton G).IsWeakTriangulatedGenerator ↔ RelativeWeakApprox.IsPaperGenerator G
-@RelativeFM.Spaces.LP26.corollary_1_2 : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
+@RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
   {hS : B.Contains S}
   [inst : ∀ (Y : AlgebraicGeometry.AlgebraicSpaces B S hS), (RelativeFM.Spaces.Supported.qcohDerived Y).IsTriangulated]
   [inst_1 :
@@ -107,8 +107,8 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                                                         AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated
                                                                             B S hS hZ X.obj →
                                                                           RelativeFM.Spaces.LP26.SatisfiesWA X
-@RelativeFM.Spaces.LP26.corollary_1_2_dqc : ∀ {B : AlgebraicGeometry.BigFppfSite} {S : AlgebraicGeometry.Scheme}
-  {hS : B.Contains S}
+@RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs : ∀ {B : AlgebraicGeometry.BigFppfSite}
+  {S : AlgebraicGeometry.Scheme} {hS : B.Contains S}
   [inst : ∀ (Y : AlgebraicGeometry.AlgebraicSpaces B S hS), (RelativeFM.Spaces.Supported.qcohDerived Y).IsTriangulated]
   [∀ (Y : AlgebraicGeometry.AlgebraicSpaces B S hS) (T : Set (AlgebraicGeometry.Space.points B S hS Y.obj)),
       CategoryTheory.ObjectProperty.IsTriangulated (AlgebraicGeometry.Space.CohomologySupportedOn B S hS Y.obj ⋯ T)],
@@ -486,8 +486,8 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
 'RelativeFM.Spaces.Stacks.isWeakTriangulatedGenerator_singleton_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'RelativeFM.Spaces.LP26.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RelativeFM.Spaces.LP26.corollary_1_2_dqc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Spaces.LP26.satisfiesWA_of_qcqs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Spaces.LP26.satisfiesPaperWA_dqc_of_qcqs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.BaseChangeAdjoints.lemma_9_2_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Elliptic.theorem_1_7_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel' depends on axioms: [propext,

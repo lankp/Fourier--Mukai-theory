@@ -99,6 +99,7 @@ variable {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X} (D : RhoDa
 include hXN hYN in
 /-- **Lemma 2.21, case (2)** (`lem:neeman186`; Neeman 2023, Theorem 1.8 (iii)): for `g`
 proper, `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` is an isomorphism on all of `D_qc(X)`. -/
+@[paper GL26 "lem:neeman186" "(2)"]
 theorem lemma_2_21_proper_g (hg : IsProper B S hS g.hom) (E : (Spaces.Dqc X).FullSubcategory) :
     IsIso ((rho D hXN hYN).app E) := by
   have hF := D.facts hXN hYN

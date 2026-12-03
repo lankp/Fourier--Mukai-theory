@@ -1,5 +1,4 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
-import WeakApprox.StatementAudit
 import WeakApprox.CompactVanishing
 
 /-!
@@ -168,7 +167,6 @@ theorem eventuallyHomZero_self_of_compactHomZeroAtTop
 end SchemeInputs
 
 #check WeakApproximationData
-#check SatisfiesWA
 #check IsCompactAb
 #check IsGenerator
 #check EventuallyHomZero

@@ -8,14 +8,16 @@ import SpacesVerified.Theorem13
 With Theorem 1.3 (`theorem_1_3_unconditional`) and Proposition 6.2 (`proposition_6_2_unconditional`)
 proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
 
-* **Proposition 6.15 (2), (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`, `…3`):
-  `prop_6_15_2_unconditional`, `prop_6_15_3_unconditional`;
+* **Proposition 6.15 (2), (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`, `…3`),
+  as stated (`f₁`, `f₂` proper, one of them flat): `isRelPerfOverFst_of_fibres`,
+  `isRelPerfOverSnd_of_fibres`, `isRelPerfOverFst_of_closedPoints`,
+  `isRelPerfOverSnd_of_closedPoints`;
 * **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), all
-  conditions: `thm_6_16_unconditional`;
+  conditions, as stated: `tfae_isRelPerfOverFst`, `tfae_isRelPerfOverSnd`;
 * **Theorem 1.5** (`introthm:base_change`):
   `theorem_1_5_unconditional`;
-* **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`):
-  `corollary_6_18_unconditional`;
+* **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated
+  (`Spaces.Statements.corollary_6_18Statement`): `corollary_6_18_unconditional`;
 * **Corollary 1.4** (`cor:preservation`), both equivalences: `corollary_1_4_unconditional`;
 * **Proposition 6.8, (2) ⟹ (1) ** (`prop:preservation_of_dbcoh`) :
     `proposition_6_8_mpr_unconditional`.
@@ -44,122 +46,10 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Proposition 6.15 (2) ** (`prop:reflecting_bounded_pseudocoherence_perfectness2`) ,
-    unconditional (`Dbcoh.prop_6_15_2` with its inputs proved) . -/
-theorem prop_6_15_2_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {S' : AlgebraicSpaces B S hS}
-    {Y₁ : AlgebraicSpaces B S hS} {Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
-    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) :
-    ((∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-        (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverFst f₁ f₂ K) ∧
-      ((∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-        (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverSnd f₁ f₂ K) :=
-  Dbcoh.prop_6_15_2 (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
-      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
-      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
-      (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS) (h08FAb := tag08FABound B S hS)
-      (hPq := perfectQcoh B S hS) (h08IN := tag08IN B S hS) (hO := structureSheafQcoh B S hS)
-      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
-      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
-      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
-      (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
-      (hqs := affineQuasiSeparatedYoneda B S hS)
-    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
-        (hfl₁ := hfl₁) (hf₂ := hf₂) (hfl₂ := hfl₂) (K := K) (hK := hK)
-
-/-- **Proposition 6.15 (3) ** (`prop:reflecting_bounded_pseudocoherence_perfectness3`) ,
-    unconditional (`Dbcoh.prop_6_15_3` with its inputs proved) . -/
-theorem prop_6_15_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {S' : AlgebraicSpaces B S hS}
-    {Y₁ : AlgebraicSpaces B S hS} {Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
-    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) :
-    ((∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-        IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverFst f₁ f₂ K) ∧
-      ((∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-        IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K)) → IsRelPerfOverSnd f₁ f₂ K) :=
-  Dbcoh.prop_6_15_3 (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
-      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
-      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
-      (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS) (h08FAb := tag08FABound B S hS)
-      (hPq := perfectQcoh B S hS) (h08IN := tag08IN B S hS) (hO := structureSheafQcoh B S hS)
-      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
-      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
-      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
-      (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
-      (hqs := affineQuasiSeparatedYoneda B S hS)
-    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
-        (hfl₁ := hfl₁) (hf₂ := hf₂) (hfl₂ := hfl₂) (K := K) (hK := hK)
-
-/-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`) , all
-    conditions, unconditional (`Dbcoh.thm_6_16` with its inputs, Theorem 1.3 included, proved) . -/
-theorem thm_6_16_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {S' : AlgebraicSpaces B S hS}
-    {Y₁ : AlgebraicSpaces B S hS} {Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
-    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
-    (hK : DbCoh _ K) :
-    List.TFAE
-      [IsRelPerfOverFst f₁ f₂ K,
-        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
-          IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K),
-        ∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∀ x : Representative S', x.Represents p →
-          IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-          IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
-          IsSurjective B S hS t.hom ∧
-          IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] ∧
-    List.TFAE
-      [IsRelPerfOverSnd f₁ f₂ K,
-        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
-          IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K),
-        ∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-          (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∀ x : Representative S', x.Represents p →
-          IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
-          IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
-            (baseChangeKernel f₁ f₂ x.hom K),
-        ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
-          IsSurjective B S hS t.hom ∧
-          IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] :=
-  Dbcoh.thm_6_16 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
-      (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
-      (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
-      (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
-      (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
-      (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)
-      (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
-      (hqs := affineQuasiSeparatedYoneda B S hS)
-      (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
-      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
-      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
-      (hPq := perfectQcoh B S hS) (hO := structureSheafQcoh B S hS)
-      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
-      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
-      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
-      (h08H4 := pseudoCoherentPullback B S hS)
-    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
-        (hfl₁ := hfl₁) (hf₂ := hf₂) (hfl₂ := hfl₂) (K := K) (hK := hK)
-
 /-- **Theorem 1.5** (`introthm:base_change`) , unconditional
     (`Dbcoh.theorem_1_5` with its inputs proved) . -/
-theorem theorem_1_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {S' : AlgebraicSpaces B S hS}
-    {Y₁ : AlgebraicSpaces B S hS} {Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+theorem theorem_1_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) :
@@ -208,6 +98,7 @@ theorem theorem_1_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {S' : Alge
 
 /-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`) , unconditional
     (`Dbcoh.corollary_6_18` with its inputs proved) . -/
+@[paper GL26 "cor:noetherian_base_change_for_relative_perfectness"]
 theorem corollary_6_18_unconditional :
     corollary_6_18Statement B S hS :=
   Dbcoh.corollary_6_18 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS)
@@ -261,9 +152,204 @@ theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
 (`proposition_6_8_mp_unconditional` and `proposition_6_8_mpr_unconditional`). -/
+@[paper GL26 "prop:preservation_of_dbcoh"]
 theorem proposition_6_8_unconditional : Proposition68Statement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hf₂ _ hEq hEpc =>
     ⟨fun hrel A hA => proposition_6_8_mp_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel A hA,
       fun h2 => proposition_6_8_mpr_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc h2⟩
+
+/-! ### Proposition 6.15 (2), (3) and Theorem 6.16
+
+GL26 states these results for `S` Noetherian, `f₁`, `f₂` proper and `f₂` (resp. `f₁`) flat, for
+relative perfectness over `Y₁` (resp. over `Y₂`). -/
+
+/-- **Proposition 6.15 (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness3`), over `Y₁`,
+unconditional, as stated: let `S'` be a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper,
+`f₂ : Y₂ ⟶ S'` proper and flat, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If every closed point
+`p ∈ |S'|` has a representative `t : Spec k ⟶ S'` such that `L(t')^*K` is relatively perfect over
+`Y₁ ×_{S'} Spec k`, then `K` is relatively perfect over `Y₁` (`Dbcoh.prop_6_15_3_fst` with its
+inputs proved). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(3), over Y₁"]
+theorem isRelPerfOverFst_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
+    (hfl₂ : IsFlatHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K)
+    (h : ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
+      IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+        (baseChangeKernel f₁ f₂ x.hom K)) :
+    IsRelPerfOverFst f₁ f₂ K :=
+  Dbcoh.prop_6_15_3_fst
+      (h312 := Section6.proposition312_3_1 B S hS)
+      (h312c := Section6.proposition312SomeClosed B S hS)
+      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
+      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
+      (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS) (h08FAb := tag08FABound B S hS)
+      (hPq := perfectQcoh B S hS) (h08IN := tag08IN B S hS) (hO := structureSheafQcoh B S hS)
+      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
+      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
+      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
+      (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
+      (hqs := affineQuasiSeparatedYoneda B S hS)
+    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
+      (hf₂ := hf₂) (hfl₂ := hfl₂) (K := K) (hK := hK) (h := h)
+
+/-- **Proposition 6.15 (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness3`), over `Y₂`,
+unconditional, as stated: as `isRelPerfOverFst_of_closedPoints`, with `f₁` proper and flat,
+`f₂` proper, and relative perfectness over `Y₂ ×_{S'} Spec k` and over `Y₂`
+(`Dbcoh.prop_6_15_3_snd` with its inputs proved). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(3), over Y₂"]
+theorem isRelPerfOverSnd_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
+    (hf₂ : IsProperHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K)
+    (h : ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
+      IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+        (baseChangeKernel f₁ f₂ x.hom K)) :
+    IsRelPerfOverSnd f₁ f₂ K :=
+  Dbcoh.prop_6_15_3_snd
+      (h312 := Section6.proposition312_3_1 B S hS)
+      (h312c := Section6.proposition312SomeClosed B S hS)
+      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
+      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
+      (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS) (h08FAb := tag08FABound B S hS)
+      (hPq := perfectQcoh B S hS) (h08IN := tag08IN B S hS) (hO := structureSheafQcoh B S hS)
+      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
+      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
+      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
+      (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
+      (hqs := affineQuasiSeparatedYoneda B S hS)
+    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
+      (hfl₁ := hfl₁) (hf₂ := hf₂) (K := K) (hK := hK) (h := h)
+
+/-- **Proposition 6.15 (2)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`), over `Y₁`,
+unconditional, as stated: let `S'` be a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper,
+`f₂ : Y₂ ⟶ S'` proper and flat, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If `L(t')^*K` is relatively
+perfect over `Y₁ ×_{S'} Spec k` for every morphism `t : Spec k ⟶ S'` from a field, then `K` is
+relatively perfect over `Y₁`.  Every point has a representative, so this is a case of (3)
+(`isRelPerfOverFst_of_closedPoints`). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(2), over Y₁"]
+theorem isRelPerfOverFst_of_fibres (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
+    (hfl₂ : IsFlatHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K)
+    (h : ∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+      (baseChangeKernel f₁ f₂ x.hom K)) :
+    IsRelPerfOverFst f₁ f₂ K :=
+  isRelPerfOverFst_of_closedPoints hZ f₁ f₂ hS' hf₁ hf₂ hfl₂ hK fun p _ =>
+    (Perfectness.exists_represents p).imp fun x hx => ⟨hx, h x⟩
+
+/-- **Proposition 6.15 (2)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`), over `Y₂`,
+unconditional, as stated: as `isRelPerfOverFst_of_fibres`, with `f₁` proper and flat, `f₂`
+proper, and relative perfectness over `Y₂` (a case of `isRelPerfOverSnd_of_closedPoints`). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(2), over Y₂"]
+theorem isRelPerfOverSnd_of_fibres (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
+    (hf₂ : IsProperHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K)
+    (h : ∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+      (baseChangeKernel f₁ f₂ x.hom K)) :
+    IsRelPerfOverSnd f₁ f₂ K :=
+  isRelPerfOverSnd_of_closedPoints hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hK fun p _ =>
+    (Perfectness.exists_represents p).imp fun x hx => ⟨hx, h x⟩
+
+/-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), over `Y₁`,
+unconditional, as stated: let `S'` be a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper,
+`f₂ : Y₂ ⟶ S'` proper and flat, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The six conditions of the
+theorem for `Y₁` are equivalent, in GL26's order (`Dbcoh.thm_6_16_fst` with its inputs
+proved). -/
+@[paper GL26 "thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine" "(over Y₁)"]
+theorem tfae_isRelPerfOverFst (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
+    (hfl₂ : IsFlatHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
+    List.TFAE
+      [IsRelPerfOverFst f₁ f₂ K,
+        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
+          IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K),
+        ∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+          (baseChangeKernel f₁ f₂ x.hom K),
+        ∀ p : Pts S', IsClosedPt p → ∀ x : Representative S', x.Represents p →
+          IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+            (baseChangeKernel f₁ f₂ x.hom K),
+        ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
+          IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+            (baseChangeKernel f₁ f₂ x.hom K),
+        ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
+          IsSurjective B S hS t.hom ∧
+          IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] :=
+  Dbcoh.thm_6_16_fst
+      (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+      (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
+      (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
+      (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
+      (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
+      (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)
+      (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
+      (hqs := affineQuasiSeparatedYoneda B S hS)
+      (h312 := Section6.proposition312_3_1 B S hS)
+      (h312c := Section6.proposition312SomeClosed B S hS)
+      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
+      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
+      (hPq := perfectQcoh B S hS) (hO := structureSheafQcoh B S hS)
+      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
+      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
+      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
+      (h08H4 := pseudoCoherentPullback B S hS)
+    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
+      (hf₂ := hf₂) (hfl₂ := hfl₂) (K := K) (hK := hK)
+
+/-- **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), over `Y₂`,
+unconditional, as stated: as `tfae_isRelPerfOverFst`, with `f₁` proper and flat and `f₂` proper,
+for relative perfectness over `Y₂` (`Dbcoh.thm_6_16_snd` with its inputs proved). -/
+@[paper GL26 "thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine" "(over Y₂)"]
+theorem tfae_isRelPerfOverSnd (hZ : B.Contains (⊤_ Scheme.{u}))
+    {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
+    (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
+    (hf₂ : IsProperHom f₂)
+    {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
+    List.TFAE
+      [IsRelPerfOverSnd f₁ f₂ K,
+        ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
+          IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K),
+        ∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+          (baseChangeKernel f₁ f₂ x.hom K),
+        ∀ p : Pts S', IsClosedPt p → ∀ x : Representative S', x.Represents p →
+          IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+            (baseChangeKernel f₁ f₂ x.hom K),
+        ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
+          IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
+            (baseChangeKernel f₁ f₂ x.hom K),
+        ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
+          IsSurjective B S hS t.hom ∧
+          IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)] :=
+  Dbcoh.thm_6_16_snd
+      (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+      (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
+      (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
+      (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
+      (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
+      (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)
+      (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
+      (hqs := affineQuasiSeparatedYoneda B S hS)
+      (h312 := Section6.proposition312_3_1 B S hS)
+      (h312c := Section6.proposition312SomeClosed B S hS)
+      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
+      (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
+      (hPq := perfectQcoh B S hS) (hO := structureSheafQcoh B S hS)
+      (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
+      (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
+      (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
+      (h08H4 := pseudoCoherentPullback B S hS)
+    (hZ := hZ) (S' := S') (Y₁ := Y₁) (Y₂ := Y₂) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁)
+      (hfl₁ := hfl₁) (hf₂ := hf₂) (K := K) (hK := hK)
 
 end RelativeFM.SpacesVerified.Section6

@@ -114,8 +114,8 @@ Theorem 1.8 (iii)): for composable 1-morphisms `f : Z ⟶ Y`, `g : Y ⟶ X` of
 (Nagata, Stacks 0F4D: `nonempty_rhoData`), and for any such datum `ρ(f,g)` is an isomorphism on
 `D^+_qc(X)` (`lemma_2_21_dplus`).  Non-vacuity: `f = g = 𝟙_{h_S}` over an affine Noetherian base
 (`nagata_nonVacuity`, `lemma_2_22_hypotheses_satisfiable_unconditional`).  The other cases of
-Lemma 2.21: (1) `exists_rhoData_isIso_rho_of_isPerfect`, (2) `lemma_2_21_proper_g_exists`,
-(3) `lemma_2_21_proper_comp_exists`. -/
+Lemma 2.21: (1) `exists_rhoData_isIso_rho_of_hasFiniteTorDimension`,
+(2) `lemma_2_21_proper_g_exists`, (3) `lemma_2_21_proper_comp_exists`. -/
 theorem lemma_2_21_exists {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (hg : IsNoethSepFpHom hZ g) :
     ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory), DplusQc X E.obj →

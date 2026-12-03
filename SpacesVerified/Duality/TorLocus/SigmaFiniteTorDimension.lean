@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.TorLocus.CoproductInduction
+import SpacesVerified.Duality.FiniteTorDimension
 
 /-!
 # GL26 Lemma 2.24, last sentence: `σ(f,E,G)` for `f` of finite tor-dimension
@@ -13,8 +14,9 @@ a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` of finite tor-dimension, `σ(f,E,G) : Lf
 f^!(E ⊗^L G)` is an isomorphism for all `E, G ∈ D_qc(X)`.  Neeman, *An improvement on the
 base-change theorem and the functor f^!*, arXiv:1406.7599 ([Nee23]), Proposition 13.11.
 
-"Of finite tor-dimension" is rendered as `Space.IsPerfect f.hom` (for `f` locally of finite type
-into a locally Noetherian space the two agree, Stacks 068B).
+The statement as printed, with `f` of finite tor-dimension, is
+`isIso_sigma_of_hasFiniteTorDimension`; it reduces to the form with `f` perfect
+(`isIso_sigma_of_isPerfect`) by Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`).
 
 ## Proof ([Nee23], Proposition 13.11)
 
@@ -104,11 +106,11 @@ def sigmaLeft {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compactification
     simp only [Category.comp_id, Category.id_comp, CategoryTheory.Functor.map_id] at this
     exact this
 
-/-- **GL26 Lemma 2.24, last sentence** (`lem:neeman189`; [Nee23], Proposition 13.11): let
-`f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` of finite tor-dimension (rendered as
-`Space.IsPerfect f.hom`, Stacks 068B), `c : f = p ∘ j` a compactification defining `f^!`, and
-`E, G ∈ D_qc(X)`.  Then `σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)` is an isomorphism. -/
-@[paper GL26 "lem:neeman189" "finite tor-dimension"]
+/-- **GL26 Lemma 2.24, last sentence, for `f` perfect** (`lem:neeman189`; [Nee23],
+Proposition 13.11): let `f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` which is perfect,
+`c : f = p ∘ j` a compactification defining `f^!`, and `E, G ∈ D_qc(X)`.  Then
+`σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)` is an isomorphism. -/
+@[paper GL26 "lem:neeman189" "(σ, f perfect)"]
 theorem isIso_sigma_of_isPerfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (hperf : Space.IsPerfect B S hS f.hom) (c : Compactification f)
     (E G : (Spaces.Dqc X).FullSubcategory) :
@@ -160,6 +162,19 @@ theorem isIso_sigma_of_isPerfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
         ((isCompactObject_iff_isPerfect X hXN.1 hXN.2.1 E).1 hE)
   exact NatIso.isIso_app_of_isIso (sigmaLeft c hXN.1 hXN.2.1 G) E
 
+/-- **GL26 Lemma 2.24, last sentence** (`lem:neeman189`; [Nee23], Proposition 13.11): let
+`f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` of finite tor-dimension,
+`c : f = p ∘ j` a compactification defining `f^!`, and `E, G ∈ D_qc(X)`.  Then
+`σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)` is an isomorphism.  `f` is perfect by Stacks 068B /
+069C (`isPerfect_of_hasFiniteTorDimension`), and `isIso_sigma_of_isPerfect` applies. -/
+@[paper GL26 "lem:neeman189" "(σ, f of finite tor-dimension)"]
+theorem isIso_sigma_of_hasFiniteTorDimension {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
+    (hf : IsNoethSepFpHom hZ f) (hftd : HasFiniteTorDimension f) (c : Compactification f)
+    (E G : (Spaces.Dqc X).FullSubcategory) :
+    IsIso (sigma c hf.noetherian_target.1 hf.noetherian_target.2.1 E G) :=
+  isIso_sigma_of_isPerfect hf (isPerfect_of_hasFiniteTorDimension hZ f hf.noetherian_target
+    (isFiniteType_of_isNoethSepFpHom hf).1 hftd) c E G
+
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.isTriangulated_tensorQcBi_flip_obj
@@ -167,3 +182,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek'
 #print axioms RelativeFM.SpacesVerified.Duality.sigmaLeft
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_sigma_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_sigma_of_hasFiniteTorDimension

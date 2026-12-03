@@ -34,15 +34,7 @@ on `D^b_coh` (resp. on `Perf`).
   `K ∈ D_qc(Y₁ ×_S Y₂)`.
 * `lemma_6_14`: **Lemma 6.14**, as stated.
 
-## Deviations
-
-Deviation (proof): Corollary 1.4 (`cor:preservation`) and a classical generator of
-`Perf(Y₁ ×_S Y₂)` are not used: `L(t')^*K` is relatively perfect over `Y_i ×_S T` by
-Proposition 4.5 (`prop:relative_perfect_smooth_locality_ascent`) for the tor-independent face of the
-cube (Stacks 08IR in place of flatness), then Proposition 6.8 (`prop:preservation_of_dbcoh`),
-(1) ⇒ (2), over `Y₁`, resp. Lemma 5.7 and Proposition 5.6, (1) ⇒ (2), over `Y₂`.
-
-## Proof
+## Proof (GL26's)
 
 1. the face of the cube over `Y_i` is cartesian (`isPullback_cubeMap_fst`,
    `isPullback_cubeMap_snd`) and tor-independent, the projection `Y₁ ×_S Y₂ ⟶ Y_i` being flat
@@ -51,12 +43,11 @@ cube (Stacks 08IR in place of flatness), then Proposition 6.8 (`prop:preservatio
    square;
 2. over `Y₁`: `Φ_{L(t')^*K}(D^b_coh) ⊆ D^b_coh` by GL26 Proposition 6.8, (1) ⇒ (2)
    (`proposition_6_8_mp`, proved), `L(t')^*K` being pseudo-coherent (Stacks 08H4);
-3. over `Y₂`: `L(t')^*K` is `g₁'`-quasi-perfect by GL26 Lemma 5.7
+3. over `Y₂`: `L(t')^*K` is `q₂`-quasi-perfect by GL26 Lemma 5.7
    (`Properness.lemma_5_7_of_proposition_3_12`), so `Φ_{L(t')^*K}(Perf) ⊆ Perf` by GL26
    Proposition 5.6, (1) ⇒ (2) (`QuasiPerfectRest.proposition_5_6_mp`).
 
-These are the proved halves of Corollary 1.4; its open half (GL26 Proposition 6.2, "⇐") is not
-needed.  "Restricts to an exact functor on `D^b_coh`" is `Φ(D^b_coh) ⊆ D^b_coh`, as in
+"Restricts to an exact functor on `D^b_coh`" is `Φ(D^b_coh) ⊆ D^b_coh`, as in
 `Proposition68Statement` (the transform is a triangulated functor).
 
 ## Hypotheses
@@ -180,8 +171,8 @@ Lemma 6.14).  Let `t : T ⟶ S'` be a quasi-affine morphism of Noetherian algebr
 then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T`.
 
 Proposition 4.5 for the face of the cube over `Y₁` (`prop_4_5_of_torIndependent`): `t₁` is
-quasi-affine and Tor independent of the flat `f₂'`.  GL26 obtains this from Lemma 6.14 and
-Corollary 1.4, for `K ∈ D^b_coh`; no hypothesis on `K` is needed. -/
+quasi-affine and Tor independent of the flat `p₁ = pullback.fst f₁ f₂`, as in GL26's proofs of
+Lemma 6.14 and of Theorem 6.16, (1) ⇒ (2); no hypothesis on `K` is needed. -/
 theorem isRelPerfOverFst_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
     (hT : IsNoetherianSpace hZ T) (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
     (hfl₂ : IsFlatHom f₂) (ht : IsQuasiAffineHom t) {K : D B S hS (pullback f₁ f₂)}
@@ -246,11 +237,10 @@ is relatively perfect over `Y₁` (resp. over `Y₂`), then `Φ_{L(t')^*K}` rest
 `D^b_coh` (resp. on `Perf`): `Φ_{L(t')^*K}(D^b_coh(Y₁ ×_{S'} T)) ⊆ D^b_coh(Y₂ ×_{S'} T)` (resp.
 `Φ_{L(t')^*K}(Perf(Y₁ ×_{S'} T)) ⊆ Perf(Y₂ ×_{S'} T)`).
 
-As stated in GL26.  The proof does not use Corollary 1.4 (module docstring): `L(t')^*K` is
-relatively perfect over `Y_i ×_{S'} T` (`isRelPerfOverFst_baseChangeKernel`,
-`isRelPerfOverSnd_baseChangeKernel`), then Proposition 6.8 (1) ⇒ (2), resp. Lemma 5.7 and
-Proposition 5.6 (1) ⇒ (2).  `h44` (Lemma 4.4) and `h312` (Proposition 3.12 (3) ⇒ (1)) are proved
-in `SpacesVerified`. -/
+As stated in GL26, with GL26's proof (module docstring): `L(t')^*K` is relatively perfect over
+`Y_i ×_{S'} T` (`isRelPerfOverFst_baseChangeKernel`, `isRelPerfOverSnd_baseChangeKernel`), then
+Proposition 6.8 (1) ⇒ (2), resp. Lemma 5.7 and Proposition 5.6 (1) ⇒ (2).  `h44` (Lemma 4.4) and
+`h312` (Proposition 3.12 (3) ⇒ (1)) are proved in `SpacesVerified`. -/
 theorem lemma_6_14 (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     (ht : IsQuasiAffineHom t) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K) :

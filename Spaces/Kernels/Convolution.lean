@@ -4,18 +4,19 @@ import Spaces.Kernels.Basic
 /-!
 # GL26 Lemma 2.26 (`lem:convolution`) over algebraic spaces
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.3,
-`sec:funct_on_kernel`.  Let `f_i : Y_i → S` (`i = 1, 2, 3`) be proper flat morphisms of Noetherian
-algebraic spaces and `K₁ ∈ D_qc(Y₁ ×_S Y₂)`, `K₂ ∈ D_qc(Y₂ ×_S Y₃)`.  The **convolution**
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.5,
+`sec:funct_on_kernel`.  Let `f_i : Y_i → S` (`i = 1, 2, 3`) be morphisms of algebraic spaces with
+`f₂` proper, and `K₁ ∈ D_qc(Y₁ ×_S Y₂)`, `K₂ ∈ D_qc(Y₂ ×_S Y₃)`.  The **convolution**
 `K₂ ⋆ K₁ = Rp₁₃_*(Lp₁₂^*K₁ ⊗^L Lp₂₃^*K₂) ∈ D_qc(Y₁ ×_S Y₃)` (`convolution`), and **Lemma 2.26**:
-`Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc`.
+if moreover `f₁` is proper and flat, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc` (`lemma_2_26_of`).
 
 ## Proof
 
 GL26 refers to Huybrechts, *Fourier–Mukai transforms in algebraic geometry*, Proposition 5.10,
 whose proof uses the projection formula (Stacks 08IN) and flat base change (Stacks 08IR).  With
-`q₁, q₂` the projections of `Y₁₂ = Y₁ ×_S Y₂`, `r₂, r₃` those of `Y₂₃`, `s₁, s₃` those of `Y₁₃`
-and `Y₁₂₃ = Y₁₂ ×_{Y₂} Y₂₃` (`triple`), for `E ∈ D_qc(Y₁)`:
+`q₁, q₂` the projections of `Y₁₂ = Y₁ ×_S Y₂` (GL26's `p_1`, `p_2` of Setup 2.20,
+`setup:fm_cube_pullback`), `r₂, r₃` those of `Y₂₃`, `s₁, s₃` those of `Y₁₃` and
+`Y₁₂₃ = Y₁₂ ×_{Y₂} Y₂₃` (`triple`), for `E ∈ D_qc(Y₁)`:
 
 `Φ_{K₂}Φ_{K₁}E = Rr₃_*(Lr₂^*Rq₂_*(Lq₁^*E ⊗ K₁) ⊗ K₂)`
 `  ⟶ Rr₃_*(Rp₂₃_*Lp₁₂^*(Lq₁^*E ⊗ K₁) ⊗ K₂)` (base change for the cartesian square `Y₁₂₃`, `q₂` flat)
@@ -83,7 +84,7 @@ abbrev convMiddle (K₁ : D B S hS (pullback f₁ f₂)) (K₂ : D B S hS (pullb
     D B S hS (triple f₁ f₂ f₃) :=
   tensorObj ((pull (p₁₂ f₁ f₂ f₃)).obj K₁) ((pull (p₂₃ f₁ f₂ f₃)).obj K₂)
 
-/-- **The convolution of kernels** (GL26 §2.3, before Lemma 2.26):
+/-- **The convolution of kernels** (GL26 §2.5, before Lemma 2.26):
 `K₂ ⋆ K₁ = Rp₁₃_*(Lp₁₂^*K₁ ⊗^L Lp₂₃^*K₂) ∈ D(Y₁ ×_S Y₃)`. -/
 def convolution (K₁ : D B S hS (pullback f₁ f₂)) (K₂ : D B S hS (pullback f₂ f₃)) :
     D B S hS (pullback f₁ f₃) :=
@@ -283,16 +284,14 @@ theorem isIso_convRight_app (hIN : Tag08INInput B S hS) (h4 : Tag08F4Input B S h
   rw [convRight, NatTrans.comp_app, NatTrans.comp_app]
   infer_instance
 
-/-- **Lemma 2.26** (`lem:convolution`) with only the hypotheses its proof uses: `f₁` proper and
-flat, `f₂` proper, `K₁`, `K₂` in `D_qc`.  The isomorphism is the composite, on `D_qc(Y₁)`, of the
+/-- **Lemma 2.26** (`lem:convolution`), as stated: for morphisms `f_i : Y_i ⟶ S'` (`i = 1, 2, 3`)
+of algebraic spaces with `f₁` proper and flat and `f₂` proper, and `K₁ ∈ D_qc(Y₁ ×_{S'} Y₂)`,
+`K₂ ∈ D_qc(Y₂ ×_{S'} Y₃)`, there is an isomorphism `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc`,
+rendered as in the module docstring.  The isomorphism is the composite, on `D_qc(Y₁)`, of the
 left comparison `Φ_{K₂} ∘ Φ_{K₁} ⟶ N` (base change for `Y₁₂₃`, the projection formula for `p₂₃`,
 07A4, associativity, 0D6D, 0D6E) and the inverse of the right comparison `Φ_{K₂⋆K₁} ⟶ N`
 (`convRight`).  Inputs: Stacks 0A1K/08IR (`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08IN,
-08F4, 08F5.
-
-Deviation (stronger): The proof uses only that `f₁` is proper and flat and that `f₂` is
-proper (`lemma_2_26_of`); GL26 assumes all three `f_i` proper and flat and all spaces
-Noetherian, as `lemma_2_26` does. -/
+08F4, 08F5. -/
 theorem lemma_2_26_of (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (hIN : Tag08INInput B S hS) (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hK₁ : Dqc _ K₁)
@@ -359,23 +358,6 @@ theorem lemma_2_26_of (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput 
         transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ⟶
         convTarget f₁ f₂ f₃ K₁ K₂)) ≪≫
     (asIso (Functor.whiskerLeft (Dqc Y₁).ι (convRight f₁ f₂ f₃ K₁ K₂))).symm⟩
-
-/-- **Lemma 2.26** (`lem:convolution`).  Let `f_i : Y_i ⟶ S'` (`i = 1, 2, 3`) be proper flat
-morphisms of Noetherian algebraic spaces, `K₁ ∈ D_qc(Y₁ ×_{S'} Y₂)` and
-`K₂ ∈ D_qc(Y₂ ×_{S'} Y₃)`.  Then there is an isomorphism on `D_qc`
-`Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}`, rendered as
-`(Dqc Y₁).ι ⋙ Φ_{K₁} ⋙ Φ_{K₂} ≅ (Dqc Y₁).ι ⋙ Φ_{K₂⋆K₁}` (module docstring).  Inputs: the tagged
-AxiomMath theorems Stacks 0A1K/08IR (`FlatBaseChangeInput`), 08IN, 08F4, 08F5. -/
-theorem lemma_2_26 (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
-    (hIN : Tag08INInput B S hS)
-    (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (_hS' : IsNoetherianSpace hZ S') (_hY₁ : IsNoetherianSpace hZ Y₁)
-    (_hY₂ : IsNoetherianSpace hZ Y₂) (_hY₃ : IsNoetherianSpace hZ Y₃)
-    (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (_hfl₂ : IsFlatHom f₂)
-    (_hf₃ : IsProperHom f₃) (_hfl₃ : IsFlatHom f₃) (hK₁ : Dqc _ K₁) (hK₂ : Dqc _ K₂) :
-    Nonempty ((Dqc Y₁).ι ⋙ transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ≅
-      (Dqc Y₁).ι ⋙ transformOver f₁ f₃ (convolution f₁ f₂ f₃ K₁ K₂)) :=
-  lemma_2_26_of hF hA hIN h4 h5 hf₁ hfl₁ hf₂ hK₁ hK₂
 
 end Iso
 

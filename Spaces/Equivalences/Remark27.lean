@@ -15,9 +15,10 @@ algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` induces an e
 
 `remark_2_7 : Statements.remark_2_6Statement → Statements.remark_2_7Statement`, GL26's argument:
 `Φ_K : D_qc(Y₁) ⟶ D_qc(Y₂)` is exact and preserves coproducts (it is a left adjoint,
-`BaseChangeAdjoints.transformAdj`), so by Remark 2.6 (`h26`) an equivalence on `D^-_coh`, `D^b_coh`
-or `Perf` gives an equivalence on `D_qc`; the case of `D_qc` is `Openness.remark_2_7_dqc`
-(Corollary 1.4 and Lemma 6.1).
+`BaseChangeAdjoints.transformAdj`), so by Remark 2.6 (`h26`) an equivalence on any of `D_qc`,
+`D^-_coh`, `D^b_coh` or `Perf` is an equivalence on all four; in particular
+`Φ_K(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` and `Φ_K(Perf(Y₁)) ⊆ Perf(Y₂)`, and Corollary 1.4 (`h14`) gives
+that `K` is relatively perfect over each `Y_i`.
 
 ## Rendering
 
@@ -27,9 +28,8 @@ or `Perf` gives an equivalence on `D_qc`; the case of `D_qc` is `Openness.remark
 
 ## Assumptions
 
-Premises: `h26` (GL26 Remark 2.6, `Equivalences.remark_2_6`), `h14` (GL26 Corollary 1.4), `h61`
-(GL26 Lemma 6.1).  The remaining hypotheses are the tagged AxiomMath inputs of
-`Openness.remark_2_7_dqc` and of `BaseChangeAdjoints.transformAdj`.
+Premises: `h26` (GL26 Remark 2.6, `Equivalences.remark_2_6`) and `h14` (GL26 Corollary 1.4).
+The remaining hypotheses are the tagged AxiomMath inputs of `BaseChangeAdjoints.transformAdj`.
 -/
 
 noncomputable section
@@ -57,27 +57,18 @@ set_option maxHeartbeats 400000 in
 -- `Φ_K = Rp₂_* ∘ (- ⊗ K) ∘ Lp₁^*` on `D_qc`, its shift structure and its right adjoint are large
 set_option synthInstance.maxHeartbeats 400000 in
 -- the shift structure of `Φ_K` (as in `lemma_10_9_core`)
-/-- **Remark 2.7** (`rem:rel_perfect_is_free`), from Remark 2.6 (`h26`), Corollary 1.4 (`h14`) and
-Lemma 6.1 (`h61`): for `f_i : Y_i ⟶ S'` proper morphisms of Noetherian algebraic spaces and
+/-- **Remark 2.7** (`rem:rel_perfect_is_free`), from Remark 2.6 (`h26`) and Corollary 1.4
+(`h14`): for `f_i : Y_i ⟶ S'` proper morphisms of Noetherian algebraic spaces and
 `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, if `Φ_K` induces an equivalence on `D_qc`, `D^-_coh`, `D^b_coh` or
 `Perf`, then `K` is relatively perfect over each `Y_i`.  GL26's argument: `Φ_K` is an exact left
-adjoint on `D_qc`, so Remark 2.6 applies and reduces to the case of `D_qc`
-(`Openness.remark_2_7_dqc`). -/
+adjoint on `D_qc`, so by Remark 2.6 it induces an equivalence on `D^b_coh` and on `Perf`, and
+Corollary 1.4 applies. -/
 theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
-    (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
-    (hpush : ProperPushforwardMinusCohInput B S hS) (h06 : Tag06UQInput B S hS)
-    (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : SupportTriangulatedInput B S hS)
-    (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h08F4 : Tag08F4Input B S hS)
+    (h14 : Corollary14Statement B S hS) (h06 : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08F5 : Tag08F5Input B S hS) (h08FA : Tag08FAInput B S hS)
-    (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
-    (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
-    (hPq : LP26.PerfectQcohInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
-    (h073B : LP26.Tag073BInput B S hS)
-    (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
-    (hle : TensorIsLEInput B S hS) (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
-    (hN : ProperNoetherianInput B S hS) (hGEt : PerfectTensorGEInput B S hS)
-    (hLEt : PerfectTensorLEInput B S hS) (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
-    (h0E55 : Duality.Tag0E55Input B S hS) (h0CR4 : Tag0CR4Input B S hS) :
+    (hPq : LP26.PerfectQcohInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
+    (hN : ProperNoetherianInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)
+    (h0CR4 : Tag0CR4Input B S hS) :
     remark_2_7Statement (B := B) (S := S) (hS := hS) := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hY₁ hY₂ hf₁ hf₂ K hK h
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
@@ -110,8 +101,12 @@ theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
     · exact (h26'.out 1 3).2 ((isEquivalenceOn_iff_of_iso e dbCoh_le_dqc dbCoh_le_dqc).1 h)
     · exact (h26'.out 1 4).2
         ((isEquivalenceOn_iff_of_iso e (perf_le_dqc hPq) (perf_le_dqc hPq)).1 h)
-  exact remark_2_7_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IK
-    h08IKp hPq h08HP h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂ hK
-    (e₁.2 hFe)
+  -- by Remark 2.6, `Φ_K` induces equivalences on `D^b_coh` and on `Perf`; Corollary 1.4
+  have hb : IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) :=
+    (isEquivalenceOn_iff_of_iso e dbCoh_le_dqc dbCoh_le_dqc).2 ((h26'.out 1 3).1 hFe)
+  have hp : IsEquivalenceOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K) :=
+    (isEquivalenceOn_iff_of_iso e (perf_le_dqc hPq) (perf_le_dqc hPq)).2 ((h26'.out 1 4).1 hFe)
+  obtain ⟨h14a, h14b⟩ := h14 hZ f₁ f₂ hS' hf₁ hf₂ K hK
+  exact ⟨h14a.2 hb.1, h14b.2 hp.1⟩
 
 end RelativeFM.Spaces.Equivalences

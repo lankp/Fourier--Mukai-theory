@@ -23,17 +23,21 @@ exact functor `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` that preserves coproducts, the fo
 | (3) ⇒ (4) | `isEquivalenceOn_perf_of_dbCoh` | `Perfect.lean` |
 | (4) ⇒ (1) | `isEquivalence_of_isEquivalenceOn_perf` | `Compact.lean` |
 
+## Proof
+
+As in GL26, (1) ⇒ (2) ⇒ (3) ⇒ (4) are proved directly, without Canonaco–Haesemeyer–Neeman–Stellari,
+Theorem B: each of `D^-_coh`, `D^b_coh`, `Perf` has a description inside `D_qc`, `D^-_coh`,
+`D^b_coh` preserved by any equivalence (LP26 Lemma 5.9 with Lemma A.9, `lem:preferred_eq_class`;
+Lemma 6.1, `lem:boundedness_via_coaisle`; Stacks 09M8 and 09MB with Proposition 3.12,
+`prop:perfectness`).  (4) ⇒ (1) is GL26's argument (Neeman 1996, Theorem 5.1, and Lemma 2.5,
+`lem:equivalence_or_fully_faithful_via_compacts`).
+
 ## Deviations
 
-Deviation (proof): For (1) ⇒ (2) ⇒ (3) ⇒ (4), GL26 cites Canonaco–Haesemeyer–Neeman–Stellari,
-Theorem B; the Lean proof uses instead intrinsic descriptions of `D^-_coh`, `D^b_coh` and `Perf`
-inside `D_qc`, `D^-_coh` and `D^b_coh`, preserved by any equivalence (LP26 Lemma 5.9 with
-Lemma A.9, `lem:preferred_eq_class`; Lemma 6.1, `lem:boundedness_via_coaisle`; Stacks 09MB with
-Proposition 3.12, `prop:perfectness`).  (4) ⇒ (1) is the paper's argument.
-
-Deviation (stronger): The implications (1) ⇒ (2) and (3) ⇒ (4) hold for every exact `Φ`, not
+Deviation (stronger): The implications (1) ⇒ (2) ⇒ (3) ⇒ (4) hold for every exact `Φ`, not
 necessarily preserving coproducts (`isEquivalenceOn_dminusCoh_of_isEquivalence`,
-`isEquivalenceOn_perf_of_dbCoh`).
+`isEquivalenceOn_dbCoh_of_dminusCoh`, `isEquivalenceOn_perf_of_dbCoh`); coproducts are used only
+for (4) ⇒ (1).
 
 ## Assumptions
 

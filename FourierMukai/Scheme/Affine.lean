@@ -12,14 +12,7 @@ import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 (`thm:weak_approx_via_gluing`) in that model (`AffineEventualSelfVanishing`,
 `AffineCompactHomZeroAtTop`).
 
-`AffineDerivedCoproducts` is kept only as the object of the refutation
-`VacuityF1.isEmpty_affineDerivedCoproducts` (`Scheme/RefuteLargeCoproducts.lean`):
-`HasCoproducts.{u+1} (AffineD A)` is false for every nonzero ring.  The affine
-Theorem 1.1 endpoints that took it (`affine_theorem_1_1`, its two directions,
-`satisfiesWA_of_compactHomZeroAtTop`, `AffineGluingInput`,
-`satisfiesWA_of_affineDictionary`) and the `IsGenerator` form of 09SR they used
-(`AffineStacks09SR`) were deleted in wave 6 (`results/OPEN_INPUTS.md` rows 1.15,
-4.3, 4.5).  The paper forms are the `Paper*` endpoints.
+The paper forms of the affine Theorem 1.1 endpoints are the `Paper*` endpoints.
 -/
 @[expose] public section
 
@@ -74,20 +67,6 @@ variable (A : Type u) [CommRing A]
   [∀ n : ℤ, (shiftFunctor DU n).Additive]
   [Pretriangulated DZ] [Pretriangulated DU]
   [CategoryTheory.IsTriangulated DZ] [CategoryTheory.IsTriangulated DU]
-
-/-- Small coproducts, indexed by `Type (u+1)`, on the three categories of a
-recollement with middle `D(A-Mod)`.  **Uninhabited for every nonzero ring `A`**
-(`VacuityF1.isEmpty_affineDerivedCoproducts`, `Scheme/RefuteLargeCoproducts.lean`):
-the field `hasCoproductsA` is false.  Kept only as the object of that refutation;
-its consumers were deleted in wave 6. -/
-structure AffineDerivedCoproducts where
-  /-- Small coproducts on the closed/support end. -/
-  hasCoproductsZ : HasCoproducts.{u + 1} DZ
-  /-- Small coproducts on `D(A-Mod)`, supplied by the module-complex
-  construction; not inferred by Mathlib 4.33.1. -/
-  hasCoproductsA : HasCoproducts.{u + 1} (AffineD A)
-  /-- Small coproducts on the open/localization end. -/
-  hasCoproductsU : HasCoproducts.{u + 1} DU
 
 end Categories
 
