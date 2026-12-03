@@ -68,6 +68,50 @@ variable {Y X X' Y' : AlgebraicSpaces B S hS} {f : Y ⟶ X} {v : X' ⟶ X} {u : 
   {f' : Y' ⟶ X'}
 
 include hZ in
+/-- **The open set where `f` is perfect, near the image of a flat morphism of finite
+presentation** ([Nee23], the open set `U` of Theorem 6.10): for `w : V ⟶ Y` flat and locally of
+finite presentation between Noetherian algebraic spaces and `f : Y ⟶ X` with `f ∘ w` perfect, `w`
+factors through an open subspace `Y₀ ⊆ Y`, Noetherian, on which `f` is perfect (Stacks 042S and
+069D, `isPerfect_openSubspaceOfPoints_ι_comp`). -/
+theorem exists_isOpenImmersion_isPerfect_of_isFlat {V : AlgebraicSpaces B S hS} (w : V ⟶ Y)
+    (f : Y ⟶ X) (hYN : IsNoetherian B S hS hZ Y.1) (hVN : IsNoetherian B S hS hZ V.1)
+    (hwf : IsFlat B S hS w.hom) (hwlfp : IsLocallyOfFinitePresentation B S hS w.hom)
+    (hperf : Space.IsPerfect B S hS (w.hom ≫ f.hom)) :
+    ∃ (Y₀ : AlgebraicSpaces B S hS) (ι : Y₀ ⟶ Y) (w₀ : V ⟶ Y₀),
+      IsOpenImmersion B S hS ι.hom ∧ w₀ ≫ ι = w ∧ IsNoetherian B S hS hZ Y₀.1 ∧
+        Space.IsPerfect B S hS (ι ≫ f).hom := by
+  have h₀ := isPerfect_openSubspaceOfPoints_ι_comp V.2 Y.2 X.2 w.hom f.hom hwf hwlfp hperf
+  set Wp := Set.range (pointsMap B S hS V.1 w.hom)
+  have hWo : IsOpen Wp :=
+    (isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation B S hS V.2 Y.2 w.hom hwf
+      hwlfp).isOpen_range
+  have hsub := isOpenSubspace_openSubspaceOfPoints B S hS Y.2 Wp hWo
+  set Y₀ := openSubspaceOfPoints B S hS Y.1 Wp
+  let ι : (⟨Y₀.toFunctor, hsub.1⟩ : AlgebraicSpaces B S hS) ⟶ Y := ObjectProperty.homMk Y₀.ι
+  have hle := range_le_openSubspaceOfPoints_range_pointsMap w.hom
+  let w₀ : V ⟶ ⟨Y₀.toFunctor, hsub.1⟩ := ObjectProperty.homMk (Subfunctor.lift w.hom hle)
+  have hw₀ : w₀ ≫ ι = w := ObjectProperty.hom_ext _ (Subfunctor.lift_ι w.hom hle)
+  -- `Y₀` is Noetherian
+  have : Mono Y₀.ι := mono_of_isOpenImmersion B S hS _ hsub.2
+  have hemb : Topology.IsOpenEmbedding (pointsMap B S hS Y₀.toFunctor Y₀.ι) :=
+    Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_pointsMap B S hS _)
+      (pointsMap_injective_of_mono B S hS _)
+      (isOpenMap_pointsMap_of_isOpenImmersion B S hS Y₀.ι hsub.2)
+  have hVc : CompactSpace (points B S hS V.1) :=
+    (isQuasiCompactSpace_iff_compactSpace_points B S hS _ V.2).1 hVN.1
+  have hqc : IsQuasiCompactSpace B S hS Y₀.toFunctor := by
+    refine (isQuasiCompactSpace_iff_compactSpace_points B S hS _ hsub.1).2 ⟨?_⟩
+    refine hemb.isEmbedding.isCompact_iff.2 ?_
+    rw [Set.image_univ, range_pointsMap_ι_openSubspaceOfPoints]
+    exact isCompact_range (continuous_pointsMap B S hS w.hom)
+  have hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y₀.toFunctor :=
+    isAbsolutelyQuasiSeparated_of_mono B S hS hZ hsub.1 Y₀.ι inferInstance hYN.2.1
+  have hln := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hsub.1 Y.2 Y₀.ι
+    (isLocallyOfFiniteType_of_isEtale' B S hS Y₀.ι (isEtale_of_isOpenImmersion B S hS hsub.2))
+    hYN.2.2
+  exact ⟨_, ι, w₀, hsub.2, hw₀, ⟨hqc, hqs, hln⟩, h₀⟩
+
+include hZ in
 /-- **The open set where `f` is perfect, near the image of a flat base change** ([Nee23], the open
 set `U` of Theorem 6.10): in a cartesian square `Y' = Y ×_X X'` of Noetherian algebraic spaces
 with `v` flat and locally of finite presentation and `f'` perfect, `u` factors through an open
@@ -92,36 +136,7 @@ theorem exists_isOpenImmersion_isPerfect_of_isPullback (sq : IsPullback u f' f v
     rw [h]
     exact isPerfect_comp B S hS (perfect_isEtaleLocalOnSourceAndTarget inferInstance) Y'.2 X'.2
       X.2 _ _ hf' hvperf
-  have h₀ := isPerfect_openSubspaceOfPoints_ι_comp Y'.2 Y.2 X.2 u.hom f.hom huf hulfp hperf
-  set Wp := Set.range (pointsMap B S hS Y'.1 u.hom)
-  have hWo : IsOpen Wp :=
-    (isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation B S hS Y'.2 Y.2 u.hom huf
-      hulfp).isOpen_range
-  have hsub := isOpenSubspace_openSubspaceOfPoints B S hS Y.2 Wp hWo
-  set Y₀ := openSubspaceOfPoints B S hS Y.1 Wp
-  let ι : (⟨Y₀.toFunctor, hsub.1⟩ : AlgebraicSpaces B S hS) ⟶ Y := ObjectProperty.homMk Y₀.ι
-  have hle := range_le_openSubspaceOfPoints_range_pointsMap u.hom
-  let u₀ : Y' ⟶ ⟨Y₀.toFunctor, hsub.1⟩ := ObjectProperty.homMk (Subfunctor.lift u.hom hle)
-  have hu₀ : u₀ ≫ ι = u := ObjectProperty.hom_ext _ (Subfunctor.lift_ι u.hom hle)
-  -- `Y₀` is Noetherian
-  have : Mono Y₀.ι := mono_of_isOpenImmersion B S hS _ hsub.2
-  have hemb : Topology.IsOpenEmbedding (pointsMap B S hS Y₀.toFunctor Y₀.ι) :=
-    Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_pointsMap B S hS _)
-      (pointsMap_injective_of_mono B S hS _)
-      (isOpenMap_pointsMap_of_isOpenImmersion B S hS Y₀.ι hsub.2)
-  have hY'c : CompactSpace (points B S hS Y'.1) :=
-    (isQuasiCompactSpace_iff_compactSpace_points B S hS _ Y'.2).1 hY'N.1
-  have hqc : IsQuasiCompactSpace B S hS Y₀.toFunctor := by
-    refine (isQuasiCompactSpace_iff_compactSpace_points B S hS _ hsub.1).2 ⟨?_⟩
-    refine hemb.isEmbedding.isCompact_iff.2 ?_
-    rw [Set.image_univ, range_pointsMap_ι_openSubspaceOfPoints]
-    exact isCompact_range (continuous_pointsMap B S hS u.hom)
-  have hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y₀.toFunctor :=
-    isAbsolutelyQuasiSeparated_of_mono B S hS hZ hsub.1 Y₀.ι inferInstance hYN.2.1
-  have hln := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hsub.1 Y.2 Y₀.ι
-    (isLocallyOfFiniteType_of_isEtale' B S hS Y₀.ι (isEtale_of_isOpenImmersion B S hS hsub.2))
-    hYN.2.2
-  exact ⟨_, ι, u₀, hsub.2, hu₀, ⟨hqc, hqs, hln⟩, h₀⟩
+  exact exists_isOpenImmersion_isPerfect_of_isFlat u f hYN hY'N huf hulfp hperf
 
 variable (sq : IsPullback u f' f v) (c : Compactification f)
 
@@ -225,6 +240,7 @@ theorem isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension (hf : IsNo
 
 end RelativeFM.SpacesVerified.Duality
 
+#print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isPerfect_of_isFlat
 #print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isPerfect_of_isPullback
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat_of_isPerfect
