@@ -97,6 +97,9 @@ open RelativeFM
 #print axioms RelativeFM.mateEquiv_trans_mateEquiv
 #print axioms RelativeFM.conjugateEquiv_comp_of_eq
 #print axioms RelativeFM.Trinatural.isIso_iff_of_precomp_essentiallyDense₀
+#print axioms RelativeFM.Trinatural.isIso_iff_of_precomp_isEssentiallyDense
+#print axioms RelativeFM.isEssentiallyDense_iff_essentiallyDense₀
+#print axioms RelativeFM.isEssentiallyDense_id
 #print axioms RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence
 #print axioms RelativeFM.Adjunction.isCompactAb_leftAdjoint_obj
 #print axioms RelativeFM.Trinatural.ofNatTrans

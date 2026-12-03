@@ -50,6 +50,7 @@ input writes out by their bodies.
 | `Tag09M8Input` | 09M8 | `isCompactObject_iff_isPerfect` |
 | `Tag09MBInput` | 09MB (1) | `exists_hom_eq_zero_of_isCompactObject` |
 | `Tag08FBInput` | 08FB | `preservesColimit_derivedModulePushforward` |
+| `Tag08FBQcohInput` | 08FB | `preservesCoproducts_quasicoherentDerivedPushforward` |
 | `Tag08FABoundInput` | 08FA (2) | `exists_isLE_derivedModulePushforward_obj` |
 | `Tag0AFJInput` | 0AFJ | `derivedCategoryB_supportedModules_derivedPushforward` |
 | `PerfectPseudoCoherentInput` | 08G8 | `AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general` |
@@ -136,6 +137,11 @@ theorem tag09MB : Tag09MBInput B S hS := fun _ X hqc hqs K hK =>
 theorem tag08FB : Tag08FBInput B S hS := fun {_ _} f hfqc hfqs {_} E hE =>
   AlgebraicGeometry.Space.preservesColimit_derivedModulePushforward (B := B) (S := S) (hS := hS)
     f hfqc hfqs E hE
+
+/-- **Stacks 08FB**, on `D_QCoh`, proved. -/
+theorem tag08FBQcoh : Tag08FBQcohInput B S hS := fun f hfqc hfqs I _ =>
+  AlgebraicGeometry.Space.preservesCoproducts_quasicoherentDerivedPushforward (B := B) (S := S)
+    (hS := hS) f hfqc hfqs I
 
 /-- **Stacks 08FA (2)**, the uniform bound, proved. -/
 theorem tag08FABound : Tag08FABoundInput B S hS := fun f hfqc hfqs hY =>
