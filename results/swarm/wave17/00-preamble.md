@@ -19,8 +19,8 @@ Rules of this wave:
   `axiom`.  Do not edit Markdown files: the orchestrator applies your table to them.
 * **Names.**  A name that carries a paper number (`lemma_6_5_unconditional`,
   `lemma_5_10_nonVacuity`, `proposition_6_8_mpr_of_theorem_1_3`, `Lemma32Statement`) is replaced
-  by one built from the statement (Mathlib's naming conventions).  Keep the convention already used in
-  `SpacesVerified/`: the unconditional form of a `Spaces` declaration takes that declaration's
+  by one built from the statement (Mathlib's naming conventions).  Keep the convention already
+  used in `SpacesVerified/`: the unconditional form of a `Spaces` declaration takes that declaration's
   descriptive name with the premise suffix (`_of_…`) replaced by `_unconditional`
   (`isOpen_FMLocus_fmLocus_and_preimage_eq_unconditional`); a non-vacuity lemma is
   `<name>_nonVacuity`.  Names already built from the statement stay.  Module (file) names are
