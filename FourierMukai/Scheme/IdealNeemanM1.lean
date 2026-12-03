@@ -11,18 +11,16 @@ Math.* 233 (2024), Theorem 3.2(iv) for `Spec A`, `Z = V(f₁,…,fₙ)`, in the 
 model `AffineD A = D(A-Mod)` with the ideal-supported subcategory
 `AffineDZIdeal A (functionIdeal A fs)`.
 
-The four inputs the finite-list argument used to carry are now theorems:
+The four inputs of the finite-list argument are theorems:
 
 * `IdealSupportedCoproductInput`, `IdealSupportedCompactnessInput` (supported direct
   sums; the inclusion is a left adjoint, `KoszulInputs.isLeftAdjoint_affineDZIdealι`):
   `KoszulInputs.idealSupportedCoproductInput`, `KoszulInputs.idealSupportedCompactnessInput`;
 * `KoszulPowerCoprodInput` (Neeman, Construction 7.3):
   `FiniteKoszulM1.koszulPowerCoprodInput`, from `KoszulFiniteInputs.koszulList_power_coprod`;
-* `KoszulDetectionInput` (finite Koszul zero detection; formerly labelled Stacks
-  0A9A, which it is not): `StacksInterface.koszulDetectionInput`, from
-  `KoszulFiniteInputs.koszulList_detects_zero`.
+* `KoszulDetectionInput` (finite Koszul zero detection; not Stacks 0A9A):
+  `StacksInterface.koszulDetectionInput`, from `KoszulFiniteInputs.koszulList_detects_zero`.
 
-The refuted `KoszulScalarSupportInput` is no longer an argument of anything.
 `satisfiesPaperWA_idealSupported` keeps only the ambient regular compactness
 `hAc : IsCompactAb (ringObject A)` (as the pinned principal theorem does); it is
 discharged in `NeemanAffineSupport.lean`, which states the result with no
@@ -39,8 +37,7 @@ open RelativeFM RelativeWeakApprox
 universe u
 
 /-- **Neeman Construction 7.3.** The finite-power coproduct envelope, with no
-approximation or weak-approximability assertion built into the statement.
-(Formerly it also took the refuted `hS : KoszulScalarSupportInput A`.) -/
+approximation or weak-approximability assertion built into the statement. -/
 structure KoszulPowerCoprodInput (A : Type u) [CommRing A] (fs : List A) : Prop where
   power : ∀ ns : List ℕ, ns.length = fs.length →
     Coprod (shiftInterval (koszulListData A (unitExponents A fs)).obj 0 0)
@@ -75,9 +72,8 @@ structure IdealSupportedCompactnessInput (A : Type u) [CommRing A] (I : Ideal A)
     PreservesColimitsOfShape (Discrete J) (affineDZIdealι A I)
 
 /-- **Finite Koszul zero detection.** The degree-one finite Koszul object detects
-zero on its supported derived category.  (Formerly labelled Stacks 0A9A, but 0A9A
-is the existence of a perfect generator of `D_{QCoh,T}`, a different statement;
-formerly it also took the refuted `hS : KoszulScalarSupportInput A`.) -/
+zero on its supported derived category.  (This is not Stacks 0A9A, which is the existence
+of a perfect generator of `D_{QCoh,T}`, a different statement.) -/
 structure KoszulDetectionInput (A : Type u) [CommRing A] (fs : List A) : Prop where
   detect : ∀ F : AffineD A, AffineIsSupportedIdeal A (FiniteKoszulM1.functionIdeal A fs) F →
     (∀ k : ℤ, ∀ g : (FiniteKoszulM1.koszulListData A
@@ -435,8 +431,7 @@ lemma isCompactAb_koszulListData_unitExponents
 /-- **LP26 Corollary 1.2, affine base case** (`cor:weak_approx_spaces`), with the
 ambient regular compactness `hAc` as its only argument: `D_{V(f₁,…,fₙ)}(A-Mod)`
 satisfies the paper's weak approximability (LP26 Definition 2.1, `def:weak_approx`).
-Restated in wave 5: the refuted `hS` and the four inputs `hD`, `hP`, `hC`, `hDet`
-(all now theorems) were deleted.  `hAc` is discharged in
+`hAc` is discharged in
 `NeemanAffineSupport.satisfiesPaperWA_idealSupported`. -/
 theorem satisfiesPaperWA_idealSupported
     (A : Type u) [CommRing A] (fs : List A)

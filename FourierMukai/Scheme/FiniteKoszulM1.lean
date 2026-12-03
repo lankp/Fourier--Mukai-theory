@@ -128,8 +128,7 @@ lemma scalarCone_smul_eq_zero (A : Type u) [CommRing A] (b : A) {X : AffineD A}
 
 /-- **Corrected 09IR, support half** (proved): a cone of `a ^ n • 𝟙 X` is
 supported on `V(a)` for *every* perfect `X`; its cohomology is killed by
-`a ^ (2n)`.  This is the `support` field of
-`StacksInterface.KoszulScalarSupportInput`, which is therefore provable. -/
+`a ^ (2n)`. -/
 theorem scalarConeData_isSupported (A : Type u) [CommRing A] (a : A) (n : ℕ)
     {X : AffineD A} (hX : Perf A X) :
     AffineIsSupported A a (scalarConeData A (a ^ n) hX).obj := by
@@ -146,9 +145,8 @@ theorem scalarConeData_isSupported (A : Type u) [CommRing A] (a : A) (n : ℕ)
   simpa using hx.symm
 
 /-- **Corrected 09IR, bound half** (proved): a cone of `b • 𝟙 X` lies in the
-standard aisle `≤ 0` when `X` does.  The field `mem_le_zero` of
-`StacksInterface.KoszulScalarSupportInput` drops the hypothesis on `X` and is
-false (`not_koszulScalarSupportInput`); `koszulListData` applies it only to
+standard aisle `≤ 0` when `X` does.  Without the hypothesis on `X` the statement is
+false; `koszulListData` applies it only to
 iterated Koszul objects starting from `A[0]`, which are `≤ 0`. -/
 theorem scalarConeData_le_zero (A : Type u) [CommRing A] (b : A)
     {X : AffineD A} (hX : Perf A X) (hle : (AffineD.standardTStructure A).le 0 X) :

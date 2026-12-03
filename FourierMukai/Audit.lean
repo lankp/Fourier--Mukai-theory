@@ -223,7 +223,7 @@ open RelativeFM
 
 #print axioms RelativeFM.RegularCompact.ringObject_isCompactAb
 
--- Wave 3: open/closed glue without per-package completion (`Scheme/OpenClosedCompletion.lean`)
+-- Open/closed glue without per-package completion (`Scheme/OpenClosedCompletion.lean`)
 #print axioms RelativeFM.OpenClosedCompletionW3.exists_changeGenerator
 #print axioms RelativeFM.OpenClosedCompletionW3.tStructureEquivalent_of_inPreferredClass
 #print axioms RelativeFM.OpenClosedCompletionW3.OpenClosedFrame.exists_paperData
@@ -236,7 +236,7 @@ open RelativeFM
 #print axioms RelativeFM.Neeman32Inputs.smallAffine_neeman_3_2_i
 #print axioms RelativeFM.Neeman32Inputs.affine_neeman_3_2_i
 #print axioms RelativeFM.Neeman32Inputs.affine_neeman_3_2_ii
--- Wave 5 (neeman-prune): endpoints that took Neeman 3.2(i) inputs (large model: no input; small:
+-- Endpoints proved without Neeman 3.2(i) as an input (large model: no input; small model:
 -- Stacks 09SR)
 #print axioms RelativeFM.affineCompactHomZeroAtTop
 #print axioms RelativeFM.compact_iff_dbcoh
@@ -252,7 +252,7 @@ open RelativeFM
 #print axioms RelativeFM.IdealNeemanM1.satisfiesPaperWA_idealSupported
 #print axioms RelativeFM.NeemanAffineSupport.satisfiesPaperWA_idealSupported
 #print axioms RelativeFM.NeemanAffineSupport.satisfiesPaperWA_of_fg
--- LP26 Theorem 1.1 with the paper's hypotheses (wave 6, `WeakApprox/Theorem11Paper.lean`):
+-- LP26 Theorem 1.1 with the paper's hypotheses (`WeakApprox/Theorem11Paper.lean`):
 #print axioms RelativeWeakApprox.CompactTStructureW6.compactTStructure_le_zero
 #print axioms RelativeWeakApprox.WABoundsW6.le_of_forall_hom_shift_neg_eq_zero
 #print axioms RelativeWeakApprox.WABoundsW6.ge_of_hom_vanishing
@@ -261,8 +261,8 @@ open RelativeFM
 #print axioms RelativeWeakApprox.PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_zeroSub
 #print axioms RelativeWeakApprox.PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_smallAffineD
--- Direct sums indexed by a universe `w` independent of the Hom universe (wave 8,
--- `WeakApprox/SumUniverse*.lean`, `WeakApprox/SmallModel.lean`):
+-- Direct sums indexed by a universe `w` independent of the Hom universe
+-- (`WeakApprox/SumUniverse*.lean`, `WeakApprox/SmallModel.lean`):
 #print axioms RelativeWeakApprox.SumUniverse.isCompactAb_iff
 #print axioms RelativeWeakApprox.SumUniverse.isCompactAb_functor_obj_iff
 #print axioms RelativeWeakApprox.SumUniverse.coprod_eq

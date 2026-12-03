@@ -22,10 +22,10 @@ triangulated categories whose right adjoint preserves small coproducts, `F` is a
 equivalence if and only if it restricts to an equivalence of compact objects.
 
 **Compactness** is the paper's additive notion, `RelativeWeakApprox.IsCompactAb`: the
-`AddCommGrpCat`-valued `Hom(X, -)` preserves `Type v₁`-small coproducts.  (Until
-25 November 2026 this file used the `Type`-valued `IsCompact`, which no object of a
-category with a zero object satisfies, so the lemma was vacuous; see
-`Prelim/CompactnessAudit.lean`.  `IsCompact` is kept only as the refuted notion.)
+`AddCommGrpCat`-valued `Hom(X, -)` preserves `Type v₁`-small coproducts.  (The `Type`-valued
+`IsCompact` is satisfied by no object of a category with a zero object, so a lemma stated
+with it is vacuous; see `Prelim/CompactnessAudit.lean`.  `IsCompact` is kept only as the
+refuted notion.)
 
 **Rendering of the hypothesis.**  `SinglyCompactlyGenerated C G` is: `G` is compact and
 `⟨G⟩‾ = C`, the latter by the universal property of generation under shifts, cones and

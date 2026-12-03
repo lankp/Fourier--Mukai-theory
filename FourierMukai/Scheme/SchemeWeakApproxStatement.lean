@@ -26,9 +26,7 @@ full subcategory.
 The generator condition is Neeman's zero-detection condition
 `IsPaperGenerator`, through `PaperWeakApproximationData`.  It is deliberately
 **not** `IsGenerator`, which fails for the regular module over the integers (its shifts do
-not separate `ℤ --2--> ℤ`).  The legacy template
-`Neeman_3_2_iv C = SatisfiesWA C` (deleted on `wave5/neeman-prune`) was
-therefore not the definition used here.
+not separate `ℤ --2--> ℤ`).
 
 For a closed `Z`, cohomological support means that every cohomology sheaf
 restricts to zero on the open complement `Z.compl`.  Open restriction preserves

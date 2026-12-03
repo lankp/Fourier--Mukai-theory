@@ -9,7 +9,7 @@ object equalities to isomorphisms, and the three `t`-structure equalities to
 bounded equivalences. It uses only zero-detection generation
 (`IsPaperGenerator`), never the stronger `IsGenerator` field.
 
-Both the repository's original universal fourth field and a compact-glue
+Both a universal fourth field and a compact-glue
 variant sufficient for the qcqs induction are populated. No scheme-level
 recollement, compact/perfect comparison, or preferredness theorem is asserted
 globally: the geometric theorem takes a completion of the two supplied endpoint

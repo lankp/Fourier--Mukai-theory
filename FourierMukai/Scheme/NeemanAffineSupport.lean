@@ -30,10 +30,10 @@ degree-one Koszul object `K(f₁,…,fₙ)`, the standard `t`-structure and a bo
 
 Difference from the paper.  The paper's category is `D_{qc,Z}(Spec A)` (sheaves on
 the scheme, or on the small étale site of the algebraic space `Spec A`); the
-transport from `D_{V(I)}(A-Mod)` to AxiomMath's `D_qc,Z(Spec A)` is a later task
-(`wave5/neeman-affine-transport`).  The scheme forms already in the tree
-(`RegularCompact.neemanSupported_of_finiteIdeal`, `..._of_qc_closedComplement`,
-`..._of_isAffine`) still carry the named comparison
+transport from `D_{V(I)}(A-Mod)` to AxiomMath's `D_qc,Z(Spec A)` is
+`Spaces.Affine.exists_satisfiesPaperWA_dqcSupported` (`Spaces/Affine/WeakApprox.lean`).  The
+scheme forms (`AffineSupportedSchemeBaseM1.neemanSupported_of_finiteIdeal`,
+`..._of_qc_closedComplement`, `..._WeakApproximability_of_isAffine`) carry the named comparison
 `AffineSupportedSchemeBaseM1.AffineSupportedSchemeComparisonInput`, which is not
 discharged here.
 

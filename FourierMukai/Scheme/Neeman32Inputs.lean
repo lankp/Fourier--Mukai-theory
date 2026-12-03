@@ -16,23 +16,19 @@ import FourierMukai.Scheme.M4Unconditional
 
 Neeman, *Bounded `t`-structures on the category of perfect complexes*, Acta
 Math. 233 (2024), **Theorem 3.2(i)** says that the compact objects of
-`D_qc,Z(X)` are the perfect complexes supported on `Z`.  Since 26 November 2026
-the project no longer assumes it.  This file proves the affine case `X = Spec A`, `Z = X`
-that the tree's former interfaces `CompactPerfectInput A` (large-Hom model
-`AffineD A`) and `SmallNeemanCompactToPerfectInput A H` (small-Hom model
-`SmallAffineD A H`) asked for.  Those interfaces were deleted on
-`wave5/neeman-prune` (maintainer, 26 November 2026); every declaration that took
-one as a hypothesis now lives here (renamed, see below): in the large-Hom model
-with **no** hypothesis, in the small-Hom model with the Stacks 09SR hypothesis
-`h09`.  Neither GL26 nor LP26 cites 3.2(i) itself: LP26 Corollary 1.2
-(`cor:weak_approx_spaces`) cites 3.2(iii, iv) and GL26 Lemma A.9
-(`lem:preferred_eq_class`) cites 3.2(iii).  The interfaces discharged here feed the
-affine instances of LP26 Theorem 1.1 (`thm:glueing_weak_approx`) in the tree.
+`D_qc,Z(X)` are the perfect complexes supported on `Z`.  The project does not assume
+it.  This file proves the affine case `X = Spec A`, `Z = X`, in the large-Hom model
+`AffineD A` and in the small-Hom model `SmallAffineD A H`, together with the endpoints that
+use it (listed below): in the large-Hom model with **no** hypothesis, in the small-Hom model
+with the Stacks 09SR hypothesis `h09`.  Neither GL26 nor LP26 cites 3.2(i) itself: LP26
+Corollary 1.2 (`cor:weak_approx_spaces`) cites 3.2(iii, iv) and GL26 Lemma A.9
+(`lem:preferred_eq_class`) cites 3.2(iii).  The results proved here feed the affine
+instances of LP26 Theorem 1.1 (`thm:glueing_weak_approx`) in the library.
 
 ## Route (Ravenel--Neeman, via the tagged Stacks input)
 
 * `A[0]` is compact (`NeemanM1.smallRingObject_isCompactAb`,
-  `RegularCompact.ringObject_isCompactAb`, proved here before);
+  `RegularCompact.ringObject_isCompactAb`, proved);
 * `A[0]` detects zero (`NeemanGeneratorM5.Paper.smallRingObject_isPaperGenerator`,
   proved);
 * the small model has `u`-small coproducts (`smallAffineHasCoproducts`, proved);
@@ -54,50 +50,28 @@ envelope, in both models.
 ## What is assumed
 
 Large-Hom model: nothing.  Small-Hom model: exactly one instance of Stacks 09SR
-per statement, the hypothesis `h09`, and no other input.  The small statement does
-not follow from the large one by the existing transport: `SmallHomM5` proves only
-large ⇒ small for compactness (`isCompactAb_of_equivalence_large_to_small`); the
-direction needed here, small-Hom compactness ⇒ large-Hom compactness (coproducts
-indexed by `Type (u+1)`), is the unproved `liftCompact` parameter of
-`CapstoneM6.perfectToCompactInput_of_small`.  Proving it would remove `h09`.  (The
-small-model inputs `SmallHomM5.SmallFilteredFreeModelInput` /
-`SmallFiniteFreeImprovementInput`, never inhabited, were deleted in wave 6.)
+per statement, the hypothesis `h09`, and no other input.  The small statement is not
+derived from the large one by transport: the direction needed, small-Hom compactness ⇒
+large-Hom compactness (coproducts indexed by `Type (u+1)`), is not proved in this library.
+Proving it would remove `h09`.  (`Spaces/Stacks/Corollaries.lean` discharges `h09` with
+AxiomMath's Stacks 09SR.)
 
 ## Scope
 
 The paper's 3.2(i) is for `D_qc,Z(X)`, `X` a qcqs scheme; here `X = Spec A`,
 `Z = X`, and `D_qc(Spec A)` is modelled by `D(A-Mod)`.  "Perfect" is the thick
-envelope of `A[0]` (`Perf`, `SmallPerf`), which is the tree's convention; its
+envelope of `A[0]` (`Perf`, `SmallPerf`), which is the library's convention; its
 agreement with bounded finite-projective models is the separate 066S question
-(not on a GL26/LP26 path; the Neeman-model input that used to carry it,
-`AffinePerfect.NeemanAffineCompactModelInput`, was deleted).
+(not on a GL26/LP26 path).
 
-## Relocated endpoints (`wave5/neeman-prune`)
+## Endpoints
 
-Each of the following took `CompactPerfectInput A` or
-`SmallNeemanCompactToPerfectInput A H` (old name → new name):
-
-* large model, now with **no** hypothesis (from `AffineMain`, `PerfectField`):
-  `affine_theorem_1_1_neeman_only` (pinned; LP26 Theorem 1.1,
-  `thm:glueing_weak_approx`) → `affine_theorem_1_1_unconditional`;
-  `satisfiesWA_of_neemanCompactPerfectInput` → `affine_satisfiesWA_of_setup` (both
-  deleted in wave 6: they took a package of `Type (u+1)`-indexed coproducts on
-  `D(A-Mod)`, which is uninhabited for `A ≠ 0`);
-  `affineCompactHomZeroAtTop_of_compactPerfectInput` → `affineCompactHomZeroAtTop`;
-  `ringObject_isClassicalGeneratorOnCompacts_of_compactPerfectInput` →
-  `ringObject_isClassicalGeneratorOnCompacts`;
-  `compact_iff_dbcoh_of_input` → `compact_iff_dbcoh`;
-* small model, with `h09 : Tag09SRPaper (SmallAffineD A H)` (from
-  `SmallAffineAssembly`, `AffineCompactness`, `AffineNeemanEndpointM3`):
-  `smallCompactHomZeroAtTop_of_neeman` → `smallCompactHomZeroAtTop_of_tag09SR`;
-  `affine_theorem_1_1_small_neeman_only` → `affine_theorem_1_1_small_of_tag09SR`;
-  `affine_theorem_1_1_small_standard_neeman_only` →
-  `affine_theorem_1_1_small_standard_of_tag09SR` (both deleted in wave 7: they
-  concluded `SetupMainMinimal`/`SatisfiesWA`, the `IsGenerator` form, row 7.3);
-  `NeemanM1.isCompactAb_iff_smallPerf_of_neeman` →
-  `NeemanM1.isCompactAb_iff_smallPerf_of_tag09SR`;
+* large model, with **no** hypothesis: `affineCompactHomZeroAtTop`,
+  `ringObject_isClassicalGeneratorOnCompacts`, `compact_iff_dbcoh`;
+* small model, with `h09 : Tag09SRPaper (SmallAffineD A H)`:
+  `smallCompactHomZeroAtTop_of_tag09SR`, `NeemanM1.isCompactAb_iff_smallPerf_of_tag09SR`,
   `AffineNeemanEndpointM3.small_compact_iff_smallPerf` and
-  `AffineNeemanEndpointM3.small_affine_regularGenerator_package` (names kept).
+  `AffineNeemanEndpointM3.small_affine_regularGenerator_package`.
 -/
 
 @[expose] public section
@@ -149,8 +123,7 @@ section Large
 (large-Hom) model `AffineD A = D(A-Mod)`, **with no input**: this is
 `Stacks07LT.M4.perf_of_compact_unconditional` (`Scheme/M4Unconditional.lean`:
 compact ⇒ bounded above, free resolutions with the 07LR factorization, finite-free
-improvement).  Until the second round of `wave5/neeman-prune` it was proved from
-Stacks 09SR for the canonical small model via the large-to-small transport. -/
+improvement). -/
 theorem perf_of_isCompactAb (A : Type u) [CommRing A]
     {X : AffineD A} (hX : IsCompactAb X) : Perf A X :=
   Stacks07LT.M4.perf_of_compact_unconditional A hX
@@ -169,10 +142,9 @@ theorem affine_neeman_3_2_i (A : Type u) [CommRing A] :
     isCompactAb_of_perf A (RegularCompact.ringObject_isCompactAb A)⟩
 
 /-- **Neeman 2024, Theorem 3.2(ii)**, affine case, large-Hom model: `A[0]` is a
-compact object detecting zero by its shifts.  No hypothesis.  (The deleted
-template `Neeman_3_2_ii` used the stronger `IsGenerator`, which is false for
-`A[0]` over `ℤ` (its shifts do not separate `ℤ --2--> ℤ`); the paper's notion is
-`IsPaperGenerator`.) -/
+compact object detecting zero by its shifts.  No hypothesis.  (The stronger
+`IsGenerator` is false for `A[0]` over `ℤ` (its shifts do not separate `ℤ --2--> ℤ`); the
+paper's notion is `IsPaperGenerator`.) -/
 theorem affine_neeman_3_2_ii (A : Type u) [CommRing A] :
     IsCompactAb (ringObject A) ∧ IsPaperGenerator (ringObject A) :=
   ⟨RegularCompact.ringObject_isCompactAb A,
@@ -194,7 +166,7 @@ end
 
 end RelativeFM.Neeman32Inputs
 
-/-! ### Large-model endpoints, unconditional (formerly in `AffineMain`, `PerfectField`) -/
+/-! ### Large-model endpoints, unconditional -/
 
 namespace RelativeFM
 
@@ -209,17 +181,14 @@ noncomputable section
 
 /-- Neeman 2024, Theorem 3.2(ii) in `D(A-Mod)`: the regular module classically
 generates the compact objects (they lie in `Perf A`, the thick envelope of
-`A[0]`).  No hypothesis.  Formerly
-`ringObject_isClassicalGeneratorOnCompacts_of_compactPerfectInput`, which took
-`CompactPerfectInput A`. -/
+`A[0]`).  No hypothesis. -/
 theorem ringObject_isClassicalGeneratorOnCompacts (A : Type u) [CommRing A] :
     IsClassicalGeneratorOnCompacts (ringObject A) :=
   fun _ hX => perf_of_isCompactAb A hX
 
 /-- Every pair of compact objects of `D(A-Mod)` has eventually vanishing
 positive Homs; no hypothesis.  Compact ⇒ `Perf A` is `perf_of_isCompactAb`, the
-vanishing is `perf_eventuallyHomZero` (the ring form of Stacks 09MB).  Formerly
-`affineCompactHomZeroAtTop_of_compactPerfectInput`. -/
+vanishing is `perf_eventuallyHomZero` (the ring form of Stacks 09MB). -/
 theorem affineCompactHomZeroAtTop (A : Type u) [CommRing A] :
     AffineCompactHomZeroAtTop A := by
   intro X Y hX hY
@@ -227,8 +196,7 @@ theorem affineCompactHomZeroAtTop (A : Type u) [CommRing A] :
 
 /-- Over a field, compact objects of `D(k-Mod)` are exactly those with bounded,
 degreewise finite-dimensional cohomology; no hypothesis (`affine_neeman_3_2_i`
-and `perf_iff_dbcoh`).  Formerly `compact_iff_dbcoh_of_input`, which took
-`CompactPerfectInput k`. -/
+and `perf_iff_dbcoh`). -/
 theorem compact_iff_dbcoh (k : Type u) [Field k] (X : AffineD k) :
     IsCompactAb.{u + 1} X ↔ Dbcoh k X :=
   (affine_neeman_3_2_i k X).trans (perf_iff_dbcoh k X)
@@ -237,8 +205,7 @@ end
 
 end RelativeFM
 
-/-! ### Relocated small-model endpoints (formerly in `SmallAffineAssembly`,
-`AffineCompactness`, `AffineNeemanEndpointM3`) -/
+/-! ### Small-model endpoints, from Stacks 09SR -/
 
 namespace RelativeFM
 
@@ -253,7 +220,7 @@ noncomputable section
 
 /-- Compact objects of the small model have eventually vanishing positive Homs:
 compact ⇒ `SmallPerf` by Stacks 09SR (`h09`), then the proved
-`smallPerf_eventuallyHomZero`.  Formerly took `SmallNeemanCompactToPerfectInput A H`. -/
+`smallPerf_eventuallyHomZero`. -/
 theorem smallCompactHomZeroAtTop_of_tag09SR (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) (h09 : Tag09SRPaper (SmallAffineD A H)) :
     CompactHomZeroAtTop (SmallAffineD A H) := by
@@ -263,23 +230,21 @@ theorem smallCompactHomZeroAtTop_of_tag09SR (A : Type u) [CommRing A]
     (Neeman32Inputs.smallPerf_of_isCompactAb A H h09 hY)
 
 /-- Compact objects of the small model are exactly `SmallPerf`, from Stacks 09SR
-(`h09`); formerly took `SmallNeemanCompactToPerfectInput A H`. -/
+(`h09`). -/
 theorem NeemanM1.isCompactAb_iff_smallPerf_of_tag09SR (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) (h09 : Tag09SRPaper (SmallAffineD A H))
     (X : SmallAffineD A H) : IsCompactAb X ↔ SmallPerf A H X :=
   Neeman32Inputs.smallAffine_neeman_3_2_i A H h09 X
 
 /-- Compact objects are exactly `SmallPerf`, from Stacks 09SR (`h09`); the
-converse uses the proved compactness of `A[0]`.  Formerly took
-`SmallNeemanCompactToPerfectInput A H`. -/
+converse uses the proved compactness of `A[0]`. -/
 theorem AffineNeemanEndpointM3.small_compact_iff_smallPerf (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) (h09 : Tag09SRPaper (SmallAffineD A H))
     (X : SmallAffineD A H) : IsCompactAb X ↔ SmallPerf A H X :=
   NeemanM1.isCompactAb_iff_smallPerf_of_tag09SR A H h09 X
 
 /-- Weak approximability and preferred-class membership (both unconditional)
-and compact ⇔ `SmallPerf` (from Stacks 09SR, `h09`) in the small-Hom model.
-Formerly took `SmallNeemanCompactToPerfectInput A H`. -/
+and compact ⇔ `SmallPerf` (from Stacks 09SR, `h09`) in the small-Hom model. -/
 theorem AffineNeemanEndpointM3.small_affine_regularGenerator_package (A : Type u)
     [CommRing A] (H : AffineSpaltensteinInput A) (h09 : Tag09SRPaper (SmallAffineD A H)) :
     PaperM2.SatisfiesPaperWA (SmallAffineD A H) ∧

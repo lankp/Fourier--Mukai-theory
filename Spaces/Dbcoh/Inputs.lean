@@ -33,8 +33,8 @@ AxiomMath commit `f56a316`.)
 The other inputs used by `Spaces/Dbcoh/` are already in the tree: `Properness.Tag08GKInput`
 (Stacks 08GK), `Mates.TorIndependentOfFlatInput` (08IP, flat case; `Spaces/Mates/Inputs.lean`),
 `Properness.ProperFiniteTypeSupportInput` (0CZD), `Properness.CoherentFiniteTypeInput`
-and `Properness.PerfectTensorPseudoCoherentInput` (09J9 (2)) (`Spaces/Properness/Inputs.lean`;
-wave 14 removed the copies that wave 13 had made here); `Tag06UQInput`, `Tag08F4Input`,
+and `Properness.PerfectTensorPseudoCoherentInput` (09J9 (2)) (`Spaces/Properness/Inputs.lean`);
+`Tag06UQInput`, `Tag08F4Input`,
 `Tag08F5Input` (`Spaces/AxiomMathInputs.lean`); `LP26.Tag08IKInput`, `LP26.Tag08HPInput`,
 `LP26.Tag073BInput`, `LP26.Tag0AFJInput`, `LP26.Tag09M8Input`,
 `LP26.PerfectQcohInput`, `LP26.PerfectPullbackInput`, `LP26.CoherentOfIsoInput`,

@@ -257,8 +257,8 @@ instance isDQCoh_isClosedUnderColimitsOfShape
 * iso, zero, shift closure: proved; zero uses a presentation with no generators.
 * cone/extension closure: proved if `Qcoh(X)` is Serre; from 01LA(6) alone in `QCohSerre.lean`.
 * thickness: proved from subobject closure in `Qcoh(X)`.
-* coproduct/localizing closure: not proved here (the input `DQCohCoproductInput` was deleted in wave
-  6); the geometric content is Stacks Tag 01LA(3) and coproduct exactness of cohomology.
+* coproduct/localizing closure: not proved here; the geometric content is Stacks Tag 01LA(3) and
+  coproduct exactness of cohomology.
 
 The `.{v}` universe appearing in `cohomologyWithin` is the morphism universe of
 the abelian category.  Coproduct shapes have independent object and morphism

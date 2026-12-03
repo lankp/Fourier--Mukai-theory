@@ -124,8 +124,7 @@ theorem neemanSupported_of_finiteIdeal
   exact hQ.standard_t
 
 /-- The affine supported base for every closed set with quasi-compact
-complement.  The finite-support algebraic inputs are theorems (wave 5: the refuted
-`hS` and the inputs `hD`, `hP`, `hC`, `hDet` were deleted); the remaining argument
+complement.  The finite-support algebraic inputs are theorems; the remaining argument
 besides `hAc` is the named module/scheme comparison `hQ`
 (`AffineSupportedSchemeComparisonInput`), a geometric comparison, not a Stacks
 result, which is still open. -/
@@ -144,7 +143,7 @@ theorem neemanSupported_of_qc_closedComplement
 /-- The affine base input in its actual `IsAffine` form, obtained from the
 closed-set theorem by the proved scheme-isomorphism transport.  Remaining
 arguments: the named comparison family `hQ` (open) and `hAc` (proved, see
-`RegularCompact.neemanSupportedWeakApproximability_of_isAffine`). -/
+`RegularCompact.ringObject_isCompactAb`). -/
 theorem neemanSupportedWeakApproximability_of_isAffine
     (hQ : ∀ (A : Type u) [CommRing A] (fs : List A),
       AffineSupportedSchemeComparisonInput A (functionIdeal A fs))

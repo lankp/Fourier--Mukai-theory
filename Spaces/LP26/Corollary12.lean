@@ -23,7 +23,7 @@ closed with quasi-compact complement, `D_{qc,S}(X)` is weakly approximable; in p
   approximable (second claim, the case `S = |X|`).
 * `satisfiesWA_space`: the affine base case in the form of Definition 5.3 (every closed `S` with
   quasi-compact complement of `|Spec R|` is `V(I)`, `I` finitely generated; the affine base case
-  `Affine.exists_satisfiesPaperWA_dqcSupported`, wave 7, then gives it).
+  `Affine.exists_satisfiesPaperWA_dqcSupported` then gives it).
 * `satisfiesWA_of_iso`: W.A. is invariant under isomorphisms of algebraic spaces (by Proposition
   5.8 applied to the elementary distinguished square `(∅ ⊆ Y, X ≅ Y)`).
 * `UniverseDescent.satisfiesPaperWA_of_max`: in a locally `w`-small triangulated category with

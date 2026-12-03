@@ -12,7 +12,7 @@ import WeakApprox.PaperGeneratorM2
 
 This module constructs weak approximation data with the paper's zero-detection
 condition, using `PaperM2.PaperWeakApproximationData`.  It deliberately does
-not construct the old `WeakApproximationData`: its `IsGenerator` field is false
+not construct `RelativeWeakApprox.WeakApproximationData`: its `IsGenerator` field is false
 for the regular module over the integers.
 
 Both the large-Hom and small-Hom affine data have the standard `t`-structure,
@@ -22,8 +22,8 @@ an explicit argument.  In the small-Hom model it is discharged by
 approximability and preferred-class membership from a commutative ring alone.
 Compact-to-perfect enters only the separate comparison `affine_regularGenerator_package`
 (as `CompactToPerfectInput`, a proved interface).  The small-Hom comparisons
-`small_compact_iff_smallPerf` and `small_affine_regularGenerator_package` moved to
-`Scheme/Neeman32Inputs.lean` (`wave5/neeman-prune`), where they take Stacks 09SR.
+`small_compact_iff_smallPerf` and `small_affine_regularGenerator_package` are in
+`Scheme/Neeman32Inputs.lean`, where they take Stacks 09SR.
 -/
 
 @[expose] public section
@@ -82,7 +82,7 @@ theorem regularModule_satisfiesPaperWA (A : Type u) [CommRing A]
 end LargeAffine
 
 /-- The small-Hom version has exactly the same six mathematical fields.  The
-replacement data construct the derived-category instance.  Compactness is now
+replacement data construct the derived-category instance.  Compactness is
 a theorem of `AffineCompactness`, so there is no compactness hypothesis. -/
 noncomputable def smallRegularModulePaperData (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) :

@@ -16,12 +16,9 @@ compact ⇔ perfect biconditional.  This file makes that precise.
 * `compactToPerfectInput_of_stacks07LT` proves the corresponding implication
   into the thick envelope `Perf A`, using the already proved stupid-filtration
   theorem `AffinePerfect.model_mem_perf`.
-* `affineCompactHomZeroAtTop_of_compactToPerfectInput` replaces the old Bondal--Van
-  den Bergh/Neeman interface by this one directed Stacks input.  No Stacks 09SR or
-  separate Hom-vanishing input is used.  (The affine Theorem 1.1 endpoints
-  `affine_theorem_1_1_stacks07LT` and `..._of_compactToPerfectInput` were deleted in
-  wave 6: they took a package of `Type (u+1)`-indexed coproducts on `D(A-Mod)`, uninhabited
-  for `A ≠ 0`.)
+* `affineCompactHomZeroAtTop_of_compactToPerfectInput` reduces the affine compact Hom
+  vanishing to this one directed Stacks input.  No Stacks 09SR or separate Hom-vanishing
+  input is used.
 * `affine_perfectHomZero` is the affine form of Stacks Tag **09MB**
   (Lemma 75.17.2(2): `Ext^n(K,L) = 0` for all but finitely many `n` when `K` is
   perfect and `L` bounded); GL26 cites the same vanishing step to Tag **0GFH**.
@@ -74,7 +71,7 @@ structure Stacks07LTCompactModelInput (A : Type u) [CommRing A] where
 
 **This is a proved interface, not an assumption.**  It is inhabited for every
 commutative ring with no input by `Stacks07LT.M4.compactToPerfectInput_unconditional`
-(`Scheme/M4Unconditional.lean`; also `CapstoneM6.compactToPerfectInput_unconditional`),
+(`Scheme/M4Unconditional.lean`),
 restated as `Neeman32Inputs.compactToPerfectInput`.  Declarations
 taking it as an argument are reductions; it is kept as a structure because the
 proof of compact ⇒ `Perf` (`CompactToPerfect*.lean`, `M4Unconditional.lean`)
@@ -84,7 +81,7 @@ structure CompactToPerfectInput (A : Type u) [CommRing A] where
   perfect_of_compact : ∀ X : DerivedCategory (ModuleCat A),
     IsCompactAb X → Perf A X
 
-/-- The other half of the old compact/perfect biconditional.  It is kept
+/-- The other half of the compact/perfect biconditional.  It is kept
 separate because no theorem in this file proves it and the affine endpoint
 never uses it. -/
 structure PerfectToCompactInput (A : Type u) [CommRing A] where

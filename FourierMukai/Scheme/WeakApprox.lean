@@ -14,18 +14,13 @@ import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 
 /-!
-# The scheme route through Lank--Pauwels: the measured interface
+# The scheme route through Lank--Pauwels: open immersions and closed complements
 
-This file separates the *last categorical implication* of the scheme rehaul from
-the geometric construction of its input package.  There are no `sorry`s and no
-new axioms: every missing geometric fact is an explicit structure field with a
-docstring saying where it comes from.
-
-## What is left
-
-`SchemeOpenClosed` (Mathlib's open immersion with its closed complement).  The interfaces
-built on the `IsGenerator` form of a compact generator, which is false for `D(ℤ)`, and their
-consumers were deleted (waves 7, 8 and 15); the paper form over algebraic spaces is `Spaces/`.
+This file defines `SchemeOpenClosed`, an open immersion of schemes together with the closed
+complement of its image, and checks the names of the categorical results of `WeakApprox/` that
+the scheme route uses.  The form of a compact generator is the paper's zero-detection one
+(`IsPaperGenerator`); the `IsGenerator` form is false for `D(ℤ)`.  The paper's results over
+algebraic spaces are in `Spaces/`.
 
 ## Primary source
 
@@ -59,7 +54,7 @@ universe v u uZ uD uU
 
 /-- An open immersion of schemes and its closed set-theoretic complement.
 This is the actual Mathlib scheme layer; derived categories are added
-separately because Mathlib 4.33.1 does not supply their `D_qc` instantiation. -/
+separately because Mathlib does not supply their `D_qc` instantiation. -/
 structure SchemeOpenClosed where
   /-- Ambient scheme. -/
   X : Scheme.{u}

@@ -464,8 +464,8 @@ noncomputable instance extensionByZeroPreservesFiniteLimits :
     PreservesFiniteLimits (extensionByZero j) :=
   (extensionByZero j).preservesFiniteLimits_of_preservesHomology
 
-/-- A sheaf-level witness for the previously isolated left-exactness
-interface; it is now a theorem, not an additional hypothesis. -/
+/-- A sheaf-level witness for the left-exactness interface `ExtensionByZeroLeftExact`; it is
+a theorem, not an additional hypothesis. -/
 theorem extensionByZeroLeftExact : ExtensionByZeroLeftExact j where
   preservesFiniteLimits := inferInstance
 

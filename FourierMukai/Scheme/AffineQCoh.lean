@@ -24,7 +24,7 @@ with their tags: exactness of affine `tilde` (01HV), unbounded `RΓ` (06Z0), the
 derived `tilde ⊣ RΓ` adjunction (079W), and the two cohomology calculations —
 unit a quasi-isomorphism everywhere, counit a quasi-isomorphism on complexes
 with quasicoherent cohomology (06Z0, via 08D4 and 01XB).  The counit is required
-only on `D_qc`, not on all complexes.  The 01HV field is no longer an external
+only on `D_qc`, not on all complexes.  The 01HV field is not an external
 fact: `preservesFiniteLimits_tildeFunctor` in `QCohSerre.lean` proves exactness
 of `tilde` from the adjunction with global sections, and
 `affineDerivedGammaInputOfTildeExact` fills it in, leaving 06Z0/079W/08D4/01XB
@@ -243,7 +243,7 @@ noncomputable def affineDerivedGammaInputOfSubobjects (A : CommRingCat.{u})
 /-- **Proved constructor.**  The same input with the Stacks 01HV field, exactness
 of affine `tilde`, filled in from `QCohSerre.preservesFiniteLimits_tildeFunctor`,
 where it is proved unconditionally from the adjunction with global sections.
-So 01HV is no longer a cited input to the two models of `D_qc`. -/
+So 01HV is not a cited input to the two models of `D_qc`. -/
 noncomputable def affineDerivedGammaInputOfTildeExact (A : CommRingCat.{u})
     (RΓ : DerivedCategory (Spec A).Modules ⥤ DerivedCategory (ModuleCat.{u} A))
     (adjunction : letI := preservesFiniteLimits_tildeFunctor A

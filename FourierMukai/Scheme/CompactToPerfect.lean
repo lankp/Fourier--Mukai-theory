@@ -27,9 +27,10 @@ compact object of `D(R)` is perfect.
   model, hence perfect.  Consequently `compact ⇒ Perf` does not need Stacks
   066S, although the full compact-to-model statement does.
 
-`FiniteFreeImprovementInput` is an open named input (`results/OPEN_INPUTS.md`); it is not
-asserted for a ring.  The more explicit `DegreeImprovementTriangleDatum` refines the latter, while
-`TruncationCoproductDatum` belongs only to the optional bounded-above argument.
+`FiniteFreeImprovementInput` is a named hypothesis, not asserted for a ring in this module; it is
+proved for every ring by `Stacks07LT.M4.finiteFreeImprovementInputM4` (`M4Improvement.lean`,
+`results/OPEN_INPUTS.md`).  The more explicit `DegreeImprovementTriangleDatum` refines the
+latter, while `TruncationCoproductDatum` belongs only to the optional bounded-above argument.
 No global coproduct existence, free resolution, filtration, or compactness
 theorem is silently assumed.
 -/

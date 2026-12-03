@@ -35,8 +35,8 @@ AxiomMath's `QcohDerived B S hS X` (whose module is outside the import list), so
 `DerivedCategoryB.derivedCategoryBPlus`, `IsQuasiCompactSpace`, `IsAbsolutelyQuasiSeparated`) is
 AxiomMath's own name, provided by the import list.
 
-**Not inputs**, because the import list now provides them (`scripts/axiommath/spaces-imports.txt`,
-wave 10): `R𝓗om` on `D(𝒪_X)` (`smallEtaleDerivedSheafHom`), the adjunction
+**Not inputs**, because the import list provides them (`scripts/axiommath/spaces-imports.txt`):
+`R𝓗om` on `D(𝒪_X)` (`smallEtaleDerivedSheafHom`), the adjunction
 `- ⊗^L P ⊣ R𝓗om(P, -)` (Stacks 08J8, `smallEtaleDerivedTensorSheafHomAdjunction`), the
 perfectness of the dual and `(E^∨)^∨ ≅ E` (08JJ, `isPerfect_smallEtaleDerivedDual`,
 `smallEtaleDerivedBidualIso`), `R𝓗om(E, G) ≅ E^∨ ⊗^L G` for perfect `E` (08JJ,

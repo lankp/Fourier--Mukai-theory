@@ -38,8 +38,7 @@ theorem isClosedUnderColimitsOfShape_coreflective
       (colimit D).property
 
 /-- Ambient coproduct-and-extension closure of the shifts of a supported
-object stays supported.  Unlike the earlier version, this uses no global
-coproduct existence. -/
+object stays supported.  This uses no global coproduct existence. -/
 lemma affineIsSupported_of_ambient_coprod (A : Type u) [CommRing A] (f : A)
     (GU : AffineDZ A f) {X : AffineD A}
     (hX : Coprod (shiftTail GU.obj 0) X) : AffineIsSupported A f X := by
