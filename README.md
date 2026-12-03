@@ -1,13 +1,14 @@
 # Relative Fourier–Mukai theory for algebraic spaces, in Lean 4
 
-**Goal.** Formalize, in Lean 4, the paper
+A Lean 4 formalization of the paper
 
 > **GL26**: Elías Guisado Villalgordo and Pat Lank, *Relative Fourier–Mukai theory for
 > algebraic spaces*, arXiv:2609.01298
 
-as stated, over algebraic spaces.
+as stated, over algebraic spaces, together with the results it needs from the literature
+(below).  The reference for every statement is the manuscript in [`manuscripts/`](manuscripts/).
 
-597 Lean modules, about 135 000 lines, no `sorry`.  Every result depends only on the axioms
+549 Lean modules, about 129 000 lines, no `sorry`.  Every result depends only on the axioms
 `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Dependencies
@@ -18,40 +19,34 @@ Only two:
 * the [AxiomMath formalization of the Stacks Project](https://github.com/AxiomMath/Stacks)
   (commit `f56a316`).
 
-Everything else is proved here.  Nothing is assumed: no result of any other paper is taken as
-a hypothesis ([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
+Everything else is proved here.  No result of any other paper is taken as a hypothesis
+([`results/STACKS_POLICY.md`](results/STACKS_POLICY.md)).
 
 ## Status of GL26
 
-Every numbered result of GL26 is formalized; the one item left on the to-do list is the paper's
-open Question 1.1.  Where a Lean statement or proof differs from the paper, the docstring
-of the result says how (a paragraph starting `Deviation (statement):`, `Deviation (proof):` or
-`Deviation (stronger):`)
-([`results/TODO.md`](results/TODO.md)); the result-by-result table is
-[`results/COVERAGE.md`](results/COVERAGE.md).
+Every numbered result of GL26 is formalized: its Lean statement is the one printed in the
+manuscript, proved along the manuscript's route, and tagged with its TeX label
+(`@[paper GL26 "label"]`).  Where a Lean result is more general than printed, the printed
+statement has its own declaration and the general form is a tagged variant.  The
+result-by-result map is [`results/COVERAGE.md`](results/COVERAGE.md); the only item of
+[`results/TODO.md`](results/TODO.md) is the paper's open Question 1.1.
 
-| Section | Status |
+| Section | Contents formalized |
 |---|---|
-| §2 Preliminaries | **done** as far as GL26 uses it.  Recorded as not formalized (in the docstrings and in [`results/COVERAGE.md`](results/COVERAGE.md)): the finite Tor dimension clauses of Lemmas 2.21, 2.23 (first part), 2.24, which GL26 does not use, and in Lemma 2.13 the compatibility of the monoidal constraints with shifts (stated, checked on complexes) |
-| §3 Characterization of perfectness | **done** (Lemmas 3.1–3.9, Proposition 3.12) |
-| §4 Relatively perfect complexes | **done** (Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8) |
-| §5 Relatively quasi-perfect complexes | done (unconditional): Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
-| §6 Properness and base change | done (unconditional): Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18, and Theorems 1.3, 1.5, Corollary 1.4 |
-| §7 Mates in geometry | **done**; Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories |
-| §8 Derived reflexivity | done, unconditional: Definition 8.1, Lemmas 8.3 and 8.5 |
-| §9 Base change for adjoints | done: Lemmas 9.1, 9.2, 9.5, Corollary 9.4, and Propositions 9.3, 9.6 with the paper's hypotheses (unconditional) |
-| §10 Full faithfulness and equivalences | **done** (unconditional): Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
-| §11 Elliptic fibrations | done (unconditional): Lemma 11.1, Proposition 11.4, Theorem 1.7 (with an example: `y² = x³ − x` over `Spec ℚ`) |
-| §12 Openness of loci | **done** (unconditional): Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
-| Appendix A | **done** |
-| Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
-| Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | **done** (unconditional) |
-
-"Done" means: proved over algebraic spaces from the two dependencies only, with the statement
-as printed in the manuscripts and along their route (`CLAUDE.md`, hard rule 3).  Where a Lean
-result is more general than printed, the printed statement has its own declaration and the
-general form is a tagged variant.  The results still open are listed in
-[`results/TODO.md`](results/TODO.md).
+| §1 Introduction | Theorems 1.2, 1.3, 1.5, 1.6, 1.7, Corollary 1.4 |
+| §2 Preliminaries | all numbered results, including the finite tor-dimension clauses of Lemmas 2.21, 2.23, 2.24 and the closed Δ-category structure of Lemma 2.13 |
+| §3 Characterization of perfectness | Lemmas 3.1–3.9, Proposition 3.12 |
+| §4 Relatively perfect complexes | Lemmas 4.3, 4.4, Propositions 4.5, 4.6, Corollary 4.7, Theorem 4.8 |
+| §5 Relatively quasi-perfect complexes | Lemmas 5.3, 5.4, 5.7, 5.9–5.11, 5.13–5.15, Propositions 5.6, 5.12, 5.16, Theorem 5.18 |
+| §6 Properness and base change | Lemmas 6.1, 6.5 (Noetherian schemes, as stated), 6.7, 6.10–6.14, Propositions 6.2, 6.8, 6.15, Theorem 6.16, Corollary 6.18 |
+| §7 Mates in geometry | Lemmas 7.4–7.10 in any 2-category and in the 2-category of triangulated categories, and the geometric results over algebraic spaces |
+| §8 Derived reflexivity | Definition 8.1, Lemmas 8.3, 8.5 |
+| §9 Base change for adjoints | Lemmas 9.1, 9.2, 9.5, Corollary 9.4, Propositions 9.3, 9.6 |
+| §10 Full faithfulness and equivalences | Lemmas 10.1, 10.2, 10.9, Propositions 10.5, 10.11, 10.12, Theorem 10.13 |
+| §11 Elliptic fibrations | Lemma 11.1, Proposition 11.4, Theorem 1.7, with the example `y² = x³ − x` over `Spec ℚ` |
+| §12 Openness of loci | Lemma 12.2, Theorem 12.3, Corollaries 12.4, 12.5, Proposition 12.8, Theorem 12.9 |
+| Appendix A | all numbered results |
+| Appendices B, C | all numbered results, in any 2-category and in the 2-category of triangulated categories |
 
 ## Also formalized along the way
 
@@ -59,8 +54,7 @@ The master list of results formalized from the literature beyond GL26.  Nothing 
 except the dependencies: whatever a proof needs that they lack is proved in this repository.
 
 * **LP26**, Pat Lank and Bregje Pauwels, *Gluing weak approximability along recollements*:
-  complete, over algebraic spaces (Theorem 1.1, §5, Corollary 1.2).  Snapshot: tag
-  `lp26-complete`.
+  every numbered result, over algebraic spaces (Theorem 1.1, §5, Corollary 1.2).
 * **Neeman**: Theorem 5.1 of *The Grothendieck duality theorem via Bousfield's techniques and
   Brown representability* (1996), both directions; from *An improvement on the base-change
   theorem and the functor `f^!`* (arXiv:1406.7599), for algebraic spaces and only what GL26
@@ -111,21 +105,21 @@ except the dependencies: whatever a proof needs that they lack is proved in this
 ## Checking
 
 A result counts as proved after seven checks: it compiles, no error, no `sorryAx`, only the
-three axioms above, the proof is read, its hypotheses are shown satisfiable, and the whole
-project builds.  Headline statements are pinned, so a weakened statement fails:
+three axioms above, the proof is read and its statement read against the manuscript, its
+hypotheses are shown satisfiable, and the whole project builds.  Headline statements are
+pinned, so a changed statement fails:
 
 ```bash
-scripts/check_statements.sh              # 23 results (Mathlib only)
-scripts/check_statements.sh --spaces     # 13 results (algebraic spaces)
-scripts/check_statements.sh --verified   # 595 results (unconditional)
+scripts/check_statements.sh              # 18 declarations (Mathlib only)
+scripts/check_statements.sh --spaces     # 15 declarations (algebraic spaces)
+scripts/check_statements.sh --verified   # 668 declarations (with every AxiomMath input proved)
 ```
 
-The whole tree is checked at once by `scripts/verify_all.sh` (the five libraries rebuilt, axiom
-audits, pinned statements, a scan for forbidden constructs, every input and statement proved or
-listed as open, generated documents).  Last run: all steps pass on commit `f9422d0`
-([`results/VERIFICATION_RUN.md`](results/VERIFICATION_RUN.md)).
-
-Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
+`scripts/verify_all.sh` checks the whole tree at once: the libraries built, the axiom audits,
+the pinned statements, a scan for forbidden constructs, the tags against the manuscripts'
+labels, every AxiomMath input proved, and the generated documents.  Its full run passes
+([`results/VERIFICATION_RUN.md`](results/VERIFICATION_RUN.md)); the CI runs its default-library
+part on every push.  Details: [`results/VERIFICATION.md`](results/VERIFICATION.md).
 
 ## Building
 
@@ -135,7 +129,7 @@ Lean and Mathlib `v4.35.0`; AxiomMath/Stacks at `f56a316`.
 lake exe cache get          # Mathlib
 lake build                  # FourierMukai, WeakApprox (no AxiomMath)
 lake build Spaces           # algebraic spaces (~6 700 AxiomMath modules, more than an hour the first time)
-lake build SpacesVerified   # unconditional forms (~14 700 AxiomMath modules, ~12 h, 16 GB + 16 GB swap)
+lake build SpacesVerified   # every AxiomMath input proved (~19 000 AxiomMath modules, ~12 h, 16 GB + 16 GB swap)
 ```
 
 ## Layout
@@ -144,19 +138,17 @@ lake build SpacesVerified   # unconditional forms (~14 700 AxiomMath modules, ~1
 |---|---|
 | `WeakApprox/` | LP26 §§2–4 and Theorem 1.1 |
 | `Spaces/` | algebraic spaces on AxiomMath's definitions: LP26 (`LP26/`); GL26 statements (`Statements/`), §2 (`Conservative/`, `Points/`, `InternalHom/`, `Mates/`, `Duality/`, `Kernels/`, `Equivalences/`), §3 (`Perfectness/`, `PerfectLocality/`), §4 (`RelPerfect/`), §5 (`QuasiPerfect/`, `QuasiPerfectRest/`, `BoxGeneration/`), §6 (`Properness/`, `Dbcoh/`), §8 (`Reflexive/`), §9 (`BaseChange/`, `BaseChangeAdjoints/`), §10 (`DescentAscent/`), §11 (`Elliptic/`), §12 (`Openness/`, `Locus/`), Appendix A (`Supported/`, `AppendixA/`) |
-| `SpacesVerified/` | the `Spaces` results with every AxiomMath input discharged, and what needs the full AxiomMath build (duality: `Duality/`, `PerfectLocus/`) |
-| `FourierMukai/` | categorical results (`Prelim/`: mates, the 2-category of triangulated categories, Appendices B and C; `SphericalTwist/`) and the older affine and interface layers |
+| `SpacesVerified/` | the `Spaces` results with every AxiomMath input proved, and what needs the full AxiomMath build (duality: `Duality/`, `PerfectLocus/`) |
+| `FourierMukai/` | categorical results (`Prelim/`: mates, the 2-category of triangulated categories, Appendices B and C; `SphericalTwist/`) and an older layer of abstract interfaces and affine models (`Scheme/`) |
 | `manuscripts/` | the manuscripts of GL26 and LP26 (TeX), the reference for every statement |
-| `results/` | coverage, to-dos, deviations from the papers (`DEVIATIONS.md`, with replacement LaTeX in `deviations/`), verification; `archive/` holds earlier reports |
+| `results/` | the coverage map, the to-do list, the tags, verification, and the state of the work |
 
 ## How the work is produced
 
 By AI agents, checked before anything is merged: a coordinating Claude Code session splits the
-work into waves, worker sessions prove each task on its own branch, and the coordinator
+work into tasks, worker sessions carry out each task on its own branch, and the coordinator
 re-runs the checks and reads each statement against the paper before merging into
-`formalization` ([`results/SWARM.md`](results/SWARM.md)).  Each difference from the paper is recorded
-in the docstring of the result.  Mistakes, including the agents',
-are recorded in the commit messages.
+`formalization` ([`results/SWARM.md`](results/SWARM.md)).
 
 ## Licence
 

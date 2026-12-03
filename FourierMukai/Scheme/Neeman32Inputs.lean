@@ -17,8 +17,7 @@ import FourierMukai.Scheme.M4Unconditional
 Neeman, *Bounded `t`-structures on the category of perfect complexes*, Acta
 Math. 233 (2024), **Theorem 3.2(i)** says that the compact objects of
 `D_qc,Z(X)` are the perfect complexes supported on `Z`.  Since 26 November 2026
-the project no longer assumes it (`results/archive/NEEMAN_3_2.md` is the inventory of
-where the tree used it).  This file proves the affine case `X = Spec A`, `Z = X`
+the project no longer assumes it.  This file proves the affine case `X = Spec A`, `Z = X`
 that the tree's former interfaces `CompactPerfectInput A` (large-Hom model
 `AffineD A`) and `SmallNeemanCompactToPerfectInput A H` (small-Hom model
 `SmallAffineD A H`) asked for.  Those interfaces were deleted on
@@ -41,7 +40,7 @@ affine instances of LP26 Theorem 1.1 (`thm:glueing_weak_approx`) in the tree.
   `OpenClosedCompletionW3.Tag09SRPaper` (AxiomMath/Stacks, namespace
   `CategoryTheory.Pretriangulated`:
   `isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`;
-  row "09SR (open/closed glue, wave 3)" of `results/ASSUMPTIONS.md`), instantiated
+  Stacks 09SR), instantiated
   at the category `SmallAffineD A H`, says the compacts are in the thick envelope
   of `A[0]`, which is `SmallPerf A H` by definition.
 

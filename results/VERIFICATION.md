@@ -1,16 +1,14 @@
 # Verification
 
-What is checked before a result counts as proved, and where each check runs.  The earlier,
-longer version of this file (CI history, the Lean 4.33 build paths) is in
-[`archive/VERIFICATION-2026-11-26.md`](archive/VERIFICATION-2026-11-26.md).
+What is checked before a result counts as proved, and where each check runs.
 
 ## Libraries
 
 | library | contents | build | where it runs |
 |---|---|---|---|
 | default (`FourierMukai`, `WeakApprox`, `StatementCheck`) | categorical results, LP26 §§2–4 and Theorem 1.1, the older affine and interface layers | `lake build` (~4 min with the Mathlib cache) | every session, CI |
-| `Spaces` | algebraic spaces on AxiomMath's **definitions** (`scripts/axiommath/spaces-imports.txt`); every AxiomMath theorem used is a tagged hypothesis (`…Input : Prop`, AxiomMath's statement verbatim, with its Stacks tag) | `lake build Spaces` (~4 700 AxiomMath modules; ~1 h the first time) | every session |
-| `SpacesVerified` | discharges each tagged hypothesis by the AxiomMath theorem it names, so the `Spaces` results hold with nothing assumed | `lake build SpacesVerified` (~14 600 AxiomMath modules, ~12 h, peak ~25 GB: 16 GB swap, `vm.max_map_count=262144`; the Proj/Chart/Twist cluster with `LEAN_NUM_THREADS=1`) | a dedicated cloud worker per wave (`wave<N>/verified`) |
+| `Spaces` | algebraic spaces on AxiomMath's **definitions** (`scripts/axiommath/spaces-imports.txt`); every AxiomMath theorem used is a tagged hypothesis (`…Input : Prop`, AxiomMath's statement verbatim, with its Stacks tag) | `lake build Spaces` (~6 700 AxiomMath modules; more than an hour the first time) | every session |
+| `SpacesVerified` | discharges each tagged hypothesis by the AxiomMath theorem it names, so the `Spaces` results hold with nothing assumed | `lake build SpacesVerified` (~19 000 AxiomMath modules, ~12 h, peak ~25 GB: 16 GB swap, `vm.max_map_count=262144`; the Proj/Chart/Twist cluster with `LEAN_NUM_THREADS=1`) | the sessions that keep the full AxiomMath build (the persistent verifier) |
 
 Toolchain: Lean and Mathlib `v4.35.0`; AxiomMath/Stacks pinned at `f56a316`.  The project
 compiles with `autoImplicit = false`, `relaxedAutoImplicit = false`, `maxSynthPendingDepth = 3`.
@@ -36,13 +34,15 @@ step 4 itself.
 
 `scripts/check_statements.sh` re-elaborates a file of `#check`s and `#print axioms` and compares
 it with a recorded baseline, so a weakened statement or a new axiom fails even when every proof
-compiles.  Only the orchestrator re-records a baseline (`--update`), for additions it has checked.
+compiles.  Only the orchestrator re-records a baseline (`--update`): for additions it has
+checked, and for renames once `scripts/check_renames.py` shows that the new baseline is the old
+one under the rename table.
 
 | command | file | baseline | pinned |
 |---|---|---|---|
-| `scripts/check_statements.sh` | `StatementCheck.lean` | `results/statement-baseline.txt` | 15 |
-| `scripts/check_statements.sh --spaces` | `StatementCheckSpaces.lean` | `results/statement-baseline-spaces.txt` | 9 |
-| `scripts/check_statements.sh --verified` | `StatementCheckVerified.lean` | `results/statement-baseline-verified.txt` | 383 |
+| `scripts/check_statements.sh` | `StatementCheck.lean` | `results/statement-baseline.txt` | 18 |
+| `scripts/check_statements.sh --spaces` | `StatementCheckSpaces.lean` | `results/statement-baseline-spaces.txt` | 15 |
+| `scripts/check_statements.sh --verified` | `StatementCheckVerified.lean` | `results/statement-baseline-verified.txt` | 668 |
 
 ## End-to-end run
 
@@ -89,6 +89,10 @@ merge.
 
 ## CI
 
-`ci/ci.yml` mirrors the installed `.github/workflows/ci.yml` (which this repository's GitHub
-connection cannot write): `lake build` and `scripts/verify_all.sh --ci` on every push that
-touches Lean.  `Spaces` and `SpacesVerified` are too large for CI and are checked as above.
+`ci/ci.yml` is identical to the installed `.github/workflows/ci.yml` from `name: CI` onwards;
+the maintainer installs it, since the agents' GitHub connection cannot write workflows.  On
+every push or pull request that changes more than Markdown, `ci/`, `manuscripts/` or
+`LICENSE`, it runs `lake build`, `scripts/verify_all.sh --ci`, and the self-tests of
+`scripts/check_renames.py` and `scripts/tags.py`; Mathlib's linters (`runLinter`, `lint-style`)
+run in an advisory step that does not fail the job.  `Spaces` and `SpacesVerified` are too large
+for CI and are checked as above.

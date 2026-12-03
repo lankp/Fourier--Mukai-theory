@@ -6,11 +6,11 @@ If they disagree, fix the one that is out of date and say so in the commit messa
 
 ## What the project is
 
-**Goal now: formalize GL26 in Lean 4**, as stated, over algebraic spaces: Guisado Villalgordo–Lank,
-*Relative Fourier–Mukai theory for algebraic spaces* (arXiv:2609.01298; the target is the current
+**Goal: GL26 formalized in Lean 4**, as stated, over algebraic spaces: Guisado Villalgordo–Lank,
+*Relative Fourier–Mukai theory for algebraic spaces* (arXiv:2609.01298; the target is the
 manuscript in `manuscripts/GL26/`).
 
-**Long-term nature of the repository** (maintainer, 2 December 2026): an open-source textbook on
+**Long-term nature of the repository**: an open-source textbook on
 Fourier–Mukai theory and its applications, in the manner of the Stacks Project and Kerodon, at
 `fouriermukai.github.io`.  Its parts:
 * chapters (to be decided) whose results are text and LaTeX, each linked to its Lean code;
@@ -25,27 +25,21 @@ So every result of a source carries a tag (principle 7), and the site, `COVERAGE
 textbook is in progress; until it is recorded here, work continues on GL26 as below.
 
 **Dependencies: only Mathlib and AxiomMath's Stacks Project** (`results/STACKS_POLICY.md`).
-Everything else GL26 needs is proved here.  Results formalized along the way (LP26, which is
-complete; parts of Neeman's work; Lank 2026c Prop 1.4; Stacks tags missing from AxiomMath; ...)
-are listed in `README.md`, "Also formalized along the way" (the master list of items
-formalized from the literature beyond GL26).
+Everything else GL26 needs is proved here.  Results formalized along the way (LP26; parts of
+Neeman's work; Lank 2026c Prop 1.4; Stacks tags missing from AxiomMath; ...) are listed in
+`README.md`, "Also formalized along the way" (the master list of items formalized from the
+literature beyond GL26).
 
 `results/COVERAGE.md` lists every numbered result with its status; `results/TODO.md` (generated)
-lists what is left.  Start there.  The abstract interfaces and affine models of the older layers
-(`FourierMukai/Paper/`, `FourierMukai/Scheme/`) are not the target: a result proved only there
-is recorded as such.
+lists what is left.  Start there.  The abstract interfaces and affine models of the older layer
+`FourierMukai/Scheme/` are not the target: a result proved only there is recorded as such.
 
-**Deadline** (maintainer, 30 November 2026): GL26 fully formalized before the end of December
-2026.  Plan waves backwards from it (`results/SWARM.md`, "Timeline").
+**State**: GL26 and LP26 are fully formalized: every numbered result has a declaration with the
+statement as printed, proved along the manuscript's route and tagged.  The current work
+(Mathlib's conventions for the remaining directories, then the pilot: public verification and
+tags of GL26 and LP26) is in `results/SWARM.md`.
 
-**Stage** (3 December 2026): GL26 and LP26 are fully formalized: every numbered result has a
-declaration with the statement as printed, proved along the manuscript's route and tagged,
-including the finite tor-dimension clauses of Lemmas 2.21, 2.23, 2.24 (through Neeman's
-Theorem 6.10).  Next: the end-to-end verification of the result, Mathlib's conventions for the
-remaining directories, then the pilot (public verification and tags of GL26 and LP26;
-`results/SWARM.md`, "Current state").
-
-## Working principles (maintainer, 30 November 2026)
+## Working principles
 
 1. **Waves target direct tasks.**  Each task is a named list of GL26 results (number and TeX
    label) with the files it may touch.  No exploratory or open-ended tasks; a task that finds its
@@ -73,7 +67,7 @@ remaining directories, then the pilot (public verification and tags of GL26 and 
    and TeX label in its docstring, checked against the manuscript), docstrings read as
    mathematics for a human reader, names are descriptive, and `COVERAGE.md` stays an exact map
    from results to declarations.
-7. **Mathlib's conventions and tags** (maintainer, 2 December 2026).  The code keeps Mathlib's
+7. **Mathlib's conventions and tags**.  The code keeps Mathlib's
    conventions of naming and style, and new code is written to them from the start:
    * *naming*: Mathlib's naming conventions (descriptive `snake_case` theorem names built from
      the statement, `UpperCamelCase` structures and classes, `lowerCamelCase` definitions); a
@@ -130,7 +124,7 @@ scripts/verify_all.sh --full            # also SpacesVerified: the verifier, on 
   is a tagged input (`def …Input : Prop`: tag, AxiomMath name, statement verbatim) in the task's
   `Inputs.lean`.
 * `SpacesVerified` discharges the inputs and holds what can only be proved with the full
-  AxiomMath build (~14 700 modules, ~12 h, 16 GB + 16 GB swap).  Only sessions that keep that
+  AxiomMath build (~19 000 modules, ~12 h, 16 GB + 16 GB swap).  Only sessions that keep that
   build run it (the persistent verifier; a task whose brief says so).
 * After a container restart (`uptime`) the build needs swap and `vm.max_map_count=262144`, else
   imports fail with "failed to read file ...olean".  A session-start hook in
@@ -145,9 +139,8 @@ scripts/verify_all.sh --full            # also SpacesVerified: the verifier, on 
    `def …Statement : Prop` or a row of `COVERAGE.md`.
 2. **Nothing is assumed** beyond Mathlib and AxiomMath.  No named hypothesis that is not an
    AxiomMath theorem; no result of a paper as a premise.  The named hypotheses left in the older
-   layers (`results/ASSUMPTIONS.md`, `results/OPEN_INPUTS.md`) are open items, not permitted
-   inputs.
-3. **The Lean follows the manuscripts, with no differences** (maintainer, 2 December 2026).
+   layer (`results/OPEN_INPUTS.md`) are open items, not permitted inputs.
+3. **The Lean follows the manuscripts, with no differences**.
    Every numbered result has a declaration whose statement is the manuscript's (no `True`
    hypothesis, no rewording to fit what is available), proved along the manuscript's route (the
    same intermediate results, citing the same lemmas and tags, in the same form).  A more
@@ -180,9 +173,9 @@ Report the outcome of each step; say which were skipped.
 
 ## Conventions for new files
 
-* Header on four lines (`/-`, `Copyright (c) 2026 Formalization of Lank--Pauwels.`,
-  `Released under Apache 2.0 license as described in the file LICENSE.`, `-/`), imports, then a module docstring naming the
-  paper, result number and TeX label, what is proved, what is used, and any deviation.
+* Header on four lines (`/-`, `Copyright (c) 2026 Formalization of Lank--Pauwels.`, `Released under
+  Apache 2.0 license as described in the file LICENSE.`, `-/`), imports, then a module docstring
+  naming the paper, result number and TeX label, what is proved, what is used, and any deviation.
 * Namespace `RelativeFM` (sub-namespace per topic).  Each rendered result has a docstring
   beginning `**Lemma 7.4** (`lem:morph_adj`)`, with the label checked in the manuscript.
   The result carries its tag (principle 7); a more general form carries the same tag with a
@@ -210,14 +203,15 @@ Report the outcome of each step; say which were skipped.
   that is not yet removed is one paragraph of the docstring, in a form an author can act on
   (the paper's version, the Lean version, what is missing), is named in the worker's report,
   and is listed by the orchestrator in `results/TODO.md`.
-* **Usage** (maintainer, 30 November 2026: no limit in the five-hour window for now).
-  At most six sessions work at once, the persistent verifier included; Opus by default, Fable
-  for the hardest proofs or when the maintainer says so.  No extra usage: a session stopped by
-  a limit waits, and the orchestrator resumes every stopped session after the reset without
-  waiting for the maintainer.  Push and merge carefully: every merge is verified first.
+* **Usage.** At most six sessions work at once, the persistent verifier included; Opus by default,
+  Fable for the hardest proofs or when the maintainer says so. No extra usage: a session stopped by
+  a limit waits, and the orchestrator resumes every stopped session after the reset without waiting
+  for the maintainer. Push and merge carefully: every merge is verified first.
 * **Handoff.**  Whatever the orchestrator keeps outside the repository is listed in
   `results/swarm/HANDOFF.md`; a new orchestrator reads it first, then `ORCHESTRATOR.md` and
-  `results/SWARM.md`.
-* Cleanliness: before a new wave, every Markdown file matches the merged tree, finished briefs
-  move to `results/swarm/archive/`, and finished workers are archived (the persistent verifier
-  and sessions keeping the full build stay).
+  `results/SWARM.md`.  Workers follow `results/swarm/WORKERS.md`.
+* **Documentation describes the current state only**, in the present tense: no history, no
+  dates of decisions, no account of what changed (git keeps that).  Before a new wave, every
+  Markdown file matches the merged tree, the briefs of the finished wave are deleted, and
+  finished workers are archived (the persistent verifier and sessions keeping the full build
+  stay).

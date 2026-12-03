@@ -18,6 +18,7 @@ on:
       - '**.md'
       - 'ci/**'
       - 'attachments/**'
+      - 'manuscripts/**'
       - 'LICENSE'
       - 'formalization.yaml'
   pull_request:
@@ -25,6 +26,7 @@ on:
       - '**.md'
       - 'ci/**'
       - 'attachments/**'
+      - 'manuscripts/**'
       - 'LICENSE'
       - 'formalization.yaml'
   workflow_dispatch:
@@ -49,12 +51,15 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      # No `lake update`: `lake-manifest.json` is committed, so the resolution
-      # is fixed and `lake exe cache get` below fetches the packages it names.
-      # That removes about 95s per run.  It is not a cache fix: `lake update`
-      # was already deterministic here (re-running it reproduces the same
-      # manifest byte for byte), so the cache key did not move -- run 9's full
-      # rebuild had some other cause, which is not yet identified.
+      # `lake update` is kept even though `lake-manifest.json` is committed and
+      # already pins the resolution.  It is not doing resolution work here: it is
+      # what clones Mathlib, about 70s.  Dropping it moved that clone inside
+      # `lake exe cache get`, which then cost 119s on top of the cache restore:
+      # run 13 took 265s against run 12's 157s with this step present.  Measured,
+      # then reverted; see results/VERIFICATION.md.
+      - name: Resolve dependencies
+        run: lake update
+
 
       # Two caches: the project's own oleans, and the dependency build
       # directories that `lake exe cache get` would otherwise repopulate from
@@ -80,16 +85,24 @@ jobs:
       - name: Build
         run: lake build
 
-      # `#print axioms` prints even when a file has errors, so this is a build
-      # step as much as an audit: it must elaborate cleanly.
-      - name: Axiom audit
-        run: lake env lean FourierMukai/Audit.lean
+      # The end-to-end verification of the default library (`scripts/verify_all.sh --ci`):
+      # no error, the axioms of FourierMukai/Audit.lean and of the pinned statements within
+      # propext, Classical.choice, Quot.sound, no `sorry`/`axiom` in the sources, the
+      # statements identical to results/statement-baseline.txt, the tags, the documents.
+      # `Spaces` and `SpacesVerified` are too large for CI: `scripts/verify_all.sh` (and
+      # `--full`) run them on the sessions that keep those builds.  `lake build` above is
+      # repeated inside, as a no-op.
+      - name: End-to-end verification (default library)
+        run: ./scripts/verify_all.sh --ci
+        env:
+          LOGDIR: .scratch/verify-all
 
-      # Exit status is 1 on any drift from results/statement-baseline.txt or on
-      # any sorryAx; the printed types and axiom sets are in the log and in the
-      # artifact below.
-      - name: Check statements against the baseline
-        run: ./scripts/check_statements.sh
+      # The self-tests of the scripts that guard renames (pins modulo a rename table) and
+      # tags (the numbers and labels of the manuscripts).
+      - name: Self-tests of the rename and tag scripts
+        run: |
+          python3 scripts/check_renames.py --self-test
+          python3 scripts/tags.py --self-test
 
       # Advisory while the tree is brought up to Mathlib's linter standard; the
       # statement check above is the blocking quality gate.
@@ -101,11 +114,11 @@ jobs:
         env:
           LAKE_NO_CACHE: "1"
 
-      - name: Upload the re-elaborated statement surface
+      - name: Upload the logs of the end-to-end verification
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: statement-check
-          path: .scratch/statement-check.out
+          name: verify-all
+          path: .scratch/verify-all/
           if-no-files-found: ignore
           retention-days: 7

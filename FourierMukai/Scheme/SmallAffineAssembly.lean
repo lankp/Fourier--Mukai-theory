@@ -3,15 +3,6 @@ Endgame assembly for the affine LP theorem in the small-Hom derived model.
 
 This file is self-contained apart from the repository imports. In particular,
 it does not add axioms or use `sorry`.
-
-The small-Hom endpoints `affine_theorem_1_1_small_neeman_only` and
-`affine_theorem_1_1_small_standard_neeman_only` (and
-`smallCompactHomZeroAtTop_of_neeman`) moved to `Scheme/Neeman32Inputs.lean` on
-`wave5/neeman-prune`, renamed `…_of_tag09SR`: they took the Neeman 2024,
-Theorem 3.2(i) interface `SmallNeemanCompactToPerfectInput`, which was deleted,
-and now take Stacks 09SR.  They, `SetupMainMinimal.replaceMiddleTStructure` and
-`SetupMainMinimal.theorem_1_1_of_middleAisleCoproducts_of_compactHomZeroAtTop` were
-deleted in wave 7 (`results/OPEN_INPUTS.md` row 7.3: the `IsGenerator` form, F2).
 -/
 import FourierMukai.Scheme.KProjectiveResolution
 import FourierMukai.Scheme.AffineUniverse

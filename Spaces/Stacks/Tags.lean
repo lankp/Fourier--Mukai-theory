@@ -74,8 +74,7 @@ theorem isClassicalGeneratorOnCompacts_of_isPaperGenerator
   exact (isClassicalGeneratorOnCompacts_iff_triangEnvelope_eq G hGc).2 h.1
 
 /-- **Stacks Tag 09SR**: the repository's `Prop` `OpenClosedCompletionW3.Tag09SRPaper C`
-holds for every triangulated category `C`, by AxiomMath/Stacks.  The repository's `Prop`
-does not assume `IsTriangulated C`; AxiomMath's theorem does (module docstring). -/
+holds for every triangulated category `C`, by AxiomMath/Stacks. -/
 theorem tag09SRPaper (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C]
     [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
     [IsTriangulated C] : OpenClosedCompletionW3.Tag09SRPaper C := by

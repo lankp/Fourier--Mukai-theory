@@ -29,8 +29,8 @@ distinguished triangle, is induced by a morphism of triangles.
 * `Trinatural.isoLocus_isTriangulated` : the iso-locus is a triangulated
   subcategory (the triangulated part of Lemma 2.3(2)).
 
-The thickness part of Lemma 2.3(2) (closure under direct summands) is *not*
-formalized here; see `results/archive/REPORT.md`.
+The thickness part of Lemma 2.3(2) (closure under direct summands) is
+`Trinatural.isIso_app_of_isIso_app_biprod_left` (`Prelim/Thickness.lean`).
 
 ## Implementation notes
 

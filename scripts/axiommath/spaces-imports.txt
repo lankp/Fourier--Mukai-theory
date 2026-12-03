@@ -1,5 +1,5 @@
 # AxiomMath modules the `Spaces` library may import (definitions only).
-# Their import closure is ~2 000 AxiomMath modules and excludes the memory-heavy
+# Their import closure is ~6 750 AxiomMath modules and excludes the memory-heavy
 # StacksFrontier.RingTheory.MilnorPatching.Relative.  To import another AxiomMath
 # module in Spaces, check its closure first:
 #   python3 -I scripts/axiommath/closure.py <AxiomMath checkout> <Module>
@@ -269,3 +269,33 @@ StacksFrontier.Algebra.Homology.DerivedCategory.RightDerivedOfExactFunctor
 # `smallEtaleDerivedBaseChangeSquare`), for Spaces/BaseChange/ThetaSquare.lean.  Already in the
 # closure (1 880 modules on its own); adds no module to it.
 StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedModuleAdjunction
+StacksFrontier.AlgebraicGeometry.Descent.LocalProperties.Noetherian
+StacksFrontier.AlgebraicGeometry.Spaces.AffineHomTfae
+StacksFrontier.AlgebraicGeometry.Spaces.ClopenPointSetDecomposition
+StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionPoints
+StacksFrontier.AlgebraicGeometry.Spaces.DiagonalProper
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleModulePullbackRestriction
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleMorphisms
+StacksFrontier.AlgebraicGeometry.Spaces.EtaleSupportInvariance
+StacksFrontier.AlgebraicGeometry.Spaces.FlatFieldCover
+StacksFrontier.AlgebraicGeometry.Spaces.ImmersionBaseChange
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ClosedImmersions
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionCanonical
+StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackTriangulated
+StacksFrontier.AlgebraicGeometry.Spaces.OpenSubspaceCorrespondence
+StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.EtaleLocalProperty
+StacksFrontier.AlgebraicGeometry.Spaces.PointsMono
+StacksFrontier.AlgebraicGeometry.Spaces.SchemeAsSpace
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleChartEquivalenceClosure
+StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackLocallyFree
+StacksFrontier.AlgebraicGeometry.Spaces.UnramifiedDiagonal
+StacksFrontier.CategoryTheory.Adjunction.PullbackInternalHomPushforward
+StacksFrontier.CategoryTheory.Monoidal.InternalHomOfDualizable
+StacksFrontier.CategoryTheory.Monoidal.Rigid
+StacksFrontier.CategoryTheory.Shift.DetectingCommShift
+StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.CohomologyOfModules
+StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.DistinguishedTriangles
+StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.Summands
+StacksFrontier.Homology.Tor.DerivedExtensionScalars
+StacksFrontier.Homology.Tor.DerivedExtensionScalarsTotalComp
+StacksFrontier.Topology.Sheaves.Cohomology.ModuleComparison.SectionsOverAnOpen

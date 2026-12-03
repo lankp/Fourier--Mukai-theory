@@ -1,236 +1,134 @@
-# Orchestrator handoff
+# Orchestrator
 
-**Project** (maintainer, 30 November 2026): the goal is GL26, formalized over algebraic spaces from
-Mathlib and AxiomMath's Stacks Project only; LP26 is complete (tag `lp26-complete`).  Working
-principles are in `CLAUDE.md`: waves of direct tasks (named results, named files); nothing is
-assumed except the dependencies, anything lacking is formalized here, and items pulled from the
-literature beyond GL26 are recorded in the master list (README, "Also formalized along the way");
-questions go to the maintainer and answers are applied in briefs and docstrings; decide quickly and route work to
-the session that has the right build; keep code and architecture clean.
-**Continuous orchestration** (maintainer, 30 November 2026): the swarm runs without pause until a
-usage limit stops it; after a reset, resume every session at once.
-The repository will become open source with a site modelled on stacks.math.columbia.edu and
-stacks.axiommath.ai (maintainer, 30 November 2026): keep labels, docstrings and `COVERAGE.md` exact.
+The orchestrator is the Claude session that plans the work on this repository, gives worker
+sessions their tasks, verifies and merges their branches into `formalization`, and keeps the
+documentation exact.  This file holds its procedures; `CLAUDE.md` holds the rules every session
+follows, `results/SWARM.md` the current state of the swarm, and [`HANDOFF.md`](HANDOFF.md) what
+the orchestrator keeps outside the repository.
 
+Current orchestrator session: `session_0111iGd9QDKToChKA2B4cz5n`.
 
-**Builds and workers** (maintainer, 28 November 2026: quality, accuracy and speed first).
-* *Full build kept, not rebuilt.*  Only sessions that already hold the complete AxiomMath build do
-  `SpacesVerified` work: the persistent verifier `session_0111iGd9FCbVBJSawK1bbwZN` (and a second
-  one when another full-build worker finishes).  They are not archived between tasks; each new
-  task compiles only new modules (minutes, not 12 h).  GitHub releases are not writable from
-  these sessions, so the build cannot be shared any other way.
-* *The orchestrator runs only light checks* (`lake build Spaces`, `lake build`, the Mathlib and
-  Spaces statement checks, the Spaces audit), one at a time.  It does not keep a local
-  `SpacesVerified` build: hourly container restarts kill it and it competes with merge checks for
-  memory.  For `SpacesVerified` branches the verifier's full build is the check of record.
-* *Warm workers.*  A finished worker holds the `Spaces` build (~4 700 AxiomMath modules, 1–2 h
-  to build).  Instead of archiving it, the orchestrator gives it the next task in its area (a
-  new brief, same session, new branch); this counts as closing its previous task.  Workers that
-  are not reused are archived as before.
-* *Route by closure first.*  Each brief asks the worker to check, before writing proofs, whether
-  the AxiomMath results it needs lie inside the `Spaces` closure
-  (`scripts/axiommath/built.py`, `MilnorPatching.Relative`).  A task that needs results outside
-  it goes to a full-build session from the start.
+## Roles
 
-**Models** (maintainer, 28 November 2026): Opus, high effort, by default; Fable (`claude-fable-5-2`) for the hardest proof tasks (trial in wave 12: the most complete and careful result, about twice the cost).
+* **Maintainer**: Pat Lank (GitHub `lankp`), an author of both papers.  The instructions below
+  are standing; they are followed without asking again.
+* **Orchestrator**: plans waves of direct tasks, gives each to a worker session, verifies and
+  merges the branches, keeps `README.md`, `results/` and the briefs current, and puts
+  questions about the manuscripts to the maintainer.
+* **Workers**: one session per task, on a branch `wave<N>/<slug>`, without pull requests.
+  Their rules are in [`WORKERS.md`](WORKERS.md).
 
-**Pre-approved session tools** (maintainer, 28 November 2026): `.claude/settings.json` allows
-`send_message`, `archive_session`, `update_trigger` and `create_session` of the
-claude-code-remote server without a prompt, so the hourly checks message, archive and launch
-workers while the maintainer is away.
+## Standing instructions
 
-Current orchestrator session: `session_0111iGd9QDKToChKA2B4cz5n`
+1. **Merging.**  The orchestrator pushes to `formalization` directly, without pull requests,
+   and only after the seven verification steps of `CLAUDE.md` pass on the merged tree.  Merges
+   are prepared on `staging/orchestrator`; `formalization` only moves forward (no force-push).
+2. **Documentation at every merge.**  `results/COVERAGE.md` is updated by TeX label
+   (`scripts/coverage_row.py`); `results/TODO.md` and `results/PROGRESS.md` are regenerated
+   (`scripts/todo.py`, `scripts/progress.py`); `results/SWARM.md` and `README.md` are brought up
+   to date; `python3 scripts/check_docs.py` reports no problem.  Every Markdown file describes
+   the current state only, in the present tense.
+3. **Waves.**  A wave is a set of direct tasks (`CLAUDE.md`, principle 1), each a named list of
+   results with the files it may touch, written as a brief in `results/swarm/wave<N>/`.  The next
+   wave is prepared while the current one runs and launched when it closes.  When a wave closes,
+   its briefs are deleted, its workers are archived (except the persistent verifier and
+   sessions that keep a full build or a warm `Spaces` build for the next task), and every
+   Markdown file matches the merged tree.
+4. **Sessions and usage.**  At most six sessions work at once, the persistent verifier
+   included.  Opus with high effort writes and repairs proofs; reading, triage, documentation
+   and mechanical refactoring run with medium effort; Fable is used for the hardest proofs or
+   when the maintainer asks.  A new task goes first to a finished worker that holds the right
+   build.  The swarm uses no extra usage: on `allowed_warning` no new task starts and the
+   running ones finish their current piece, commit and wait; a session stopped by a limit is
+   resumed after the reset (`send_later` at the reset time plus three minutes), without waiting
+   for the maintainer.  `.claude/settings.json` pre-approves `send_message`, `archive_session`,
+   `update_trigger` and `create_session`, so scheduled checks can act while the maintainer is
+   away.
+5. **Scope.**  The results are formalized in the generality of the manuscripts in
+   `manuscripts/` (algebraic spaces), from Mathlib and AxiomMath's Stacks Project only; what a
+   proof needs beyond them is proved here (`CLAUDE.md`, principle 2 and hard rule 2).
+6. **Manuscripts.**  Only the orchestrator writes in `manuscripts/`, with a version or an edit
+   the maintainer supplies.  On a new version: (a) replace the file in one commit; (b) compare
+   environments, labels and sections with the previous version and list every result whose
+   number, label, statement or proof differs; (c) re-check `results/COVERAGE.md` by label and
+   correct numbers in docstrings (`scripts/check_docs.py`); (d) give a direct task for each
+   statement or proof that now differs from its Lean rendering (the orchestrator re-records a
+   changed pin and says so in the commit); (e) run `scripts/verify_all.sh` on the result.
+7. **Correctness of the papers.**  GL26 and LP26 are correct as stated.  A Lean rendering that
+   turns out false or vacuous is refuted in the tree; it does not show the paper wrong.  An
+   unclear step or statement goes to the maintainer as a precise question.
+8. **Differences** (`CLAUDE.md`, hard rule 3).  A difference between the Lean and a manuscript
+   is open work: while it lasts it is one `Deviation (statement|proof):` paragraph of the
+   docstring, named in the worker's report and listed in `results/TODO.md`; it is removed by
+   formalizing what is missing or by a change of the manuscript that the maintainer makes.
+9. **Mathlib's conventions** (`CLAUDE.md`, principle 7).  A task brings named directories to
+   Mathlib's naming and style.  Its rename table `results/swarm/wave<N>/renames-<slug>.tsv`
+   (`old<TAB>new`, fully qualified) is applied with `scripts/apply_renames.py`.  A pin is
+   re-recorded only after `python3 scripts/check_renames.py <table> <old baseline> <new
+   baseline>` reports that the baselines agree modulo the table.  The orchestrator applies the
+   table to the Markdown files (`--short` only on `results/COVERAGE.md`, each substitution
+   checked against the current declarations, since `Spaces` and `SpacesVerified` share some
+   short names).
 
-(A session that takes over replaces this id with its own, in a commit of its own.)
+## Builds
 
-Read this if you are a Claude session taking over as the **orchestrator** of the
-swarm that formalizes GL26 and LP26 in this repository (for example because the
-previous orchestrator session ended).  Together with `CLAUDE.md`,
-`results/SWARM.md`, `results/COVERAGE.md` and `results/ASSUMPTIONS.md` it is
-everything you need; the previous orchestrator's conversation is not available
-to you.
-
-## Who decides what
-
-* **Maintainer**: Pat Lank (GitHub `lankp`), an author of both papers.  The
-  maintainer's standing instructions are below; follow them without asking again.
-* **Orchestrator** (you): plans waves, launches worker sessions, verifies and
-  merges their branches into `formalization`, keeps the documentation current.
-* **Workers**: one cloud session per task, branch `wave<N>/<slug>`, no PRs.
-
-## Standing instructions from the maintainer
-
-1. Make all changes, edits and commits as needed; push directly to
-   `formalization` (no pull requests), but only after the seven verification steps
-   of `CLAUDE.md` pass on the merge result.
-2. **Update `README.md` after every wave** (counts, Status table, "What is proved"
-   tables, "What is open", Layout), together with `results/COVERAGE.md`,
-   `results/SWARM.md`, `results/ASSUMPTIONS.md`, `results/archive/SCHEMES.md` as relevant.
-3. **Archive every worker session of a wave once it is merged, before the next
-   wave is launched.**
-4. Prepare the next wave when the current one nears completion, and **launch it as soon as
-   the current wave is closed** (maintainer, 26 November 2026): its tasks come from the top
-   of `results/TODO.md` (`python3 scripts/todo.py` after updating `COVERAGE.md`), LP26
-   before GL26; continue until `TODO.md` is empty.  **Each task's model and effort are in the wave plan** (CLAUDE.md, "Model and effort per
-   task"; record measured outcome and cost in the SWARM log to adjust them).  **Before launching, archive** every worker session of the
-   completed wave and record it in `SWARM.md` (maintainer, 27 November 2026), **and clean up**: every
-   Markdown file updated to the merged tree, superseded files archived, generated files
-   regenerated, `python3 scripts/check_docs.py` clean (CLAUDE.md, "Cleanliness first").  **If the 5-hour
-   usage limit is near (status `allowed_warning`, or the window is already
-   heavily used), do not launch; schedule the launch (`send_later`) for just
-   after the next reset.**  Run at most **six** working sessions at a time, the persistent verifier included (maintainer, 30 November 2026: no limit in the five-hour window for now; it was four from 29 November after seven workers reached the five-hour limit).  **Balance usage and productivity** (maintainer, 28 November 2026): keep at most six sessions
-   working; a new task goes first to a finished (warm) worker, and a new session is started
-   only when no warm worker fits; Opus for every task; Fable may be used for the hardest proofs or when the maintainer says so; on
-   `allowed_warning` start no new task and ask the running ones to finish their current piece, commit
-   and wait, then resume them after the reset; launch a new task only when status is `allowed` and a
-   slot of the six is free; record each task's cost (`get_session` `usage.cost_usd`) in its SWARM row when it closes,
-   and drop a model or task shape that costs much for little.  **No extra usage** (maintainer, 28 November 2026): the swarm uses no extra usage.  If any session's `get_session` shows `rate_limit_info.isUsingOverage: true`
-   (or status `rejected`), start nothing, ask the running workers to commit and pause, and tell the
-   maintainer; resume after the reset.  (`usage.cost_usd` is an API-price estimate, not a charge.)  A session that reaches a limit stops and waits; after the reset, ask each stopped worker to continue.  **Resume after every reset** (maintainer, 29 November 2026): whenever a session
-   stops on the usage limit, the orchestrator schedules itself (`send_later`, at the reset time in
-   the error message plus three minutes) to resume, and at that time, without waiting for the
-   maintainer, asks each stopped worker to continue from its branch and continues its own work.
-   The two-hourly check does the same for any session it finds stopped on the limit.
-5. If the orchestrator session ends, a new orchestrator session continues.  An
-   automatic successor is **not** possible: sessions started by a scheduled task,
-   and worker sessions, do not get the session-management tools (`get_session`,
-   `create_session`, `send_message`, `add_repo`), which was tested on 26 November
-   2026.  So a new orchestrator is a session **the maintainer starts** on this
-   repository with the message *"Take over as orchestrator: follow
-   results/swarm/ORCHESTRATOR.md."*  That session replaces the id at the top of
-   this file with its own (get_session with no argument), commits, and continues.
-   The running orchestrator survives usage-limit stops and worker restarts on its
-   own: scheduled messages (`send_later`) into it resume it after the reset.
-6. **The manuscripts are in the repository** (`manuscripts/GL26/`, `manuscripts/LP26/`;
-   maintainer, 27 November 2026), freely readable by every worker.  When the maintainer sends a
-   new version, commit it there (only the orchestrator replaces these files) and re-check
-   `results/COVERAGE.md` against its numbering.
-7. GL26 is correct as stated in the current manuscript (the maintainer confirmed,
-   for example, that Lemma B.10's displayed "(G,ζ) ⊣ (F,ξ)" is a typo for
-   "(F,ξ) ⊣ (G,ζ)").  A Lean rendering that turns out false or vacuous is refuted
-   in the tree; it does not mean the paper is wrong.
-
-8. **Full generality** (26 November 2026): "focus the entire repo on proving
-   results in their full generality as stated in GL26 and LP26 (LaTeX files, not on
-   arXiv; algebraic spaces)."  Plan waves towards the geometric statements over
-   algebraic spaces, built on AxiomMath/Stacks as a Lake dependency; see
-   `results/archive/SWARM-waves1-9.md`, "Direction".  Affine-model and interface-only work is done
-   only where it feeds that.
-9. **Neeman's affine weak approximability is to be proved, not assumed**
-   (26 November 2026, for the next wave): LP26 is addressed with Neeman's weak
-   approximability for affine schemes with support (Neeman 2024, Thm 3.2(iv), affine
-   case `D_qc,V(I)(Spec A)`, `I` finitely generated) formalized and verified.  See
-   `results/archive/SWARM-waves1-9.md`, "Wave 5".
-
-10. **Neeman 2024, Theorem 3.2 is not assumed** (26 November 2026): "the goal should
-   include not assuming Neeman … Theorem 3.2 … compact implies perfect …  We should
-   only formalize/verify what is needed from loc. cit. in this project."  CLAUDE.md
-   rule 2 now allows AxiomMath/Stacks only; every remaining Neeman input is an open
-   item.
-
-11. **Only AxiomMath/Stacks is assumed** (26 November 2026): "The goal: to only
-   assume Axiom's Stacks Project, every other result in GL26 and LP26 needed is from
-   mathlib and proved on as needed basis."  Every named non-Stacks input in the tree
-   is an open item; plan waves to prove or delete them, and report results that
-   still take one as conditional.
-
-12. **Worker effort** (26 November 2026, maintainer approved): launch workers that
-   write or repair Lean proofs with `effort: "high"`, and reading, triage, mapping,
-   documentation and mechanical refactor/prune workers with `effort: "medium"`
-   (`create_session` parameter `effort`).  Applies to every future wave.
-
-13. **Public progress page**: regenerate `results/PROGRESS.md` with
-   `python3 scripts/progress.py` and `python3 scripts/todo.py` whenever a wave closes (and after any merge that
-   changes `COVERAGE.md`, the baseline or the SWARM log); commit it with the docs.
-
-14. **Differences** (hard rule 3): the Lean follows the manuscripts; a difference is not an end
-   state.  While work is in progress, a difference is one `Deviation (statement|proof):`
-   paragraph of the result's docstring, named in the worker's report and listed in
-   `results/TODO.md`; it is removed by formalizing what is missing or by a change of the
-   manuscript that the maintainer makes.  A more general form is a tagged variant next to the
-   declaration as printed.  When a wave session ends, check that no such paragraph remains in
-   its results.
-
-15. **A new version of a manuscript.**  The manuscripts in `manuscripts/` are the reference.
-   When the maintainer sends a new version: (a) replace `manuscripts/<paper>/` in one commit;
-   (b) compare labels, numbers and statements with the previous commit and list every result
-   whose number, label, statement or proof route differs; (c) re-check `results/COVERAGE.md` by
-   label, renumber, and correct the numbers in docstrings (`scripts/check_docs.py`); (d) for
-   each statement that differs from its Lean rendering, give a direct task: adapt the Lean
-   statement and proof, keep the old declaration only if another result still uses it, re-pin
-   (the orchestrator re-records a changed pin and says so in the commit); (e) remove the deviation
-   paragraphs that no longer describe a difference; (f) run `scripts/verify_all.sh` again on the result.  New machinery of a section
-   is formalized first, then the results that depend on it, and nothing downstream is merged
-   until the pins of the results that cite the section are identical or deliberately re-recorded.
-
-16. **Mathlib's conventions and tags** (maintainer, 2 December 2026; `CLAUDE.md`, principle 7).
-   One directory per task, each with: the rename table `results/swarm/wave15/renames/<dir>.tsv`
-   (applied through the whole tree with `scripts/apply_renames.py`, one commit per directory),
-   the `@[paper …]` tags of its results, and no linter warning in its files.  Before
-   re-recording a pin: `python3 scripts/check_renames.py <tsv> <old baseline> <new baseline>`
-   must report that the baselines agree modulo the table.  `scripts/tags.py` must pass on the
-   merged tree.  Merge one directory at a time through `staging/orchestrator`, and rerun
-   `scripts/verify_all.sh` at the end.  Order: `FourierMukai/Prelim/`, the other Mathlib-only
-   directories, then `Spaces/` and `SpacesVerified/` directory by directory, each after its
-   statements and proofs are in line with the manuscript (procedure 15 (d)–(e)).
+* **Full build.**  `SpacesVerified` needs the complete AxiomMath build (~19 000 modules,
+  ~12 h, 16 GB + 16 GB swap).  Only sessions that keep it do `SpacesVerified` work; they are not
+  archived between tasks, and each new task compiles only new modules.  The persistent verifier
+  `session_0111iGd9FCbVBJSawK1bbwZN` is one; `results/SWARM.md` names the others.  Its
+  `scripts/verify_all.sh --full` is the check of record, written to
+  `results/VERIFICATION_RUN.md`.
+* **Orchestrator's builds.**  The orchestrator keeps `lake build` and `lake build Spaces` warm
+  and runs `scripts/verify_all.sh` (without `--full`) on each merge, one heavy build at a time.
+* **Warm workers.**  A worker that holds the `Spaces` build receives the next task in its area
+  in the same session, on a new branch.
+* **Closure first.**  A brief asks the worker to check, before writing proofs, that the
+  AxiomMath results it needs lie in the `Spaces` closure (`scripts/axiommath/built.py`, no
+  `MilnorPatching.Relative`); a task that needs results outside it goes to a full-build session.
 
 ## Infrastructure
 
-* Repository: `lankp/Fourier--Mukai-theory` (lower-case alias
-  `lankp/fourier--mukai-theory`), integration branch `formalization`.  In a new
-  session: `add_repo` (owner `lankp`, repo `Fourier--Mukai-theory`, access
-  `push`), then clone as it instructs.
-* Cloud environment: `fourier--mukai-theory`, id `env_018GWtxMGwCU3sde5wadUMxL`.
-  Its network allows GitHub release downloads, `releases.lean-lang.org`,
-  `lakecache.blob.core.windows.net`, `cache.mathlib.org` (Mathlib v4.35.0 serves its olean cache there; added 26 Nov 2026) and `arxiv.org`; its setup script installs
-  elan, Lean 4.33.1 and Mathlib's cache for a checkout named
-  `Fourier--Mukai-theory` or `fourier--mukai-theory`.  If `lean` is missing, use
-  the install commands in `results/swarm/archive/wave4/00-preamble.md`.  Do not call
-  `elan toolchain install` (refused by the proxy).
-* Launching a worker: `create_session` with `environment_id`
-  `env_018GWtxMGwCU3sde5wadUMxL`, `source_url`
-  `https://github.com/lankp/Fourier--Mukai-theory`, `source_revision`
-  `formalization`, tags `fm-swarm` and `fm-wave<N>`, and a short prompt pointing
-  to `results/swarm/wave<N>/00-preamble.md` and `results/swarm/wave<N>/<task>.md`
-  (see the wave-3 and wave-4 launches in `results/SWARM.md`), plus any manuscript
-  excerpt the task needs.  Tell workers not to call cloud-environment tools.
-* Verifying a branch: `scripts/swarm/verify_branch.sh wave<N>/<slug>`.  It merges
-  the branch onto `origin/formalization` locally, resolves import/audit-line
-  conflicts by keeping both sides, and runs build, single-file compiles, the
-  axiom audit and the statement check.  Then **you** do steps 4 and 5 by hand:
-  read each headline statement against the manuscript, and check that every
-  hypothesis-carrying notion is satisfiable.  Record the result in
-  `results/COVERAGE.md` and the log in `results/SWARM.md`, then push with
-  `git -c push.negotiate=true push origin HEAD:formalization` (fast-forward only).
-* Watching for pushes: a `Monitor` on `git ls-remote origin 'refs/heads/wave<N>*'`.
-* Workers stopped by the usage limit: send them a message to continue once the
-  window has reset.
+* Repository `lankp/Fourier--Mukai-theory` (alias `lankp/fourier--mukai-theory`); integration
+  branch `formalization`; the orchestrator's branch `staging/orchestrator`.  A new session
+  attaches it with `add_repo` (owner `lankp`, access `push`) and clones as instructed.  Fetch
+  branches by name (`git fetch origin <branch>:refs/remotes/origin/<branch>`): a plain fetch
+  does not pick up new wave branches.
+* Cloud environment `fourier--mukai-theory` (`env_018GWtxMGwCU3sde5wadUMxL`).  Its network
+  allows the hosts the build needs (GitHub, `releases.lean-lang.org`, the Mathlib caches,
+  `arxiv.org`); its setup script installs elan, the toolchain of `lean-toolchain` and Mathlib's
+  cache.  `elan toolchain install` is refused by the proxy; `WORKERS.md` gives the manual
+  install.
+* Launching a worker: `create_session` with that `environment_id`, `source_url`
+  `https://github.com/lankp/Fourier--Mukai-theory`, `source_revision` `formalization`, tags
+  `fm-swarm` and `fm-wave<N>`, and a short prompt pointing to `results/swarm/WORKERS.md`,
+  `results/swarm/wave<N>/00-preamble.md` and the task's brief.
+* Verifying a branch: `scripts/swarm/verify_branch.sh wave<N>/<slug>` merges it onto
+  `origin/formalization` locally (append-only conflicts in root import and audit files are
+  resolved by `scripts/swarm/keep_both.py`) and runs the build, the audits and the statement
+  checks; then the statements are read against the manuscript and non-vacuity is checked by
+  hand.
+* A scheduled task, "FM swarm: two-hourly wave check", fires into the orchestrator session and
+  runs the loop above; its prompt holds the current state and is updated with it.
 
-## Lessons that cost something to learn
+## Pitfalls
 
-* The `Type`-valued compactness `RelativeFM.IsCompact` is uninhabited; compactness
-  is `RelativeWeakApprox.IsCompactAb` (`Prelim/CompactnessAudit.lean`).
-* `StacksInterface.KoszulScalarSupportInput` was false for every nonzero ring (refuted in wave
-  4, deleted since); a named input can be false: check that it can hold before relying on it.
-* Always check non-vacuity yourself; workers' reports have twice been right about
-  everything except whether the hypotheses can hold.
-* Merge conflicts in `FourierMukai.lean`, `FourierMukai/Audit.lean` and
-  `results/ASSUMPTIONS.md` are routine (parallel appends); keep both sides.
+* `RelativeFM.IsCompact` (`Type`-valued) is uninhabited; compactness is
+  `RelativeWeakApprox.IsCompactAb` (`FourierMukai/Prelim/CompactnessAudit.lean`).
+* A named hypothesis can be false: check that it can hold before relying on it.
+* Non-vacuity is checked by the orchestrator on every merge, whatever the report says.
 * Shallow clones may need `--depth=200` to find merge bases.
 
-## Handoff
+## Succession
 
-Read [`HANDOFF.md`](HANDOFF.md) first: what the previous orchestrator kept outside the
-repository (background builds, scheduled tasks, uploads, local clones) and how to redo it.
-Keep it current; private items reach a successor only by session message.  Before starting
-any wave, read `HANDOFF.md` and the scratchpad and bring both up to date; before any handoff,
-clean the scratchpad (CLAUDE.md, "Scratchpad").
+An orchestrator session survives usage limits through scheduled messages into itself.  A new
+orchestrator is a session the maintainer starts on this repository with the message "Take over
+as orchestrator: follow results/swarm/ORCHESTRATOR.md."; it reads `HANDOFF.md` first, then this
+file and `results/SWARM.md`, replaces the session id above with its own (`get_session`), commits,
+and continues.  Sessions started by a scheduled task, and worker sessions, lack the
+session-management tools, so they cannot take over.
 
-## Current state
+## Releases
 
-See [`HANDOFF.md`](HANDOFF.md) and `results/SWARM.md`, "Current state": every numbered result of
-GL26 and LP26 is proved against the manuscripts in `manuscripts/`; wave 15 is running
-(procedures 15 (d)–(e) and 16; briefs in `wave15/`).
-
-**Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
+There is no release yet.  The first is made with the pilot (public verification pages of GL26
+and LP26), at a commit of `formalization` where `scripts/verify_all.sh --full` passes.  The
 maintainer will split LP26 and GL26 into separate repositories once both are finished.

@@ -208,19 +208,6 @@ structure ExtensionByZeroLeftExact (j : U ⟶ X) [IsOpenImmersion j] : Prop wher
   stalks inside it (Stacks Tag 00AB). -/
   preservesFiniteLimits : PreservesFiniteLimits (extensionByZero j)
 
-/-- `j_*` preserves finite colimits, i.e. it is right exact.
-
-For an open immersion this is **true**: the stalks of `j_* F` are the stalks of
-`F` at points of `U` and `0` outside it, so `j_*` is exact; equivalently
-`restrictionPreservesFiniteColimits` below together with the adjunction
-`restrictionPushforwardAdjunction`.  It is recorded as a `Prop` rather than an
-instance only because the passage "right adjoint preserves colimits when the
-left adjoint preserves limits" is not available in Mathlib at this version, so
-the exactness of `j_*` requires that small extra step; the statement is not in
-doubt. -/
-def PushforwardRightExact (j : U ⟶ X) [IsOpenImmersion j] : Prop :=
-  PreservesFiniteColimits (Scheme.Modules.pushforward j)
-
 end OpenImmersion
 
 end RelativeFM

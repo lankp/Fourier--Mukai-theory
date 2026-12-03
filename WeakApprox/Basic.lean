@@ -18,8 +18,7 @@ This file holds the definitions of §2.1.2 and §2.1.5 of
   P. Lank, B. Pauwels, *Gluing weak approximability along recollements*.
 
 The development lives in its own tree (`WeakApprox/`) so that it can be moved,
-unchanged, into a repository of its own.  See `results/archive/WEAK_APPROX.md` for the
-module plan, what Mathlib provides, and what is missing.
+unchanged, into a repository of its own.
 
 ## Main definitions
 
@@ -39,9 +38,9 @@ module plan, what Mathlib provides, and what is missing.
   proves that it is contained in any class with these closure properties.
 * `IsCoproductCompact H` says that `Hom(H, -)` preserves `Type v`-small
   coproducts, i.e. that `H` is compact.
-* `IsGenerator G` says that the shifts of `G` separate morphisms.  See
-  `results/archive/WEAK_APPROX.md` for the (still missing) bridge to the paper's
-  formulation "`Hom(G[n], E) = 0` for all `n` implies `E ≅ 0`".
+* `IsGenerator G` says that the shifts of `G` separate morphisms.  The paper's formulation
+  "`Hom(G[n], E) = 0` for all `n` implies `E ≅ 0`" is `IsPaperGenerator`
+  (`WeakApprox/GeneratorBridge.lean`).
 -/
 
 @[expose] public section

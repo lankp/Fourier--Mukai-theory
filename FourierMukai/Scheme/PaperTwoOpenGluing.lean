@@ -9,24 +9,20 @@ import WeakApprox.PaperMainMinimalM2
 /-!
 # Zero-detection gluing for an open--closed derived recollement
 
-This is the `PaperWeakApproximationData` version of the former
-`SchemeGluingReduction.lean` (deleted in wave 7, `results/OPEN_INPUTS.md` row 7.3).  The generator
+This is the gluing reduction for `PaperWeakApproximationData`.  The generator
 hypothesis is zero detection (`IsPaperGenerator`), never the strictly stronger `IsGenerator`.
 
 The main theorem produces approximation data on the middle category with the
 *prescribed* middle `t`-structure and the normalized LP generator.  This is the
-form needed at the next stage of a finite-cover induction.  As in the older
-reduction, `CompactHomZeroAtTop` replaces any Stacks 09SR hypothesis in the
+form needed at the next stage of a finite-cover induction.
+`CompactHomZeroAtTop` replaces any Stacks 09SR hypothesis in the
 reverse gluing direction.
 
 The geometric interface `PaperSchemeOpenClosedDerived` does not assert that its
 conclusion holds on the middle category: its approximation data occur only on
 the two ends of the recollement.  Constructing its fields for a scheme requires
 an open--closed recollement and the three compactly-generated-aisle identities.
-Those are geometric inputs, not facts proved in this module.  The contentless
-compact/perfect fields (`CompactsArePerfect`), the `D_qc`-specialized
-`DqcOpenClosedGluingInput` and the perfect-Ext variants were deleted in wave 6
-(`results/OPEN_INPUTS.md` rows 2.11, 5.5).
+Those are geometric inputs, not facts proved in this module (`results/OPEN_INPUTS.md`).
 -/
 
 @[expose] public section
@@ -412,9 +408,7 @@ def replaceApproxZ (WZ : PaperWeakApproximationData DZ)
   supported_iff := I.supported_iff
 
 /-- Full gluing output: data at the middle `t`-structure with the normalized
-generator.  (Before wave 6 the conclusion also had a conjunct
-`I.perfectX.Perf W.G`, read off the deleted contentless field
-`CompactsArePerfect`; `results/OPEN_INPUTS.md` row 2.11.) -/
+generator. -/
 theorem exists_paperData_of_compactHomZeroAtTop
     [HasCoproducts.{v} DZ] [HasCoproducts.{v} DX] [HasCoproducts.{v} DU]
     (hvan : CompactHomZeroAtTop DX) :
