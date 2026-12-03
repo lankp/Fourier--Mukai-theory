@@ -89,10 +89,11 @@ merge.
 
 ## CI
 
-`ci/ci.yml` is identical to the installed `.github/workflows/ci.yml` from `name: CI` onwards;
-the maintainer installs it, since the agents' GitHub connection cannot write workflows.  On
+`ci/ci.yml` is the source of the installed `.github/workflows/ci.yml` (from `name: CI`
+onwards); the maintainer installs it, since the agents' GitHub connection cannot write
+workflows.  On
 every push or pull request that changes more than Markdown, `ci/`, `manuscripts/` or
 `LICENSE`, it runs `lake build`, `scripts/verify_all.sh --ci`, and the self-tests of
 `scripts/check_renames.py` and `scripts/tags.py`; Mathlib's linters (`runLinter`, `lint-style`)
-run in an advisory step that does not fail the job.  `Spaces` and `SpacesVerified` are too large
+run in two advisory steps that do not fail the job.  `Spaces` and `SpacesVerified` are too large
 for CI and are checked as above.
