@@ -65,10 +65,10 @@ theorem fieldDual : Equivalences.FieldDualStatement B S hS := by
   -- Step 2: over the field `R = Γ(Spec k)`, `Hom(H^{-n}(M), R) = 0`, hence `H^{-n}(M) = 0`
   have hR : IsField R := MulEquiv.isField (Field.toIsField x.carrier)
     (Scheme.ΓSpecIso (CommRingCat.of x.carrier)).commRingCatIsoToRingEquiv.toMulEquiv
-  letI : Field R := hR.toField
-  letI : Module.Injective R R := Module.injective_of_isSemisimpleRing R R
-  letI : CategoryTheory.Injective (ModuleCat.of R R) := Module.injective_object_of_injective_module
-      R R
+  let _ : Field R := hR.toField
+  let _ : Module.Injective R R := Module.injective_of_isSemisimpleRing R R
+  let _ : CategoryTheory.Injective (ModuleCat.of R R) :=
+    Module.injective_object_of_injective_module R R
   let e := DerivedCategory.homologyMapToInjectiveEquiv M (ModuleCat.of R R) n
   have h2 : ∀ φ : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (-n)).obj M ⟶
       ModuleCat.of R R, φ = 0 := fun φ => by
@@ -93,3 +93,5 @@ theorem fieldDual : Equivalences.FieldDualStatement B S hS := by
     Functor.preservesZeroMorphisms_of_isLeftAdjoint _
   exact ((representedAffineAssociated B S hS U).map_isZero hΓ).of_iso
     (@asIso _ _ _ _ ((representedAffineAssociatedAdjunction B S hS U).counit.app Hn) hc).symm
+
+end RelativeFM.SpacesVerified
