@@ -23,7 +23,7 @@ Briefs in [`swarm/wave17/`](swarm/wave17/).
 
 | task | session | scope |
 |---|---|---|
-| `verified-a` | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier) | `SpacesVerified/Duality/` and the top-level modules A to L |
+| `verified-a` | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier) | `SpacesVerified/Duality/` and the top-level modules A to L: merged |
 | `verified-b` | `session_0111iGd9ceBjn6Kwy76sLfgW` | the other subdirectories, the top-level modules M to Z, two names in `Spaces/QuasiPerfectRest/` |
 
 ## Sessions
