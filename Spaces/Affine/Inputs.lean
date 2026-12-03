@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Affine.Basic
 
 /-!
@@ -12,13 +15,21 @@ an AxiomMath module outside the import list is written out by its body, which is
 docstring), and which `SpacesVerified` discharges by the AxiomMath declaration it names.  A
 result that takes one of these as a hypothesis is conditional on it until then.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag06Z0ExactInput` | 06Z0 (exactness of `M ↦ M^~`) | `AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated` | `Spaces/AffineQuasicoherentDerivedEquivalence.lean` |
-| `Tag06Z0QcohInput` | 06Z0 / 03DX (2) (`M^~` is quasi-coherent) | `AlgebraicGeometry.Space.isQuasicoherentOnSite_representedAffineAssociated_obj` | `Spaces/AffineQuasicoherentDerivedEquivalence.lean` |
-| `Tag06Z0Input` | 06Z0 (`D(R) ≃ D_QCoh(𝒪_{Spec R})`) | `AlgebraicGeometry.Space.isEquivalence_representedAffineDerivedAssociatedQcoh` | `Spaces/AffineQuasicoherentDerivedEquivalence.lean` |
-| `Tag07TYInput` | 04KA, 07TY (support of an associated module) | `AlgebraicGeometry.Space.mem_supportOfSheaf_representedAssociatedModule_iff` | `Spaces/RepresentedAssociatedModuleSupport.lean` |
-| `Tag021RInput` | 021R, 000J (big fppf sites exist) | `AlgebraicGeometry.BigFppfSite.exists_contains` | `Topologies/Fppf/ContainingSet.lean` |
+* `Tag06Z0ExactInput` — Stacks: 06Z0 (exactness of `M ↦ M^~`); AxiomMath declaration:
+  `AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated`; AxiomMath file:
+  `Spaces/AffineQuasicoherentDerivedEquivalence.lean`
+* `Tag06Z0QcohInput` — Stacks: 06Z0 / 03DX (2) (`M^~` is quasi-coherent); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isQuasicoherentOnSite_representedAffineAssociated_obj`; AxiomMath file:
+  `Spaces/AffineQuasicoherentDerivedEquivalence.lean`
+* `Tag06Z0Input` — Stacks: 06Z0 (`D(R) ≃ D_QCoh(𝒪_{Spec R})`); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isEquivalence_representedAffineDerivedAssociatedQcoh`; AxiomMath file:
+  `Spaces/AffineQuasicoherentDerivedEquivalence.lean`
+* `Tag07TYInput` — Stacks: 04KA, 07TY (support of an associated module); AxiomMath declaration:
+  `AlgebraicGeometry.Space.mem_supportOfSheaf_representedAssociatedModule_iff`; AxiomMath file:
+  `Spaces/RepresentedAssociatedModuleSupport.lean`
+* `Tag021RInput` — Stacks: 021R, 000J (big fppf sites exist); AxiomMath declaration:
+  `AlgebraicGeometry.BigFppfSite.exists_contains`; AxiomMath file:
+  `Topologies/Fppf/ContainingSet.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 

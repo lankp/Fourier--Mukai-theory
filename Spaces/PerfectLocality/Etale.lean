@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.PerfectLocality.Inputs
 
 /-!
@@ -7,11 +10,11 @@ import Spaces.PerfectLocality.Inputs
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26):
 
 * **Lemma 3.5** (`lem:perf_pullback_characterize`): for a quasi-compact quasi-separated algebraic
-  space `X`, `E ∈ D(X)` is perfect iff `Ls^*E` is perfect for some étale presentation
-  `s : U ⟶ X` (`lemma_3_5`).  Also: iff `Ls^*E` is perfect for *every* étale presentation
-  (`lemma_3_5_forall`).  Moreover, for every algebraic space `X`, every étale surjective
-  `s : U ⟶ X` and every `E ∈ D(X)`, `E` is perfect whenever `Ls^*E` is
-  (`perf_of_perf_pull_of_isEtale_of_isSurjective`).
+  space `X`, `E ∈ D(X)` is perfect iff `Ls^*E` is perfect for some étale presentation `s : U ⟶ X`
+  (`perf_iff_exists_isEtalePresentation_perf_pull`).  Also: iff `Ls^*E` is perfect for *every* étale
+  presentation (`perf_iff_forall_isEtalePresentation_perf_pull`).  Moreover, for every algebraic
+  space `X`, every étale surjective `s : U ⟶ X` and every `E ∈ D(X)`, `E` is perfect whenever
+  `Ls^*E` is (`perf_of_perf_pull_of_isEtale_of_isSurjective`).
 
 An **étale presentation** (GL26 §2.2, `sec:prelim_stacks_notions`) is an étale, finitely
 presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
@@ -44,8 +47,8 @@ presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
 
 ## Assumptions
 
-The tagged AxiomMath inputs `PerfectEtaleCoveringInput` (this directory), `LP26.PerfectPullbackInput`,
-`LP26.Tag073BInput`, `LP26.Tag073BTwoInput`; nothing else.
+The tagged AxiomMath inputs `PerfectEtaleCoveringInput` (this directory),
+`LP26.PerfectPullbackInput`, `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`; nothing else.
 -/
 
 noncomputable section
@@ -118,7 +121,8 @@ include hP h08H6 in
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`): for `X` quasi-compact and quasi-separated,
 `E ∈ D(X)` is perfect iff there is an étale presentation `s : U ⟶ X` with `Ls^*E` perfect in
 `D(U)`. -/
-theorem lemma_3_5 (hZ : B.Contains (⊤_ Scheme.{u})) (h073B : LP26.Tag073BInput B S hS)
+theorem perf_iff_exists_isEtalePresentation_perf_pull (hZ : B.Contains (⊤_ Scheme.{u})) (h073B :
+    LP26.Tag073BInput B S hS)
     (h073B2 : LP26.Tag073BTwoInput B S hS) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : D B S hS X) :
@@ -133,7 +137,8 @@ include hP h08H6 in
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`), the "for every" form: for `X`
 quasi-compact and quasi-separated, `E ∈ D(X)` is perfect iff `Ls^*E` is perfect for every étale
 presentation `s : U ⟶ X` (GL26's proof: "Choose any étale presentation"). -/
-theorem lemma_3_5_forall (hZ : B.Contains (⊤_ Scheme.{u})) (h073B : LP26.Tag073BInput B S hS)
+theorem perf_iff_forall_isEtalePresentation_perf_pull (hZ : B.Contains (⊤_ Scheme.{u})) (h073B :
+    LP26.Tag073BInput B S hS)
     (h073B2 : LP26.Tag073BTwoInput B S hS) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : D B S hS X) :

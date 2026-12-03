@@ -38,7 +38,7 @@ lemma quasiIso_colim_mapShortComplex_of_exact
       ((CategoryTheory.Functor.mapShortComplex (colim : (J ⥤ D) ⥤ D)).map
         ((ShortComplex.FunctorEquivalence.inverse J D).map φ)) := by
   let E := ShortComplex.FunctorEquivalence.inverse J D
-  letI : ShortComplex.QuasiIso (E.map φ) :=
+  let : ShortComplex.QuasiIso (E.map φ) :=
     (ShortComplex.quasiIso_iff_evaluation _).2 (fun j => by
       change ShortComplex.QuasiIso (φ.app j)
       infer_instance)
@@ -56,7 +56,7 @@ lemma quasiIso_colim_map_of_exact
   rw [quasiIso_iff]
   intro i
   rw [quasiIsoAt_iff]
-  letI (j : J) : ShortComplex.QuasiIso ((whiskerRight α
+  let (j : J) : ShortComplex.QuasiIso ((whiskerRight α
       (HomologicalComplex.shortComplexFunctor C _ i)).app j) := by
     change ShortComplex.QuasiIso
       ((HomologicalComplex.shortComplexFunctor C _ i).map (α.app j))
@@ -75,7 +75,7 @@ lemma quasiIso_colim_map_of_exact
           simpa using (colimit.ι H j).comm₁₂)
       (by apply colimit.hom_ext; intro j
           simpa using (colimit.ι H j).comm₂₃)
-  letI : ShortComplex.QuasiIso
+  let : ShortComplex.QuasiIso
       ((CategoryTheory.Functor.mapShortComplex
         (colim : (J ⥤ C) ⥤ C)).map
         ((ShortComplex.FunctorEquivalence.inverse J C).map
@@ -91,16 +91,40 @@ lemma quasiIso_colim_map_of_exact
         (HomologicalComplex.shortComplexFunctor C _ i)))
     exact Arrow.isoMk (e _) (e _) (by
       ext <;> apply colimit.hom_ext <;> intro j
-      · simp [e]
+      · simp only [ShortComplex.FunctorEquivalence.inverse_obj_X₁, comp_obj, ShortComplex.π₁_obj,
+          HomologicalComplex.shortComplexFunctor_obj_X₁, colim_obj, colim_map, Arrow.mk_right,
+          mapShortComplex_obj, Arrow.mk_left, ShortComplex.π₂_obj, ShortComplex.π₃_obj,
+          Arrow.mk_hom, ShortComplex.comp_τ₁, ShortComplex.map_X₁, ShortComplex.isoMk_hom_τ₁,
+          Iso.symm_hom, ι_preservesColimitIso_inv_assoc, ShortComplex.π₁_map,
+          mapShortComplex_map_τ₁, ShortComplex.FunctorEquivalence.inverse_map_τ₁,
+          whiskerRight_twice, ι_colimMap_assoc, NatTrans.comp_app, associator_hom_app,
+          whiskerRight_app, Functor.comp_map, HomologicalComplex.shortComplexFunctor_map_τ₁,
+          associator_inv_app, Category.comp_id, Category.id_comp, ι_preservesColimitIso_inv, e]
         exact congrArg (fun k => k.τ₁) (colimit.ι_map
           (whiskerRight α (HomologicalComplex.shortComplexFunctor C _ i)) j)
-      · simp [e]
+      · simp only [ShortComplex.FunctorEquivalence.inverse_obj_X₂, comp_obj, ShortComplex.π₂_obj,
+          HomologicalComplex.shortComplexFunctor_obj_X₂, colim_obj, colim_map, Arrow.mk_right,
+          mapShortComplex_obj, Arrow.mk_left, ShortComplex.π₁_obj, ShortComplex.π₃_obj,
+          Arrow.mk_hom, ShortComplex.comp_τ₂, ShortComplex.map_X₂, ShortComplex.isoMk_hom_τ₂,
+          Iso.symm_hom, ι_preservesColimitIso_inv_assoc, ShortComplex.π₂_map,
+          mapShortComplex_map_τ₂, ShortComplex.FunctorEquivalence.inverse_map_τ₂,
+          whiskerRight_twice, ι_colimMap_assoc, NatTrans.comp_app, associator_hom_app,
+          whiskerRight_app, Functor.comp_map, HomologicalComplex.shortComplexFunctor_map_τ₂,
+          associator_inv_app, Category.comp_id, Category.id_comp, ι_preservesColimitIso_inv, e]
         exact congrArg (fun k => k.τ₂) (colimit.ι_map
           (whiskerRight α (HomologicalComplex.shortComplexFunctor C _ i)) j)
-      · simp [e]
+      · simp only [ShortComplex.FunctorEquivalence.inverse_obj_X₃, comp_obj, ShortComplex.π₃_obj,
+          HomologicalComplex.shortComplexFunctor_obj_X₃, colim_obj, colim_map, Arrow.mk_right,
+          mapShortComplex_obj, Arrow.mk_left, ShortComplex.π₁_obj, ShortComplex.π₂_obj,
+          Arrow.mk_hom, ShortComplex.comp_τ₃, ShortComplex.map_X₃, ShortComplex.isoMk_hom_τ₃,
+          Iso.symm_hom, ι_preservesColimitIso_inv_assoc, ShortComplex.π₃_map,
+          mapShortComplex_map_τ₃, ShortComplex.FunctorEquivalence.inverse_map_τ₃,
+          whiskerRight_twice, ι_colimMap_assoc, NatTrans.comp_app, associator_hom_app,
+          whiskerRight_app, Functor.comp_map, HomologicalComplex.shortComplexFunctor_map_τ₃,
+          associator_inv_app, Category.comp_id, Category.id_comp, ι_preservesColimitIso_inv, e]
         exact congrArg (fun k => k.τ₃) (colimit.ι_map
           (whiskerRight α (HomologicalComplex.shortComplexFunctor C _ i)) j))
-  letI : ShortComplex.QuasiIso (colim.map (whiskerRight α
+  let : ShortComplex.QuasiIso (colim.map (whiskerRight α
       (HomologicalComplex.shortComplexFunctor C _ i))) := hB
   apply ShortComplex.quasiIso_of_arrow_mk_iso
     (colim.map (whiskerRight α
@@ -150,10 +174,10 @@ lemma quasiIso_coproductComplexMap
     (coproductComplexCoconeIsColimit R) (colimit.isColimit (Discrete.functor R))
   let eF := IsColimit.coconePointUniqueUpToIso
     (coproductComplexCoconeIsColimit F) (colimit.isColimit (Discrete.functor F))
-  letI (j : Discrete ι) : QuasiIso (α.app j) := by
+  let (j : Discrete ι) : QuasiIso (α.app j) := by
     dsimp [α]
     infer_instance
-  letI : QuasiIso (colim.map α) := quasiIso_colim_map_of_exact α
+  let : QuasiIso (colim.map α) := quasiIso_colim_map_of_exact α
   apply quasiIso_of_arrow_mk_iso (colim.map α) (coproductComplexMap f)
   exact (Arrow.isoMk eR eF (by
     apply (coproductComplexCoconeIsColimit R).hom_ext
@@ -361,7 +385,7 @@ lemma exists_isLE_Q_obj_of_piTruncGE_eq_zero
     ∃ m : ℤ, DerivedCategory.IsLE (DerivedCategory.Q.obj K) m := by
   let c := K.shortComplexTruncLEX₃ToTruncGE (n - 1) n (by omega)
   let hS := K.shortComplexTruncLE_shortExact (n - 1)
-  letI : IsIso (DerivedCategory.Q.map c) := by
+  let : IsIso (DerivedCategory.Q.map c) := by
     dsimp [c]
     infer_instance
   have hg : DerivedCategory.Q.map ((K.shortComplexTruncLE (n - 1)).g) = 0 := by
@@ -465,7 +489,7 @@ theorem exists_isLE_of_isCompactAb (A : Type uA) [CommRing A]
     isCompactAb_of_iso e.symm hX
   obtain ⟨n, hn⟩ := exists_isLE_Q_obj_of_isCompactAb A
     (DerivedCategory.Q.objPreimage X) hpre
-  letI : DerivedCategory.IsLE (DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage X)) n := hn
+  let : DerivedCategory.IsLE (DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage X)) n := hn
   exact ⟨n, DerivedCategory.TStructure.t.isLE_of_iso e n⟩
 
 end AffineCompact

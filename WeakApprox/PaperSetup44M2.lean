@@ -19,16 +19,16 @@ This file packages Setup 4.4 of P. Lank and B. Pauwels, *Gluing weak
 approximability along recollements*, using the project's existing recollement,
 weak-approximation, envelope, and compactly-generated-aisle definitions.
 
-The structure records the data Setup 4.4 fixes together with the assertions the setup derives:
-the compactness and generation of the normalized generator and the description of the three
-aisles (Lemma 4.3(2)--(3)), and weak approximation data with the displayed `t`-structures,
-generators and common bound `A` together with the bound `Hom(G, D^{≤ -A}) = 0`
-(Burke--Neeman--Pauwels, Lemma 3.7, and Lemmas 3.5 and 4.3(4)).  These assertions are proved from the setup's
-hypotheses in `WeakApprox/Theorem11Paper.lean`
+The structure records the data Setup 4.4 fixes together with the assertions the setup derives: the
+compactness and generation of the normalized generator and the description of the three aisles
+(Lemma 4.3(2)--(3)), and weak approximation data with the displayed `t`-structures, generators and
+common bound `A` together with the bound `Hom(G, D^{≤ -A}) = 0` (Burke--Neeman--Pauwels, Lemma 3.7,
+and Lemmas 3.5 and 4.3(4)).  These assertions are proved from the setup's hypotheses in
+`WeakApprox/Theorem11Paper.lean`
 (`RelativeWeakApprox.PaperHypothesesW6.exists_paperSetupMainMinimal`) and
-`WeakApprox/PaperMainMinimalM2.lean` (`GluingSetupMinimal.toGluingSetup`).  A binary
-biproduct of the two summands of `G` is required to exist, rather than all binary biproducts
-in `D`.  The integer `m` is not required to be nonnegative.
+`WeakApprox/PaperMainMinimalM2.lean` (`GluingSetupMinimal.toGluingSetup`).  A binary biproduct of
+the two summands of `G` is required to exist, rather than all binary biproducts in `D`.  The integer
+`m` is not required to be nonnegative.
 
 ## Main definitions
 

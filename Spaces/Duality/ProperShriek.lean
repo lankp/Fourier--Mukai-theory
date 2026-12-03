@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Duality.Basic
 import Spaces.LP26.Recollement
 import Spaces.LP26.OpenPushforward
@@ -10,10 +13,10 @@ Guisado Villalgordo–Lank (GL26), **Lemma 2.22** (`lem:neeman187`, Neeman 2023,
 let `f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`; if `f` is proper, there is a natural
 isomorphism `f^× ≅ f^!` on `D_qc`.
 
-`lemma_2_22` proves it for **every** Nagata compactification `f = p ∘ j` defining `f^!`
-(`upperShriek`); `upperTimesIsoUpperShriek` is the isomorphism.  It holds more generally for
-`f : Y ⟶ X` proper with `Y` quasi-compact and quasi-separated and `X` quasi-separated
-(`upperTimesIsoUpperShriek` takes only these hypotheses).
+`nonempty_upperTimes_iso_upperShriek_of_isProperHom` proves it for **every** Nagata compactification
+`f = p ∘ j` defining `f^!` (`upperShriek`); `upperTimesIsoUpperShriek` is the isomorphism.  It holds
+more generally for `f : Y ⟶ X` proper with `Y` quasi-compact and quasi-separated and `X`
+quasi-separated (`upperTimesIsoUpperShriek` takes only these hypotheses).
 
 ## Proof
 
@@ -299,7 +302,8 @@ include h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
 /-- **Lemma 2.22** (`lem:neeman187`): let `f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`.
 If `f` is proper, there is a natural isomorphism `f^× ≅ f^!` on `D_qc`, for `f^! = Lj^* ∘ p^×`
 defined by any Nagata compactification `f = p ∘ j`. -/
-theorem lemma_2_22 {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
+theorem nonempty_upperTimes_iso_upperShriek_of_isProperHom {Y X : AlgebraicSpaces B S hS} {f : Y ⟶
+    X} (hf : IsNoethSepFpHom hZ f)
     (hfp : Statements.IsProperHom f) (c : Compactification f) :
     Nonempty (upperTimes h08FA h0E55 f hf.isQcqsHom ≅
       upperShriek h08FA h08F4 h0E55 hqcs c hf.noetherian_target.1 hf.noetherian_target.2.1) :=

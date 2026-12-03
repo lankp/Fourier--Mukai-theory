@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Coherence.Inputs
 import Spaces.Conservative.Flat
 import Spaces.LP26.Inputs
@@ -8,7 +11,7 @@ import Spaces.LP26.Inputs
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §5:
 piece **P1** of the proof of **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`,
-`f^! D^+_coh ⊆ D^+_coh`; plan in `results/swarm/wave14/gl26-lemma515-plan.md`), where coherence is
+`f^! D^+_coh ⊆ D^+_coh`; proved in `SpacesVerified`, `lemma_5_15`), where coherence is
 checked on étale presentations.  The statement is Stacks 07UB (coherence of a module on a locally
 Noetherian algebraic space is étale local), applied to the cohomology sheaves of an object of
 `D_qc`.
@@ -38,11 +41,11 @@ Noetherian algebraic space is étale local), applied to the cohomology sheaves o
 ## Proof
 
 `Hⁿ(Lt^*E) ≅ t^*Hⁿ(E)` for `t` flat (`Conservative.homologyPullIsoOfIsFlat`).  Forward: `t^*` of a
-coherent module is coherent (`CoherentPullbackInput`) and `t^*0 = 0`.  Converse: `t^*F ≅ F|_U`
-for `t` étale (AxiomMath's `modulePullbackIsoEtaleModulePullback`, Stacks 03LW, in the closure),
-a quasi-coherent `F` with `F|_U` coherent is coherent (`CoherentEtaleChartInput`), and a
+coherent module is coherent (`CoherentPullbackInput`) and `t^*0 = 0`.  Converse: `t^*F ≅ F|_U` for
+`t` étale (AxiomMath's `modulePullbackIsoEtaleModulePullback`, Stacks 03LW, in the closure), a
+quasi-coherent `F` with `F|_U` coherent is coherent (`CoherentEtaleChartInput`), and a
 quasi-coherent `F` with `t^*F = 0` is zero for `t` flat and surjective
-(`Conservative.lemma_2_15_homology`).
+(`Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`).
 
 ## Form of the chart
 
@@ -161,7 +164,8 @@ theorem isZero_homology_of_pull_chart (E : D B S hS Y) (hE : Dqc Y E) (n : ℤ)
       (Space.Modules.{u, u} B S hS (chartSpace B S hS Y U).1 (chartSpace B S hS Y U).2) n).obj
         ((pull (chartToSpace B S hS Y U)).obj E))) :
     IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) n).obj E) :=
-  Conservative.lemma_2_15_homology hex hsupp hempty (chartToSpace B S hS Y U)
+  Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective hex hsupp hempty
+      (chartToSpace B S hS Y U)
     (isFlat_of_isEtale B S hS (isEtale_chartToSpace B S hS Y U)) hsurj E n (hE n) h
 
 include hex hiso hdesc hsurj in

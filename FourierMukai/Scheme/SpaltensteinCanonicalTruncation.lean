@@ -42,10 +42,10 @@ lemma isIso_truncGEM' (e : c.Embedding c') [e.IsTruncGE]
     apply HomologicalComplex.Hom.isIso_of_components
   intro i
   by_cases hi : e.BoundaryGE i
-  · letI := hb i hi
+  · let := hb i hi
     rw [HomologicalComplex.truncGE'Map_f_eq_opcyclesMap φ e hi rfl]
     infer_instance
-  · letI := h i hi
+  · let := h i hi
     rw [HomologicalComplex.truncGE'Map_f_eq φ e hi rfl]
     infer_instance
 
@@ -60,14 +60,14 @@ lemma isIso_truncLEMap (e : c.Embedding c') [e.IsTruncLE]
   have hop : ∀ i, ¬ e.op.BoundaryGE i → IsIso (φop.f (e.op.f i)) := by
     intro i hi
     change IsIso ((φ.f (e.f i)).op)
-    letI := h i (by simpa using hi)
+    let := h i (by simpa using hi)
     infer_instance
   have hbop : ∀ i, e.op.BoundaryGE i → IsIso (HomologicalComplex.opcyclesMap φop (e.op.f i)) := by
     intro i hi
     have hc := hb i (by simpa using hi)
-    haveI : IsIso ((HomologicalComplex.cyclesMap φ (e.f i)).op) :=
+    have : IsIso ((HomologicalComplex.cyclesMap φ (e.f i)).op) :=
       (isIso_op_iff _).2 hc
-    letI : IsIso (K.opcyclesOpIso (e.f i)).hom :=
+    let : IsIso (K.opcyclesOpIso (e.f i)).hom :=
       (K.opcyclesOpIso (e.f i)).isIso_hom
     have hn : IsIso (HomologicalComplex.opcyclesMap φop (e.f i) ≫
         (K.opcyclesOpIso (e.f i)).hom) := by
@@ -80,8 +80,9 @@ lemma isIso_truncLEMap (e : c.Embedding c') [e.IsTruncLE]
       (HomologicalComplex.opcyclesMap φop (e.f i))
       (K.opcyclesOpIso (e.f i)).hom
       (K.opcyclesOpIso (e.f i)).isIso_hom hn
-  letI : IsIso (HomologicalComplex.truncGE'Map φop e.op) := HomologicalComplex.isIso_truncGEM' φop e.op hop hbop
-  haveI : IsIso (HomologicalComplex.truncGEMap φop e.op) := by
+  let : IsIso (HomologicalComplex.truncGE'Map φop e.op) :=
+    HomologicalComplex.isIso_truncGEM' φop e.op hop hbop
+  have : IsIso (HomologicalComplex.truncGEMap φop e.op) := by
     change IsIso ((e.op.extendFunctor Cᵒᵖ).map
       (HomologicalComplex.truncGE'Map φop e.op))
     apply Functor.map_isIso
@@ -140,7 +141,7 @@ noncomputable def truncLESucc (A : CochainComplex C ℤ) (n : ℕ) :
 
 @[simp] lemma truncLESucc_comp_ιTruncLE (A : CochainComplex C ℤ) (n : ℕ) :
     truncLESucc A n ≫ A.ιTruncLE ((n + 1 : ℕ) : ℤ) = A.ιTruncLE (n : ℤ) := by
-  letI := isIso_truncLEMap_ιTruncLE_succ A n
+  let := isIso_truncLEMap_ιTruncLE_succ A n
   rw [truncLESucc, Category.assoc, ← CochainComplex.ιTruncLE_naturality]
   simp
 

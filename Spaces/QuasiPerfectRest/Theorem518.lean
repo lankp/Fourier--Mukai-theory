@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.TensorUnit
@@ -16,8 +19,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 ## What is proved
 
-* `theorem_5_18`: **Theorem 5.18**, from tagged AxiomMath inputs only, as an adjunction of
-  functors `D_qc(Y) ⇄ D_qc(X)`:
+* `pushTensorQcHomDualizingAdjPullTensor`: **Theorem 5.18**, from tagged AxiomMath inputs only, as
+  an adjunction of functors `D_qc(Y) ⇄ D_qc(X)`:
   `tensorQcRight K₀ ⋙ pushQc f ⊣ pullQc f ⋙ tensorQc E`, `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`
   (`(qcHom adjY E).obj (dualizingQc f)`, the internal Hom of `D_qc(Y)` for a coherator `adjY`).
   This is the shape of the premise `adj518` of `Spaces/BaseChangeAdjoints/Transform.lean`
@@ -53,9 +56,10 @@ and `RingedSite.isPerfect_derivedStructureSheaf` (in the import closure).
 
 ## Non-vacuity
 
-The hypotheses are those of Lemma 5.10 together with a coherator of `Y`: `lemma_5_10_nonVacuity`,
-`lemma_5_11_nonVacuity` (`Spaces/QuasiPerfectRest/NonVacuity.lean`; an affine space, `f = 𝟙`,
-`E = 0`).
+The hypotheses are those of Lemma 5.10 together with a coherator of `Y`:
+`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
+`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`
+(`Spaces/QuasiPerfectRest/NonVacuity.lean`; an affine space, `f = 𝟙`, `E = 0`).
 -/
 
 noncomputable section
@@ -128,9 +132,11 @@ theorem isQuasiPerfect_qcHom_dualizing {Y X : AlgebraicSpaces B S hS} (f : Y ⟶
   have hplus : DplusQc Y (dualizingQc h08FA h0E55 f hf).obj :=
     dplusQc_upperTimes_obj_of_perf h08FA h0E55 h08FAb htr hGEt f hf hXqc (structureQcObj X) hP
   exact isQuasiPerfect_of_iso
-    (lemma_2_11_of_isPseudoCoherent h08F5 h0A8A adjY E (tensorQcRightQcHomAdj h08F5 adjY E) hEpc
+    (tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent h08F5 h0A8A adjY E
+        (tensorQcRightQcHomAdj h08F5 adjY E) hEpc
       (dualizingQc h08FA h0E55 f hf) hplus).symm
-    (lemma_5_10 h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt f hf hXqc
+    (isQuasiPerfect_sheafHomObj_upperTimes_of_perf h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb
+        htr hPq h09JB hGEt hpt f hf hXqc
       hE hEpc (structureQcObj X) hP)
 
 /-! ### Theorem 5.18 -/
@@ -148,7 +154,8 @@ def rhomUpperDualIso {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHo
     upperTimes h08FA h0E55 f hf ⋙
         qcHom adjY ((qcHom adjY E).obj (dualizingQc h08FA h0E55 f hf)) ≅
       pullQc h08F4 f ⋙ tensorQc h08F5 E :=
-  have h512 := proposition_5_12 (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA)
+  have h512 := isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (h08F4 := h08F4) (h08F5 := h08F5)
+      (h08FA := h08FA)
     (h0E55 := h0E55) (hassoc := hassoc) (hbraid := hbraid) (h08IN := h08IN) (hT := hT)
     (h0A8A := h0A8A) (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT)
     (h0AEC := h0AEC) (h0AED := h0AED) (hPq := hPq) f hf hXqc adjY
@@ -156,7 +163,8 @@ def rhomUpperDualIso {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHo
     ((qcHom adjY E).obj (dualizingQc h08FA h0E55 f hf))
     (isQuasiPerfect_qcHom_dualizing h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq
       h09JB hGEt hpt f hf hXqc adjY E hE hEpc) (structureQcObj X)
-  have hν := proposition_5_16 h08F5 h08FA h0E55 h08F4 h08IN hassoc hbraid hT h0A8A h06 hsuppT
+  have hν := isIso_bidualNu_of_isQuasiPerfect h08F5 h08FA h0E55 h08F4 h08IN hassoc hbraid hT h0A8A
+      h06 hsuppT
     h0AEC h0AED h0GFD h09M8 hPq f hf adjY E hE
   (qcHomUpperTimesIso hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 f adjY
       ((qcHom adjY E).obj (dualizingQc h08FA h0E55 f hf))
@@ -175,7 +183,8 @@ as functors `D_qc(Y) ⇄ D_qc(X)`.  `𝐑𝓗om` is the internal Hom of `D_qc(Y)
 of `Y`.  GL26's proof: `pushTensorQcHomAdj` for `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`, with its right adjoint
 `𝐑𝓗om(K₀, f^×(-))` replaced by `E ⊗^L Lf^*(-)` (`rhomUpperDualIso`: Propositions 5.12, 5.16,
 Lemma 5.10). -/
-def theorem_5_18 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+def pushTensorQcHomDualizingAdjPullTensor {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom
+    hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
     (adjY : (Dqc Y).ι ⊣ Q) (E : (Dqc Y).FullSubcategory) (hE : IsQuasiPerfect f E.obj)
     (hEpc : IsPseudoCoherent Y E.obj) :

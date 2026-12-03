@@ -87,7 +87,7 @@ lemma exists_derived_from_single_projective
     HF.hom.app ((HomologicalComplex.single C (.up ℤ) 0).obj P) ≫
         eH.hom ≫ ρ ≫ (DerivedCategory.homologyFunctor C 0).map e.inv ≫ HF.hom.app K =
       HF.hom.app ((HomologicalComplex.single C (.up ℤ) 0).obj P) ≫ eH.hom ≫ q := by
-        simp only [q, H, Functor.mapIso_inv, Category.assoc]
+        simp only [q, H, Functor.mapIso_inv]
     _ = HF.hom.app ((HomologicalComplex.single C (.up ℤ) 0).obj P) ≫
         HomologicalComplex.homologyMap h 0 := by rw [hmap]
     _ = (DerivedCategory.homologyFunctor C 0).map (DerivedCategory.Q.map h) ≫

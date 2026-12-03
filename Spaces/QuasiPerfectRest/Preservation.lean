@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.BaseChange.Inputs
 import StacksFrontier.CategoryTheory.Sites.Cohomology.Perfect.DistinguishedTrianglesGeneral
@@ -12,15 +15,16 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **Proposition 5.6** (`prop:preservation_of_perfect`): let `S` be a quasi-compact quasi-separated
   algebraic space, `f_i : Y_i ⟶ S` morphisms of quasi-compact quasi-separated algebraic spaces and
   `p_i` the projections of `Y₁ ×_S Y₂`.  For `E ∈ D_qc(Y₁ ×_S Y₂)`: `E` is `p₂`-quasi-perfect iff
-  `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)` (`proposition_5_6`).
+  `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)` (`isQuasiPerfect_snd_iff_perf_transformOver_obj`).
 
 ## What is proved
 
-`proposition_5_6`, GL26's statement, **conditional on GL26 Lemma 5.4** (`lem:neeman2023cor5_10`,
-the box product of compact generators is a compact generator) in the form of its statement
-`BoxGeneration.Lemma54Statement`, which is proved unconditionally in `SpacesVerified`
-(`SpacesVerified.lemma_5_4_unconditional`); in `Spaces` it is a hypothesis.  The implication
-(1) ⇒ (2) (`proposition_5_6_mp`) does not use it.
+`isQuasiPerfect_snd_iff_perf_transformOver_obj`, GL26's statement, **conditional on GL26 Lemma 5.4**
+(`lem:neeman2023cor5_10`, the box product of compact generators is a compact generator) in the form
+of its statement `BoxGeneration.BoxObjIsCompactGeneratorQcStatement`, which is proved
+unconditionally in `SpacesVerified` (`SpacesVerified.lemma_5_4_unconditional`); in `Spaces` it is a
+hypothesis.  The implication (1) ⇒ (2) (`perf_transformOver_obj_of_isQuasiPerfect_snd`) does not use
+it.
 
 `isQuasiPerfect_of_compactGenerator`: for a quasi-compact quasi-separated morphism `f : Y ⟶ X` of
 quasi-compact quasi-separated spaces, `E ∈ D_qc(Y)` is `f`-quasi-perfect as soon as
@@ -47,10 +51,10 @@ GL26 cites 09SR and 09M8), and the property holds for every perfect object.
 
 ## Inputs
 
-`BoxGeneration.Lemma54Statement` (hypothesis, proved in `SpacesVerified`); AxiomMath inputs:
-`Spaces.Tag06UQInput`, `Spaces.Tag08F5Input`, `Spaces.Tag08FAInput`, `BaseChange.Tag08INInput`,
-`QuasiPerfect.Tag09JBInput`, `LP26.Tag09M8Input`, `LP26.PerfectQcohInput`,
-`LP26.PerfectPullbackInput`, `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`,
+`BoxGeneration.BoxObjIsCompactGeneratorQcStatement` (hypothesis, proved in `SpacesVerified`);
+AxiomMath inputs: `Spaces.Tag06UQInput`, `Spaces.Tag08F5Input`, `Spaces.Tag08FAInput`,
+`BaseChange.Tag08INInput`, `QuasiPerfect.Tag09JBInput`, `LP26.Tag09M8Input`,
+`LP26.PerfectQcohInput`, `LP26.PerfectPullbackInput`, `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`,
 `LP26.QuasiCompactSourceInput`, `Supported.SupportTriangulatedInput`, `Supported.Tag08F3Input`,
 `Supported.Tag0AECInput`, `Supported.Tag0AEDInput`, `Supported.Tag0GFDInput`.
 -/
@@ -205,7 +209,8 @@ theorem isQuasiPerfect_of_compactGenerator {Y X : AlgebraicSpaces B S hS} (f : Y
         (Dbcoh.forall_shift_hom_eq_zero_iff Y Set.univ G' F n).1 (hF n) g
     exact IsZero.of_full_of_faithful_of_isZero (ιZ Y Set.univ) F h0
   -- the thick envelope of `G` is `Perf(Y)`
-  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hYqc hZ hYqs Set.univ hT hTc G' hGp hGg
+  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hYqc hZ hYqs
+    Set.univ hT hTc G' hGp hGg
   have hle : (ObjectProperty.singleton G').triangEnvelope ≤ pushTensorPerfZ f E := by
     rw [ObjectProperty.triangEnvelope_le_iff, ObjectProperty.singleton_le_iff]
     exact h
@@ -231,7 +236,7 @@ def transformObjIso (E : D B S hS (pullback f₁ f₂)) (A : D B S hS Y₁) :
 
 /-- **Proposition 5.6, (1) ⇒ (2)** (`prop:preservation_of_perfect`): if `E` is
 `p₂`-quasi-perfect, then `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`. -/
-theorem proposition_5_6_mp (hpp : LP26.PerfectPullbackInput B S hS)
+theorem perf_transformOver_obj_of_isQuasiPerfect_snd (hpp : LP26.PerfectPullbackInput B S hS)
     {E : D B S hS (pullback f₁ f₂)} (hE : IsQuasiPerfect (pullback.snd f₁ f₂) E)
     (A : D B S hS Y₁) (hA : Perf Y₁ A) : Perf Y₂ ((transformOver f₁ f₂ E).obj A) :=
   RingedSite.IsPerfect.of_iso _ (hE.2 _ (hpp (pullback.fst f₁ f₂) A hA))
@@ -249,18 +254,20 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 include h06 h08F5 h08FA h08IN h09JB h09M8 hPq hpp h073B h073B2 hsrc hsuppT h08F3 h0AEC h0AED
   h0GFD in
 /-- **Proposition 5.6** (`prop:preservation_of_perfect`), **conditional on Lemma 5.4**
-(`h54 : BoxGeneration.Lemma54Statement`, proved in `SpacesVerified`; module docstring).  Let `S'`
-be a quasi-compact quasi-separated algebraic space and `f_i : Y_i ⟶ S'` morphisms from
-quasi-compact quasi-separated spaces.  For `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₂`-quasi-perfect iff
-`Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`. -/
-theorem proposition_5_6 (h54 : Lemma54Statement (S := S) (hS := hS) hZ)
+(`h54 : BoxGeneration.BoxObjIsCompactGeneratorQcStatement`, proved in `SpacesVerified`; module
+docstring).  Let `S'` be a quasi-compact quasi-separated algebraic space and `f_i : Y_i ⟶ S'`
+morphisms from quasi-compact quasi-separated spaces.  For `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is
+`p₂`-quasi-perfect iff `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`. -/
+theorem isQuasiPerfect_snd_iff_perf_transformOver_obj
+    (h54 : BoxObjIsCompactGeneratorQcStatement (S := S) (hS := hS)
+    hZ)
     (hS'qc : IsQuasiCompactSpace B S hS S'.1) (hS'qs : IsAbsolutelyQuasiSeparated B S hS hZ S'.1)
     (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
     (hY₂qc : IsQuasiCompactSpace B S hS Y₂.1) (hY₂qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₂.1)
     (E : D B S hS (pullback f₁ f₂)) (hE : Dqc _ E) :
     IsQuasiPerfect (pullback.snd f₁ f₂) E ↔
       ∀ A : D B S hS Y₁, Perf Y₁ A → Perf Y₂ ((transformOver f₁ f₂ E).obj A) := by
-  refine ⟨fun h => proposition_5_6_mp f₁ f₂ hpp h, fun h => ?_⟩
+  refine ⟨fun h => perf_transformOver_obj_of_isQuasiPerfect_snd f₁ f₂ hpp h, fun h => ?_⟩
   obtain ⟨hWqc, hWqs⟩ := pullback_isQcqs f₁ f₂ hZ h073B h073B2 hsrc hS'qs hY₁qc hY₁qs hY₂qc hY₂qs
   have hp₂qc : IsQuasiCompact B S hS (pullback.snd f₁ f₂).hom :=
     h073B hZ Y₂.2 hY₂qs hWqc (pullback.snd f₁ f₂).hom

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Functors
 
 /-!
@@ -19,12 +22,20 @@ smallEtaleProjectionFormulaMap B S hS f E K` and the `BaseChange.map …` of `Fl
 smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w E` all hold by `rfl`, and
 `CompIsoAgreeInput B S hS` is `fun f g => smallEtaleDerivedModulePullbackCompIso_eq B S hS f g`.
 
-| local definition | AxiomMath definition (body copied) | AxiomMath file |
-|---|---|---|
-| `modulesCompTransport` | `AlgebraicGeometry.Space.pullbackModulesCompTransport` | `Spaces/SmallEtaleDerivedModuleAdjunction.lean` |
-| `derivedPullbackIsoOfModulesIso` | `Stacks.Cohomology.DerivedPullbackCompositionOfToposHom.derivedPullbackIsoOfPullbackModulesIso` (at small étale topoi) | `CategoryTheory/Sites/Cohomology/DerivedPullback/PullbackModulesIsoDerivedPullback.lean` |
-| `moduleCompIso` | `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso` | `Spaces/SmallEtaleDerivedModuleAdjunction.lean` |
-| `projectionFormulaMap` | `AlgebraicGeometry.Space.smallEtaleProjectionFormulaMap` (= `CategoryTheory.adjunctionTensorMap` at Stacks 07A4) | `Spaces/SmallEtaleDerivedProjectionFormula.lean`, `CategoryTheory/Adjunction/ProjectionFormulaMap.lean` |
+* `modulesCompTransport` — AxiomMath definition (body copied):
+  `AlgebraicGeometry.Space.pullbackModulesCompTransport`; AxiomMath file:
+  `Spaces/SmallEtaleDerivedModuleAdjunction.lean`
+* `derivedPullbackIsoOfModulesIso` — AxiomMath definition (body copied):
+  `Stacks.Cohomology.DerivedPullbackCompositionOfToposHom.derivedPullbackIsoOfPullbackModulesIso`
+  (at small étale topoi); AxiomMath file:
+  `CategoryTheory/Sites/Cohomology/DerivedPullback/PullbackModulesIsoDerivedPullback.lean`
+* `moduleCompIso` — AxiomMath definition (body copied):
+  `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso`; AxiomMath file:
+  `Spaces/SmallEtaleDerivedModuleAdjunction.lean`
+* `projectionFormulaMap` — AxiomMath definition (body copied):
+  `AlgebraicGeometry.Space.smallEtaleProjectionFormulaMap` (= `CategoryTheory.adjunctionTensorMap`
+  at Stacks 07A4); AxiomMath file: `Spaces/SmallEtaleDerivedProjectionFormula.lean`,
+  `CategoryTheory/Adjunction/ProjectionFormulaMap.lean`
 
 **Spelling.**  All statements here are elaborated, like `Spaces/AxiomMathInputs.lean`, in the
 instance environment of `Spaces` (`SheafOfModules.instAbelian`), and use the `Spaces` names
@@ -38,16 +49,20 @@ Also written by their bodies, inline: `smallEtaleDerivedModuleAdjunction B S hS 
 `derivedAdjunction … (smallEtaleRingedToposHom B S hS f)`, which is also the body of
 `smallEtaleDerivedAdjunction B S hS f` = `Spaces.pullPushAdj f`, used here),
 `smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' w` (body
-`smallEtaleDerivedModulePullbackCompIso B S hS g' f ≪≫ smallEtaleDerivedModulePullbackCongr B S hS w`),
-`smallEtaleDerivedModulePullbackCongr B S hS h` (body `eqToIso (congrArg (fun f ↦ …) h)`),
+`smallEtaleDerivedModulePullbackCompIso B S hS g' f ≪≫ smallEtaleDerivedModulePullbackCongr B S hS
+w`), `smallEtaleDerivedModulePullbackCongr B S hS h` (body `eqToIso (congrArg (fun f ↦ …) h)`),
 `smallEtaleDerivedModuleBaseChangeMap` (body `Stacks.CategoryTheory.BaseChange.map …`) and
 `QcohDerived B S hS X` (= `Spaces.Dqc X`, as in `Spaces/AxiomMathInputs.lean`).
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `CompIsoAgreeInput` | 0D6D (two spellings agree) | `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_eq` | `Spaces/Morphisms/PseudoCoherent/DerivedPullbackCompositionAgree.lean` |
-| `FlatBaseChangeInput` | 0A1K at `𝒪_X` (flat base change, `f` flat) | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isFlat` | `Spaces/Perfect/CohomologyBaseChangeIso.lean` |
-| `Tag08INInput` | 08IN (projection formula) | `AlgebraicGeometry.Space.isIso_smallEtaleProjectionFormulaMap` | `Spaces/SmallEtaleProjectionFormulaIso.lean` |
+* `CompIsoAgreeInput` — Stacks: 0D6D (two spellings agree); AxiomMath declaration:
+  `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_eq`; AxiomMath file:
+  `Spaces/Morphisms/PseudoCoherent/DerivedPullbackCompositionAgree.lean`
+* `FlatBaseChangeInput` — Stacks: 0A1K at `𝒪_X` (flat base change, `f` flat); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isFlat`; AxiomMath file:
+  `Spaces/Perfect/CohomologyBaseChangeIso.lean`
+* `Tag08INInput` — Stacks: 08IN (projection formula); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleProjectionFormulaMap`; AxiomMath file:
+  `Spaces/SmallEtaleProjectionFormulaIso.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/` or `StacksFrontier/`, AxiomMath commit
 `f56a316`.)
@@ -166,17 +181,16 @@ def CompIsoAgreeInput : Prop :=
   ∀ {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z),
     moduleCompIso f g = smallEtaleDerivedPullbackCompIsoOfTwoIso B S hS f g
 
-/-- **Flat base change for a flat pushed morphism** (Stacks 0A1K at `𝒢 = 𝒪_X`, a case of
-Stacks 08IR): for a cartesian square `g' ≫ f = f' ≫ g` of algebraic spaces with `f` flat,
-quasi-compact and quasi-separated, the base change map `Lg^* Rf_* E ⟶ Rf'_* L(g')^* E` is an
-isomorphism for `E ∈ D_qc(X)`.  AxiomMath:
-`AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isFlat`
+/-- **Flat base change for a flat pushed morphism** (Stacks 0A1K at `𝒢 = 𝒪_X`, a case of Stacks
+08IR): for a cartesian square `g' ≫ f = f' ≫ g` of algebraic spaces with `f` flat, quasi-compact and
+quasi-separated, the base change map `Lg^* Rf_* E ⟶ Rf'_* L(g')^* E` is an isomorphism for
+`E ∈ D_qc(X)`.  AxiomMath: `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isFlat`
 (`Spaces/Perfect/CohomologyBaseChangeIso.lean`), verbatim, with
 `smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' sq.w E` written out by its body
 `Stacks.CategoryTheory.BaseChange.map (smallEtaleDerivedModuleAdjunction B S hS f)
 (smallEtaleDerivedModuleAdjunction B S hS f') (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-(smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w) E` and the four definitions in it by
-their bodies (module docstring), and `QcohDerived B S hS X` by `Dqc X`. -/
+(smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w) E` and the four definitions in it
+by their bodies (module docstring), and `QcohDerived B S hS X` by `Dqc X`. -/
 def FlatBaseChangeInput : Prop :=
   ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
     {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (_hfqc : IsQuasiCompact B S hS f.hom)

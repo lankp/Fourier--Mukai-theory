@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Equivalences.Intrinsic
 import Spaces.DescentAscent.Lemma109
 import Spaces.Dbcoh.Converse
@@ -78,7 +81,7 @@ theorem dminusCoh_shift (hiso : LP26.CoherentOfIsoInput B S hS) {X : AlgebraicSp
 
 section Noetherian
 
-variable (h61 : Lemma61Statement B S hS)
+variable (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
   (h06 : Tag06UQInput B S hS) (hsuppT : SupportTriangulatedInput B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hPq : LP26.PerfectQcohInput B S hS)
@@ -143,7 +146,7 @@ end Noetherian
 
 section Equivalence
 
-variable (h61 : Lemma61Statement B S hS)
+variable (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
   (h06 : Tag06UQInput B S hS) (hsuppT : SupportTriangulatedInput B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hPq : LP26.PerfectQcohInput B S hS)

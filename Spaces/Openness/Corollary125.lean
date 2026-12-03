@@ -111,7 +111,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -130,7 +130,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
@@ -223,7 +223,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -242,7 +242,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
@@ -280,9 +280,11 @@ theorem fFOrEquivOn_dbCoh_baseChange_and_surjective_descent (h1012 : AscentDbCoh
   -- `L(t')^*K` over `T` satisfies the hypotheses (Corollary 6.18)
   have hKtq : Dqc _ (baseChangeKernel f₁ f₂ t K) := h4 (cubeMap f₁ f₂ t) K hKq
   have hKtpc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 (cubeMap f₁ f₂ t) K hKpc
-  have hKt₁ := corollary_6_18_fst h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
+  have hKt₁ := isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace h4 h5 hFA h08FAb h08IR hIN hZ
+      h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h1
-  have hKt₂ := corollary_6_18_snd h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
+  have hKt₂ := isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace h4 h5 hFA h08FAb h08IR hIN hZ
+      h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hS := ffLocus_eq_univ_iff h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO

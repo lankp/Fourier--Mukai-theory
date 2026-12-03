@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.InternalHom.TensorHom
 import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.DerivedBidualNaturality
 import FourierMukai.Tags.Attribute
@@ -6,17 +9,17 @@ import FourierMukai.Tags.Attribute
 /-!
 # GL26 Lemma 2.10 (`lem:rhom_tensor_morphism`): naturality in `K` and `M`
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2,
-**Lemma 2.10**: for `K` perfect and `L, M ∈ D(X)` a *functorial* isomorphism
-`K ⊗^L R𝓗om(M, L) ≅ R𝓗om(R𝓗om(K, M), L)`.  `TensorHom.lean` constructs it (`lemma_2_10`) as an
-isomorphism of functors of `L`.  Here it is shown natural in the two other variables:
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2, **Lemma
+2.10**: for `K` perfect and `L, M ∈ D(X)` a *functorial* isomorphism
+`K ⊗^L R𝓗om(M, L) ≅ R𝓗om(R𝓗om(K, M), L)`.  `TensorHom.lean` constructs it (`tensorSheafHomIso`) as
+an isomorphism of functors of `L`.  Here it is shown natural in the two other variables:
 
-* `lemma_2_10_naturality_M`: for `m : M' ⟶ M`, the square with `K ⊗ R𝓗om(m, L)` and
+* `tensorSheafHomIsoApp_naturality_M`: for `m : M' ⟶ M`, the square with `K ⊗ R𝓗om(m, L)` and
   `R𝓗om(R𝓗om(K, m), L)` commutes (both sides are contravariant in `M`);
-* `lemma_2_10_naturality_K`: for `k : K ⟶ K'` between perfect objects, the square with
+* `tensorSheafHomIsoApp_naturality_K`: for `k : K ⟶ K'` between perfect objects, the square with
   `k ⊗ R𝓗om(M, L)` and `R𝓗om(R𝓗om(k, M), L)` commutes (both sides are covariant in `K`).
 
-Together with `lemma_2_10_naturality` (in `L`) this is GL26's "functorial" in all three
+Together with `tensorSheafHomIsoApp_naturality` (in `L`) this is GL26's "functorial" in all three
 variables (`K` ranging over perfect objects, as in the lemma).
 
 ## Proof
@@ -358,12 +361,13 @@ theorem whiskerRight_comp_whiskerLeft {A B C : Type*} [Category A] [Category B] 
 /-- **Lemma 2.10** (`lem:rhom_tensor_morphism`), **naturality in `M`**, as an equation of natural
 transformations of functors of `L`: for `m : M' ⟶ M`,
 `(K ⊗ R𝓗om(m, -)) ≫ φ_{K,M'} = φ_{K,M} ≫ R𝓗om(R𝓗om(K, m), -)`. -/
-theorem lemma_2_10_hom_naturality_M (K : D B S hS X) (hK : Perf X K) {M' M : D B S hS X}
+theorem tensorSheafHomIso_hom_naturality_M (K : D B S hS X) (hK : Perf X K) {M' M : D B S hS X}
     (m : M' ⟶ M) :
     Functor.whiskerRight ((sheafHom X).map m.op) ((tensor X).obj K) ≫
-        (lemma_2_10 K M' hK).hom =
-      (lemma_2_10 K M hK).hom ≫ (sheafHom X).map (((sheafHom X).obj (op K)).map m).op := by
-  simp only [lemma_2_10, Iso.trans_hom, Functor.isoWhiskerLeft_hom, conjugateIsoEquiv_apply_hom]
+        (tensorSheafHomIso K M' hK).hom =
+      (tensorSheafHomIso K M hK).hom ≫ (sheafHom X).map (((sheafHom X).obj (op K)).map m).op := by
+  simp only [tensorSheafHomIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
+      conjugateIsoEquiv_apply_hom]
   rw [← Category.assoc, whiskerRight_comp_whiskerLeft]
   simp only [Category.assoc]
   congr 1
@@ -372,7 +376,8 @@ theorem lemma_2_10_hom_naturality_M (K : D B S hS X) (hK : Perf X K) {M' M : D B
   congr 1
   ext A
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.flip_map_app,
-    lemma_2_10_leftAdjointIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom,
+    tensorSheafHomObjIsoTensorDualTensor, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom,
+        Iso.app_hom,
     Category.assoc, Functor.flip_obj_obj]
   rw [← tensorAssoc_inv_naturality_right, ← Functor.map_comp_assoc,
     ← (sheafHomIsoTensorDualLeft K hK).hom.naturality m, Functor.map_comp_assoc]
@@ -387,12 +392,13 @@ theorem map_square {C C' : Type*} [Category C] [Category C'] (F : C ⥤ C') {a b
 /-- **Lemma 2.10** (`lem:rhom_tensor_morphism`), **naturality in `K`**, as an equation of natural
 transformations of functors of `L`: for `k : K ⟶ K'` between perfect objects,
 `(k ⊗ R𝓗om(M, -)) ≫ φ_{K',M} = φ_{K,M} ≫ R𝓗om(R𝓗om(k, M), -)`. -/
-theorem lemma_2_10_hom_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : Perf X K')
+theorem tensorSheafHomIso_hom_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : Perf X K')
     (k : K ⟶ K') (M : D B S hS X) :
     Functor.whiskerLeft ((sheafHom X).obj (op M)) ((tensor X).map k) ≫
-        (lemma_2_10 K' M hK').hom =
-      (lemma_2_10 K M hK).hom ≫ (sheafHom X).map (((sheafHom X).map k.op).app M).op := by
-  simp only [lemma_2_10, Iso.trans_hom, Functor.isoWhiskerLeft_hom, conjugateIsoEquiv_apply_hom]
+        (tensorSheafHomIso K' M hK').hom =
+      (tensorSheafHomIso K M hK).hom ≫ (sheafHom X).map (((sheafHom X).map k.op).app M).op := by
+  simp only [tensorSheafHomIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
+      conjugateIsoEquiv_apply_hom]
   have hα : (tensor X).map k ≫ (((tensorBraiding X).app K').hom ≫
       (sheafHomDualIsoTensorRight K' hK').symm.hom) =
       (((tensorBraiding X).app K).hom ≫ (sheafHomDualIsoTensorRight K hK).symm.hom) ≫
@@ -411,7 +417,8 @@ theorem lemma_2_10_hom_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : P
   have hι := NatTrans.congr_app (sheafHomIsoTensorDualLeft_naturality hK hK' k) M
   simp only [NatTrans.comp_app] at hι
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.flip_map_app,
-    lemma_2_10_leftAdjointIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom,
+    tensorSheafHomObjIsoTensorDualTensor, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom,
+        Iso.app_hom,
     Category.assoc, Functor.flip_obj_obj, Functor.flip_obj_map]
   rw [← tensorAssoc_inv_naturality_middle (dualMap k) M A]
   exact map_square _ _ _ _ _ _ hι.symm
@@ -424,12 +431,12 @@ theorem lemma_2_10_hom_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : P
 
 with vertical maps `K ⊗ R𝓗om(m, L)` and `R𝓗om(R𝓗om(K, m), L)` commutes. -/
 @[paper GL26 "lem:rhom_tensor_morphism" "(naturality in M)"]
-theorem lemma_2_10_naturality_M (K : D B S hS X) (hK : Perf X K) {M' M : D B S hS X}
+theorem tensorSheafHomIsoApp_naturality_M (K : D B S hS X) (hK : Perf X K) {M' M : D B S hS X}
     (m : M' ⟶ M) (L : D B S hS X) :
-    ((tensor X).obj K).map (((sheafHom X).map m.op).app L) ≫ (lemma_2_10_app K M' L hK).hom =
-      (lemma_2_10_app K M L hK).hom ≫
+    ((tensor X).obj K).map (((sheafHom X).map m.op).app L) ≫ (tensorSheafHomIsoApp K M' L hK).hom =
+      (tensorSheafHomIsoApp K M L hK).hom ≫
         ((sheafHom X).map (((sheafHom X).obj (op K)).map m).op).app L :=
-  NatTrans.congr_app (lemma_2_10_hom_naturality_M K hK m) L
+  NatTrans.congr_app (tensorSheafHomIso_hom_naturality_M K hK m) L
 
 /-- **Lemma 2.10** (`lem:rhom_tensor_morphism`), **naturality in `K`**: for `k : K ⟶ K'` between
 perfect objects, the square
@@ -439,11 +446,11 @@ perfect objects, the square
 
 with vertical maps `k ⊗ R𝓗om(M, L)` and `R𝓗om(R𝓗om(k, M), L)` commutes. -/
 @[paper GL26 "lem:rhom_tensor_morphism" "(naturality in K)"]
-theorem lemma_2_10_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : Perf X K')
+theorem tensorSheafHomIsoApp_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : Perf X K')
     (k : K ⟶ K') (M L : D B S hS X) :
-    ((tensor X).map k).app (sheafHomObj M L) ≫ (lemma_2_10_app K' M L hK').hom =
-      (lemma_2_10_app K M L hK).hom ≫
+    ((tensor X).map k).app (sheafHomObj M L) ≫ (tensorSheafHomIsoApp K' M L hK').hom =
+      (tensorSheafHomIsoApp K M L hK).hom ≫
         ((sheafHom X).map (((sheafHom X).map k.op).app M).op).app L :=
-  NatTrans.congr_app (lemma_2_10_hom_naturality_K hK hK' k M) L
+  NatTrans.congr_app (tensorSheafHomIso_hom_naturality_K hK hK' k M) L
 
 end RelativeFM.Spaces

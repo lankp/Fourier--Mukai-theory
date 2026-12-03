@@ -1137,8 +1137,8 @@ theorem isIso_edsAdj_unit_counit_and_preserves_isLE_isGE (hWZ : W ⊆ (Set.range
   have hG := isLE_isGE_rightAdjoint_of_equivalence _ _ adj hle hge
   exact ⟨inferInstance, inferInstance, fun E n => ⟨hle E n, hge E n⟩, hG⟩
 
--- The elaboration of the `t`-exactness goals is slow (large instance terms).
 set_option maxHeartbeats 400000 in
+-- The elaboration of the `t`-exactness goals is slow (large instance terms).
 include h08GGu h08GGc in
 /-- **Lemma A.6** (`lem:etale_nbhd_preferred_class_equivalences`), clause (1), over algebraic
 spaces.  Let `(U ⊆ X, f : V ⟶ X)` be an elementary distinguished square (Stacks 08GM) with `X`
@@ -1170,8 +1170,8 @@ theorem isIso_edsAdj_unit_counit_and_tExact (hWZ : W ⊆ (Set.range (pointsMap B
   · exact Functor.RightTExact.mk _ _ _ fun F _ => (hR F 0).1 inferInstance
   · exact Functor.LeftTExact.mk _ _ _ fun F _ => (hR F 0).2 inferInstance
 
--- The elaboration of the `t`-exactness goals is slow (large instance terms).
 set_option maxHeartbeats 400000 in
+-- The elaboration of the `t`-exactness goals is slow (large instance terms).
 include h08GGu h08GGc in
 /-- **Lemma A.6** (`lem:etale_nbhd_preferred_class_equivalences`), clause (2): the equivalence of
 `isIso_edsAdj_unit_counit_and_tExact` restricts to the bounded objects `D^b_{qc,W}(X)` and

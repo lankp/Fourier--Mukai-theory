@@ -33,16 +33,16 @@ abbrev stageComplex (s : Finset ι) (c : ℤ) (i : ι) : CochainComplex (ModuleC
 
 instance stageComplex_isKProjective (s : Finset ι) (c : ℤ) (i : ι) :
     (stageComplex A s c i).IsKProjective := by
-  letI : Projective (stageModule A s i) := by
+  let : Projective (stageModule A s i) := by
     by_cases hi : i ∈ s
-    · letI := stageModule_subsingleton_of_mem A s i hi
+    · let := stageModule_subsingleton_of_mem A s i hi
       exact (ModuleCat.isZero_of_subsingleton _).projective
     · rw [stageModule, ite_eq_right hi]
       infer_instance
-  letI : (stageComplex A s c i).IsStrictlyLE c := by
+  let : (stageComplex A s c i).IsStrictlyLE c := by
     dsimp [stageComplex]
     infer_instance
-  letI : ∀ n, Projective ((stageComplex A s c i).X n) := by
+  let : ∀ n, Projective ((stageComplex A s c i).X n) := by
     intro n
     dsimp [stageComplex]
     infer_instance
@@ -81,7 +81,8 @@ on the nonzero indices. -/
 abbrev stageTailCofan (s : Finset ι) (c : ℤ) : Cofan (fun i => (stageComplex A s c i).X c) :=
   Cofan.mk (ModuleCat.of A (Tail s →₀ A)) (stageTailLeg A s c)
 
-private def stageTailDesc (s : Finset ι) (c : ℤ) (t : Cofan (fun i => (stageComplex A s c i).X c)) :
+private def stageTailDesc (s : Finset ι) (c : ℤ)
+    (t : Cofan (fun i => (stageComplex A s c i).X c)) :
     (Tail s →₀ A) →ₗ[A] t.pt := by
   classical
   exact Finsupp.lsum A (fun j : Tail s =>
@@ -93,19 +94,20 @@ def stageTailCofanIsColimit (s : Finset ι) (c : ℤ) : IsColimit (stageTailCofa
   refine Cofan.IsColimit.mk _ (fun t => ModuleCat.ofHom (stageTailDesc A s c t)) ?_ ?_
   · intro t i
     by_cases hi : i ∈ s
-    · letI : Subsingleton (stageModule A s i) :=
+    · let : Subsingleton (stageModule A s i) :=
         stageModule_subsingleton_of_mem A s i hi
       have hz : IsZero ((stageComplex A s c i).X c) :=
         IsZero.of_iso (ModuleCat.isZero_of_subsingleton (stageModule A s i))
           (HomologicalComplex.singleObjXSelf (.up ℤ) c (stageModule A s i))
       exact hz.eq_of_src _ _
     · rw [← cancel_epi (stageCoordIso A s c ⟨i, hi⟩).inv]
-      simp only [stageTailCofan, cofan_mk_inj, stageTailLeg, hi, ↓reduceIte,
-        Category.assoc, Iso.inv_hom_id_assoc, Category.id_comp]
+      simp only [stageTailCofan, cofan_mk_inj, stageTailLeg, hi]
       apply ModuleCat.hom_ext
       apply LinearMap.ext
       intro x
-      simp [stageTailDesc, Finsupp.lsum_single, Category.assoc]
+      simp only [Cofan.mk_pt, ↓reduceDIte, stageTailDesc, Category.assoc, Iso.inv_hom_id_assoc,
+        ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, Finsupp.lsum_comp_lsingle,
+        LinearMap.toSpanSingleton_apply, LinearMap.coe_comp, Function.comp_apply]
       rw [← map_smul (t.inj i).hom x ((stageCoordIso A s c ⟨i, hi⟩).inv 1),
         ← map_smul (stageCoordIso A s c ⟨i, hi⟩).inv.hom x 1]
       simp
@@ -118,8 +120,7 @@ def stageTailCofanIsColimit (s : Finset ι) (c : ℤ) : IsColimit (stageTailCofa
     intro x
     have hj := hm j.1
     rw [← cancel_epi (stageCoordIso A s c j).inv] at hj
-    simp only [stageTailCofan, cofan_mk_inj, stageTailLeg, j.property,
-      ↓reduceIte, Category.assoc, Iso.inv_hom_id_assoc, Category.id_comp] at hj
+    simp only [stageTailCofan, cofan_mk_inj, stageTailLeg, j.property] at hj
     have hj' := congrArg (fun f : ModuleCat.of A A ⟶ t.pt => f x) hj
     simp only [Finsupp.lsum_symm_apply, LinearMap.comp_apply,
       ModuleCat.hom_ofHom] at hj' ⊢
@@ -139,7 +140,8 @@ def stageTailCofanIsColimit (s : Finset ι) (c : ℤ) : IsColimit (stageTailCofa
 
 /-- Identification of the degree-`c` term of the explicit coproduct with
 finite-support functions on its nonzero indices. -/
-def stageEvalIso (s : Finset ι) (c : ℤ) : (stageCoproduct A s c).X c ≅ ModuleCat.of A (Tail s →₀ A) :=
+def stageEvalIso (s : Finset ι) (c : ℤ) :
+    (stageCoproduct A s c).X c ≅ ModuleCat.of A (Tail s →₀ A) :=
   IsColimit.coconePointUniqueUpToIso (complexCoproductEvalCofan_isColimit (stageComplex A s c) c)
     (stageTailCofanIsColimit A s c)
 

@@ -85,7 +85,7 @@ variable (h08FA : Tag08FAInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)
 
 variable {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y}
   (sq : IsPullback g'.hom f'.hom f.hom g.hom)
-  (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+  (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
   {QY : D B S hS Y.obj ⥤ (Dqc Y.obj).FullSubcategory} (adjY : (Dqc Y.obj).ι ⊣ QY)
   {QY' : D B S hS Y'.obj ⥤ (Dqc Y'.obj).FullSubcategory} (adjY' : (Dqc Y'.obj).ι ⊣ QY')
 
@@ -129,7 +129,7 @@ def RelativeDualBaseChangeStatement (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08
     Statements.IsNoetherianSpace hZ X'.obj → Statements.IsNoetherianSpace hZ Y'.obj →
     Statements.IsProperHom f.hom → Statements.IsFlatHom f.hom →
     Statements.IsQuasiAffineHom g.hom →
-    ∀ (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+    ∀ (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
       {QY : D B S hS Y.obj ⥤ (Dqc Y.obj).FullSubcategory} (adjY : (Dqc Y.obj).ι ⊣ QY)
       {QY' : D B S hS Y'.obj ⥤ (Dqc Y'.obj).FullSubcategory} (adjY' : (Dqc Y'.obj).ι ⊣ QY')
       (E : (Dqc Y.obj).FullSubcategory), DbCoh Y.obj E.obj → IsRelativelyPerfect f.hom E.obj →

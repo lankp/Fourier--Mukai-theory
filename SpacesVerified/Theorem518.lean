@@ -12,7 +12,8 @@ Guisado Villalgordo–Lank (GL26), **Theorem 5.18** (`thm:adjoint_dqc_for_f-quas
 algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect and pseudo-coherent,
 `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) ⊣ E ⊗^L Lf^*(-)` on `D_qc`.
 
-It is `Spaces.QuasiPerfectRest.theorem_5_18` with every tagged input proved; the statement is that
+It is `Spaces.QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor` with every tagged input
+proved; the statement is that
 (an adjunction, hence a `def`).
 Non-vacuity: `theorem_5_18_nonVacuity` (`E = 0` is `f`-quasi-perfect and pseudo-coherent, for
 every `f`; for `f` one can take the identity of the base space over an affine locally Noetherian
@@ -43,7 +44,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom`, `X` quasi-compact) and
 `E ∈ D_qc(Y)` `f`-quasi-perfect and pseudo-coherent.  Then
 `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) ⊣ E ⊗^L Lf^*(-)` as functors `D_qc(Y) ⇄ D_qc(X)`
-(`Spaces.QuasiPerfectRest.theorem_5_18` with every input proved). -/
+(`Spaces.QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor` with every input proved). -/
 @[paper GL26 "thm:adjoint_dqc_for_f-quasi-perfect"]
 def theorem_5_18_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1)
@@ -54,7 +55,7 @@ def theorem_5_18_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
           ((qcHom adjY E).obj (dualizingQc (tag08FA B S hS) (tag0E55 B S hS) f hf)) ⋙
         Spaces.pushQc (tag08FA B S hS) f hf.qc hf.qs ⊣
       Spaces.pullQc (tag08F4 B S hS) f ⋙ Spaces.tensorQc (tag08F5 B S hS) E :=
-  QuasiPerfectRest.theorem_5_18 (hassoc := pullTensorAssoc B S hS)
+  QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor (hassoc := pullTensorAssoc B S hS)
     (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08IN := tag08IN B S hS)
     (h0CR4 := tag0CR4 B S hS) (h0A8A := tag0A8A B S hS) (h08FAb := tag08FABound B S hS)

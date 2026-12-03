@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Perfectness.Proposition
 import Spaces.NonVacuity
 import Spaces.Statements.Inputs
@@ -18,8 +21,9 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion of
 * **Every condition of Proposition 3.12 holds for the zero object**, which is perfect,
   pseudo-coherent and in `D^b_qc` (`conditions_of_isZero`); finite flat dimension holds for the
   zero object (`hasFiniteFlatDimension_of_isZero`) with no input.
-* **The hypotheses of Lemmas 3.1 and 3.3 hold together** over `Spec k` (`lemma_3_1_nonVacuity`,
-  `lemma_3_3_nonVacuity`).
+* **The hypotheses of Lemmas 3.1 and 3.3 hold together** over `Spec k`
+  (`dbqc_push_representative_nonVacuity`,
+  `dbqc_pull_representative_of_dbqc_tensorObj_push_nonVacuity`).
 -/
 
 noncomputable section
@@ -84,8 +88,9 @@ theorem conditions_of_isZero (hE : IsZero E) :
   have hF : FibreBounded X E := fun x => Dbqc_of_isZero (isZero_pull_obj x.hom hE)
   exact ⟨Perf_of_isZero hE, IsPseudoCoherent_of_isZero hE, Dbqc_of_isZero hE,
     hasFiniteFlatDimension_of_isZero hE,
-    fun x => Dbqc_of_isZero (isZero_tensorObj_left hE _), hF, proposition_3_12_4_4some hF,
-    proposition_3_12_4_4closed hF, proposition_3_12_4some_4someclosed (proposition_3_12_4_4some hF),
+    fun x => Dbqc_of_isZero (isZero_tensorObj_left hE _), hF, fibreBoundedSome_of_fibreBounded hF,
+    fibreBoundedClosed_of_fibreBounded hF, fibreBoundedSomeClosed_of_fibreBoundedSome
+        (fibreBoundedSome_of_fibreBounded hF),
     fun A _ => Dbqc_of_isZero (isZero_sheafHomObj_of_isZero hE A),
     fun x => Dbqc_of_isZero (isZero_sheafHomObj_of_isZero hE _),
     ⟨0, fun x => (DerivedCategory.isGE_iff _ 0).2 fun i _ =>
@@ -95,10 +100,10 @@ end Zero
 
 /-! ### Lemmas 3.1 and 3.3 -/
 
-/-- **Lemma 3.1, non-vacuity**: over the spectrum of a field `k`, the base space is
-quasi-compact and quasi-separated, it has a representative, and `0 ∈ D^b_qc(Spec k)`; so all
-hypotheses of `lemma_3_1` hold at once. -/
-theorem lemma_3_1_nonVacuity (k : Type u) [Field k] (B : BigFppfSite.{u})
+/-- **Lemma 3.1, non-vacuity**: over the spectrum of a field `k`, the base space is quasi-compact
+and quasi-separated, it has a representative, and `0 ∈ D^b_qc(Spec k)`; so all hypotheses of
+`dbqc_push_representative` hold at once. -/
+theorem dbqc_push_representative_nonVacuity (k : Type u) [Field k] (B : BigFppfSite.{u})
     (hk : B.Contains (Spec (.of k))) (hqs : AffineQuasiSeparatedInput B _ hk)
     (hZ : B.Contains (⊤_ Scheme.{u})) :
     IsQuasiCompactSpace B _ hk (baseSpace B _ hk).1 ∧
@@ -109,8 +114,10 @@ theorem lemma_3_1_nonVacuity (k : Type u) [Field k] (B : BigFppfSite.{u})
     fun _ => Dbqc_of_isZero (isZero_zero _)⟩
 
 /-- **Lemma 3.3, non-vacuity**: for every representative `x` of a point of `X`, the zero object
-satisfies the hypotheses of `lemma_3_3` (`0 ∈ D_qc(X)` and `0 ⊗^L Ri_*𝒪 ∈ D^b_qc(X)`). -/
-theorem lemma_3_3_nonVacuity {X : AlgebraicSpaces B S hS} (x : Representative X) :
+satisfies the hypotheses of `dbqc_pull_representative_of_dbqc_tensorObj_push` (`0 ∈ D_qc(X)` and
+`0 ⊗^L Ri_*𝒪 ∈ D^b_qc(X)`). -/
+theorem dbqc_pull_representative_of_dbqc_tensorObj_push_nonVacuity {X : AlgebraicSpaces B S hS} (x :
+    Representative X) :
     Dqc X 0 ∧ Dbqc X (tensorObj 0 ((push x.hom).obj (unitD x.space))) :=
   ⟨Dqc_of_isZero (isZero_zero _), Dbqc_of_isZero (isZero_tensorObj_left (isZero_zero _) _)⟩
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.Algebra.Category.Grp.FilteredColimits
 import Mathlib.Algebra.Category.Grp.Zero
@@ -152,7 +155,7 @@ noncomputable instance : (extensionByZero j).Faithful :=
 extension by zero. -/
 noncomputable instance restrictionPreservesFiniteLimits :
     PreservesFiniteLimits (Scheme.Modules.restrictFunctor j) := by
-  letI : PreservesLimitsOfSize.{u, u} (Scheme.Modules.restrictFunctor j) :=
+  let : PreservesLimitsOfSize.{u, u} (Scheme.Modules.restrictFunctor j) :=
     (extensionByZeroAdjunction j).rightAdjoint_preservesLimits
   infer_instance
 
@@ -161,7 +164,7 @@ pushforward.  Together with the preceding instance this says that `j^*` is
 exact; no separate flatness argument is needed. -/
 noncomputable instance restrictionPreservesFiniteColimits :
     PreservesFiniteColimits (Scheme.Modules.restrictFunctor j) := by
-  letI : PreservesColimitsOfSize.{u, u} (Scheme.Modules.restrictFunctor j) :=
+  let : PreservesColimitsOfSize.{u, u} (Scheme.Modules.restrictFunctor j) :=
     (restrictionPushforwardAdjunction j).leftAdjoint_preservesColimits
   infer_instance
 
@@ -170,7 +173,7 @@ right exact**: right exactness of `j_*` does not follow from flatness of `j`.
 Derived direct images of a non-affine open can be nonzero. -/
 noncomputable instance pushforwardPreservesFiniteLimits :
     PreservesFiniteLimits (Scheme.Modules.pushforward j) := by
-  letI : PreservesLimitsOfSize.{u, u} (Scheme.Modules.pushforward j) :=
+  let : PreservesLimitsOfSize.{u, u} (Scheme.Modules.pushforward j) :=
     (restrictionPushforwardAdjunction j).rightAdjoint_preservesLimits
   infer_instance
 
@@ -179,7 +182,7 @@ Left exactness is proved below using the stalk calculations behind Stacks
 Tags 00A6 and 00AB. -/
 noncomputable instance extensionByZeroPreservesFiniteColimits :
     PreservesFiniteColimits (extensionByZero j) := by
-  letI : PreservesColimitsOfSize.{u, u} (extensionByZero j) :=
+  let : PreservesColimitsOfSize.{u, u} (extensionByZero j) :=
     (extensionByZeroAdjunction j).leftAdjoint_preservesColimits
   infer_instance
 
@@ -527,7 +530,7 @@ theorem isIso_extensionByZeroAdjunction_counit (G : X.Modules)
   refine isIso_of_stalk_isIso φ fun x => ?_
   by_cases hx : x ∈ j.opensRange
   · rcases hx with ⟨u, rfl⟩
-    letI hR : IsIso ((Scheme.Modules.restrictFunctor j).map φ) :=
+    let hR : IsIso ((Scheme.Modules.restrictFunctor j).map φ) :=
       isIso_of_hom_comp_eq_id _ ((extensionByZeroAdjunction j).right_triangle_components G)
     have hF : IsIso (((Scheme.Modules.restrictFunctor j ⋙ Scheme.Modules.toPresheaf U) ⋙
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} u).map φ) := by

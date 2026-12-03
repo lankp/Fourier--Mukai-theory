@@ -79,7 +79,7 @@ theorem etaleChartBaseChange_of_isIso {Y X : Sp B S hS hZ} (f : Y ⟶ X) [IsIso 
   intro T YT U YU t t' fT v v' fU sqT _ _ _ sq hθ E
   have := isIso_of_isPullback_of_isIso sqT
   have := isIso_of_isPullback_of_isIso sq
-  have := (lemma_2_13 hZ h08F4 h08FA).isIso_beta_of_isIso (commSq_of_isPullback sq)
+  have := (dqcPullPushData hZ h08F4 h08FA).isIso_beta_of_isIso (commSq_of_isPullback sq)
     (upperTimesAdj h08F4 h08FA h0E55 fT) (upperTimesAdj h08F4 h08FA h0E55 fU)
   exact @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ this E
 
@@ -90,7 +90,7 @@ theorem affineBaseChange_of_isIso {Y X : Sp B S hS hZ} (f : Y ⟶ X) [IsIso f] :
   intro U YU W YW s s' fU c c' fW sqU _ _ sq hθ E
   have := isIso_of_isPullback_of_isIso sqU
   have := isIso_of_isPullback_of_isIso sq
-  have := (lemma_2_13 hZ h08F4 h08FA).isIso_beta_of_isIso (commSq_of_isPullback sq)
+  have := (dqcPullPushData hZ h08F4 h08FA).isIso_beta_of_isIso (commSq_of_isPullback sq)
     (upperTimesAdj h08F4 h08FA h0E55 fU) (upperTimesAdj h08F4 h08FA h0E55 fW)
   exact @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ this E
 

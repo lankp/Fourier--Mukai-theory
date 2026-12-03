@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Equivalences.Approximable
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Supported.Preferred
@@ -28,10 +31,10 @@ For a quasi-compact quasi-separated algebraic space `X` and a compact generator 
 
 ## Proof, and the boundedness hypotheses it uses
 
-The first statement is LP26 Lemma 5.9 (`lem:characterize_T-_c`, `LP26.standardMinusC_iff_isPseudoCoherent`: the
-pseudo-coherent objects of `D_qc(X)` are Neeman's `𝒯^-_c` for the standard `t`-structure) with
-"`F ∈ D^{≤ -n}`" replaced by a condition on `Hom` groups (`approximable_iff_minusC`).  The
-replacement uses two bounds for the standard `t`-structure:
+The first statement is LP26 Lemma 5.9 (`lem:characterize_T-_c`,
+`LP26.standardMinusC_iff_isPseudoCoherent`: the pseudo-coherent objects of `D_qc(X)` are Neeman's
+`𝒯^-_c` for the standard `t`-structure) with "`F ∈ D^{≤ -n}`" replaced by a condition on `Hom`
+groups (`approximable_iff_minusC`).  The replacement uses two bounds for the standard `t`-structure:
 
 * `G ∈ D^{≤ b}` for some `b`: `G` is perfect (Stacks 0AED) and a perfect object of `D(𝒪_X)`, `X`
   quasi-compact, is bounded above (`Supported.PerfectBoundedAboveInput`);
@@ -39,9 +42,10 @@ replacement uses two bounds for the standard `t`-structure:
   `D^{≥ A}`: GL26 Lemma A.9 (`lem:preferred_eq_class`), in the uniform form
   `Supported.detectsBelowUniformly_stdT_univ`.
 
-In `LP26.standardMinusC_iff_isPseudoCoherent`, Stacks 08HP (approximation by perfect complexes) is applied to `E`
-pseudo-coherent, as its statement requires; no object is assumed bounded below.  The statement is
-then transported along `D_{qc,|X|}(X) ≃ D_qc(X)` and along `Φ` (`approximable_map_iff`).
+In `LP26.standardMinusC_iff_isPseudoCoherent`, Stacks 08HP (approximation by perfect complexes) is
+applied to `E` pseudo-coherent, as its statement requires; no object is assumed bounded below.  The
+statement is then transported along `D_{qc,|X|}(X) ≃ D_qc(X)` and along `Φ`
+(`approximable_map_iff`).
 
 ## Relation to GL26
 
@@ -57,9 +61,9 @@ is the content of `approximable_iff_minusC`.
 
 ## Assumptions
 
-The tagged AxiomMath inputs of `LP26.standardMinusC_iff_isPseudoCoherent`, of `Supported.detectsBelowUniformly_stdT_univ`
-and of `BoxGeneration.exists_isCompactGeneratorQc`, together with
-`Supported.PerfectBoundedAboveInput`, `Properness.Tag08IKInput` (08IK) and
+The tagged AxiomMath inputs of `LP26.standardMinusC_iff_isPseudoCoherent`, of
+`Supported.detectsBelowUniformly_stdT_univ` and of `BoxGeneration.exists_isCompactGeneratorQc`,
+together with `Supported.PerfectBoundedAboveInput`, `Properness.Tag08IKInput` (08IK) and
 `LP26.CoherentOfIsoInput`; nothing else.
 -/
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.InternalHom.Pullback
 import Spaces.InternalHom.TensorHom
 import Spaces.NonVacuity
@@ -17,13 +20,15 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion of the statemen
   (`tensorQcRightQcHomAdj`).
 * **`Perf`, `IsPseudoCoherent`, `D_qc`, `D^+_qc`**: the zero object has all four
   (`Perf_of_isZero`, `IsPseudoCoherent_of_isZero`, `Dqc_of_isZero`, `DplusQc_of_isZero`).
-* **Invertibility of `ρ_f`** (hypothesis of `lemma_2_16_pseudoCoherent_of_isIso`): it holds at a
-  perfect, for instance zero, first argument (`Tag08I3PerfectInput`).
+* **Invertibility of `ρ_f`** (hypothesis of `isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`):
+  it holds at a perfect, for instance zero, first argument (`Tag08I3PerfectInput`).
 
-The theorems below exhibit every hypothesis of `lemma_2_11_of_isPseudoCoherent`, `lemma_2_10`,
-`lemma_2_16_perfect_qcqs` and `lemma_2_16_pseudoCoherent_of_isIso` at once.  Inputs used: the
-tagged inputs of the statements themselves, and `AffineQuasiSeparatedInput` (affine schemes are
-quasi-separated, `Spaces/Supported/Inputs.lean`) for the affine witness.
+The theorems below exhibit every hypothesis of
+`tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`, `tensorSheafHomIso`,
+`isIso_qcHomPullbackMap_coheratorAdj_of_perf` and
+`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` at once.  Inputs used: the tagged inputs of
+the statements themselves, and `AffineQuasiSeparatedInput` (affine schemes are quasi-separated,
+`Spaces/Supported/Inputs.lean`) for the affine witness.
 -/
 
 noncomputable section
@@ -61,9 +66,10 @@ theorem exists_coherator_affine (h0CR4 : Tag0CR4Input B S hS)
   exact ⟨_, ⟨coheratorAdj h0CR4 hZ _ hqc hqs'⟩⟩
 
 /-- **Non-vacuity of Lemma 2.11** (`lem:internal_hom`) with its last sentence: on every space `X`
-with a coherator, `E = L = 0` meets every hypothesis of `lemma_2_11_of_isPseudoCoherent`, with
-`R = qcHom adj E`. -/
-theorem lemma_2_11_nonVacuity (h : Tag08F5Input B S hS) (h0A8A : Tag0A8AInput B S hS)
+with a coherator, `E = L = 0` meets every hypothesis of
+`tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`, with `R = qcHom adj E`. -/
+theorem tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity (h : Tag08F5Input B S hS)
+    (h0A8A : Tag0A8AInput B S hS)
     {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q) :
     Nonempty (tensorQcRight h (zeroQc X) ⊣ qcHom adj (zeroQc X)) ∧
       IsPseudoCoherent X (zeroQc X).obj ∧ DplusQc X (zeroQc X).obj ∧
@@ -71,22 +77,24 @@ theorem lemma_2_11_nonVacuity (h : Tag08F5Input B S hS) (h0A8A : Tag0A8AInput B 
         sheafHomObj (zeroQc X).obj (zeroQc X).obj) :=
   ⟨⟨tensorQcRightQcHomAdj h adj _⟩, IsPseudoCoherent_of_isZero (isZero_zero _),
     DplusQc_of_isZero (isZero_zero _),
-    ⟨lemma_2_11_of_isPseudoCoherent h h0A8A adj _ (tensorQcRightQcHomAdj h adj _)
+    ⟨tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent h h0A8A adj _ (tensorQcRightQcHomAdj h
+        adj _)
       (IsPseudoCoherent_of_isZero (isZero_zero _)) _ (DplusQc_of_isZero (isZero_zero _))⟩⟩
 
 /-- **Non-vacuity of Lemma 2.10** (`lem:rhom_tensor_morphism`): the zero object is perfect, so
-`lemma_2_10` applies on every algebraic space. -/
-theorem lemma_2_10_nonVacuity (X : AlgebraicSpaces B S hS) (M : D B S hS X) :
+`tensorSheafHomIso` applies on every algebraic space. -/
+theorem tensorSheafHomIso_nonVacuity (X : AlgebraicSpaces B S hS) (M : D B S hS X) :
     Perf X (0 : D B S hS X) ∧
       Nonempty ((sheafHom X).obj (op M) ⋙ (tensor X).obj 0 ≅
         (sheafHom X).obj (op (sheafHomObj 0 M))) :=
-  ⟨Perf_of_isZero (isZero_zero _), ⟨lemma_2_10 0 M (Perf_of_isZero (isZero_zero _))⟩⟩
+  ⟨Perf_of_isZero (isZero_zero _), ⟨tensorSheafHomIso 0 M (Perf_of_isZero (isZero_zero _))⟩⟩
 
 /-- **Non-vacuity of Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom1`) in GL26's setting: on the
 affine (quasi-compact, quasi-separated) space `X = h_{T₀}`, with `f = 𝟙`, `E = 0` perfect and
-`G = 0`, every hypothesis of `lemma_2_16_perfect_qcqs` holds and the canonical morphism is an
-isomorphism. -/
-theorem lemma_2_16_perfect_nonVacuity (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
+`G = 0`, every hypothesis of `isIso_qcHomPullbackMap_coheratorAdj_of_perf` holds and the canonical
+morphism is an isomorphism. -/
+theorem isIso_qcHomPullbackMap_coheratorAdj_of_perf_nonVacuity (h4 : Tag08F4Input B S hS) (h0A8A :
+    Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (h0CR4 : Tag0CR4Input B S hS)
     (hqs : Supported.AffineQuasiSeparatedInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
@@ -97,13 +105,15 @@ theorem lemma_2_16_perfect_nonVacuity (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8
           (coheratorAdj h0CR4 hZ _ hqc hqs') (zeroQc _) (zeroQc _)) := by
   obtain ⟨hqc, hqs', -, -⟩ := Supported.nonVacuity_affine_univ hqs hZ T₀ hT₀
   exact ⟨hqc, hqs', Perf_of_isZero (isZero_zero _),
-    lemma_2_16_perfect_qcqs h4 h0A8A h08I3 h0CR4 hZ _ hqc hqs' hqc hqs' _ _
+    isIso_qcHomPullbackMap_coheratorAdj_of_perf h4 h0A8A h08I3 h0CR4 hZ _ hqc hqs' hqc hqs' _ _
       (Perf_of_isZero (isZero_zero _))⟩
 
-/-- **Non-vacuity of the conditional case (2)** (`lemma_2_16_pseudoCoherent_of_isIso`): for every
-`f` and coherators, `E = G = 0` is pseudo-coherent, resp. in `D^+_qc`, and `ρ_f` is invertible at
-`(0, 0)` (`0` is perfect, `Tag08I3PerfectInput`). -/
-theorem lemma_2_16_pseudoCoherent_nonVacuity (h08I3 : Tag08I3PerfectInput B S hS) (f : Y ⟶ X) :
+/-- **Non-vacuity of the conditional case (2)**
+(`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`): for every `f` and coherators, `E = G = 0`
+is pseudo-coherent, resp. in `D^+_qc`, and `ρ_f` is invertible at `(0, 0)` (`0` is perfect,
+`Tag08I3PerfectInput`). -/
+theorem isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso_nonVacuity (h08I3 : Tag08I3PerfectInput
+    B S hS) (f : Y ⟶ X) :
     IsPseudoCoherent X (zeroQc X).obj ∧ DplusQc X (zeroQc X).obj ∧
       IsIso (sheafHomPullbackMap f (zeroQc X).obj (zeroQc X).obj) :=
   ⟨IsPseudoCoherent_of_isZero (isZero_zero _), DplusQc_of_isZero (isZero_zero _),

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Elliptic.Coherence
 import Spaces.Properness.Theorem13
@@ -30,7 +33,7 @@ which lies in `D^{≤ b - n}` because `F ∈ D^b_coh(X)` is bounded above by som
 09MB, whose part (2) is this argument.
 
 "⇐".  By GL26 Proposition 3.12, (7) ⇒ (1) (`prop:perfectness4_some_closed`,
-`Dbcoh.Proposition312SomeClosedStatement`), applied to `E ∈ D^b_qc(X)` pseudo-coherent, it is
+`Dbcoh.PerfOfFibreBoundedSomeClosedStatement`), applied to `E ∈ D^b_qc(X)` pseudo-coherent, it is
 enough to find, for every closed point `p`, a representative `i : Spec k ⟶ X` with
 `Li^*E ∈ D^b_qc(Spec k)`.  Take `i` with `Ri_*𝒪_{Spec k}` pseudo-coherent
 (`Properness.ClosedPointResidueStatement`: the residual space at a closed point is a closed
@@ -67,10 +70,10 @@ closed-point step of GL26 Theorem 1.3.
 
 ## Assumptions
 
-Premises: `Dbcoh.Proposition312SomeClosedStatement` (GL26 Proposition 3.12, proved in
+Premises: `Dbcoh.PerfOfFibreBoundedSomeClosedStatement` (GL26 Proposition 3.12, proved in
 `SpacesVerified`), `Properness.ClosedPointResidueStatement` (proved in `SpacesVerified`) and
 `FieldDualStatement` (above).  Tagged AxiomMath inputs: `LP26.Tag09M8Input`, `LP26.Tag09MBInput`,
-those of `Perfectness.lemma_3_1_structureSheaf` and of `DescentAscent.perf_le_dbCoh`, and
+those of `Perfectness.dbqc_push_representative_unitD` and of `DescentAscent.perf_le_dbCoh`, and
 `Tag06UQInput` (for `Dbcoh.dbCoh_shift`).
 -/
 
@@ -107,7 +110,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 section Noetherian
 
 variable (h09M8 : LP26.Tag09M8Input B S hS) (h09MB : LP26.Tag09MBInput B S hS)
-  (h312c : Proposition312SomeClosedStatement B S hS)
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
   (hR : Properness.ClosedPointResidueStatement B S hS) (hF : FieldDualStatement B S hS)
   (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
   (hLE : AffinePushforwardLEInput B S hS) (hGE : PushforwardGEInput B S hS)
@@ -161,7 +164,7 @@ theorem perf_of_homologicallyFinite (hX : IsNoetherianSpace hZ X) (E : (Dqc X).F
   refine ⟨x, hx, ?_⟩
   -- `Ri_*𝒪 ∈ D^b_coh(X)`, so `Hom(E[t], Ri_*𝒪) = 0` for `t ≤ i`
   have hAb : Dbqc X ((push x.hom).obj (unitD x.space)) :=
-    lemma_3_1_structureSheaf h08FA hLE hGE hO hZ hX.2.1 x
+    dbqc_push_representative_unitD h08FA hLE hGE hO hZ hX.2.1 x
   let A : (Dqc X).FullSubcategory := ⟨(push x.hom).obj (unitD x.space), hAb.2⟩
   obtain ⟨i, hi⟩ := h A ⟨hAb, hpc⟩
   have hi' : ∀ t : ℤ, t ≤ i → ∀ g : (E.obj)⟦t⟧ ⟶ (push x.hom).obj (unitD x.space), g = 0 :=
@@ -207,7 +210,7 @@ end Noetherian
 section Equivalence
 
 variable (h09M8 : LP26.Tag09M8Input B S hS) (h09MB : LP26.Tag09MBInput B S hS)
-  (h312c : Proposition312SomeClosedStatement B S hS)
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
   (hR : Properness.ClosedPointResidueStatement B S hS) (hF : FieldDualStatement B S hS)
   (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
   (hLE : AffinePushforwardLEInput B S hS) (hGE : PushforwardGEInput B S hS)

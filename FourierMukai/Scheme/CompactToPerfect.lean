@@ -65,9 +65,9 @@ lemma exists_dfinsupp_coproduct_decomposition
       (DFinsupp.sumAddHom (fun j =>
         ((RelativeWeakApprox.abCoyoneda X).map (g j)).hom)) z = δ := by
   classical
-  letI : PreservesColimitsOfShape (Discrete J)
+  let : PreservesColimitsOfShape (Discrete J)
       (preadditiveCoyoneda.obj (.op X)) := hX.preserves J
-  letI : PreservesColimitsOfShape (Discrete J)
+  let : PreservesColimitsOfShape (Discrete J)
       (RelativeWeakApprox.abCoyoneda X) :=
     preservesColimitsOfShape_of_natIso
       (RelativeWeakApprox.abCoyonedaIsoPreadditive X).symm
@@ -188,8 +188,8 @@ lemma isLE_of_retract (t : TStructure C) {X Y : C} (r : Retract X Y)
     (n : ℤ) (hY : t.IsLE Y n) : t.IsLE X n := by
   rw [t.isLE_iff_orthogonal n (n + 1) rfl]
   intro Z f hZ
-  letI := hY
-  letI := hZ
+  let := hY
+  let := hZ
   calc
     f = 𝟙 X ≫ f := (Category.id_comp f).symm
     _ = (r.i ≫ r.r) ≫ f := by rw [r.retract]
@@ -336,7 +336,7 @@ generated. -/
 lemma finiteBelow_lower (A : Type uA) [CommRing A] {X : AffineD A}
     (F : BoundedFreeFactorization A X) : FiniteBelow A F F.model.lower := by
   intro n hn
-  letI := F.model.isStrictlyGE
+  let := F.model.isStrictlyGE
   exact moduleFinite_of_isZero A
     (F.model.complex.isZero_of_isStrictlyGE F.model.lower n hn)
 
@@ -432,7 +432,7 @@ theorem exists_finite_projective_factorization
     · rw [hGu] at hn
       exact hGfin n hn
     · have hn' : G.model.upper < n := by omega
-      letI := G.model.isStrictlyLE
+      let := G.model.isStrictlyLE
       exact moduleFinite_of_isZero A
         (G.model.complex.isZero_of_isStrictlyLE G.model.upper n hn')
   refine ⟨G.Y, ⟨?_⟩, G.φ, G.ψ, G.factor⟩
@@ -444,7 +444,7 @@ theorem exists_finite_projective_factorization
       isStrictlyLE := G.model.isStrictlyLE
       finite := hfinite
       projective n := by
-        letI := G.model.free n
+        let := G.model.free n
         infer_instance
       iso := G.model.iso }
 

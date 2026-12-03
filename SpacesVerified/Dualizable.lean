@@ -28,16 +28,18 @@ and the forms of the results that use them with every input proved:
 * `pullQcBraided_unconditional`: `Lg^* : D_qc(X) ⥤ D_qc(X')` is a braided functor;
 * `prop_5_12_perfect_unconditional`: GL26 **Proposition 5.12**
   (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`), part (I) of its
-  proof, for perfect `B` (deviation as in `QuasiPerfectRest.prop_5_12_perfect`: the
+  proof, for perfect `B` (deviation as in `QuasiPerfectRest.isIso_tensorComparisonQc_of_perf`: the
   `f`-quasi-perfectness of `E` is not used);
 * `proposition_5_12_unconditional`: GL26 **Proposition 5.12**
-  (`QuasiPerfectRest.proposition_5_12` with the inputs of `lemma_5_11_unconditional` and the two
+  (`QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect` with the inputs of
+  `lemma_5_11_unconditional` and the two
   above proved; the canonical morphism is natural in `G` and `B`:
   `QuasiPerfectRest.tensorComparisonQc_naturality_left`,
   `QuasiPerfectRest.tensorComparisonQcNatTrans`);
 * `proposition_5_16_unconditional`, `proposition516Statement_holds_unconditional`: GL26
   **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), as stated in GL26 and in the
-  special case (proper, Noetherian, pseudo-coherent) (`QuasiPerfectRest.proposition_5_16`,
+  special case (proper, Noetherian, pseudo-coherent)
+  (`QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect`,
   `proposition516Statement_holds` with all inputs proved); non-vacuity
   `proposition_5_16_zero_unconditional`.
 -/
@@ -92,7 +94,8 @@ def pullQcBraided_unconditional {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) :
 
 /-- **Proposition 5.12 for perfect `B`**
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`, part (I) of its
-proof), unconditional: `QuasiPerfectRest.prop_5_12_perfect` with its inputs proved.  For
+proof), unconditional: `QuasiPerfectRest.isIso_tensorComparisonQc_of_perf` with its inputs proved.
+For
 `f : Y ⟶ X` with the hypotheses of Stacks 0E55, a coherator `adjY` of `Y`, `E ∈ D_qc(Y)` and
 `G, K ∈ D_qc(X)` with `K` perfect, the canonical morphism
 `𝐑𝓗om(E, f^×G) ⊗^L Lf^*K ⟶ 𝐑𝓗om(E, f^×(G ⊗^L K))` is an isomorphism. -/
@@ -103,13 +106,15 @@ theorem prop_5_12_perfect_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     IsIso (QuasiPerfectRest.tensorComparisonQc (pullTensorAssoc B S hS) (pullTensorBraiding B S hS)
       (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (tag08IN B S hS) f (tag0E55 B S hS) hf
       adjY E G₀ K) :=
-  QuasiPerfectRest.prop_5_12_perfect (pullTensorAssoc B S hS) (pullTensorBraiding B S hS)
+  QuasiPerfectRest.isIso_tensorComparisonQc_of_perf (pullTensorAssoc B S hS) (pullTensorBraiding B S
+      hS)
     (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (tag08IN B S hS) f (tag0E55 B S hS)
     (tensorHomDiagonalPerfect B S hS) (tag0A8A B S hS) hf adjY E G₀ K hK
 
 /-- **Non-vacuity of Proposition 5.12 for perfect `B`** (and of `exactPairingDqc_unconditional`),
 unconditional: on an affine `X = h_{T₀}` with `f = 𝟙`, `IsQcqsHom` holds, a coherator exists and
-`0 ∈ D_qc(X)` is perfect (`QuasiPerfectRest.prop_5_12_perfect_nonVacuity` with its inputs
+`0 ∈ D_qc(X)` is perfect (`QuasiPerfectRest.isIso_tensorComparisonQc_of_perf_nonVacuity` with its
+inputs
 proved). -/
 theorem prop_5_12_perfect_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
@@ -119,12 +124,13 @@ theorem prop_5_12_perfect_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme
         Nonempty ((Spaces.Dqc (Supported.representedSpace T₀)).ι ⊣ Q)) ∧
       Spaces.Perf (Supported.representedSpace T₀)
         (RelativeFM.Spaces.zeroQc (Supported.representedSpace T₀)).obj :=
-  QuasiPerfectRest.prop_5_12_perfect_nonVacuity (affineQuasiSeparatedYoneda B S hS)
+  QuasiPerfectRest.isIso_tensorComparisonQc_of_perf_nonVacuity (affineQuasiSeparatedYoneda B S hS)
     (isQuasiCompactOfIsIso B S hS) (tag0CR4 B S hS) hZ T₀ hT₀
 
 /-- **Proposition 5.12**
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`), unconditional:
-`QuasiPerfectRest.proposition_5_12` with all its inputs proved.  For `f : Y ⟶ X` with the
+`QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect` with all its inputs proved.
+For `f : Y ⟶ X` with the
 hypotheses of Stacks 0E55, `X` quasi-compact, coherators `adjY`, `adjX`, `E ∈ D_qc(Y)`
 `f`-quasi-perfect and `G ∈ D_qc(X)`, the canonical morphism
 `𝐑𝓗om(E, f^×G) ⊗^L Lf^*(-) ⟶ 𝐑𝓗om(E, f^×(G ⊗^L -))` of functors `D_qc(X) ⥤ D_qc(Y)` is an
@@ -143,7 +149,8 @@ theorem proposition_5_12_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     IsIso (QuasiPerfectRest.tensorComparisonQcNatTrans (pullTensorAssoc B S hS)
       (pullTensorBraiding B S hS) (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS)
       (tag08IN B S hS) f (tag0E55 B S hS) hf adjY E G) :=
-  QuasiPerfectRest.proposition_5_12 (hassoc := pullTensorAssoc B S hS)
+  QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (hassoc := pullTensorAssoc B S
+      hS)
     (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h08IN := tag08IN B S hS) (h0E55 := tag0E55 B S hS)
     (hT := tensorHomDiagonalPerfect B S hS) (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS)
@@ -181,7 +188,8 @@ theorem tensorComparisonQc_naturality_left_unconditional {hZ : B.Contains (⊤_ 
     (tag08IN B S hS) f (tag0E55 B S hS) hf adjY E g K
 
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), unconditional:
-`QuasiPerfectRest.proposition_5_16` with all its inputs proved.  For `f : Y ⟶ X` with the
+`QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect` with all its inputs proved.  For `f : Y ⟶ X`
+with the
 hypotheses of Stacks 0E55, a coherator `adjY` and `E ∈ D_qc(Y)` `f`-quasi-perfect, the
 biduality map `E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an isomorphism.  As stated in GL26, with
 `X` not assumed quasi-compact; the special case (proper, Noetherian, pseudo-coherent) is
@@ -193,7 +201,8 @@ theorem proposition_5_16_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     (E : (Spaces.Dqc Y).FullSubcategory) (hE : Spaces.IsQuasiPerfect f E.obj) :
     IsIso (QuasiPerfectRest.bidualNu (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f hf
       adjY E) :=
-  QuasiPerfectRest.proposition_5_16 (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S hS)
+  QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect (h08F5 := tag08F5 B S hS) (h08FA := tag08FA B S
+      hS)
     (h0E55 := tag0E55 B S hS) (h08F4 := tag08F4 B S hS) (h08IN := tag08IN B S hS)
     (hassoc := pullTensorAssoc B S hS) (hbraid := pullTensorBraiding B S hS)
     (hT := tensorHomDiagonalPerfect B S hS) (h0A8A := tag0A8A B S hS) (h06 := tag06UQ B S hS)
@@ -218,10 +227,10 @@ theorem isIso_bidualNu_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
   proposition_5_16_unconditional f _ adjY E hE
 
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
-(`QuasiPerfectRest.Proposition516Statement`: `f` proper, `X`, `Y` Noetherian, `E` `f`-quasi-perfect
+(`QuasiPerfectRest.IsIsoBidualNuStatement`: `f` proper, `X`, `Y` Noetherian, `E` `f`-quasi-perfect
 and pseudo-coherent), unconditional. -/
 theorem proposition516Statement_holds_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
-    QuasiPerfectRest.Proposition516Statement (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS)
+    QuasiPerfectRest.IsIsoBidualNuStatement (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS)
       hZ :=
   QuasiPerfectRest.proposition516Statement_holds (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08F4 := tag08F4 B S hS)
@@ -233,7 +242,7 @@ theorem proposition516Statement_holds_unconditional (hZ : B.Contains (⊤_ Schem
 
 open ZeroObject in
 /-- **Non-vacuity of Proposition 5.16**, unconditional: `proposition_5_16_unconditional` applies to
-`E = 0` (`QuasiPerfectRest.proposition_5_16_zero`); with `lemma_5_11_nonVacuity_unconditional`
+`E = 0` (`QuasiPerfectRest.isIso_bidualNu_zero`); with `lemma_5_11_nonVacuity_unconditional`
 (`f = 𝟙` on an affine space satisfies `IsQcqsHom` and has a coherator) all its hypotheses are met.
 For the special case, `setup_hypotheses_satisfiable_unconditional` gives a Noetherian
 base space with `𝟙` proper. -/

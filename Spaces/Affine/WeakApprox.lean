@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Affine.Support
 import FourierMukai.Scheme.NeemanAffineSupport
 import FourierMukai.Scheme.PaperTwoOpenGluing
@@ -25,7 +28,7 @@ big fppf site over `S` whose underlying scheme `X_U` is affine, `R = Γ(X_U, �
   `D(𝒪_{h_U})` (for every ideal `I`).
 * `supportedComparison`, `isEquivalence_supportedComparison`: the triangulated equivalence
   `D_{V(I)}(R) ≌ D_{qc,V(I)}(h_U)` induced by `Φ`.
-* `satisfiesPaperWA_dqcSupported` and the headline `lp26_cor_1_2_affine`: weak
+* `satisfiesPaperWA_dqcSupported` and the headline `exists_satisfiesPaperWA_dqcSupported`: weak
   approximability of `D_{qc,V(I)}(h_U)` for `I` finitely generated, transported from the module
   model (`NeemanAffineSupport.satisfiesPaperWA_of_fg`, wave 5) along that equivalence
   (`SchemeTwoOpenM3.satisfiesPaperWA_of_equivalence`).
@@ -193,7 +196,7 @@ theorem satisfiesPaperWA_dqcSupported (hI : I.FG)
     [(DqcSupported (space U) (zeroLocusPoints U I)).IsTriangulated] :
     PaperM2.SatisfiesPaperWA (DqcSupported (space U) (zeroLocusPoints U I)).FullSubcategory := by
   have := isEquivalence_supportedComparison U hq h06Z0 h07TY I
-  letI : (supportedComparison U hq h07TY I).CommShift ℤ :=
+  let : (supportedComparison U hq h07TY I).CommShift ℤ :=
     ObjectProperty.commShiftLift (DqcSupported (space U) (zeroLocusPoints U I)) _ _
   have : (supportedComparison U hq h07TY I).IsTriangulated :=
     ObjectProperty.isTriangulated_lift (DqcSupported (space U) (zeroLocusPoints U I)) _ _
@@ -214,24 +217,25 @@ cohomology sheaves are supported on `|V(I)|`) is a triangulated subcategory of
 
 Conditional only on the tagged AxiomMath inputs `Tag06Z0ExactInput`, `Tag06Z0QcohInput`,
 `Tag06Z0Input` (Stacks 06Z0) and `Tag07TYInput` (Stacks 04KA, 07TY). -/
-theorem lp26_cor_1_2_affine (hex : Tag06Z0ExactInput B S hS) (hq : Tag06Z0QcohInput B S hS)
+theorem exists_satisfiesPaperWA_dqcSupported (hex : Tag06Z0ExactInput B S hS) (hq : Tag06Z0QcohInput
+    B S hS)
     (h06Z0 : Tag06Z0Input B S hS) (h07TY : Tag07TYInput B S hS)
     (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) (hI : I.FG) :
     ∃ h : (DqcSupported (space U) (zeroLocusPoints U I)).IsTriangulated,
       letI := h
       PaperM2.SatisfiesPaperWA (DqcSupported (space U) (zeroLocusPoints U I)).FullSubcategory := by
-  haveI := hex U
-  haveI := isTriangulated_dqcSupported U hq h06Z0 h07TY I
+  have := hex U
+  have := isTriangulated_dqcSupported U hq h06Z0 h07TY I
   exact ⟨inferInstance, satisfiesPaperWA_dqcSupported U hq h06Z0 h07TY I hI⟩
 
 /-! ### Non-vacuity
 
-CLAUDE.md, verification step 5.  The hypotheses of `lp26_cor_1_2_affine` are a big fppf site
-`B`, a base `S ∈ B`, an object `U` with affine underlying scheme, a finitely generated ideal,
-and the tagged inputs.  For `S = Spec ℤ` (in some big fppf site, by `Tag021RInput`), `U = S`
-itself and `I = (p)`, all of them hold, and the headline applies.  The tagged inputs are
-AxiomMath theorems, discharged in `SpacesVerified`. -/
+CLAUDE.md, verification step 5.  The hypotheses of `exists_satisfiesPaperWA_dqcSupported` are a big
+fppf site `B`, a base `S ∈ B`, an object `U` with affine underlying scheme, a finitely generated
+ideal, and the tagged inputs.  For `S = Spec ℤ` (in some big fppf site, by `Tag021RInput`), `U = S`
+itself and `I = (p)`, all of them hold, and the headline applies.  The tagged inputs are AxiomMath
+theorems, discharged in `SpacesVerified`. -/
 
 /-- The base `Spec ℤ`, as an object of the big fppf site over itself. -/
 abbrev intObject (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℤ))) :
@@ -245,19 +249,22 @@ instance (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℤ))) :
 /-- **Non-vacuity of LP26 Corollary 1.2, affine base case**: `A = ℤ`, `I = (p)`.  Some big fppf
 site contains `Spec ℤ` (`Tag021RInput`); over it, `U = Spec ℤ` has affine underlying scheme and
 `(p)` is finitely generated, so the headline applies. -/
-theorem lp26_cor_1_2_affine_int (h021R : Tag021RInput.{0}) (p : ℕ) :
+theorem exists_satisfiesPaperWA_dqcSupported_int (h021R : Tag021RInput.{0}) (p : ℕ) :
     ∃ (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℤ))),
       ∀ (_hex : Tag06Z0ExactInput B _ hS) (_hq : Tag06Z0QcohInput B _ hS)
         (_h06Z0 : Tag06Z0Input B _ hS) (_h07TY : Tag07TYInput B _ hS),
         ∃ h : (DqcSupported (space (intObject B hS)) (zeroLocusPoints (intObject B hS)
-            (Ideal.span {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).IsTriangulated,
+            (Ideal.span
+              {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).IsTriangulated,
           letI := h
           PaperM2.SatisfiesPaperWA (DqcSupported (space (intObject B hS)) (zeroLocusPoints
             (intObject B hS) (Ideal.span
-              {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).FullSubcategory := by
+              {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS),
+                ⊤))}))).FullSubcategory := by
   obtain ⟨B, hS⟩ := h021R (Spec (.of ℤ))
   exact ⟨B, hS, fun hex hq h06Z0 h07TY =>
-    lp26_cor_1_2_affine hex hq h06Z0 h07TY _ _ ⟨{(p : Γ((BigFppfOver.toScheme B _ hS).obj
+    exists_satisfiesPaperWA_dqcSupported hex hq h06Z0 h07TY _ _ ⟨{(p : Γ((BigFppfOver.toScheme B _
+        hS).obj
       (intObject B hS), ⊤))}, by simp⟩⟩
 
 end RelativeFM.Spaces.Affine

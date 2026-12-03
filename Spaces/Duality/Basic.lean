@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Duality.Inputs
 import Spaces.Statements.Notions
 import Spaces.LP26.Inputs
@@ -177,7 +180,8 @@ variable {hZ} in
 `R(g ∘ f)_* ≅ Rg_* ∘ Rf_*` (Mathlib's `Adjunction.comp`, `Adjunction.rightAdjointUniq`). -/
 def upperTimesCompIso {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsQcqsHom hZ f) (hg : IsQcqsHom hZ g) (hfg : IsQcqsHom hZ (f ≫ g)) :
-    upperTimes h08FA h0E55 (f ≫ g) hfg ≅ upperTimes h08FA h0E55 g hg ⋙ upperTimes h08FA h0E55 f hf :=
+    upperTimes h08FA h0E55
+        (f ≫ g) hfg ≅ upperTimes h08FA h0E55 g hg ⋙ upperTimes h08FA h0E55 f hf :=
   (upperTimesAdj h08FA h0E55 (f ≫ g) hfg).rightAdjointUniq
     (((upperTimesAdj h08FA h0E55 f hf).comp (upperTimesAdj h08FA h0E55 g hg)).ofNatIsoLeft
       (pushQcCompIso h08FA f g hf.qc hf.qs hg.qc hg.qs hfg.qc hfg.qs))

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Preservation
 import Spaces.BoxGeneration.NonVacuity
 import Spaces.Stacks.Bridges
@@ -11,9 +14,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 (`sec:quasi-perfect`):
 
 * **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`): let `f : Y ⟶ X` be a morphism of
-  quasi-compact quasi-separated algebraic spaces.  For `E ∈ D_qc(Y)`, `E` is `f`-quasi-perfect
-  iff `𝐑𝓗om(E, f^×(-)) : D_qc(X) ⥤ D_qc(Y)` preserves small coproducts (`lemma_5_11`).
-  Proved, as stated.
+  quasi-compact quasi-separated algebraic spaces.  For `E ∈ D_qc(Y)`, `E` is `f`-quasi-perfect iff
+  `𝐑𝓗om(E, f^×(-)) : D_qc(X) ⥤ D_qc(Y)` preserves small coproducts
+  (`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom`).  Proved, as stated.
 
 ## Proof (GL26's)
 
@@ -33,9 +36,9 @@ preserves compact objects" is Definition 5.1.
   (AxiomMath's `IsCompactObject.{u}`, the repository's `SumUniverse.IsCompactAb.{u}`).
 * `𝐑𝓗om(E, -)` on `D_qc(Y)` is `qcHom adjY E` for any coherator `adjY : i ⊣ Q` of `Y` (GL26
   Lemma 2.11); `f^×` is `Duality.upperTimes`.
-* `f` satisfies the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact quasi-separated,
-  `X` quasi-separated, `f` quasi-compact and quasi-separated) and `X` is quasi-compact, as in
-  `lemma_5_10`.
+* `f` satisfies the hypotheses of Stacks 0E55 (`IsQcqsHom`: `Y` quasi-compact quasi-separated, `X`
+  quasi-separated, `f` quasi-compact and quasi-separated) and `X` is quasi-compact, as in
+  `isQuasiPerfect_sheafHomObj_upperTimes_of_perf`.
 
 ## Inputs
 
@@ -104,7 +107,8 @@ quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X` quasi-comp
 `E ∈ D_qc(Y)`.  Then `E` is `f`-quasi-perfect
 iff `𝐑𝓗om(E, f^×(-)) : D_qc(X) ⥤ D_qc(Y)` preserves small (`Type u`-indexed) coproducts.  Here
 `𝐑𝓗om(E, -) = qcHom adjY E` for any coherator `adjY` of `Y` (Lemma 2.11). -/
-theorem lemma_5_11 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+theorem isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom {Y X : AlgebraicSpaces B S hS}
+    (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
     (E : (Dqc Y).FullSubcategory) (hXqc : IsQuasiCompactSpace B S hS X.1) :
     IsQuasiPerfect f E.obj ↔ ∀ J : Type u,

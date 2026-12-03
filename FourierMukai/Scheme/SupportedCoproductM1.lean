@@ -23,7 +23,7 @@ noncomputable section
 
 /-- A coreflective full subcategory is closed under every ambient colimit
 which is actually presented. -/
-def isClosedUnderColimitsOfShape_coreflective
+theorem isClosedUnderColimitsOfShape_coreflective
     {C : Type u} [Category.{v} C] (P : ObjectProperty C)
     [P.IsClosedUnderIsomorphisms] [Coreflective P.ι]
     (J : Type w) [Category.{w} J] :
@@ -31,8 +31,8 @@ def isClosedUnderColimitsOfShape_coreflective
   colimitsOfShape_le := by
     rintro X ⟨p⟩
     let D := P.lift p.diag p.prop_diag_obj
-    letI : HasColimit (D ⋙ P.ι) := p.hasColimit
-    letI : HasColimit D := hasColimit_of_coreflective D P.ι
+    let : HasColimit (D ⋙ P.ι) := p.hasColimit
+    let : HasColimit D := hasColimit_of_coreflective D P.ι
     exact P.prop_of_iso (IsColimit.coconePointUniqueUpToIso
       (isColimitOfPreserves P.ι (colimit.isColimit D)) p.isColimit)
       (colimit D).property
@@ -44,11 +44,11 @@ lemma affineIsSupported_of_ambient_coprod (A : Type u) [CommRing A] (f : A)
     (GU : AffineDZ A f) {X : AffineD A}
     (hX : Coprod (shiftTail GU.obj 0) X) : AffineIsSupported A f X := by
   let P := AffineIsSupported A f
-  letI : P.IsClosedUnderIsomorphisms := by
+  let : P.IsClosedUnderIsomorphisms := by
     dsimp [P]
     unfold AffineIsSupported
     infer_instance
-  letI (J : Type (u + 1)) : P.IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type (u + 1)) : P.IsClosedUnderColimitsOfShape (Discrete J) :=
     isClosedUnderColimitsOfShape_coreflective P (Discrete J)
   refine Coprod.le (Q := P) ?_ X hX
   rintro Y ⟨n, hn, ⟨e⟩⟩
@@ -81,8 +81,8 @@ lemma supported_coprod_of_ambient (A : Type u) [CommRing A] (f : A)
     | @of_colimitPresentation Y J pres hmem ih =>
         let D : Discrete J ⥤ AffineDZ A f :=
           P.lift pres.diag (fun j => hP (hmem j))
-        letI : HasColimit (D ⋙ affineDZι A f) := pres.hasColimit
-        letI : HasColimit D := hasColimit_of_coreflective D (affineDZι A f)
+        let : HasColimit (D ⋙ affineDZι A f) := pres.hasColimit
+        let : HasColimit D := hasColimit_of_coreflective D (affineDZι A f)
         let e : colimit D ≅ rep (Coprod.of_colimitPresentation pres hmem) :=
           P.fullyFaithfulι.preimageIso
             ((isColimitOfPreserves (affineDZι A f)
@@ -134,11 +134,11 @@ lemma affineIsSupported_of_ambient_coprod_interval (A : Type u) [CommRing A]
     (f : A) (GU : AffineDZ A f) (a b : ℤ) {X : AffineD A}
     (hX : Coprod (shiftInterval GU.obj a b) X) : AffineIsSupported A f X := by
   let P := AffineIsSupported A f
-  letI : P.IsClosedUnderIsomorphisms := by
+  let : P.IsClosedUnderIsomorphisms := by
     dsimp [P]
     unfold AffineIsSupported
     infer_instance
-  letI (J : Type (u + 1)) : P.IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type (u + 1)) : P.IsClosedUnderColimitsOfShape (Discrete J) :=
     isClosedUnderColimitsOfShape_coreflective P (Discrete J)
   refine Coprod.le (Q := P) ?_ X hX
   rintro Y ⟨n, hn₀, hn₁, ⟨e⟩⟩
@@ -167,8 +167,8 @@ lemma supported_coprod_preimage_of_ambient (A : Type u) [CommRing A] (f : A)
     | @of_colimitPresentation Y J pres hmem ih =>
         let D : Discrete J ⥤ AffineDZ A f :=
           S.lift pres.diag (fun j => (rep (hmem j)).property)
-        letI : HasColimit (D ⋙ affineDZι A f) := pres.hasColimit
-        letI : HasColimit D := hasColimit_of_coreflective D (affineDZι A f)
+        let : HasColimit (D ⋙ affineDZι A f) := pres.hasColimit
+        let : HasColimit D := hasColimit_of_coreflective D (affineDZι A f)
         let e : colimit D ≅ rep (Coprod.of_colimitPresentation pres hmem) :=
           S.fullyFaithfulι.preimageIso
             ((isColimitOfPreserves (affineDZι A f)

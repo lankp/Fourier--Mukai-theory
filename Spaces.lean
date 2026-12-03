@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Affine.WeakApprox
 import Spaces.AppendixA.CompactTStructure
 import Spaces.AppendixA.Gluing
@@ -131,6 +134,7 @@ import Spaces.LP26.Inputs
 import Spaces.LP26.Lemma59
 import Spaces.LP26.NonVacuity
 import Spaces.LP26.OpenPushforward
+import Spaces.LP26.OpenPushforwardQc
 import Spaces.LP26.PerfVanishing
 import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement

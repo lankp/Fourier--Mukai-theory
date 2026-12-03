@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfect.Neeman53
 import Spaces.QuasiPerfect.Bounded
 import Spaces.Properness.Inputs
@@ -14,10 +17,10 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `C` (`sheafHomTensorIso`).  Proved here: both sides are right adjoints of
   `(- ⊗^L A) ⊗^L B ≅ - ⊗^L (A ⊗^L B)` (the associator of `⊗^L`, Stacks 0FPT), and Mathlib's
   `conjugateIsoEquiv` turns the isomorphism of left adjoints into one of right adjoints.
-* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): let `f : Y ⟶ X` be a
-  morphism of quasi-compact quasi-separated algebraic spaces and `E` an `f`-quasi-perfect
-  pseudo-coherent complex on `Y`.  Then `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every
-  `P ∈ Perf(X)` (`lemma_5_10`).  Proved, as stated.
+* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): let `f : Y ⟶ X` be a morphism
+  of quasi-compact quasi-separated algebraic spaces and `E` an `f`-quasi-perfect pseudo-coherent
+  complex on `Y`.  Then `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every `P ∈ Perf(X)`
+  (`isQuasiPerfect_sheafHomObj_upperTimes_of_perf`).  Proved, as stated.
 
 ## Proof (GL26's)
 
@@ -125,7 +128,8 @@ include h08F4 h08F5 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt in
 morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X`
 quasi-compact) and `E` an `f`-quasi-perfect pseudo-coherent complex on `Y`.  Then
 `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every `P ∈ Perf(X)`. -/
-theorem lemma_5_10 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+theorem isQuasiPerfect_sheafHomObj_upperTimes_of_perf {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf
+    : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
     (hpc : IsPseudoCoherent Y E) (P : (Dqc X).FullSubcategory) (hP : Perf X P.obj) :
     IsQuasiPerfect f (sheafHomObj E ((upperTimes h08FA h0E55 f hf).obj P).obj) := by
@@ -152,12 +156,13 @@ theorem lemma_5_10 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom 
       sheafHomTensorIsoApp (dual Q) E L)
   have e₂ : (Dqc Y).ι.obj ((qcHom adjY M).obj ((upperTimes h08FA h0E55 f hf).obj P)) ≅
       sheafHomObj M.obj L :=
-    lemma_2_11_of_isPseudoCoherent h08F5 h0A8A adjY M (tensorQcRightQcHomAdj h08F5 adjY M) hMpc
+    tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent h08F5 h0A8A adjY M
+        (tensorQcRightQcHomAdj h08F5 adjY M) hMpc
       ((upperTimes h08FA h0E55 f hf).obj P) hLplus
   have e₃ := (Dqc X).ι.mapIso
-    (lemma_5_9_app h08IN h08F4 h08F5 h08FA h0E55 f hf adjX adjY M P)
+    (pushQcQcHomUpperTimesIsoApp h08IN h08F4 h08F5 h08FA h0E55 f hf adjX adjY M P)
   have e₄ : (Dqc X).ι.obj ((qcHom adjX K).obj P) ≅ sheafHomObj K.obj P.obj :=
-    lemma_2_11_of_mem h08F5 adjX K (tensorQcRightQcHomAdj h08F5 adjX K) P
+    tensorQcRightAdjointObjIsoSheafHomObjOfDqc h08F5 adjX K (tensorQcRightQcHomAdj h08F5 adjX K) P
       (sheafHomObj_mem_Dqc_of_perfect h0A8A hK P.property)
   have hfin : Perf X (sheafHomObj K.obj P.obj) :=
     RingedSite.IsPerfect.of_iso _ (perf_tensorObj h09JB hP (perf_dual hK))

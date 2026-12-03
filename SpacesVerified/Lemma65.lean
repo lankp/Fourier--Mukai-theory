@@ -17,29 +17,23 @@ for every closed point `p ∈ X`, `i : Spec κ(p) ⟶ X` the canonical morphism
 
 The scheme `X` is an object `T₀` of the site with `X = toScheme T₀` Noetherian, seen as the
 algebraic space `h_{T₀}` it represents (on which `D(𝒪)` is the derived category of the small étale
-site; GL26 reduces to the small Zariski site by Stacks 071Q, which is not needed here).  `i` is
-AxiomMath's `schemePointRepresentative T₀ p` (`Spec κ(p) ⟶ X`, `X.fromSpecResidueField p`).
+site).  `i` is AxiomMath's `schemePointRepresentative T₀ p` (`Spec κ(p) ⟶ X`,
+`X.fromSpecResidueField p`).
 
 ## Proof
 
-Deviation (proof): GL26 reduces to the small Zariski site (Stacks 071Q) and proves the converse at
-the stalks: for a closed point `p`, `E_p ⊗^L Ri'_*𝒪_{Spec κ(p)} ∈ D^b_coh(𝒪_{X,p})` (through
-`Spec κ(p) ⟶ Spec 𝒪_{X,p} ⟶ X`), so `E_p` is perfect, and perfectness at the stalks at closed
-points gives `E` perfect (Stacks 068W).  The Lean proof stays on the small étale site and uses
-Lemma 3.3 and Proposition 3.12, (4, some closed point) ⟹ (1), instead (below).  Missing to follow
-GL26: the stalk at a point of a Noetherian scheme on `D(𝒪)` with its compatibility with `⊗^L`
-and `Ri_*`, the local criterion (`E_p ⊗^L κ(p)` bounded ⟹ `E_p` perfect) and Stacks 068W in this
-setting; alternatively the manuscript may take the route below, as it did for Lemma 6.7.
+GL26's:
 
-* (⟹) `E` perfect has finite flat dimension, so `E ⊗^L Ri_*𝒪 ∈ D^b_qc(X)` (Proposition 3.12,
-  (1) ⟹ (2) ⟹ (3)); it is pseudo-coherent as the tensor product of a perfect and a pseudo-coherent
-  object (AxiomMath's `isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect`), `Ri_*𝒪 ≅ i_*𝒪[0]`
-  being pseudo-coherent (`i` affine, AxiomMath's `derivedModulePushforwardStructureModuleIso`; `i` a
+* (⟹) by Proposition 3.12 (`prop:perfectness`), (1) ⟹ (2) ⟹ (3): `E` perfect has finite flat
+  dimension, so `E ⊗^L Ri_*𝒪 ∈ D^b_qc(X)`.  It is pseudo-coherent (so in `D^b_coh(X)`, the step
+  GL26 leaves to the reader) as the tensor product of a perfect and a pseudo-coherent object
+  (AxiomMath's `isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect`), `Ri_*𝒪 ≅ i_*𝒪[0]` being
+  pseudo-coherent (`i` affine, AxiomMath's `derivedModulePushforwardStructureModuleIso`; `i` a
   closed immersion into a Noetherian space, Stacks 0CTR (5),
   `isPseudoCoherent_single_structureSheafPushforward`).
-* (⟸) by Lemma 3.3 (`lem:34`), `Li^*E ∈ D^b_qc(Spec κ(p))` for every closed point `p`, whose
-  class in `|X| ≅ X` is the closed point `p`; Proposition 3.12, `prop:perfectness4_some_closed`
-  ⟹ (1), gives `E` perfect.
+* (⟸) at each closed point `p`, Lemma 3.3 (`lem:34`) gives `Li^*E ∈ D^b_qc(Spec κ(p))`; `E` is
+  pseudo-coherent and `i` represents the closed point `p ∈ |X|` (`|X| ≅ X`); Proposition 3.12,
+  (7) ⟹ (1) (`prop:perfectness4_some_closed` ⟹ `prop:perfectness1`), gives `E` perfect.
 -/
 
 noncomputable section

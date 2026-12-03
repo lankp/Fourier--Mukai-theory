@@ -11,7 +11,7 @@ E. Guisado Villalgordo and P. Lank, *Relative Fourier--Mukai theory for algebrai
 
 * **Setup 2.20** (`setup:fm_cube_pullback`): `FMCube`;
 * **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`): `FMCube.alpha`,
-  `FMCube.lemma_6_11`, the natural isomorphism `α^K : L t₂^* ∘ Φ_K ≅ Φ_{L(t')^*K} ∘ L t₁^*`;
+  `FMCube.nonempty_alphaIso`, the natural isomorphism `α^K : L t₂^* ∘ Φ_K ≅ Φ_{L(t')^*K} ∘ L t₁^*`;
 * **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`): `FMCube.beta`,
   `FMCube.nonempty_betaIso`, the natural isomorphism `β^K : Φ_K ∘ R(t₁)_* ≅ R(t₂)_* ∘ Φ_{L(t')^*K}`;
 * **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`):
@@ -256,7 +256,7 @@ noncomputable def betaIso (h : C.FlatBaseChangeLeft P) (hp : C.ProjectionFormula
 Setup 2.20, for every `K ∈ D_qc(Y₁ ×_S Y₂)` there is a natural isomorphism
 `L t₂^* ∘ Φ_K ≅ Φ_{L(t')^*K} ∘ L t₁^*` (namely `alphaIso`).  Input: flat base change (Stacks 08IR)
 for the face `Y₁₂T = Y₁₂ ×_{Y₂} Y₂T`. -/
-theorem lemma_6_11 (h : C.FlatBaseChangeRight P) (K : P.obj C.Y₁₂) :
+theorem nonempty_alphaIso (h : C.FlatBaseChangeRight P) (K : P.obj C.Y₁₂) :
     Nonempty (C.Φ P K ⋙ P.pull C.t₂ ≅ P.pull C.t₁ ⋙ C.ΦT P K) :=
   ⟨C.alphaIso P h K⟩
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Stacks.Bridges
 import StacksFrontier.CategoryTheory.Triangulated.CompactObjects.CellStructure
 import StacksFrontier.CategoryTheory.Triangulated.CompactObjects.CompactGenerators
@@ -19,7 +22,8 @@ The repository carried two categorical Stacks results as `Prop`-valued hypothese
 Both are theorems of AxiomMath/Stacks:
 
 * 09SR is
-  `CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`
+  `isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`
+  in the namespace `CategoryTheory.ObjectProperty`
   (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CompactGenerators.lean`);
 * 09SN is `CategoryTheory.Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated`
   (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CellStructure.lean`).
@@ -48,14 +52,16 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Relativ
 
 universe v u
 
+open ObjectProperty in
 /-- **Stacks Tag 09SR** (direction "compact generator ⇒ `⟨G⟩ = D_c`"), proved from
 AxiomMath/Stacks: in a triangulated category with `Type v`-indexed coproducts, a compact
 object `G` detecting zero objects through its shifts classically generates the compact
 objects: every compact object lies in the triangulated (thick) envelope of `G`.
 
 This is AxiomMath's
-`ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`
-read through the bridges of `Spaces/Stacks/Bridges.lean`. -/
+`isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated` (in
+the namespace `CategoryTheory.ObjectProperty`), read through the bridges of
+`Spaces/Stacks/Bridges.lean`. -/
 theorem isClassicalGeneratorOnCompacts_of_isPaperGenerator
     {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
     [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
@@ -63,7 +69,7 @@ theorem isClassicalGeneratorOnCompacts_of_isPaperGenerator
     IsClassicalGeneratorOnCompacts G := by
   have : IsCompactObject.{v} G := isCompactObject_of_isCompactAb hGc
   have h :=
-    (ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+    (isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
       G).1 ((isWeakTriangulatedGenerator_singleton_iff G).2 hGg)
   exact (isClassicalGeneratorOnCompacts_iff_triangEnvelope_eq G hGc).2 h.1
 
@@ -78,7 +84,8 @@ theorem tag09SRPaper (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObjec
   exact isClassicalGeneratorOnCompacts_of_isPaperGenerator hGc hGg
 
 /-- **Stacks Tag 09SR**, in the hypothesis form of LP26 Theorem 1.1
-(`PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`, arguments `h09SR`, `h09SRZ`). -/
+(`PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`, arguments `h09SR`,
+`h09SRZ`). -/
 theorem tag09SR_paperForm (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C]
     [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
     [IsTriangulated C] [HasCoproducts.{v} C] :

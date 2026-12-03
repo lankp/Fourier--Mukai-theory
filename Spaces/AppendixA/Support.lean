@@ -19,14 +19,13 @@ Appendix A, over algebraic spaces.
 * **Lemma A.3** (`lem:support_for_pushforward`): for a quasi-compact quasi-separated morphism
   `f : Y ⟶ X` and a closed `Z ⊆ |X|`, `Rf_*(D_{qc,f⁻¹(Z)}(Y)) ⊆ D_{qc,Z}(X)`
   (`push_mem_dqc_supportedOn`).
-* **Lemma A.7** (`lem:pullback_compact_generator`): for `f` quasi-affine and `W ⊆ |X|` closed
-  with quasi-compact complement, `Lf^* G` compactly generates `D_{qc,f⁻¹(W)}(Y)` whenever `G`
-  compactly generates `D_{qc,W}(X)`.  Proved for every `f` such that `Rf_*` is conservative on
-  `D_qc(Y)` (`isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative`, the form of GL26's
-  proof), hence for every `f` given
-  with a factorization `f = j ≫ p`, `j` a quasi-compact open immersion and `p` affine
-  (`isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization`, through
-  `Conservative.lemma_3_2_of_factorization`).
+* **Lemma A.7** (`lem:pullback_compact_generator`): for `f` quasi-affine and `W ⊆ |X|` closed with
+  quasi-compact complement, `Lf^* G` compactly generates `D_{qc,f⁻¹(W)}(Y)` whenever `G` compactly
+  generates `D_{qc,W}(X)`.  Proved for every `f` such that `Rf_*` is conservative on `D_qc(Y)`
+  (`isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative`, the form of GL26's proof),
+  hence for every `f` given with a factorization `f = j ≫ p`, `j` a quasi-compact open immersion and
+  `p` affine (`isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization`, through
+  `Conservative.isZero_of_isZero_push_of_factorization`).
 
 ## Proofs
 
@@ -56,7 +55,7 @@ Tagged AxiomMath inputs only: `Spaces.Tag08F4Input`, `Spaces.Tag08FAInput`,
 `LP26.PullbackSupportInput`, `LP26.Tag0AFJInput`, `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`,
 `LP26.PerfectPullbackInput`, `LP26.CompactComplPreimageInput`, `Supported.Tag0AEDInput`, and for
 `isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization` those of
-`Conservative.lemma_3_2_of_factorization`.
+`Conservative.isZero_of_isZero_push_of_factorization`.
 -/
 
 noncomputable section
@@ -151,12 +150,12 @@ theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative (h08FA : 
       (hcons _ A.obj.property ((ιZ X W).map_isZero hA))
   exact @isPaperGenerator_leftAdjoint_obj _ _ _ _ _ _ _ _ _ _ adj _ _ key G hGg
 
-/-- **Lemma A.7** (`lem:pullback_compact_generator`), **for a morphism given with a
-factorization** `f = j ≫ p`, `j : Y ⟶ P` a quasi-compact open immersion and `p : P ⟶ X` affine
-(every quasi-affine morphism of qcqs spaces has one, Stacks 081X and 086S; see the module
-docstring).  For `Y`, `X` quasi-compact quasi-separated and `W ⊆ |X|` closed with quasi-compact
-complement, `L(j ≫ p)^* G` compactly generates `D_{qc,(j ≫ p)⁻¹(W)}(Y)` whenever `G` compactly
-generates `D_{qc,W}(X)`.  Conservativity: `Conservative.lemma_3_2_of_factorization`. -/
+/-- **Lemma A.7** (`lem:pullback_compact_generator`), **for a morphism given with a factorization**
+`f = j ≫ p`, `j : Y ⟶ P` a quasi-compact open immersion and `p : P ⟶ X` affine (every quasi-affine
+morphism of qcqs spaces has one, Stacks 081X and 086S; see the module docstring).  For `Y`, `X`
+quasi-compact quasi-separated and `W ⊆ |X|` closed with quasi-compact complement, `L(j ≫ p)^* G`
+compactly generates `D_{qc,(j ≫ p)⁻¹(W)}(Y)` whenever `G` compactly generates `D_{qc,W}(X)`.
+Conservativity: `Conservative.isZero_of_isZero_push_of_factorization`. -/
 @[paper GL26 "lem:pullback_compact_generator" "given a factorization"]
 theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization (h08FA : Tag08FAInput B S
     hS) (h08F4 : Tag08F4Input B S hS)
@@ -181,7 +180,8 @@ theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization (h08FA :
   isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative h08FA h08F4 h0AFJ hpb h073B h073B2
       hperf hcpt h0AED hZ hYqc hYqs
     hXqc hXqs (j ≫ p)
-    (fun E hE h => Conservative.lemma_3_2_of_factorization h08FA hcounit haff j p hj hjqc hp E hE h)
+    (fun E hE h => Conservative.isZero_of_isZero_push_of_factorization h08FA hcounit haff j p hj
+        hjqc hp E hE h)
     W hW hWc G hGc hGg
 
 end LemmaA7

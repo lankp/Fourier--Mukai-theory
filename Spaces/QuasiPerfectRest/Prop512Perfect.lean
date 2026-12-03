@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.TensorComparison
 import Spaces.QuasiPerfect.Neeman53
 import Spaces.Mates.BraidedPull
@@ -36,8 +39,8 @@ quasi-separated, `X` quasi-separated, `f` quasi-compact and quasi-separated), a 
   projection maps are invertible on `D_qc` by Stacks 08IN (`isIso_projectionMapRight`).
 * `tensorComparisonQcNatTrans`: it is natural in `B`, a morphism of functors
   `D_qc(X) ⥤ D_qc(Y)`; `tensorComparisonQc_naturality_left`: it is natural in `G`.
-* **`prop_5_12_perfect`: for `B` perfect, the canonical morphism is an isomorphism**
-  (`prop_5_12_perfect_iso`: the isomorphism).  `B` is dualizable in `D_qc(X)` with dual
+* **`isIso_tensorComparisonQc_of_perf`: for `B` perfect, the canonical morphism is an isomorphism**
+  (`tensorComparisonQcIsoOfPerf`: the isomorphism).  `B` is dualizable in `D_qc(X)` with dual
   `R𝓗om(B, 𝒪_X)` (`Mates.exactPairingDqc`, Stacks 0FPV), and `isIso_tensorComparison` applies.
 
 ## Relation to GL26
@@ -265,7 +268,8 @@ Stacks 0E55 (`IsQcqsHom`; in particular a morphism of quasi-compact quasi-separa
 spaces), `adjY` a coherator of `Y`, `E ∈ D_qc(Y)` and `G, B ∈ D_qc(X)` with `B` perfect.  Then the
 canonical morphism `𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))` is an isomorphism.  GL26
 assumes `E` `f`-quasi-perfect, which this part of the proof does not use. -/
-theorem prop_5_12_perfect (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
+theorem isIso_tensorComparisonQc_of_perf (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Dqc
+    Y).FullSubcategory}
     (adjY : (Dqc Y).ι ⊣ Q) (E : (Dqc Y).FullSubcategory) (G₀ K : (Dqc X).FullSubcategory)
     (hK : Perf X K.obj) :
     IsIso (tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E G₀ K) := by
@@ -285,14 +289,16 @@ theorem prop_5_12_perfect (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Dqc Y).Full
 variable {hZ} in
 /-- **Proposition 5.12 for perfect `B`**
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`), as an isomorphism
-`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ≅ 𝐑𝓗om(E, f^×(G ⊗^L B))` of `D_qc(Y)` (`prop_5_12_perfect`). -/
-def prop_5_12_perfect_iso (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
+`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ≅ 𝐑𝓗om(E, f^×(G ⊗^L B))` of `D_qc(Y)` (`isIso_tensorComparisonQc_of_perf`).
+-/
+def tensorComparisonQcIsoOfPerf (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
     (adjY : (Dqc Y).ι ⊣ Q) (E : (Dqc Y).FullSubcategory) (G₀ K : (Dqc X).FullSubcategory)
     (hK : Perf X K.obj) :
     (tensorQc h08F5 ((qcHom adjY E).obj ((upperTimes h08FA h0E55 f hf).obj G₀))).obj
         ((pullQc h08F4 f).obj K) ≅
       (qcHom adjY E).obj ((upperTimes h08FA h0E55 f hf).obj ((tensorQc h08F5 G₀).obj K)) :=
   @asIso _ _ _ _ (tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E G₀ K)
-    (prop_5_12_perfect hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hT h0A8A hf adjY E G₀ K hK)
+    (isIso_tensorComparisonQc_of_perf hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hT h0A8A hf adjY
+        E G₀ K hK)
 
 end RelativeFM.Spaces.QuasiPerfectRest

@@ -96,12 +96,10 @@ instance sourcePowerTorsion_isTriangulatedClosed₂
     calc
       (a ^ (n₁ + n₃) • 𝟙 T.obj₂) ≫ β =
           (a ^ n₃ • 𝟙 T.obj₂) ≫ ((a ^ n₁ • 𝟙 T.obj₂) ≫ β) := by
-        simp [pow_add, mul_smul, Linear.smul_comp, Linear.comp_smul,
-          mul_comm, Category.assoc]
+        simp [pow_add, mul_smul, Linear.smul_comp, Linear.comp_smul]
       _ = (a ^ n₃ • 𝟙 T.obj₂) ≫ T.mor₂ ≫ γ := by rw [hγ]
       _ = T.mor₂ ≫ ((a ^ n₃ • 𝟙 T.obj₃) ≫ γ) := by
-        simp only [Linear.smul_comp, Linear.comp_smul, Category.assoc,
-          Category.id_comp, Category.comp_id]
+        simp only [Linear.smul_comp, Linear.comp_smul, Category.id_comp]
       _ = 0 := by rw [hz₃, Limits.comp_zero])
 
 instance sourcePowerTorsion_isStableUnderRetracts

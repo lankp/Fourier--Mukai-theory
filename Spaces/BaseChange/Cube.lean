@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.Mates
 import FourierMukai.Scheme.FMCube
 import Spaces.AxiomMathInputs
@@ -15,8 +18,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `FMCube (AlgebraicSpaces B S hS)` (`FourierMukai/Scheme/FMCube.lean`); the functors are those of
   `tensorPullPushData B S hS`: `D(𝒪_X)`, `Lf^*`, `Rf_*`, `⊗^L` and Stacks 07A4 of AxiomMath, with
   the pseudofunctoriality of `Spaces/BaseChange/PullPush.lean`;
-* **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`): `lemma_6_11`,
-  `lemma_6_11_of_isFlat`;
+* **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`):
+  `isIso_alpha_app_of_flatBaseChangeRightQc`, `isIso_alpha_app_of_isFlat`;
 * **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`):
   `isIso_beta_app_of_projectionFormulaQc`, `isIso_beta_app_of_flatBaseChangeLeftQc`;
 * **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`):
@@ -42,16 +45,13 @@ and Lemmas 6.11 and 10.1 are stated objectwise on `D_qc`.
   `Tag08INInput` (Stacks 08IN) for `t'` quasi-compact and quasi-separated:
   `projectionFormulaQc_of`, through `projMap_app_eq` (the projection map of `FMCube`, the mate of
   Stacks 07A4, is AxiomMath's).
-* Flat base change for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (used by 10.1) is **a hypothesis, an
-  open item**: it is Stacks 08IR for a square whose *pulled* morphism `f'₂` is flat while the
-  pushed morphism `t₁` is not.  AxiomMath proves it as the composite of
+* Flat base change for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (used by 10.1) is a hypothesis of the
+  declarations here: it is Stacks 08IR for a square whose *pulled* morphism `f'₂` is flat while
+  the pushed morphism `t₁` is not.  It is proved in `SpacesVerified`
+  (`flatBaseChangeLeftQc_of_isFlat`, from AxiomMath's
   `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` (08IR), `torIndependent_of_isFlat_left`
-  and `TorIndependent.symm`, all stated through `AlgebraicGeometry.Space.TorIndependent`
-  (`Spaces/TorIndependence.lean`, Stacks 08IP), a definition outside the `Spaces` import list whose
-  body involves `Tor` of étale local rings, so it cannot be written out here.  Adding
-  `StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence` (7 new modules in the closure) to
-  `scripts/axiommath/spaces-imports.txt` would make the three verbatim tagged inputs, and the
-  hypothesis would then be discharged exactly as for the other face.
+  and `TorIndependent.symm`), which gives Lemma 10.1 as printed
+  (`SpacesVerified.isIso_beta_app_of_qcqs`).
 * Stacks 08F4, 08F5 (`Tag08F4Input`, `Tag08F5Input`, `Spaces/AxiomMathInputs.lean`): the
   objects at which flat base change and the projection formula are applied lie in `D_qc`.
 
@@ -77,7 +77,7 @@ bridges are therefore proved as equalities of natural transformations, then spec
 The identity cube on any algebraic space (`FMCube.constFMCube`) satisfies all three `D_qc`
 hypotheses (`constFMCube_flatBaseChangeRightQc`, `…LeftQc`, `…projectionFormulaQc`: the base change
 and projection maps of identity squares are invertible), and `D_qc` contains a zero object, so
-Lemmas 6.11 and 10.1 apply (`lemma_6_11_id`, `isIso_beta_app_id`).
+Lemmas 6.11 and 10.1 apply (`isIso_alpha_app_id`, `isIso_beta_app_id`).
 -/
 
 noncomputable section
@@ -283,7 +283,8 @@ theorem flatBaseChangeRightQc_of_isFlat (hF : FlatBaseChangeInput B S hS)
 
 lemma projMap_eq_mate {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (K : D B S hS Y) :
     (tensorPullPushData B S hS).projMap f K =
-      mateEquiv (pullPushAdj f) (pullPushAdj f) ((tensorPullPushData B S hS).pullTensorRight f K).hom :=
+      mateEquiv (pullPushAdj f) (pullPushAdj f)
+          ((tensorPullPushData B S hS).pullTensorRight f K).hom :=
   rfl
 
 /-- **AxiomMath's projection map is that of `FMCube`**: the component at `E` of
@@ -326,9 +327,9 @@ the situation of Setup 2.20, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transf
 `α^K : L t₂^* ∘ Φ_K ⟶ Φ_{L(t')^*K} ∘ L t₁^*` (`FMCube.alpha`, of functors `D(Y₁) ⥤ D(Y₂ ×_S T)`) is
 invertible at every object of `D_qc(Y₁)`; i.e. it restricts to a natural isomorphism of functors on
 `D_qc(Y₁)`, which is the paper's statement.  Hypotheses: flat base change on `D_qc` for the face
-`Y₁₂T = Y₁₂ ×_{Y₂} Y₂T` (`flatBaseChangeRightQc_of_isFlat`, used by `lemma_6_11_of_isFlat`),
+`Y₁₂T = Y₁₂ ×_{Y₂} Y₂T` (`flatBaseChangeRightQc_of_isFlat`, used by `isIso_alpha_app_of_isFlat`),
 Stacks 08F4 and 08F5. -/
-theorem lemma_6_11 (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
+theorem isIso_alpha_app_of_flatBaseChangeRightQc (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₂).app E)) (h4 : Tag08F4Input B S hS)
     (h5 : Tag08F5Input B S hS) {K : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K) :
     ∀ E : D B S hS C.Y₁, Dqc C.Y₁ E → IsIso ((C.alpha (tensorPullPushData B S hS) K).app E) :=
@@ -340,21 +341,22 @@ quasi-compact and quasi-separated, and `K ∈ D_qc(Y₁ ×_S Y₂)`, `α^K : L t
 Φ_{L(t')^*K} ∘ L t₁^*` is invertible at every object of `D_qc(Y₁)`: the hypotheses of the lemma,
 with the tagged inputs 0A1K/08IR (`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5.
 The unconditional form is `SpacesVerified.lemma_6_11_unconditional`. -/
-theorem lemma_6_11_of_isFlat (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
+theorem isIso_alpha_app_of_isFlat (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hfl : IsFlat B S hS C.f'₁.hom)
     (hqc : IsQuasiCompact B S hS C.f'₁.hom) (hqs : IsQuasiSeparated B S hS C.f'₁.hom)
     {K : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K) :
     ∀ E : D B S hS C.Y₁, Dqc C.Y₁ E → IsIso ((C.alpha (tensorPullPushData B S hS) K).app E) :=
-  lemma_6_11 C (flatBaseChangeRightQc_of_isFlat C hF hA hfl hqc hqs) h4 h5 hK
+  isIso_alpha_app_of_flatBaseChangeRightQc C (flatBaseChangeRightQc_of_isFlat C hF hA hfl hqc hqs)
+      h4 h5 hK
 
 /-- **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces: in the
 situation of Setup 2.20, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
 `β^K : Φ_K ∘ R(t₁)_* ⟶ R(t₂)_* ∘ Φ_{L(t')^*K}` (`FMCube.beta`, of functors `D(Y₁ ×_S T) ⥤ D(Y₂)`)
 is invertible at every object of `D_qc(Y₁ ×_S T)`, i.e. restricts to a natural isomorphism on
 `D_qc(Y₁ ×_S T)`.  Hypotheses: flat base change on `D_qc` for the face
-`Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (**an open item**, see the module docstring), the projection formula on
-`D_qc` for `t'` (`projectionFormulaQc_of`, used by `isIso_beta_app_of_flatBaseChangeLeftQc`), and
-Stacks 08F4. -/
+`Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (proved in `SpacesVerified`, see the module docstring), the projection
+formula on `D_qc` for `t'` (`projectionFormulaQc_of`, used by
+`isIso_beta_app_of_flatBaseChangeLeftQc`), and Stacks 08F4. -/
 theorem isIso_beta_app_of_projectionFormulaQc (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E))
     (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
@@ -372,8 +374,8 @@ theorem isIso_beta_app_of_projectionFormulaQc (h : ∀ E : D B S hS C.Y₁T, Dqc
 
 /-- **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces, with the
 projection formula discharged by AxiomMath (`Tag08INInput`, Stacks 08IN) for `t'` quasi-compact
-and quasi-separated.  Still conditional on flat base change for the face
-`Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat pulled morphism; an open item).
+and quasi-separated.  Conditional on flat base change for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks
+08IR for a flat pulled morphism), proved in `SpacesVerified` (`flatBaseChangeLeftQc_of_isFlat`).
 
 General form: GL26 assumes `p₁ = f'₂` flat and `p₂`, `q₂`, `t₁`, `t₂`, `t'` quasi-compact and
 quasi-separated; the proof uses only `f'₂` flat and `t₁`, `t'` quasi-compact and quasi-separated
@@ -433,10 +435,9 @@ lemma isIso_projMap_id (K : D B S hS X) :
   exact isIso_mate (pullPushAdj (𝟙 X)) (pullPushAdj (𝟙 X))
     ((tensorPullPushData B S hS).pullTensorRight (𝟙 X) K).hom
 
-/-- In the identity cube on `X` (`FMCube.constFMCube`), flat base change holds for both faces
-and the projection formula for `t' = 𝟙`: the hypotheses of `lemma_6_11` and
-`isIso_beta_app_of_projectionFormulaQc` are
-satisfiable. -/
+/-- In the identity cube on `X` (`FMCube.constFMCube`), flat base change holds for both faces and
+the projection formula for `t' = 𝟙`: the hypotheses of `isIso_alpha_app_of_flatBaseChangeRightQc`
+and `isIso_beta_app_of_projectionFormulaQc` are satisfiable. -/
 theorem constFMCube_flatBaseChangeRightQc :
     ∀ E : D B S hS X, Dqc X E → IsIso (((tensorPullPushData B S hS).theta
       (constFMCube (AlgebraicSpaces B S hS) X).sq₂).app E) := fun E _ =>
@@ -460,10 +461,11 @@ lemma isZero_zeroObj : Limits.IsZero (zeroObj X) :=
   Classical.choose_spec (Limits.HasZeroObject.zero (C := D B S hS X))
 
 /-- Lemma 6.11 applies to the identity cube, at a zero kernel. -/
-theorem lemma_6_11_id (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) :
+theorem isIso_alpha_app_id (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) :
     ∀ E : D B S hS X, Dqc X E → IsIso (((constFMCube (AlgebraicSpaces B S hS) X).alpha
       (tensorPullPushData B S hS) (zeroObj X)).app E) :=
-  lemma_6_11 (constFMCube (AlgebraicSpaces B S hS) X) (constFMCube_flatBaseChangeRightQc X) h4 h5
+  isIso_alpha_app_of_flatBaseChangeRightQc (constFMCube (AlgebraicSpaces B S hS) X)
+      (constFMCube_flatBaseChangeRightQc X) h4 h5
     (Dqc_of_isZero (isZero_zeroObj X))
 
 /-- Lemma 10.1 applies to the identity cube, at a zero kernel. -/

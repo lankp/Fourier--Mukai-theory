@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfect.Inputs
 import Spaces.QuasiPerfect.Neeman53
 import Spaces.RelativePerfect
@@ -11,9 +14,11 @@ Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`), **Lemma 5.3**
 (`lem:quasi-perfect_bounded`).  Let `f : Y ⟶ X` be a morphism of quasi-compact quasi-separated
 algebraic spaces.
 
-1. If `E` is `f`-quasi-perfect, so is `E ⊗^L Q` for every `Q ∈ Perf(Y)` (`lemma_5_3_tensor`).
-2. If moreover `E` is pseudo-coherent, then `ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)` for every
-   `P ∈ D^b_qc(X)` (`lemma_5_3_bounded_of_bounded`; `lemma_5_3_bounded` is the case `P = 𝒪_X`).
+1. If `E` is `f`-quasi-perfect, so is `E ⊗^L Q` for every `Q ∈ Perf(Y)`
+   (`isQuasiPerfect_tensorObj_of_perf`).
+2. If moreover `E` is pseudo-coherent, then `ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)` for every `P ∈ D^b_qc(X)`
+   (`dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE`; `dbqc_sheafHomObj_upperTimes_structureSheafQc` is
+   the case `P = 𝒪_X`).
 3. If moreover `f^× 𝒪_X` has coherent cohomology and `Y` is Noetherian, `ℝ𝓗om(E, f^× 𝒪_X)` is
    pseudo-coherent.  Proved in `SpacesVerified` (see "Claim (3)" below).
 
@@ -88,7 +93,8 @@ abbrev tensorAssocIso {X : AlgebraicSpaces B S hS} (A P M : D B S hS X) :
 
 /-- **Lemma 5.3**, first claim (`lem:quasi-perfect_bounded`): if `E` is `f`-quasi-perfect, then
 `E ⊗^L Q` is `f`-quasi-perfect for every `Q ∈ Perf(Y)`.  For any morphism `f`. -/
-theorem lemma_5_3_tensor (h08F5 : Tag08F5Input B S hS) (hPq : PerfectQcohInput B S hS)
+theorem isQuasiPerfect_tensorObj_of_perf (h08F5 : Tag08F5Input B S hS) (hPq : PerfectQcohInput B S
+    hS)
     (h09JB : Tag09JBInput B S hS) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E Q : D B S hS Y}
     (hE : IsQuasiPerfect f E) (hQ : Perf Y Q) : IsQuasiPerfect f (tensorObj E Q) :=
   ⟨h08F5 Y E Q hE.1 (hPq Y Q hQ), fun P hP =>
@@ -178,11 +184,12 @@ variable (h08F5 : Tag08F5Input B S hS) (h0A8A : Tag0A8AInput B S hS)
 
 variable {hZ} in
 include h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI in
-/-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`), for `f^× P` with `P ∈ D^b_qc(X)`:
-let `f : Y ⟶ X` be a morphism of qcqs algebraic spaces (`IsQcqsHom hZ f`, `X` quasi-compact),
-`E` `f`-quasi-perfect and pseudo-coherent, and `P ∈ D_qc(X)` bounded.  Then
-`ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)`.  As stated in GL26; `lemma_5_3_bounded` is the case `P = 𝒪_X`. -/
-theorem lemma_5_3_bounded_of_bounded {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+/-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`), for `f^× P` with `P ∈ D^b_qc(X)`: let
+`f : Y ⟶ X` be a morphism of qcqs algebraic spaces (`IsQcqsHom hZ f`, `X` quasi-compact), `E`
+`f`-quasi-perfect and pseudo-coherent, and `P ∈ D_qc(X)` bounded.  Then
+`ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)`.  As stated in GL26; `dbqc_sheafHomObj_upperTimes_structureSheafQc` is
+the case `P = 𝒪_X`. -/
+theorem dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y}
     (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E) (P : (Dqc X).FullSubcategory)
     {a b : ℤ} (haP : P.obj.IsGE a) (hbP : P.obj.IsLE b) :
@@ -247,16 +254,18 @@ def structureSheafQc (hO : StructureSheafQcohInput B S hS) (X : AlgebraicSpaces 
 
 variable {hZ} in
 include h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI in
-/-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`), the case `P = 𝒪_X`: let
-`f : Y ⟶ X` be a morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X`
+/-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`), the case `P = 𝒪_X`: let `f : Y ⟶ X`
+be a morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X`
 quasi-compact).  If `E` is `f`-quasi-perfect and pseudo-coherent, then
 `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)`.  GL26's statement (any `P ∈ D^b_qc(X)`) is
-`lemma_5_3_bounded_of_bounded`. -/
-theorem lemma_5_3_bounded (hO : StructureSheafQcohInput B S hS) {Y X : AlgebraicSpaces B S hS}
+`dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE`. -/
+theorem dbqc_sheafHomObj_upperTimes_structureSheafQc (hO : StructureSheafQcohInput B S hS) {Y X :
+    AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y}
     (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E) :
     Dbqc Y (sheafHomObj E ((upperTimes h08FA h0E55 f hf).obj (structureSheafQc hO X)).obj) :=
-  lemma_5_3_bounded_of_bounded h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI
+  dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd
+      h0GFH h0GFI
     f hf hXqc hE hpc (structureSheafQc hO X) (a := 0) (b := 0)
     (DerivedCategory.instIsGEObjSingleFunctor _ _) (DerivedCategory.instIsLEObjSingleFunctor _ _)
 

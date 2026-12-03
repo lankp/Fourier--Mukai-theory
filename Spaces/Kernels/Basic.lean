@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChange.Cube
 import Spaces.InternalHom.TensorHom
 import Spaces.Statements.Notions
@@ -35,15 +38,15 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 ## What is used from AxiomMath
 
-No tagged input.  Every AxiomMath theorem used here is in modules that the `Spaces` library
-imports (`scripts/axiommath/spaces-imports.txt`): `isQuasiCompact_of_isClosedImmersion'`
-(Stacks 04CG, `Spaces/ClosedImmersionQC.lean`), `IsQuasiCompact.of_isPullback`
-(`Spaces/SeparatedTfae.lean`), `isQuasiSeparated_of_isPullback` (Stacks 03HF,
-`Spaces/QuasiSeparatedCriteria.lean`), `isFlat_isStableUnderBaseChange` (Stacks 03MO,
-`Descent/EtaleLocal/FlatLocalAtSource.lean`), `isQuasiSeparated_of_mono`
-(`Stacks/QuasiSeparatedDiagonal.lean`), `SheafOfModules.isQuasicoherentOnSite_unit` (Stacks 03DL(6)
-for the structure sheaf, `Spaces/QuasicoherentStructureSheaf.lean`), `AlgebraicSpaces.isPullback_hom`
-(Stacks 02X2), `DerivedTensorProduct.leftUnitor` (Stacks 0FPT) and the bodies of 08IN of
+No tagged input.  Every AxiomMath theorem used here is in modules that the `Spaces` library imports
+(`scripts/axiommath/spaces-imports.txt`): `isQuasiCompact_of_isClosedImmersion'` (Stacks 04CG,
+`Spaces/ClosedImmersionQC.lean`), `IsQuasiCompact.of_isPullback` (`Spaces/SeparatedTfae.lean`),
+`isQuasiSeparated_of_isPullback` (Stacks 03HF, `Spaces/QuasiSeparatedCriteria.lean`),
+`isFlat_isStableUnderBaseChange` (Stacks 03MO, `Descent/EtaleLocal/FlatLocalAtSource.lean`),
+`isQuasiSeparated_of_mono` (`Stacks/QuasiSeparatedDiagonal.lean`),
+`SheafOfModules.isQuasicoherentOnSite_unit` (Stacks 03DL(6) for the structure sheaf,
+`Spaces/QuasicoherentStructureSheaf.lean`), `AlgebraicSpaces.isPullback_hom` (Stacks 02X2),
+`DerivedTensorProduct.leftUnitor` (Stacks 0FPT) and the bodies of 08IN of
 `Spaces/BaseChange/Inputs.lean`.  The modules of the first four were already in the import closure
 of `Spaces`; the last two lists add three modules to it.
 -/
@@ -83,7 +86,8 @@ variable (X : AlgebraicSpaces B S hS)
 
 /-- **`𝒪_X ∈ D(𝒪_X)`**: the structure sheaf of the small étale site of `X`, in degree zero. -/
 abbrev structureObj : D B S hS X :=
-  (DerivedCategory.singleFunctor (Space.Modules.{u, u} B S hS X.1 X.2) 0).obj (SheafOfModules.unit _)
+  (DerivedCategory.singleFunctor (Space.Modules.{u, u} B S hS X.1 X.2) 0).obj
+  (SheafOfModules.unit _)
 
 /-- **The left unit law of `⊗^L`**: `𝒪_X ⊗^L - ≅ 𝟭`, AxiomMath's `DerivedTensorProduct.leftUnitor`
 for the derived tensor product of the small étale site of `X` (Stacks 0FPT, re-seated on `⊗^L`). -/

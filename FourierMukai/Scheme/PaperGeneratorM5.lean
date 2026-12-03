@@ -79,11 +79,11 @@ lemma exists_nonzero_derived_map_from_single_of_homology
     Cocycle.fromSingleMk f (p := i) (q := i) (n := 0) (by simp)
       (i + 1) rfl hf
   let φ : (CochainComplex.singleFunctor C i).obj P ⟶ L := Cocycle.homOf α
-  letI : ∀ n : ℤ, Projective (((CochainComplex.singleFunctor C i).obj P).X n) := by
+  let : ∀ n : ℤ, Projective (((CochainComplex.singleFunctor C i).obj P).X n) := by
     intro n
     change Projective (((HomologicalComplex.single C (.up ℤ) i).obj P).X n)
     infer_instance
-  letI : ((CochainComplex.singleFunctor C i).obj P).IsKProjective :=
+  let : ((CochainComplex.singleFunctor C i).obj P).IsKProjective :=
     CochainComplex.isKProjective_of_projective _ i
   refine ⟨Q.map φ, ?_⟩
   intro hQ
@@ -186,7 +186,7 @@ theorem smallRingObject_isPaperGenerator (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) : IsPaperGenerator (smallRingObject A H) := by
   let hdc : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) := hdc
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) := hdc
   exact @DerivedSingle.isPaperGenerator_single_of_projective_of_isSeparator
     (ModuleCat.{u} A) _ _ hdc (ModuleCat.of A A) inferInstance
     (Modules.regular_isSeparator A)
@@ -197,8 +197,10 @@ end RelativeFM.NeemanGeneratorM5.Paper
 
 #print axioms RelativeFM.NeemanGeneratorM5.Paper.isZero_of_forall_isZero_homology
 #print axioms RelativeFM.NeemanGeneratorM5.Paper.AbelianSeparator.exists_nonzero_hom_of_not_isZero
-#print axioms RelativeFM.NeemanGeneratorM5.Paper.AbelianSeparator.exists_nonzero_derived_map_from_single_of_homology
-#print axioms RelativeFM.NeemanGeneratorM5.Paper.DerivedSingle.isPaperGenerator_single_of_projective_of_isSeparator
+open RelativeFM.NeemanGeneratorM5 in
+#print axioms Paper.AbelianSeparator.exists_nonzero_derived_map_from_single_of_homology
+open RelativeFM.NeemanGeneratorM5 in
+#print axioms Paper.DerivedSingle.isPaperGenerator_single_of_projective_of_isSeparator
 #print axioms RelativeFM.NeemanGeneratorM5.Paper.Modules.regular_isSeparator
 #print axioms RelativeFM.NeemanGeneratorM5.Paper.Modules.ringObject_isPaperGenerator
 #print axioms RelativeFM.NeemanGeneratorM5.Paper.smallRingObject_isPaperGenerator

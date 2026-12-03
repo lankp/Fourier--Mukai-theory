@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 import Spaces.Statements.Main
 import Spaces.Statements.Inputs
@@ -25,18 +28,25 @@ by AxiomMath's notion of Noetherian algebraic space; always satisfied, AxiomMath
 
 ## The statements
 
-| GL26 result | TeX label | Lean name | gap |
-|---|---|---|---|
-| Theorem 1.2 (= Thm 12.9; `fm` clause = Thm 12.3 + Cor 12.4) | `thm:fm_locus` | `FMLociIsOpenAndBaseChangeStatement` | none |
-| Theorem 12.9 | `thm:fm_locus_weak_approx` | `FMLocusIsOpenAndBaseChangeStatement` | none |
-| Corollary 12.4 | `cor:deform` | `FMLociBaseChangeStatement` | none |
-| Theorem 1.3 (= Props 6.2 + 6.8) | `thm:stacky_all_coincide` | `IsRelativelyPerfectTFAEStatement` | none |
-| Theorem 1.6 | `introthm:descent_ascent` | `DescentAscentClosedFibresTFAEStatement` | none |
-| Theorem 10.13 | `thm:descent_ascent` | `DescentAscentTFAEStatement` | none |
-| Corollary 6.18 | `cor:noetherian_base_change_for_relative_perfectness` | `corollary_6_18Statement` | none |
-| Lemma 12.2 | `lem:independence_for_rep_with_ff_or_eq` | `FibreRepresentativeIndependenceStatement` | none |
-| Theorem 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | `FMLociIsOpenStatement` | none |
-| Theorem 1.7 (= Prop 11.4) | `thm:elliptic_fibration_autoequivalence` | `EllipticFibrationAutoequivalenceStatement` (`Spaces/Elliptic/Statement.lean`) | none |
+* Theorem 1.2 (= Thm 12.9; `fm` clause = Thm 12.3 + Cor 12.4) — TeX label: `thm:fm_locus`; Lean
+  name: `FMLociIsOpenAndBaseChangeStatement`; gap: none
+* Theorem 12.9 — TeX label: `thm:fm_locus_weak_approx`; Lean name:
+  `FMLocusIsOpenAndBaseChangeStatement`; gap: none
+* Corollary 12.4 — TeX label: `cor:deform`; Lean name: `FMLociBaseChangeStatement`; gap: none
+* Theorem 1.3 (= Props 6.2 + 6.8) — TeX label: `thm:stacky_all_coincide`; Lean name:
+  `IsRelativelyPerfectTFAEStatement`; gap: none
+* Theorem 1.6 — TeX label: `introthm:descent_ascent`; Lean name:
+  `DescentAscentClosedFibresTFAEStatement`; gap: none
+* Theorem 10.13 — TeX label: `thm:descent_ascent`; Lean name: `DescentAscentTFAEStatement`; gap:
+  none
+* Corollary 6.18 — TeX label: `cor:noetherian_base_change_for_relative_perfectness`; Lean name:
+  `IsRelPerfOverBaseChangeKernelStatement`; gap: none
+* Lemma 12.2 — TeX label: `lem:independence_for_rep_with_ff_or_eq`; Lean name:
+  `FibreRepresentativeIndependenceStatement`; gap: none
+* Theorem 12.3 — TeX label: `thm:openness_for_equivalence_fullfaithful_dbcoh`; Lean name:
+  `FMLociIsOpenStatement`; gap: none
+* Theorem 1.7 (= Prop 11.4) — TeX label: `thm:elliptic_fibration_autoequivalence`; Lean name:
+  `EllipticFibrationAutoequivalenceStatement` (`Spaces/Elliptic/Statement.lean`); gap: none
 
 "none" means: hypotheses and conclusion as in the manuscript, read through the conventions of
 `Notions.lean` (AxiomMath's model of `|X|` and of its representatives; "on `D_qc`" and "on

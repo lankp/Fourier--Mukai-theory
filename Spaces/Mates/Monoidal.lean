@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Kernels.Basic
 import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AssociativityGeneral
 import Mathlib.CategoryTheory.Monoidal.Subcategory
@@ -35,16 +38,16 @@ For an algebraic space `X` (no hypothesis):
 The structures are definitions, not global instances (as in AxiomMath: `D(𝒪_X)` carries more
 than one monoidal structure with isomorphic tensor products).
 
-## What is not rendered
+## Elsewhere
 
-* "closed": the internal Hom of `D_qc(X)` (`R𝓗om` followed by the coherator) is not constructed
-  as a closed structure.  Perfect objects are dualizable (Stacks 0FPV):
-  `Spaces/Mates/Dualizable.lean`.
+* "closed": the internal Hom of `D_qc(X)` (`R𝓗om` followed by the coherator) as a closed
+  structure is `Spaces/Mates/MonoidalClosed.lean` (`monoidalClosedDqc`), and the closed
+  `Δ`-category of Lemma 2.13 is `closedDeltaCategory_dqc` (`Spaces/Mates/DeltaMonoidal.lean`).
+  Perfect objects are dualizable (Stacks 0FPV): `Spaces/Mates/Dualizable.lean`.
 * The monoidal structure of the pseudofunctors (`Lf^*` monoidal, `d_{f,g}` monoidal, the
-  projection formula for `Rf_*`): `Spaces/Mates/MonoidalPull.lean` for `Lf^*` monoidal and
-  `Spaces/Mates/BraidedPull.lean` for `Lf^*` symmetric monoidal; the rest needs
-  AxiomMath modules outside the import closure of `Spaces` (see the report of
-  `wave14/gl26-mates-spaces`).
+  projection formula for `Rf_*`): `Spaces/Mates/MonoidalPull.lean`,
+  `Spaces/Mates/BraidedPull.lean` and `Spaces/Mates/MonoidalPseudofunctor.lean`, with the
+  AxiomMath inputs discharged in `SpacesVerified` (`Lemma102.lean`, `pullQcMonoidal_unconditional`).
 
 ## Assumptions
 

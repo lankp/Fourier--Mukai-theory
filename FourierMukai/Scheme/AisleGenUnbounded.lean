@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.AisleGenFiltration
 
 /-! # Unbounded-below projective complexes in a coproduct/extension closure -/
@@ -36,18 +39,18 @@ theorem coprod_Q_obj_projective_of_isStrictlyLE_zero
     (hshift : ∀ {X : DerivedCategory C}, Coprod S X → Coprod S (X⟦(1 : ℤ)⟧)) :
     Coprod S (DerivedCategory.Q.obj K) := by
   let F := brutalFiltration K
-  letI (n : ℕ) : ((filtrationDiagram F).obj n).IsKProjective := by
-    letI : (brutalGE K (-(n : ℤ))).IsStrictlyLE (n : ℤ) :=
+  let (n : ℕ) : ((filtrationDiagram F).obj n).IsKProjective := by
+    let : (brutalGE K (-(n : ℤ))).IsStrictlyLE (n : ℤ) :=
       (CochainComplex.isStrictlyLE_iff _ _).2 (fun i hi =>
         (brutalGE K (-(n : ℤ))).isZero_of_isStrictlyLE 0 i (by omega))
-    letI (i : ℤ) : Projective ((brutalGE K (-(n : ℤ))).X i) := by
+    let (i : ℤ) : Projective ((brutalGE K (-(n : ℤ))).X i) := by
       by_cases hi : -(n : ℤ) ≤ i
       · exact Projective.of_iso (brutalGEXIso K (-(n : ℤ)) i hi).symm inferInstance
       · exact (isZero_brutalGE_X K (by omega)).projective
     change (brutalGE K (-(n : ℤ))).IsKProjective
     exact CochainComplex.isKProjective_of_projective _ (n : ℤ)
   have hstage (n : ℕ) : Coprod S (DerivedCategory.Q.obj ((filtrationDiagram F).obj n)) := by
-    letI : (brutalGE K (-(n : ℤ))).IsStrictlyLE (-(n : ℤ) + (n : ℤ)) :=
+    let : (brutalGE K (-(n : ℤ))).IsStrictlyLE (-(n : ℤ) + (n : ℤ)) :=
       (CochainComplex.isStrictlyLE_iff _ _).2 (fun i hi =>
         (brutalGE K (-(n : ℤ))).isZero_of_isStrictlyLE 0 i (by omega))
     apply Bounded.coprod_Q_obj_of_support S n (brutalGE K (-(n : ℤ))) (-(n : ℤ))
@@ -64,8 +67,8 @@ theorem coprod_Q_obj_projective_of_isStrictlyLE_zero
     simpa only [SpecialDirectLimits.step, filtrationDiagram,
       Functor.ofSequence_map_homOfLE_succ, Functor.ofSequence_obj] using
         brutalFiltration_step_retraction K n i
-  letI : QuasiIso (filtrationColimitToA F) := quasiIso_colimitToA_brutal K
-  letI : IsIso (DerivedCategory.Q.map (filtrationColimitToA F)) := by
+  let : QuasiIso (filtrationColimitToA F) := quasiIso_colimitToA_brutal K
+  let : IsIso (DerivedCategory.Q.map (filtrationColimitToA F)) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   exact (Coprod S).prop_of_iso

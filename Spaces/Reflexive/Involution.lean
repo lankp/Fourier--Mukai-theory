@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Reflexive.QcBridge
 import Spaces.Coherence.EtaleLocal
 import Spaces.Duality.ProperShriek
@@ -17,19 +20,21 @@ canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact
 
 ## What is proved
 
-`lemma_8_5`: the lemma, **given** the statement of **Lemma 5.15**
-(`lem:upper_shriek_coherent_cohomology`, `Lemma515Statement`: `f^!` preserves `D^+_coh` for `f`
-separated of finite presentation between Noetherian spaces; proved in `SpacesVerified`,
-`SpacesVerified.Duality.lemma_5_15`), and of two results of the tree proved in `SpacesVerified`
-but not in `Spaces`, stated with the binders of their unconditional versions, which therefore
-discharge them verbatim:
-* **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`, `Properness.Lemma57Statement`; the part of
-  Proposition 6.2, ⇒, that GL26's proof uses): `SpacesVerified.gl26_lemma_5_7_unconditional`;
-* **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`, `lemma_5_3_pseudoCoherentStatement`):
+`isIso_reflexMap_and_isDerivedReflexive_upperShriek`: the lemma, **given** the statement of **Lemma
+5.15** (`lem:upper_shriek_coherent_cohomology`, `UpperShriekPreservesDplusCohStatement`: `f^!`
+preserves `D^+_coh` for `f` separated of finite presentation between Noetherian spaces; proved in
+`SpacesVerified`, `SpacesVerified.Duality.lemma_5_15`), and of two results of the tree proved in
+`SpacesVerified` but not in `Spaces`, stated with the binders of their unconditional versions, which
+therefore discharge them verbatim:
+* **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`,
+  `Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement`; the part of Proposition 6.2, ⇒, that
+  GL26's proof uses): `SpacesVerified.gl26_lemma_5_7_unconditional`;
+* **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
+  `IsPseudoCoherentSheafHomObjUpperTimesStatement`):
   `SpacesVerified.lemma_5_3_pseudoCoherent_unconditional`.
 
 **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) is used as proved in `Spaces`
-(`QuasiPerfectRest.proposition_5_16`, with its tagged inputs).
+(`QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect`, with its tagged inputs).
 
 ## Proof
 
@@ -86,8 +91,9 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`), the statement: for a separated
 morphism of finite presentation `f : Y ⟶ X` of Noetherian algebraic spaces,
 `f^!(D^+_coh(X)) ⊆ D^+_coh(Y)`, for `f^! = Lj^* ∘ p^×` defined by any Nagata compactification
-`c : f = p ∘ j`.  In progress (wave 14, `wave14/gl26-lemma515`); a premise of `lemma_8_5`. -/
-def Lemma515Statement : Prop :=
+`c : f = p ∘ j`.  Proved in `SpacesVerified` (`lemma_5_15`); a premise of
+`isIso_reflexMap_and_isDerivedReflexive_upperShriek`. -/
+def UpperShriekPreservesDplusCohStatement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (c : Compactification f) (E : (Dqc X).FullSubcategory), DplusCoh X E.obj →
       DplusCoh Y ((upperShriek h08FA h08F4 h0E55 hqcs c hf.noetherian_target.1
@@ -98,7 +104,7 @@ def Lemma515Statement : Prop :=
 pseudo-coherent, if `f^×𝒪_X` has coherent cohomology and `Y` is Noetherian then
 `R𝓗om(E, f^×𝒪_X)` is pseudo-coherent.  Proved in `SpacesVerified`
 (`lemma_5_3_pseudoCoherent_unconditional`, whose binders these are), not in `Spaces`. -/
-def lemma_5_3_pseudoCoherentStatement : Prop :=
+def IsPseudoCoherentSheafHomObjUpperTimesStatement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f),
     IsQuasiCompactSpace B S hS X.1 → ∀ {E : D B S hS Y}, IsQuasiPerfect f E →
       IsPseudoCoherent Y E → IsNoetherianSpace hZ Y →
@@ -169,8 +175,8 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (h06 : Tag06UQInput B S hS) (h0AEC : Supported.Tag0AECInput B S hS)
   (h0AED : Supported.Tag0AEDInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
 
-include hcoi hcoz h08F5 h0A8A h0CR4 h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres
-  hsuppT hEDS h08GGu hdisj h0AFJ h08IN hassoc hbraid hT h06 h0AEC h0AED h0GFD in
+include hcoi hcoz h08F5 h0A8A h0CR4 h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit
+  hres hsuppT hEDS h08GGu hdisj h0AFJ h08IN hassoc hbraid hT h06 h0AEC h0AED h0GFD in
 /-- **Lemma 8.5** (`lem:involution_for_f_perfect`).  Let `f : Y ⟶ X` be a proper morphism of
 Noetherian algebraic spaces, taken separated of finite presentation (`IsNoethSepFpHom`, which
 follows; module docstring, "Rendering"), and `f = p ∘ j` a Nagata compactification defining `f^!`.
@@ -179,9 +185,11 @@ If `E` is an `f`-perfect pseudo-coherent complex on `Y`, then the canonical morp
 
 Premises: Lemma 5.15, Lemma 5.7 and Lemma 5.3 (3), proved in `SpacesVerified`; see the module
 docstring. -/
-theorem lemma_8_5 (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS))
-    (h515 : Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
-    (h53 : lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)
+theorem isIso_reflexMap_and_isDerivedReflexive_upperShriek
+    (h57 : Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement (B :=
+    B) (S := S) (hS := hS))
+    (h515 : UpperShriekPreservesDplusCohStatement hZ h08FA h08F4 h0E55 hqcs)
+    (h53 : IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO)
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : IsProperHom f) (c : Compactification f) {E : D B S hS Y}
     (hrp : IsRelativelyPerfect f E) (hpc : IsPseudoCoherent Y E) :
@@ -192,7 +200,8 @@ theorem lemma_8_5 (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS
   have hX := hf.noetherian_target
   have hY := hf.noetherian_source
   -- `f^× ≅ f^!` (Lemma 2.22)
-  obtain ⟨e⟩ := lemma_2_22 h08FA h08F4 h0E55 hqcs h04NX h073B hcounit hres hsuppT hEDS h08GGu
+  obtain ⟨e⟩ := nonempty_upperTimes_iso_upperShriek_of_isProperHom h08FA h08F4 h0E55 hqcs h04NX
+      h073B hcounit hres hsuppT hEDS h08GGu
     hdisj h0AFJ hf hfp c
   let ωt := QuasiPerfectRest.dualizingQc h08FA h0E55 f hf.isQcqsHom
   let α : ωt.obj ≅ ((upperShriek h08FA h08F4 h0E55 hqcs c hX.1 hX.2.1).obj
@@ -200,20 +209,22 @@ theorem lemma_8_5 (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS
     (Dqc Y).ι.mapIso (e.app (QuasiPerfectRest.structureQcObj X))
   -- `E` (Lemma 5.7, Remark 4.2 (1))
   have hqp : IsQuasiPerfect f E := h57 hZ f hX hY hfp E hpc hrp
-  have hEb : IsBoundedPseudoCoherent E := ⟨(RelPerfect.remark_4_2_1 hO f hrp).1, hpc⟩
+  have hEb : IsBoundedPseudoCoherent E := ⟨(RelPerfect.dbqc_of_isRelativelyPerfect hO f hrp).1, hpc⟩
   -- `f^×𝒪_X ∈ D^+_coh(Y)` (Lemma 5.15)
   have hωt : DplusCoh Y ωt.obj := dplusCoh_of_iso hcoi α.symm
     (h515 hf c _ (structureQcObj_mem_dplusCoh hcoi hcoz hZ hX))
   have hωqc : DplusQc Y ωt.obj := ⟨hωt.1, fun n => (hωt.2 n).1⟩
   -- `R𝓗om(E, f^×𝒪_X) ∈ D^b_coh(Y)` (Lemma 5.3)
   have hDb : Dbqc Y (sheafHomObj E ωt.obj) :=
-    QuasiPerfect.lemma_5_3_bounded h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
+    QuasiPerfect.dbqc_sheafHomObj_upperTimes_structureSheafQc h08FA h0E55 h08F5 h0A8A h08FAb htr hPq
+        h09M8 h09MB hbd h0GFH
       h0GFI hO f hf.isQcqsHom hX.1 hqp hpc
   have hDpc : IsPseudoCoherent Y (sheafHomObj E ωt.obj) :=
     h53 f hf.isQcqsHom hX.1 hqp hpc hY hωt.2
   -- Proposition 5.16 and Lemma 2.11
   let adj := coheratorAdj h0CR4 hZ Y hY.1 hY.2.1
-  have hν := QuasiPerfectRest.proposition_5_16 h08F5 h08FA h0E55 h08F4 h08IN hassoc hbraid hT h0A8A
+  have hν := QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect h08F5 h08FA h0E55 h08F4 h08IN hassoc
+      hbraid hT h0A8A
     h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq f hf.isQcqsHom adj ⟨E, hqp.1⟩ hqp
   rw [bidualNu_eq_qcReflexMap] at hν
   have := isIso_counit_app_of_mem adj hDb.2

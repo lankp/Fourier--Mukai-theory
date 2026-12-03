@@ -72,10 +72,10 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IKp : Properness.Tag08IKInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
-  (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (h92 : BaseChangeAdjoints.RelativeDualBaseChangeStatement h4 hFA h0E55)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08IK : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
  (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
@@ -86,9 +86,10 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hLE : Perfectness.AffinePushforwardLEInput B S hS) (hGE : Perfectness.PushforwardGEInput B S hS)
   (hGEt : Perfectness.PerfectTensorGEInput B S hS) (hLEt : Perfectness.PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
-  (h32 : Conservative.Lemma32Statement B S hS) (hfl : IsFlatIdInput B S hS)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS) (hfl : IsFlatIdInput B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
-  (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
+  (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS) (hfin :
+      Points.ClosedPointFiniteTypeStatement B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
@@ -122,10 +123,10 @@ theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_fullyFaithful (hS' : IsNoetheri
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl in
-/-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, for "fully faithful"
-(`equiv = false`) and "an equivalence" (`equiv = true`), **conditional on Corollary 9.4**
-(`h94`, used only for equivalences): the first two entries of the list of
-`Statements.DescentAscentTFAEStatement` are equivalent. -/
+/-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, for "fully faithful" (`equiv = false`)
+and "an equivalence" (`equiv = true`), from Corollary 9.4 (`h94`, used only for equivalences; proved
+in `SpacesVerified`, `rightAdjointPreservesDbCoh_unconditional`): the first two entries of the list
+of `Statements.DescentAscentTFAEStatement` are equivalent. -/
 theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_of_rightAdjoint_dbCoh
     (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS) (hS' : IsNoetherianSpace
         hZ S')
@@ -228,8 +229,8 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h29
   hfin in
 /-- **Theorem 10.13** (`thm:descent_ascent`), as stated (`Statements.DescentAscentTFAEStatement`),
-for "fully faithful" and "an equivalence", conditional on Corollary 9.4 (`h94`) and `hfin`
-(module docstring). -/
+for "fully faithful" and "an equivalence", from Corollary 9.4 (`h94`) and `hfin` (module
+docstring), both proved in `SpacesVerified` (`tfae_descentAscent_unconditional`). -/
 theorem tfae_descentAscent_of_rightAdjoint_dbCoh (h94 :
     BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS) :
     DescentAscentTFAEStatement B S hS :=

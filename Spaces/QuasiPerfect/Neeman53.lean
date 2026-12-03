@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Duality.Basic
 import Spaces.InternalHom.TensorHom
 import Spaces.BaseChange.Inputs
@@ -33,10 +36,10 @@ The isomorphism is therefore natural in `P` (an isomorphism of functors `D_qc(X)
 
 ## Statement and differences from GL26
 
-* `lemma_5_9_of_adj` is stated for *any* right adjoints `R_E` of `- ⊗^L E` on `D_qc(Y)` and
-  `R_{Rf_*E}` of `- ⊗^L Rf_*E` on `D_qc(X)` (GL26 defines `𝐑𝓗om(E, -)` as such a right adjoint);
-  `lemma_5_9` is the case `𝐑𝓗om = Q ∘ R𝓗om(i -, i -)` of Lemma 2.11 for any coherators `Q` of `X`
-  and `Y` (which exist for qcqs spaces, `coheratorAdj`).
+* `pushQcQcHomUpperTimesIsoOfAdj` is stated for *any* right adjoints `R_E` of `- ⊗^L E` on `D_qc(Y)`
+  and `R_{Rf_*E}` of `- ⊗^L Rf_*E` on `D_qc(X)` (GL26 defines `𝐑𝓗om(E, -)` as such a right adjoint);
+  `pushQcQcHomUpperTimesIso` is the case `𝐑𝓗om = Q ∘ R𝓗om(i -, i -)` of Lemma 2.11 for any
+  coherators `Q` of `X` and `Y` (which exist for qcqs spaces, `coheratorAdj`).
 * The hypothesis on `f` is `IsQcqsHom hZ f` (`Y` quasi-compact and quasi-separated, `X`
   quasi-separated, `f` quasi-compact and quasi-separated), the hypotheses of Stacks 0E55 under
   which `f^×` is defined.  GL26 asks `X` and `Y` qcqs, which implies it; quasi-compactness of `X`
@@ -160,7 +163,7 @@ hypotheses of Stacks 0E55 (`IsQcqsHom`), `E ∈ D_qc(Y)`, and let `R_E` be a rig
 `𝐑𝓗om(Rf_*E, -)`).  Then, naturally in `P ∈ D_qc(X)`,
 
 `Rf_* R_E(f^× P) ≅ R_{Rf_*E}(P)`. -/
-def lemma_5_9_of_adj {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+def pushQcQcHomUpperTimesIsoOfAdj {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (E : (Dqc Y).FullSubcategory)
     {RE : (Dqc Y).FullSubcategory ⥤ (Dqc Y).FullSubcategory} (adjE : tensorQcRight h08F5 E ⊣ RE)
     {RF : (Dqc X).FullSubcategory ⥤ (Dqc X).FullSubcategory}
@@ -179,24 +182,25 @@ coherators of `X` and `Y` (they exist for qcqs spaces, `coheratorAdj`), and `E �
 `P ∈ D_qc(X)`,
 
 `Rf_* 𝐑𝓗om(E, f^× P) ≅ 𝐑𝓗om(Rf_* E, P)`. -/
-def lemma_5_9 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+def pushQcQcHomUpperTimesIso {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)
     {QY : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ QY)
     (E : (Dqc Y).FullSubcategory) :
     upperTimes h08FA h0E55 f hf ⋙ qcHom adjY E ⋙ pushQc h08FA f hf.qc hf.qs ≅
       qcHom adjX ((pushQc h08FA f hf.qc hf.qs).obj E) :=
-  lemma_5_9_of_adj h08IN h08F4 h08F5 h08FA h0E55 f hf E (tensorQcRightQcHomAdj h08F5 adjY E)
+  pushQcQcHomUpperTimesIsoOfAdj h08IN h08F4 h08F5 h08FA h0E55 f hf E (tensorQcRightQcHomAdj h08F5
+      adjY E)
     (tensorQcRightQcHomAdj h08F5 adjX _)
 
 variable {hZ} in
 /-- **Lemma 5.9** (`lem:neeman23lem5_3`) at one object `P ∈ D_qc(X)`:
 `Rf_* 𝐑𝓗om(E, f^× P) ≅ 𝐑𝓗om(Rf_* E, P)`. -/
-def lemma_5_9_app {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+def pushQcQcHomUpperTimesIsoApp {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)
     {QY : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ QY)
     (E : (Dqc Y).FullSubcategory) (P : (Dqc X).FullSubcategory) :
     (pushQc h08FA f hf.qc hf.qs).obj ((qcHom adjY E).obj ((upperTimes h08FA h0E55 f hf).obj P)) ≅
       (qcHom adjX ((pushQc h08FA f hf.qc hf.qs).obj E)).obj P :=
-  (lemma_5_9 h08IN h08F4 h08F5 h08FA h0E55 f hf adjX adjY E).app P
+  (pushQcQcHomUpperTimesIso h08IN h08F4 h08F5 h08FA h0E55 f hf adjX adjY E).app P
 
 end RelativeFM.Spaces.QuasiPerfect

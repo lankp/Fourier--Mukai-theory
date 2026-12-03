@@ -101,7 +101,7 @@ section ClosedFibres
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-variable (h06 : Tag06UQInput B S hS) (h29 : Points.lemma_2_9Statement B S hS)
+variable (h06 : Tag06UQInput B S hS) (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS)
   (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
   (h08IKp : Properness.Tag08IKInput B S hS) (hft : Properness.CoherentFiniteTypeInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS) (hex : Conservative.FlatPullbackExactInput B S hS)
@@ -184,10 +184,10 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IKp : Properness.Tag08IKInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
-  (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (h92 : BaseChangeAdjoints.RelativeDualBaseChangeStatement h4 hFA h0E55)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08IK : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
  (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
@@ -199,7 +199,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hGEt : Perfectness.PerfectTensorGEInput B S hS) (hLEt : Perfectness.PerfectTensorLEInput B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
-  (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
+  (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS) (hfin :
+      Points.ClosedPointFiniteTypeStatement B S hS)
   (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
@@ -287,7 +288,8 @@ theorem descent_dbCoh_closedFibres_core (hS' : IsNoetherianSpace hZ S') (hf₁ :
     (Kernels.isQuasiCompact_of_isProper (isProperHom_snd hf₁))
     (Kernels.isQuasiSeparated_of_isProper (isProperHom_snd hf₁)) Kq
   have hDb : ∀ A, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ K).obj A) :=
-    proposition_6_8_mp h4 h5 h08H4 h08IK hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps
+    transformOver_preserves_dbCoh_of_isRelativelyPerfect h4 h5 h08H4 h08IK hPq h08HP h073B hqcs hiso
+        hle hpt hN h08GK hps
       hft hZ f₁ f₂ hS' hf₁ hf₂ hKq hKpc h1
   have hR : ∀ B : (Dqc Y₂).FullSubcategory, DbCoh Y₂ B.obj →
       DbCoh Y₁ ((pullQc h4 (pullback.snd f₁ f₂) ⋙

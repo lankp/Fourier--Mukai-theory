@@ -55,12 +55,12 @@ lemma eq_zero_shift_of_mem_triangEnvelope {G K F : C}
     (hK : (ObjectProperty.singleton G).triangEnvelope K)
     (k : ℤ) (f : K⟦k⟧ ⟶ F) : f = 0 := by
   let Q : ObjectProperty C := ((ObjectProperty.singleton F).shiftClosure ℤ).leftOrthogonal
-  letI : Q.IsStableUnderRetracts := {
+  let : Q.IsStableUnderRetracts := {
     of_retract := by
       intro X Y r hY Z g hZ
       rw [← cancel_epi r.r]
       simpa only [comp_zero] using hY (r.r ≫ g) hZ }
-  letI : Q.IsTriangulated := {}
+  let : Q.IsTriangulated := {}
   have hsub : ObjectProperty.singleton G ≤ Q := by
     intro X hX
     obtain rfl : G = X := (ObjectProperty.singleton_iff _ _).mp hX
@@ -70,7 +70,7 @@ lemma eq_zero_shift_of_mem_triangEnvelope {G K F : C}
     rw [← cancel_mono e.hom]
     obtain ⟨q, hq⟩ := ((shiftEquiv C m).symm.toAdjunction.homEquiv _ _).surjective
       (g ≫ e.hom)
-    letI : (shiftEquiv C m).symm.functor.Additive := by
+    let : (shiftEquiv C m).symm.functor.Additive := by
       change (shiftFunctor C (-m)).Additive
       infer_instance
     have hq0 : ((shiftEquiv C m).symm.toAdjunction.homEquiv G F) q = 0 := by
@@ -303,7 +303,7 @@ noncomputable def idealSupportedPaperDataOfH0Cover
   exists_triangle := by
     intro F hF
     obtain ⟨E, f, hE, hEb, hEpi⟩ := hcover F hF
-    letI := hEpi
+    let := hEpi
     obtain ⟨D, g, h, hT, hD⟩ :=
       exists_supported_triangle_of_h0_epi I f hEb hF
     exact ⟨E, D, f, g, h, hT, hE, hD⟩
@@ -384,7 +384,7 @@ noncomputable def principalSupportedPaperDataOfH0Cover
   exists_triangle := by
     intro F hF
     obtain ⟨E, q, hE, hEb, hEpi⟩ := hcover F hF
-    letI := hEpi
+    let := hEpi
     obtain ⟨D, g, h, hT, hD⟩ :=
       exists_principal_supported_triangle_of_h0_epi A f q hEb hF
     exact ⟨E, D, q, g, h, hT, hE, hD⟩

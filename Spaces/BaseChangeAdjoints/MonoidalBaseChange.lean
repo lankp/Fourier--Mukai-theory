@@ -20,13 +20,13 @@ of `L(-)^*` is monoidal (GL26 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`, monoida
 
 * `isMonoidal_moduleCompIso_hom`: the compositor `d_{f,g} : Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` of Stacks
   0D6D is a monoidal natural isomorphism, for the monoidal structures `pullMonoidal` (Stacks 07A4);
-* `isMonoidal_pullComp_hom`, `isMonoidal_pullComp_qc`: hence so are the composition isomorphisms
-  of `pullPushData` on `D(𝒪)` (`pullComp_hom_eq`) and of `lemma_2_13` on `D_qc`;
-* `isMonoidal_lam_qc`: hence so is `λ_□` of `lemma_2_13`;
+* `isMonoidal_pullComp_hom`, `isMonoidal_pullComp_qc`: hence so are the composition isomorphisms of
+  `pullPushData` on `D(𝒪)` (`pullComp_hom_eq`) and of `dqcPullPushData` on `D_qc`;
+* `isMonoidal_lam_qc`: hence so is `λ_□` of `dqcPullPushData`;
 * `isMonoidal_theta_qc`: hence (doctrinal adjunction, `isMonoidal_mateEquiv`) `θ_□` of
-  `lemma_2_13`, the mate of `λ_□`, is monoidal for the lax monoidal structures of `Rf_*`, `Rf'_*`
-  as right adjoints (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup
-  product, `pushPairing_eq_μ`).
+  `dqcPullPushData`, the mate of `λ_□`, is monoidal for the lax monoidal structures of `Rf_*`,
+  `Rf'_*` as right adjoints (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative
+  cup product, `pushPairing_eq_μ`).
 
 ## Inputs
 
@@ -114,7 +114,7 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS) (h08FA : Ta
 
 include hcomp hA in
 /-- **GL26 Lemma 2.13, monoidal (`d_{f,g}`), on `D_qc`**: the composition isomorphism
-`L(f ≫ g)^* ≅ Lg^* ⋙ Lf^*` of `lemma_2_13` is monoidal for the monoidal structures
+`L(f ≫ g)^* ≅ Lg^* ⋙ Lf^*` of `dqcPullPushData` is monoidal for the monoidal structures
 `pullQcMonoidal`.  Componentwise `isMonoidal_pullComp_hom`. -/
 theorem isMonoidal_pullComp_qc {X Y Z : Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z) :
     letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Y.obj h08F5
@@ -124,15 +124,15 @@ theorem isMonoidal_pullComp_qc {X Y Z : Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z
     letI := pullQcMonoidal hassoc h08F4 h08F5 (f ≫ g).hom
     NatTrans.IsMonoidal (F₁ := pullQc h08F4 (f ≫ g).hom)
       (F₂ := pullQc h08F4 g.hom ⋙ pullQc h08F4 f.hom)
-      ((lemma_2_13 hZ h08F4 h08FA).pullComp f g).hom := by
+      ((dqcPullPushData hZ h08F4 h08FA).pullComp f g).hom := by
   let := monoidalDqc X.obj h08F5; let := monoidalDqc Y.obj h08F5
   let := monoidalDqc Z.obj h08F5
   let := pullQcMonoidal hassoc h08F4 h08F5 f.hom
   let := pullQcMonoidal hassoc h08F4 h08F5 g.hom
   let := pullQcMonoidal hassoc h08F4 h08F5 (f ≫ g).hom
   have : IsIso (C := (Dqc X.obj).FullSubcategory)
-      (((lemma_2_13 hZ h08F4 h08FA).pullComp f g).hom.app (𝟙_ (Dqc Z.obj).FullSubcategory)) :=
-    Iso.isIso_hom (((lemma_2_13 hZ h08F4 h08FA).pullComp f g).app _)
+      (((dqcPullPushData hZ h08F4 h08FA).pullComp f g).hom.app (𝟙_ (Dqc Z.obj).FullSubcategory)) :=
+    Iso.isIso_hom (((dqcPullPushData hZ h08F4 h08FA).pullComp f g).app _)
   refine @isMonoidal_of_δ _ _ _ _ _ _ (pullQc h08F4 (f ≫ g).hom)
     (pullQc h08F4 g.hom ⋙ pullQc h08F4 f.hom) _ _ _ this fun A A' => ?_
   let := monoidalD X.obj; let := monoidalD Y.obj; let := monoidalD Z.obj
@@ -160,8 +160,8 @@ variable {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'
 include hcomp hA in
 /-- **`λ_□` of `D_qc` is monoidal**: for a commutative square of quasi-compact quasi-separated
 spaces, the pseudofunctoriality isomorphism `λ_□ : Lq^* ⋙ L(p')^* ≅ Lp^* ⋙ L(q')^*` of
-`lemma_2_13` (composition isomorphisms of Stacks 0D6D) is a monoidal natural transformation for the
-monoidal structures `pullQcMonoidal` (`isMonoidal_pullComp_qc`). -/
+`dqcPullPushData` (composition isomorphisms of Stacks 0D6D) is a monoidal natural transformation for
+the monoidal structures `pullQcMonoidal` (`isMonoidal_pullComp_qc`). -/
 theorem isMonoidal_lam_qc (sq : CommSq p' q' q p) :
     letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Z.obj h08F5
     letI := monoidalDqc X'.obj h08F5; letI := monoidalDqc Z'.obj h08F5
@@ -170,7 +170,7 @@ theorem isMonoidal_lam_qc (sq : CommSq p' q' q p) :
     letI := pullQcMonoidal hassoc h08F4 h08F5 q'.hom
     NatTrans.IsMonoidal (F₁ := pullQc h08F4 q.hom ⋙ pullQc h08F4 p'.hom)
       (F₂ := pullQc h08F4 p.hom ⋙ pullQc h08F4 q'.hom)
-      ((lemma_2_13 hZ h08F4 h08FA).lam sq).hom := by
+      ((dqcPullPushData hZ h08F4 h08FA).lam sq).hom := by
   let := monoidalDqc X.obj h08F5; let := monoidalDqc Z.obj h08F5
   let := monoidalDqc X'.obj h08F5; let := monoidalDqc Z'.obj h08F5
   let := pullQcMonoidal hassoc h08F4 h08F5 p.hom; let := pullQcMonoidal hassoc h08F4 h08F5 q.hom
@@ -178,13 +178,13 @@ theorem isMonoidal_lam_qc (sq : CommSq p' q' q p) :
   let := pullQcMonoidal hassoc h08F4 h08F5 (p' ≫ q).hom
   let := pullQcMonoidal hassoc h08F4 h08F5 (q' ≫ p).hom
   let c₁ : pullQc h08F4 (p' ≫ q).hom ≅ pullQc h08F4 q.hom ⋙ pullQc h08F4 p'.hom :=
-    (lemma_2_13 hZ h08F4 h08FA).pullComp p' q
+    (dqcPullPushData hZ h08F4 h08FA).pullComp p' q
   let c₂ : pullQc h08F4 (q' ≫ p).hom ≅ pullQc h08F4 p.hom ⋙ pullQc h08F4 q'.hom :=
-    (lemma_2_13 hZ h08F4 h08FA).pullComp q' p
+    (dqcPullPushData hZ h08F4 h08FA).pullComp q' p
   have : NatTrans.IsMonoidal c₁.hom := isMonoidal_pullComp_qc hassoc hcomp hA h08F4 h08F5 h08FA p' q
   have : NatTrans.IsMonoidal c₂.hom := isMonoidal_pullComp_qc hassoc hcomp hA h08F4 h08F5 h08FA q' p
   have := isMonoidal_eqToHom_pullQc hassoc h08F4 h08F5 (congrArg (fun k => k.hom) sq.w)
-  have hlam : ((lemma_2_13 hZ h08F4 h08FA).lam sq).hom =
+  have hlam : ((dqcPullPushData hZ h08F4 h08FA).lam sq).hom =
       c₁.inv ≫ eqToHom (congrArg (fun k => pullQc h08F4 k) (congrArg (fun k => k.hom) sq.w)) ≫
         c₂.hom := rfl
   rw [hlam]
@@ -193,13 +193,13 @@ theorem isMonoidal_lam_qc (sq : CommSq p' q' q p) :
 include hcomp hA in
 /-- **The base change map `θ_□` of `D_qc` is monoidal** (Stacks 0H9A, the cup product part): for a
 commutative square of quasi-compact quasi-separated spaces, `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of
-`lemma_2_13` (GL26 Lemma-Definition 7.13) is a monoidal natural transformation for the monoidal
+`dqcPullPushData` (GL26 Lemma-Definition 7.13) is a monoidal natural transformation for the monoidal
 structures `pullQcMonoidal` of the pullbacks and the lax monoidal structures
 `Adjunction.rightAdjointLaxMonoidal` of `Rp_*`, `Rp'_*` (the relative cup products,
 `pushPairing_eq_μ`).  Doctrinal adjunction (`isMonoidal_mateEquiv`) for `θ_□ = mate(λ_□)`, with
-`λ_□` monoidal (`isMonoidal_lam_qc`).  (Comparing the components of `θ_□` on `D_qc` with
-those on `D(𝒪)` instead makes the kernel unfold `PullPushData.theta`; see
-`Mates.isIso_theta_of_forall_app`.) -/
+`λ_□` monoidal (`isMonoidal_lam_qc`).  (Comparing the components of `θ_□` on `D_qc` with those on
+`D(𝒪)` instead makes the kernel unfold `PullPushData.theta`; see `Mates.isIso_theta_of_forall_app`.)
+-/
 theorem isMonoidal_theta_qc (sq : CommSq p' q' q p) :
     letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Z.obj h08F5
     letI := monoidalDqc X'.obj h08F5; letI := monoidalDqc Z'.obj h08F5
@@ -207,21 +207,22 @@ theorem isMonoidal_theta_qc (sq : CommSq p' q' q p) :
     letI := pullQcMonoidal hassoc h08F4 h08F5 p'.hom
     letI := pullQcMonoidal hassoc h08F4 h08F5 q'.hom
     letI := @Adjunction.rightAdjointLaxMonoidal _ _ _ _ _ _ (pullQc h08F4 p.hom)
-      (pushQc h08FA p.hom (isQcqsHom p).qc (isQcqsHom p).qs) ((lemma_2_13 hZ h08F4 h08FA).adj p) _
+      (pushQc h08FA p.hom (isQcqsHom p).qc (isQcqsHom p).qs) ((dqcPullPushData hZ h08F4 h08FA).adj
+          p) _
     letI := @Adjunction.rightAdjointLaxMonoidal _ _ _ _ _ _ (pullQc h08F4 p'.hom)
       (pushQc h08FA p'.hom (isQcqsHom p').qc (isQcqsHom p').qs)
-      ((lemma_2_13 hZ h08F4 h08FA).adj p') _
+      ((dqcPullPushData hZ h08F4 h08FA).adj p') _
     NatTrans.IsMonoidal
       (F₁ := pushQc h08FA p.hom (isQcqsHom p).qc (isQcqsHom p).qs ⋙ pullQc h08F4 q.hom)
       (F₂ := pullQc h08F4 q'.hom ⋙ pushQc h08FA p'.hom (isQcqsHom p').qc (isQcqsHom p').qs)
-      ((lemma_2_13 hZ h08F4 h08FA).theta sq) := by
+      ((dqcPullPushData hZ h08F4 h08FA).theta sq) := by
   let := monoidalDqc X.obj h08F5; let := monoidalDqc Z.obj h08F5
   let := monoidalDqc X'.obj h08F5; let := monoidalDqc Z'.obj h08F5
   let := pullQcMonoidal hassoc h08F4 h08F5 p.hom; let := pullQcMonoidal hassoc h08F4 h08F5 q.hom
   let := pullQcMonoidal hassoc h08F4 h08F5 p'.hom; let := pullQcMonoidal hassoc h08F4 h08F5 q'.hom
   have := isMonoidal_lam_qc hassoc hcomp hA h08F4 h08F5 h08FA sq
   exact isMonoidal_mateEquiv (G := pullQc h08F4 q.hom) (H := pullQc h08F4 q'.hom)
-    (L₁ := pullQc h08F4 p.hom) (L₂ := pullQc h08F4 p'.hom) ((lemma_2_13 hZ h08F4 h08FA).adj p)
-    ((lemma_2_13 hZ h08F4 h08FA).adj p') ((lemma_2_13 hZ h08F4 h08FA).lam sq).hom
+    (L₁ := pullQc h08F4 p.hom) (L₂ := pullQc h08F4 p'.hom) ((dqcPullPushData hZ h08F4 h08FA).adj p)
+    ((dqcPullPushData hZ h08F4 h08FA).adj p') ((dqcPullPushData hZ h08F4 h08FA).lam sq).hom
 
 end RelativeFM.Spaces.BaseChangeAdjoints

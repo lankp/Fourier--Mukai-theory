@@ -34,8 +34,8 @@ lemma isStrictlyLE_mappingCone_of_pred {K L : CochainComplex C ℤ} (f : K ⟶ L
 lemma isStrictlyLE_mappingCocone_succ {P B : CochainComplex C ℤ} (f : P ⟶ B)
     (d : ℤ) [P.IsStrictlyLE d] [B.IsStrictlyLE d] :
     (mappingCocone f).IsStrictlyLE (d + 1) := by
-  letI : P.IsStrictlyLE (d + 1) := P.isStrictlyLE_of_le d (d + 1) (by omega)
-  letI : (mappingCone f).IsStrictlyLE d := isStrictlyLE_mappingCone_of_pred f d
+  let : P.IsStrictlyLE (d + 1) := P.isStrictlyLE_of_le d (d + 1) (by omega)
+  let : (mappingCone f).IsStrictlyLE d := isStrictlyLE_mappingCone_of_pred f d
   exact (mappingCone f).isStrictlyLE_shift d (-1) (d + 1) (by omega)
 
 /-- A bounded-above K-projective resolution of a complex, with its chain-map
@@ -96,10 +96,10 @@ noncomputable def nextResolution {B₀ B₁ : CochainComplex C ℤ} {d₀ d₁ :
   map := stageMap' (R.map ≫ t) E.g
   quasiIso := quasiIso_stageMap' (R.map ≫ t) E.g
   isKProjective := by
-    letI : R.complex.IsStrictlyLE d₁ := R.complex.isStrictlyLE_of_le d₀ d₁ hd
+    let : R.complex.IsStrictlyLE d₁ := R.complex.isStrictlyLE_of_le d₀ d₁ hd
     exact isKProjective_mappingCone_sourceMap (R.map ≫ t) E.g
   isStrictlyLE := by
-    letI : R.complex.IsStrictlyLE d₁ := R.complex.isStrictlyLE_of_le d₀ d₁ hd
+    let : R.complex.IsStrictlyLE d₁ := R.complex.isStrictlyLE_of_le d₀ d₁ hd
     exact isStrictlyLE_mappingCone_of_pred (sourceMap (R.map ≫ t) E.g) d₁
 
 /-- The initial stage, like every later stage, follows from the existing

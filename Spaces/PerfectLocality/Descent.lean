@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.PerfectLocality.Inputs
 
 /-!
@@ -14,12 +17,13 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 What is proved here:
 
-* `lemma_3_7_pseudoCoherent`, `lemma_3_7_perf`: the first claim, both readings, for every
-  morphism `f` of algebraic spaces and every `E ∈ D(X)` (Stacks 08H4 for spaces, 08H6).
+* `isPseudoCoherent_pull_of_tag08H4`, `perf_pull_of_tag08H6`: the first claim, both readings, for
+  every morphism `f` of algebraic spaces and every `E ∈ D(X)` (Stacks 08H4 for spaces, 08H6).
 * `isPseudoCoherent_of_isPseudoCoherent_pull`: the second claim, descent of pseudo-coherence
   for `E ∈ D_qc(X)` and `f` flat, surjective and quasi-compact, as in GL26.
-* `lemma_3_7_converse_pseudoCoherent`: its special case for `f` flat and surjective between
-  Noetherian spaces; `lemma_3_7`: that case as an equivalence.
+* `isPseudoCoherent_of_isPseudoCoherent_pull_of_isNoetherianSpace`: its special case for `f` flat
+  and surjective between Noetherian spaces; `isPseudoCoherent_iff_isPseudoCoherent_pull`: that case
+  as an equivalence.
 
 The descent of perfectness for `X`, `Y` Noetherian is the last claim of Proposition 3.12
 (`prop:perfectness`), `SpacesVerified.perf_of_perf_pull_of_flat_surjective`.
@@ -67,7 +71,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **Lemma 3.7**, first claim, pseudo-coherent reading
 (`lem:pseudocoherence_affine_faithfully_flat_cover`): `Lf^*` preserves pseudo-coherence, for
 every morphism `f : Y ⟶ X` of algebraic spaces (Stacks 08H4 for spaces). -/
-theorem lemma_3_7_pseudoCoherent (h08H4 : PseudoCoherentPullbackInput B S hS)
+theorem isPseudoCoherent_pull_of_tag08H4 (h08H4 : PseudoCoherentPullbackInput B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X} (hE : IsPseudoCoherent X E) :
     IsPseudoCoherent Y ((pull f).obj E) :=
   h08H4 f E hE
@@ -75,7 +79,7 @@ theorem lemma_3_7_pseudoCoherent (h08H4 : PseudoCoherentPullbackInput B S hS)
 /-- **Lemma 3.7**, first claim, perfect reading
 (`lem:pseudocoherence_affine_faithfully_flat_cover`): `Lf^*` preserves perfectness, for every
 morphism `f : Y ⟶ X` of algebraic spaces (Stacks 08H6). -/
-theorem lemma_3_7_perf (h08H6 : LP26.PerfectPullbackInput B S hS)
+theorem perf_pull_of_tag08H6 (h08H6 : LP26.PerfectPullbackInput B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X} (hE : Perf X E) :
     Perf Y ((pull f).obj E) :=
   h08H6 f E hE
@@ -104,7 +108,8 @@ Noetherian case: for a faithfully flat (flat and surjective) morphism `f : Y ⟶
 algebraic spaces and `E ∈ D_qc(X)`, if `Lf^*E` is pseudo-coherent then so is `E`.  Here `f` is
 quasi-compact because `Y` is quasi-compact and `X` quasi-separated (Stacks 073B), so this is
 `isPseudoCoherent_of_isPseudoCoherent_pull`. -/
-theorem lemma_3_7_converse_pseudoCoherent (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isPseudoCoherent_of_isPseudoCoherent_pull_of_isNoetherianSpace (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y)
     (f : Y ⟶ X) (hf : IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X)
     (hE : Dqc X E) (h : IsPseudoCoherent Y ((pull f).obj E)) : IsPseudoCoherent X E :=
@@ -115,11 +120,13 @@ include h0DL1 hfpqc h08H4 h073B in
 /-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), pseudo-coherent reading,
 as an equivalence: for a faithfully flat morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is. -/
-theorem lemma_3_7 (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+theorem isPseudoCoherent_iff_isPseudoCoherent_pull (hZ : B.Contains (⊤_ Scheme.{u})) {X Y :
+    AlgebraicSpaces B S hS}
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Dqc X E) :
     IsPseudoCoherent X E ↔ IsPseudoCoherent Y ((pull f).obj E) :=
-  ⟨lemma_3_7_pseudoCoherent h08H4 f,
-    lemma_3_7_converse_pseudoCoherent h0DL1 hfpqc h073B hZ hX hY f hf hs E hE⟩
+  ⟨isPseudoCoherent_pull_of_tag08H4 h08H4 f,
+    isPseudoCoherent_of_isPseudoCoherent_pull_of_isNoetherianSpace h0DL1 hfpqc h073B hZ hX hY f hf
+        hs E hE⟩
 
 end RelativeFM.Spaces.PerfectLocality

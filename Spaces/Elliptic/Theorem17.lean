@@ -249,7 +249,8 @@ theorem isEquivalenceOn_transform_diagCone_of (hZ : B.Contains (⊤_ Scheme.{u})
   have hpush : ∀ F, DbCoh C F → DbCoh P ((push π).obj F) := fun F hF =>
     dbCoh_push_of_isProper h08IK h08GK hps hft hN hZ π hP hπ hF
   have hT : ∀ A, DbCoh C A → DbCoh C ((transformOver π π (diagCone π)).obj A) := fun A hA =>
-    proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso hleT hpt hN h08GK hps
+    transformOver_preserves_dbCoh_of_isRelativelyPerfect h08F4 h08F5 h08H4 h08IK hPq h08HP h073B
+        hqcs hiso hleT hpt hN h08GK hps
       hft hZ π π hP hπ hπ hK.1.2 hK.2 h1 A hA
   have hflp : IsFlatHom (pullback.fst π π) :=
     isFlat_of_isPullback' (IsPullback.of_hasPullback π π).flip hfl
@@ -258,7 +259,8 @@ theorem isEquivalenceOn_transform_diagCone_of (hZ : B.Contains (⊤_ Scheme.{u})
       ((tensorLeftUnitor _).app _).symm (RelPerfect.dbqc_pull_of_isFlat h08F4 hex _ hflp hA)⟩
   have hG : ∀ A, DbCoh C A →
       DbCoh C ((transformOver π π (structureObj (pullback π π))).obj A) := fun A hA =>
-    proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso hleT hpt hN h08GK hps
+    transformOver_preserves_dbCoh_of_isRelativelyPerfect h08F4 h08F5 h08H4 h08IK hPq h08HP h073B
+        hqcs hiso hleT hpt hN h08GK hps
       hft hZ π π hP hπ hπ (Dqc_structureObj _) (dbCoh_structureObj _).2 hO A hA
   obtain ⟨lam, hlam, hlamIso⟩ := exists_structureCounitLift π hF (isQuasiCompact_of_isProper hπ)
     (isQuasiSeparated_of_isProper hπ) hfl

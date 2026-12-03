@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.AxiomMathInputs
 
 /-!
@@ -8,10 +11,12 @@ Guisado Villalgordo–Lank (GL26), §2.4 (`sec:duality`): the AxiomMath theorems
 `Spaces` import list that `Spaces/Duality/` uses, each stated verbatim (conventions of
 `Spaces/AxiomMathInputs.lean`) and discharged in `SpacesVerified` by the declaration it names.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag0E55Input` | 0E55 | `AlgebraicGeometry.Space.isLeftAdjoint_quasicoherentDerivedPushforward` | `Spaces/CompactGeneration/QcqsCompactGeneration.lean` |
-| `Tag04NXInput` | 04NX (2) | `AlgebraicGeometry.Space.isProper_of_comp_of_isSeparated` | `Spaces/SeparationCancellation.lean` |
+* `Tag0E55Input` — Stacks: 0E55; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isLeftAdjoint_quasicoherentDerivedPushforward`; AxiomMath file:
+  `Spaces/CompactGeneration/QcqsCompactGeneration.lean`
+* `Tag04NXInput` — Stacks: 04NX (2); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isProper_of_comp_of_isSeparated`; AxiomMath file:
+  `Spaces/SeparationCancellation.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 

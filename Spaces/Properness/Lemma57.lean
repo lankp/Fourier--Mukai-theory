@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Properness.Inputs
 import Spaces.RelPerfect.Bounded
 
@@ -12,20 +15,22 @@ is `f`-perfect then `E` is `f`-quasi-perfect.
 
 ## What is proved
 
-* `lemma_5_7_of_proposition_3_12`: Lemma 5.7 **from GL26 Proposition 3.12, (3) ⇒ (1)**
-  (`prop:perfectness`), taken as the hypothesis `Proposition312_3_1Statement` (the paper's
-  implication, for a quasi-compact quasi-separated `X` and a pseudo-coherent `E ∈ D^b_qc(X)`).
-  That implication is open in `Spaces` (`Spaces/Perfectness/Proposition.lean`, "What is not
-  proved here"); it is proved unconditionally in `SpacesVerified`
-  (`SpacesVerified.proposition_3_12_3_1_unconditional`, whose statement this `Prop` is), so the
-  `SpacesVerified` form of Lemma 5.7 is `lemma_5_7_statement` applied to it and to the discharged
-  inputs.
-* `Lemma57Statement`: the paper's statement, as a `Prop`; `lemma_5_7_statement` derives it from
-  `Proposition312_3_1Statement` and the tagged inputs.
+* `isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`: Lemma 5.7 **from GL26
+  Proposition 3.12, (3) ⇒ (1)** (`prop:perfectness`), taken as the hypothesis
+  `PerfOfTensorPointBoundedStatement` (the paper's implication, for a quasi-compact quasi-separated
+  `X` and a pseudo-coherent `E ∈ D^b_qc(X)`).  That implication is open in `Spaces`
+  (`Spaces/Perfectness/Proposition.lean`, "What is not proved here"); it is proved unconditionally
+  in `SpacesVerified` (`SpacesVerified.proposition_3_12_3_1_unconditional`, whose statement this
+  `Prop` is), so the `SpacesVerified` form of Lemma 5.7 is `isQuasiPerfect_of_isRelativelyPerfect`
+  applied to it and to the discharged inputs.
+* `IsQuasiPerfectOfIsRelativelyPerfectStatement`: the paper's statement, as a `Prop`;
+  `isQuasiPerfect_of_isRelativelyPerfect` derives it from `PerfOfTensorPointBoundedStatement` and
+  the tagged inputs.
 * The tools: pseudo-coherence is invariant under isomorphism (`isPseudoCoherent_of_iso`); on a
   Noetherian space `D^b_qc ∩ pseudo-coherent = D^b_Coh` (`DbCohC`,
-  `derivedCategoryBBounded_isCoherent_iff`, Stacks 08IK); `Rf_*` of a bounded pseudo-coherent object along a proper morphism of Noetherian
-  spaces is bounded and pseudo-coherent (`dbCoh_push_of_isProper`, Stacks 08GK).
+  `derivedCategoryBBounded_isCoherent_iff`, Stacks 08IK); `Rf_*` of a bounded pseudo-coherent object
+  along a proper morphism of Noetherian spaces is bounded and pseudo-coherent
+  (`dbCoh_push_of_isProper`, Stacks 08GK).
 
 ## The proof (GL26's)
 
@@ -51,12 +56,14 @@ step explicit.  The order `E ⊗^L P` of GL26's Definition 5.1 is kept.
 * The statement is GL26's, with GL26's hypotheses: `f` proper (`IsProperHom`), `X`, `Y` Noetherian
   (`IsNoetherianSpace`, Stacks 03EA), `E` pseudo-coherent; `IsRelativelyPerfect` and
   `IsQuasiPerfect` include `E ∈ D_qc(Y)`.
-* It is **conditional on Proposition 3.12, (3) ⇒ (1)** (`Proposition312_3_1Statement`), exactly
-  the result GL26 invokes, which is not yet proved in `Spaces`.
+* It is **conditional on Proposition 3.12, (3) ⇒ (1)** (`PerfOfTensorPointBoundedStatement`),
+  exactly the result GL26 invokes, proved in `SpacesVerified`
+  (`proposition_3_12_3_1_unconditional`), which gives Lemma 5.7 as printed
+  (`gl26_lemma_5_7_unconditional`).
 
 ## Assumptions
 
-`Proposition312_3_1Statement` (open; see above), and tagged AxiomMath inputs only:
+`PerfOfTensorPointBoundedStatement` (open; see above), and tagged AxiomMath inputs only:
 `Tag08IKInput`, `Tag08GKInput`, `ProperFiniteTypeSupportInput`, `CoherentFiniteTypeInput`,
 `PerfectTensorPseudoCoherentInput` (`Spaces/Properness/Inputs.lean`); `Tag08FAInput`,
 `Tag08F5Input`, `LP26.Tag08FABoundInput`, `LP26.PerfectQcohInput`, `BaseChange.Tag08INInput`,
@@ -147,26 +154,27 @@ end Pushforward
 /-- **Proposition 3.12, (3) ⇒ (1)** (`prop:perfectness3` ⇒ `prop:perfectness1`), the paper's
 statement: for a quasi-compact quasi-separated algebraic space `X` and a pseudo-coherent
 `E ∈ D^b_qc(X)` with `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` for every representative
-`i : Spec k ⟶ X` of every point (`TensorPointBounded`), `E` is perfect.  **Not proved** in
-`Spaces` (`Spaces/Perfectness/Proposition.lean`); it is the hypothesis of Lemma 5.7 here.  Its
+`i : Spec k ⟶ X` of every point (`TensorPointBounded`), `E` is perfect.  Proved in
+`SpacesVerified` (its chart model is outside the `Spaces` closure); it is the hypothesis of Lemma
+5.7 here.  Its
 binders are those of `RelativeFM.SpacesVerified.proposition_3_12_3_1_unconditional`
 (`SpacesVerified/Perfectness.lean`, unconditional), which therefore discharges it verbatim:
 `@SpacesVerified.proposition_3_12_3_1_unconditional B S hS`. -/
-def Proposition312_3_1Statement : Prop :=
+def PerfOfTensorPointBoundedStatement : Prop :=
   ∀ {X : AlgebraicSpaces B S hS} {E : D B S hS X} (hZ : B.Contains (⊤_ Scheme.{u})),
     IsQuasiCompactSpace B S hS X.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →
     Dbqc X E → IsPseudoCoherent X E → TensorPointBounded X E → Perf X E
 
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`), the paper's statement: for a proper
-morphism `f : Y ⟶ X` of Noetherian algebraic spaces and a pseudo-coherent `E ∈ D_qc(Y)`, if `E`
-is `f`-perfect then `E` is `f`-quasi-perfect.  Proved from Proposition 3.12, (3) ⇒ (1) in
-`lemma_5_7_statement`. -/
-def Lemma57Statement : Prop :=
+morphism `f : Y ⟶ X` of Noetherian algebraic spaces and a pseudo-coherent `E ∈ D_qc(Y)`, if `E` is
+`f`-perfect then `E` is `f`-quasi-perfect.  Proved from Proposition 3.12, (3) ⇒ (1) in
+`isQuasiPerfect_of_isRelativelyPerfect`. -/
+def IsQuasiPerfectOfIsRelativelyPerfectStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
     IsNoetherianSpace hZ X → IsNoetherianSpace hZ Y → IsProperHom f →
     ∀ E : D B S hS Y, IsPseudoCoherent Y E → IsRelativelyPerfect f E → IsQuasiPerfect f E
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hsupp : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -180,7 +188,8 @@ include h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt 
 /-- **The core of Lemma 5.7**: under its hypotheses, for every `P ∈ Perf(Y)`, `Rf_*(E ⊗^L P)`
 lies in `D^b_qc(X)`, is pseudo-coherent, and satisfies condition (3) of Proposition 3.12
 (`TensorPointBounded`).  Unconditional (tagged inputs only). -/
-theorem lemma_5_7_core (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
+theorem dbCoh_push_tensorObj_and_tensorPointBounded (hZ : B.Contains (⊤_ Scheme.{u})) {Y X :
+    AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
     {E : D B S hS Y} (hpc : IsPseudoCoherent Y E) (hE : IsRelativelyPerfect f E)
     {P : D B S hS Y} (hP : Perf Y P) :
@@ -189,8 +198,8 @@ theorem lemma_5_7_core (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpace
   have hfqc : IsQuasiCompact B S hS f.hom := hf.2.1.2
   have hfqs : IsQuasiSeparated B S hS f.hom := isQuasiSeparated_of_isSeparated B S hS hf.1
   -- Step 1: `M = E ⊗^L P` is bounded and pseudo-coherent.
-  have hEb : Dbqc Y E := remark_4_2_1 hO f hE
-  have hPf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hP
+  have hEb : Dbqc Y E := dbqc_of_isRelativelyPerfect hO f hE
+  have hPf := hasFiniteFlatDimension_of_perf hPq h08F5 hGEt hLEt hY.1 hP
   let bE : tensorObj P E ≅ tensorObj E P := ((tensorBraiding Y).app E).app P |>.symm
   have hMb : Dbqc Y (tensorObj E P) := Perfectness.dbqc_of_iso bE (hPf.2 E hEb)
   have hMpc : IsPseudoCoherent Y (tensorObj E P) :=
@@ -199,7 +208,7 @@ theorem lemma_5_7_core (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpace
   refine ⟨dbCoh_push_of_isProper h08IK h08GK hsupp hft hZ f hY hX hf ⟨hMb, hMpc⟩, fun x => ?_⟩
   -- Step 3: condition (3) of Proposition 3.12 for `Rf_* M`.
   have hA : Dbqc X ((push x.hom).obj (unitD x.space)) :=
-    lemma_3_1_structureSheaf h08FA hLE hGE hO hZ hX.2.1 x
+    dbqc_push_representative_unitD h08FA hLE hGE hO hZ hX.2.1 x
   let L := (pull f).obj ((push x.hom).obj (unitD x.space))
   have h1 : Dbqc Y (tensorObj E L) := hE.2 _ hA
   have h2 : Dbqc Y (tensorObj P (tensorObj E L)) := hPf.2 _ h1
@@ -207,31 +216,37 @@ theorem lemma_5_7_core (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpace
     ((tensor Y).flip.obj L).mapIso (((tensorBraiding Y).app E).app P) ≪≫
       (tensorAssoc E L).app P
   have h3 : Dbqc Y (tensorObj (tensorObj E P) L) := Perfectness.dbqc_of_iso e1.symm h2
-  have h4 := lemma_4_3 h08FA h08FAb f hfqc hfqs hX.1 h3
+  have h4 := dbqc_push_of_isQuasiCompact_of_isQuasiSeparated h08FA h08FAb f hfqc hfqs hX.1 h3
   have := h08IN f hfqc hfqs (tensorObj E P) hMb.2 _ hA.2
-  exact Perfectness.dbqc_of_iso (asIso (BaseChange.projectionFormulaMap f (tensorObj E P) _)).symm h4
+  exact Perfectness.dbqc_of_iso
+      (asIso (BaseChange.projectionFormulaMap f (tensorObj E P) _)).symm h4
 
 include h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt in
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`) **from Proposition 3.12, (3) ⇒ (1)**:
 for a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and a pseudo-coherent
 `E ∈ D_qc(Y)`, if `E` is `f`-perfect then `E` is `f`-quasi-perfect.  Conditional on
-`Proposition312_3_1Statement` (GL26 Proposition 3.12, (3) ⇒ (1), open in `Spaces`); otherwise
+`PerfOfTensorPointBoundedStatement` (GL26 Proposition 3.12, (3) ⇒ (1), open in `Spaces`); otherwise
 tagged AxiomMath inputs only.  GL26's proof (module docstring). -/
-theorem lemma_5_7_of_proposition_3_12 (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
     (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) {E : D B S hS Y}
     (hpc : IsPseudoCoherent Y E) (hE : IsRelativelyPerfect f E) : IsQuasiPerfect f E := by
   refine ⟨hE.1, fun P hP => ?_⟩
-  obtain ⟨⟨hb, hpcM⟩, ht⟩ := lemma_5_7_core h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq
+  obtain ⟨⟨hb, hpcM⟩, ht⟩ := dbCoh_push_tensorObj_and_tensorPointBounded h08IK h08GK hsupp hft hpct
+      h08FA h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hZ f hX hY hf hpc hE hP
   exact h312 hZ hX.1 hX.2.1 hb hpcM ht
 
 include h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt in
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`), the paper's statement
-(`Lemma57Statement`), from Proposition 3.12, (3) ⇒ (1) and tagged AxiomMath inputs. -/
-theorem lemma_5_7_statement : Lemma57Statement (B := B) (S := S) (hS := hS) := by
+(`IsQuasiPerfectOfIsRelativelyPerfectStatement`), from Proposition 3.12, (3) ⇒ (1) and tagged
+AxiomMath inputs. -/
+theorem isQuasiPerfect_of_isRelativelyPerfect : IsQuasiPerfectOfIsRelativelyPerfectStatement
+    (B := B) (S := S) (hS := hS) := by
   intro hZ Y X f hX hY hf E hpc hE
-  exact lemma_5_7_of_proposition_3_12 h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO
+  exact isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IK h08GK hsupp hft
+      hpct h08FA h08F5 h08FAb hPq h08IN hO
       hLE hGE hGEt hLEt hZ f hX hY hf hpc hE
 
 end RelativeFM.Spaces.Properness

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Conservative.QuasiAffine
 import Spaces.Conservative.QuasiAffineComposition
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
@@ -15,9 +18,9 @@ import FourierMukai.Tags.Attribute
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2
 (`sec:preliminaries_quasi-affine_diagonal`):
 
-* **Lemma 2.19** (`lem:quasi_affine_diagonal`): let `X` be a quasi-separated algebraic space.
-  Every morphism `U ⟶ X` from a quasi-affine scheme is quasi-affine (`lemma_2_19`).  Proved, as
-  stated.
+* **Lemma 2.19** (`lem:quasi_affine_diagonal`): let `X` be a quasi-separated algebraic space.  Every
+  morphism `U ⟶ X` from a quasi-affine scheme is quasi-affine (`isQuasiAffineHom_of_isQuasiAffine`).
+  Proved, as stated.
 
 ## Proof
 
@@ -38,8 +41,8 @@ over `Spec ℤ` (Stacks 03I5; `viewOverIntegers` is `Λ` on objects):
    quasi-affine (02LR)).  This is the input GL26 takes from 03HK, 05W7 and 082J.
 3. `U ⟶ Spec ℤ` is quasi-affine, `U` being a quasi-affine scheme (AxiomMath's
    `isQuasiAffineHom_of_isQuasiAffine`).
-4. **Lemma 2.18** over `Spec ℤ` (`Conservative.lemma_2_18`, already proved over algebraic spaces)
-   gives that `Λf : ΛU ⟶ ΛX` is quasi-affine.
+4. **Lemma 2.18** over `Spec ℤ` (`Conservative.isQuasiAffineHom_of_comp_of_diagonal`, already proved
+   over algebraic spaces) gives that `Λf : ΛU ⟶ ΛX` is quasi-affine.
 5. `Λ` reflects the property for the representable morphism `f` (AxiomMath's
    `OverShriek.presheaf_of_presheaf_map_relocalize`; Stacks 03WM (1) ⟺ (2),
    `presheaf_isQuasiAffineHom_iff`), since it does not change underlying morphisms of schemes.
@@ -169,13 +172,15 @@ theorem isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine (U : BigFppfOver B S h
 Then every morphism `f : U ⟶ X` from a quasi-affine scheme `U` is quasi-affine.  Proof: Lemma 2.18
 over `Spec ℤ`, the diagonal of `X` being quasi-affine (module docstring). -/
 @[paper GL26 "lem:quasi_affine_diagonal"]
-theorem lemma_2_19 {X : AlgebraicSpaces B S hS} (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
+theorem isQuasiAffineHom_of_isQuasiAffine {X : AlgebraicSpaces B S hS} (hX :
+    IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (U : BigFppfOver B S hS) (hU : Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yonedaSpace B S hS U ⟶ X) : Statements.IsQuasiAffineHom f := by
   set k := toIntegers (hS := hS) hZ
   -- Step 4: `Λf` is quasi-affine, by Lemma 2.18 over `Spec ℤ`.
   have h4 : Statements.IsQuasiAffineHom (overIntegersMap hZ f) :=
-    Conservative.lemma_2_18 Conservative.quasiAffineComp (overIntegersMap hZ f)
+    Conservative.isQuasiAffineHom_of_comp_of_diagonal Conservative.quasiAffineComp (overIntegersMap
+        hZ f)
       (toIntegersSpace hZ (overIntegers hZ (yonedaSpace B S hS U)))
       (toIntegersSpace hZ (overIntegers hZ X))
       (ObjectProperty.hom_ext _ (isTerminal_integersSpace_hom hZ _ _))

@@ -148,10 +148,10 @@ theorem theta_source_eq (hZ : B.Contains (⊤_ Scheme.{u})) {U₀ V₀ W₀ : Bi
     (hV : IsQcqs hZ (Supported.representedSpace V₀))
     (hW : IsQcqs hZ (Supported.representedSpace W₀)) :
     (ObjectProperty.ι _).obj
-      (((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).push
+      (((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).push
         (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map uw)) :
           (⟨Supported.representedSpace U₀, hU⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace W₀, hW⟩) ⋙
-        (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull
+        (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull
         (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map vw)) :
           (⟨Supported.representedSpace V₀, hV⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace W₀, hW⟩)).obj
         (structureQc hZ (tag08F4 B S hS) (tag08FA B S hS) _)) =
@@ -167,8 +167,8 @@ theorem theta_target_eq (hZ : B.Contains (⊤_ Scheme.{u})) {U₀ V₀ : BigFppf
     (p' : X' ⟶ ⟨Supported.representedSpace V₀, hV⟩)
     (q' : X' ⟶ ⟨Supported.representedSpace U₀, hU⟩) :
     (ObjectProperty.ι _).obj
-        (((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull q' ⋙
-          (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).push p').obj
+        (((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull q' ⋙
+          (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).push p').obj
             (structureQc hZ (tag08F4 B S hS) (tag08FA B S hS) _)) =
       (Spaces.push p'.hom).obj ((Spaces.pull q'.hom).obj (Kernels.structureObj _)) := rfl
 
@@ -246,7 +246,7 @@ theorem affineLipman_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigF
           Supported.representedSpace T₀ ⟶ Supported.representedSpace T₀)
         (ObjectProperty.homMk (yoneda.map (𝟙 T₀)) :
           Supported.representedSpace T₀ ⟶ Supported.representedSpace T₀)),
-      IsIso (((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+      IsIso (((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
         (p := (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map (𝟙 T₀))) :
           (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, hT⟩))
         (q := (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map (𝟙 T₀))) :

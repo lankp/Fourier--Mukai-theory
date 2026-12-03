@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.LP26.OpenPushforward
 import Spaces.LP26.Recollement
 import Spaces.Statements.Notions
@@ -15,13 +18,20 @@ verbatim, with the conventions of `Spaces/AxiomMathInputs.lean` (CLAUDE.md rule 
 `scripts/axiommath/spaces-imports.txt`, and `SpacesVerified` discharges each input by the
 AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `FlatPullbackExactInput` | 05VQ, 03LU | `AlgebraicGeometry.Space.preservesFiniteLimits_modulePullback_of_isFlat_hom` | `Spaces/ModulePullbackFlatExact.lean` |
-| `FlatPullbackSupportInput` | 07TZ (3), 03MK | `AlgebraicGeometry.Space.supportOfSheaf_modulePullback_eq_of_isFlat` | `Spaces/ModulePullbackFlatReflection.lean` |
-| `FlatOfSmoothInput` | 04TA | `AlgebraicGeometry.Space.isFlat_of_isSmooth` | `Spaces/SmoothFlat.lean` |
-| `QuasiAffineCompInput` | 03WN | `AlgebraicGeometry.Space.IsQuasiAffineHom.comp` | `Spaces/QuasiAffineComposition.lean` |
-| `AffinePushforwardConservativeInput` | — (GL26 cites 0E4R) | `AlgebraicGeometry.Space.isZero_of_isZero_derivedModulePushforward_of_isAffineHom` | `Spaces/QuasicoherentDerivedPushforwardAffineConservative.lean` |
+* `FlatPullbackExactInput` — Stacks: 05VQ, 03LU; AxiomMath declaration:
+  `AlgebraicGeometry.Space.preservesFiniteLimits_modulePullback_of_isFlat_hom`; AxiomMath file:
+  `Spaces/ModulePullbackFlatExact.lean`
+* `FlatPullbackSupportInput` — Stacks: 07TZ (3), 03MK; AxiomMath declaration:
+  `AlgebraicGeometry.Space.supportOfSheaf_modulePullback_eq_of_isFlat`; AxiomMath file:
+  `Spaces/ModulePullbackFlatReflection.lean`
+* `FlatOfSmoothInput` — Stacks: 04TA; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isFlat_of_isSmooth`; AxiomMath file: `Spaces/SmoothFlat.lean`
+* `QuasiAffineCompInput` — Stacks: 03WN; AxiomMath declaration:
+  `AlgebraicGeometry.Space.IsQuasiAffineHom.comp`; AxiomMath file:
+  `Spaces/QuasiAffineComposition.lean`
+* `AffinePushforwardConservativeInput` — Stacks: — (GL26 cites 0E4R); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isZero_of_isZero_derivedModulePushforward_of_isAffineHom`; AxiomMath
+  file: `Spaces/QuasicoherentDerivedPushforwardAffineConservative.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`; "—": the
 AxiomMath declaration carries no Stacks tag.)
@@ -98,8 +108,8 @@ def QuasiAffineCompInput : Prop :=
 
 /-- **The derived direct image along an affine morphism of algebraic spaces is conservative on
 `D_QCoh`** (GL26 cites Stacks 0E4R; the AxiomMath declaration carries no tag).  AxiomMath:
-`AlgebraicGeometry.Space.isZero_of_isZero_derivedModulePushforward_of_isAffineHom B S hS g hg E hE h`
-(`Spaces/QuasicoherentDerivedPushforwardAffineConservative.lean`), verbatim, with `QcohDerived`
+`AlgebraicGeometry.Space.isZero_of_isZero_derivedModulePushforward_of_isAffineHom B S hS g hg E hE
+h` (`Spaces/QuasicoherentDerivedPushforwardAffineConservative.lean`), verbatim, with `QcohDerived`
 and `derivedModulePushforward` written out by their bodies (see "Spelling"). -/
 def AffinePushforwardConservativeInput : Prop :=
   ∀ {W Y : AlgebraicSpaces B S hS} (g : W ⟶ Y) (_hg : IsAffineHom B S hS g.hom)

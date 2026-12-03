@@ -102,13 +102,14 @@ theorem closedPointFiniteType : Points.ClosedPointFiniteTypeStatement B S hS := 
   obtain ⟨x, hpx, hci⟩ := exists_representative_isClosedImmersion B S hS hN p hp
   exact ⟨x, hpx, isFiniteType_of_isClosedImmersion B S hS _ hci⟩
 
-/-- **Proposition 6.2** (`prop:stacky_all_coincide`), unconditional: `Properness.proposition_6_2`
+/-- **Proposition 6.2** (`prop:stacky_all_coincide`), unconditional:
+`Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`
 with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`. -/
 @[paper GL26 "prop:stacky_all_coincide" "(first claims)"]
 theorem proposition_6_2_unconditional :
-    Properness.Proposition62Statement (B := B) (S := S) (hS := hS) :=
-  Properness.proposition_6_2 (hassoc := pullTensorAssoc B S hS)
+    Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS) :=
+  Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh (hassoc := pullTensorAssoc B S hS)
     (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08IN := tag08IN B S hS)
     (h0CR4 := tag0CR4 B S hS) (h0A8A := tag0A8A B S hS) (h08FAb := tag08FABound B S hS)

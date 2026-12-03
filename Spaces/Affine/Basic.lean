@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Categories
 import StacksFrontier.AlgebraicGeometry.Spaces.RepresentedModuleComparison
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresented
@@ -41,8 +44,9 @@ This file only makes definitions; nothing is assumed.
 
 `associated U` is left adjoint to the sections functor `sections U` (`associatedAdjunction`, the
 composite of four adjunctions, as AxiomMath's `representedAffineAssociatedAdjunction`), hence
-additive and preserving finite colimits; both are proved here.  That it preserves finite limits (flatness of the étale structure sheaf
-over the Zariski one) is the tagged input `Tag06Z0ExactInput` of `Spaces/Affine/Inputs.lean`.
+additive and preserving finite colimits; both are proved here.  That it preserves finite limits
+(flatness of the étale structure sheaf over the Zariski one) is the tagged input `Tag06Z0ExactInput`
+of `Spaces/Affine/Inputs.lean`.
 -/
 
 noncomputable section

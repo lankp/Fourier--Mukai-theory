@@ -167,7 +167,7 @@ theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_factorization_nonVacui
       ∃ G : DqcZ X Set.univ, IsCompactObject.{u} G ∧ IsPaperGenerator G := by
   obtain ⟨hqc, hqs', hcl, hco⟩ := nonVacuity_affine_univ hqs (hterm B) T₀ hT₀
   rw [← hX] at hqc hqs' hcl hco
-  obtain ⟨hj, hjqc, hp, -⟩ := Conservative.nonVacuity_lemma_3_2 X
+  obtain ⟨hj, hjqc, hp, -⟩ := Conservative.nonVacuity_isZero_of_isZero_push_of_factorization X
   obtain ⟨G, -, hGc, hGg⟩ := exists_perfect_compact_generator h0AEC h0AED X hqc (hterm B) hqs'
     Set.univ hcl hco
   exact ⟨hqc, hqs', hj, hjqc, hp, hcl, hco, G, hGc, hGg⟩
@@ -189,7 +189,7 @@ quasi-separated and `0 ∈ D_qc(X)` (supported on every closed subset, e.g. `∅
 theorem push_mem_dqc_supportedOn_nonVacuity (X : AlgebraicSpaces B S hS) :
     IsQuasiCompact B S hS (𝟙 X : X ⟶ X).hom ∧ IsQuasiSeparated B S hS (𝟙 X : X ⟶ X).hom ∧
       Dqc X (0 : D B S hS X) := by
-  obtain ⟨hj, hqc, -, h0⟩ := Conservative.nonVacuity_lemma_3_2 X
+  obtain ⟨hj, hqc, -, h0⟩ := Conservative.nonVacuity_isZero_of_isZero_push_of_factorization X
   exact ⟨hqc, LP26.isQuasiSeparated_of_isOpenImmersion (𝟙 X) hj, h0⟩
 
 /-- **Non-vacuity of `pec_of_isElementaryDistinguishedSquare`**: at `X = h_{T₀}`, `T₀` affine,

@@ -19,7 +19,7 @@ satisfiable.
   `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`; for it both loci are all of `|S'|`
   (`isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd_nonVacuity`), so the loci are not empty for
   trivial reasons.
-* **Lemma 6.7** (`Lemma67Statement`, a premise): its hypotheses hold for `E = 0` on every
+* **Lemma 6.7** (`PerfectLocusIsOpenStatement`, a premise): its hypotheses hold for `E = 0` on every
   Noetherian algebraic space, and then the set in its conclusion is all of `|X|`
   (`perfectFibreLocus_of_isZero`).
 * `openSubspace W hW`: every algebraic space has the open subset `W = |X|`
@@ -30,8 +30,9 @@ satisfiable.
 * `QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`: `E = 0` satisfies its hypothesis for
   every compact generator, `Rf_*(0 ⊗^L G) ≅ 0` being perfect.
 
-The statements `Properness.Proposition312_3_1Statement`, `Dbcoh.Proposition312SomeClosedStatement`,
-`Conservative.Lemma32Statement`, `Lemma67Statement` are GL26 results proved in `SpacesVerified`.
+The statements `Properness.PerfOfTensorPointBoundedStatement`,
+`Dbcoh.PerfOfFibreBoundedSomeClosedStatement`, `Conservative.QuasiAffinePushConservativeStatement`,
+`PerfectLocusIsOpenStatement` are GL26 results proved in `SpacesVerified`.
 -/
 
 noncomputable section
@@ -57,9 +58,9 @@ theorem isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd_nonVacuity {S' Y₁ Y�
     DbCoh _ K ∧ relPerfLocusFst f₁ f₂ K = Set.univ ∧ relPerfLocusSnd f₁ f₂ K = Set.univ := by
   refine ⟨DbCoh_of_isZero hK, Set.eq_univ_of_forall fun p => ?_, Set.eq_univ_of_forall fun p => ?_⟩
   · obtain ⟨x, hx⟩ := Perfectness.exists_represents p
-    exact ⟨x, hx, (nonVacuity_prop_6_15 f₁ f₂ x.hom hK).2.1⟩
+    exact ⟨x, hx, (nonVacuity_isRelPerfOver_of_baseChangeKernel f₁ f₂ x.hom hK).2.1⟩
   · obtain ⟨x, hx⟩ := Perfectness.exists_represents p
-    exact ⟨x, hx, (nonVacuity_prop_6_15 f₁ f₂ x.hom hK).2.2⟩
+    exact ⟨x, hx, (nonVacuity_isRelPerfOver_of_baseChangeKernel f₁ f₂ x.hom hK).2.2⟩
 
 /-- **Non-vacuity of Lemma 6.7**: for `M ≅ 0` (which lies in `D^b_coh`) the derived fibre is
 perfect at every point. -/

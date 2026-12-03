@@ -25,19 +25,19 @@ over algebraic spaces.
 
 ## Proof
 
-Let `K ∈ D^b_coh` with `Φ_K` an equivalence on `D_qc`.  By Remark 2.7 (`remark_2_7_dqc`), `K` is
-relatively perfect over each `Y_i`; so `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9, with
-Corollary 9.4),
-hence so is `Φ_{L(t')^*K}` (Corollary 12.5 (1)), hence `Φ_{L(t')^*K}` is an equivalence on `D_qc`
-(Lemma 10.9 over `T`, `L(t')^*K` being pseudo-coherent and relatively perfect over each
-`Y_i ×_S T` by Corollary 6.18), and `L(t')^*K ∈ D^b_coh` (Remark 4.2 (1)).  GL26 gives no separate
-argument ("In particular"); the use of Remark 2.7 is implicit there.
+Let `K ∈ D^b_coh` with `Φ_K` an equivalence on `D_qc`.  By Remark 2.7
+(`isRelPerfOver_of_isEquivalenceOn_dqc`), `K` is relatively perfect over each `Y_i`; so `Φ_K` is an
+equivalence on `D^b_coh` (Lemma 10.9, with Corollary 9.4), hence so is `Φ_{L(t')^*K}` (Corollary
+12.5 (1)), hence `Φ_{L(t')^*K}` is an equivalence on `D_qc` (Lemma 10.9 over `T`, `L(t')^*K` being
+pseudo-coherent and relatively perfect over each `Y_i ×_S T` by Corollary 6.18), and
+`L(t')^*K ∈ D^b_coh` (Remark 4.2 (1)).  GL26 gives no separate argument ("In particular"); the use
+of Remark 2.7 is implicit there.
 
 ## Premises
 
 Those of `fFOrEquivOn_dbCoh_baseChange_and_surjective_descent` (Proposition 10.12, Theorem 10.13,
-Corollary 12.4, Corollary 9.4) and
-of `remark_2_7_dqc` (Corollary 1.4, Lemma 6.1).
+Corollary 12.4, Corollary 9.4) and of `isRelPerfOver_of_isEquivalenceOn_dqc` (Corollary 1.4, Lemma
+6.1).
 
 ## Non-vacuity
 
@@ -79,7 +79,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -98,7 +98,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
@@ -114,11 +114,12 @@ Setup 2.20 (`t : T ⟶ S'` a morphism of Noetherian algebraic spaces, `f_i : Y_i
 flat), if `Y₁` and `Y₂` are Fourier–Mukai `S'`-partners, then `Y₁ ×_{S'} T` and `Y₂ ×_{S'} T` are
 Fourier–Mukai `T`-partners; the kernel is `L(t')^*K`.
 
-From Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4, `h14`, and Lemma 6.1, `h61`),
-Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4
-(`h124`) and Corollary 9.4 (`h94`); module docstring. -/
+From Remark 2.7 for `D_qc` (`isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4, `h14`, and Lemma
+6.1, `h61`), Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4 (`h124`) and
+Corollary 9.4 (`h94`); module docstring. -/
 theorem areFourierMukaiPartners_baseChange (h14 : RelativelyPerfectIffPreservesStatement B S hS)
-    (h61 : Lemma61Statement B S hS) (hpush : ProperPushforwardMinusCohInput B S hS)
+    (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
+    (hpush : ProperPushforwardMinusCohInput B S hS)
     (h1012 : AscentDbCohQuasiAffineStatement B S hS) (h1013 : DescentAscentTFAEStatement B S hS)
     (h124 : FMLociBaseChangeStatement B S hS)
     (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
@@ -131,7 +132,8 @@ theorem areFourierMukaiPartners_baseChange (h14 : RelativelyPerfectIffPreservesS
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   -- Remark 2.7: `K` is relatively perfect over each `Y_i`
-  obtain ⟨h1, h2⟩ := remark_2_7_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h4 h5 hFA h08H4
+  obtain ⟨h1, h2⟩ := isRelPerfOver_of_isEquivalenceOn_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED
+      h4 h5 hFA h08H4
     h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN hGEt hLEt hO hZ f₁ f₂ hS' hf₁ hf₂
     (Properness.dminusCoh_of_isPseudoCoherent h08IKp hZ hW hK.1.2 hK.2) hKe
   -- `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9)
@@ -149,9 +151,11 @@ theorem areFourierMukaiPartners_baseChange (h14 : RelativelyPerfectIffPreservesS
       hGEt hLEt hpp h08IR hTF hTS h073B2 hsrc h44 hqs hex hsupp hempty hZ f₁ f₂ t h1012
       h1013 h124 hS' hT hf₁ hfl₁ hf₂ hfl₂ hK.1.2 hK.2 h1 h2 true (fun _ => h94)).1 hKb
   -- `L(t')^*K` over `T` satisfies the hypotheses of Lemma 10.9 (Corollary 6.18)
-  have hKt₁ := corollary_6_18_fst h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
+  have hKt₁ := isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace h4 h5 hFA h08FAb h08IR hIN hZ
+      h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h1
-  have hKt₂ := corollary_6_18_snd h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
+  have hKt₂ := isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace h4 h5 hFA h08FAb h08IR hIN hZ
+      h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hKtq : Dqc _ (baseChangeKernel f₁ f₂ t K) := h4 (cubeMap f₁ f₂ t) K hK.1.2
   have hKtpc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 (cubeMap f₁ f₂ t) K hK.2
@@ -163,7 +167,8 @@ theorem areFourierMukaiPartners_baseChange (h14 : RelativelyPerfectIffPreservesS
     (isNoetherianSpace_of_isProperHom hN hZ _ hT (isProperHom_snd hf₂)) (isProperHom_snd hf₁)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ t) hfl₁) (isProperHom_snd hf₂)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ t) hfl₂) hKtq hKtpc hKt₁ hKt₂
-  exact ⟨baseChangeKernel f₁ f₂ t K, ⟨RelPerfect.remark_4_2_1 hO _ hKt₁, hKtpc⟩, hLT.2.1 hKtb⟩
+  exact ⟨baseChangeKernel f₁ f₂ t K, ⟨RelPerfect.dbqc_of_isRelativelyPerfect hO _ hKt₁, hKtpc⟩,
+      hLT.2.1 hKtb⟩
 
 end Partners
 

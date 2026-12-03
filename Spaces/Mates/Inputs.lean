@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChange.Inputs
 import Spaces.BaseChange.TorIndependence
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedTensor
@@ -17,30 +20,47 @@ AxiomMath declaration named in its docstring.
 
 Tor independence of two algebraic spaces over a third (Stacks 08IP) is AxiomMath's *definition*
 `AlgebraicGeometry.Space.TorIndependent` (module
-`StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence`, in `scripts/axiommath/spaces-imports.txt`).  The first three inputs of the table are stated in
+`StacksFrontier.AlgebraicGeometry.Spaces.TorIndependence`, in
+`scripts/axiommath/spaces-imports.txt`).  The first three inputs of the table are stated in
 `Spaces/BaseChange/TorIndependence.lean` (imported here), which needs only that definition.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag08IRInput` | 08IR | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` | `Spaces/SmallEtaleDerivedTorIndependentBaseChange.lean` |
-| `TorIndependentOfFlatInput` | (a flat morphism is Tor independent of every morphism; cf. 08IP) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
-| `TorIndependentSymmInput` | (08IP is symmetric) | `AlgebraicGeometry.Space.TorIndependent.symm` | `Spaces/TorIndependenceComp.lean` |
-| `PullTensorAssocInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the associators of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity` | `Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean` |
-| `PullTensorCompInput` | 07A4 with 0D6D (the isomorphism of 07A4 is compatible with the composition isomorphisms of `L(-)^*`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp` | `Spaces/SmallEtaleDerivedPullbackTensorComp.lean` |
-| `PullTensorBraidingInput` | 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the commutativity constraints of `⊗^L`) | `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding` | `Spaces/AffineChartwiseBaseChangeTensorRight.lean` |
-| `TensorHomDiagonalPerfectInput` | 0E4Q (1) (`P ⊗^L R𝓗om(M, K) ⟶ R𝓗om(M, P ⊗^L K)` is invertible for `M` perfect) | `AlgebraicGeometry.Space.isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect` | `Spaces/Perfect/SmallEtaleDerivedDualExactPairing.lean` |
+* `Tag08IRInput` — Stacks: 08IR; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent`; AxiomMath file:
+  `Spaces/SmallEtaleDerivedTorIndependentBaseChange.lean`
+* `TorIndependentOfFlatInput` — Stacks: (a flat morphism is Tor independent of every morphism; cf.
+  08IP); AxiomMath declaration: `AlgebraicGeometry.Space.torIndependent_of_isFlat_left`; AxiomMath
+  file: `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean`
+* `TorIndependentSymmInput` — Stacks: (08IP is symmetric); AxiomMath declaration:
+  `AlgebraicGeometry.Space.TorIndependent.symm`; AxiomMath file: `Spaces/TorIndependenceComp.lean`
+* `PullTensorAssocInput` — Stacks: 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the
+  associators of `⊗^L`); AxiomMath declaration:
+  `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_associativity`; AxiomMath file:
+  `Spaces/SmallEtaleDerivedPullbackTensorCoherence.lean`
+* `PullTensorCompInput` — Stacks: 07A4 with 0D6D (the isomorphism of 07A4 is compatible with the
+  composition isomorphisms of `L(-)^*`); AxiomMath declaration:
+  `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp`; AxiomMath file:
+  `Spaces/SmallEtaleDerivedPullbackTensorComp.lean`
+* `PullTensorBraidingInput` — Stacks: 07A4 with 0FPT (the isomorphism of 07A4 is compatible with the
+  commutativity constraints of `⊗^L`); AxiomMath declaration:
+  `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_braiding`; AxiomMath file:
+  `Spaces/AffineChartwiseBaseChangeTensorRight.lean`
+* `TensorHomDiagonalPerfectInput` — Stacks: 0E4Q (1) (`P ⊗^L R𝓗om(M, K) ⟶ R𝓗om(M, P ⊗^L K)` is
+  invertible for `M` perfect); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect`; AxiomMath file:
+  `Spaces/Perfect/SmallEtaleDerivedDualExactPairing.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
 `PullTensorAssocInput` (wave 14) is used by GL26 Lemma 2.13, monoidal part
 (`Spaces/Mates/MonoidalPull.lean`); `PullTensorCompInput` by the monoidality of the composition
-isomorphisms `d_{f,g}` (`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`); `PullTensorBraidingInput` by its symmetric part
-(`Spaces/Mates/BraidedPull.lean`); `TensorHomDiagonalPerfectInput` by the dualizability of perfect
-objects (`Spaces/Mates/Dualizable.lean`, Stacks 0FPV).  The import closures of the modules of the
-last two are outside the closure of `Spaces` (8 297 and 7 080 modules more, with
-`MilnorPatching.Relative`); the definitions they are stated with are in the closure
-(`CategoryTheory.PullbackInternalHom.leftTensorHomDiagonal`, one module more, Mathlib imports
-only), except AxiomMath's `DerivedTensorProduct.braiding`, written out by its body
+isomorphisms `d_{f,g}` (`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`);
+`PullTensorBraidingInput` by its symmetric part (`Spaces/Mates/BraidedPull.lean`);
+`TensorHomDiagonalPerfectInput` by the dualizability of perfect objects
+(`Spaces/Mates/Dualizable.lean`, Stacks 0FPV).  The import closures of the modules of the last two
+are outside the closure of `Spaces` (8 297 and 7 080 modules more, with `MilnorPatching.Relative`);
+the definitions they are stated with are in the closure
+(`CategoryTheory.PullbackInternalHom.leftTensorHomDiagonal`, one module more, Mathlib imports only),
+except AxiomMath's `DerivedTensorProduct.braiding`, written out by its body
 (`derivedTensorBraiding`).
 
 The import closures of the four AxiomMath modules are outside the closure of `Spaces`: the first
@@ -154,10 +174,11 @@ def TensorHomDiagonalPerfectInput : Prop :=
 
 /-- **Stacks 07A4 is compatible with composition** (with the composition isomorphisms of Stacks
 0D6D), for morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of algebraic spaces: the compositor
-`c : Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` carries the isomorphism of 07A4 for `f ≫ g` to `Lf^*` of the one
-for `g`, followed by the one for `f` and `c` in each tensor factor.  In the language of
+`c : Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` carries the isomorphism of 07A4 for `f ≫ g` to `Lf^*` of the one for
+`g`, followed by the one for `f` and `c` in each tensor factor.  In the language of
 `Spaces/Mates/MonoidalPull.lean`: `c` is compatible with the comparison morphisms `δ` of the
-monoidal functors `Lg^* ⋙ Lf^*` and `L(f ≫ g)^*` (`BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`).  AxiomMath:
+monoidal functors `Lg^* ⋙ Lf^*` and `L(f ≫ g)^*`
+(`BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`).  AxiomMath:
 `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_comp`
 (`Spaces/SmallEtaleDerivedPullbackTensorComp.lean`), verbatim, with
 `smallEtaleDerivedModulePullbackCompIso B S hS f g` written out by its body

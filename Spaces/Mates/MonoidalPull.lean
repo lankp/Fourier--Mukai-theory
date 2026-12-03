@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.Monoidal
 import Spaces.Mates.Inputs
 import Spaces.Mates.MonoidalRestrict
@@ -44,9 +47,9 @@ monoidal natural isomorphism (from `Mates.PullTensorCompInput`, AxiomMath's
 `smallEtaleDerivedPullbackTensorIso_comp`) is `BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`,
 with `isMonoidal_pullComp_hom` (on `D(𝒪)`) and `isMonoidal_pullComp_qc` (on `D_qc`) in
 `Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`; `L(𝟙)^* ≅ 𝟭`, `R(𝟙)_* ≅ 𝟭` and `c_{f,g}` are
-monoidal in `Spaces/Mates/MonoidalPseudofunctor.lean` (`lemma_2_13_monoidal`); "closed" is `Spaces/Mates/MonoidalClosed.lean`; the lax monoidal
-structure of `Rf_*` is
-Mathlib's `Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup product
+monoidal in `Spaces/Mates/MonoidalPseudofunctor.lean` (`dqcPullPushData_isMonoidal`); "closed" is
+`Spaces/Mates/MonoidalClosed.lean`; the lax monoidal structure of `Rf_*` is Mathlib's
+`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup product
 (`BaseChangeAdjoints.pushPairing_eq_μ`), and the base change maps are monoidal for it
 (`BaseChangeAdjoints.isMonoidal_theta_qc`, doctrinal adjunction `isMonoidal_mateEquiv`).  The
 projection formula is `Spaces/QuasiPerfectRest/`.

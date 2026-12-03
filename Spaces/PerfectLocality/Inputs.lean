@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Conservative.Flat
 import Spaces.BaseChange.PullPush
 
@@ -14,13 +17,21 @@ verbatim, with the conventions of `Spaces/AxiomMathInputs.lean` (CLAUDE.md rule 
 `scripts/axiommath/spaces-imports.txt`, and `SpacesVerified` discharges each input by the
 AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `PerfectEtaleCoveringInput` | 08G5, 04LX (GL26's citation) | `AlgebraicGeometry.Space.isPerfect_of_isEtaleCovering` | `Spaces/Perfect/PerfectEtaleLocalSliceRestriction.lean` |
-| `PseudoCoherentPullbackInput` | 08H4 (for spaces) | `AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullback` | `Spaces/PseudoCoherent/DerivedPullback.lean` |
-| `Tag0DL1Input` | 0DL1 | `AlgebraicGeometry.Space.isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering` | `Spaces/PseudoCoherent/FpqcDescent.lean` |
-| `FpqcOfFlatSurjectiveInput` | 03MQ | `AlgebraicGeometry.Space.isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective` | `Spaces/FlatSurjectiveMonomorphism.lean` |
-| `Tag08JLInput` | 08JL | `AlgebraicGeometry.Space.derivedCategoryB_of_isPseudoCoherent_unconditional` | `Spaces/PseudoCoherentCohomologyUnconditional.lean` |
+* `PerfectEtaleCoveringInput` — Stacks: 08G5, 04LX (GL26's citation); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isPerfect_of_isEtaleCovering`; AxiomMath file:
+  `Spaces/Perfect/PerfectEtaleLocalSliceRestriction.lean`
+* `PseudoCoherentPullbackInput` — Stacks: 08H4 (for spaces); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedModulePullback`; AxiomMath file:
+  `Spaces/PseudoCoherent/DerivedPullback.lean`
+* `Tag0DL1Input` — Stacks: 0DL1; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering`;
+  AxiomMath file: `Spaces/PseudoCoherent/FpqcDescent.lean`
+* `FpqcOfFlatSurjectiveInput` — Stacks: 03MQ; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective`; AxiomMath
+  file: `Spaces/FlatSurjectiveMonomorphism.lean`
+* `Tag08JLInput` — Stacks: 08JL; AxiomMath declaration:
+  `AlgebraicGeometry.Space.derivedCategoryB_of_isPseudoCoherent_unconditional`; AxiomMath file:
+  `Spaces/PseudoCoherentCohomologyUnconditional.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 

@@ -7,7 +7,7 @@ namespace RelativeFM.Stacks07LT.M4
 
 open CategoryTheory CategoryTheory.Limits Module
 open RelativeFM RelativeFM.DerivedCoproducts RelativeFM.NeemanM1 RelativeWeakApprox
-open scoped ZeroObject Classical
+open scoped ZeroObject
 
 universe w v u uA
 
@@ -17,10 +17,11 @@ section UniverseTransfer
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {X : C}
 
+open scoped Classical in
 /-- Reindex a coproduct by `Shrink` and decompose a compact map over the
 large indexing universe. -/
 lemma exists_shrink_coproduct_decomposition
-    {J : Type w} [DecidableEq J] [UnivLE.{w, v}] (hX : IsCompactAb X)
+    {J : Type w} [UnivLE.{w, v}] (hX : IsCompactAb X)
     (f : J → C) {P : C} (g : ∀ j, f j ⟶ P)
     (hc : IsColimit (Cofan.mk P g)) (δ : X ⟶ P) :
     ∃ z : DFinsupp (fun i : Shrink.{v} J => X ⟶ f ((equivShrink J).symm i)),
@@ -49,11 +50,11 @@ lemma exists_stageTransition_comp_eq_zero {X : AffineD A} (hX : IsCompactAb X)
     ∃ s₁ : Finset ι, ∃ h : s₀ ⊆ s₁,
       δ ≫ DerivedCategory.Q.map (stageTransition A s₀ s₁ h c) = 0 := by
   classical
-  classical
   let e := equivShrink.{uA + 1} ι
   obtain ⟨z, hz⟩ := exists_shrink_coproduct_decomposition hX
     (fun i => DerivedCategory.Q.obj (stageComplex A s₀ c i))
-    (fun i => DerivedCategory.Q.map ((coproductComplexCocone (stageComplex A s₀ c)).ι.app ⟨i⟩))
+    (fun i =>
+      DerivedCategory.Q.map ((coproductComplexCocone (stageComplex A s₀ c)).ι.app ⟨i⟩))
     (derivedCoproductCofanIsColimit (stageComplex A s₀ c)) δ
   let s₁ := s₀ ∪ z.support.image e.symm
   have h : s₀ ⊆ s₁ := Finset.subset_union_left
@@ -92,13 +93,14 @@ lemma exists_stageTransition_comp_eq_zero {X : AffineD A} (hX : IsCompactAb X)
         abCofanSum (homCofan X (DerivedCategory.Q.obj (stageCoproduct A s₀ c))
           (fun i : Shrink.{uA + 1} ι => DerivedCategory.Q.map
             ((coproductComplexCocone (stageComplex A s₀ c)).ι.app ⟨e.symm i⟩))) z ≫
-          DerivedCategory.Q.map (stageTransition A s₀ s₁ h c) := congrArg (fun q => q ≫ DerivedCategory.Q.map
-        (stageTransition A s₀ s₁ h c)) hz.symm
+          DerivedCategory.Q.map (stageTransition A s₀ s₁ h c) :=
+      congrArg (fun q => q ≫ DerivedCategory.Q.map (stageTransition A s₀ s₁ h c)) hz.symm
     _ = abCofanSum (homCofan X (DerivedCategory.Q.obj (stageCoproduct A s₁ c))
           (fun i : Shrink.{uA + 1} ι => DerivedCategory.Q.map
             ((coproductComplexCocone (stageComplex A s₁ c)).ι.app ⟨e.symm i⟩)))
           (DFinsupp.mapRange
-            (fun i q => q ≫ DerivedCategory.Q.map (stageTransitionComponent A s₀ s₁ h c (e.symm i)))
+            (fun i q =>
+              q ≫ DerivedCategory.Q.map (stageTransitionComponent A s₀ s₁ h c (e.symm i)))
             (fun i => zero_comp) z) := hnat.symm
     _ = 0 := by
       rw [hzero]

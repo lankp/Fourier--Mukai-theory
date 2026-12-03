@@ -26,16 +26,15 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5:
 
 Fix `S`.  The open–closed recollement `D_{qc,|U| ∩ S}(U) → D_{qc,S}(X) → D_{qc,S ∩ T}(X)`,
 `T = |X| ∖ |U|` (GL26 Lemma A.4, `exists_recollement_dqcZ_of_isOpenImmersion`).  The left term is
-weakly approximable because `U`
-satisfies W.A. (`|U| ∖ (|U| ∩ S)` is quasi-compact, `CompactComplPreimageInput`); the right term
-is equivalent to `D_{qc,f⁻¹(S ∩ T)}(Y)` (GL26 Lemma A.6, `isIso_edsAdj_unit_counit_and_tExact`),
-which is weakly
-approximable because `Y` does, and weak approximability is invariant under triangulated
-equivalences (`SumUniverse.satisfiesPaperWA_iff_of_equivalence`).  `D_{qc,S}(X)` has a compact
-generator `G'` (Stacks 0AEC, 0AED) with `Hom(G', G'[n]) = 0` for `n ≫ 0` (LP26 Lemma 5.6,
+weakly approximable because `U` satisfies W.A. (`|U| ∖ (|U| ∩ S)` is quasi-compact,
+`CompactComplPreimageInput`); the right term is equivalent to `D_{qc,f⁻¹(S ∩ T)}(Y)` (GL26 Lemma
+A.6, `isIso_edsAdj_unit_counit_and_tExact`), which is weakly approximable because `Y` does, and weak
+approximability is invariant under triangulated equivalences
+(`SumUniverse.satisfiesPaperWA_iff_of_equivalence`).  `D_{qc,S}(X)` has a compact generator `G'`
+(Stacks 0AEC, 0AED) with `Hom(G', G'[n]) = 0` for `n ≫ 0` (LP26 Lemma 5.6,
 `exists_hom_shift_eq_zero_of_isCompactObject_dqcZ`), so LP26 Theorem 1.1
-(`Spaces.Stacks.theorem_1_1_univ`, for the coproduct universe `u` of AxiomMath's `D(𝒪_X)`) gives
-that `D_{qc,S}(X)` is weakly approximable.
+(`Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`, for the coproduct
+universe `u` of AxiomMath's `D(𝒪_X)`) gives that `D_{qc,S}(X)` is weakly approximable.
 
 ## Non-vacuity
 
@@ -305,7 +304,7 @@ theorem satisfiesWA_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S
     hasCoproducts h08F3 hsum _ _ (hW.preimage (continuous_pointsMap B S hS j.hom))
   have : HasCoproducts.{u} (DqcZ X W) := hasCoproducts h08F3 hsum X W hW
   have : HasCoproducts.{u} (DqcZ X (W ∩ T)) := hasCoproducts h08F3 hsum X (W ∩ T) hWT
-  refine (Stacks.theorem_1_1_univ.{u} R hUW hTW G'
+  refine (Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ.{u} R hUW hTW G'
     ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb G').1 hG'c) hG'g).2 ?_
   obtain ⟨N, hN⟩ := hvan
   exact ⟨N + 1, fun n hn f => hN n (by omega) f⟩

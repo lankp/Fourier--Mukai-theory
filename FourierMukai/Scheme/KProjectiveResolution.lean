@@ -228,7 +228,7 @@ lemma exists_projective_resolution_of_isStrictlyLE [EnoughProjectives C]
     rw [CochainComplex.isStrictlyGE_iff]
     intro i hi
     exact (K.isZero_of_isStrictlyLE d _ (by dsimp; lia)).op
-  letI : Kop.IsStrictlyGE (-d) := hKop
+  let : Kop.IsStrictlyGE (-d) := hKop
   obtain ⟨L, i, hi, hL, hLge⟩ :=
     CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective Kop (-d)
   let P : CochainComplex C ℤ :=
@@ -239,7 +239,7 @@ lemma exists_projective_resolution_of_isStrictlyLE [EnoughProjectives C]
     (E.unitIso.app (op K)).unop
   have hπ₀ : QuasiIso π₀ :=
     (CochainComplex.quasiIso_unop_opEquivalence_inverse_map_iff i).2 hi
-  letI : QuasiIso π₀ := hπ₀
+  let : QuasiIso π₀ := hπ₀
   let π : P ⟶ K := π₀ ≫ eK.hom
   have hP : P.IsStrictlyLE d := by
     rw [CochainComplex.isStrictlyLE_iff]

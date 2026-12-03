@@ -45,16 +45,15 @@ is the integral transform `Φ_K` of GL26 Setup 2.20 (`setup:fm_cube_pullback`: `
   `(E ↦ R(p₁)_*(L(p₂)^*E ⊗^L K')) ⊣ (G ↦ R(p₂)_*(K ⊗^L L(p₁)^*G))` with
   `K' = 𝐑𝓗om(K, p₁^×𝒪)`: the left adjoint of `Φ_K` is `Φ_{K'}`.
 * **`transformLeftAdj`: Lemma 9.5 from tagged inputs**, for `K` pseudo-coherent and
-  `p₁`-quasi-perfect:
-  `transformLeftAdjOfPushTensorAdj` with `QuasiPerfectRest.theorem_5_18`.
+  `p₁`-quasi-perfect: `transformLeftAdjOfPushTensorAdj` with
+  `QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`.
 * **`baseChangeTransformLeftAdjOfPushTensorAdj`: Proposition 9.6**, from Lemma 9.2 for `K` (`h92`)
   and the adjunction of
   Theorem 5.18 for `(g'₂, L(t')^*K)` (`adj518`): `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` with
   `K' = 𝐑𝓗om(K, (f'₂)^×𝒪_{Y₁})`.
 * **`baseChangeTransformLeftAdjOfIsIso`: Proposition 9.6 from Lemma 9.2 alone** (`h92`), for
-  `L(t')^*K`
-  pseudo-coherent and `g'₂`-quasi-perfect: `baseChangeTransformLeftAdjOfPushTensorAdj` with
-  `QuasiPerfectRest.theorem_5_18`.
+  `L(t')^*K` pseudo-coherent and `g'₂`-quasi-perfect: `baseChangeTransformLeftAdjOfPushTensorAdj`
+  with `QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`.
 
 ## Premises, and what remains
 
@@ -64,14 +63,14 @@ The premises are conclusions of GL26 results:
   `isIso_relativeDualBaseChange_of_pullbackCompactGenerator` (`Lemma92.lean`), from Lemma A.7 and
   Lemma 5.7.
 * `h512`: Proposition 5.12 at `G = 𝒪` for all `B`; proved for `B` perfect
-  (`QuasiPerfectRest.prop_5_12_perfect`); the general case is its part (II), which needs
-  `L(t')^*K` to be `g'₁`-quasi-perfect (GL26:
+  (`QuasiPerfectRest.isIso_tensorComparisonQc_of_perf`); the general case is its part (II), which
+  needs `L(t')^*K` to be `g'₁`-quasi-perfect (GL26:
   `thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine` and `thm:stacky_all_coincide`,
   for `K` pseudo-coherent and relatively perfect over `Y₂`).
 * `adj518`: Theorem 5.18, an adjunction, hence data.  **Proved**:
-  `QuasiPerfectRest.theorem_5_18` (`Spaces/QuasiPerfectRest/Theorem518.lean`), for a
-  pseudo-coherent quasi-perfect kernel; `transformLeftAdj` and `baseChangeTransformLeftAdjOfIsIso`
-  use it.
+  `QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`
+  (`Spaces/QuasiPerfectRest/Theorem518.lean`), for a pseudo-coherent quasi-perfect kernel;
+  `transformLeftAdj` and `baseChangeTransformLeftAdjOfIsIso` use it.
 
 The geometric hypotheses of GL26 (Noetherian spaces, `f₁`, `f₂` proper and flat, `t`
 quasi-affine, `K` pseudo-coherent and relatively perfect) enter only through these premises.
@@ -91,17 +90,15 @@ Lemma 5.15 and are not rendered.
 `Mates.PullTensorAssocInput`, `Mates.PullTensorBraidingInput`, `Spaces.Tag08F4Input`,
 `Spaces.Tag08F5Input`, `Spaces.Tag08FAInput`, `BaseChange.Tag08INInput`, `Duality.Tag0E55Input`;
 for `transformLeftAdj` and `baseChangeTransformLeftAdjOfIsIso`, those of
-`QuasiPerfectRest.theorem_5_18`.
+`QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`.
 
 ## Non-vacuity
 
 `transformAdj` has no premise beyond data that exist for quasi-compact quasi-separated spaces
-(`Spaces/BaseChangeAdjoints/NonVacuity.lean`).  The premises `h92`, `h512` are statements of
-GL26; `h92` is `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`, and the instances of
-`h512` proved so far are listed above.  The
-hypotheses of `transformLeftAdj` are those of Theorem 5.18
-(`QuasiPerfectRest.lemma_5_10_nonVacuity`:
-`p₁ = 𝟙`, `K = 0`).
+(`Spaces/BaseChangeAdjoints/NonVacuity.lean`).  The premises `h92`, `h512` are statements of GL26;
+`h92` is `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`, and the instances of `h512`
+proved so far are listed above.  The hypotheses of `transformLeftAdj` are those of Theorem 5.18
+(`QuasiPerfectRest.isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`: `p₁ = 𝟙`, `K = 0`).
 -/
 
 noncomputable section
@@ -223,8 +220,8 @@ variable (h0CR4 : Tag0CR4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
 `(E ↦ R(p₁)_*(L(p₂)^*E ⊗^L K')) ⊣ (G ↦ R(p₂)_*(K ⊗^L L(p₁)^*G))`.
 
 `transformLeftAdjOfPushTensorAdj` with the adjunction of Theorem 5.18
-(`QuasiPerfectRest.theorem_5_18`).  GL26
-writes `p₁^!` for `p₁^×` (Lemma 2.22, `p₁` proper).
+(`QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`).  GL26 writes `p₁^!` for `p₁^×` (Lemma
+2.22, `p₁` proper).
 
 General form: GL26 assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces
 that `K` is `p₁`-quasi-perfect (Corollary 1.4, `cor:preservation`; Lemma 5.7,
@@ -239,7 +236,8 @@ def transformLeftAdj (hp₁ : IsQcqsHom hZ p₁) (hY₁qc : IsQuasiCompactSpace 
         ((qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQcObj Y₁))) ⊣
       pullQc h08F4 p₁ ⋙ tensorQc h08F5 K ⋙ pushQc h08FA p₂ hp₂qc hp₂qs :=
   transformLeftAdjOfPushTensorAdj h08F4 h08F5 h08FA h0E55 p₁ p₂ adjZ K hp₁ hp₂qc hp₂qs
-    (theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB
+    (pushTensorQcHomDualizingAdjPullTensor hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A
+        h08FAb htr hPq h09JB
       hGEt hpt hT h06 h08F3 h09M8 hsuppT h0AEC h0AED h0GFD p₁ hp₁ hY₁qc adjZ K hK hKpc)
 
 /-! ### Proposition 9.3, Lemma 9.5, Proposition 9.6 -/
@@ -248,7 +246,7 @@ section Cube
 
 variable {Y X X' Y' W : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y}
   (sq : IsPullback g'.hom f'.hom f.hom g.hom)
-  (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+  (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
   {QY : D B S hS Y.obj ⥤ (Dqc Y.obj).FullSubcategory} (adjY : (Dqc Y.obj).ι ⊣ QY)
   {QY' : D B S hS Y'.obj ⥤ (Dqc Y'.obj).FullSubcategory} (adjY' : (Dqc Y'.obj).ι ⊣ QY')
   (q : Y' ⟶ W) (K : (Dqc Y.obj).FullSubcategory)
@@ -301,14 +299,13 @@ def baseChangeTransformLeftAdjOfPushTensorAdj
   transformLeftAdjOfIso h08F4 h08F5 h08FA f'.hom q.hom (isQcqsHom f').qc (isQcqsHom f').qs
     (isQcqsHom q).qc (isQcqsHom q).qs _ _ _ adj518 (@asIso _ _ _ _ _ h92)
 
-/-- **Proposition 9.6** (`prop:left_adjoint_pullback`), from Lemma 9.2 alone (`h92`), the
-adjunction of Theorem 5.18 for `(f', L(t')^*K)` being `QuasiPerfectRest.theorem_5_18`: in the
-situation of `baseChangeTransformLeftAdjOfPushTensorAdj`, if `θ_K` is invertible and `L(t')^*K` is
-`f'`-quasi-perfect and
-pseudo-coherent, then `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` on `D_qc`.  In GL26's setting (`t`
-quasi-affine, `K` pseudo-coherent and relatively perfect over `Y₁`) `L(t')^*K` is pseudo-coherent
-(Stacks 08H4) and relatively perfect over `Y₁ ×_S T` (`Dbcoh.isRelPerfOverFst_baseChangeKernel`),
-hence `f'`-quasi-perfect (GL26 Lemma 5.7). -/
+/-- **Proposition 9.6** (`prop:left_adjoint_pullback`), from Lemma 9.2 alone (`h92`), the adjunction
+of Theorem 5.18 for `(f', L(t')^*K)` being `QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`:
+in the situation of `baseChangeTransformLeftAdjOfPushTensorAdj`, if `θ_K` is invertible and
+`L(t')^*K` is `f'`-quasi-perfect and pseudo-coherent, then `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` on `D_qc`.
+In GL26's setting (`t` quasi-affine, `K` pseudo-coherent and relatively perfect over `Y₁`)
+`L(t')^*K` is pseudo-coherent (Stacks 08H4) and relatively perfect over `Y₁ ×_S T`
+(`Dbcoh.isRelPerfOverFst_baseChangeKernel`), hence `f'`-quasi-perfect (GL26 Lemma 5.7). -/
 def baseChangeTransformLeftAdjOfIsIso
     (h92 : IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K))
     (hK' : IsQuasiPerfect f'.hom ((pullQc h08F4 g'.hom).obj K).obj)
@@ -319,7 +316,8 @@ def baseChangeTransformLeftAdjOfIsIso
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj K) ⋙
         pushQc h08FA q.hom (isQcqsHom q).qc (isQcqsHom q).qs :=
   baseChangeTransformLeftAdjOfPushTensorAdj h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' q K h92
-    (theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB
+    (pushTensorQcHomDualizingAdjPullTensor hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A
+        h08FAb htr hPq h09JB
       hGEt hpt hT h06 h08F3 h09M8 hsuppT h0AEC h0AED h0GFD f'.hom (isQcqsHom f') X'.property.1
       adjY' ((pullQc h08F4 g'.hom).obj K) hK' hKpc')
 

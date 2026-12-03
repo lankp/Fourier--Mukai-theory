@@ -31,13 +31,13 @@ attribute [local instance] HasDerivedCategory.standard
 /-- K-projective replacements make the standard derived category locally
 small at the hom universe of `C`: every derived Hom is equivalent to a
 homotopy-category Hom out of a K-projective replacement of the source. -/
-noncomputable def locallySmallDerivedCategoryOfKProjectiveReplacementData
+theorem locallySmallDerivedCategoryOfKProjectiveReplacementData
     (H : KProjectiveReplacementData C) :
     LocallySmall.{v} (DerivedCategory C) where
   hom_small X Y := by
     let K := (H.resolution X).complex
     let L := DerivedCategory.Q.objPreimage Y
-    letI : K.IsKProjective := (H.resolution X).isKProjective
+    let : K.IsKProjective := (H.resolution X).isKProjective
     let eKX : DerivedCategory.Q.obj K ≅ X := (H.resolution X).iso
     let eLY : DerivedCategory.Q.obj L ≅ Y := DerivedCategory.Q.objObjPreimageIso Y
     exact small_map ((derivedHomKProjectiveEquiv K L).trans (Iso.homCongr eKX eLY)).symm
@@ -45,6 +45,7 @@ noncomputable def locallySmallDerivedCategoryOfKProjectiveReplacementData
 /-- Spaltenstein replacements give a derived category whose morphisms live in
 the original hom universe, not in the larger `max (object universe) v`
 universe of the standard localization. -/
+@[instance_reducible]
 noncomputable def hasDerivedCategoryOfKProjectiveReplacementData
     (H : KProjectiveReplacementData C) :
     HasDerivedCategory.{v} C := by
@@ -150,12 +151,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- In the small localization, replacement data and `w`-small coproducts in
 `C` give `w`-small derived coproducts. This is the existing derived-coproduct
 theorem, now with the localization at hom universe `v`. -/
-noncomputable def hasCoproductsOfKProjectiveReplacementDataSmall
+theorem hasCoproductsOfKProjectiveReplacementDataSmall
     (H : @KProjectiveReplacementData C _ _ (HasDerivedCategory.standard C))
     [HasCoproducts.{w} C] :
     letI : HasDerivedCategory.{v} C := hasDerivedCategoryOfKProjectiveReplacementData H
     HasCoproducts.{w} (DerivedCategory C) := by
-  letI : HasDerivedCategory.{v} C := hasDerivedCategoryOfKProjectiveReplacementData H
+  let : HasDerivedCategory.{v} C := hasDerivedCategoryOfKProjectiveReplacementData H
   exact DerivedCoproducts.hasCoproductsOfKProjectiveReplacementData
     (kProjectiveReplacementDataOfHasDerivedCategory H)
 
@@ -186,7 +187,7 @@ example (A : Type u) [CommRing A] (H : AffineSpaltensteinInput A) :
 
 /-- The required middle coproduct instance at the same universe used by the
 LP layer. -/
-noncomputable def smallAffineHasCoproducts
+theorem smallAffineHasCoproducts
     (A : Type u) [CommRing A] (H : AffineSpaltensteinInput A) :
     HasCoproducts.{u} (SmallAffineD A H) :=
   hasCoproductsOfKProjectiveReplacementDataSmall H
@@ -211,9 +212,13 @@ structure SmallAffineDerivedCoproducts where
   hasCoproductsA : HasCoproducts.{u} (SmallAffineD A H)
   hasCoproductsU : HasCoproducts.{u} DU
 
+omit [Preadditive DZ] [Preadditive DU] [HasZeroObject DZ] [HasZeroObject DU] [HasShift DZ ℤ]
+  [HasShift DU ℤ] [∀ n : ℤ, (shiftFunctor DZ n).Additive] [∀ n : ℤ, (shiftFunctor DU n).Additive]
+  [Pretriangulated DZ] [Pretriangulated DU] [CategoryTheory.IsTriangulated DZ]
+  [CategoryTheory.IsTriangulated DU] in
 /-- Only the two end coproduct instances remain inputs: Spaltenstein supplies
 the middle one. -/
-noncomputable def smallAffineDerivedCoproductsOfSpaltenstein
+theorem smallAffineDerivedCoproductsOfSpaltenstein
     [HasCoproducts.{u} DZ] [HasCoproducts.{u} DU] :
     SmallAffineDerivedCoproducts A H DZ DU where
   hasCoproductsZ := inferInstance
@@ -244,13 +249,13 @@ noncomputable section
 
 /-- At every index universe admitted by the module-carrier universe, the
 standard (large-Hom) affine derived category has coproducts. -/
-noncomputable def affineHasCoproductsOfUnivLE
+theorem affineHasCoproductsOfUnivLE
     (A : Type u) [CommRing A] (H : AffineSpaltensteinInput A) [UnivLE.{w, u}] :
     HasCoproducts.{w} (AffineD A) :=
   affine_hasCoproducts_of_spaltenstein A H
 
 /-- The same size-polymorphic statement for the `u`-small-Hom affine model. -/
-noncomputable def smallAffineHasCoproductsOfUnivLE
+theorem smallAffineHasCoproductsOfUnivLE
     (A : Type u) [CommRing A] (H : AffineSpaltensteinInput A) [UnivLE.{w, u}] :
     HasCoproducts.{w} (SmallAffineD A H) :=
   hasCoproductsOfKProjectiveReplacementDataSmall H

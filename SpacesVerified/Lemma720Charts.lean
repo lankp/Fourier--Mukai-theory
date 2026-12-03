@@ -210,7 +210,7 @@ case and
 its inputs proved). -/
 @[paper GL26 "lem:characterize_tor-independence" "(1) ⇒ (3)"]
 theorem torIndep_of_isIso_theta_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
-    (hθ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+    (hθ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback sq))) :
     TorIndep p.hom q.hom :=
   torIndep_of_isIso_theta_of_chartData hZ (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
@@ -228,7 +228,8 @@ base change morphism `θ_□` is an isomorphism; (2) the `_*`-`^×` base change 
 theorem tfae_isIso_theta_isIso_upperTimesXi_torIndep_unconditional
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) :
     List.TFAE
-      [IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq)),
+      [IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback
+          sq)),
         IsIso (upperTimesXi (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS)
           (commSq_of_isPullback sq)),
         TorIndep p.hom q.hom] := by
@@ -305,31 +306,31 @@ theorem isPullback_and_torIndep_and_beta_vert_comp_unconditional
     (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
     (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
     (IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom) ∧
-      ∃ (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+      ∃ (_ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
           (commSq_of_isPullback sl)))
-        (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+        (_ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
           (commSq_of_isPullback sr)))
-        (_ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+        (_ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
           ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr)))),
-        (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
+        (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
             ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr))
             (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f)
             (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'') =
           whiskerLeft (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f)
-              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp g' g).hom ≫
+              ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp g' g).hom ≫
             (Functor.associator _ _ _).inv ≫
-            whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
+            whiskerRight ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).beta
               (commSq_of_isPullback sr)
               (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f)
               (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'))
-              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g') ≫
+              ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g') ≫
             (Functor.associator _ _ _).hom ≫
-            whiskerLeft ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull h)
-              ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).beta (commSq_of_isPullback sl)
+            whiskerLeft ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull h)
+              ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).beta (commSq_of_isPullback sl)
                 (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f')
                 (upperTimesAdj (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) f'')) ≫
             (Functor.associator _ _ _).inv ≫
-            whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
+            whiskerRight ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
               (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
   Mates.isPullback_and_torIndep_and_beta_vert_comp (tag08F4 B S hS) (tag08FA B S hS)
     (tag0E55 B S hS) (tag08IR B S hS) (compIsoAgree B S hS)

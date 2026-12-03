@@ -6,7 +6,7 @@ namespace RelativeFM.Stacks07LT.M4
 
 open CategoryTheory CategoryTheory.Limits Module
 open RelativeFM RelativeFM.DerivedCoproducts RelativeFM.NeemanM1
-open scoped ZeroObject Classical
+open scoped ZeroObject
 
 universe uA
 
@@ -18,6 +18,7 @@ set_option backward.defeqAttrib.useBackward true
 variable (A : Type uA) [CommRing A]
 variable {ι : Type uA}
 
+open scoped Classical in
 /-- The injection on a basis vector in the tail presentation. -/
 lemma tailMap_basis {N : Type uA} [AddCommGroup N] [Module A N]
     (b : Basis ι A N) (s : Finset ι) (i : ι) :
@@ -27,7 +28,7 @@ lemma tailMap_basis {N : Type uA} [AddCommGroup N] [Module A N]
   · simp only [dite_eq_left hi]
     ext j
     have hij : i ≠ j.1 := fun h => j.property (h ▸ hi)
-    simp [tailMap_apply, Finsupp.single_apply, hij]
+    simp [tailMap_apply, hij]
   · simp only [dite_eq_right hi]
     ext j
     by_cases hij : i = j.1
@@ -35,14 +36,14 @@ lemma tailMap_basis {N : Type uA} [AddCommGroup N] [Module A N]
       subst j
       simp [tailMap_apply]
     · have hj : (⟨i, hi⟩ : Tail s) ≠ j := fun h => hij (congrArg Subtype.val h)
-      simp [tailMap_apply, Finsupp.single_apply, hij, hj]
+      simp [tailMap_apply, hij, hj]
 
 /-- Compatibility of the evaluation isomorphism with coproduct injections. -/
 lemma stageEvalIso_ι (s : Finset ι) (c : ℤ) (i : ι) :
     ((coproductComplexCocone (stageComplex A s c)).ι.app ⟨i⟩).f c ≫
       (stageEvalIso A s c).hom = stageTailLeg A s c i := by
-  exact (complexCoproductEvalCofan_isColimit (stageComplex A s c) c).comp_coconePointUniqueUpToIso_hom
-    (stageTailCofanIsColimit A s c) ⟨i⟩
+  exact (complexCoproductEvalCofan_isColimit (stageComplex A s c) c
+    ).comp_coconePointUniqueUpToIso_hom (stageTailCofanIsColimit A s c) ⟨i⟩
 
 /-- A nonzero summand as a copy of the regular single complex. -/
 def stageSingleIso (s : Finset ι) (c : ℤ) (j : Tail s) :
@@ -94,7 +95,7 @@ lemma stageIntrinsicMap_comp_evalIso {N : Type uA} [AddCommGroup N] [Module A N]
   · simp only [stageBasisImage, dite_eq_right hi]
     rw [stageSingleCore_eq_coord]
     rw [← ModuleCat.comp_apply, stageEvalIso_ι]
-    simp [stageTailLeg, hi, Category.assoc]
+    simp [stageTailLeg, hi]
 
 /-- The two descriptions of the degree-`c` projection coincide. -/
 lemma stageProjectionMap_eq_intrinsic (L : CochainComplex (ModuleCat A) ℤ) (c : ℤ)
@@ -118,7 +119,8 @@ def stageTransitionComponent (s₀ s₁ : Finset ι) (h : s₀ ⊆ s₁) (c : �
 /-- The legs of the coproduct transition. -/
 def stageTransitionLeg (s₀ s₁ : Finset ι) (h : s₀ ⊆ s₁) (c : ℤ) (i : ι) :
     stageComplex A s₀ c i ⟶ stageCoproduct A s₁ c :=
-  stageTransitionComponent A s₀ s₁ h c i ≫ (coproductComplexCocone (stageComplex A s₁ c)).ι.app ⟨i⟩
+  stageTransitionComponent A s₀ s₁ h c i ≫
+    (coproductComplexCocone (stageComplex A s₁ c)).ι.app ⟨i⟩
 
 /-- The coproduct map replacing all generators in `s₁` by zero. -/
 def stageTransition (s₀ s₁ : Finset ι) (h : s₀ ⊆ s₁) (c : ℤ) :
@@ -179,7 +181,7 @@ lemma stageIntrinsicMap_comp_transition {N : Type uA} [AddCommGroup N] [Module A
         stageTransition A s₀ s₁ h c).f c
           (stageSingleCore A s₀ c ⟨i, hi₀⟩) = 0
       rw [stageTransition_ι]
-      simp [stageTransitionLeg, stageTransitionComponent, hi, LinearMap.zero_apply]
+      simp [stageTransitionLeg, stageTransitionComponent, hi]
       rfl
   · have hi₀ : i ∉ s₀ := fun hi₀ => hi (h hi₀)
     simp only [stageBasisImage, dite_eq_right hi₀, dite_eq_right hi]

@@ -92,31 +92,34 @@ variable {B S hS} {X : AlgebraicSpaces B S hS} {E : D B S hS X}
 
 /-- **Lemma 3.1** (`lem:23`), unconditional: for `X` quasi-separated
 and a representative `x : Spec k ⟶ X` of a point, `Rx_*` carries `D^b_qc(Spec k)` into
-`D^b_qc(X)` (`Spaces.Perfectness.lemma_3_1` with 08FA, 08D5 (2) and the left t-exactness proved). -/
+`D^b_qc(X)` (`Spaces.Perfectness.dbqc_push_representative` with 08FA, 08D5 (2) and the left
+t-exactness proved). -/
 @[paper GL26 "lem:23"]
 theorem lemma_3_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X)
     {F : D B S hS x.space} (hF : Dbqc x.space F) : Dbqc X ((push x.hom).obj F) :=
-  Perfectness.lemma_3_1 (tag08FA B S hS) (affinePushforwardLE B S hS) (pushforwardGE B S hS) hZ
+  Perfectness.dbqc_push_representative (tag08FA B S hS) (affinePushforwardLE B S hS) (pushforwardGE
+      B S hS) hZ
     hXqs x hF
 
 /-- **Lemma 3.1** (`lem:23`) at `𝒪_{Spec k}`, unconditional. -/
 theorem lemma_3_1_structureSheaf_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X) :
     Dbqc X ((push x.hom).obj (BoxGeneration.unitD x.space)) :=
-  Perfectness.lemma_3_1_structureSheaf (tag08FA B S hS) (affinePushforwardLE B S hS)
+  Perfectness.dbqc_push_representative_unitD (tag08FA B S hS) (affinePushforwardLE B S hS)
     (pushforwardGE B S hS) (structureSheafQcoh B S hS) hZ hXqs x
 
 /-- **Lemma 3.3** (`lem:34`), unconditional: for `E ∈ D_qc(X)` and a
 representative `x : Spec k ⟶ X`, if `E ⊗^L Rx_*𝒪_{Spec k} ∈ D^b_qc(X)` then `Lx^*E ∈ D^b_qc(Spec k)`
-(`Spaces.Perfectness.lemma_3_3` with its inputs proved). -/
+(`Spaces.Perfectness.dbqc_pull_representative_of_dbqc_tensorObj_push` with its inputs proved). -/
 @[paper GL26 "lem:34"]
 theorem lemma_3_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X)
     (hE : Spaces.Dqc X E)
     (h : Dbqc X (tensorObj E ((push x.hom).obj (BoxGeneration.unitD x.space)))) :
     Dbqc x.space ((pull x.hom).obj E) :=
-  Perfectness.lemma_3_3 (tag08F4 B S hS) (tag08IN B S hS) (affinePushforwardConservative B S hS)
+  Perfectness.dbqc_pull_representative_of_dbqc_tensorObj_push (tag08F4 B S hS) (tag08IN B S hS)
+      (affinePushforwardConservative B S hS)
     (affinePushforwardLE B S hS) (pushforwardGE B S hS) (structureSheafQcoh B S hS) hZ hXqs x hE h
 
 /-! ### Proposition 3.12 -/
@@ -125,21 +128,23 @@ theorem lemma_3_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 a perfect object on a quasi-compact space has finite flat dimension. -/
 theorem proposition_3_12_1_2_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hE : Spaces.Perf X E) : HasFiniteFlatDimension X E :=
-  Perfectness.proposition_3_12_1_2 (perfectQcoh B S hS) (tag08F5 B S hS) (perfectTensorGE B S hS)
+  Perfectness.hasFiniteFlatDimension_of_perf (perfectQcoh B S hS) (tag08F5 B S hS) (perfectTensorGE
+      B S hS)
     (perfectTensorLE B S hS) hXqc hE
 
 /-- **Proposition 3.12**, (2) ⇒ (3) (`prop:perfectness2` ⇒ `prop:perfectness3`), unconditional. -/
 theorem proposition_3_12_2_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (h : HasFiniteFlatDimension X E) :
     TensorPointBounded X E :=
-  Perfectness.proposition_3_12_2_3 (tag08FA B S hS) (affinePushforwardLE B S hS)
+  Perfectness.tensorPointBounded_of_hasFiniteFlatDimension (tag08FA B S hS) (affinePushforwardLE B S
+      hS)
     (pushforwardGE B S hS) (structureSheafQcoh B S hS) hZ hXqs h
 
 /-- **Proposition 3.12**, (3) ⇒ (4) (`prop:perfectness3` ⇒ `prop:perfectness4`), unconditional. -/
 theorem proposition_3_12_3_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hE : Spaces.Dqc X E)
     (h : TensorPointBounded X E) : FibreBounded X E :=
-  Perfectness.proposition_3_12_3_4 (tag08F4 B S hS) (tag08IN B S hS)
+  Perfectness.fibreBounded_of_tensorPointBounded (tag08F4 B S hS) (tag08IN B S hS)
     (affinePushforwardConservative B S hS) (affinePushforwardLE B S hS) (pushforwardGE B S hS)
     (structureSheafQcoh B S hS) hZ hXqs hE h
 
@@ -147,14 +152,14 @@ theorem proposition_3_12_3_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 for `E` perfect, `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`. -/
 theorem proposition_3_12_1_5_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hE : Spaces.Perf X E) : HomBounded X E :=
-  Perfectness.proposition_3_12_1_5 (perfectQcoh B S hS) (tag08F5 B S hS) (perfectTensorGE B S hS)
+  Perfectness.homBounded_of_perf (perfectQcoh B S hS) (tag08F5 B S hS) (perfectTensorGE B S hS)
     (perfectTensorLE B S hS) hXqc hE
 
 /-- **Proposition 3.12**, (8) ⇒ (9) (`prop:perfectness5` ⇒ `prop:perfectness6`), unconditional. -/
 theorem proposition_3_12_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (h : HomBounded X E) :
     HomPointBounded X E :=
-  Perfectness.proposition_3_12_5_6 (tag08FA B S hS) (affinePushforwardLE B S hS)
+  Perfectness.homPointBounded_of_homBounded (tag08FA B S hS) (affinePushforwardLE B S hS)
     (pushforwardGE B S hS) (structureSheafQcoh B S hS) hZ hXqs h
 
 /-- **Proposition 3.12** (`prop:perfectness`), (1) ⟺ (4u), unconditional: for `X` quasi-compact
@@ -172,11 +177,11 @@ theorem isPerfect_iff_fibreUniformlyBoundedBelow_unconditional
     hZ hXqc hXqs hE hpc
 
 /-- **Lemma 3.4** (`lem:45`) for a uniform lower bound on the derived fibres, unconditional
-(`Spaces.Perfectness.lemma_3_4_of_fibreUniformlyBoundedBelow` with its inputs proved). -/
+(`Spaces.Perfectness.homBounded_of_fibreUniformlyBoundedBelow` with its inputs proved). -/
 theorem lemma_3_4_of_fibreUniformlyBoundedBelow_unconditional
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Dbqc X E) (hpc : IsPseudoCoherent X E)
     (h : FibreUniformlyBoundedBelow X E) : HomBounded X E :=
-  Perfectness.lemma_3_4_of_fibreUniformlyBoundedBelow (tag068V B S hS) (perfectQcoh B S hS)
+  Perfectness.homBounded_of_fibreUniformlyBoundedBelow (tag068V B S hS) (perfectQcoh B S hS)
     (tag08F5 B S hS) (perfectTensorGE B S hS) (perfectTensorLE B S hS) hXqc hE hpc h
 
 /-! ### Proposition 3.12, (4) ⇒ (1), and Lemma 3.4 as stated -/

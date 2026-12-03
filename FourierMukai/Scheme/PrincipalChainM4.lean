@@ -15,7 +15,6 @@ universe w v u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -31,7 +30,8 @@ lemma quotient_map_from_single_eq_zero_of_homologyMap_eq_zero
     (HomotopyCategory.quotient C (.up ℤ)).map h = 0 := by
   let c₀ : Cocycle ((CochainComplex.singleFunctor C 0).obj P) K 0 := Cocycle.ofHom h
   obtain ⟨k, hk, hc⟩ := Cocycle.fromSingleMk_surjective c₀ 0 (by simp) 1 rfl
-  let c : Cocycle ((CochainComplex.singleFunctor C 0).obj P) K 0 := Cocycle.fromSingleMk k (by simp) 1 rfl hk
+  let c : Cocycle ((CochainComplex.singleFunctor C 0).obj P) K 0 :=
+    Cocycle.fromSingleMk k (by simp) 1 rfl hk
   have hc' : c = c₀ := hc
   have hh : Cocycle.homOf c = h := by
     rw [hc']
@@ -78,7 +78,8 @@ lemma quotient_map_from_single_eq_zero_of_homologyMap_eq_zero
   have hy : y ≫ K.toCycles (-1) 0 = z := hSC.liftFromProjective_comp z hz
   have hy' : y ≫ K.d (-1) 0 = k := by
     rw [← K.toCycles_i, ← Category.assoc, hy, K.liftCycles_i]
-  let γ : Cochain ((CochainComplex.singleFunctor C 0).obj P) K (-1) := Cochain.fromSingleMk y (p := 0) (q := -1) (by omega)
+  let γ : Cochain ((CochainComplex.singleFunctor C 0).obj P) K (-1) :=
+    Cochain.fromSingleMk y (p := 0) (q := -1) (by omega)
   have hγ : Cochain.ofHom h = δ (-1) 0 γ + Cochain.ofHom 0 := by
     rw [← hh, Cocycle.cochain_ofHom_homOf_eq_coe, Cochain.ofHom_zero, add_zero]
     dsimp [c, γ]
@@ -89,4 +90,5 @@ lemma quotient_map_from_single_eq_zero_of_homologyMap_eq_zero
 end
 end RelativeFM.NeemanFiniteSupportM4
 
-#print axioms RelativeFM.NeemanFiniteSupportM4.quotient_map_from_single_eq_zero_of_homologyMap_eq_zero
+#print axioms
+  RelativeFM.NeemanFiniteSupportM4.quotient_map_from_single_eq_zero_of_homologyMap_eq_zero

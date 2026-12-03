@@ -84,8 +84,7 @@ def kernelTailMapEquivSupported (b : Basis ι A N) (s : Finset ι) :
   invFun y := ⟨b.repr.symm y.1, by
     rw [LinearMap.mem_ker]
     ext i
-    simp only [tailMap_apply, Finsupp.zero_apply, LinearEquiv.coe_coe,
-      b.repr.apply_symm_apply]
+    simp only [tailMap_apply, Finsupp.zero_apply, b.repr.apply_symm_apply]
     exact (Finsupp.mem_supported' _ _).mp y.property i (by simpa using i.property)⟩
   left_inv x := by
     apply Subtype.ext
@@ -104,7 +103,7 @@ def kernelTailMapEquivFinsupp (b : Basis ι A N) (s : Finset ι) :
 
 lemma moduleFinite_kernelTailMap (b : Basis ι A N) (s : Finset ι) :
     Module.Finite A (LinearMap.ker (tailMap b s)) := by
-  letI : Finite s := Finite.of_fintype s
+  let : Finite s := Finite.of_fintype s
   exact Module.Finite.equiv (kernelTailMapEquivFinsupp b s).symm
 
 lemma moduleFree_kernelTailMap (b : Basis ι A N) (s : Finset ι) :

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 import StacksFrontier.AlgebraicGeometry.Spaces.Decent
 import FourierMukai.Tags.Attribute
@@ -11,7 +14,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 * **Lemma 2.8** (`lem:factor_residual_gerbes`): for an algebraic space `X` and a morphism
   `t : Spec k ⟶ X` from the spectrum of a field with `t(Spec k) = p`, `t` represents `p`
-  (`lemma_2_8_of_mem_range`).  Proved, as stated.
+  (`ofHom_represents_of_mem_range`).  Proved, as stated.
 
 Also, for later use: the space `Spec k` has exactly one point (`pts_fieldSpace_eq`), and every
 morphism between spectra of fields is surjective on points (`ptsMap_fieldSpace_surjective`).
@@ -137,7 +140,7 @@ variable {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {σ : Spec (.of
 `t : Spec k ⟶ X` from the spectrum of a field whose image contains `p` represents `p`.  Since
 `|Spec k|` is a point, "contains `p`" is "`t(Spec k) = p`". -/
 @[paper GL26 "lem:factor_residual_gerbes"]
-theorem lemma_2_8_of_mem_range {X : AlgebraicSpaces B S hS} (t : fieldSpace hS hk σ ⟶ X)
+theorem ofHom_represents_of_mem_range {X : AlgebraicSpaces B S hS} (t : fieldSpace hS hk σ ⟶ X)
     {p : Pts X} (hp : p ∈ Set.range (ptsMap t)) : (ofHom t).Represents p := by
   rw [range_ptsMap t] at hp
   exact hp.symm

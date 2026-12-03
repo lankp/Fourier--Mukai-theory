@@ -16,7 +16,6 @@ universe u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -28,7 +27,7 @@ lemma exists_pow_smul_of_one_tmul_eq_zero (A : Type u) [CommRing A] (f : A)
     ∃ n : ℕ, f ^ n • m = 0 := by
   have h' : (TensorProduct.mk A (Away A f) M 1) m = 0 := by
     simpa [TensorProduct.mk] using h
-  letI : IsLocalizedModule (Submonoid.powers f)
+  let : IsLocalizedModule (Submonoid.powers f)
     (TensorProduct.mk A (Away A f) M 1) :=
     IsLocalization.tensorProduct_isLocalizedModule (Submonoid.powers f) (Away A f)
   obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq
@@ -45,7 +44,7 @@ lemma exists_pow_smul_of_one_tmul_eq_zero_of_module_eq
   subst P
   have h' : (TensorProduct.mk A (Away A f) M 1) m = 0 := by
     simpa [TensorProduct.mk] using h
-  letI : IsLocalizedModule (Submonoid.powers f)
+  let : IsLocalizedModule (Submonoid.powers f)
     (TensorProduct.mk A (Away A f) M 1) :=
     IsLocalization.tensorProduct_isLocalizedModule (Submonoid.powers f) (Away A f)
   obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq
@@ -56,7 +55,7 @@ lemma exists_pow_smul_of_one_tmul_eq_zero_of_module_eq
 
 lemma exists_pow_smul_of_one_tmul_eq_zero_ringHom (A : Type u) [CommRing A]
     (f : A) (M : ModuleCat.{u} A) (m : M)
-    (h : (1 : Away A f) ⊗ₜ[A, (algebraMap A (Away A f))] m = 0) :
+    (h : (1 : Away A f) ⊗ₜ[A,(algebraMap A (Away A f))] m = 0) :
     ∃ n : ℕ, f ^ n • m = 0 := by
   let P : Module A (Away A f) := Module.compHom _ (algebraMap A (Away A f))
   have hP : P = Algebra.toModule := Module.ext' P _ fun a x ↦ by
@@ -83,11 +82,11 @@ lemma powerTorsion_homology_derivedFunctor (A : Type u) [CommRing A] (f : A)
         ((derivedFunctor A f).obj X)) := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   let F := ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))

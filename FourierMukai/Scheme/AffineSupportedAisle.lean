@@ -53,11 +53,11 @@ lemma isLE_derivedExtensionScalars (A : Type u) [CommRing A] (f : A)
     ((derivedExtensionScalars A f).obj X).IsLE n := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   exact isLE_mapDerivedCategory
@@ -149,9 +149,9 @@ lemma coprod_shiftTail_le {C : Type u} [Category.{v₁} C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] (t : TStructure C) (H : C) (hH : t.le 0 H) :
     Coprod (shiftTail H 0) ≤ t.le 0 := by
-  letI (J : Type v₁) : (t.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type v₁) : (t.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
     TStructure.le_isClosedUnderColimitsOfShape t 0 (Discrete J)
-  letI : (t.le 0).IsTriangulatedClosed₂ :=
+  let : (t.le 0).IsTriangulatedClosed₂ :=
     TStructure.le_isTriangulatedClosed₂ t 0
   apply Coprod.le
   rintro X ⟨n, hn, ⟨e⟩⟩
@@ -181,34 +181,34 @@ noncomputable instance affineDZι_coreflective (A : Type u) [CommRing A] (f : A)
 
 /-- A coreflective full subcategory has every colimit shape available in the
 ambient category. -/
-noncomputable def affineDZ_hasColimitsOfShape (A : Type u) [CommRing A] (f : A)
+theorem affineDZ_hasColimitsOfShape (A : Type u) [CommRing A] (f : A)
     (J : Type w) [Category.{v} J] [HasColimitsOfShape J (AffineD A)] :
     HasColimitsOfShape J (AffineDZ A f) :=
   hasColimitsOfShape_of_coreflective (affineDZι A f)
 
 /-- In particular, ambient small coproducts give small coproducts in the
 supported category. -/
-noncomputable def affineDZ_hasCoproducts (A : Type u) [CommRing A] (f : A)
+theorem affineDZ_hasCoproducts (A : Type u) [CommRing A] (f : A)
     [HasCoproducts.{w} (AffineD A)] : HasCoproducts.{w} (AffineDZ A f) :=
   fun J => affineDZ_hasColimitsOfShape A f (Discrete J)
 
 /-- The supported inclusion preserves every colimit, since it is a left
 adjoint. -/
-noncomputable def affineDZι_preservesColimitsOfShape
+theorem affineDZι_preservesColimitsOfShape
     (A : Type u) [CommRing A] (f : A) (J : Type w) [Category.{v} J] :
     PreservesColimitsOfShape J (affineDZι A f) :=
   (AffineLocalCohomology.jShriekAdj A f).leftAdjoint_preservesColimits.preservesColimitsOfShape
 
 /-- Consequently the supported object property is closed under every ambient
 colimit shape for which the ambient category has colimits. -/
-noncomputable def affineIsSupported_isClosedUnderColimitsOfShape
+theorem affineIsSupported_isClosedUnderColimitsOfShape
     (A : Type u) [CommRing A] (f : A) (J : Type w) [Category.{v} J]
     [HasColimitsOfShape J (AffineD A)] :
     (AffineIsSupported A f).IsClosedUnderColimitsOfShape J := by
-  letI : HasColimitsOfShape J (AffineDZ A f) := affineDZ_hasColimitsOfShape A f J
-  letI : PreservesColimitsOfShape J (affineDZι A f) :=
+  let : HasColimitsOfShape J (AffineDZ A f) := affineDZ_hasColimitsOfShape A f J
+  let : PreservesColimitsOfShape J (affineDZι A f) :=
     affineDZι_preservesColimitsOfShape A f J
-  letI : (AffineIsSupported A f).IsClosedUnderIsomorphisms := by
+  let : (AffineIsSupported A f).IsClosedUnderIsomorphisms := by
     unfold AffineIsSupported
     infer_instance
   exact ObjectProperty.isClosedUnderColimitsOfShape_of_preservesColimitsOfShape_ι
@@ -223,7 +223,8 @@ lemma map_supported_coprod {A : Type u} [CommRing A] {f : A}
     (hX : Coprod (shiftTail GU 0) X) :
     Coprod (shiftTail GU.obj 0) X.obj := by
   refine coprod_map_le (affineDZι A f)
-    (fun J => (AffineLocalCohomology.jShriekAdj A f).leftAdjoint_preservesColimits.preservesColimitsOfShape)
+    (fun J =>
+      (AffineLocalCohomology.jShriekAdj A f).leftAdjoint_preservesColimits.preservesColimitsOfShape)
     (P := shiftTail GU 0) (Q := Coprod (shiftTail GU.obj 0)) (Y := X) ?_ hX
   intro Y hY
   obtain ⟨n, hn, ⟨e⟩⟩ := hY

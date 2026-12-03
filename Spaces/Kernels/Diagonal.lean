@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Kernels.Basic
 import StacksFrontier.AlgebraicGeometry.Stacks.QuasiSeparatedDiagonal
 
@@ -38,9 +41,9 @@ The tagged AxiomMath inputs `Tag08INInput` (Stacks 08IN, `Spaces/BaseChange/Inpu
 ## Rendering
 
 * "`Φ ≅ id_{D_qc(Y)}`" is rendered as an isomorphism of functors `D_qc(Y) ⥤ D(𝒪_Y)`,
-  `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` (`lemma_2_25Iso`); since `(Dqc Y).ι` is fully faithful, this
-  is the same as an isomorphism of the induced functor `D_qc(Y) ⥤ D_qc(Y)` with the identity
-  (`lemma_2_25IsoQc`).
+  `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` (`diagKernelTransformIso`); since `(Dqc Y).ι` is fully
+  faithful, this is the same as an isomorphism of the induced functor `D_qc(Y) ⥤ D_qc(Y)` with the
+  identity (`diagKernelTransformIsoQc`).
 * The base `S` of GL26 is an object `S'` of `AlgebraicSpaces B S hS` (`Spaces/Statements/Main.lean`,
   common conventions); `Y ×_{S'} Y` is `pullback f f` and `Δ` is Mathlib's `pullback.diagonal f`.
 -/
@@ -181,7 +184,8 @@ theorem isIso_diagTrans_app (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S h
 /-- **Lemma 2.25** (`lem:funct_on_kernel`), as an isomorphism: `Φ_{RΔ_*𝒪_Y} ≅ id` on `D_qc(Y)`,
 rendered as `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι`, for a proper `f : Y ⟶ S'`.  Inputs: Stacks 08F4,
 08IN. -/
-def lemma_2_25Iso (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf : IsProperHom f) :
+def diagKernelTransformIso (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf : IsProperHom
+    f) :
     (Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι :=
   haveI : ∀ E, IsIso ((Functor.whiskerLeft (Dqc Y).ι (diagTrans f)).app E) :=
     fun E => isIso_diagTrans_app f h4 hIN hf E.property
@@ -192,23 +196,25 @@ def lemma_2_25Iso (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf : I
 theorem transform_diagKernel_mem (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
     (hf : IsProperHom f) (E : D B S hS Y) (hE : Dqc Y E) :
     Dqc Y ((transformOver f f (diagKernel f)).obj E) :=
-  Dqc_of_iso ((lemma_2_25Iso f h4 hIN hf).app ⟨E, hE⟩).symm hE
+  Dqc_of_iso ((diagKernelTransformIso f h4 hIN hf).app ⟨E, hE⟩).symm hE
 
 /-- **Lemma 2.25** (`lem:funct_on_kernel`), for the induced functor `D_qc(Y) ⥤ D_qc(Y)`:
 `Φ_{RΔ_*𝒪_Y}|_{D_qc} ≅ 𝟭`. -/
-def lemma_2_25IsoQc (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf : IsProperHom f) :
+def diagKernelTransformIsoQc (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS) (hf :
+    IsProperHom f) :
     (Dqc Y).lift ((Dqc Y).ι ⋙ transformOver f f (diagKernel f))
         (fun E => transform_diagKernel_mem f h4 hIN hf E.obj E.property) ≅ 𝟭 _ :=
   ((Functor.FullyFaithful.whiskeringRight (Dqc Y).fullyFaithfulι _).preimageIso
-    ((Dqc Y).liftCompιIso _ _ ≪≫ lemma_2_25Iso f h4 hIN hf ≪≫ (Functor.leftUnitor _).symm))
+    ((Dqc Y).liftCompιIso _ _ ≪≫ diagKernelTransformIso f h4 hIN hf ≪≫ (Functor.leftUnitor _).symm))
 
 /-- **Lemma 2.25** (`lem:funct_on_kernel`), as stated: for a proper morphism `f : Y ⟶ S'` of
 algebraic spaces, with diagonal `Δ : Y ⟶ Y ×_{S'} Y`, `Φ_{RΔ_*𝒪_Y} ≅ id_{D_qc(Y)}`, as an
 isomorphism `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` of functors on `D_qc(Y)` (equivalently,
-`lemma_2_25IsoQc`).  Inputs: the tagged AxiomMath theorems Stacks 08F4 and 08IN. -/
-theorem lemma_2_25_of_isProper (h4 : Tag08F4Input B S hS) (hIN : Tag08INInput B S hS)
+`diagKernelTransformIsoQc`).  Inputs: the tagged AxiomMath theorems Stacks 08F4 and 08IN. -/
+theorem nonempty_transformOver_diagKernel_iso_of_isProper (h4 : Tag08F4Input B S hS) (hIN :
+    Tag08INInput B S hS)
     (hf : IsProperHom f) :
     Nonempty ((Dqc Y).ι ⋙ transformOver f f (diagKernel f) ≅ (Dqc Y).ι) :=
-  ⟨lemma_2_25Iso f h4 hIN hf⟩
+  ⟨diagKernelTransformIso f h4 hIN hf⟩
 
 end RelativeFM.Spaces.Kernels

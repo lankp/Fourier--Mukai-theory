@@ -30,6 +30,9 @@ Each entry: the input, the Stacks tag, the AxiomMath declaration, the AxiomMath 
   `Spaces/Perfect/CompactHomVanishing.lean`
 * `Tag08FBInput`: 08FB; `AlgebraicGeometry.Space.preservesColimit_derivedModulePushforward`,
   `Spaces/QuasicoherentDerivedPushforwardDirectSums.lean`
+* `Tag08FBQcohInput`: 08FB, on `D_QCoh`;
+  `AlgebraicGeometry.Space.preservesCoproducts_quasicoherentDerivedPushforward`,
+  `Spaces/QuasicoherentDerivedPushforwardDirectSums.lean`
 * `Tag08FABoundInput`: 08FA (2); `AlgebraicGeometry.Space.exists_isLE_derivedModulePushforward_obj`,
   `Spaces/DualityRightAdjointBoundedBelow.lean`
 * `Tag0AFJInput`: 0AFJ;
@@ -178,6 +181,19 @@ def Tag08FBInput : Prop :=
       (Stacks.Cohomology.DerivedPushforward.derivedPushforward
         (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
         (smallEtaleRingedToposHom B S hS f))
+
+/-- **Stacks 08FB**, on `D_QCoh`: for `f : X ⟶ Y` quasi-compact and quasi-separated,
+`Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)` preserves `Type u`-indexed coproducts.  AxiomMath:
+`AlgebraicGeometry.Space.preservesCoproducts_quasicoherentDerivedPushforward f hfqc hfqs I`
+(`Spaces/QuasicoherentDerivedPushforwardDirectSums.lean`), verbatim, with
+`quasicoherentDerivedPushforward` written out: the lift to `D_QCoh(𝒪_Y)` (`Dqc Y`, AxiomMath's
+`QcohDerived`) of the inclusion followed by `derivedModulePushforward` (`push f`), for any proof
+`h` that it lands in `D_QCoh(𝒪_Y)` (Stacks 08FA); this is `pushQc`. -/
+def Tag08FBQcohInput : Prop :=
+  ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (_hfqc : IsQuasiCompact B S hS f.hom)
+    (_hfqs : IsQuasiSeparated B S hS f.hom) (I : Type u)
+    (h : ∀ E : (Dqc X).FullSubcategory, Dqc Y ((push f).obj E.obj)),
+    PreservesColimitsOfShape (Discrete I) ((Dqc Y).lift ((Dqc X).ι ⋙ push f) h)
 
 /-- **The uniform bound of Stacks 08FA (2)**: for `f : X ⟶ Y` quasi-compact and quasi-separated
 with `Y` quasi-compact, there is `N` such that `Rf_*E ∈ D^{≤ c + N}` for every `E ∈ D_QCoh(𝒪_X)`
