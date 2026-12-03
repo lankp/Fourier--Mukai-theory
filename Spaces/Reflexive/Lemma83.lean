@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Reflexive.Pullback
 import Spaces.Conservative.Flat
 import Spaces.PerfectLocality.Inputs
@@ -25,9 +28,9 @@ Moreover, if `A ≅ B`, `E` is derived `A`-reflexive iff it is derived `B`-refle
 * `isDerivedReflexive_iff_of_iso` (`Spaces/Reflexive/Basic.lean`): **the last claim**, for every
   algebraic space and every `E`.
 * `tfae_isDerivedReflexive_nonempty_iso_pull`: the full equivalence (1) ⟺ (2) ⟺ (3) ⟺ (4), given
-  **(2) ⇒ (1)**,
-  which is stated as `IsDerivedReflexiveOfNonemptyIsoBidualStatement` and proved in `SpacesVerified`
-  (`lemma_8_3_twoImpOne`; the full lemma as printed is `lemma_8_3_full_unconditional`).
+  **(2) ⇒ (1)**, which is stated as `IsDerivedReflexiveOfNonemptyIsoBidualStatement` and proved in
+  `SpacesVerified` (`lemma_8_3_twoImpOne`; the full lemma as printed is
+  `lemma_8_3_full_unconditional`).
 
 ## Proof
 
@@ -37,12 +40,12 @@ GL26's.  (1) ⇒ (3): pull the isomorphism back along `s`; by Stacks 08JB via 04
 (`isIso_pull_map_reflexMap_iff`); `Ls^*` preserves pseudo-coherence (Stacks 08H4,
 `PerfectLocality.PseudoCoherentPullbackInput`) and, `s` being flat, boundedness
 (`Hⁱ(Ls^*E) ≅ s^*Hⁱ(E)`, `Conservative.homologyPullIsoOfIsFlat`), and
-`R𝓗om(Ls^*E, Ls^*A) ≅ Ls^*R𝓗om(E, A)`.  (3) ⇒ (4): an affine étale presentation exists since
-`X` is quasi-compact (Stacks 03H6, `RelPerfect.exists_affine_etale_chart`).  (4) ⇒ (1): `Ls^*δ_E`
-is invertible, and `s` is faithfully flat, so `δ_E` is invertible by **Lemma 2.14**
+`R𝓗om(Ls^*E, Ls^*A) ≅ Ls^*R𝓗om(E, A)`.  (3) ⇒ (4): an affine étale presentation exists since `X` is
+quasi-compact (Stacks 03H6, `RelPerfect.exists_affine_etale_chart`).  (4) ⇒ (1): `Ls^*δ_E` is
+invertible, and `s` is faithfully flat, so `δ_E` is invertible by **Lemma 2.14**
 (`Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`): its source `E` and its target
-`R𝓗om(R𝓗om(E, A), A)` lie in
-`D_qc(X)`, the latter by Stacks 0A8A (`R𝓗om(E, A)` pseudo-coherent, `A ∈ D^+_qc(X)`).
+`R𝓗om(R𝓗om(E, A), A)` lie in `D_qc(X)`, the latter by Stacks 0A8A (`R𝓗om(E, A)` pseudo-coherent,
+`A ∈ D^+_qc(X)`).
 
 GL26 argues (2) ⇒ (3) and (4) ⇒ (1) through (2) ⇒ (1); here (1) ⇒ (3) and (4) ⇒ (1) are direct,
 and neither uses that `X` is Noetherian except (3) ⇒ (4) (quasi-compactness).

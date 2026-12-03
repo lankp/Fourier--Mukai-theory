@@ -95,9 +95,9 @@ theorem transportTStructure_eq_dqcSupportedStandard {X : Scheme.{u}} {U : X.Open
     transportTStructure E.equivalence.functor
       (dqcSupportedStandardTStructure U (openClosedSupport U Z)) =
         dqcSupportedStandardTStructure X Z := by
-  letI : E.equivalence.functor.IsEquivalence := inferInstance
-  letI : E.equivalence.functor.CommShift ℤ := E.commShift
-  letI : E.equivalence.functor.IsTriangulated := E.isTriangulated
+  let : E.equivalence.functor.IsEquivalence := inferInstance
+  let : E.equivalence.functor.CommShift ℤ := E.commShift
+  let : E.equivalence.functor.IsTriangulated := E.isTriangulated
   apply RelativeWeakApprox.TStructure.ext_le_zero
   ext Y
   rw [transportTStructure_le]
@@ -118,10 +118,10 @@ theorem neemanSupportedWeakApproximability_of_excisionDatum {X : Scheme.{u}}
     (E : SupportedExcisionDatum U Z)
     (h : NeemanSupportedWeakApproximability U (openClosedSupport U Z)) :
     NeemanSupportedWeakApproximability X Z := by
-  letI : E.equivalence.functor.IsEquivalence := inferInstance
-  letI : E.equivalence.functor.CommShift ℤ := E.commShift
-  letI : E.equivalence.functor.IsTriangulated := E.isTriangulated
-  letI : E.equivalence.functor.Additive := E.additive
+  let : E.equivalence.functor.IsEquivalence := inferInstance
+  let : E.equivalence.functor.CommShift ℤ := E.commShift
+  let : E.equivalence.functor.IsTriangulated := E.isTriangulated
+  let : E.equivalence.functor.Additive := E.additive
   obtain ⟨W, hW⟩ := h
   refine ⟨⟨transportPaperWeakApproximationData E.equivalence.functor W, ?_⟩⟩
   rw [transportPaperWeakApproximationData_t, hW]
@@ -219,9 +219,12 @@ end
 end RelativeFM.SchemeSupportedExcisionM2
 
 #print axioms RelativeFM.SchemeSupportedExcisionM2.transportTStructure_eq_dqcSupportedStandard
-#print axioms RelativeFM.SchemeSupportedExcisionM2.neemanSupportedWeakApproximability_of_excisionDatum
-#print axioms RelativeFM.SchemeSupportedExcisionM2.neemanSupportedWeakApproximability_of_stacksExcision
-#print axioms RelativeFM.SchemeSupportedExcisionM2.NeemanSupportedCoverInputWithoutExcision.toCoverInput
+#print axioms
+  RelativeFM.SchemeSupportedExcisionM2.neemanSupportedWeakApproximability_of_excisionDatum
+#print axioms
+  RelativeFM.SchemeSupportedExcisionM2.neemanSupportedWeakApproximability_of_stacksExcision
+#print axioms
+  RelativeFM.SchemeSupportedExcisionM2.NeemanSupportedCoverInputWithoutExcision.toCoverInput
 #print axioms RelativeFM.SchemeSupportedExcisionM2.neemanSupported_of_qcqs_with_stacksExcision
 #print axioms RelativeFM.SchemeSupportedExcisionM2.compl_opensRange_subset_of_sup_eq_top
 #print axioms RelativeFM.SchemeSupportedExcisionM2.SchemeOpenClosed.closedComplement_subset

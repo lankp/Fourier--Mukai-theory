@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.PerfectLocality.Inputs
 
 /-!
@@ -7,13 +10,11 @@ import Spaces.PerfectLocality.Inputs
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26):
 
 * **Lemma 3.5** (`lem:perf_pullback_characterize`): for a quasi-compact quasi-separated algebraic
-  space `X`, `E ∈ D(X)` is perfect iff `Ls^*E` is perfect for some étale presentation
-  `s : U ⟶ X` (`perf_iff_exists_isEtalePresentation_perf_pull`).  Also: iff `Ls^*E` is perfect for
-  *every* étale presentation
-  (`perf_iff_forall_isEtalePresentation_perf_pull`).  Moreover, for every algebraic space `X`, every
-  étale surjective
-  `s : U ⟶ X` and every `E ∈ D(X)`, `E` is perfect whenever `Ls^*E` is
-  (`perf_of_perf_pull_of_isEtale_of_isSurjective`).
+  space `X`, `E ∈ D(X)` is perfect iff `Ls^*E` is perfect for some étale presentation `s : U ⟶ X`
+  (`perf_iff_exists_isEtalePresentation_perf_pull`).  Also: iff `Ls^*E` is perfect for *every* étale
+  presentation (`perf_iff_forall_isEtalePresentation_perf_pull`).  Moreover, for every algebraic
+  space `X`, every étale surjective `s : U ⟶ X` and every `E ∈ D(X)`, `E` is perfect whenever
+  `Ls^*E` is (`perf_of_perf_pull_of_isEtale_of_isSurjective`).
 
 An **étale presentation** (GL26 §2.2, `sec:prelim_stacks_notions`) is an étale, finitely
 presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
@@ -46,8 +47,8 @@ presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
 
 ## Assumptions
 
-The tagged AxiomMath inputs `PerfectEtaleCoveringInput` (this directory), `LP26.PerfectPullbackInput`,
-`LP26.Tag073BInput`, `LP26.Tag073BTwoInput`; nothing else.
+The tagged AxiomMath inputs `PerfectEtaleCoveringInput` (this directory),
+`LP26.PerfectPullbackInput`, `LP26.Tag073BInput`, `LP26.Tag073BTwoInput`; nothing else.
 -/
 
 noncomputable section

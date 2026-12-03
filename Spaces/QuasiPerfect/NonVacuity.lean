@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfect.Bounded
 import Spaces.InternalHom.NonVacuity
 import Spaces.Duality.NonVacuity
@@ -16,10 +19,9 @@ quasi-separated) space `X = h_{T₀}` of an affine object `T₀` of the site:
 * `𝒪_X[0]` is bounded (degree `0`).
 
 So **Lemma 5.9** (`pushQcQcHomUpperTimesIso`) and **Lemma 5.3** (`isQuasiPerfect_tensorObj_of_perf`,
-`dbqc_sheafHomObj_upperTimes_structureSheafQc`) apply
-(`pushQcQcHomUpperTimesIso_nonVacuity`, `isQuasiPerfect_tensorObj_and_dbqc_sheafHomObj_nonVacuity`).
-Inputs used beyond those of the statements:
-`Supported.AffineQuasiSeparatedInput` (affine schemes are quasi-separated),
+`dbqc_sheafHomObj_upperTimes_structureSheafQc`) apply (`pushQcQcHomUpperTimesIso_nonVacuity`,
+`isQuasiPerfect_tensorObj_and_dbqc_sheafHomObj_nonVacuity`).  Inputs used beyond those of the
+statements: `Supported.AffineQuasiSeparatedInput` (affine schemes are quasi-separated),
 `Statements.IsQuasiCompactOfIsIsoInput` (isomorphisms are quasi-compact), `Tag0CR4Input`; all
 AxiomMath theorems.
 -/
@@ -82,8 +84,8 @@ variable (h0A8A : Tag0A8AInput B S hS) (h08FAb : Tag08FABoundInput B S hS)
 
 include h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI hqsA hqcI h09JB in
 /-- **Non-vacuity of Lemma 5.3** (`lem:quasi-perfect_bounded`), first two claims: on the affine
-space `X = h_{T₀}`, with `f = 𝟙` and `E = Q = 0`, `E` is `𝟙`-quasi-perfect and pseudo-coherent,
-`Q` is perfect, and the conclusions of `isQuasiPerfect_tensorObj_of_perf` and
+space `X = h_{T₀}`, with `f = 𝟙` and `E = Q = 0`, `E` is `𝟙`-quasi-perfect and pseudo-coherent, `Q`
+is perfect, and the conclusions of `isQuasiPerfect_tensorObj_of_perf` and
 `dbqc_sheafHomObj_upperTimes_structureSheafQc` hold. -/
 theorem isQuasiPerfect_tensorObj_and_dbqc_sheafHomObj_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     (T₀ : BigFppfOver B S hS)

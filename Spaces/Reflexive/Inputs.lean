@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Reflexive.Basic
 
 /-!
@@ -8,9 +11,8 @@ Conventions of `Spaces/AxiomMathInputs.lean` (CLAUDE.md rule 2, `results/STACKS_
 input is a `Prop` whose statement is the AxiomMath statement verbatim, discharged in
 `SpacesVerified` by the AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `EtalePullbackSheafHomInput` | 08JB via 04LX | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale` | † |
+* `EtalePullbackSheafHomInput` — Stacks: 08JB via 04LX; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`; AxiomMath file: †
 
 † `StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleDerivedPullbackSheafHomMapEtaleIso.lean`,
 AxiomMath commit `f56a316`.  The module has `MilnorPatching.Relative` in its import closure, so it

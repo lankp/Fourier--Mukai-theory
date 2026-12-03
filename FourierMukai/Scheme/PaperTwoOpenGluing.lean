@@ -10,8 +10,8 @@ import WeakApprox.PaperMainMinimalM2
 # Zero-detection gluing for an open--closed derived recollement
 
 This is the `PaperWeakApproximationData` version of the former
-`SchemeGluingReduction.lean` (deleted in wave 7, `results/OPEN_INPUTS.md` row 7.3).  The generator hypothesis is zero detection
-(`IsPaperGenerator`), never the strictly stronger `IsGenerator`.
+`SchemeGluingReduction.lean` (deleted in wave 7, `results/OPEN_INPUTS.md` row 7.3).  The generator
+hypothesis is zero detection (`IsPaperGenerator`), never the strictly stronger `IsGenerator`.
 
 The main theorem produces approximation data on the middle category with the
 *prescribed* middle `t`-structure and the normalized LP generator.  This is the
@@ -260,8 +260,8 @@ noncomputable def toPaperSetup44OfCompactHomZeroAtTop
   let hex : ∃ A : ℤ, 0 < A ∧
       (∀ {Y : DX}, S.tD.le (-A) Y →
         ∀ f : (S.G'⟦S.m⟧ ⊞ S.R.jShriek.obj S.GU) ⟶ Y, f = 0) :=
-    (exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop S.R S.tD S.G' S.GU S.m
-      S.G'_compact hGUcompact hvan haisle).imp fun A hA => ⟨hA.1, hA.2.2⟩
+    (exists_pos_eventuallyHomZero_and_eq_zero_of_le_neg_of_compactHomZeroAtTop S.R S.tD S.G' S.GU
+      S.m S.G'_compact hGUcompact hvan haisle).imp fun A hA => ⟨hA.1, hA.2.2⟩
   let A₀ : ℤ := hex.choose
   have hA₀pos : 0 < A₀ := hex.choose_spec.1
   have hvan₀ : ∀ {Y : DX}, S.tD.le (-A₀) Y →
@@ -428,11 +428,15 @@ end SchemeInterface
 
 end RelativeWeakApprox.SchemeTwoOpenM3
 
-#print axioms RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.toPaperSetup44OfCompactHomZeroAtTop
-#print axioms RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.exists_paperData_of_compactHomZeroAtTop
-#print axioms RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.satisfiesPaperWAAt_of_compactHomZeroAtTop
+#print axioms
+  RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.toPaperSetup44OfCompactHomZeroAtTop
+#print axioms
+  RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.exists_paperData_of_compactHomZeroAtTop
+#print axioms
+  RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.satisfiesPaperWAAt_of_compactHomZeroAtTop
 #print axioms RelativeWeakApprox.SchemeTwoOpenM3.transportPaperWeakApproximationData
 #print axioms RelativeWeakApprox.SchemeTwoOpenM3.satisfiesPaperWA_of_equivalence
 #print axioms RelativeWeakApprox.SchemeTwoOpenM3.PaperSetupMainMinimal.replaceApproxZ
 #print axioms RelativeWeakApprox.SchemeTwoOpenM3.PaperOpenEndpointSetup.toPaperSetupMainMinimal
-#print axioms RelativeWeakApprox.SchemeTwoOpenM3.PaperSchemeOpenClosedSeed.toPaperSchemeOpenClosedDerived
+#print axioms
+  RelativeWeakApprox.SchemeTwoOpenM3.PaperSchemeOpenClosedSeed.toPaperSchemeOpenClosedDerived

@@ -16,8 +16,6 @@ universe u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -137,5 +135,6 @@ end RelativeFM.NeemanFiniteSupportM4
 
 #print axioms RelativeFM.NeemanFiniteSupportM4.h0_derivedMultiplication_eval
 #print axioms RelativeFM.NeemanFiniteSupportM4.h0_derivedMultiplication_comp_eval
-#print axioms RelativeFM.NeemanFiniteSupportM4.exists_pow_derivedMultiplication_comp_eq_zero_of_support
+#print axioms
+  RelativeFM.NeemanFiniteSupportM4.exists_pow_derivedMultiplication_comp_eq_zero_of_support
 #print axioms RelativeFM.NeemanFiniteSupportM4.exists_principal_koszul_factorization

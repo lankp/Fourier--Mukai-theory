@@ -14,7 +14,6 @@ universe u₁ u₂ u v
 
 noncomputable section
 
-set_option maxHeartbeats 400000
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -30,8 +29,8 @@ lemma extendScalars_map_regularMultiplication
     (φ : A →+* B) (f : A) :
     (ModuleCat.extendScalars φ).map (regularMultiplication A f) =
       φ f • 𝟙 ((ModuleCat.extendScalars φ).obj (ModuleCat.of A A)) := by
-  letI := φ.toAlgebra
-  letI : Module B (TensorProduct A B (ModuleCat.of A A)) :=
+  let := φ.toAlgebra
+  let : Module B (TensorProduct A B (ModuleCat.of A A)) :=
     inferInstanceAs (Module B ((ModuleCat.extendScalars φ).obj (ModuleCat.of A A)))
   apply ModuleCat.ExtendScalars.hom_ext
   intro a
@@ -46,8 +45,8 @@ lemma isIso_smul_id_of_isUnit {B : Type u₂} [CommRing B]
     (N : ModuleCat.{v} B) (b : B) (hb : IsUnit b) :
     IsIso (b • 𝟙 N) := by
   have hbij : Function.Bijective (fun x : N => b • x) := hb.smul_bijective
-  letI : Mono (b • 𝟙 N) := (ModuleCat.mono_iff_injective _).mpr hbij.injective
-  letI : Epi (b • 𝟙 N) := (ModuleCat.epi_iff_surjective _).mpr hbij.surjective
+  let : Mono (b • 𝟙 N) := (ModuleCat.mono_iff_injective _).mpr hbij.injective
+  let : Epi (b • 𝟙 N) := (ModuleCat.epi_iff_surjective _).mpr hbij.surjective
   exact isIso_of_mono_of_epi _
 
 /-- In particular, regular multiplication becomes invertible after extension
@@ -71,25 +70,25 @@ lemma isIso_derivedExtensionScalars_derivedMultiplication
     IsIso ((derivedExtensionScalars A f).map (derivedMultiplication A f)) := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   let F := ModuleCat.extendScalars (algebraMap A (Away A f))
   let e := F.mapDerivedCategorySingleFunctor 0
-  letI : IsIso (e.hom.app (ModuleCat.of A A)) := NatIso.hom_app_isIso e _
-  letI : IsIso (e.inv.app (ModuleCat.of A A)) := NatIso.inv_app_isIso e _
-  haveI : IsIso ((DerivedCategory.singleFunctor (ModuleCat.{u} (Away A f)) 0).map
+  let : IsIso (e.hom.app (ModuleCat.of A A)) := NatIso.hom_app_isIso e _
+  let : IsIso (e.inv.app (ModuleCat.of A A)) := NatIso.inv_app_isIso e _
+  have : IsIso ((DerivedCategory.singleFunctor (ModuleCat.{u} (Away A f)) 0).map
       (F.map (regularMultiplication A f))) := by
-    letI : IsIso (F.map (regularMultiplication A f)) :=
+    let : IsIso (F.map (regularMultiplication A f)) :=
       isIso_extendScalars_map_regularMultiplication (algebraMap A (Away A f)) f
         (IsLocalization.map_units (M := Submonoid.powers f)
           (Away A f) ⟨f, 1, by simp⟩)
     infer_instance
-  haveI : IsIso (F.mapDerivedCategory.map (derivedMultiplication A f) ≫
+  have : IsIso (F.mapDerivedCategory.map (derivedMultiplication A f) ≫
       e.hom.app (ModuleCat.of A A)) := by
     change IsIso (((DerivedCategory.singleFunctor (ModuleCat A) 0) ⋙
       F.mapDerivedCategory).map (regularMultiplication A f) ≫
@@ -106,7 +105,7 @@ lemma isIso_derivedExtensionScalars_derivedMultiplication
           (F.map (regularMultiplication A f)) ≫
         e.inv.app (ModuleCat.of A A) := by
     rw [← cancel_mono (e.hom.app (ModuleCat.of A A))]
-    simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
+    simp only [Category.assoc, Iso.inv_hom_id_app]
     exact e.hom.naturality (regularMultiplication A f)
   change IsIso (F.mapDerivedCategory.map
     ((DerivedCategory.singleFunctor (ModuleCat A) 0).map (regularMultiplication A f)))
@@ -121,11 +120,11 @@ lemma affineIsSupported_of_isZero_derivedExtensionScalars
     AffineIsSupported A f X := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   intro n

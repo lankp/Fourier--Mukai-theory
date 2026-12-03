@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.PerfectLocality.Inputs
 
 /-!
@@ -15,13 +18,12 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 What is proved here:
 
 * `isPseudoCoherent_pull_of_tag08H4`, `perf_pull_of_tag08H6`: the first claim, both readings, for
-  every
-  morphism `f` of algebraic spaces and every `E ∈ D(X)` (Stacks 08H4 for spaces, 08H6).
+  every morphism `f` of algebraic spaces and every `E ∈ D(X)` (Stacks 08H4 for spaces, 08H6).
 * `isPseudoCoherent_of_isPseudoCoherent_pull`: the second claim, descent of pseudo-coherence
   for `E ∈ D_qc(X)` and `f` flat, surjective and quasi-compact, as in GL26.
 * `isPseudoCoherent_of_isPseudoCoherent_pull_of_isNoetherianSpace`: its special case for `f` flat
-  and surjective between
-  Noetherian spaces; `isPseudoCoherent_iff_isPseudoCoherent_pull`: that case as an equivalence.
+  and surjective between Noetherian spaces; `isPseudoCoherent_iff_isPseudoCoherent_pull`: that case
+  as an equivalence.
 
 The descent of perfectness for `X`, `Y` Noetherian is the last claim of Proposition 3.12
 (`prop:perfectness`), `SpacesVerified.perf_of_perf_pull_of_flat_surjective`.

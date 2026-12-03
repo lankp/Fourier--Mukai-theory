@@ -1,17 +1,19 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.MonoidalBaseChange
 
 /-!
 # Lemma 2.13: `(^*, _*)` is an adjoint pair of monoidal pseudofunctors
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26),
-**Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`): for `Sp` the category of quasi-compact
-quasi-separated algebraic spaces, `X^* = X_* = D_qc(X)`, `f^* = Lf^*`, `f_* = Rf_*` and `d_{f,g}`,
-`c_{f,g}` of Stacks 0D6D, 0D6E, "this defines an adjoint pair `(^*, _*)` of monoidal
-`Δ`-pseudofunctors on `Sp`" (Lipman (3.6.10)).  This file proves the monoidal clauses for the
-pseudofunctors `dqcPullPushData` (`Spaces/Mates/Qcqs.lean`): the structure isomorphisms of `L(-)^*`
-and
-of `R(-)_*` are monoidal natural isomorphisms.
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), **Lemma
+2.13** (`lem:spacey_Lipman_Hashimoto`): for `Sp` the category of quasi-compact quasi-separated
+algebraic spaces, `X^* = X_* = D_qc(X)`, `f^* = Lf^*`, `f_* = Rf_*` and `d_{f,g}`, `c_{f,g}` of
+Stacks 0D6D, 0D6E, "this defines an adjoint pair `(^*, _*)` of monoidal `Δ`-pseudofunctors on `Sp`"
+(Lipman (3.6.10)).  This file proves the monoidal clauses for the pseudofunctors `dqcPullPushData`
+(`Spaces/Mates/Qcqs.lean`): the structure isomorphisms of `L(-)^*` and of `R(-)_*` are monoidal
+natural isomorphisms.
 
 ## Main results
 
@@ -27,8 +29,7 @@ of `R(-)_*` are monoidal natural isomorphisms.
   `d_{f,g}⁻¹` (`conj_id`, `conj_comp_inv`), hence monoidal by doctrinal adjunction
   (`BaseChangeAdjoints.isMonoidal_conjugateEquiv`).
 * `dqcPullPushData_isMonoidal`: **Lemma 2.13, the monoidal pseudofunctor clauses** together, with
-  the
-  compatibility of `Lf^* ⊣ Rf_*` with the monoidal structures (`Adjunction.IsMonoidal`).
+  the compatibility of `Lf^* ⊣ Rf_*` with the monoidal structures (`Adjunction.IsMonoidal`).
 
 The other monoidal clauses of Lemma 2.13: `D_qc(X)` symmetric monoidal (`monoidalDqc`,
 `symmetricDqc`, Stacks 0FPT) and closed (`monoidalClosedDqc`, `Spaces/Mates/MonoidalClosed.lean`);
@@ -108,10 +109,9 @@ abbrev adjQc {X Y : Sp B S hS hZ} (f : X ⟶ Y) :
 
 include hcomp hA in
 /-- **GL26 Lemma 2.13, monoidal (`L(𝟙)^* ≅ 𝟭`), on `D_qc`**: the unit isomorphism of
-`dqcPullPushData`
-is monoidal for `pullQcMonoidal` and the identity functor.  By the right unit law `pull_comp_id`
-at `𝟙`, `L(𝟙)^*` applied to it is `d_{𝟙,𝟙}⁻¹` followed by identifications, monoidal by
-`isMonoidal_pullComp_qc`; `L(𝟙)^* ≅ 𝟭` is faithful, so `isMonoidal_of_whiskerRight` applies. -/
+`dqcPullPushData` is monoidal for `pullQcMonoidal` and the identity functor.  By the right unit law
+`pull_comp_id` at `𝟙`, `L(𝟙)^*` applied to it is `d_{𝟙,𝟙}⁻¹` followed by identifications, monoidal
+by `isMonoidal_pullComp_qc`; `L(𝟙)^* ≅ 𝟭` is faithful, so `isMonoidal_of_whiskerRight` applies. -/
 theorem isMonoidal_pullId_qc (Y : Sp B S hS hZ) :
     letI := monoidalDqc Y.obj h08F5
     letI := pullQcMonoidal hassoc h08F4 h08F5 (𝟙 Y : Y ⟶ Y).hom
@@ -120,7 +120,8 @@ theorem isMonoidal_pullId_qc (Y : Sp B S hS hZ) :
   let := monoidalDqc Y.obj h08F5
   let := pullQcMonoidal hassoc h08F4 h08F5 (𝟙 Y : Y ⟶ Y).hom
   let := pullQcMonoidal hassoc h08F4 h08F5 (𝟙 Y ≫ 𝟙 Y : Y ⟶ Y).hom
-  let F : (Dqc Y.obj).FullSubcategory ⥤ (Dqc Y.obj).FullSubcategory := pullQc h08F4 (𝟙 Y : Y ⟶ Y).hom
+  let F : (Dqc Y.obj).FullSubcategory ⥤ (Dqc Y.obj).FullSubcategory := pullQc h08F4
+      (𝟙 Y : Y ⟶ Y).hom
   let e₁ : F ≅ 𝟭 _ := (dqcPullPushData hZ h08F4 h08FA).pullId Y
   let e₂ : pullQc h08F4 (𝟙 Y ≫ 𝟙 Y : Y ⟶ Y).hom ≅ F ⋙ F := (dqcPullPushData hZ h08F4 h08FA).pullComp
       (𝟙 Y) (𝟙 Y)
@@ -142,13 +143,14 @@ include hcomp hA in
 /-- **GL26 Lemma 2.13, monoidal (`R(𝟙)_* ≅ 𝟭`), on `D_qc`**: the unit isomorphism of `R(-)_*` of
 `dqcPullPushData` is monoidal for the lax monoidal structure of `R(𝟙)_*` as right adjoint
 (`Adjunction.rightAdjointLaxMonoidal`).  Its inverse is the conjugate of `L(𝟙)^* ≅ 𝟭` (`conj_id`),
-monoidal by `isMonoidal_pullId_qc`, so this is doctrinal adjunction
-(`isMonoidal_conjugateEquiv`). -/
+monoidal by `isMonoidal_pullId_qc`, so this is doctrinal adjunction (`isMonoidal_conjugateEquiv`).
+-/
 theorem isMonoidal_pushId_qc (Y : Sp B S hS hZ) :
     letI := monoidalDqc Y.obj h08F5
     letI := pullQcMonoidal hassoc h08F4 h08F5 (𝟙 Y : Y ⟶ Y).hom
     letI := (adjQc h08F4 h08FA (𝟙 Y)).rightAdjointLaxMonoidal
-    NatTrans.IsMonoidal (F₁ := pushQc h08FA (𝟙 Y : Y ⟶ Y).hom (isQcqsHom (𝟙 Y)).qc (isQcqsHom (𝟙 Y)).qs)
+    NatTrans.IsMonoidal
+        (F₁ := pushQc h08FA (𝟙 Y : Y ⟶ Y).hom (isQcqsHom (𝟙 Y)).qc (isQcqsHom (𝟙 Y)).qs)
       (F₂ := 𝟭 _) ((dqcPullPushData hZ h08F4 h08FA).pushId Y).hom := by
   let := monoidalDqc Y.obj h08F5
   let := pullQcMonoidal hassoc h08F4 h08F5 (𝟙 Y : Y ⟶ Y).hom
@@ -230,7 +232,8 @@ theorem dqcPullPushData_isMonoidal :
       letI := monoidalDqc Y.obj h08F5
       letI := pullQcMonoidal hassoc h08F4 h08F5 (𝟙 Y : Y ⟶ Y).hom
       letI := (adjQc h08F4 h08FA (𝟙 Y)).rightAdjointLaxMonoidal
-      NatTrans.IsMonoidal (F₁ := pushQc h08FA (𝟙 Y : Y ⟶ Y).hom (isQcqsHom (𝟙 Y)).qc (isQcqsHom (𝟙 Y)).qs)
+      NatTrans.IsMonoidal
+          (F₁ := pushQc h08FA (𝟙 Y : Y ⟶ Y).hom (isQcqsHom (𝟙 Y)).qc (isQcqsHom (𝟙 Y)).qs)
         (F₂ := 𝟭 _) ((dqcPullPushData hZ h08F4 h08FA).pushId Y).hom) ∧
     (∀ {X Y Z : Sp B S hS hZ} (f : X ⟶ Y) (g : Y ⟶ Z),
       letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Y.obj h08F5

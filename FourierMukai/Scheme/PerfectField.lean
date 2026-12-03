@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.PerfectRing
 import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
@@ -140,7 +143,8 @@ theorem perf_of_bounded_finite_cohomology_aux (k : Type u) [Field k]
           ((DerivedCategory.homologyFunctor (ModuleCat k) i).obj T.obj₁) := by
         intro i
         by_cases hi : i < b
-        · have hz : IsZero ((DerivedCategory.homologyFunctor (ModuleCat k) (i - 1)).obj T.obj₃) := by
+        · have hz :
+              IsZero ((DerivedCategory.homologyFunctor (ModuleCat k) (i - 1)).obj T.obj₃) := by
             let _ : T.obj₃.IsGE b := hgeY
             exact DerivedCategory.isZero_of_isGE T.obj₃ b (i - 1) (by lia)
           have hδ : DerivedCategory.HomologySequence.δ T (i - 1) i (by lia) = 0 :=

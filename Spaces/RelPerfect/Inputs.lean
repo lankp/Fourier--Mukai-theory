@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChange.Inputs
 import Spaces.Conservative.Inputs
 import Spaces.QuasiPerfect.Inputs
@@ -13,11 +16,15 @@ Guisado Villalgordo–Lank (GL26), §4 (`sec:relative_perfect`): the AxiomMath t
 the tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CLAUDE.md rule 2,
 `results/STACKS_POLICY.md`) and discharged in `SpacesVerified` by the declaration it names.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `AffinePushIsLEInput` | 08F7, 073H | `AlgebraicGeometry.Space.isLE_rightDerived_modulePushforward_of_isAffineHom` | `Spaces/QuasicoherentDerivedPushforwardAffine.lean` |
-| `Tag08GBFourInput` | 08GB (4) | `AlgebraicGeometry.Space.isAffineHom_of_isAffineSpace_source_of_isAbsolutelySeparated` | `Spaces/ChowLemma/SelfProdAffine.lean` |
-| `AffineSeparatedInput` | 03BS (1) for affine spaces | `AlgebraicGeometry.Space.isAbsolutelySeparated_of_isAffineSpace` | `Spaces/DescendingProperties/Affine.lean` |
+* `AffinePushIsLEInput` — Stacks: 08F7, 073H; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isLE_rightDerived_modulePushforward_of_isAffineHom`; AxiomMath file:
+  `Spaces/QuasicoherentDerivedPushforwardAffine.lean`
+* `Tag08GBFourInput` — Stacks: 08GB (4); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isAffineHom_of_isAffineSpace_source_of_isAbsolutelySeparated`; AxiomMath
+  file: `Spaces/ChowLemma/SelfProdAffine.lean`
+* `AffineSeparatedInput` — Stacks: 03BS (1) for affine spaces; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isAbsolutelySeparated_of_isAffineSpace`; AxiomMath file:
+  `Spaces/DescendingProperties/Affine.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)  The first
 and the third module have `StacksFrontier.RingTheory.MilnorPatching.Relative` in their import

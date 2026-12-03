@@ -29,7 +29,7 @@ lemma δ_mappingCocone_snd :
       -Cochain.ofHom (mappingCocone.fst f ≫ f) := by
   rw [mappingCocone.snd, Cochain.δ_leftShift, mappingCone.δ_snd,
     Cochain.leftShift_neg, Cochain.leftShift_comp_zero_cochain] <;> try norm_num
-  simp [mappingCocone.fst, Cochain.ofHom_comp]
+  simp [mappingCocone.fst]
 
 /-- The first component of a map to the mapping cocone. -/
 def sourceMap (g : Q ⟶ mappingCocone f) : Q ⟶ P :=
@@ -84,7 +84,8 @@ lemma isKProjective_mappingCone_negSourceMap (g : Q ⟶ mappingCocone f)
 attribute [local instance] HasDerivedCategory.standard
 
 noncomputable def mappingCoconeShiftIso : (mappingCocone f)⟦(1 : ℤ)⟧ ≅ mappingCone f :=
-  eqToIso (by rfl) ≪≫ (shiftFunctorCompIsoId (CochainComplex C ℤ) (-1) 1 (by omega)).app (mappingCone f)
+  eqToIso (by rfl) ≪≫
+    (shiftFunctorCompIsoId (CochainComplex C ℤ) (-1) 1 (by omega)).app (mappingCone f)
 
 /-- A map from the mapping cocone, transported to the ordinary mapping cone
 after one shift. -/
@@ -103,23 +104,50 @@ noncomputable def stageCommHomotopy (g : Q ⟶ mappingCocone f) :
   · ext p q hpq
     obtain rfl : q = p - 1 := by omega
     apply mappingCone.ext_to f (p - 1) p (by omega)
-    · simp [mappingCone.triangle, mappingCoconeShiftIso, shiftToCone, stageMap',
-        targetCochain, sourceMap, Cochain.comp_v, Cochain.rightShift_v,
-        mappingCocone.fst, shiftFunctorCompIsoId,
-        shiftFunctorAdd'_inv_app_f', shiftFunctorZero_hom_app_f]
+    · simp only [Int.reduceNeg, sourceMap, mappingCocone.fst, mappingCone.triangle,
+        Pretriangulated.Triangle.mk_obj₃, Pretriangulated.Triangle.mk_obj₁,
+        Pretriangulated.Triangle.mk_mor₃, shiftToCone, mappingCoconeShiftIso, Functor.comp_obj,
+        eqToIso_refl, shiftFunctorCompIsoId, NatIso.trans_app, Functor.id_obj, Iso.refl_trans,
+        Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Cochain.ofHom_comp,
+        Cocycle.cochain_ofHom_homOf_eq_coe, Cocycle.rightShift_coe, Cocycle.coe_neg,
+        Cochain.rightShift_neg, Cochain.neg_comp, Cochain.comp_neg, Cochain.neg_v,
+        Cochain.comp_zero_cochain_v, shiftFunctor_obj_X', sub_add_cancel, Cochain.rightShift_v,
+        shiftFunctor_obj_X, shiftFunctorObjXIso, Cochain.ofHom_v, shiftFunctor_map_f',
+        shiftFunctorAdd'_inv_app_f', shiftFunctorZero_hom_app_f,
+        HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom, Category.assoc,
+        mappingCone.inl_v_fst_v_assoc, Preadditive.neg_comp, δ_zero, Preadditive.comp_neg,
+        Cochain.ofHom_neg, Cocycle.leftShift_coe, Cochain.comp_assoc_of_first_is_zero_cochain,
+        neg_neg, zero_add, stageMap', targetCochain, mappingCone.ofHom_desc, Cochain.add_v,
+        Cochain.zero_cochain_comp_v, mappingCone.inl_v_descCochain_v_assoc, Preadditive.add_comp,
+        mappingCone.inl_v_fst_v, Category.comp_id, mappingCone.inr_f_fst_v, comp_zero, neg_zero,
+        add_zero]
       rw [Cochain.leftShift_v (n := 1) (mappingCone.fst f).1
         (-1) 0 (by omega) p p (add_zero p) (p - 1) (by omega)]
       rw [← HomologicalComplex.XIsoOfEq_inv_naturality_assoc g
         (show p - 1 + 1 = p by omega)]
-      simp [HomologicalComplex.XIsoOfEq, eqToIso, eqToHom_map]
-    · simp [mappingCone.triangle, mappingCoconeShiftIso, shiftToCone, stageMap',
-        targetCochain, sourceMap, Cochain.comp_v, Cochain.rightShift_v,
-        Cochain.leftShift_v, mappingCocone.snd, shiftFunctorCompIsoId,
-        shiftFunctorAdd'_inv_app_f', shiftFunctorZero_hom_app_f]
+      simp [HomologicalComplex.XIsoOfEq, eqToIso]
+    · simp only [Int.reduceNeg, sourceMap, mappingCone.triangle, Pretriangulated.Triangle.mk_obj₃,
+        Pretriangulated.Triangle.mk_obj₁, Pretriangulated.Triangle.mk_mor₃, shiftToCone,
+        mappingCoconeShiftIso, Functor.comp_obj, eqToIso_refl, shiftFunctorCompIsoId,
+        NatIso.trans_app, Functor.id_obj, Iso.refl_trans, Iso.trans_hom, Iso.app_hom, Iso.symm_hom,
+        Cochain.ofHom_comp, Cocycle.cochain_ofHom_homOf_eq_coe, Cocycle.rightShift_coe,
+        Cocycle.coe_neg, Cochain.rightShift_neg, Cochain.neg_comp, Cochain.comp_neg, Cochain.neg_v,
+        Cochain.comp_zero_cochain_v, shiftFunctor_obj_X', sub_add_cancel, Cochain.rightShift_v,
+        shiftFunctor_obj_X, shiftFunctorObjXIso, Cochain.ofHom_v, shiftFunctor_map_f',
+        shiftFunctorAdd'_inv_app_f', shiftFunctorZero_hom_app_f,
+        HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom, Category.assoc,
+        mappingCone.inl_v_fst_v_assoc, Preadditive.neg_comp, δ_zero,
+        Cochain.comp_assoc_of_first_is_zero_cochain, zero_add, stageMap', targetCochain,
+        mappingCocone.snd, mappingCone.ofHom_desc, Cochain.add_v, Cochain.zero_cochain_comp_v,
+        mappingCone.inl_v_descCochain_v_assoc, add_zero, Cochain.leftShift_v, mul_neg, mul_one,
+        neg_neg, Int.reduceSub, neg_mul, one_mul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        Int.ediv_self, Int.reduceAdd, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
+        Category.id_comp, Linear.comp_units_smul, Linear.units_smul_comp, Preadditive.add_comp,
+        mappingCone.inl_v_snd_v, comp_zero, neg_zero, mappingCone.inr_f_snd_v, Category.comp_id,
+        neg_inj]
       rw [← HomologicalComplex.XIsoOfEq_inv_naturality_assoc g
         (show p - 1 + 1 = p by omega)]
-      simp [HomologicalComplex.XIsoOfEq, eqToIso, eqToHom_map,
-        Int.negOnePow_even 2 ⟨1, rfl⟩]
+      simp [HomologicalComplex.XIsoOfEq, eqToIso, Int.negOnePow_even 2 ⟨1, rfl⟩]
   · have hz : mappingCone.inr (sourceMap f g) ≫
         (mappingCone.triangle (sourceMap f g)).mor₃ ≫ shiftToCone f g = 0 := by
       rw [← Category.assoc]

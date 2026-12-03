@@ -50,7 +50,7 @@ Then the headline results of `Spaces/Conservative/` with every input proved:
   quasi-separated by Stacks 073B (`tag073B`, `tag073BTwo`).
 
 Lemma 3.2: the quasi-compactness of `X` is not a hypothesis (recorded at
-`Spaces.Conservative.Lemma32Statement`); the statement is otherwise GL26's.
+`Spaces.Conservative.QuasiAffinePushConservativeStatement`); the statement is otherwise GL26's.
 
 Non-vacuity: `lemma_3_2_nonVacuity_unconditional` (the identity of an affine space, which is
 quasi-compact and quasi-separated), `nonVacuity_faithfullyFlat_unconditional`.

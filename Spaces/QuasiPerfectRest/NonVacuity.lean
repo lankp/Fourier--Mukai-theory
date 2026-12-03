@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Shriek
 import Spaces.QuasiPerfectRest.Zero
 import Spaces.QuasiPerfectRest.Preservation
@@ -14,32 +17,28 @@ import Spaces.BoxGeneration.NonVacuity
 
 CLAUDE.md, verification step 5: the hypotheses of `isQuasiPerfect_snd_iff_perf_transformOver_obj`
 (`Spaces/QuasiPerfectRest/Preservation.lean`), `isZero_iff_isZero_push_tensorObj`
-(`Spaces/QuasiPerfectRest/Zero.lean`)
-and `exists_isGE_upperShriek_obj` (`Spaces/QuasiPerfectRest/Shriek.lean`) are satisfiable.
+(`Spaces/QuasiPerfectRest/Zero.lean`) and `exists_isGE_upperShriek_obj`
+(`Spaces/QuasiPerfectRest/Shriek.lean`) are satisfiable.
 
 * `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`: on an affine space `h_{T₀}`, with
-  `f = 𝟙`, `E = 0` (which is
-  `𝟙`-quasi-perfect and pseudo-coherent) and `P = 0` (perfect), all hypotheses of
-  `isQuasiPerfect_sheafHomObj_upperTimes_of_perf`
-  hold.
+  `f = 𝟙`, `E = 0` (which is `𝟙`-quasi-perfect and pseudo-coherent) and `P = 0` (perfect), all
+  hypotheses of `isQuasiPerfect_sheafHomObj_upperTimes_of_perf` hold.
 * `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`: on an affine space
-  `h_{T₀}`, with `f = 𝟙`, a coherator of `h_{T₀}`
-  exists (Stacks 0CR4, `InternalHom.coheratorAdj`) and `0 ∈ D_qc`; so all hypotheses of
+  `h_{T₀}`, with `f = 𝟙`, a coherator of `h_{T₀}` exists (Stacks 0CR4, `InternalHom.coheratorAdj`)
+  and `0 ∈ D_qc`; so all hypotheses of
   `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom` hold.
 * `isQuasiPerfect_snd_iff_perf_transformOver_obj_nonVacuity`: on an affine space `h_{T₀}`
-  (quasi-compact and quasi-separated)
-  with `S' = Y₁ = Y₂ = h_{T₀}` and `f₁ = f₂ = 𝟙`, the spaces are quasi-compact and
-  quasi-separated and `0 ∈ D_qc(Y₁ ×_{S'} Y₂)`.  The hypothesis `Lemma54Statement` is GL26
-  Lemma 5.4, proved in `SpacesVerified` (`SpacesVerified.lemma_5_4_unconditional`).
+  (quasi-compact and quasi-separated) with `S' = Y₁ = Y₂ = h_{T₀}` and `f₁ = f₂ = 𝟙`, the spaces are
+  quasi-compact and quasi-separated and `0 ∈ D_qc(Y₁ ×_{S'} Y₂)`.  The hypothesis
+  `BoxObjIsCompactGeneratorQcStatement` is GL26 Lemma 5.4, proved in `SpacesVerified`
+  (`SpacesVerified.lemma_5_4_unconditional`).
 
 * `isZero_iff_isZero_push_tensorObj_nonVacuity`: on an affine space `h_{T₀}` (quasi-compact and
-  quasi-separated), `𝟙`
-  satisfies the hypotheses of Stacks 0E55 (`QuasiPerfect.isQcqsHom_id`), a compact generator of
-  `D_qc` exists (Stacks 09IY via Lemma A.9, `BoxGeneration.exists_isCompactGeneratorQc`), and
-  `0 ∈ D_qc`.
+  quasi-separated), `𝟙` satisfies the hypotheses of Stacks 0E55 (`QuasiPerfect.isQcqsHom_id`), a
+  compact generator of `D_qc` exists (Stacks 09IY via Lemma A.9,
+  `BoxGeneration.exists_isCompactGeneratorQc`), and `0 ∈ D_qc`.
 * `exists_isGE_upperShriek_obj_nonVacuity`: over an affine locally Noetherian base `S`, the identity
-  of the base is
-  a separated morphism of finite presentation between Noetherian spaces with a Nagata
+  of the base is a separated morphism of finite presentation between Noetherian spaces with a Nagata
   compactification (`Duality.nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable`), and
   `0 ∈ D^+_qc`.
 
@@ -62,9 +61,9 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Lemma 5.13, non-vacuity**: on an affine space `X = h_{T₀}`, with `f = 𝟙`, a compact
-generator `P` of `D_qc(X)` exists and `0 ∈ D_qc(X)`, so all hypotheses of
-`isZero_iff_isZero_push_tensorObj` hold. -/
+/-- **Lemma 5.13, non-vacuity**: on an affine space `X = h_{T₀}`, with `f = 𝟙`, a compact generator
+`P` of `D_qc(X)` exists and `0 ∈ D_qc(X)`, so all hypotheses of `isZero_iff_isZero_push_tensorObj`
+hold. -/
 theorem isZero_iff_isZero_push_tensorObj_nonVacuity (h06 : Tag06UQInput B S hS)
     (hsuppT : Supported.SupportTriangulatedInput B S hS) (h0AEC : Supported.Tag0AECInput B S hS)
     (h0AED : Supported.Tag0AEDInput B S hS) (h09M8 : LP26.Tag09M8Input B S hS)
@@ -97,11 +96,10 @@ theorem exists_isGE_upperShriek_obj_nonVacuity (h06LT : Statements.Tag06LTInput 
       huc hqs hZ
   exact ⟨h1, h3, ⟨0, DerivedCategory.TStructure.t.isGE_of_isZero (isZero_zero _) 0⟩⟩
 
-/-- **Proposition 5.6, non-vacuity**: on an affine space `X = h_{T₀}`, with `S' = Y₁ = Y₂ = X`
-and `f₁ = f₂ = 𝟙`, all spaces are quasi-compact and quasi-separated and `0 ∈ D_qc(X ×_X X)`, so
-all hypotheses of `isQuasiPerfect_snd_iff_perf_transformOver_obj` other than `Lemma54Statement`
-(proved in `SpacesVerified`)
-hold. -/
+/-- **Proposition 5.6, non-vacuity**: on an affine space `X = h_{T₀}`, with `S' = Y₁ = Y₂ = X` and
+`f₁ = f₂ = 𝟙`, all spaces are quasi-compact and quasi-separated and `0 ∈ D_qc(X ×_X X)`, so all
+hypotheses of `isQuasiPerfect_snd_iff_perf_transformOver_obj` other than
+`BoxObjIsCompactGeneratorQcStatement` (proved in `SpacesVerified`) hold. -/
 theorem isQuasiPerfect_snd_iff_perf_transformOver_obj_nonVacuity (hqsA :
     Supported.AffineQuasiSeparatedInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u}))

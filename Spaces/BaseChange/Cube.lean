@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Prelim.Mates
 import FourierMukai.Scheme.FMCube
 import Spaces.AxiomMathInputs
@@ -16,8 +19,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `tensorPullPushData B S hS`: `D(𝒪_X)`, `Lf^*`, `Rf_*`, `⊗^L` and Stacks 07A4 of AxiomMath, with
   the pseudofunctoriality of `Spaces/BaseChange/PullPush.lean`;
 * **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`):
-  `isIso_alpha_app_of_flatBaseChangeRightQc`,
-  `isIso_alpha_app_of_isFlat`;
+  `isIso_alpha_app_of_flatBaseChangeRightQc`, `isIso_alpha_app_of_isFlat`;
 * **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`):
   `isIso_beta_app_of_projectionFormulaQc`, `isIso_beta_app_of_flatBaseChangeLeftQc`;
 * **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`):
@@ -281,7 +283,8 @@ theorem flatBaseChangeRightQc_of_isFlat (hF : FlatBaseChangeInput B S hS)
 
 lemma projMap_eq_mate {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (K : D B S hS Y) :
     (tensorPullPushData B S hS).projMap f K =
-      mateEquiv (pullPushAdj f) (pullPushAdj f) ((tensorPullPushData B S hS).pullTensorRight f K).hom :=
+      mateEquiv (pullPushAdj f) (pullPushAdj f)
+          ((tensorPullPushData B S hS).pullTensorRight f K).hom :=
   rfl
 
 /-- **AxiomMath's projection map is that of `FMCube`**: the component at `E` of
@@ -432,11 +435,9 @@ lemma isIso_projMap_id (K : D B S hS X) :
   exact isIso_mate (pullPushAdj (𝟙 X)) (pullPushAdj (𝟙 X))
     ((tensorPullPushData B S hS).pullTensorRight (𝟙 X) K).hom
 
-/-- In the identity cube on `X` (`FMCube.constFMCube`), flat base change holds for both faces
-and the projection formula for `t' = 𝟙`: the hypotheses of
-`isIso_alpha_app_of_flatBaseChangeRightQc` and
-`isIso_beta_app_of_projectionFormulaQc` are
-satisfiable. -/
+/-- In the identity cube on `X` (`FMCube.constFMCube`), flat base change holds for both faces and
+the projection formula for `t' = 𝟙`: the hypotheses of `isIso_alpha_app_of_flatBaseChangeRightQc`
+and `isIso_beta_app_of_projectionFormulaQc` are satisfiable. -/
 theorem constFMCube_flatBaseChangeRightQc :
     ∀ E : D B S hS X, Dqc X E → IsIso (((tensorPullPushData B S hS).theta
       (constFMCube (AlgebraicSpaces B S hS) X).sq₂).app E) := fun E _ =>

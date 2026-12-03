@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChange.PullPush
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactSupport
 import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.QuasiCompact
@@ -35,26 +38,29 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 Lipman's notes below are those cited in the proof of Lemma 2.13 in the manuscript.  For
 `P := dqcPullPushData hZ h08F4 h08FA`:
 
-| GL26 Lemma 2.13 and its proof | here |
-|---|---|
-| `X_* = X^* = D_qc(X)` | `P.obj X = (Dqc X.obj).FullSubcategory` (`dqcPullPushData_obj`) |
-| `(-)^*` is contravariant in the sense of Lipman (3.6.5), `f^* = Lf^*` |
-`P.pull f = pullQc h08F4 f.hom` (`dqcPullPushData_pull`), the restriction of AxiomMath's `Lf^*`
-(Stacks 08F4) |
-| `d_{f,g}` of Stacks 0D6D | `P.pullComp f g : L(f ≫ g)^* ≅ Lf^* Lg^*`, componentwise the inverse of
-AxiomMath's canonical `DerivedPullbackComposition.canonical`
-(`dqcPullPushData_pullComp_inv_app_hom`); `P.pullId : L(𝟙)^* ≅ 𝟭` |
-| "`d_{1,g} = d_{f,1}` are identities" and (3.6.5.2) commutes | `P.pull_id_comp`, `P.pull_comp_id`, `P.pull_assoc`.  Here `L(𝟙)^*` is isomorphic, not equal, to the identity functor, by `P.pullId`; the two unit laws say that `d_{1,g}` and `d_{f,1}` are the isomorphisms induced by it |
-| `(-)_*` is covariant in the sense of Lipman (3.6.5), `f_* = Rf_*` |
-`P.push f = pushQc h08FA f.hom …` (`dqcPullPushData_push`), the restriction of AxiomMath's `Rf_*`
-(Stacks 08FA (1), which needs `f` quasi-compact and quasi-separated: this is why the base category
-is `Sp`) |
-| `c_{f,g}` of Stacks 0D6E, "`c_{1,g} = c_{f,1}` are identities", (3.6.5.1) commutes | `P.pushComp f g : R(f ≫ g)_* ≅ Rg_* Rf_*`, `P.pushId`, `P.push_assoc`, `P.push_id_comp`, `P.push_comp_id` |
-| the adjunction `f^* ⊣ f_*` (Stacks 07A6; item (5) of the proof) | `P.adj f`, with the unit and
-counit of AxiomMath's `smallEtaleDerivedAdjunction` (`dqcPullPushData_adj_unit_app_hom`,
-`dqcPullPushData_adj_counit_app_hom`) |
-| the derived versions of Lipman (3.6.2), (3.6.2)^op: `d_{f,g}` and `c_{f,g}` are conjugate (item
-(4) of the proof) | `P.conj_comp`, `P.conj_id` (`dqcPullPushData_conj_comp`) |
+* `X_* = X^* = D_qc(X)` — here: `P.obj X = (Dqc X.obj).FullSubcategory` (`dqcPullPushData_obj`)
+* `(-)^*` is contravariant in the sense of Lipman (3.6.5), `f^* = Lf^*` — here:
+  `P.pull f = pullQc h08F4 f.hom` (`dqcPullPushData_pull`), the restriction of AxiomMath's `Lf^*`
+  (Stacks 08F4)
+* `d_{f,g}` of Stacks 0D6D — here: `P.pullComp f g : L(f ≫ g)^* ≅ Lf^* Lg^*`, componentwise the
+  inverse of AxiomMath's canonical `DerivedPullbackComposition.canonical`
+  (`dqcPullPushData_pullComp_inv_app_hom`); `P.pullId : L(𝟙)^* ≅ 𝟭`
+* "`d_{1,g} = d_{f,1}` are identities" and (3.6.5.2) commutes — here: `P.pull_id_comp`,
+  `P.pull_comp_id`, `P.pull_assoc`.  Here `L(𝟙)^*` is isomorphic, not equal, to the identity
+  functor, by `P.pullId`; the two unit laws say that `d_{1,g}` and `d_{f,1}` are the isomorphisms
+  induced by it
+* `(-)_*` is covariant in the sense of Lipman (3.6.5), `f_* = Rf_*` — here:
+  `P.push f = pushQc h08FA f.hom …` (`dqcPullPushData_push`), the restriction of AxiomMath's `Rf_*`
+  (Stacks 08FA (1), which needs `f` quasi-compact and quasi-separated: this is why the base category
+  is `Sp`)
+* `c_{f,g}` of Stacks 0D6E, "`c_{1,g} = c_{f,1}` are identities", (3.6.5.1) commutes — here:
+  `P.pushComp f g : R(f ≫ g)_* ≅ Rg_* Rf_*`, `P.pushId`, `P.push_assoc`, `P.push_id_comp`,
+  `P.push_comp_id`
+* the adjunction `f^* ⊣ f_*` (Stacks 07A6; item (5) of the proof) — here: `P.adj f`, with the unit
+  and counit of AxiomMath's `smallEtaleDerivedAdjunction` (`dqcPullPushData_adj_unit_app_hom`,
+  `dqcPullPushData_adj_counit_app_hom`)
+* the derived versions of Lipman (3.6.2), (3.6.2)^op: `d_{f,g}` and `c_{f,g}` are conjugate (item
+  (4) of the proof) — here: `P.conj_comp`, `P.conj_id` (`dqcPullPushData_conj_comp`)
 
 As in the Stacks Project (0D6E) and in AxiomMath (`smallEtaleDerivedPushforwardCompIso`),
 `c_{f,g}` is *defined* as the conjugate of `d_{f,g}`, so the last row holds by construction and
@@ -72,11 +78,11 @@ the content is that the conjugate composition law is coherent (`PullPseudofuncto
   `𝐑𝓗om(E, -)` of Lemma 2.11 (`monoidalClosedDqc`, `monoidalClosedDqcOfQcqs` with Stacks 0CR4);
   `Spaces/Mates/MonoidalPull.lean`, `Spaces/Mates/BraidedPull.lean`: `Lf^*` is a symmetric monoidal
   functor (Stacks 07A4, tagged inputs); `Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`:
-  `d_{f,g}` is monoidal (`isMonoidal_pullComp_qc`); `Spaces/Mates/MonoidalPseudofunctor.lean`:
-  so are `L(𝟙)^* ≅ 𝟭`, `R(𝟙)_* ≅ 𝟭` and `c_{f,g}` (`dqcPullPushData_isMonoidal`)
-  for the lax monoidal structure of `Rf_*` as right adjoint of `Lf^*`
-  (`Adjunction.rightAdjointLaxMonoidal`), whose tensorator is the relative cup product (Stacks
-  0B6C, `BaseChangeAdjoints.pushPairing_eq_μ`); the projection maps are invertible (Stacks 08IN,
+  `d_{f,g}` is monoidal (`isMonoidal_pullComp_qc`); `Spaces/Mates/MonoidalPseudofunctor.lean`: so
+  are `L(𝟙)^* ≅ 𝟭`, `R(𝟙)_* ≅ 𝟭` and `c_{f,g}` (`dqcPullPushData_isMonoidal`) for the lax monoidal
+  structure of `Rf_*` as right adjoint of `Lf^*` (`Adjunction.rightAdjointLaxMonoidal`), whose
+  tensorator is the relative cup product (Stacks 0B6C, `BaseChangeAdjoints.pushPairing_eq_μ`); the
+  projection maps are invertible (Stacks 08IN,
   `BaseChangeAdjoints.isIso_projectionFormulaMap_dqcPullPushData`).
   `Spaces/Mates/DeltaMonoidal.lean`: `D_qc(X)` is a closed `Δ`-category in the sense of Lipman
   (3.6.7)(c) (`closedDeltaCategory_dqc`).
@@ -258,8 +264,8 @@ abbrev upperTimes {X Y : Sp B S hS hZ} (f : X ⟶ Y) :
     (Dqc Y.obj).FullSubcategory ⥤ (Dqc X.obj).FullSubcategory :=
   Duality.upperTimes h08FA h0E55 f.hom (isQcqsHom f)
 
-/-- The adjunction `Rf_* ⊣ f^×` on `D_qc` for a morphism of `Sp` (`Duality.upperTimesAdj`,
-Stacks 0E55), as an adjunction of the functors of `dqcPullPushData`. -/
+/-- The adjunction `Rf_* ⊣ f^×` on `D_qc` for a morphism of `Sp` (`Duality.upperTimesAdj`, Stacks
+0E55), as an adjunction of the functors of `dqcPullPushData`. -/
 def upperTimesAdj {X Y : Sp B S hS hZ} (f : X ⟶ Y) :
     (dqcPullPushData hZ h08F4 h08FA).push f ⊣ upperTimes h08FA h0E55 f :=
   Duality.upperTimesAdj h08FA h0E55 f.hom (isQcqsHom f)

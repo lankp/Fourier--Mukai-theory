@@ -16,10 +16,9 @@ import Spaces.BoxGeneration.NonVacuity
 /-!
 # GL26 Lemma 9.2 (`lem:base_change_relative_dualizing_complex`)
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §9,
-**Lemma 9.2** (`lem:base_change_relative_dualizing_complex`): the steps of GL26's proof that concern
-the morphism `θ_E` itself (`relativeDualBaseChange`) and the adjunctions of `dqcPullPushData` on
-`D_qc`,
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §9, **Lemma
+9.2** (`lem:base_change_relative_dualizing_complex`): the steps of GL26's proof that concern the
+morphism `θ_E` itself (`relativeDualBaseChange`) and the adjunctions of `dqcPullPushData` on `D_qc`,
 in the form required by the categorical core `isIso_map_of_evaluation`
 (`InternalHomBaseChange.lean`).
 
@@ -32,8 +31,8 @@ in the form required by the categorical core `isIso_map_of_evaluation`
   `L(g')^*𝐑𝓗om(E, f^×𝒪) ⊗ L(g')^*E ⟶ L(g')^*f^×𝒪 ⟶ (f')^×Lg^*𝒪 ≅ (f')^×𝒪`, the property of `θ_E`
   used in GL26's diagram `diag:relative_dual_base_change_compatibility`.
 * `adj_eq_pullQcPushQcAdj`, `isIso_projectionFormulaMap_dqcPullPushData`: the adjunction
-  `Lf^* ⊣ Rf_*`
-  of `dqcPullPushData` is `pullQcPushQcAdj`, so its projection maps are invertible (Stacks 08IN).
+  `Lf^* ⊣ Rf_*` of `dqcPullPushData` is `pullQcPushQcAdj`, so its projection maps are invertible
+  (Stacks 08IN).
 * `isIso_pushQc_map_relativeDualBaseChange`: **`Rf'_*(θ_K)` is an isomorphism** for `K` with
   `Rf_*K` perfect (`isIso_map_of_mates`).  The proof does not use Lemma 9.1 (`β_□` is not assumed
   invertible).
@@ -41,10 +40,10 @@ in the form required by the categorical core `isIso_map_of_evaluation`
   isomorphism** for perfect `P₀` with `Rf_*K` perfect, `K = P₀^∨ ⊗ E`: it identifies with
   `Rf'_*(θ_K)` (`isIso_map_whiskerRight_of_isIso_map`).
 * `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`: **Lemma 9.2**
-  (`RelativeDualBaseChangeStatement`) from Lemma A.7 (`PullbackCompactGeneratorStatement`) and
-  Lemma 5.7 (`Properness.Lemma57Statement`), both proved in `SpacesVerified`: twist by the pullback
-  of a compact generator and apply Lemma 5.13 (`isIso_of_isIso_pushTensor`).  Lemma 9.1 is not
-  used.
+  (`RelativeDualBaseChangeStatement`) from Lemma A.7 (`PullbackCompactGeneratorStatement`) and Lemma
+  5.7 (`Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement`), both proved in `SpacesVerified`:
+  twist by the pullback of a compact generator and apply Lemma 5.13 (`isIso_of_isIso_pushTensor`).
+  Lemma 9.1 is not used.
 
 ## Proof (GL26's)
 
@@ -188,8 +187,7 @@ variable (hbraid : PullTensorBraidingInput B S hS) (h08IN : BaseChange.Tag08INIn
 
 include hassoc hbraid h08IN in
 /-- **The projection maps of `Lk^* ⊣ Rk_*` on `D_qc`** (`dqcPullPushData`) are invertible (Stacks
-08IN,
-`QuasiPerfectRest.isIso_projectionMapRight`; the adjunction is `pullQcPushQcAdj`,
+08IN, `QuasiPerfectRest.isIso_projectionMapRight`; the adjunction is `pullQcPushQcAdj`,
 `adj_eq_pullQcPushQcAdj`). -/
 theorem isIso_projectionFormulaMap_dqcPullPushData {T U : Sp B S hS hZ} (k : T ⟶ U)
     (K : (Dqc T.obj).FullSubcategory) (Z : (Dqc U.obj).FullSubcategory) :
@@ -220,19 +218,18 @@ include hassoc h08F5 hbraid hcomp hA h08IN hT h0A8A in
 `K ∈ D_qc(Y)` with `Rf_*K` perfect, `Rf'_*(θ_K)` is an isomorphism, where
 `θ_K : L(g')^*𝐑𝓗om(K, f^×𝒪) ⟶ 𝐑𝓗om(L(g')^*K, (f')^×𝒪)` (`relativeDualBaseChange`).
 
-GL26's argument: `Lg^*Rf_*𝐑𝓗om(K, f^×𝒪)` and `Rf'_*𝐑𝓗om(L(g')^*K, (f')^×𝒪)` are both internal
-Homs from `Lg^*Rf_*K ≅ Rf'_*L(g')^*K` to `𝒪_{X'}` (fact (b): `Rf_*𝐑𝓗om(K, f^×𝒪)` is one from
-`Rf_*K` to `𝒪_X`, with evaluation the cup product, the evaluation and the trace; fact (c): `Lg^*`
-preserves it, `Rf_*K` being dualizable, Stacks 0FPV, `Mates.exactPairingDqc`), and
-`θ_{𝐑𝓗om} ≫ Rf'_*(θ_K)` commutes with the evaluations (the cup product, the naturality of `θ_□`,
-and the trace compatibility of `β_□ = mate(θ_□⁻¹)`, Stacks 0E5L); so it is invertible (fact (a)).
-This is the categorical core `isIso_map_of_mates` (`isIso_map_of_evaluation`) at the adjunctions
-`Lk^* ⊣ Rk_*` of `dqcPullPushData` and `Rk_* ⊣ k^×` (`upperTimesAdj`), the monoidal `λ_□` of
-`dqcPullPushData` (`isMonoidal_lam_qc`, so `θ_□ = mate(λ_□)` is monoidal), the internal Homs
-`𝐑𝓗om(K, f^×𝒪)` and `𝐑𝓗om(L(g')^*K, (f')^×𝒪)` with their evaluations, and the description of
-`θ_K` by its adjoint (`homEquiv_symm_relativeDualBaseChange`, Stacks 08JF).  The projection maps are
-invertible by Stacks 08IN (`isIso_projectionFormulaMap_dqcPullPushData`).  `β_□` is not assumed
-invertible. -/
+GL26's argument: `Lg^*Rf_*𝐑𝓗om(K, f^×𝒪)` and `Rf'_*𝐑𝓗om(L(g')^*K, (f')^×𝒪)` are both internal Homs
+from `Lg^*Rf_*K ≅ Rf'_*L(g')^*K` to `𝒪_{X'}` (fact (b): `Rf_*𝐑𝓗om(K, f^×𝒪)` is one from `Rf_*K` to
+`𝒪_X`, with evaluation the cup product, the evaluation and the trace; fact (c): `Lg^*` preserves it,
+`Rf_*K` being dualizable, Stacks 0FPV, `Mates.exactPairingDqc`), and `θ_{𝐑𝓗om} ≫ Rf'_*(θ_K)`
+commutes with the evaluations (the cup product, the naturality of `θ_□`, and the trace compatibility
+of `β_□ = mate(θ_□⁻¹)`, Stacks 0E5L); so it is invertible (fact (a)).  This is the categorical core
+`isIso_map_of_mates` (`isIso_map_of_evaluation`) at the adjunctions `Lk^* ⊣ Rk_*` of
+`dqcPullPushData` and `Rk_* ⊣ k^×` (`upperTimesAdj`), the monoidal `λ_□` of `dqcPullPushData`
+(`isMonoidal_lam_qc`, so `θ_□ = mate(λ_□)` is monoidal), the internal Homs `𝐑𝓗om(K, f^×𝒪)` and
+`𝐑𝓗om(L(g')^*K, (f')^×𝒪)` with their evaluations, and the description of `θ_K` by its adjoint
+(`homEquiv_symm_relativeDualBaseChange`, Stacks 08JF).  The projection maps are invertible by Stacks
+08IN (`isIso_projectionFormulaMap_dqcPullPushData`).  `β_□` is not assumed invertible. -/
 theorem isIso_pushQc_map_relativeDualBaseChange (K : (Dqc Y.obj).FullSubcategory)
     (hK : Perf X.obj ((pushQc h08FA f.hom (isQcqsHom f).qc (isQcqsHom f).qs).obj K).obj) :
     IsIso ((pushQc h08FA f'.hom (isQcqsHom f').qc (isQcqsHom f').qs).map
@@ -323,9 +320,9 @@ set_option maxRecDepth 10000 in
 include hassoc h08F5 hbraid h08IN hcomp hA hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq hpp in
 /-- **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`), from Lemma A.7
 (`lem:pullback_compact_generator`, `PullbackCompactGeneratorStatement`) and Lemma 5.7
-(`lem:f_perf_implies_perf_preserved`, `Properness.Lemma57Statement`): for a fibered square
-`g' ≫ f = f' ≫ g` of Noetherian algebraic spaces with `f` proper and flat, `g` quasi-affine and
-invertible base change map `θ_□`, and `E ∈ D^b_coh(Y)` `f`-perfect, the morphism
+(`lem:f_perf_implies_perf_preserved`, `Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement`):
+for a fibered square `g' ≫ f = f' ≫ g` of Noetherian algebraic spaces with `f` proper and flat, `g`
+quasi-affine and invertible base change map `θ_□`, and `E ∈ D^b_coh(Y)` `f`-perfect, the morphism
 `θ_E : L(g')^*𝐑𝓗om(E, f^×𝒪_X) ⟶ 𝐑𝓗om(L(g')^*E, (f')^×𝒪_{X'})` is an isomorphism
 (`RelativeDualBaseChangeStatement`).
 
@@ -344,7 +341,7 @@ a compact generator of `D_qc(Y')` (Lemma A.7, `isCompactGeneratorQc_pullQc`), an
 used beyond the hypothesis `hθ` (`θ_□` invertible by flat base change, Stacks 08IR), as in GL26. -/
 theorem isIso_relativeDualBaseChange_of_pullbackCompactGenerator (hA7 :
     PullbackCompactGeneratorStatement h08F4 hpb)
-    (h57 : Properness.Lemma57Statement (B := B) (S := S) (hS := hS)) :
+    (h57 : Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement (B := B) (S := S) (hS := hS)) :
     RelativeDualBaseChangeStatement h08F4 h08FA h0E55 := by
   intro hZ Y X X' Y' f g f' g' sq hX hY _ _ hfp _ hg hθ QY adjY QY' adjY' E hE hrel
   obtain ⟨P, hP⟩ := BoxGeneration.exists_isCompactGeneratorQc h06 hsuppT h0AEC h0AED h09M8 Y.obj

@@ -13,17 +13,17 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 (`sec:base_change_morphisms`), **Lemma-Definition 7.13** (`def:upper_star_lower_star_bc`), for the
 adjoint pair of pseudofunctors `dqcPullPushData hZ h08F4 h08FA` on `D_qc` of quasi-compact
 quasi-separated algebraic spaces (**Lemma 2.13**, `lem:spacey_Lipman_Hashimoto`;
-`Spaces/Mates/Qcqs.lean`).  The `^*`-`_*` base change map
-`θ_□ : Rp_* ⋙ Lq^* ⟶ L(q')^* ⋙ Rp'_*` of a commutative square `q' ≫ p = p' ≫ q` of `Sp` is
-identified with the base change map of the Stacks Project (07A7) as AxiomMath defines it:
+`Spaces/Mates/Qcqs.lean`).  The `^*`-`_*` base change map `θ_□ : Rp_* ⋙ Lq^* ⟶ L(q')^* ⋙ Rp'_*` of a
+commutative square `q' ≫ p = p' ≫ q` of `Sp` is identified with the base change map of the Stacks
+Project (07A7) as AxiomMath defines it:
 
 * `dqcBaseChange h08F4 h08FA w`: the natural transformation of functors `D_qc(X) ⥤ D_qc(Z')` with
   components `smallEtaleDerivedModuleBaseChangeMap B S hS p q p' q' w K`.  It is AxiomMath's
   `quasicoherentDerivedBaseChange` (`Spaces/DualityRightAdjointBaseChange.lean`, outside the import
   closure of `Spaces`), written out by its body, between the functors of `dqcPullPushData`;
 * **`dqcPullPushData_theta_eq_dqcBaseChange`**:
-  `(dqcPullPushData …).theta sq = dqcBaseChange h08F4 h08FA w`,
-  an equality of natural transformations;
+  `(dqcPullPushData …).theta sq = dqcBaseChange h08F4 h08FA w`, an equality of natural
+  transformations;
 * `dqcPullPushData_theta_app_hom_eq_baseChangeMap`: componentwise, in `D(𝒪_{Z'})`,
   `(θ_□(E)).hom = smallEtaleDerivedModuleBaseChangeMap B S hS p q p' q' w E.obj`;
 * `dqcPullPushData_theta_eq_thetaLift`, `dqcPullPushData_theta_app_hom`: `θ_□` on `D_qc` is `θ_□` of
@@ -54,9 +54,9 @@ See `Spaces/BaseChange/ThetaSquare.lean`: the kernel compares applications of st
 projections with arguments that are not syntactically equal by reducing the structures, which
 does not terminate in practice for AxiomMath's derived categories.  Hence:
 
-* the identifications are equalities of natural transformations whose two sides have
-  syntactically the same type (the functors of `dqcPullPushData`), proved by instantiating lemmas
-  about an abstract `PullPseudofunctor` (`Spaces/Mates/RestrictTheta.lean`);
+* the identifications are equalities of natural transformations whose two sides have syntactically
+  the same type (the functors of `dqcPullPushData`), proved by instantiating lemmas about an
+  abstract `PullPseudofunctor` (`Spaces/Mates/RestrictTheta.lean`);
 * the componentwise statements are their images under `fun t ↦ (t.app E).hom`, and their
   right-hand sides are closed AxiomMath terms applied to `E.obj`;
 * in `dqcPullPushData_theta_app_hom` the object of `D(𝒪_X)` under `E` is written with the property
@@ -71,8 +71,7 @@ agreement of AxiomMath's two spellings of Stacks 0D6D (`BaseChange.CompIsoAgreeI
 ## Non-vacuity
 
 `Spaces/Mates/NonVacuity.lean` (`Sp` contains the base space; `dqcPullPushData` carries no
-hypothesis
-besides its tagged inputs).
+hypothesis besides its tagged inputs).
 -/
 
 noncomputable section
@@ -101,8 +100,7 @@ variable {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'
 /-- **`θ_□` on `D_qc` is the restriction of `θ_□` on `D(𝒪)`** (GL26 Lemma-Definition 7.13,
 `def:upper_star_lower_star_bc`), as natural transformations: for a commutative square of `Sp`, the
 base change map of `dqcPullPushData` is the natural transformation whose component at `E ∈ D_qc(X)`
-is
-the base change map of the pullback pseudofunctor of algebraic spaces at `E`
+is the base change map of the pullback pseudofunctor of algebraic spaces at `E`
 (`PullPseudofunctor.Restriction.thetaLift`). -/
 theorem dqcPullPushData_theta_eq_thetaLift (sq : CommSq p' q' q p) :
     (dqcPullPushData hZ h08F4 h08FA).theta sq = (dqcRestriction hZ h08F4 h08FA).thetaLift sq :=
@@ -126,8 +124,8 @@ theorem dqcPullPushData_theta_app_hom (sq : CommSq p' q' q p) (E : (Dqc X.obj).F
 
 /-! ### `θ_□` on `D_qc` is AxiomMath's base change map -/
 
-/-- **The base change map of Stacks 07A7 on `D_qc`**: for a commutative square
-`q' ≫ p = p' ≫ q` of quasi-compact quasi-separated algebraic spaces, the natural transformation
+/-- **The base change map of Stacks 07A7 on `D_qc`**: for a commutative square `q' ≫ p = p' ≫ q` of
+quasi-compact quasi-separated algebraic spaces, the natural transformation
 `Rp_* ⋙ Lq^* ⟶ L(q')^* ⋙ Rp'_*` of functors `D_qc(X) ⥤ D_qc(Z')` whose component at `K` is
 AxiomMath's `smallEtaleDerivedModuleBaseChangeMap B S hS p q p' q' w K`.  This is the body of
 AxiomMath's `quasicoherentDerivedBaseChange p q p' q' w …`
@@ -147,10 +145,9 @@ def dqcBaseChange (w : q'.hom ≫ p.hom = p'.hom ≫ q.hom) :
       smallEtaleDerivedModuleBaseChangeMap B S hS p.hom q.hom p'.hom q'.hom w E.obj := rfl
 
 /-- **`θ_□` of Lemma 2.13 is the base change map of Stacks 07A7** (GL26 Lemma-Definition 7.13,
-`def:upper_star_lower_star_bc`; Lemma 2.13, `lem:spacey_Lipman_Hashimoto`): for a commutative
-square `q' ≫ p = p' ≫ q` of quasi-compact quasi-separated algebraic spaces, the `^*`-`_*` base
-change map `θ_□ : Rp_* ⋙ Lq^* ⟶ L(q')^* ⋙ Rp'_*` of `dqcPullPushData` is `dqcBaseChange`, the
-natural
+`def:upper_star_lower_star_bc`; Lemma 2.13, `lem:spacey_Lipman_Hashimoto`): for a commutative square
+`q' ≫ p = p' ≫ q` of quasi-compact quasi-separated algebraic spaces, the `^*`-`_*` base change map
+`θ_□ : Rp_* ⋙ Lq^* ⟶ L(q')^* ⋙ Rp'_*` of `dqcPullPushData` is `dqcBaseChange`, the natural
 transformation with components AxiomMath's `smallEtaleDerivedModuleBaseChangeMap` (the body of
 AxiomMath's `quasicoherentDerivedBaseChange`).  Inputs: 08F4, 08FA (1), 0D6D. -/
 theorem dqcPullPushData_theta_eq_dqcBaseChange (hA : CompIsoAgreeInput B S hS)
@@ -169,8 +166,8 @@ theorem dqcPullPushData_theta_eq_dqcBaseChange_of_isPullback (hA : CompIsoAgreeI
   dqcPullPushData_theta_eq_dqcBaseChange h08F4 h08FA hA (commSq_of_isPullback sq) sq.w
 
 /-- **`θ_□(E)` of Lemma 2.13 is AxiomMath's base change map** (GL26 Lemma-Definition 7.13,
-`def:upper_star_lower_star_bc`; Stacks 07A7): for `E ∈ D_qc(X)`, the morphism of `D(𝒪_{Z'})`
-under the component at `E` of the base change map of `dqcPullPushData` is
+`def:upper_star_lower_star_bc`; Stacks 07A7): for `E ∈ D_qc(X)`, the morphism of `D(𝒪_{Z'})` under
+the component at `E` of the base change map of `dqcPullPushData` is
 `smallEtaleDerivedModuleBaseChangeMap B S hS p q p' q' w E : Lq^* Rp_* E ⟶ Rp'_* L(q')^* E`.
 Inputs: 08F4, 08FA (1), 0D6D. -/
 theorem dqcPullPushData_theta_app_hom_eq_baseChangeMap (hA : CompIsoAgreeInput B S hS)

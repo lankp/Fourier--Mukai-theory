@@ -166,8 +166,8 @@ theorem theta_horiz_comp (s : CommSq p'₁ q'₁ q₁ p₁) (t : CommSq p'₂ q�
   rw [← P.thetaLeftMate_eq_theta (s.horiz_comp t)]
   unfold thetaLeftMate
   apply (mateEquiv (P.adj q'₁) (P.adj q₂)).injective
-  rw [Equiv.apply_symm_apply, mateEquiv_whisker, mateEquiv_vcomp, ← P.thetaLeftMate_eq_theta s,
-    ← P.thetaLeftMate_eq_theta t]
+  rw [Equiv.apply_symm_apply, mateEquiv_whisker, mateEquiv_vcomp (adj₂ := P.adj q₁),
+    ← P.thetaLeftMate_eq_theta s, ← P.thetaLeftMate_eq_theta t]
   unfold thetaLeftMate
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
   ext x

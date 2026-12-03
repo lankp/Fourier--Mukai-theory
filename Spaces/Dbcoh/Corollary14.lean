@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Converse
 import Spaces.Properness.Proposition62
 import Spaces.QuasiPerfectRest.Preservation
@@ -26,19 +29,17 @@ projections.  For `E ∈ D^-_coh(Y₁ ×_S Y₂)` the following are equivalent:
 * `transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect`: the implications (1) ⇒ (2), **without
   Theorem 1.3**.
 * `isRelativelyPerfect_snd_iff_transformOver_preserves_perf`: the `p₂` half ("`p₂`-perfect iff
-  `Φ_E(Perf) ⊆ Perf`"), from
-  Proposition 6.2, which is proved (`Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`);
-  Theorem 1.3 is not used.
+  `Φ_E(Perf) ⊆ Perf`"), from Proposition 6.2, which is proved
+  (`Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`); Theorem 1.3 is not used.
 
 ## Proof
 
 * `p₁`: GL26 Proposition 6.8 (`prop:preservation_of_dbcoh`;
-  `isRelativelyPerfect_iff_transformOver_preserves_dbCoh`, whose converse
-  uses Theorem 1.3 and Lemma 5.4).
+  `isRelativelyPerfect_iff_transformOver_preserves_dbCoh`, whose converse uses Theorem 1.3 and Lemma
+  5.4).
 * `p₂`, (1) ⇒ (2): `E` is `p₂`-quasi-perfect (GL26 Lemma 5.7,
   `Properness.isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`; the proved half of
-  Proposition 6.2), so
-  `Φ_E(Perf) ⊆ Perf` (Proposition 5.6, (1) ⇒ (2)).
+  Proposition 6.2), so `Φ_E(Perf) ⊆ Perf` (Proposition 5.6, (1) ⇒ (2)).
 * `p₂`, (2) ⇒ (1): `E` is `p₂`-quasi-perfect (Proposition 5.6, (2) ⇒ (1), with Lemma 5.4), hence
   `p₂`-perfect by Proposition 6.2, "⇐"
   (`Properness.isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`).
@@ -48,12 +49,13 @@ The step "`Φ_E(D^b_coh) ⊆ D^b_coh` ⇒ `p₁`-perfect" (Proposition 6.8, "⇐
 `SpacesVerified.isRelativelyPerfect_iff_transformOver_preserves_unconditional`.
 
 `E ∈ D^-_coh` enters as "`E ∈ D_qc` and pseudo-coherent" (Stacks 08IK on the Noetherian space
-`Y₁ ×_S Y₂`).  "`Φ_E(𝒫) ⊆ 𝒬`" is `∀ A, 𝒫 A → 𝒬 (Φ_E A)`, as in `Proposition68Statement`.
+`Y₁ ×_S Y₂`).  "`Φ_E(𝒫) ⊆ 𝒬`" is `∀ A, 𝒫 A → 𝒬 (Φ_E A)`, as in
+`IsRelativelyPerfectFstIffPreservesDbCohStatement`.
 
 ## Hypotheses
 
-`h13` (see above); `h54 : BoxGeneration.Lemma54Statement` and
-`h312 : Properness.Proposition312_3_1Statement` (proved in `SpacesVerified`); the AxiomMath
+`h13` (see above); `h54 : BoxGeneration.BoxObjIsCompactGeneratorQcStatement` and
+`h312 : Properness.PerfOfTensorPointBoundedStatement` (proved in `SpacesVerified`); the AxiomMath
 inputs of `isRelativelyPerfect_iff_transformOver_preserves_dbCoh`, of Lemma 5.7 and of
 `QuasiPerfectRest.isQuasiPerfect_snd_iff_perf_transformOver_obj`.
 
@@ -100,7 +102,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -143,8 +145,9 @@ theorem transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect (hZ : B.Contai
           hpt h08FA h08F5 h08FAb hPq h08IN hO
         hLE hGE hGEt hLEt hZ (pullback.snd f₁ f₂) hY₂ hP (isProperHom_snd hf₁) hEpc hrel)⟩
 
-variable (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h54 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Lemma54Statement (S := S) (hS := hS) hZ)
+variable (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h54 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
+    BoxObjIsCompactGeneratorQcStatement (S := S) (hS := hS) hZ)
   (h06 : Tag06UQInput B S hS) (hsuppT : Supported.SupportTriangulatedInput B S hS)
   (h08F3 : Supported.Tag08F3Input B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
@@ -155,10 +158,10 @@ include h62 h54 h06 hsuppT h08F3 h0GFD h0AEC h0AED h09M8 h09JB h073B2 hsrc h08F5
   hpp h073B hN in
 /-- **Corollary 1.4, the `p₂` half** (`cor:preservation`): for a Noetherian algebraic space `S'`,
 proper `f_i : Y_i ⟶ S'` and `E ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, `E` is `p₂`-perfect iff
-`Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`.  From Proposition 6.2 (`h62 : Properness.Proposition62Statement`,
-proved by `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`) and Proposition 5.6 (`h54`,
-Lemma 5.4, is proved in
-`SpacesVerified`): `p₂`-perfect ⇔ `p₂`-quasi-perfect ⇔ `Φ_E(Perf) ⊆ Perf`. -/
+`Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`.  From Proposition 6.2
+(`h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement`, proved by
+`Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`) and Proposition 5.6 (`h54`, Lemma
+5.4, is proved in `SpacesVerified`): `p₂`-perfect ⇔ `p₂`-quasi-perfect ⇔ `Φ_E(Perf) ⊆ Perf`. -/
 theorem isRelativelyPerfect_snd_iff_transformOver_preserves_perf (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)

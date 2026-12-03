@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Duality.Basic
 import Spaces.LP26.Recollement
 import Spaces.LP26.OpenPushforward
@@ -11,10 +14,9 @@ let `f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`; if `f` is proper, 
 isomorphism `f^× ≅ f^!` on `D_qc`.
 
 `nonempty_upperTimes_iso_upperShriek_of_isProperHom` proves it for **every** Nagata compactification
-`f = p ∘ j` defining `f^!`
-(`upperShriek`); `upperTimesIsoUpperShriek` is the isomorphism.  It holds more generally for
-`f : Y ⟶ X` proper with `Y` quasi-compact and quasi-separated and `X` quasi-separated
-(`upperTimesIsoUpperShriek` takes only these hypotheses).
+`f = p ∘ j` defining `f^!` (`upperShriek`); `upperTimesIsoUpperShriek` is the isomorphism.  It holds
+more generally for `f : Y ⟶ X` proper with `Y` quasi-compact and quasi-separated and `X`
+quasi-separated (`upperTimesIsoUpperShriek` takes only these hypotheses).
 
 ## Proof
 

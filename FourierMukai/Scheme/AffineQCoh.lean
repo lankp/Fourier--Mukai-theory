@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.AffineDictionary
 import FourierMukai.Scheme.Derived
 import FourierMukai.Scheme.QCohSerre
@@ -345,7 +348,7 @@ noncomputable def affineRingDqcEquivalence (A : CommRingCat.{u})
 noncomputable instance affineRingCohomologyEquivalence_functor_additive
     (A : CommRingCat.{u}) (I : AffineDerivedGammaInput A) :
     (affineRingCohomologyEquivalence A I).functor.Additive := by
-  letI := I.tildeExact
+  let := I.tildeExact
   dsimp only [affineRingCohomologyEquivalence]
   infer_instance
 
@@ -364,7 +367,7 @@ noncomputable instance affineRingCohomologyEquivalence_functor_isTriangulated
     (A : CommRingCat.{u}) (I : AffineDerivedGammaInput A)
     [(quasiCoherent (Spec A)).IsSerreClass] :
     (affineRingCohomologyEquivalence A I).functor.IsTriangulated := by
-  letI := I.tildeExact
+  let := I.tildeExact
   dsimp only [affineRingCohomologyEquivalence]
   infer_instance
 

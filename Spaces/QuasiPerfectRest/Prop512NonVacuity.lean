@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfectRest.NonVacuity
 
@@ -12,10 +15,9 @@ CLAUDE.md, verification step 5, for `isIso_tensorComparisonQc_of_perf`
 
 `isIso_tensorComparisonQc_of_perf_nonVacuity`: on an affine space `X = h_{T₀}` (quasi-compact and
 quasi-separated), the identity satisfies the hypotheses of Stacks 0E55
-(`QuasiPerfect.isQcqsHom_id`), a coherator of `X` exists (Stacks 0CR4, `coheratorAdj`), and the
-zero object of `D_qc(X)` is perfect; so all hypotheses of `isIso_tensorComparisonQc_of_perf` (with
-`E`, `G`
-arbitrary objects of `D_qc(X)`, e.g. zero) and of `exactPairingDqc` hold.
+(`QuasiPerfect.isQcqsHom_id`), a coherator of `X` exists (Stacks 0CR4, `coheratorAdj`), and the zero
+object of `D_qc(X)` is perfect; so all hypotheses of `isIso_tensorComparisonQc_of_perf` (with `E`,
+`G` arbitrary objects of `D_qc(X)`, e.g. zero) and of `exactPairingDqc` hold.
 
 The inputs used are AxiomMath theorems, tagged in the files that define them.
 -/

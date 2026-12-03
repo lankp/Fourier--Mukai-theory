@@ -121,8 +121,7 @@ lemma regularHomCofan_abCofanSum_bijective (A : Type u) [CommRing A]
         ModuleCat.of A A ⟶ (ModuleCat.coproductCocone M).pt).hom) 1) =
       DirectSum.component A J (fun j => M j) j (q 1)
     rw [regularHomCofan_abCofanSum_apply_one_apply]
-    simp only [z, DFinsupp.mapRange.addMonoidHom_apply, DFinsupp.mapRange_apply,
-      regularHomEvalAddEquiv_apply, AddEquiv.apply_symm_apply]
+    simp only [z, DFinsupp.mapRange.addMonoidHom_apply, DFinsupp.mapRange_apply]
     change regularHomEvalAddEquiv A (M j) ((regularHomEvalAddEquiv A (M j)).symm (x j)) = x j
     exact (regularHomEvalAddEquiv A (M j)).apply_symm_apply (x j)
 
@@ -137,13 +136,13 @@ theorem regularModule_isCompactAb (A : Type u) [CommRing A] :
     IsCompactAb (ModuleCat.of A A) where
   preserves J := by
     classical
-    letI : ∀ (M : J → ModuleCat.{u} A),
+    let : ∀ (M : J → ModuleCat.{u} A),
         PreservesColimit (Discrete.functor M) (abCoyoneda (ModuleCat.of A A)) :=
       fun M => preservesColimit_of_preserves_colimit_cocone
         (ModuleCat.coproductCoconeIsColimit M)
         ((Cofan.isColimitMapCoconeEquiv (abCoyoneda (ModuleCat.of A A)) M
           (ModuleCat.coproductCocone M)).symm (regularHomCofanIsColimit A M))
-    haveI : PreservesColimitsOfShape (Discrete J) (abCoyoneda (ModuleCat.of A A)) :=
+    have : PreservesColimitsOfShape (Discrete J) (abCoyoneda (ModuleCat.of A A)) :=
       preservesColimitsOfShape_of_discrete _
     exact preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive (ModuleCat.of A A))
 
@@ -240,7 +239,7 @@ lemma abCofanSum_homCofan_mapRange_map {D : Type*} [Category.{v} D] [Preadditive
 lemma exists_abCofanSum_homCofan (H S : C) [IsCompactAb H] {X : J → C}
     (g : ∀ j, X j ⟶ S) (hc : IsColimit (Cofan.mk S g)) (f : H ⟶ S) :
     ∃ z : DFinsupp (fun j => H ⟶ X j), abCofanSum (homCofan H S g) z = f := by
-  letI : PreservesColimitsOfShape (Discrete J) (abCoyoneda H) :=
+  let : PreservesColimitsOfShape (Discrete J) (abCoyoneda H) :=
     preservesColimitsOfShape_of_natIso (abCoyonedaIsoPreadditive H).symm
   have hc' : IsColimit (homCofan H S g) :=
     (Cofan.isColimitMapCoconeEquiv (abCoyoneda H) X (Cofan.mk S g))
@@ -319,6 +318,7 @@ noncomputable abbrev derivedHomCofan : Cofan (fun j =>
   homCofan (DerivedCategory.Q.obj K₀) (derivedCoproductCofan K).pt
     (derivedCoproductCofan K).inj
 
+omit [HasDerivedCategory C] in
 /-- Reconstruct a chain map out of a single complex from a finite-support
 decomposition of its degree-zero component. -/
 lemma abCofanSum_singleMapOrZero_of_cycles (P : C) (K : J → CochainComplex C ℤ)
@@ -378,6 +378,7 @@ lemma abCofanSum_singleMapOrZero_of_cycles (P : C) (K : J → CochainComplex C �
   apply (cancel_epi e.inv).1
   exact hsumzero.trans hz
 
+omit [∀ j, (K j).IsKProjective] in
 /-- A compact projective single complex is coproduct-compact on the explicit
 K-projective derived coproduct. -/
 lemma derivedHomCofan_abCofanSum_surjective_singleProjective (P : C)
@@ -385,7 +386,7 @@ lemma derivedHomCofan_abCofanSum_surjective_singleProjective (P : C)
     Function.Surjective
       (abCofanSum (derivedHomCofan (singleZeroComplex P) K)) := by
   classical
-  letI : (singleZeroComplex P).IsKProjective :=
+  let : (singleZeroComplex P).IsKProjective :=
     CochainComplex.isKProjective_of_projective _ 0
   intro q
   change DerivedCategory.Q.obj (singleZeroComplex P) ⟶
@@ -474,13 +475,15 @@ noncomputable def derivedHomCofanIsColimit_singleProjective (P : C)
     ⟨derivedHomCofan_abCofanSum_injective (singleZeroComplex P) K,
       derivedHomCofan_abCofanSum_surjective_singleProjective K P⟩
 
+omit [DecidableEq J] in
 /-- Hom out of a compact projective single complex preserves the coproduct of a
 K-projective family in the derived category. -/
 lemma preservesColimit_ofKProjective_singleProjective (P : C)
     [Projective P] [IsCompactAb P] :
     PreservesColimit (Discrete.functor (fun j => DerivedCategory.Q.obj (K j)))
       (preadditiveCoyoneda.obj (.op (DerivedCategory.Q.obj (singleZeroComplex P)))) := by
-  letI : PreservesColimit (Discrete.functor (fun j => DerivedCategory.Q.obj (K j)))
+  classical
+  let : PreservesColimit (Discrete.functor (fun j => DerivedCategory.Q.obj (K j)))
       (abCoyoneda (DerivedCategory.Q.obj (singleZeroComplex P))) :=
     preservesColimit_of_preserves_colimit_cocone (derivedCoproductCofanIsColimit K)
       ((Cofan.isColimitMapCoconeEquiv
@@ -498,13 +501,13 @@ theorem isCompactAb_singleProjective_of_replacementData (P : C)
     IsCompactAb (DerivedCategory.Q.obj (singleZeroComplex P)) where
   preserves J := by
     classical
-    letI : ∀ (X : J → DerivedCategory C),
+    let : ∀ (X : J → DerivedCategory C),
         PreservesColimit (Discrete.functor X)
           (preadditiveCoyoneda.obj (.op (DerivedCategory.Q.obj (singleZeroComplex P)))) := by
       intro X
-      letI : ∀ j, ((H.resolution (X j)).complex).IsKProjective :=
+      let : ∀ j, ((H.resolution (X j)).complex).IsKProjective :=
         fun j => (H.resolution (X j)).isKProjective
-      letI : PreservesColimit (Discrete.functor (fun j =>
+      let : PreservesColimit (Discrete.functor (fun j =>
           DerivedCategory.Q.obj ((H.resolution (X j)).complex)))
           (preadditiveCoyoneda.obj (.op (DerivedCategory.Q.obj (singleZeroComplex P)))) :=
         preservesColimit_ofKProjective_singleProjective
@@ -525,10 +528,10 @@ derived model. -/
 theorem smallRingObject_isCompactAb (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) :
     IsCompactAb (smallRingObject A H) := by
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   let R := UniverseDecision.kProjectiveReplacementDataOfHasDerivedCategory H
-  letI : IsCompactAb (ModuleCat.of A A) := regularModule_isCompactAb A
+  let : IsCompactAb (ModuleCat.of A A) := regularModule_isCompactAb A
   exact isCompactAb_singleProjective_of_replacementData
     (C := ModuleCat.{u} A) (P := ModuleCat.of A A) (H := R)
 

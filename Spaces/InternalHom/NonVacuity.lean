@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.InternalHom.Pullback
 import Spaces.InternalHom.TensorHom
 import Spaces.NonVacuity
@@ -18,15 +21,14 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion of the statemen
 * **`Perf`, `IsPseudoCoherent`, `D_qc`, `D^+_qc`**: the zero object has all four
   (`Perf_of_isZero`, `IsPseudoCoherent_of_isZero`, `Dqc_of_isZero`, `DplusQc_of_isZero`).
 * **Invertibility of `ρ_f`** (hypothesis of `isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`):
-  it holds at a
-  perfect, for instance zero, first argument (`Tag08I3PerfectInput`).
+  it holds at a perfect, for instance zero, first argument (`Tag08I3PerfectInput`).
 
 The theorems below exhibit every hypothesis of
 `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`, `tensorSheafHomIso`,
 `isIso_qcHomPullbackMap_coheratorAdj_of_perf` and
-`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` at once.  Inputs used: the
-tagged inputs of the statements themselves, and `AffineQuasiSeparatedInput` (affine schemes are
-quasi-separated, `Spaces/Supported/Inputs.lean`) for the affine witness.
+`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` at once.  Inputs used: the tagged inputs of
+the statements themselves, and `AffineQuasiSeparatedInput` (affine schemes are quasi-separated,
+`Spaces/Supported/Inputs.lean`) for the affine witness.
 -/
 
 noncomputable section
@@ -65,8 +67,7 @@ theorem exists_coherator_affine (h0CR4 : Tag0CR4Input B S hS)
 
 /-- **Non-vacuity of Lemma 2.11** (`lem:internal_hom`) with its last sentence: on every space `X`
 with a coherator, `E = L = 0` meets every hypothesis of
-`tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`, with
-`R = qcHom adj E`. -/
+`tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`, with `R = qcHom adj E`. -/
 theorem tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity (h : Tag08F5Input B S hS)
     (h0A8A : Tag0A8AInput B S hS)
     {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q) :
@@ -91,8 +92,7 @@ theorem tensorSheafHomIso_nonVacuity (X : AlgebraicSpaces B S hS) (M : D B S hS 
 /-- **Non-vacuity of Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom1`) in GL26's setting: on the
 affine (quasi-compact, quasi-separated) space `X = h_{T₀}`, with `f = 𝟙`, `E = 0` perfect and
 `G = 0`, every hypothesis of `isIso_qcHomPullbackMap_coheratorAdj_of_perf` holds and the canonical
-morphism is an
-isomorphism. -/
+morphism is an isomorphism. -/
 theorem isIso_qcHomPullbackMap_coheratorAdj_of_perf_nonVacuity (h4 : Tag08F4Input B S hS) (h0A8A :
     Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (h0CR4 : Tag0CR4Input B S hS)
@@ -109,9 +109,9 @@ theorem isIso_qcHomPullbackMap_coheratorAdj_of_perf_nonVacuity (h4 : Tag08F4Inpu
       (Perf_of_isZero (isZero_zero _))⟩
 
 /-- **Non-vacuity of the conditional case (2)**
-(`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`): for every
-`f` and coherators, `E = G = 0` is pseudo-coherent, resp. in `D^+_qc`, and `ρ_f` is invertible at
-`(0, 0)` (`0` is perfect, `Tag08I3PerfectInput`). -/
+(`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`): for every `f` and coherators, `E = G = 0`
+is pseudo-coherent, resp. in `D^+_qc`, and `ρ_f` is invertible at `(0, 0)` (`0` is perfect,
+`Tag08I3PerfectInput`). -/
 theorem isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso_nonVacuity (h08I3 : Tag08I3PerfectInput
     B S hS) (f : Y ⟶ X) :
     IsPseudoCoherent X (zeroQc X).obj ∧ DplusQc X (zeroQc X).obj ∧

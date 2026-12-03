@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 
 /-!
@@ -70,8 +73,7 @@ over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y�
 onto that factor.
 
 Supersedes `RelativeFM.isRelPerfOver_baseChangeKernel_of_isNoetherianSpace` of
-`Paper/Statements.lean` (an interface rendering over
-an abstract base-change square).  No gap. -/
+`Paper/Statements.lean` (an interface rendering over an abstract base-change square).  No gap. -/
 def IsRelPerfOverBaseChangeKernelStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),

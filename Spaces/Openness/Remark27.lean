@@ -22,11 +22,10 @@ any of `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect ov
 ## What is proved
 
 * `isRelPerfOver_of_isEquivalenceOn_dqc`: **the case of `D_qc`, without Remark 2.6**: if
-  `Φ_K : D_qc(Y₁) ⟶ D_qc(Y₂)` is
-  an equivalence, then `K` is relatively perfect over each `Y_i`.  A lemma of the `Spaces`
-  closure, used in the proof of Theorem 12.9 (`thm:fm_locus_weak_approx`,
-  `Spaces/Openness/Theorem129.lean`), whose premises do not include Remark 2.6.  Remark 2.7
-  itself, with GL26's proof through Remark 2.6, is `Equivalences.isRelPerfOver_of_isEquivalenceOn`.
+  `Φ_K : D_qc(Y₁) ⟶ D_qc(Y₂)` is an equivalence, then `K` is relatively perfect over each `Y_i`.  A
+  lemma of the `Spaces` closure, used in the proof of Theorem 12.9 (`thm:fm_locus_weak_approx`,
+  `Spaces/Openness/Theorem129.lean`), whose premises do not include Remark 2.6.  Remark 2.7 itself,
+  with GL26's proof through Remark 2.6, is `Equivalences.isRelPerfOver_of_isEquivalenceOn`.
 
 ## Proof
 
@@ -47,10 +46,9 @@ By Corollary 1.4 (`cor:preservation`, `h14`) it suffices that `Φ_K(Perf(Y₁)) 
 ## Premises and inputs
 
 `h14 : Dbcoh.RelativelyPerfectIffPreservesStatement` (GL26 Corollary 1.4),
-`h61 : Dbcoh.Lemma61Statement` (GL26
-Lemma 6.1, proved by `Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero`),
-`ProperPushforwardMinusCohInput`
-and the tagged inputs of the lemmas quoted.
+`h61 : Dbcoh.ExistsIsGEIffHomShiftEqZeroStatement` (GL26 Lemma 6.1, proved by
+`Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero`), `ProperPushforwardMinusCohInput` and the tagged
+inputs of the lemmas quoted.
 
 ## Non-vacuity
 
@@ -80,7 +78,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Remark
 
-variable (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
+variable (h14 : RelativelyPerfectIffPreservesStatement B S hS)
+    (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
   (h06 : Tag06UQInput B S hS) (h09M8 : LP26.Tag09M8Input B S hS)
   (hsuppT : SupportTriangulatedInput B S hS) (h0AEC : Tag0AECInput B S hS)
@@ -109,8 +108,8 @@ include h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IK
 `f_i : Y_i ⟶ S'` be proper morphisms with `S'` Noetherian and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If
 `Φ_K` is an equivalence `D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`.
 
-From Corollary 1.4 (`h14`) and Lemma 6.1 (`h61`) (module docstring).  Remark 2.7 with GL26's
-proof is `Equivalences.isRelPerfOver_of_isEquivalenceOn`. -/
+From Corollary 1.4 (`h14`) and Lemma 6.1 (`h61`) (module docstring).  Remark 2.7 with GL26's proof
+is `Equivalences.isRelPerfOver_of_isEquivalenceOn`. -/
 theorem isRelPerfOver_of_isEquivalenceOn_dqc (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K)
     (hKe : IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K)) :

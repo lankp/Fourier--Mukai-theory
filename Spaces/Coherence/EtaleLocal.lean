@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Coherence.Inputs
 import Spaces.Conservative.Flat
 import Spaces.LP26.Inputs
@@ -38,9 +41,9 @@ Noetherian algebraic space is étale local), applied to the cohomology sheaves o
 ## Proof
 
 `Hⁿ(Lt^*E) ≅ t^*Hⁿ(E)` for `t` flat (`Conservative.homologyPullIsoOfIsFlat`).  Forward: `t^*` of a
-coherent module is coherent (`CoherentPullbackInput`) and `t^*0 = 0`.  Converse: `t^*F ≅ F|_U`
-for `t` étale (AxiomMath's `modulePullbackIsoEtaleModulePullback`, Stacks 03LW, in the closure),
-a quasi-coherent `F` with `F|_U` coherent is coherent (`CoherentEtaleChartInput`), and a
+coherent module is coherent (`CoherentPullbackInput`) and `t^*0 = 0`.  Converse: `t^*F ≅ F|_U` for
+`t` étale (AxiomMath's `modulePullbackIsoEtaleModulePullback`, Stacks 03LW, in the closure), a
+quasi-coherent `F` with `F|_U` coherent is coherent (`CoherentEtaleChartInput`), and a
 quasi-coherent `F` with `t^*F = 0` is zero for `t` flat and surjective
 (`Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`).
 

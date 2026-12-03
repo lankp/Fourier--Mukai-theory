@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Categories
 import StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleChartEquivalenceClosure
@@ -11,10 +14,14 @@ Conventions of `Spaces/AxiomMathInputs.lean` (CLAUDE.md rule 2, `results/STACKS_
 input is a `Prop` whose statement is the AxiomMath statement verbatim, discharged in
 `SpacesVerified` by the AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `CoherentPullbackInput` | 07UB (1) ⇔ (2), 03DO, 03GA (the pullback of a coherent module to a locally Noetherian space is coherent) | `AlgebraicGeometry.Space.isCoherent_modulePullback_of_hasEtaleLocalProperty` | `Spaces/CoherentModulePullback.lean` |
-| `CoherentEtaleChartInput` | 07UB (1) ⇔ (5) (coherence is tested on one surjective étale scheme chart) | `AlgebraicGeometry.Space.isCoherent_of_isCoherent_etaleModulePullback_chartToSpace` | `Spaces/CoherentSectionApproximation.lean` |
+* `CoherentPullbackInput` — Stacks: 07UB (1) ⇔ (2), 03DO, 03GA (the pullback of a coherent module to
+  a locally Noetherian space is coherent); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isCoherent_modulePullback_of_hasEtaleLocalProperty`; AxiomMath file:
+  `Spaces/CoherentModulePullback.lean`
+* `CoherentEtaleChartInput` — Stacks: 07UB (1) ⇔ (5) (coherence is tested on one surjective étale
+  scheme chart); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isCoherent_of_isCoherent_etaleModulePullback_chartToSpace`; AxiomMath
+  file: `Spaces/CoherentSectionApproximation.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)  The import
 closures of the two modules are outside the closure of `Spaces` (330 and 499 modules more, with

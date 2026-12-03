@@ -30,9 +30,9 @@ perfect over each `Y_i`.
   `Y_i ×_S U` (Proposition 12.8 and Theorem 6.16).
 * `isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq` (Theorem 12.9 as stated),
   and `isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase :
-  Statements.FMLocusIsOpenAndBaseChangeStatement`, from
-  the statements of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of
-  Theorem 6.16 and of `isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4, Lemma 6.1).
+  Statements.FMLocusIsOpenAndBaseChangeStatement`, from the statements of Lemma 12.2 and Theorem
+  12.3 (and the premises of Proposition 12.8, of Theorem 6.16 and of
+  `isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4, Lemma 6.1).
 * `isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq :
   Statements.FMLociIsOpenAndBaseChangeStatement`, from the statements of Theorem 12.9,
   Theorem 12.3 and Corollary 12.4.
@@ -103,10 +103,11 @@ theorem exists_representative_openSubspace {X : AlgebraicSpaces B S hS} (W : Set
 
 section Theorem
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
-  (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h67 : Lemma67Statement B S hS) (h32 : Conservative.Lemma32Statement B S hS)
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h67 : PerfectLocusIsOpenStatement B S hS)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS)
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -118,7 +119,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hF : BaseChange.FlatBaseChangeInput B S hS) (hpp : LP26.PerfectPullbackInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
-  (h54 : BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
+  (h54 : BoxGeneration.BoxObjIsCompactGeneratorQcStatement (B := B) (S := S) (hS := hS) hZ)
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hqcO : LP26.OpenSubspaceQuasiCompactInput B S hS)
@@ -129,9 +130,11 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h09JB : QuasiPerfect.Tag09JBInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
+  (h44 : QuasiAffinePushReflectsBoundedStatement B S hS hZ)
+  (htor : Mates.TorIndependentOfFlatInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS)
-  (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
+  (h14 : RelativelyPerfectIffPreservesStatement B S hS)
+  (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
   (h08IKl : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS)
@@ -177,11 +180,10 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
   h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle in
 /-- **The open neighbourhood of `FM(E)` on which `E` is relatively perfect** (GL26's proof of
-Theorem 12.9, `thm:fm_locus_weak_approx`): let `f_i : Y_i ⟶ S'` be proper flat with `S'`
-Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  There is an open `U ⊆ |S'|` with `FM(E) ⊆ U` such
-that, for the open subspace `j : U ⟶ S'`, `L(j')^*E` is relatively perfect over each
-`Y_i ×_{S'} U`.  `U = U₁ ∩ U₂` (Proposition 12.8); Remark 2.7
-(`isRelPerfOver_of_isEquivalenceOn_dqc`); Theorem 6.16,
+Theorem 12.9, `thm:fm_locus_weak_approx`): let `f_i : Y_i ⟶ S'` be proper flat with `S'` Noetherian
+and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  There is an open `U ⊆ |S'|` with `FM(E) ⊆ U` such that, for the
+open subspace `j : U ⟶ S'`, `L(j')^*E` is relatively perfect over each `Y_i ×_{S'} U`.
+`U = U₁ ∩ U₂` (Proposition 12.8); Remark 2.7 (`isRelPerfOver_of_isEquivalenceOn_dqc`); Theorem 6.16,
 (3) ⇒ (1). -/
 theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
@@ -257,14 +259,14 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle h122 h123 in
-/-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), from the statements of Lemma 12.2 (`h122`)
-and Theorem 12.3 (`h123`), with Remark 2.7 in the case of `D_qc`
-(`isRelPerfOver_of_isEquivalenceOn_dqc`, from
-Corollary 1.4, `h14`, and Lemma 6.1, `h61`): let `f_i : Y_i ⟶ S'` be proper flat morphisms
-with `S'` Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then (1) `FM(E)` is open in `|S'|`;
-(2) `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'`; and whether the fibre
-transform of `E` at a representative of a point is an equivalence does not depend on the
-representative.  `T` is any algebraic space (module docstring). -/
+/-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), from the statements of Lemma 12.2 (`h122`) and
+Theorem 12.3 (`h123`), with Remark 2.7 in the case of `D_qc`
+(`isRelPerfOver_of_isEquivalenceOn_dqc`, from Corollary 1.4, `h14`, and Lemma 6.1, `h61`): let
+`f_i : Y_i ⟶ S'` be proper flat morphisms with `S'` Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.
+Then (1) `FM(E)` is open in `|S'|`; (2) `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism
+`t : T ⟶ S'`; and whether the fibre transform of `E` at a representative of a point is an
+equivalence does not depend on the representative.  `T` is any algebraic space (module docstring).
+-/
 theorem isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq (hS' :
     IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
@@ -340,10 +342,11 @@ end Theorem
 
 section Statement
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
-  (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h67 : Lemma67Statement B S hS) (h32 : Conservative.Lemma32Statement B S hS)
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h67 : PerfectLocusIsOpenStatement B S hS)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS)
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -362,12 +365,14 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (hsuppT : SupportTriangulatedInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
   (h09JB : QuasiPerfect.Tag09JBInput B S hS)
-  (h54 : ∀ hZ, BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
+  (h54 : ∀ hZ, BoxGeneration.BoxObjIsCompactGeneratorQcStatement (B := B) (S := S) (hS := hS) hZ)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS) (hempty : LP26.SupportEmptyInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : ∀ hZ, Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
+  (h44 : ∀ hZ, QuasiAffinePushReflectsBoundedStatement B S hS hZ)
+  (htor : Mates.TorIndependentOfFlatInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS)
-  (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
+  (h14 : RelativelyPerfectIffPreservesStatement B S hS)
+  (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
   (h08IKl : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS)
@@ -376,15 +381,14 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
 include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb hPq h08IN hO hLE
   hGE hGEt hLEt hF hpp h08H4 hN hqs hex hqcO h06 h09M8 h073B h073B2 hsuppT h08F3 h0AEC h0AED
   h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61 hpush h08IKl h08HP hiso hle in
-/-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), as stated in `Spaces/Statements/Main.lean`,
-from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
-proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
-`E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in `|S'|` and commutes with arbitrary Noetherian base
-change.  The other premises are those of Proposition 12.8 (`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), of
-Theorem 6.16 (`Dbcoh.isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
+/-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), as stated in `Spaces/Statements/Main.lean`, from
+the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for proper flat morphisms
+`f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in
+`|S'|` and commutes with arbitrary Noetherian base change.  The other premises are those of
+Proposition 12.8 (`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), of Theorem 6.16
+(`Dbcoh.isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
 `Dbcoh.isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae`) and of Remark 2.7 for `D_qc`
-(`isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4,
-`h14`, and Lemma 6.1, `h61`). -/
+(`isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4, `h14`, and Lemma 6.1, `h61`). -/
 theorem isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase (h122 :
     FibreRepresentativeIndependenceStatement B S hS)
     (h123 : FMLociIsOpenStatement B S hS) : FMLocusIsOpenAndBaseChangeStatement B S hS :=

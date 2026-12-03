@@ -31,7 +31,7 @@ been constructed. -/
 noncomputable def canonicalFiltration {A : CochainComplex C ℤ}
     (D : CanonicalTruncationData A) : BoundedAboveFiltration A where
   B n := A.truncLE (n : ℤ)
-  isStrictlyLE n := inferInstance
+  isStrictlyLE _ := inferInstance
   step := D.step
   toA n := A.ιTruncLE (n : ℤ)
   step_toA := D.step_ι

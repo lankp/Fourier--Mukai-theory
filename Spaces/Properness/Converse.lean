@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Properness.Proposition62
 import Spaces.Dbcoh.Converse
 import Spaces.QuasiPerfectRest.Theorem518
@@ -19,15 +22,14 @@ pseudo-coherent, bounded above and `f`-quasi-perfect, then `E` is `f`-perfect.
   quasi-compact quasi-separated algebraic spaces (`IsQcqsHom` with `X` quasi-compact) and
   `E ∈ D_qc(Y)` pseudo-coherent, bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect.
 * `isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`: **Proposition 6.2, "⇐"**, as in GL26 (`f`
-  proper, `X`, `Y` Noetherian,
-  `E ∈ D^-_coh(Y)`).
+  proper, `X`, `Y` Noetherian, `E ∈ D^-_coh(Y)`).
 * `isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`: **Proposition 6.2**, first part
-  (`Proposition62Statement`), with
+  (`IsRelativelyPerfectIffIsQuasiPerfectStatement`), with
   `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded` for "⇒" and the
   boundedness.
 
 Everything is from tagged AxiomMath inputs, and, for "⇒", the statement
-`Proposition312_3_1Statement` (GL26 Proposition 3.12 (3) ⇒ (1), proved in `SpacesVerified`).
+`PerfOfTensorPointBoundedStatement` (GL26 Proposition 3.12 (3) ⇒ (1), proved in `SpacesVerified`).
 
 ## Proof of the last claim (GL26's)
 
@@ -37,19 +39,18 @@ Let `A ∈ D^b_qc(X)` and `M = E ⊗^L Lf^*A ∈ D_qc(Y)`.
 * `M` is bounded below, by GL26 Lemma 6.1 (`lem:boundedness_via_coaisle`) for a compact generator
   `G` of `D_qc(Y)`: by Theorem 5.18 (`QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`), with
   `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`,
-  `Hom(G[t], E ⊗^L Lf^*A) ≅ Hom(Rf_*(G[t] ⊗^L K₀), A) ≅ Hom(Rf_*(G ⊗^L K₀)[t], A)`,
-  and `Rf_*(G ⊗^L K₀)` is perfect (`K₀` is `f`-quasi-perfect, Lemma 5.10), hence in `D^{≤ c}` for
-  some `c`, while `A ∈ D^{≥ a}`: the group vanishes for `t > c - a`.
+  `Hom(G[t], E ⊗^L Lf^*A) ≅ Hom(Rf_*(G[t] ⊗^L K₀), A) ≅ Hom(Rf_*(G ⊗^L K₀)[t], A)`, and
+  `Rf_*(G ⊗^L K₀)` is perfect (`K₀` is `f`-quasi-perfect, Lemma 5.10), hence in `D^{≤ c}` for some
+  `c`, while `A ∈ D^{≥ a}`: the group vanishes for `t > c - a`.
 
 The "⇐" of the first part is the special case `E ∈ D^-_coh(Y)`
-(`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`):
-`D^-_coh` enters as "pseudo-coherent and bounded above" (Stacks 08IK).
+(`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`): `D^-_coh` enters as "pseudo-coherent and
+bounded above" (Stacks 08IK).
 
 ## Non-vacuity
 
 `Spaces/Properness/NonVacuity.lean` (`isQuasiPerfect_of_isRelativelyPerfect_nonVacuity`: Noetherian
-base, `f = 𝟙` proper,
-`E = 0 ∈ D^-_coh`, which is `f`-perfect and `f`-quasi-perfect).
+base, `f = 𝟙` proper, `E = 0 ∈ D^-_coh`, which is `f`-perfect and `f`-quasi-perfect).
 -/
 
 noncomputable section
@@ -187,7 +188,7 @@ theorem isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh (hZ : B.Contains (⊤
     ⟨hY.1, hY.2.1, hX.2.1, hf.2.1.2, isQuasiSeparated_of_isSeparated B S hS hf.1⟩ hX.1
     (isPseudoCoherent_of_dminusCoh h08IK hZ hY hE) ((DerivedCategory.isLE_iff E b).2 hb) hq
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08GK : Tag08GKInput B S hS) (hps : ProperFiniteTypeSupportInput B S hS)
   (hft : CoherentFiniteTypeInput B S hS) (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
   (hLE : AffinePushforwardLEInput B S hS) (hGE : PushforwardGEInput B S hS)
@@ -196,17 +197,15 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
 include hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt hT
   h08F3 h09M8 hsuppT h0AEC h0GFD hsum I hPQs hle h08IK h312 h08GK hps hft hO hLE hGE hLEt in
 /-- **Proposition 6.2** (`prop:stacky_all_coincide`), first part, as stated in GL26
-(`Proposition62Statement`; the last claim is `isRelativelyPerfect_of_isQuasiPerfect`): for a
-proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
-`E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`.
-"⇒" and the boundedness:
+(`IsRelativelyPerfectIffIsQuasiPerfectStatement`; the last claim is
+`isRelativelyPerfect_of_isQuasiPerfect`): for a proper morphism `f : Y ⟶ X` of Noetherian algebraic
+spaces and `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then
+`E ∈ D^b_coh(Y)`. "⇒" and the boundedness:
 `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded` (Lemma 5.7; `h312`,
-GL26
-Proposition 3.12 (3) ⇒ (1), is proved in `SpacesVerified`).  "⇐":
-`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`.
-Otherwise tagged AxiomMath inputs only. -/
-theorem isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh : Proposition62Statement (B := B) (S := S)
-    (hS := hS) := by
+GL26 Proposition 3.12 (3) ⇒ (1), is proved in `SpacesVerified`).  "⇐":
+`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`.  Otherwise tagged AxiomMath inputs only. -/
+theorem isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh :
+    IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS) := by
   intro hZ Y X f hX hY hf E hE
   have hmp := isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IK
       h08GK hps hft hpt h08FA h08F5

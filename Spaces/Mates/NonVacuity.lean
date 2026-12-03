@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.BaseChange
 import Spaces.Statements.NonVacuity
 
@@ -8,10 +11,10 @@ import Spaces.Statements.NonVacuity
 CLAUDE.md, verification step 5, for GL26 Lemma 2.13 and Lemmas 7.19, 7.20, 7.21 over
 algebraic spaces (`Spaces/Mates/Qcqs.lean`, `Spaces/Mates/BaseChange.lean`).
 
-* The category `Sp` of quasi-compact quasi-separated algebraic spaces is not empty: over an
-  affine, locally Noetherian base scheme `S` (e.g. `Spec k`) it contains the base space
-  (`baseSp`).  `dqcPullPushData` carries no hypothesis besides its two tagged inputs, and `D_qc(X)`
-  contains a zero object (`Spaces.Dqc_of_isZero`).
+* The category `Sp` of quasi-compact quasi-separated algebraic spaces is not empty: over an affine,
+  locally Noetherian base scheme `S` (e.g. `Spec k`) it contains the base space (`baseSp`).
+  `dqcPullPushData` carries no hypothesis besides its two tagged inputs, and `D_qc(X)` contains a
+  zero object (`Spaces.Dqc_of_isZero`).
 * For every `X` in `Sp`, the identity square on `X` is fibered (`isPullback_id`), its edge
   `q = 𝟙` is étale (AxiomMath's `isEtale_of_isIso`), and it is Tor independent (`torIndep_id`,
   from the tagged input "flat ⟹ Tor independent"): the hypotheses of `isIso_theta_of_isEtale`,

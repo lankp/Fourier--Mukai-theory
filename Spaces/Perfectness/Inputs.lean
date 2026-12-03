@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.AffineArtinian
 import StacksFrontier.AlgebraicGeometry.Spaces.Limits.DescendingFiniteTypeLimitImage
@@ -15,13 +18,22 @@ statement is AxiomMath's verbatim, with the conventions of `Spaces/AxiomMathInpu
 (CLAUDE.md rule 2, `results/STACKS_POLICY.md`); `SpacesVerified` discharges each by the
 AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `AffinePushforwardLEInput` | 08D5 (2), affine case (073H) | `AlgebraicGeometry.Space.isLE_derivedModulePushforward_obj_of_isAffineHom` | `Spaces/AffineDerivedPushforwardUpperBound.lean` |
-| `PushforwardGEInput` | — (`Rf_*` is left t-exact) | `AlgebraicGeometry.Space.isGE_obj_of_isRightDerivedFunctor_modulePushforward` | `Spaces/AffineDerivedPushforwardQuasicoherentCohomology.lean` |
-| `Tag068VInput` | 068V on a quasi-compact space | `AlgebraicGeometry.Space.isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology` | `Spaces/PseudoCoherent/SingleDegreeFreeFieldPoints.lean` |
-| `PerfectTensorGEInput` | — (cf. 08G8, 0BCD) | `AlgebraicGeometry.Space.exists_isGE_smallEtaleDerivedTensor_of_isPerfect` | `Spaces/Perfect/DetectingBoundedBelow.lean` |
-| `PerfectTensorLEInput` | — (cf. 08G8) | `AlgebraicGeometry.Space.exists_isLE_smallEtaleDerivedTensor_of_isPerfect_of_isLE` | `Spaces/Perfect/DetectingBoundedBelow.lean` |
+* `AffinePushforwardLEInput` — Stacks: 08D5 (2), affine case (073H); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isLE_derivedModulePushforward_obj_of_isAffineHom`; AxiomMath file:
+  `Spaces/AffineDerivedPushforwardUpperBound.lean`
+* `PushforwardGEInput` — Stacks: — (`Rf_*` is left t-exact); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isGE_obj_of_isRightDerivedFunctor_modulePushforward`; AxiomMath file:
+  `Spaces/AffineDerivedPushforwardQuasicoherentCohomology.lean`
+* `Tag068VInput` — Stacks: 068V on a quasi-compact space; AxiomMath declaration (in
+  `AlgebraicGeometry.Space`):
+  `isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology`;
+  AxiomMath file: `Spaces/PseudoCoherent/SingleDegreeFreeFieldPoints.lean`
+* `PerfectTensorGEInput` — Stacks: — (cf. 08G8, 0BCD); AxiomMath declaration:
+  `AlgebraicGeometry.Space.exists_isGE_smallEtaleDerivedTensor_of_isPerfect`; AxiomMath file:
+  `Spaces/Perfect/DetectingBoundedBelow.lean`
+* `PerfectTensorLEInput` — Stacks: — (cf. 08G8); AxiomMath declaration:
+  `AlgebraicGeometry.Space.exists_isLE_smallEtaleDerivedTensor_of_isPerfect_of_isLE`; AxiomMath
+  file: `Spaces/Perfect/DetectingBoundedBelow.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`; "—": the
 AxiomMath declaration carries no Stacks tag.)  The five AxiomMath files lie outside the import

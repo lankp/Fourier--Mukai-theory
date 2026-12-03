@@ -19,7 +19,6 @@ universe v u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -118,8 +117,7 @@ noncomputable def derivedFreeCoproductData
   rw [← Category.assoc, h₁]
   dsimp [presK, presSingle, eD]
   dsimp [K, R]
-  simp only [Iso.symm_hom, Discrete.natIsoFunctor_hom_app, NatTrans.id_app,
-    Category.id_comp]
+  simp only [Category.id_comp]
   rw [← Functor.map_comp]
   dsimp [R] at h₂
   change cc.ι.app ⟨i⟩ ≫ e₂.hom = freeBasisMap A i at h₂
@@ -137,8 +135,9 @@ lemma derivedCoproductSingleFreeIso_injection (A : Type u) [CommRing A]
       (fun _ : ι => (HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).obj
         (ModuleCat.of A A))).inj i ≫
       (derivedCoproductSingleFreeIso A ι).hom =
-        DerivedCategory.Q.map ((HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).map
-          (freeBasisMap A i)) :=
+        DerivedCategory.Q.map
+          ((HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).map
+            (freeBasisMap A i)) :=
   (derivedFreeCoproductData A ι).injection i
 
 
@@ -202,15 +201,15 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
   intro F hF
   let H0 := DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0
   let M : Type u := H0.obj F.obj
-  letI : F.obj.IsLE 0 := (DerivedCategory.TStructure.t.le_iff_isLE F.obj 0).mp hF
+  let : F.obj.IsLE 0 := (DerivedCategory.TStructure.t.le_iff_isLE F.obj 0).mp hF
   obtain ⟨K, hK, ⟨eFK⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE F.obj 0
-  letI : K.IsStrictlyLE 0 := hK
+  let : K.IsStrictlyLE 0 := hK
   let ρ : (ModuleCat.free A).obj M ⟶ H0.obj F.obj :=
     freeLinearCombination A (H0.obj F.obj)
-  letI : Epi ρ := by
+  let : Epi ρ := by
     dsimp [ρ]
     infer_instance
-  letI : Projective ((ModuleCat.free A).obj M) := inferInstance
+  let : Projective ((ModuleCat.free A).obj M) := inferInstance
   obtain ⟨ψ, hψ⟩ := FreeDerivedCoverM1.exists_derived_from_single_projective K eFK.symm ρ
   have hψepi : Epi (H0.map ψ) := by
     rw [← hψ]
@@ -225,7 +224,7 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
   let S := Spaltenstein.affineSpaltensteinInput A
   let R := fun i : M => S.resolution (coneData A (f ^ n i)).obj
   let K' : M → CochainComplex (ModuleCat.{u} A) ℤ := fun i => (R i).complex
-  letI : ∀ i : M, (K' i).IsKProjective := fun i => (R i).isKProjective
+  let : ∀ i : M, (K' i).IsKProjective := fun i => (R i).isKProjective
   let t : Cofan (fun i : M => DerivedCategory.Q.obj (K' i)) :=
     Cofan.mk F.obj (fun i => (R i).iso.hom ≫ β i)
   let α : (RelativeFM.DerivedCoproducts.derivedCoproductCofan K').pt ⟶ F.obj :=
@@ -237,7 +236,7 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
     intro i
     dsimp [Kreg]
     exact CochainComplex.isKProjective_of_projective _ 0
-  letI := hKreg
+  let := hKreg
   let tq : Cofan (fun i : M => DerivedCategory.Q.obj (Kreg i)) :=
     Cofan.mk (RelativeFM.DerivedCoproducts.derivedCoproductCofan K').pt (fun i =>
       (coneData A (f ^ n i)).second ≫ (R i).iso.inv ≫
@@ -268,7 +267,7 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
           (RelativeFM.DerivedCoproducts.derivedCoproductCofan K').inj i from rfl]
         rw [Category.assoc, Category.assoc,
           RelativeFM.DerivedCoproducts.derivedCoproductDesc_fac]
-        simp [t, Category.assoc]
+        simp [t]
     simp [qfree]
   let P₀ : ObjectProperty (AffineD A) := shiftInterval (supportedGenerator A f).obj 0 0
   have hmem (i : M) : Coprod P₀ (DerivedCategory.Q.obj (K' i)) := by
@@ -297,9 +296,9 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
     exact ObjectProperty.le_retractClosure _ E hEcop
   have hEb : (Recollement.AssemblyM6.affineDZStandardTStructure A f).le 0 E := by
     let t₀ := Recollement.AssemblyM6.affineDZStandardTStructure A f
-    letI (J : Type (u + 1)) : (t₀.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
+    let (J : Type (u + 1)) : (t₀.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
       TStructure.le_isClosedUnderColimitsOfShape t₀ 0 (Discrete J)
-    letI : (t₀.le 0).IsTriangulatedClosed₂ := TStructure.le_isTriangulatedClosed₂ t₀ 0
+    let : (t₀.le 0).IsTriangulatedClosed₂ := TStructure.le_isTriangulatedClosed₂ t₀ 0
     refine Coprod.le (Q := t₀.le 0) ?_ E hEcop
     rintro Y ⟨k, hk₀, hk₁, ⟨e⟩⟩
     have hk : k = 0 := by omega
@@ -310,7 +309,7 @@ theorem principalSupportedH0Cover (A : Type u) [CommRing A] (f : A) :
   let qfree' : E ⟶ F := (affineDZι A f).preimage α
   refine ⟨E, qfree', hEnv, hEb, ?_⟩
   have hαepi : Epi (H0.map α) := by
-    letI : Epi (H0.map ψ) := hψepi
+    let : Epi (H0.map ψ) := hψepi
     exact epi_of_epi_fac (f := H0.map qfree) (g := H0.map α) (h := H0.map ψ)
       (by rw [← Functor.map_comp, ← hfactor])
   change Epi (H0.map ((affineDZι A f).map qfree'))

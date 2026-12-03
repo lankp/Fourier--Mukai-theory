@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.QCohSerre
 import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
 
@@ -67,17 +70,17 @@ theorem isQuasicoherent_X₂_spec_of_shortExact_of_surjective
     (hS : S.ShortExact) [S.X₁.IsQuasicoherent] [S.X₃.IsQuasicoherent]
     (hg : Function.Surjective ((moduleSpecΓFunctor (R := R)).map S.g)) :
     S.X₂.IsQuasicoherent := by
-  letI : IsIso S.X₁.fromTildeΓ :=
+  let : IsIso S.X₁.fromTildeΓ :=
     Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent S.X₁
-  letI : IsIso S.X₃.fromTildeΓ :=
+  let : IsIso S.X₃.fromTildeΓ :=
     Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent S.X₃
-  letI : (moduleSpecΓFunctor (R := R)).PreservesZeroMorphisms :=
+  let : (moduleSpecΓFunctor (R := R)).PreservesZeroMorphisms :=
     moduleSpecΓFunctor_preservesZeroMorphisms R
-  letI : PreservesFiniteLimits (moduleSpecΓFunctor (R := R)) :=
+  let : PreservesFiniteLimits (moduleSpecΓFunctor (R := R)) :=
     moduleSpecΓFunctor_preservesFiniteLimits R
-  letI : (moduleSpecΓFunctor (R := R)).IsRightAdjoint :=
+  let : (moduleSpecΓFunctor (R := R)).IsRightAdjoint :=
     moduleSpecΓFunctor_isRightAdjoint R
-  letI : (moduleSpecΓFunctor (R := R)).Additive :=
+  let : (moduleSpecΓFunctor (R := R)).Additive :=
     (moduleSpecΓFunctor (R := R)).additive_of_preserves_binary_products
   have hΓ : (S.map (moduleSpecΓFunctor (R := R))).ShortExact := by
     have h := (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
@@ -127,8 +130,8 @@ theorem isQuasicoherent_X₂_spec_of_shortExact
     {S : ShortComplex (Spec R).Modules} (hS : S.ShortExact)
     (h₁ : S.X₁.IsQuasicoherent) (h₃ : S.X₃.IsQuasicoherent) :
     S.X₂.IsQuasicoherent := by
-  letI : S.X₁.IsQuasicoherent := h₁
-  letI : S.X₃.IsQuasicoherent := h₃
+  let : S.X₁.IsQuasicoherent := h₁
+  let : S.X₃.IsQuasicoherent := h₃
   exact isQuasicoherent_X₂_spec_of_shortExact_of_surjective
     (R := R) (S := S) hS (H.surjective (R := R) S hS h₁ h₃)
 
@@ -140,8 +143,8 @@ theorem isQuasicoherent_X₂_affine_of_shortExact
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
     (h₁ : S.X₁.IsQuasicoherent) (h₃ : S.X₃.IsQuasicoherent) :
     S.X₂.IsQuasicoherent := by
-  letI : S.X₁.IsQuasicoherent := h₁
-  letI : S.X₃.IsQuasicoherent := h₃
+  let : S.X₁.IsQuasicoherent := h₁
+  let : S.X₃.IsQuasicoherent := h₃
   let F := Scheme.Modules.restrictFunctor X.isoSpec.inv
   have hSF : (S.map F).ShortExact := hS.map_of_exact F
   have h₁F : (S.map F).X₁.IsQuasicoherent := by
@@ -162,8 +165,8 @@ theorem quasiCoherent_isClosedUnderExtensions
     (quasiCoherent X).IsClosedUnderExtensions where
   prop_X₂_of_shortExact {S} hS h₁ h₃ := by
     refine (isQuasicoherent_iff_forall_affineOpens S.X₂).2 fun U ↦ ?_
-    letI : S.X₁.IsQuasicoherent := h₁
-    letI : S.X₃.IsQuasicoherent := h₃
+    let : S.X₁.IsQuasicoherent := h₁
+    let : S.X₃.IsQuasicoherent := h₃
     let F := Scheme.Modules.restrictFunctor U.val.ι
     have hSF : (S.map F).ShortExact := hS.map_of_exact F
     have h₁F : (S.map F).X₁.IsQuasicoherent := by
@@ -195,8 +198,8 @@ theorem affineExtensionSurjectivityInput_of_extensionClosure
     (H : ∀ (R : CommRingCat.{u}), (quasiCoherent (Spec R)).IsClosedUnderExtensions) :
     AffineExtensionSurjectivityInput.{u} where
   surjective S hS h₁ h₃ := by
-    letI : S.X₃.IsQuasicoherent := h₃
-    letI : S.X₂.IsQuasicoherent := (H _).prop_X₂_of_shortExact hS h₁ h₃
+    let : S.X₃.IsQuasicoherent := h₃
+    let : S.X₂.IsQuasicoherent := (H _).prop_X₂_of_shortExact hS h₁ h₃
     have hΓ := shortExact_map_moduleSpecΓFunctor_of_isQuasicoherent hS
     exact (ModuleCat.epi_iff_surjective _).mp hΓ.epi_g
 
@@ -220,7 +223,7 @@ theorem quasiCoherent_affine_isClosedUnderCoproducts
     rintro M ⟨c⟩
     let F := Scheme.Modules.restrictFunctor X.isoSpec.inv
     apply (isQuasicoherent_restrict_iff_of_isIso M X.isoSpec.inv).1
-    letI : (quasiCoherent (Spec Γ(X, ⊤))).IsClosedUnderColimitsOfShape
+    let : (quasiCoherent (Spec Γ(X, ⊤))).IsClosedUnderColimitsOfShape
         (Discrete ι) := quasiCoherent_spec_isClosedUnderCoproducts Γ(X, ⊤) ι
     apply (quasiCoherent (Spec Γ(X, ⊤))).prop_of_isColimit
       (isColimitOfPreserves F c.isColimit)
@@ -239,7 +242,7 @@ theorem quasiCoherent_isClosedUnderCoproducts
     rintro M ⟨c⟩
     refine (isQuasicoherent_iff_forall_affineOpens M).2 fun U ↦ ?_
     let F := Scheme.Modules.restrictFunctor U.val.ι
-    letI := quasiCoherent_affine_isClosedUnderCoproducts U.val.toScheme ι
+    let := quasiCoherent_affine_isClosedUnderCoproducts U.val.toScheme ι
     apply (quasiCoherent U.val.toScheme).prop_of_isColimit
       (isColimitOfPreserves F c.isColimit)
     intro j
@@ -252,7 +255,7 @@ scheme, unconditionally. -/
 theorem isQuasicoherent_biprod {X : Scheme.{u}} (M N : X.Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent] [HasBinaryBiproduct M N] :
     (M ⊞ N).IsQuasicoherent := by
-  letI : (quasiCoherent X).IsClosedUnderColimitsOfShape
+  let : (quasiCoherent X).IsClosedUnderColimitsOfShape
       (Discrete WalkingPair) :=
     ((quasiCoherent X).isClosedUnderColimitsOfShape_iff_of_equivalence
       (Discrete.equivalence Equiv.ulift.{u, 0}.symm)).2

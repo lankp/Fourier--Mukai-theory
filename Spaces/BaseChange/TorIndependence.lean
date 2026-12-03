@@ -15,11 +15,14 @@ LP26 Lemma 5.7 (`lem:qcqs_open_pushforward`, `Spaces/LP26/OpenPushforward.lean`)
 `Prop` whose statement is the AxiomMath statement verbatim, discharged in `SpacesVerified` by the
 AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag08IRInput` | 08IR | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` | `Spaces/SmallEtaleDerivedTorIndependentBaseChange.lean` |
-| `TorIndependentOfFlatInput` | (a flat morphism is Tor independent of every morphism; cf. 08IP) | `AlgebraicGeometry.Space.torIndependent_of_isFlat_left` | `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean` |
-| `TorIndependentSymmInput` | (08IP is symmetric) | `AlgebraicGeometry.Space.TorIndependent.symm` | `Spaces/TorIndependenceComp.lean` |
+* `Tag08IRInput` — Stacks: 08IR; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent`; AxiomMath file:
+  `Spaces/SmallEtaleDerivedTorIndependentBaseChange.lean`
+* `TorIndependentOfFlatInput` — Stacks: (a flat morphism is Tor independent of every morphism; cf.
+  08IP); AxiomMath declaration: `AlgebraicGeometry.Space.torIndependent_of_isFlat_left`; AxiomMath
+  file: `Spaces/Perfect/ProperFlatSingleDegreeRankLocus.lean`
+* `TorIndependentSymmInput` — Stacks: (08IP is symmetric); AxiomMath declaration:
+  `AlgebraicGeometry.Space.TorIndependent.symm`; AxiomMath file: `Spaces/TorIndependenceComp.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 

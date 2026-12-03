@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Functors
 
 /-!
@@ -13,12 +16,18 @@ said in the docstring), and which `SpacesVerified` discharges by the AxiomMath d
 names.  A result of `Spaces` that takes one of these as a hypothesis is conditional on it
 until then.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag06UQInput` | 06UQ | `AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory` | `Spaces/QuasicoherentWeakSerre.lean` |
-| `Tag08F4Input` | 08F4 | `AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback` | `Spaces/QuasicoherentDerivedPullback.lean` |
-| `Tag08F5Input` | 08F5 | `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor` | `Spaces/QuasicoherentDerivedTensorClosed.lean` |
-| `Tag08FAInput` | 08FA (1) | `AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj` | `Spaces/QuasicoherentDerivedDirectImage.lean` |
+* `Tag06UQInput` — Stacks: 06UQ; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory`; AxiomMath file:
+  `Spaces/QuasicoherentWeakSerre.lean`
+* `Tag08F4Input` — Stacks: 08F4; AxiomMath declaration:
+  `AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback`; AxiomMath file:
+  `Spaces/QuasicoherentDerivedPullback.lean`
+* `Tag08F5Input` — Stacks: 08F5; AxiomMath declaration:
+  `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor`; AxiomMath file:
+  `Spaces/QuasicoherentDerivedTensorClosed.lean`
+* `Tag08FAInput` — Stacks: 08FA (1); AxiomMath declaration:
+  `AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj`; AxiomMath file:
+  `Spaces/QuasicoherentDerivedDirectImage.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 

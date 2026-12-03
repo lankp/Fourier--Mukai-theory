@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.AppendixA.Support
 import Spaces.Dbcoh.Inputs
 import Spaces.Properness.Lemma57
@@ -31,8 +34,7 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
   `Rf_* D^b_coh(Y) ⊆ D^b_coh(X)` (Stacks 08GK; the support of a coherent module on `Y` is proper
   over `X` because `f` is).
 * **Lemma 6.12** (`lem:pushforward_coherent_support_is_image`), `dbCohSupported_push_of_isProper`:
-  for `f : Y ⟶ X`
-  proper with `X` Noetherian and `Z ⊆ |Y|` closed,
+  for `f : Y ⟶ X` proper with `X` Noetherian and `Z ⊆ |Y|` closed,
   `Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)`.
 * `isProperHom_fst`, `isProperHom_snd`, `isNoetherianSpace_of_isProperHom`: permanence.
 
@@ -41,19 +43,18 @@ pseudo-coherent objects of `D_qc(X)` (GL26 §2.2).
 * `D^b_{coh,Z}(X)` is `DbCohSupported X Z`: `D^b_coh(X)` with `Supp(E) ⊆ Z` (`Spaces.supp`, GL26
   §2.2 `sec:preliminaries_stacks_support`).
 * In `dbCohSupported_push_of_isProper`, `Y` Noetherian is not assumed: it follows from `X`
-  Noetherian and `f` proper
-  (`isNoetherianSpace_of_isProperHom`).
+  Noetherian and `f` proper (`isNoetherianSpace_of_isProperHom`).
 
 ## Inputs
 
-`LP26.Tag08IKInput`, `LP26.Tag08HPInput`, `LP26.Tag073BInput`,
-`LP26.OpenSubspaceQuasiCompactInput`, `LP26.PerfectQcohInput`, `LP26.CoherentOfIsoInput`,
-`LP26.Tag0AFJInput`, `Tag08F5Input`, and the inputs of `Spaces/Dbcoh/Inputs.lean`
-(`TensorIsLEInput`, `Properness.PerfectTensorPseudoCoherentInput`, `Properness.Tag08GKInput`,
-`Properness.ProperFiniteTypeSupportInput`, `Properness.CoherentFiniteTypeInput`, `ProperNoetherianInput`).  Stability of
-properness under base change (Stacks 04WP) and "universally closed ⇒ closed" are AxiomMath's
-`isProper_isStableUnderBaseChange` and `isClosedMap_pointsMap_of_pullback_fst_id`, in the import
-closure.
+`LP26.Tag08IKInput`, `LP26.Tag08HPInput`, `LP26.Tag073BInput`, `LP26.OpenSubspaceQuasiCompactInput`,
+`LP26.PerfectQcohInput`, `LP26.CoherentOfIsoInput`, `LP26.Tag0AFJInput`, `Tag08F5Input`, and the
+inputs of `Spaces/Dbcoh/Inputs.lean` (`TensorIsLEInput`,
+`Properness.PerfectTensorPseudoCoherentInput`, `Properness.Tag08GKInput`,
+`Properness.ProperFiniteTypeSupportInput`, `Properness.CoherentFiniteTypeInput`,
+`ProperNoetherianInput`).  Stability of properness under base change (Stacks 04WP) and "universally
+closed ⇒ closed" are AxiomMath's `isProper_isStableUnderBaseChange` and
+`isClosedMap_pointsMap_of_pullback_fst_id`, in the import closure.
 -/
 
 noncomputable section
@@ -205,7 +206,8 @@ attribute [local instance] isGrothendieckAbelian_modules
 attribute [local instance 5000] modulePushforward_additive
 
 variable (h08IK : LP26.Tag08IKInput B S hS) (h08GK : Properness.Tag08GKInput B S hS)
-  (hps : Properness.ProperFiniteTypeSupportInput B S hS) (hft : Properness.CoherentFiniteTypeInput B S hS)
+  (hps : Properness.ProperFiniteTypeSupportInput B S hS)
+  (hft : Properness.CoherentFiniteTypeInput B S hS)
   (hN : ProperNoetherianInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
   {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
   (hf : IsProperHom f)

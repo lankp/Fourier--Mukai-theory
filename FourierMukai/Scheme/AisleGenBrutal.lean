@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.SpecialDirectLimits
 import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 
@@ -53,7 +56,7 @@ lemma stupidTrunc_d_eq (K : CochainComplex C ℤ)
     HomologicalComplex.restriction_d_eq _ _ rfl rfl]
   simp only [HomologicalComplex.stupidTruncXIso]
   simp only [Iso.trans_hom, Iso.trans_inv]
-  simp [HomologicalComplex.restrictionXIso, Category.assoc]
+  simp [HomologicalComplex.restrictionXIso]
 
 lemma brutalGE_d (K : CochainComplex C ℤ) {a i j : ℤ} (hi : a ≤ i) (hj : a ≤ j) :
     (brutalGE K a).d i j =
@@ -158,7 +161,8 @@ noncomputable def singleSectionHom (K : CochainComplex C ℤ) (a i : ℤ) :
 
 @[simp]
 lemma brutalGEToSingle_f_self (K : CochainComplex C ℤ) (a : ℤ) [K.IsStrictlyGE a] :
-    (brutalGEToSingle K a).f a = (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) a _).inv := by
+    (brutalGEToSingle K a).f a =
+      (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) a _).inv := by
   simp [brutalGEToSingle, HomologicalComplex.mkHomToSingle_f]
 
 lemma brutalGEToSingle_f_of_ne (K : CochainComplex C ℤ) (a i : ℤ) [K.IsStrictlyGE a]
@@ -201,10 +205,10 @@ noncomputable def brutalGESplitting (K : CochainComplex C ℤ) (a : ℤ) [K.IsSt
         (brutalGEToSingle K a).f i ≫ singleSectionHom K a i = 𝟙 _
       rw [brutalGEToSingle_f_of_ne K a i hia, zero_comp, add_zero]
       change brutalGERetractionHom K (a + 1) i ≫ brutalGEιHom K (a + 1) i = 𝟙 _
-      simp [brutalGERetractionHom, brutalGEιHom, hi, Category.assoc]
+      simp [brutalGERetractionHom, brutalGEιHom, hi]
     · by_cases hia : i = a
       · subst i
-        simp [brutalGEShortComplex, brutalGERetractionHom, brutalGEιHom,
+        simp [brutalGEShortComplex, brutalGERetractionHom,
           singleSectionHom, HomologicalComplex.singleObjXSelf,
           HomologicalComplex.singleObjXIsoOfEq]
       · have hzero : IsZero (K.X i) := K.isZero_of_isStrictlyGE a i (by omega)

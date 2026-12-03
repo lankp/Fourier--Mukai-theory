@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Supported.Preferred
 import Spaces.QuasiPerfect.Inputs
 import Spaces.Perfectness.Inputs
@@ -21,8 +24,7 @@ there is `i ≥ 0` with `Hom(G[-t], E) = 0` for all `t ≥ i`.
 ## What is proved
 
 * `exists_isGE_iff_hom_shift_eq_zero`: the equivalence (1) ⟺ (2), for **every** closed `Z` with
-  quasi-compact
-  complement, as stated.
+  quasi-compact complement, as stated.
 * `exists_isLE_iff_hom_shift_neg_eq_zero`: the `D^-` clause, for `Z = |X|` (GL26 writes
   `D^-_qc(X)`).
 
@@ -246,7 +248,8 @@ theorem exists_isLE_iff_hom_shift_neg_eq_zero (h0AED : Tag0AEDInput B S hS) (h0G
   · rintro ⟨b, hb⟩
     exact homShiftNeg_eq_zero_of_isLE X h09MB hXqc hZ hXqs G E hGc b hb
   · rintro ⟨i, -, hi⟩
-    have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD X hXqc hZ hXqs Set.univ hT hTc G hGp hGg
+    have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD X hXqc hZ hXqs
+      Set.univ hT hTc G hGp hGg
     have hle := triangEnvelope_le_highHomVanishing E (G := G) ⟨i, hi⟩
     let ι := ιZ X Set.univ
     have hι := fullyFaithfulιZ X Set.univ

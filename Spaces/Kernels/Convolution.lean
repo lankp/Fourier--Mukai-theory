@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Kernels.Basic
 
 /-!
@@ -7,8 +10,8 @@ import Spaces.Kernels.Basic
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.5,
 `sec:funct_on_kernel`.  Let `f_i : Y_i → S` (`i = 1, 2, 3`) be morphisms of algebraic spaces with
 `f₂` proper, and `K₁ ∈ D_qc(Y₁ ×_S Y₂)`, `K₂ ∈ D_qc(Y₂ ×_S Y₃)`.  The **convolution**
-`K₂ ⋆ K₁ = Rp₁₃_*(Lp₁₂^*K₁ ⊗^L Lp₂₃^*K₂) ∈ D_qc(Y₁ ×_S Y₃)` (`convolution`), and **Lemma 2.26**:
-if moreover `f₁` is proper and flat, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc`
+`K₂ ⋆ K₁ = Rp₁₃_*(Lp₁₂^*K₁ ⊗^L Lp₂₃^*K₂) ∈ D_qc(Y₁ ×_S Y₃)` (`convolution`), and **Lemma 2.26**: if
+moreover `f₁` is proper and flat, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc`
 (`nonempty_transformOver_comp_iso_convolution_of_isProper`).
 
 ## Proof
@@ -19,20 +22,20 @@ whose proof uses the projection formula (Stacks 08IN) and flat base change (Stac
 `setup:fm_cube_pullback`), `r₂, r₃` those of `Y₂₃`, `s₁, s₃` those of `Y₁₃` and
 `Y₁₂₃ = Y₁₂ ×_{Y₂} Y₂₃` (`triple`), for `E ∈ D_qc(Y₁)`:
 
-`Φ_{K₂}Φ_{K₁}E = Rr₃_*(Lr₂^*Rq₂_*(Lq₁^*E ⊗ K₁) ⊗ K₂)`
-`  ⟶ Rr₃_*(Rp₂₃_*Lp₁₂^*(Lq₁^*E ⊗ K₁) ⊗ K₂)` (base change for the cartesian square `Y₁₂₃`, `q₂` flat)
+`Φ_{K₂}Φ_{K₁}E = Rr₃_*(Lr₂^*Rq₂_*(Lq₁^*E ⊗ K₁) ⊗ K₂)` `  ⟶ Rr₃_*(Rp₂₃_*Lp₁₂^*(Lq₁^*E ⊗ K₁) ⊗ K₂)`
+(base change for the cartesian square `Y₁₂₃`, `q₂` flat)
 `  ⟶ Rr₃_*Rp₂₃_*(Lp₁₂^*(Lq₁^*E ⊗ K₁) ⊗ Lp₂₃^*K₂)` (projection formula for `p₂₃`)
 `  ≅ Rs₃_*Rp₁₃_*(Lp₁₃^*Ls₁^*E ⊗ (Lp₁₂^*K₁ ⊗ Lp₂₃^*K₂))` (07A4, associativity, 0D6D, 0D6E)
-`  ⟵ Rs₃_*(Ls₁^*E ⊗ Rp₁₃_*(Lp₁₂^*K₁ ⊗ Lp₂₃^*K₂)) = Φ_{K₂⋆K₁}E` (symmetry, projection formula for `p₁₃`).
+`  ⟵ Rs₃_*(Ls₁^*E ⊗ Rp₁₃_*(Lp₁₂^*K₁ ⊗ Lp₂₃^*K₂)) = Φ_{K₂⋆K₁}E` (symmetry, projection formula for
+`p₁₃`).
 
 Both comparisons are natural transformations on all of `D(𝒪_{Y₁})`: the left one is written out in
 the proof of `nonempty_transformOver_comp_iso_convolution_of_isProper` (see the note before
-`convLeft₀`), the right one is `convRight`.  They
-are invertible at objects of `D_qc(Y₁)` (in
-`nonempty_transformOver_comp_iso_convolution_of_isProper`, and `isIso_convRight_app`).  The
-morphism conditions: `q₂` is a base change of `f₁`, hence flat, quasi-compact and quasi-separated;
-`p₂₃` is a base change of `q₂`; `p₁₃` is a base change of `f₂` (`isPullback_triple`); proper
-morphisms are quasi-compact and quasi-separated.
+`convLeft₀`), the right one is `convRight`.  They are invertible at objects of `D_qc(Y₁)` (in
+`nonempty_transformOver_comp_iso_convolution_of_isProper`, and `isIso_convRight_app`).  The morphism
+conditions: `q₂` is a base change of `f₁`, hence flat, quasi-compact and quasi-separated; `p₂₃` is a
+base change of `q₂`; `p₁₃` is a base change of `f₂` (`isPullback_triple`); proper morphisms are
+quasi-compact and quasi-separated.
 
 ## Inputs
 
@@ -99,7 +102,8 @@ variable (K₁ : D B S hS (pullback f₁ f₂)) (K₂ : D B S hS (pullback f₂ 
 
 /-- The functor `E ↦ Rs₃_*Rp₁₃_*(Lp₁₃^*Ls₁^*E ⊗^L M₀)` through which both sides are compared. -/
 abbrev convTarget : D B S hS Y₁ ⥤ D B S hS Y₃ :=
-  pull (pullback.fst f₁ f₃) ⋙ pull (p₁₃ f₁ f₂ f₃) ⋙ (tensor _).flip.obj (convMiddle f₁ f₂ f₃ K₁ K₂) ⋙
+  pull (pullback.fst f₁ f₃) ⋙ pull (p₁₃ f₁ f₂ f₃) ⋙ (tensor _).flip.obj
+      (convMiddle f₁ f₂ f₃ K₁ K₂) ⋙
     push (p₁₃ f₁ f₂ f₃) ⋙ push (pullback.snd f₁ f₃)
 
 /-! ### The left-hand side -/
@@ -118,39 +122,43 @@ def convPushIso :
   ((pullPushData B S hS).pushComp (p₂₃ f₁ f₂ f₃) (pullback.snd f₂ f₃)).symm ≪≫
     eqToIso (by rw [p₁₃_snd]) ≪≫ (pullPushData B S hS).pushComp (p₁₃ f₁ f₂ f₃) (pullback.snd f₁ f₃)
 
-/-! The two non-invertible steps of the left comparison, base change and the projection map
-for `p₂₃`, are the `θ_□` and `projMap` of `tensorPullPushData` (identified with AxiomMath's maps by
+/-! The two non-invertible steps of the left comparison, base change and the projection map for
+`p₂₃`, are the `θ_□` and `projMap` of `tensorPullPushData` (identified with AxiomMath's maps by
 `theta_app_eq_baseChangeMap` and `projMap_app_eq`, `Spaces/BaseChange/Cube.lean`), whiskered.  They
 are written out inside the proofs below (`convLeft_spec`,
-`nonempty_transformOver_comp_iso_convolution_of_isProper`) rather than as
-definitions: a definition's value has its nested instance proofs abstracted into auxiliary
-constants, after which its components no longer match the (instantiated) AxiomMath inputs
-syntactically and the kernel times out comparing them.  The identity steps below fix the spelling
-of the functors between consecutive steps, so that consecutive steps share their boundary verbatim.
+`nonempty_transformOver_comp_iso_convolution_of_isProper`) rather than as definitions: a
+definition's value has its nested instance proofs abstracted into auxiliary constants, after which
+its components no longer match the (instantiated) AxiomMath inputs syntactically and the kernel
+times out comparing them.  The identity steps below fix the spelling of the functors between
+consecutive steps, so that consecutive steps share their boundary verbatim.
 -/
 
 /-- Left step 0 (an identity): `Φ_{K₁} ⋙ Φ_{K₂}` unfolded to the source of the base change step. -/
 def convLeft₀ :
     transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ≅
       (pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
-        (((tensorPullPushData B S hS).push (pullback.snd f₁ f₂) ⋙ (tensorPullPushData B S hS).pull (pullback.fst f₂ f₃)) ⋙
+        (((tensorPullPushData B S hS).push (pullback.snd f₁ f₂) ⋙
+            (tensorPullPushData B S hS).pull (pullback.fst f₂ f₃)) ⋙
           ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃))) :=
   Iso.refl _
 
 /-- Left identity step 1 (respelling, after base change). -/
 def convLeftId₁ :
     ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
-        (((tensorPullPushData B S hS).pull (p₁₂ f₁ f₂ f₃) ⋙ (tensorPullPushData B S hS).push (p₂₃ f₁ f₂ f₃)) ⋙
+        (((tensorPullPushData B S hS).pull (p₁₂ f₁ f₂ f₃) ⋙
+            (tensorPullPushData B S hS).push (p₂₃ f₁ f₂ f₃)) ⋙
           ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃)))) ≅
       ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃)) ⋙
-        (((tensorPullPushData B S hS).push (p₂₃ f₁ f₂ f₃) ⋙ (tensorPullPushData B S hS).tensorRight (pullback f₂ f₃) K₂) ⋙
+        (((tensorPullPushData B S hS).push (p₂₃ f₁ f₂ f₃) ⋙
+            (tensorPullPushData B S hS).tensorRight (pullback f₂ f₃) K₂) ⋙
           push (pullback.snd f₂ f₃)) :=
   Iso.refl _
 
 /-- Left identity step 2 (respelling, after the projection map). -/
 def convLeftId₂ :
     (((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃)) ⋙
-        (((tensorPullPushData B S hS).tensorRight (triple f₁ f₂ f₃) (((tensorPullPushData B S hS).pull (p₂₃ f₁ f₂ f₃)).obj K₂) ⋙
+        (((tensorPullPushData B S hS).tensorRight (triple f₁ f₂ f₃)
+              (((tensorPullPushData B S hS).pull (p₂₃ f₁ f₂ f₃)).obj K₂) ⋙
           (tensorPullPushData B S hS).push (p₂₃ f₁ f₂ f₃)) ⋙ push (pullback.snd f₂ f₃))) ≅
       pull (pullback.fst f₁ f₂) ⋙ (tensor _).flip.obj K₁ ⋙ pull (p₁₂ f₁ f₂ f₃) ⋙
         ((tensor _).flip.obj ((pull (p₂₃ f₁ f₂ f₃)).obj K₂) ⋙ push (p₂₃ f₁ f₂ f₃)) ⋙
@@ -253,8 +261,8 @@ theorem isQuasiSeparated_p₁₃ (hf₂ : IsProperHom f₂) :
 
 variable {K₁ K₂}
 
-/-- A component of `L ⋙ τ ⋙ R` is invertible when the component of `τ` at `L E` is. (Used to keep the
-kernel from comparing differently-spelled objects.) -/
+/-- A component of `L ⋙ τ ⋙ R` is invertible when the component of `τ` at `L E` is. (Used to keep
+the kernel from comparing differently-spelled objects.) -/
 lemma isIso_whiskerLeft_whiskerRight_app {C₁ C₂ C₃ C₄ : Type*} [Category* C₁] [Category* C₂]
     [Category* C₃] [Category* C₄] (L : C₁ ⥤ C₂) {F G : C₂ ⥤ C₃} (τ : F ⟶ G) (R : C₃ ⥤ C₄)
     (E : C₁) [IsIso (τ.app (L.obj E))] :
@@ -306,32 +314,44 @@ theorem nonempty_transformOver_comp_iso_convolution_of_isProper (hF : FlatBaseCh
   have hL : ∀ E : (Dqc Y₁).FullSubcategory, IsIso ((Functor.whiskerLeft (Dqc Y₁).ι
       ((convLeft₀ f₁ f₂ f₃ K₁ K₂).hom ≫
       (Functor.whiskerLeft (pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁)
-        (Functor.whiskerRight ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
+        (Functor.whiskerRight
+          ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
           ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃)))) ≫
       (convLeftId₁ f₁ f₂ f₃ K₁ K₂).hom ≫
-      (Functor.whiskerLeft ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃))
-        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂) (push (pullback.snd f₂ f₃)))) ≫
+      (Functor.whiskerLeft
+          ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
+            pull (p₁₂ f₁ f₂ f₃))
+        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂)
+          (push (pullback.snd f₂ f₃)))) ≫
       (convLeftId₂ f₁ f₂ f₃ K₁ K₂).hom ≫ (convLeft₃ f₁ f₂ f₃ K₁ K₂).hom :
         transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ⟶
         convTarget f₁ f₂ f₃ K₁ K₂)).app E) := by
     intro E
     have hE : Dqc Y₁ ((Dqc Y₁).ι.obj E) := E.property
-    have hX : Dqc _ ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁).obj ((Dqc Y₁).ι.obj E)) := by
+    have hX : Dqc _ ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁).obj
+        ((Dqc Y₁).ι.obj E)) := by
       rw [Functor.comp_obj, Functor.flip_obj_obj]
       exact h5 _ _ _ (h4 _ _ hE) hK₁
-    have hY : Dqc _ (((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃)).obj ((Dqc Y₁).ι.obj E)) := by
+    have hY : Dqc _ (((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
+        pull (p₁₂ f₁ f₂ f₃)).obj ((Dqc Y₁).ι.obj E)) := by
       rw [Functor.comp_obj]
       exact h4 _ _ hX
     have := isIso_theta_app hF hA (isPullback_triple₁ f₁ f₂ f₃) (isQuasiCompact_q₂ hf₁)
       (isQuasiSeparated_q₂ hf₁) (isFlat_q₂ hfl₁) _ hX
-    have : IsIso ((Functor.whiskerLeft (pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁)
-        (Functor.whiskerRight ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
-          ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃)))).app ((Dqc Y₁).ι.obj E)) :=
+    have : IsIso
+        ((Functor.whiskerLeft (pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁)
+        (Functor.whiskerRight
+          ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
+          ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃)))).app
+          ((Dqc Y₁).ι.obj E)) :=
       isIso_whiskerLeft_whiskerRight_app _ _ _ _
     have := isIso_projMap_app (p₂₃ f₁ f₂ f₃) hIN (isQuasiCompact_p₂₃ hf₁)
       (isQuasiSeparated_p₂₃ hf₁) hK₂ hY
-    have : IsIso ((Functor.whiskerLeft ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃))
-        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂) (push (pullback.snd f₂ f₃)))).app ((Dqc Y₁).ι.obj E)) :=
+    have : IsIso ((Functor.whiskerLeft
+          ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
+            pull (p₁₂ f₁ f₂ f₃))
+        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂)
+          (push (pullback.snd f₂ f₃)))).app ((Dqc Y₁).ι.obj E)) :=
       isIso_whiskerLeft_whiskerRight_app _ _ _ _
     rw [Functor.whiskerLeft_app, NatTrans.comp_app, NatTrans.comp_app, NatTrans.comp_app,
       NatTrans.comp_app, NatTrans.comp_app]
@@ -342,11 +362,15 @@ theorem nonempty_transformOver_comp_iso_convolution_of_isProper (hF : FlatBaseCh
   have := NatIso.isIso_of_isIso_app (Functor.whiskerLeft (Dqc Y₁).ι
       ((convLeft₀ f₁ f₂ f₃ K₁ K₂).hom ≫
       (Functor.whiskerLeft (pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁)
-        (Functor.whiskerRight ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
+        (Functor.whiskerRight
+          ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
           ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃)))) ≫
       (convLeftId₁ f₁ f₂ f₃ K₁ K₂).hom ≫
-      (Functor.whiskerLeft ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃))
-        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂) (push (pullback.snd f₂ f₃)))) ≫
+      (Functor.whiskerLeft
+          ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
+            pull (p₁₂ f₁ f₂ f₃))
+        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂)
+          (push (pullback.snd f₂ f₃)))) ≫
       (convLeftId₂ f₁ f₂ f₃ K₁ K₂).hom ≫ (convLeft₃ f₁ f₂ f₃ K₁ K₂).hom :
         transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ⟶
         convTarget f₁ f₂ f₃ K₁ K₂))
@@ -354,11 +378,15 @@ theorem nonempty_transformOver_comp_iso_convolution_of_isProper (hF : FlatBaseCh
   exact ⟨asIso (Functor.whiskerLeft (Dqc Y₁).ι
       ((convLeft₀ f₁ f₂ f₃ K₁ K₂).hom ≫
       (Functor.whiskerLeft (pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁)
-        (Functor.whiskerRight ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
+        (Functor.whiskerRight
+          ((tensorPullPushData B S hS).theta (isPullback_triple₁ f₁ f₂ f₃).flip.toCommSq)
           ((tensor (pullback f₂ f₃)).flip.obj K₂ ⋙ push (pullback.snd f₂ f₃)))) ≫
       (convLeftId₁ f₁ f₂ f₃ K₁ K₂).hom ≫
-      (Functor.whiskerLeft ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙ pull (p₁₂ f₁ f₂ f₃))
-        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂) (push (pullback.snd f₂ f₃)))) ≫
+      (Functor.whiskerLeft
+          ((pull (pullback.fst f₁ f₂) ⋙ (tensor (pullback f₁ f₂)).flip.obj K₁) ⋙
+            pull (p₁₂ f₁ f₂ f₃))
+        (Functor.whiskerRight ((tensorPullPushData B S hS).projMap (p₂₃ f₁ f₂ f₃) K₂)
+          (push (pullback.snd f₂ f₃)))) ≫
       (convLeftId₂ f₁ f₂ f₃ K₁ K₂).hom ≫ (convLeft₃ f₁ f₂ f₃ K₁ K₂).hom :
         transformOver f₁ f₂ K₁ ⋙ transformOver f₂ f₃ K₂ ⟶
         convTarget f₁ f₂ f₃ K₁ K₂)) ≪≫

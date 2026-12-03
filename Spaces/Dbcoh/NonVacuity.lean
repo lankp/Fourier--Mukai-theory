@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Proposition68
 import Spaces.Dbcoh.TrivialFibre
 import Spaces.Dbcoh.Reflecting
@@ -11,71 +14,60 @@ import Spaces.Statements.NonVacuity
 CLAUDE.md, verification step 5: every hypothesis-carrying notion the headline statements of
 `Spaces/Dbcoh/` rely on is satisfiable.
 
-* **Lemma 6.10** (`isTorIndependentSquare_cube_faces_of_isFlatHom`): its hypotheses are
-  "`f₁`, `f₂` flat"; identities are flat
-  (`Statements.isFlatHom_id`).  `nonVacuity_isTorIndependentSquare_cube_faces_of_isFlatHom` exhibits
-  the six faces of the identity cube
-  as tor-independent squares, so `IsTorIndependentSquare` is inhabited.
+* **Lemma 6.10** (`isTorIndependentSquare_cube_faces_of_isFlatHom`): its hypotheses are "`f₁`, `f₂`
+  flat"; identities are flat (`Statements.isFlatHom_id`).
+  `nonVacuity_isTorIndependentSquare_cube_faces_of_isFlatHom` exhibits the six faces of the identity
+  cube as tor-independent squares, so `IsTorIndependentSquare` is inhabited.
 * **Proposition 6.8** (`transformOver_preserves_dbCoh_of_isRelativelyPerfect`,
-  `Proposition68Statement`): over an affine, locally
-  Noetherian base scheme `S`, the base space is Noetherian, its identity is proper, and the zero
-  kernel on `S ×_S S` is in `D_qc`, pseudo-coherent and `p₁`-perfect
-  (`Statements.setup_hypotheses_satisfiable`); `D^b_coh` contains the zero object
-  (`DbCoh_of_isZero`).  `nonVacuity_isRelativelyPerfect_iff_transformOver_preserves_dbCoh`.
-  Condition (2) of the proposition holds for
-  the zero kernel (`nonVacuity_transformOver_preserves_dbCoh_of_isZero`), and the notion of compact
-  generator in
-  `Lemma61Statement` (`Spaces/Dbcoh/Converse.lean`) is satisfiable by
-  `BoxGeneration.exists_isCompactGeneratorQc`.
+  `IsRelativelyPerfectFstIffPreservesDbCohStatement`): over an affine, locally Noetherian base
+  scheme `S`, the base space is Noetherian, its identity is proper, and the zero kernel on `S ×_S S`
+  is in `D_qc`, pseudo-coherent and `p₁`-perfect (`Statements.setup_hypotheses_satisfiable`);
+  `D^b_coh` contains the zero object (`DbCoh_of_isZero`).
+  `nonVacuity_isRelativelyPerfect_iff_transformOver_preserves_dbCoh`.  Condition (2) of the
+  proposition holds for the zero kernel (`nonVacuity_transformOver_preserves_dbCoh_of_isZero`), and
+  the notion of compact generator in `ExistsIsGEIffHomShiftEqZeroStatement`
+  (`Spaces/Dbcoh/Converse.lean`) is satisfiable by `BoxGeneration.exists_isCompactGeneratorQc`.
 * **Lemma 6.12** (`dbCohSupported_push_of_isProper`): same base and identity morphism; `Z = |S|` is
-  closed and the zero
-  object lies in `D^b_{coh,Z}` (`dbCohSupported_of_isZero`).
+  closed and the zero object lies in `D^b_{coh,Z}` (`dbCohSupported_of_isZero`).
   `nonVacuity_dbCohSupported_push_of_isProper`.
 * **Lemma 6.13** (`isRelPerfOver_and_isZero_fibreTransform_of_notMem`): for the zero kernel,
-  `Supp(K) = ∅`
-  (`supp_eq_empty_of_isZero`, from `LP26.SupportEmptyInput`), so every point `p` of the base and
-  every representative of it satisfy the hypothesis.
-  `nonVacuity_isRelPerfOver_and_isZero_fibreTransform_of_notMem`.  (Points of
-  `|S'|` have representatives: `Statements.Representative.exists_represents`.)
+  `Supp(K) = ∅` (`supp_eq_empty_of_isZero`, from `LP26.SupportEmptyInput`), so every point `p` of
+  the base and every representative of it satisfy the hypothesis.
+  `nonVacuity_isRelPerfOver_and_isZero_fibreTransform_of_notMem`.  (Points of `|S'|` have
+  representatives: `Statements.Representative.exists_represents`.)
 
 * **Proposition 6.15** (`isRelPerfOver_of_faithfullyFlat_baseChangeKernel`,
   `isRelPerfOverFst_of_closedFibres`, `isRelPerfOverSnd_of_closedFibres`): Setup 2.20 is satisfiable
   (`Statements.setup_hypotheses_satisfiable`); an identity is faithfully flat
   (`nonVacuity_faithfullyFlat`); for the zero kernel `K ∈ D^b_coh` and every `t`, `L(t')^*K` is
   zero, hence relatively perfect over both factors (`nonVacuity_isRelPerfOver_of_baseChangeKernel`),
-  so the hypotheses of
-  the three parts hold for every representative `t` of every point.  The statement hypotheses
-  `Properness.Proposition312_3_1Statement`, `Proposition312SomeClosedStatement` are proved in
-  `SpacesVerified`; `Properness.Proposition62Statement` is GL26 Proposition 6.2, proved in
+  so the hypotheses of the three parts hold for every representative `t` of every point.  The
+  statement hypotheses `Properness.PerfOfTensorPointBoundedStatement`,
+  `PerfOfFibreBoundedSomeClosedStatement` are proved in `SpacesVerified`;
+  `Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement` is GL26 Proposition 6.2, proved in
   `Spaces/Properness/Converse.lean`.
 * **Lemma 6.14** (`fibreTransform_preserves_dbCoh_and_perf_of_isQuasiAffineHom`) and **Theorem
   6.16** (`isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
-  `isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae`): Setup 2.20
-  is satisfiable with
-  a quasi-affine `t` (the identity, `Statements.setup_hypotheses_satisfiable`); the zero kernel
-  lies in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
+  `isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae`): Setup 2.20 is satisfiable with a
+  quasi-affine `t` (the identity, `Statements.setup_hypotheses_satisfiable`); the zero kernel lies
+  in `D^-_coh` and `D^b_coh` and is relatively perfect over both factors
   (`nonVacuity_fibreTransform_preserves_dbCoh_and_perf`), and all six conditions of Theorem 6.16
-  hold for it
-  (`nonVacuity_isRelPerfOver_of_baseChangeKernel`, `nonVacuity_faithfullyFlat`; every point has a
-  representative, and a
-  morphism from a field to a quasi-separated space is quasi-affine,
-  `Points.Representative.isQuasiAffineHom_hom`).
-  The statement hypothesis `RelPerfect.Lemma44Statement` is proved in `SpacesVerified`.
+  hold for it (`nonVacuity_isRelPerfOver_of_baseChangeKernel`, `nonVacuity_faithfullyFlat`; every
+  point has a representative, and a morphism from a field to a quasi-separated space is
+  quasi-affine, `Points.Representative.isQuasiAffineHom_hom`).  The statement hypothesis
+  `RelPerfect.QuasiAffinePushReflectsBoundedStatement` is proved in `SpacesVerified`.
 * **Corollary 1.4** (`RelativelyPerfectIffPreservesStatement`, `Spaces/Dbcoh/Corollary14.lean`): the
-  base space is
-  Noetherian and its identity proper
+  base space is Noetherian and its identity proper
   (`nonVacuity_isRelativelyPerfect_iff_transformOver_preserves_dbCoh`), and the zero kernel lies in
   `D^-_coh` (`nonVacuity_fibreTransform_preserves_dbCoh_and_perf`).
 * **Corollary 6.18** (`isRelPerfOver_baseChangeKernel_of_isNoetherianSpace`,
-  `Spaces/Dbcoh/Corollary618.lean`) and **Theorem 1.5**
-  (`isRelPerfOver_baseChangeKernel_tfae`, `Spaces/Dbcoh/Theorem15.lean`): Setup 2.20 is satisfiable
+  `Spaces/Dbcoh/Corollary618.lean`) and **Theorem 1.5** (`isRelPerfOver_baseChangeKernel_tfae`,
+  `Spaces/Dbcoh/Theorem15.lean`): Setup 2.20 is satisfiable
   (`Statements.setup_hypotheses_satisfiable`), the zero kernel lies in `D^b_coh` and is relatively
   perfect over both factors (`nonVacuity_fibreTransform_preserves_dbCoh_and_perf`), and the four
-  conditions of Theorem 1.5
-  hold for it (`nonVacuity_isRelPerfOver_of_baseChangeKernel`, `nonVacuity_faithfullyFlat`).  A
-  Noetherian algebraic
-  space has an étale surjective chart from an affine scheme
-  (`RelPerfect.exists_affine_etale_chart`), so the hypotheses of
+  conditions of Theorem 1.5 hold for it (`nonVacuity_isRelPerfOver_of_baseChangeKernel`,
+  `nonVacuity_faithfullyFlat`).  A Noetherian algebraic space has an étale surjective chart from an
+  affine scheme (`RelPerfect.exists_affine_etale_chart`), so the hypotheses of
   `isNoetherianSpace_yonedaSpace_of_isEtale` and of the two `…_of_cover` lemmas are satisfiable.
 
 The inputs `Statements.Tag06LTInput`, `IsQuasiCompactOfIsIsoInput`,
@@ -158,8 +150,7 @@ end Base
 
 /-- **Non-vacuity of condition (2) of Proposition 6.8** (the hypothesis of
 `isRelativelyPerfect_of_transformOver_preserves_dbCoh`): the integral transform with a zero kernel
-sends `D^b_coh(Y₁)` (indeed
-everything) into `D^b_coh(Y₂)`, since `Φ_0 = 0`. -/
+sends `D^b_coh(Y₁)` (indeed everything) into `D^b_coh(Y₂)`, since `Φ_0 = 0`. -/
 theorem nonVacuity_transformOver_preserves_dbCoh_of_isZero {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ :
     Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) (A : D B S hS Y₁) :

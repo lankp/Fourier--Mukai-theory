@@ -41,9 +41,9 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-/-- **Lemma 6.1** for `Z = |X|` (`Dbcoh.Lemma61Statement`), unconditional:
+/-- **Lemma 6.1** for `Z = |X|` (`Dbcoh.ExistsIsGEIffHomShiftEqZeroStatement`), unconditional:
 `Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero` with its inputs proved. -/
-theorem lemma61Statement : Dbcoh.Lemma61Statement B S hS :=
+theorem lemma61Statement : Dbcoh.ExistsIsGEIffHomShiftEqZeroStatement B S hS :=
   Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero (tag08F3 B S hS) (supportedDirectSums B S hS)
     (tag0GFD B S hS) (stepInputs B S hS) (perfectQcohSupported B S hS) (supportTriangulated B S hS)
 

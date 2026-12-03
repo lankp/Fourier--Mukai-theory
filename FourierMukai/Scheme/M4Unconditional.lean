@@ -25,14 +25,14 @@ lemma exists_isLE_unconditional (X : AffineD A) (hX : IsCompactAb X) :
 
 /-- The bounded finite-projective identity factorization of a compact object,
 with all resolution, truncation, telescope and finite-free steps proved. -/
-def stacks07LTBoundedFactorizationInput_unconditional :
+theorem stacks07LTBoundedFactorizationInput_unconditional :
     RelativeFM.Stacks07LT.Stacks07LTBoundedFactorizationInput A :=
   RelativeFM.Stacks07LT.M2.stacks07LTBoundedFactorizationInput_of_boundedAbove A
     (exists_isLE_unconditional A) (finiteFreeImprovementInputM4 A)
 
 /-- **Compact objects are perfect, unconditionally, in the affine derived
 category of every commutative ring.** -/
-def compactToPerfectInput_unconditional : CompactToPerfectInput A :=
+theorem compactToPerfectInput_unconditional : CompactToPerfectInput A :=
   RelativeFM.Stacks07LT.M2.compactToPerfectInput_of_boundedAbove A
     (exists_isLE_unconditional A) (finiteFreeImprovementInputM4 A)
 
@@ -54,7 +54,7 @@ theorem model_of_compact_of_stableUnderRetracts_unconditional
 
 /-- The strict-model compactness input, conditional only on the separately
 named retract-closure theorem 066S. -/
-def stacks07LTCompactModelInput_of_stableUnderRetracts_unconditional
+theorem stacks07LTCompactModelInput_of_stableUnderRetracts_unconditional
     (hR : (AffinePerfect.HasBoundedFiniteProjectiveModel A).IsStableUnderRetracts) :
     Stacks07LTCompactModelInput A :=
   RelativeFM.Stacks07LT.stacks07LTCompactModelInput_of_boundedFactorization A
@@ -68,4 +68,5 @@ end RelativeFM.Stacks07LT.M4
 #print axioms RelativeFM.Stacks07LT.M4.compactToPerfectInput_unconditional
 #print axioms RelativeFM.Stacks07LT.M4.perf_of_compact_unconditional
 #print axioms RelativeFM.Stacks07LT.M4.model_of_compact_of_stableUnderRetracts_unconditional
-#print axioms RelativeFM.Stacks07LT.M4.stacks07LTCompactModelInput_of_stableUnderRetracts_unconditional
+#print axioms
+  RelativeFM.Stacks07LT.M4.stacks07LTCompactModelInput_of_stableUnderRetracts_unconditional

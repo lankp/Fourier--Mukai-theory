@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Reflexive.Lemma83
 import Spaces.Reflexive.Involution
 import Spaces.Duality.NonVacuity
@@ -14,13 +17,11 @@ satisfiable.
   `0`-reflexive: `R𝓗om(0, 0)` and `R𝓗om(R𝓗om(0, 0), 0)` are zero (`R𝓗om(P, -)` is a right adjoint),
   so the canonical morphism is a morphism between zero objects, and `0` is bounded pseudo-coherent.
 * **Lemma 8.3** (`tfae_isDerivedReflexive_pull_hypotheses_satisfiable`): over an affine, locally
-  Noetherian base
-  scheme `S`, the base space is Noetherian and `E = A = 0` satisfy every hypothesis.
+  Noetherian base scheme `S`, the base space is Noetherian and `E = A = 0` satisfy every hypothesis.
 * **Lemma 8.5** (`isIso_reflexMap_and_isDerivedReflexive_upperShriek_hypotheses_satisfiable`): over
-  the same base, `f = 𝟙` is a proper
-  1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a Nagata compactification
-  (`Duality.nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable`), and `E = 0` is `f`-perfect
-  and pseudo-coherent.
+  the same base, `f = 𝟙` is a proper 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a Nagata
+  compactification (`Duality.nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable`), and
+  `E = 0` is `f`-perfect and pseudo-coherent.
 
 The tagged inputs used (`Statements.AffineQuasiSeparatedInput`, `Statements.Tag06LTInput`,
 `Statements.IsQuasiCompactOfIsIsoInput`, `Statements.UniversallyClosedOfIsIsoInput`) are AxiomMath

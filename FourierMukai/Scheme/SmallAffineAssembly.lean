@@ -54,7 +54,7 @@ or compactness input. -/
 theorem smallRingObject_eventuallyHomZero_self (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) :
     EventuallyHomZero (smallRingObject A H) (smallRingObject A H) := by
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   let _ : HasExt.{u} (ModuleCat.{u} A) :=
     hasExt_of_hasDerivedCategory (ModuleCat.{u} A)

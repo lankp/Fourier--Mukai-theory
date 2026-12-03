@@ -108,7 +108,7 @@ with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian a
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`. -/
 @[paper GL26 "prop:stacky_all_coincide" "(first claims)"]
 theorem proposition_6_2_unconditional :
-    Properness.Proposition62Statement (B := B) (S := S) (hS := hS) :=
+    Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS) :=
   Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh (hassoc := pullTensorAssoc B S hS)
     (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08IN := tag08IN B S hS)

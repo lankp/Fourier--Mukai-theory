@@ -13,7 +13,6 @@ universe u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 set_option backward.defeqAttrib.useBackward true
 set_option backward.isDefEq.respectTransparency false
 
@@ -28,10 +27,16 @@ noncomputable def complexCounit (A : Type u) [CommRing A] (f : A) :
     intro K L a
     apply HomologicalComplex.Hom.ext
     funext n
-    simp [complexFunctor, coneFunctor, complexCounitApp,
-      CochainComplex.mappingCocone.fst, CochainComplex.mappingCone.map,
-      CochainComplex.mappingCone.desc_f,
-      CochainComplex.HomComplex.Cocycle.leftShift_coe]
+    simp only [complexFunctor, coneFunctor, Functor.comp_obj, Functor.comp_map,
+      CochainComplex.mappingCone.map, Int.reduceNeg, CochainComplex.shiftFunctor_obj_X',
+      Functor.id_obj, complexCounitApp, CochainComplex.mappingCocone.fst, Preadditive.comp_neg,
+      HomologicalComplex.neg_f_apply, HomologicalComplex.comp_f, CochainComplex.shiftFunctor_map_f',
+      neg_add_cancel_right, CochainComplex.mappingCone.desc_f,
+      CochainComplex.HomComplex.Cochain.zero_cochain_comp_v,
+      CochainComplex.HomComplex.Cochain.ofHom_v, Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_map_f, CochainComplex.HomComplex.Cocycle.homOf_f,
+      CochainComplex.HomComplex.Cocycle.leftShift_coe, Preadditive.add_comp, Category.assoc,
+      neg_add_rev, Functor.id_map, Preadditive.neg_comp]
     rw [CochainComplex.HomComplex.Cochain.leftShift_v
       (n := 1) _ (-1) 0 (by omega) n n (by omega) (n + -1) (by omega)]
     rw [CochainComplex.HomComplex.Cochain.leftShift_v
@@ -54,7 +59,7 @@ noncomputable def derivedCounit (A : Type u) [CommRing A] (f : A) :
     (derivedCounit A f).app (DerivedCategory.Q.obj K) =
       (derivedFunctorFactors A f).hom.app K ≫
         DerivedCategory.Q.map (complexCounitApp A f K) := by
-  letI := Localization.full_whiskeringLeft DerivedCategory.Q
+  let := Localization.full_whiskeringLeft DerivedCategory.Q
     (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)) (AffineD A)
   have h := NatTrans.congr_app
     (Functor.map_preimage ((Functor.whiskeringLeft _ _ _).obj DerivedCategory.Q)
@@ -138,7 +143,7 @@ noncomputable def derivedConnecting (A : Type u) [CommRing A] (f : A) :
       (derivedOpenFactors A f).hom.app K ≫
         DerivedCategory.Q.map ((complexConnecting A f).app K) ≫
         (derivedShiftFactors A f).inv.app K := by
-  letI := Localization.full_whiskeringLeft DerivedCategory.Q
+  let := Localization.full_whiskeringLeft DerivedCategory.Q
     (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)) (AffineD A)
   have h := NatTrans.congr_app
     (Functor.map_preimage ((Functor.whiskeringLeft _ _ _).obj DerivedCategory.Q)
@@ -154,18 +159,18 @@ noncomputable def derivedConnecting (A : Type u) [CommRing A] (f : A) :
         DerivedCategory.Q.map (localizationMap A f K) := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
-  letI : CatCommSq ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
+  let : CatCommSq ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q
       (derivedExtensionScalars A f) :=
     ⟨(derivedExtensionScalarsFactors A f).symm⟩
-  letI : CatCommSq ((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
+  let : CatCommSq ((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q
       (derivedRestrictionScalars A f) :=
     ⟨(derivedRestrictionScalarsFactors A f).symm⟩
@@ -177,7 +182,10 @@ noncomputable def derivedConnecting (A : Type u) [CommRing A] (f : A) :
     (derivedExtensionScalars A f) (derivedRestrictionScalars A f)).unit.app
       (DerivedCategory.Q.obj K)) ≫ (derivedOpenFactors A f).hom.app K = _)
   rw [Adjunction.localization_unit_app]
-  simp [derivedOpenFactors]
+  simp only [Functor.id_obj, Functor.comp_obj, derivedOpenFactors, Iso.trans_hom,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Iso.symm_hom, NatTrans.comp_app,
+    Functor.whiskerRight_app, Functor.associator_hom_app, Functor.whiskerLeft_app,
+    Functor.associator_inv_app, Category.comp_id, Category.id_comp, Category.assoc]
   change _ ≫ (derivedRestrictionScalarsFactors A f).inv.app _ ≫
     (derivedRestrictionScalars A f).map ((derivedExtensionScalarsFactors A f).inv.app K) ≫
     (derivedRestrictionScalars A f).map ((derivedExtensionScalarsFactors A f).hom.app K) ≫
@@ -353,12 +361,16 @@ noncomputable def supportedLocalCohomologyAdjunction (A : Type u) [CommRing A] (
     homEquiv_naturality_right := by
       intro Y X X' g h
       apply (supportedHomEquiv A f jStar e Y X').symm.injective
-      simp [supportedHomEquiv, supportedToDerivedEquiv, affineDZι_preimage_hom]
+      simp only [supportedHomEquiv, Functor.id_obj, supportedToDerivedEquiv, ObjectProperty.ι_obj,
+        ObjectProperty.ι_map, Equiv.symm_trans, Equiv.symm_mk, Equiv.symm_symm, Equiv.trans_apply,
+        Equiv.coe_fn_mk, affineDZι_preimage_hom, Category.assoc, Iso.inv_hom_id_app,
+        Category.comp_id, Equiv.apply_symm_apply, ObjectProperty.FullSubcategory.comp_hom,
+        Equiv.ofBijective_apply]
       have he : (jStar.map h).hom ≫ e.hom.app X' =
           e.hom.app X ≫ (derivedFunctor A f).map h := e.hom.naturality h
       rw [reassoc_of% he]
       rw [(derivedCounit A f).naturality h]
-      simp
+      simp only [Functor.id_obj, Functor.id_map, Iso.inv_hom_id_app_assoc]
       rw [← Category.assoc]
       have hg := (Equiv.ofBijective
         (fun g : Y.obj ⟶ (derivedFunctor A f).obj X ↦

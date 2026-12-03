@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.Affine
 import FourierMukai.Scheme.Derived
 import WeakApprox.Recollement
@@ -65,7 +68,7 @@ attribute [local instance] HasDerivedCategory.standard
 abbrev Away (A : Type u) [CommRing A] (f : A) : Type u := Localization.Away f
 
 /-- `f`-power-torsion modules, using Mathlib's torsion predicate.  This is the
-abelian-category shadow of support in `V(f)`.-/
+abelian-category shadow of support in `V(f)`. -/
 def PowerTorsion (A : Type u) [CommRing A] (f : A) :
     ObjectProperty (ModuleCat.{u} A) :=
   fun M ↦ Module.IsTorsion' M (Submonoid.powers f)
@@ -245,13 +248,13 @@ noncomputable def derivedExtensionRestrictionAdjunction (A : Type u) [CommRing A
 /-- A map between modules over a localization is automatically linear over the
 localization.  Thus restriction of scalars is full; faithfulness is already in
 Mathlib. -/
-noncomputable def restrictionScalarsFull (A : Type u) [CommRing A] (f : A) :
+theorem restrictionScalarsFull (A : Type u) [CommRing A] (f : A) :
     (ModuleCat.restrictScalars.{u} (algebraMap A (Away A f))).Full where
   map_surjective {M N} g := by
-    letI : IsScalarTower A (Away A f)
+    let : IsScalarTower A (Away A f)
         ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj M) :=
       IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-    letI : IsScalarTower A (Away A f)
+    let : IsScalarTower A (Away A f)
         ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj N) :=
       IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
     refine ⟨ModuleCat.ofHom
@@ -276,21 +279,21 @@ noncomputable instance derivedExtensionRestrictionCounitIsIso
     IsIso (derivedExtensionRestrictionAdjunction A f).counit := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
+  let : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
-  letI : CatCommSq ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
+  let : CatCommSq ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q (derivedExtensionScalars A f) :=
     ⟨(derivedExtensionScalarsFactors A f).symm⟩
-  letI : CatCommSq ((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
+  let : CatCommSq ((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q (derivedRestrictionScalars A f) :=
     ⟨(derivedRestrictionScalarsFactors A f).symm⟩
   have hcomplex (K : CochainComplex (ModuleCat.{u} (Away A f)) ℤ) :
       IsIso ((Adjunction.mapComplex (ModuleCat.extendRestrictScalarsAdj
         (algebraMap A (Away A f))) (ComplexShape.up ℤ)).counit.app K) := by
-    letI : ∀ n, IsIso (((Adjunction.mapComplex (ModuleCat.extendRestrictScalarsAdj
+    let : ∀ n, IsIso (((Adjunction.mapComplex (ModuleCat.extendRestrictScalarsAdj
         (algebraMap A (Away A f))) (ComplexShape.up ℤ)).counit.app K).f n) := by
       intro n
       change IsIso ((ModuleCat.extendRestrictScalarsAdj
@@ -300,7 +303,7 @@ noncomputable instance derivedExtensionRestrictionCounitIsIso
   have hQ (K : CochainComplex (ModuleCat.{u} (Away A f)) ℤ) :
       IsIso ((derivedExtensionRestrictionAdjunction A f).counit.app
         (DerivedCategory.Q.obj K)) := by
-    letI := hcomplex K
+    let := hcomplex K
     change IsIso (((Adjunction.mapComplex (ModuleCat.extendRestrictScalarsAdj
       (algebraMap A (Away A f))) (ComplexShape.up ℤ)).localization
       DerivedCategory.Q (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ))
@@ -353,9 +356,9 @@ noncomputable instance derivedExtensionScalars_exact (A : Type u) [CommRing A] (
     (derivedExtensionScalars A f).IsTriangulated := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
+  let : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   change (ModuleCat.extendScalars (algebraMap A (Away A f))).mapDerivedCategory.IsTriangulated
@@ -378,12 +381,12 @@ noncomputable instance derivedRestrictionScalars_exact (A : Type u) [CommRing A]
 lemma isZero_extendScalars_of_powerTorsion (A : Type u) [CommRing A] (f : A)
     (M : ModuleCat.{u} A) (hM : PowerTorsion A f M) :
     IsZero ((ModuleCat.extendScalars (algebraMap A (Away A f))).obj M) := by
-  letI : Module (Away A f) (TensorProduct A
+  let : Module (Away A f) (TensorProduct A
       ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj
         (ModuleCat.of (Away A f) (Away A f))) M) :=
     inferInstanceAs (Module (Away A f)
       ((ModuleCat.extendScalars (algebraMap A (Away A f))).obj M))
-  letI : IsScalarTower A (Away A f) (TensorProduct A
+  let : IsScalarTower A (Away A f) (TensorProduct A
       ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj
         (ModuleCat.of (Away A f) (Away A f))) M) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
@@ -391,8 +394,7 @@ lemma isZero_extendScalars_of_powerTorsion (A : Type u) [CommRing A] (f : A)
       ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj
         (ModuleCat.of (Away A f) (Away A f))) M, z = 0 := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => rfl
+    induction z using TensorProduct.inductionOn with
     | tmul s m =>
       obtain ⟨n, hn⟩ := powerTorsion_iff.mp hM m
       have hu : IsUnit (algebraMap A (Away A f) (f ^ n)) :=
@@ -402,7 +404,7 @@ lemma isZero_extendScalars_of_powerTorsion (A : Type u) [CommRing A] (f : A)
         TensorProduct.smul_tmul, hn,
         TensorProduct.tmul_zero]
     | add x y hx hy => simp [hx, hy]
-  letI : Subsingleton ((ModuleCat.extendScalars (algebraMap A (Away A f))).obj M) :=
+  let : Subsingleton ((ModuleCat.extendScalars (algebraMap A (Away A f))).obj M) :=
     ⟨fun x y ↦ (hz x).trans (hz y).symm⟩
   exact ModuleCat.isZero_of_subsingleton _
 
@@ -416,10 +418,10 @@ lemma exactAt_map_extendScalars_of_powerTorsion (A : Type u) [CommRing A] (f : A
       (ComplexShape.up ℤ)).obj K).ExactAt n := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
+  let : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
@@ -434,10 +436,10 @@ lemma isZero_derivedExtensionScalars_of_support (A : Type u) [CommRing A] (f : A
     IsZero ((derivedExtensionScalars A f).obj X) := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
+  let : (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   let K := DerivedCategory.Q.objPreimage X
@@ -455,12 +457,12 @@ lemma isZero_derivedExtensionScalars_of_support (A : Type u) [CommRing A] (f : A
     exactAt_map_extendScalars_of_powerTorsion A f K n (hK n)
   let EK := (ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
     (ComplexShape.up ℤ) |>.obj K
-  letI : (DerivedCategory.Q.obj EK).IsLE 0 :=
+  let : (DerivedCategory.Q.obj EK).IsLE 0 :=
     (DerivedCategory.isLE_Q_obj_iff EK 0).mpr (by
       rw [CochainComplex.isLE_iff]
       intro n hn
       exact hAcyclic n)
-  letI : (DerivedCategory.Q.obj EK).IsGE 1 :=
+  let : (DerivedCategory.Q.obj EK).IsGE 1 :=
     (DerivedCategory.isGE_Q_obj_iff EK 1).mpr (by
       rw [CochainComplex.isGE_iff]
       intro n hn

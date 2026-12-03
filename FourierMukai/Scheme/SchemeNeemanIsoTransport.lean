@@ -123,7 +123,7 @@ noncomputable def complementRestrict {X Y : Scheme.{u}} (e : X ≅ Y)
 noncomputable instance complementRestrict_isOpenImmersion {X Y : Scheme.{u}}
     (e : X ≅ Y) (Z : TopologicalSpace.Closeds Y) :
     IsOpenImmersion (complementRestrict e Z) := by
-  letI : IsOpenImmersion (complementRestrict e Z ≫
+  let : IsOpenImmersion (complementRestrict e Z ≫
       complementInclusion (isoPreimageClosed e Z)) := by
     rw [complementRestrict_ι]
     infer_instance
@@ -188,7 +188,7 @@ theorem isDQCohSupported_derivedRestriction {X Y : Scheme.{u}} (e : X ≅ Y)
   · intro n
     have hM : ((Scheme.Modules.restrictFunctor e.inv).obj
         (cohomologySheaf A n)).IsQuasicoherent := by
-      letI := hA.1 n
+      let := hA.1 n
       infer_instance
     exact (quasiCoherent Y).prop_of_iso
       (mapDerivedCategoryHomologyIso (moduleRestrictionEquivalence e).functor A n).symm hM
@@ -228,7 +228,7 @@ lemma isDQCohSupported_inverseImage {X Y : Scheme.{u}} (e : X ≅ Y)
           ((Scheme.Modules.restrictFunctor
             (complementInclusion (isoPreimageClosed e Z))).obj (cohomologySheaf A n))) :=
         ht.of_iso (restrictComplementIso e Z (cohomologySheaf A n)).symm
-      letI : (Scheme.Modules.restrictFunctor (complementRestrict e Z)).IsEquivalence := by
+      let : (Scheme.Modules.restrictFunctor (complementRestrict e Z)).IsEquivalence := by
         change (moduleRestrictionEquivalence
           (asIso (complementRestrict e Z)).symm).functor.IsEquivalence
         infer_instance

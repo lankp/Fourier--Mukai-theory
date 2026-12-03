@@ -44,8 +44,6 @@ statement and two-open gluing theorem have been supplied.
 The gluing field is the restriction of the usual two-open rule to the open
 subscheme `U ⊔ V`; this local form avoids repeatedly changing the ambient
 scheme in the induction. -/
-
-
 structure OpenCoverInductionData (P : Scheme.{u} → Prop) : Prop where
   /-- The affine base case. -/
   of_isAffine : ∀ (X : Scheme.{u}) [IsAffine X], P X
@@ -149,7 +147,8 @@ lemma separated_finsetSup {X : Scheme.{u}} [X.IsSeparated]
       have hinter : P (s.sup U ⊓ U a : X.Opens) := by
         rw [Finset.sup_inf_distrib_right]
         exact ih (fun i ↦ U i ⊓ U a) (fun i ↦ (hU i).inf (hU a))
-      simpa [Finset.sup_insert, sup_comm] using I.glue_openUnion (s.sup U) (U a) (isCompact_finsetSup s U hU) (hU a).isCompact
+      simpa [Finset.sup_insert, sup_comm] using I.glue_openUnion (s.sup U) (U a)
+        (isCompact_finsetSup s U hU) (hU a).isCompact
         hW hA hinter
 
 /-- A finite affine open cover, given as a finite supremum equal to `⊤`, proves
@@ -199,7 +198,8 @@ lemma quasiSeparated_finsetSup {X : Scheme.{u}} [QuasiSeparatedSpace X]
         Scheme.IsQuasiAffine.of_isImmersion (X.homOfLE (inf_le_right :
           s.sup U ⊓ U a ≤ U a))
       have hinter : P (s.sup U ⊓ U a : X.Opens) := of_compact_of_isSeparated I _
-      simpa [Finset.sup_insert, sup_comm] using I.glue_openUnion (s.sup U) (U a) (isCompact_finsetSup s U hU) (hU a).isCompact
+      simpa [Finset.sup_insert, sup_comm] using I.glue_openUnion (s.sup U) (U a)
+        (isCompact_finsetSup s U hU) (hU a).isCompact
         hW hA hinter
 
 /-- A finite affine open cover proves the property on a quasi-separated

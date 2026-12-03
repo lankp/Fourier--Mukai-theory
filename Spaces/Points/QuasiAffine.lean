@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Conservative.QuasiAffine
 import Spaces.Conservative.QuasiAffineComposition
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactDiagonalQuasiAffine
@@ -15,10 +18,9 @@ import FourierMukai.Tags.Attribute
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2
 (`sec:preliminaries_quasi-affine_diagonal`):
 
-* **Lemma 2.19** (`lem:quasi_affine_diagonal`): let `X` be a quasi-separated algebraic space.
-  Every morphism `U ⟶ X` from a quasi-affine scheme is quasi-affine
-  (`isQuasiAffineHom_of_isQuasiAffine`).  Proved, as
-  stated.
+* **Lemma 2.19** (`lem:quasi_affine_diagonal`): let `X` be a quasi-separated algebraic space.  Every
+  morphism `U ⟶ X` from a quasi-affine scheme is quasi-affine (`isQuasiAffineHom_of_isQuasiAffine`).
+  Proved, as stated.
 
 ## Proof
 
@@ -40,8 +42,7 @@ over `Spec ℤ` (Stacks 03I5; `viewOverIntegers` is `Λ` on objects):
 3. `U ⟶ Spec ℤ` is quasi-affine, `U` being a quasi-affine scheme (AxiomMath's
    `isQuasiAffineHom_of_isQuasiAffine`).
 4. **Lemma 2.18** over `Spec ℤ` (`Conservative.isQuasiAffineHom_of_comp_of_diagonal`, already proved
-   over algebraic spaces)
-   gives that `Λf : ΛU ⟶ ΛX` is quasi-affine.
+   over algebraic spaces) gives that `Λf : ΛU ⟶ ΛX` is quasi-affine.
 5. `Λ` reflects the property for the representable morphism `f` (AxiomMath's
    `OverShriek.presheaf_of_presheaf_map_relocalize`; Stacks 03WM (1) ⟺ (2),
    `presheaf_isQuasiAffineHom_iff`), since it does not change underlying morphisms of schemes.

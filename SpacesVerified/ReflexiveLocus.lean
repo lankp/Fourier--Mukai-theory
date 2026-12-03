@@ -12,8 +12,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHom
 
 * `etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput` (étale pullback commutes with
   `R𝓗om`), proved: AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`;
-* `lemma67Statement : Locus.Lemma67Statement` (GL26 Lemma 6.7), proved: `lemma_6_7_unconditional`;
-* `lemma32Statement : Conservative.Lemma32Statement` (GL26 Lemma 3.2), proved:
+* `lemma67Statement : Locus.PerfectLocusIsOpenStatement` (GL26 Lemma 6.7), proved: `lemma_6_7_unconditional`;
+* `lemma32Statement : Conservative.QuasiAffinePushConservativeStatement` (GL26 Lemma 3.2), proved:
   `lemma_3_2_unconditional`;
 * **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4): `lemma_8_3_unconditional`
   ((2) ⟹ (1) and all four conditions: `SpacesVerified/Reflexive/Lemma83.lean`);
@@ -55,12 +55,12 @@ theorem etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput B S hS :=
 
 /-- **Lemma 6.7** (`lem:perfect_locus_open`) as the statement-input of `Spaces/Locus`, proved
 (`lemma_6_7_unconditional`). -/
-theorem lemma67Statement : Locus.Lemma67Statement B S hS :=
+theorem lemma67Statement : Locus.PerfectLocusIsOpenStatement B S hS :=
   fun hZ _ hN _ hE => Lemma67.lemma_6_7_unconditional hZ hN hE
 
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`) as the statement-input of
 `Spaces/Conservative`, proved (`lemma_3_2_unconditional`). -/
-theorem lemma32Statement : Conservative.Lemma32Statement B S hS :=
+theorem lemma32Statement : Conservative.QuasiAffinePushConservativeStatement B S hS :=
   fun hZ _ _ f hf hYqc hYqs hXqs E hE h => lemma_3_2_unconditional hZ f hf hYqc hYqs hXqs E hE h
 
 end Inputs

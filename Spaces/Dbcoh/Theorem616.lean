@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Reflecting
 import Spaces.Dbcoh.Lemma614
 import Spaces.Points.QuasiAffine
@@ -33,19 +36,17 @@ base change along `t`.  Let `K ∈ D^b_coh(Y₁ ×_S Y₂)`.  The following are 
 
 * `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
   `isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (GL26's theorem, `f₂`, resp. `f₁`, flat): the
-  equivalence of
-  the six conditions,
-  from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`, proved by
-  `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), which enters
-  only through (5) ⇒ (1) (Proposition 6.15 (3), `isRelPerfOverFst_of_closedFibres`,
+  equivalence of the six conditions, from GL26 Proposition 6.2
+  (`h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement`, proved by
+  `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), which enters only through (5) ⇒
+  (1) (Proposition 6.15 (3), `isRelPerfOverFst_of_closedFibres`,
   `isRelPerfOverSnd_of_closedFibres`).
 * **Without Proposition 6.2**: (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5) and (1) ⇔ (6)
   (`isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres`,
   `isRelPerfOverSnd_baseChangeKernel_quasiAffine_and_fibres`,
   `isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel`,
   `isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel`), from tagged AxiomMath inputs and
-  the statements `h44` (GL26
-  Lemma 4.4), proved in `SpacesVerified`.
+  the statements `h44` (GL26 Lemma 4.4), proved in `SpacesVerified`.
 * A morphism `Spec k ⟶ X` from a field to a quasi-separated algebraic space is quasi-affine
   (Stacks 09TF, as GL26 cites here: `Points.Representative.isQuasiAffineHom_hom`).
 
@@ -68,8 +69,7 @@ This is GL26's proof.
 ## Rendering
 
 GL26's theorem is `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae` (over `Y₁`, `f₂` flat) and
-`isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (over `Y₂`, `f₁`
-flat).
+`isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (over `Y₂`, `f₁` flat).
 
 ## Hypotheses
 
@@ -111,7 +111,8 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (h08IN : BaseChange.Tag08INInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
-  (hsrc : LP26.QuasiCompactSourceInput B S hS) (h44 : Lemma44Statement B S hS hZ)
+  (hsrc : LP26.QuasiCompactSourceInput B S hS)
+  (h44 : QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (htor : Mates.TorIndependentOfFlatInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
   (hN : ProperNoetherianInput B S hS)
   -- (2) ⇒ (3)
@@ -186,8 +187,8 @@ theorem isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel (hS' : IsNoe
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm
   hN in
 /-- **Theorem 6.16, (1) ⇔ (6), over `Y₂`**, without Proposition 6.2: as
-`isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel`,
-for `f₁` proper and flat and `f₂` proper. -/
+`isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel`, for `f₁` proper and flat and `f₂`
+proper. -/
 theorem isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
     (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
@@ -206,9 +207,9 @@ theorem isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel (hS' : IsNoe
 
 /-! ### The equivalence of the six conditions -/
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
-  (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS) (hPq : LP26.PerfectQcohInput B S hS)

@@ -14,8 +14,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 (`sec:base_change_morphisms`), for `D_qc` of quasi-compact quasi-separated algebraic spaces: the
 functors, adjunctions and pseudofunctoriality are those of `dqcPullPushData hZ h08F4 h08FA`
 (`Spaces/Mates/Qcqs.lean`), the base change maps `θ_□`, `ξ_□`, `β_□` are those of
-`FourierMukai/Prelim/BaseChangeMates.lean` (`PullPushData.theta`, `.xi`, `.beta`) for it, and
-`f^×` is `Mates.upperTimes` (Stacks 0E55).
+`FourierMukai/Prelim/BaseChangeMates.lean` (`PullPushData.theta`, `.xi`, `.beta`) for it, and `f^×`
+is `Mates.upperTimes` (Stacks 0E55).
 
 * **Lemma 7.19** (`lem:etale_presen_bc`, étale base change): `isIso_theta_of_isEtale`.
 * **Lemma 7.20** (`lem:characterize_tor-independence`): (1) ⟺ (2)
@@ -145,10 +145,9 @@ lemma commSq_of_isPullback (sq : IsPullback q'.hom p'.hom p.hom q.hom) : CommSq 
   ⟨ObjectProperty.hom_ext _ sq.w.symm⟩
 
 /-- **`θ_□` on `D_qc` is invertible as soon as `θ_□` on `D(𝒪)` is invertible at the objects of
-`D_qc`**: for a commutative square of `Sp`, the base change map
-`θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` (GL26 Lemma-Definition 7.13,
-for `dqcPullPushData`) is componentwise the base change map of `D(𝒪)`
-(`PullPseudofunctor.Restriction.theta_app_hom`), which is AxiomMath's
+`D_qc`**: for a commutative square of `Sp`, the base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of
+functors `D_qc(X) ⥤ D_qc(Z')` (GL26 Lemma-Definition 7.13, for `dqcPullPushData`) is componentwise
+the base change map of `D(𝒪)` (`PullPseudofunctor.Restriction.theta_app_hom`), which is AxiomMath's
 `smallEtaleDerivedModuleBaseChangeMap` (`BaseChange.theta_app_eq_baseChangeMap`).  (The two
 spellings of `θ_□` on `D(𝒪)` are compared as natural transformations, `theta_spelling`; comparing
 components makes the kernel unfold AxiomMath's derived functors.) -/

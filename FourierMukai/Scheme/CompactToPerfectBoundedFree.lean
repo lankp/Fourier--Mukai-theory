@@ -151,7 +151,7 @@ lemma descF_comm [X.IsStrictlyLE a] (i j : ℤ) (hij : (ComplexShape.up ℤ).Rel
           ((K.extend (embeddingUpIntLE a)).d i j) 0, zero_comp]
 
 /-- A morphism out of an extended complex, from a morphism to the restriction. -/
-@[expose] noncomputable def descExtend [X.IsStrictlyLE a] :
+noncomputable def descExtend [X.IsStrictlyLE a] :
     K.extend (embeddingUpIntLE a) ⟶ X where
   f i := descF X K a φ i
   comm' i j hij := descF_comm X K a φ i j hij
@@ -178,7 +178,8 @@ class IsWeakSerreClass (P : ObjectProperty A) : Prop where
   prop_biprod {X Y : A} : P X → P Y → P (X ⊞ Y)
   prop_zero : P 0
 
-instance : RelativeFM.Stacks07LT.M2.Resolution.IsWeakSerreClass (fun _ => True : ObjectProperty A) where
+instance : RelativeFM.Stacks07LT.M2.Resolution.IsWeakSerreClass
+    (fun _ => True : ObjectProperty A) where
   prop_kernel _ _ _ := trivial
   prop_biprod _ _ := trivial
   prop_zero := trivial
@@ -263,7 +264,8 @@ private lemma quasiIso_of_epi_of_cover {X Y : CochainComplex A ℤ} (φ : Y ⟶ 
 
 section Resolution
 
-variable (R : ObjectProperty A) [RelativeFM.Stacks07LT.M2.Resolution.IsWeakSerreClass R] (G : A → Prop) (X : CochainComplex A ℤ)
+variable (R : ObjectProperty A) [RelativeFM.Stacks07LT.M2.Resolution.IsWeakSerreClass R]
+  (G : A → Prop) (X : CochainComplex A ℤ)
 
 /-- The data produced by one step of the descending induction: an object `Y₀` of the ambient
 class, a differential `d₀` into the previous layer, a map `f₀` to the degree-`i` term of `X`
@@ -303,7 +305,8 @@ private lemma exists_prop_boundary_cover (hP : CoversEpis R G)
       ∀ ⦃T : A⦄ (t : T ⟶ Y₁), t ≫ d₁ = 0 →
         (∃ u : T ⟶ X.X i, t ≫ f₁ = u ≫ X.d i j) →
         ∃ (T' : A) (p : T' ⟶ T) (_ : Epi p) (s : T' ⟶ E), p ≫ t = s ≫ dE := by
-  have hK : R (kernel d₁) := RelativeFM.Stacks07LT.M2.Resolution.IsWeakSerreClass.prop_kernel d₁ hY₁ hY₂
+  have hK : R (kernel d₁) :=
+    RelativeFM.Stacks07LT.M2.Resolution.IsWeakSerreClass.prop_kernel d₁ hY₁ hY₂
   have hcycle : (kernel.ι d₁ ≫ f₁) ≫ X.d j (j + 1) = 0 := by
     calc
       (kernel.ι d₁ ≫ f₁) ≫ X.d j (j + 1) =
@@ -747,7 +750,7 @@ lemma coversEpis_freeModules :
       (fun M => Module.Free R M) := by
   intro V W f hf _
   let g := (ModuleCat.projectiveResolution R).π.app V
-  letI : Epi f := hf
+  let : Epi f := hf
   have hg : Epi g := by
     dsimp [g]
     infer_instance
@@ -755,7 +758,7 @@ lemma coversEpis_freeModules :
     show Epi (g ≫ f) by dsimp [g]; infer_instance⟩
 
 lemma freeModules_zero : Module.Free R (0 : ModuleCat.{u} R) := by
-  letI : Subsingleton (0 : ModuleCat.{u} R) :=
+  let : Subsingleton (0 : ModuleCat.{u} R) :=
     ModuleCat.isZero_iff_subsingleton.mp (isZero_zero _)
   exact Module.Free.of_subsingleton R _
 
@@ -895,8 +898,7 @@ lemma diff_projection_zero :
   change D.ι n ≫ (D.diff ≫ RelativeWeakApprox.coproductProjection D.ι D.isColimit
     (ULift.up 0)) = _
   rw [← Category.assoc, D.inj_diff]
-  simp only [Preadditive.sub_comp, Preadditive.comp_sub, ← Category.assoc,
-    RelativeWeakApprox.coproductProjection_comp]
+  simp only [Preadditive.sub_comp, RelativeWeakApprox.coproductProjection_comp]
   by_cases hn : n = ULift.up 0
   · subst n
     simp
@@ -1038,7 +1040,7 @@ lemma exists_eval_biproduct_complex_iso_pi {J : Type w} [Finite J]
     ∃ n : ℕ, ∃ e : J ≃ Fin n, Nonempty (((⨁ B).X i) ≅
       ModuleCat.of A (∀ j : Fin n, (B (e.symm j)).X i)) := by
   obtain ⟨n, e, ⟨r⟩⟩ := exists_biproduct_module_iso_pi (fun j => (B j).X i)
-  letI : PreservesBiproduct B (HomologicalComplex.eval (ModuleCat.{uA} A) (.up ℤ) i) :=
+  let : PreservesBiproduct B (HomologicalComplex.eval (ModuleCat.{uA} A) (.up ℤ) i) :=
     preservesBiproduct_of_preservesProduct _
   exact ⟨n, e, ⟨((HomologicalComplex.eval (ModuleCat.{uA} A) (.up ℤ) i).mapBiproduct B) ≪≫ r⟩⟩
 
@@ -1047,7 +1049,7 @@ lemma isZero_biproduct_module {J : Type w} [Finite J]
   obtain ⟨n, e, ⟨r⟩⟩ := exists_biproduct_module_iso_pi B
   have heq (j : Fin n) (x y : B (e.symm j)) : x = y :=
     @Subsingleton.elim _ (ModuleCat.isZero_iff_subsingleton.mp (hB (e.symm j))) x y
-  letI : Subsingleton (∀ j, B (e.symm j)) :=
+  let : Subsingleton (∀ j, B (e.symm j)) :=
     ⟨fun x y => funext fun j => heq j (x j) (y j)⟩
   exact IsZero.of_iso (ModuleCat.isZero_of_subsingleton _) r
 
@@ -1064,7 +1066,7 @@ lemma isZero_eval_biproduct_complex {J : Type w} [Finite J]
   obtain ⟨n, e, ⟨r⟩⟩ := exists_eval_biproduct_complex_iso_pi B i
   have heq (j : Fin n) (x y : (B (e.symm j)).X i) : x = y :=
     @Subsingleton.elim _ (ModuleCat.isZero_iff_subsingleton.mp (hB (e.symm j))) x y
-  letI : Subsingleton (∀ j, (B (e.symm j)).X i) :=
+  let : Subsingleton (∀ j, (B (e.symm j)).X i) :=
     ⟨fun x y => funext fun j => heq j (x j) (y j)⟩
   exact IsZero.of_iso (ModuleCat.isZero_of_subsingleton _) r
 
@@ -1080,7 +1082,7 @@ lemma free_brutalGE (K : CochainComplex (ModuleCat.{uA} A) ℤ)
     [∀ i, Module.Free A (K.X i)] (a i : ℤ) : Module.Free A ((brutalGE K a).X i) := by
   by_cases hi : a ≤ i
   · exact Module.Free.of_equiv (brutalGEXIso K a i hi).symm.toLinearEquiv
-  · letI : Subsingleton ((brutalGE K a).X i) :=
+  · let : Subsingleton ((brutalGE K a).X i) :=
       ModuleCat.isZero_iff_subsingleton.mp (isZero_brutalGE_X K (by omega))
     infer_instance
 
@@ -1123,7 +1125,7 @@ lemma brutalFiniteStage_free (K : CochainComplex (ModuleCat.{uA} A) ℤ)
     [K.IsStrictlyLE 0] [∀ i, Module.Free A (K.X i)]
     (s : Finset (ULift.{uA + 1} ℕ)) (i : ℤ) :
     Module.Free A ((brutalFiniteStageComplex K s).X i) := by
-  letI (n : ↥s) : Module.Free A
+  let (n : ↥s) : Module.Free A
       (((filtrationDiagram (brutalFiltration K)).obj n.val.down).X i) := by
     change Module.Free A ((brutalGE K (-(n.val.down : ℤ))).X i)
     exact free_brutalGE K _ _
@@ -1147,6 +1149,7 @@ universe vE uE
 variable {E : Type uE} [Category.{vE} E] [Abelian E]
 variable [HasDerivedCategory.{w} E] [HasCoproductsOfShape ℕ E]
 
+omit [HasDerivedCategory E] in
 lemma complexCoproductInj_complexTelescopeShift (P : ℕ ⥤ CochainComplex E ℤ) (n : ℕ) :
     complexCoproductInj P n ≫ complexTelescopeShift P =
       step P n ≫ complexCoproductInj P (n + 1) := by
@@ -1154,6 +1157,7 @@ lemma complexCoproductInj_complexTelescopeShift (P : ℕ ⥤ CochainComplex E �
   intro i
   exact inj_telescopeShift (stages P i) n
 
+omit [HasDerivedCategory E] in
 lemma complexCoproductInj_complexTelescopeDifference (P : ℕ ⥤ CochainComplex E ℤ)
     (n : ℕ) :
     complexCoproductInj P n ≫ complexTelescopeDifference P =
@@ -1244,14 +1248,13 @@ noncomputable def derivedSequentialCoproduct (P : ℕ ⥤ CochainComplex E ℤ)
           DerivedCategory.Q.map (complexCoproductIso P).inv := by
             rw [← hι, ← hιnext]
       _ = _ := by
-        simp only [Preadditive.sub_comp, Category.assoc, Iso.hom_inv_id,
-          Category.comp_id]
+        simp only [Preadditive.sub_comp, Category.assoc]
         rw [← Functor.map_comp, ← Functor.map_comp]
-        simp only [Iso.hom_inv_id, Functor.map_id, Category.comp_id, Category.assoc,
-          Iso.hom_inv_id_assoc]
+        simp only [Iso.hom_inv_id, Category.comp_id]
         simp [j₀, j₁]
 
 
+omit [HasDerivedCategory E] in
 lemma complexTelescopeShortExact (P : ℕ ⥤ CochainComplex E ℤ) (c : Cocone P)
     (hc : IsColimit c) [HasColimitsOfShape ℕ E]
     (q : ∀ n i, (P.obj (n + 1)).X i ⟶ (P.obj n).X i)
@@ -1384,9 +1387,9 @@ theorem nonempty_boundedFreeFactorization_Q_obj
     Nonempty (Stacks07LT.BoundedFreeFactorization A (DerivedCategory.Q.obj K)) := by
   let F := brutalFiltration K
   let P := filtrationDiagram F
-  letI (n : ℕ) : (P.obj n).IsKProjective := by
+  let (n : ℕ) : (P.obj n).IsKProjective := by
     change (brutalGE K (-(n : ℤ))).IsKProjective
-    letI (i : ℤ) : Module.Free A ((brutalGE K (-(n : ℤ))).X i) :=
+    let (i : ℤ) : Module.Free A ((brutalGE K (-(n : ℤ))).X i) :=
       free_brutalGE K _ _
     exact CochainComplex.isKProjective_of_projective _ 0
   let c := colimit.cocone P
@@ -1398,7 +1401,7 @@ theorem nonempty_boundedFreeFactorization_Q_obj
     simpa only [SpecialDirectLimits.step, P, F, filtrationDiagram, brutalFiltration,
       Functor.ofSequence_map_homOfLE_succ, Functor.ofSequence_obj, q] using
       (brutalFiltration_step_retraction K n i)
-  letI : QuasiIso (filtrationColimitToA F) := quasiIso_colimitToA_brutal K
+  let : QuasiIso (filtrationColimitToA F) := quasiIso_colimitToA_brutal K
   let e := asIso (DerivedCategory.Q.map (filtrationColimitToA F))
   obtain ⟨γ, hγ⟩ := exists_lift_derivedTelescope P c hc q hq hX e.inv
   obtain ⟨s, φ, χ, hφχ⟩ :=
@@ -1422,7 +1425,7 @@ theorem nonempty_boundedFreeFactorization_Q_obj
             simp only [ψ, Category.assoc]
       _ = e.inv ≫ e.hom := by rw [← he]
       _ = 𝟙 _ := e.inv_hom_id
-  letI : PreservesBiproduct (fun n : ↥s => P.obj n.val.down) DerivedCategory.Q :=
+  let : PreservesBiproduct (fun n : ↥s => P.obj n.val.down) DerivedCategory.Q :=
     preservesBiproduct_of_preservesCoproduct _
   refine ⟨
     { compact := hX
@@ -1476,14 +1479,14 @@ noncomputable def shiftBoundedFreeModel {Y : AffineD A}
   lower := M.lower - a
   upper := M.upper - a
   isStrictlyGE := by
-    letI := M.isStrictlyGE
+    let := M.isStrictlyGE
     exact M.complex.isStrictlyGE_shift M.lower a (M.lower - a) (by omega)
   isStrictlyLE := by
-    letI := M.isStrictlyLE
+    let := M.isStrictlyLE
     exact M.complex.isStrictlyLE_shift M.upper a (M.upper - a) (by omega)
   bounds := by have h := M.bounds; omega
   free i := by
-    letI := M.free (i + a)
+    let := M.free (i + a)
     exact Module.Free.of_equiv
       (M.complex.shiftFunctorObjXIso a i (i + a) rfl).symm.toLinearEquiv
   iso := (shiftFunctor (AffineD A) a).mapIso M.iso ≪≫
@@ -1510,8 +1513,8 @@ theorem nonempty_boundedFreeFactorization_Q_obj_of_isStrictlyLE
     (hX : IsCompactAb (DerivedCategory.Q.obj K)) :
     Nonempty (Stacks07LT.BoundedFreeFactorization A (DerivedCategory.Q.obj K)) := by
   let K₀ := K⟦d⟧
-  letI : K₀.IsStrictlyLE 0 := K.isStrictlyLE_shift d d 0 (by simp)
-  letI (i : ℤ) : Module.Free A (K₀.X i) := Module.Free.of_equiv
+  let : K₀.IsStrictlyLE 0 := K.isStrictlyLE_shift d d 0 (by simp)
+  let (i : ℤ) : Module.Free A (K₀.X i) := Module.Free.of_equiv
     (K.shiftFunctorObjXIso d i (i + d) rfl).symm.toLinearEquiv
   have hshift : IsCompactAb ((DerivedCategory.Q.obj K)⟦d⟧) :=
     isCompactAb_shift _ _ hX
@@ -1555,9 +1558,9 @@ theorem nonempty_boundedFreeFactorization_of_isLE
     Nonempty (Stacks07LT.BoundedFreeFactorization A X) := by
   obtain ⟨K, hK, ⟨e⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE X d
   obtain ⟨P, π, hπ, hP, hfree⟩ := R.resolve K d
-  letI : QuasiIso π := hπ
-  letI : P.IsStrictlyLE d := hP
-  letI (n : ℤ) : Module.Free A (P.X n) := hfree n
+  let : QuasiIso π := hπ
+  let : P.IsStrictlyLE d := hP
+  let (n : ℤ) : Module.Free A (P.X n) := hfree n
   let qπ := asIso (DerivedCategory.Q.map π)
   have hPcompact : IsCompactAb (DerivedCategory.Q.obj P) :=
     isCompactAb_of_iso (e ≪≫ qπ.symm) hX
@@ -1573,14 +1576,14 @@ theorem boundedFreeInductionInput_of_freeResolution
     Stacks07LT.BoundedFreeInductionInput A where
   initial X hX := by
     obtain ⟨d, hd⟩ := bounded X hX
-    letI := hd
+    let := hd
     exact nonempty_boundedFreeFactorization_of_isLE A R hX d
   improve := I
 
 /-- Conditional compact-to-perfect assembly.  The only input not covered by
 this module's formal factorization proof is Stacks 05T7(1), here kept explicit.
 The bounded-above and finite-free improvement inputs are exactly dA and dC. -/
-def compactToPerfectInput_of_freeResolution
+theorem compactToPerfectInput_of_freeResolution
     (R : BoundedAboveFreeResolutionInput A)
     (bounded : ∀ X : AffineD A, IsCompactAb X → ∃ d : ℤ, X.IsLE d)
     (I : Stacks07LT.FiniteFreeImprovementInput A) :
@@ -1622,7 +1625,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The unconditional free-resolution input, proved by the 05T7(1)
 descending-induction engine in `M2.Resolution`. -/
-def boundedAboveFreeResolutionInput : BoundedAboveFreeResolutionInput A where
+theorem boundedAboveFreeResolutionInput : BoundedAboveFreeResolutionInput A where
   resolve K d := by
     intro _
     obtain ⟨Y, hY, f, hf, hfree⟩ :=
@@ -1631,7 +1634,7 @@ def boundedAboveFreeResolutionInput : BoundedAboveFreeResolutionInput A where
 
 /-- The full bounded-free initial induction input, with no external
 resolution assumption. -/
-def boundedFreeInductionInput_of_boundedAbove
+theorem boundedFreeInductionInput_of_boundedAbove
     (bounded : ∀ X : AffineD A, IsCompactAb X → ∃ d : ℤ, X.IsLE d)
     (I : Stacks07LT.FiniteFreeImprovementInput A) :
     Stacks07LT.BoundedFreeInductionInput A :=
@@ -1640,7 +1643,7 @@ def boundedFreeInductionInput_of_boundedAbove
 
 /-- The full bounded finite-projective retract factorization from dA and dC,
 with the free-resolution and 07LR steps proved internally and no 066S input. -/
-def stacks07LTBoundedFactorizationInput_of_boundedAbove
+theorem stacks07LTBoundedFactorizationInput_of_boundedAbove
     (bounded : ∀ X : AffineD A, IsCompactAb X → ∃ d : ℤ, X.IsLE d)
     (I : Stacks07LT.FiniteFreeImprovementInput A) :
     Stacks07LT.Stacks07LTBoundedFactorizationInput A :=

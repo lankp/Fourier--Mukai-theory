@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 
 /-!
@@ -16,13 +19,20 @@ structure morphisms) can be met; no statement depends on them.  All five AxiomMa
 in the import closure of `SpacesVerified` as merged (checked with
 `scripts/axiommath/closure.py`: no new AxiomMath module is needed to discharge them).
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag06LTInput` | 06LT | `AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale'` | `Spaces/FiniteTypePermanence.lean` |
-| `IsQuasiCompactOfIsIsoInput` | — | `AlgebraicGeometry.Space.isQuasiCompact_of_isIso` | `Stacks/QuasiSeparatedDiagonal.lean` |
-| `UniversallyClosedOfIsIsoInput` | — | `AlgebraicGeometry.Space.universallyClosed_of_isIso` | `Spaces/Support/SelfProduct.lean` |
-| `IsFlatIdInput` | — | `AlgebraicGeometry.Space.isFlat_id` | `Spaces/IdentityMorphismProperties.lean` |
-| `AffineQuasiSeparatedInput` | (03JX) | `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isAffineSpace` | `Spaces/FiniteTypeQuasicoherentSubobjectExtensionAffine.lean` |
+* `Tag06LTInput` — Stacks: 06LT; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale'`; AxiomMath file:
+  `Spaces/FiniteTypePermanence.lean`
+* `IsQuasiCompactOfIsIsoInput` — AxiomMath declaration:
+  `AlgebraicGeometry.Space.isQuasiCompact_of_isIso`; AxiomMath file:
+  `Stacks/QuasiSeparatedDiagonal.lean`
+* `UniversallyClosedOfIsIsoInput` — AxiomMath declaration:
+  `AlgebraicGeometry.Space.universallyClosed_of_isIso`; AxiomMath file:
+  `Spaces/Support/SelfProduct.lean`
+* `IsFlatIdInput` — AxiomMath declaration: `AlgebraicGeometry.Space.isFlat_id`; AxiomMath file:
+  `Spaces/IdentityMorphismProperties.lean`
+* `AffineQuasiSeparatedInput` — Stacks: (03JX); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isAffineSpace`; AxiomMath file:
+  `Spaces/FiniteTypeQuasicoherentSubobjectExtensionAffine.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`; "—": the
 AxiomMath declaration carries no Stacks tag.)

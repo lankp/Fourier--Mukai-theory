@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.PerfectPowerTorsionM1
 import Mathlib.Algebra.Homology.ShortComplex.Linear
 
@@ -30,7 +33,6 @@ universe u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -152,7 +154,7 @@ theorem scalarConeData_le_zero (A : Type u) [CommRing A] (b : A)
     {X : AffineD A} (hX : Perf A X) (hle : (AffineD.standardTStructure A).le 0 X) :
     (AffineD.standardTStructure A).le 0 (scalarConeData A b hX).obj := by
   let t := AffineD.standardTStructure A
-  letI : (t.le 0).IsTriangulatedClosed₂ := TStructure.le_isTriangulatedClosed₂ t 0
+  let : (t.le 0).IsTriangulatedClosed₂ := TStructure.le_isTriangulatedClosed₂ t 0
   let C := scalarConeData A b hX
   have hsh : t.le 0 (X⟦(1 : ℤ)⟧) :=
     t.le_monotone (show (-1 : ℤ) ≤ 0 by omega) _ (t.le_shift 0 1 (-1) (by omega) _ hle)
@@ -176,7 +178,6 @@ universe u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -188,7 +189,7 @@ lemma scalarConeData_obj_supportedIdeal (A : Type u) [CommRing A] (a : A)
     {X : AffineD A} (hX : Perf A X) {I : Ideal A}
     (hsupp : AffineIsSupportedIdeal A I X) :
     AffineIsSupportedIdeal A I (scalarConeData A a hX).obj := by
-  letI : (AffineIsSupportedIdeal A I).IsClosedUnderIsomorphisms := by
+  let : (AffineIsSupportedIdeal A I).IsClosedUnderIsomorphisms := by
     unfold AffineIsSupportedIdeal
     infer_instance
   let C := scalarConeData A a hX
@@ -258,7 +259,7 @@ lemma listIdeal_zip_eq_functionIdeal (A : Type u) [CommRing A]
       cases ns with
       | nil => simp at h
       | cons n ns =>
-          simp only [List.zip_cons_cons, listIdeal, functionIdeal, List.map_cons]
+          simp only [List.zip_cons_cons, listIdeal, functionIdeal]
           rw [ih ns (by simpa using h)]
 
 /-- All exponents one. -/

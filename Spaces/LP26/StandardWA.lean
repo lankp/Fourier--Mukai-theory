@@ -35,8 +35,8 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26):
   bounded shift), and BNP Lemma 3.7 turns an equivalent `t`-structure into weak approximation data
   (`rebasePaperWeakApproximationDataTStructure`).
 * `GluedPreferred.exists_paperData_of_gluedBounds_univ`: the same for a coproduct universe `w`
-  independent of the Hom universes (locally `w`-small categories with `Type w`-indexed direct
-  sums, the form for AxiomMath's `D(𝒪_X)`), by transport to triangulated models with morphisms in
+  independent of the Hom universes (locally `w`-small categories with `Type w`-indexed direct sums,
+  the form for AxiomMath's `D(𝒪_X)`), by transport to triangulated models with morphisms in
   `Type w`, as `Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`.
 * `satisfiesStandardWA_of_isElementaryDistinguishedSquare`: **Proposition 5.8**, standard W.A. part,
   over algebraic spaces.

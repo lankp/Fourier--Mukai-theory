@@ -28,17 +28,16 @@ with `f` proper, finitely presented and flat, the base change morphism (Stacks 0
 
 * For `f` proper, `f^! ≅ f^×` (Lemma 2.22,
   `Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`), and GL26 defines `β` for `f^!`
-  through this isomorphism ("the base change morphisms involving upper shriek functors are the
-  base change morphisms of 0E5D induced from these natural isomorphisms").  The lemma is
-  therefore a statement about `f^×`, and is rendered for `f^× = Mates.upperTimes`;
+  through this isomorphism ("the base change morphisms involving upper shriek functors are the base
+  change morphisms of 0E5D induced from these natural isomorphisms").  The lemma is therefore a
+  statement about `f^×`, and is rendered for `f^× = Mates.upperTimes`;
   `isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso` transports it along any isomorphisms
   `f^× ≅ F`, `(f')^× ≅ F'`.
 * `β` is the `^*`-`^×` base change map of GL26 Lemma-Definition 7.15
   (`def:upper_star_upper_cross_bc`, `PullPushData.beta` for `Mates.dqcPullPushData`), the mate of
-  `θ⁻¹` for the adjunctions `Rf_* ⊣ f^×`: `upperTimesBeta`.  This is the definition of Stacks
-  0E5D.  It is defined for fibered squares of quasi-compact quasi-separated spaces with
-  invertible `^*`-`_*` base change map `θ`; `θ` is invertible here because `f` is flat
-  (Stacks 08IR).
+  `θ⁻¹` for the adjunctions `Rf_* ⊣ f^×`: `upperTimesBeta`.  This is the definition of Stacks 0E5D.
+  It is defined for fibered squares of quasi-compact quasi-separated spaces with invertible
+  `^*`-`_*` base change map `θ`; `θ` is invertible here because `f` is flat (Stacks 08IR).
 
 ## What is proved
 
@@ -324,9 +323,9 @@ theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange {Y X X' Y' : Sp B S hS 
 include h08IR hA hTF hsrc haffqs hex hsupp hempty h06UQ in
 /-- **Lemma 9.1** (`lem:base_change_relative_formula`) for functors isomorphic to `f^×` and
 `(f')^×`, e.g. `f^!` and `(f')^!` for proper `f` (Lemma 2.22,
-`Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`): the base
-change morphism `L(g')^* F E ⟶ F' Lg^* E` induced by `β_{f,g}` through isomorphisms `e : f^× ≅ F`
-and `e' : (f')^× ≅ F'` is an isomorphism. -/
+`Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`): the base change morphism
+`L(g')^* F E ⟶ F' Lg^* E` induced by `β_{f,g}` through isomorphisms `e : f^× ≅ F` and
+`e' : (f')^× ≅ F'` is an isomorphism. -/
 theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶
     X} {g : X' ⟶ X}
     {f' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom)

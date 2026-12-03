@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfect.Neeman53
 import Spaces.QuasiPerfect.Bounded
 import Spaces.Properness.Inputs
@@ -14,10 +17,10 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `C` (`sheafHomTensorIso`).  Proved here: both sides are right adjoints of
   `(- ⊗^L A) ⊗^L B ≅ - ⊗^L (A ⊗^L B)` (the associator of `⊗^L`, Stacks 0FPT), and Mathlib's
   `conjugateIsoEquiv` turns the isomorphism of left adjoints into one of right adjoints.
-* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): let `f : Y ⟶ X` be a
-  morphism of quasi-compact quasi-separated algebraic spaces and `E` an `f`-quasi-perfect
-  pseudo-coherent complex on `Y`.  Then `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every
-  `P ∈ Perf(X)` (`isQuasiPerfect_sheafHomObj_upperTimes_of_perf`).  Proved, as stated.
+* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): let `f : Y ⟶ X` be a morphism
+  of quasi-compact quasi-separated algebraic spaces and `E` an `f`-quasi-perfect pseudo-coherent
+  complex on `Y`.  Then `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every `P ∈ Perf(X)`
+  (`isQuasiPerfect_sheafHomObj_upperTimes_of_perf`).  Proved, as stated.
 
 ## Proof (GL26's)
 

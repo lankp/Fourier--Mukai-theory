@@ -62,8 +62,9 @@ follow from `S'`, `T` Noetherian and `f_i` proper.
 
 Tagged AxiomMath inputs, and the premises `RelativeDualBaseChangeStatement` (Lemma 9.2, proved in
 `SpacesVerified` as `isIso_relativeDualBaseChange_unconditional`),
-`Properness.Proposition62Statement` (Proposition
-6.2), `RelPerfect.Lemma44Statement` (Lemma 4.4), `Reflexive.Lemma515Statement` (Lemma 5.15) and
+`Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement` (Proposition 6.2),
+`RelPerfect.QuasiAffinePushReflectsBoundedStatement` (Lemma 4.4),
+`Reflexive.UpperShriekPreservesDplusCohStatement` (Lemma 5.15) and
 `Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement` (Lemma 5.3 (3)), all proved in
 `SpacesVerified`.
 
@@ -274,10 +275,11 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h0GFD : Supported.Tag0GFDInput B S hS)
   (h92 : RelativeDualBaseChangeStatement h08F4 h08FA h0E55)
-  (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h44 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), RelPerfect.Lemma44Statement B S hS hZ)
+  (h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h44 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
+    RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
-    Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hsrc)
+    Reflexive.UpperShriekPreservesDplusCohStatement hZ h08FA h08F4 h0E55 hsrc)
   (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
     Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO)
 
@@ -299,7 +301,7 @@ theorem exists_adjunction_rightAdjointKernel : RightAdjointStatement h08FA h0E55
     (h62 hZ (pullback.snd f₁ f₂) hY₂ hW (isProperHom_snd hf₁) K.obj
       (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K.property hKpc)).1.1 hKrp
   let adjY₂ := coheratorAdj h0CR4 hZ Y₂ hY₂.1 hY₂.2.1
-  refine ⟨fun F G eF eG => ?_, dbCoh_qcHom_upperTimes_structure h08FA h08F4 h0E55 hsrc hN
+  refine ⟨fun F G eF eG => ?_, dbCoh_qcHom_upperTimes_structure h08FA h08F4 h0E55 hsrc
       h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B
       hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ h515 h53 (pullback.snd f₁ f₂) hY₂ hW
       (isProperHom_snd hf₁) hp adjZ K hKpc hKrp⟩
@@ -340,7 +342,7 @@ theorem exists_adjunction_leftAdjointKernel : LeftAdjointStatement h08FA h0E55 :
   have hKq : IsQuasiPerfect (pullback.fst f₁ f₂) K.obj :=
     (h62 hZ (pullback.fst f₁ f₂) hY₁ hW (isProperHom_fst hf₂) K.obj
       (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K.property hKpc)).1.1 hKrp
-  refine ⟨fun F G eF eG => ?_, dbCoh_qcHom_upperTimes_structure h08FA h08F4 h0E55 hsrc hN
+  refine ⟨fun F G eF eG => ?_, dbCoh_qcHom_upperTimes_structure h08FA h08F4 h0E55 hsrc
       h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B
       hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ h515 h53 (pullback.fst f₁ f₂) hY₁ hW
       (isProperHom_fst hf₂) hp adjZ K hKpc hKrp⟩

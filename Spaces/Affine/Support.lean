@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Affine.Inputs
 import FourierMukai.Scheme.NeemanFiniteSupportM4
 
@@ -77,7 +80,8 @@ end Stalk
 variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The pullback of `N^~` along `X_U ≅ Spec R` is quasi-coherent. -/
-instance isQuasicoherent_pullback_tilde (N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+instance isQuasicoherent_pullback_tilde
+    (N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).obj
       (tilde N)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent _).prop_of_iso
@@ -149,7 +153,8 @@ theorem supportOfSheaf_eq_of_iso {X : AlgebraicSpaces B S hS}
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)).obj M) =
       supportOfSheaf B S hS X.1
         ((SheafOfModules.toSheaf
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)).obj N) :=
+          (Stacks.SheafOfModules.Tensor.ringSheaf
+            (smallEtaleRingedSite B S hS X.1 X.2).O)).obj N) :=
   let e' : ((SheafOfModules.toSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)).obj M :
           Sheaf (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u}) ≅
@@ -173,7 +178,8 @@ theorem cohomologySupportedOn_iff (h07TY : Tag07TYInput B S hS)
     (M : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :
     Space.CohomologySupportedOn.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
         (zeroLocusPoints U I) ((derivedAssociated U).obj M) ↔
-      NeemanFiniteSupportM4.AffineIsSupportedIdeal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) I M := by
+      NeemanFiniteSupportM4.AffineIsSupportedIdeal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) I
+        M := by
   have key : ∀ (n : ℤ) (p : points B S hS (yoneda.obj U)),
       p ∈ supportOfSheaf B S hS (yoneda.obj U)
           ((SheafOfModules.toSheaf

@@ -31,7 +31,7 @@ Guisado Villalgordo–Lank (GL26), Lemma 5.7 and §6 (`sec:properness`).  The fi
 Then, with every input proved:
 
 * **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`) as stated (`gl26_lemma_5_7_unconditional :
-  Lemma57Statement`), with Proposition 3.12, (3) ⇒ (1) (`proposition_3_12_3_1_unconditional`);
+  IsQuasiPerfectOfIsRelativelyPerfectStatement`), with Proposition 3.12, (3) ⇒ (1) (`proposition_3_12_3_1_unconditional`);
 * **Lemma 6.1** (`lem:boundedness_via_coaisle`): `lemma_6_1_unconditional`, and its `D^-` clause
   `lemma_6_1_minus_unconditional`;
 * **Proposition 6.2** (`prop:stacky_all_coincide`), forward implication with the boundedness:
@@ -104,7 +104,7 @@ is `f`-perfect then `E` is `f`-quasi-perfect
 (`Spaces.Properness.isQuasiPerfect_of_isRelativelyPerfect` with
 Proposition 3.12, (3) ⇒ (1) and every input proved). -/
 @[paper GL26 "lem:f_perf_implies_perf_preserved"]
-theorem gl26_lemma_5_7_unconditional : Lemma57Statement (B := B) (S := S) (hS := hS) :=
+theorem gl26_lemma_5_7_unconditional : IsQuasiPerfectOfIsRelativelyPerfectStatement (B := B) (S := S) (hS := hS) :=
   isQuasiPerfect_of_isRelativelyPerfect (@proposition_3_12_3_1_unconditional B S hS) (properness08IK
       B S hS)
     (properness08GK B S hS) (properFiniteTypeSupport B S hS) (coherentFiniteType B S hS)

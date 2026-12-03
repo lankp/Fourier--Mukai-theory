@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Lemma614
 import Spaces.Points.QuasiAffine
 import Spaces.Statements.Main
@@ -19,10 +22,11 @@ along `t`.  Let `K ∈ D_qc(Y₁ ×_S Y₂)` be relatively perfect over `Y₁` (
 
 * `isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
   `isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace`: **Corollary 6.18**, as stated in GL26,
-  over `Y₁`
-  and over `Y₂`.
-* `isRelPerfOver_baseChangeKernel_of_isNoetherianSpace : Statements.IsRelPerfOverBaseChangeKernelStatement B S hS`, the statement of
-  `Spaces/Statements/Main.lean`, the special case with `f₁`, `f₂` both proper and flat and `K ∈ D^b_coh`.
+  over `Y₁` and over `Y₂`.
+* `isRelPerfOver_baseChangeKernel_of_isNoetherianSpace :
+  Statements.IsRelPerfOverBaseChangeKernelStatement B S hS`, the statement of
+  `Spaces/Statements/Main.lean`, the special case with `f₁`, `f₂` both proper and flat and
+  `K ∈ D^b_coh`.
 * `isRelPerfOverFst_baseChangeKernel_of_cover`, `isRelPerfOverSnd_baseChangeKernel_of_cover`:
   relative perfectness of the base-changed kernel is local on `T` for flat surjective morphisms
   `s : U ⟶ T`.
@@ -34,10 +38,8 @@ along `t`.  Let `K ∈ D_qc(Y₁ ×_S Y₂)` be relatively perfect over `Y₁` (
 As in GL26, choose an étale surjective `s : U ⟶ T` from an affine scheme
 (`RelPerfect.exists_affine_etale_chart`, Stacks 03H6); `s ≫ t` is quasi-affine by Lemma 2.19
 (`Points.isQuasiAffineHom_of_isQuasiAffine`), `S` being quasi-separated, and `U` is Noetherian, so
-`L((s ≫ t)')^*K` is
-relatively perfect over `Y_i ×_S U` by the quasi-affine case
-(`isRelPerfOverFst_baseChangeKernel`, `isRelPerfOverSnd_baseChangeKernel`: Theorem 6.16,
-(1) ⇒ (2)).
+`L((s ≫ t)')^*K` is relatively perfect over `Y_i ×_S U` by the quasi-affine case
+(`isRelPerfOverFst_baseChangeKernel`, `isRelPerfOverSnd_baseChangeKernel`: Theorem 6.16, (1) ⇒ (2)).
 
 Then, as in GL26, the square
 
@@ -54,9 +56,9 @@ arrow is the base change of `s`, hence flat and surjective; so Proposition 4.6
 
 ## Hypotheses
 
-`h44 : RelPerfect.Lemma44Statement` (GL26 Lemma 4.4 for quasi-affine morphisms) is proved in
-`SpacesVerified`; in `Spaces` it is a hypothesis.  AxiomMath inputs: those of
-`Spaces/Dbcoh/Lemma614.lean` and of `RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`, and
+`h44 : RelPerfect.QuasiAffinePushReflectsBoundedStatement` (GL26 Lemma 4.4 for quasi-affine
+morphisms) is proved in `SpacesVerified`; in `Spaces` it is a hypothesis.  AxiomMath inputs: those
+of `Spaces/Dbcoh/Lemma614.lean` and of `RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`, and
 `Supported.AffineQuasiSeparatedInput`.
 
 ## Non-vacuity
@@ -124,9 +126,8 @@ flat topology**: for `s : U ⟶ T` flat and surjective and `K ∈ D_qc(Y₁ ×_{
 over `Y₁ ×_{S'} T`.
 
 Proposition 4.6 (`RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`) for the cartesian square
-with vertices
-`Y₁ ×_{S'} Y₂ ×_{S'} U`, `Y₁ ×_{S'} Y₂ ×_{S'} T`, `Y₁ ×_{S'} U`, `Y₁ ×_{S'} T`, which is cartesian
-because the faces of the two cubes over `Y₁` are (`isPullback_cubeMap_fst`). -/
+with vertices `Y₁ ×_{S'} Y₂ ×_{S'} U`, `Y₁ ×_{S'} Y₂ ×_{S'} T`, `Y₁ ×_{S'} U`, `Y₁ ×_{S'} T`, which
+is cartesian because the faces of the two cubes over `Y₁` are (`isPullback_cubeMap_fst`). -/
 theorem isRelPerfOverFst_baseChangeKernel_of_cover (hsfl : IsFlatHom s)
     (hssurj : IsSurjective B S hS s.hom) {K : D B S hS (pullback f₁ f₂)} (hK : Dqc _ K)
     (h : IsRelPerfOverFst (pullback.snd f₁ (s ≫ t)) (pullback.snd f₂ (s ≫ t))
@@ -192,7 +193,7 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hIN : BaseChange.Tag08INInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) (h073B : LP26.Tag073BInput B S hS)
   (h073B2 : LP26.Tag073BTwoInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : Lemma44Statement B S hS hZ)
+  (h44 : QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (htor : Mates.TorIndependentOfFlatInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
   (hN : ProperNoetherianInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
@@ -249,10 +250,9 @@ include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN h
   hqs in
 /-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated
 (`Statements.IsRelPerfOverBaseChangeKernelStatement`): for `t : T ⟶ S'` a morphism of Noetherian
-algebraic spaces
-and `f₁`, `f₂` proper with `f₂` (resp. `f₁`) flat, if `K ∈ D_qc(Y₁ ×_{S'} Y₂)` is relatively
-perfect over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T`
-(resp. over `Y₂ ×_{S'} T`) (`isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
+algebraic spaces and `f₁`, `f₂` proper with `f₂` (resp. `f₁`) flat, if `K ∈ D_qc(Y₁ ×_{S'} Y₂)` is
+relatively perfect over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over
+`Y₁ ×_{S'} T` (resp. over `Y₂ ×_{S'} T`) (`isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
 `isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace`). -/
 theorem isRelPerfOver_baseChangeKernel_of_isNoetherianSpace : IsRelPerfOverBaseChangeKernelStatement
     B S hS :=

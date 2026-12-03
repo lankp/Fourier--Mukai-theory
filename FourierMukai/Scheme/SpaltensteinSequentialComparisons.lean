@@ -32,7 +32,7 @@ lemma quasiIso_colim_map_of_exact [HasColimitsOfShape ℕ C]
   rw [quasiIso_iff]
   intro i
   rw [quasiIsoAt_iff]
-  letI (n : ℕ) : ShortComplex.QuasiIso ((whiskerRight α
+  let (n : ℕ) : ShortComplex.QuasiIso ((whiskerRight α
       (HomologicalComplex.shortComplexFunctor C _ i)).app n) := by
     change ShortComplex.QuasiIso
       ((HomologicalComplex.shortComplexFunctor C _ i).map (α.app n))
@@ -51,7 +51,7 @@ lemma quasiIso_colim_map_of_exact [HasColimitsOfShape ℕ C]
           simpa using (colimit.ι H n).comm₁₂)
       (by apply colimit.hom_ext; intro n
           simpa using (colimit.ι H n).comm₂₃)
-  letI : ShortComplex.QuasiIso
+  let : ShortComplex.QuasiIso
       ((CategoryTheory.Functor.mapShortComplex
         (colim : (ℕ ⥤ C) ⥤ C)).map
         ((ShortComplex.FunctorEquivalence.inverse ℕ C).map
@@ -67,16 +67,40 @@ lemma quasiIso_colim_map_of_exact [HasColimitsOfShape ℕ C]
         (HomologicalComplex.shortComplexFunctor C _ i)))
     exact Arrow.isoMk (e _) (e _) (by
       ext <;> apply colimit.hom_ext <;> intro n
-      · simp [e]
+      · simp only [ShortComplex.FunctorEquivalence.inverse_obj_X₁, comp_obj, ShortComplex.π₁_obj,
+          HomologicalComplex.shortComplexFunctor_obj_X₁, colim_obj, colim_map, Arrow.mk_right,
+          mapShortComplex_obj, Arrow.mk_left, ShortComplex.π₂_obj, ShortComplex.π₃_obj,
+          Arrow.mk_hom, ShortComplex.comp_τ₁, ShortComplex.map_X₁, ShortComplex.isoMk_hom_τ₁,
+          Iso.symm_hom, ι_preservesColimitIso_inv_assoc, ShortComplex.π₁_map,
+          mapShortComplex_map_τ₁, ShortComplex.FunctorEquivalence.inverse_map_τ₁,
+          whiskerRight_twice, ι_colimMap_assoc, NatTrans.comp_app, associator_hom_app,
+          whiskerRight_app, Functor.comp_map, HomologicalComplex.shortComplexFunctor_map_τ₁,
+          associator_inv_app, Category.comp_id, Category.id_comp, ι_preservesColimitIso_inv, e]
         exact congrArg (fun k => k.τ₁) (colimit.ι_map
           (whiskerRight α (HomologicalComplex.shortComplexFunctor C _ i)) n)
-      · simp [e]
+      · simp only [ShortComplex.FunctorEquivalence.inverse_obj_X₂, comp_obj, ShortComplex.π₂_obj,
+          HomologicalComplex.shortComplexFunctor_obj_X₂, colim_obj, colim_map, Arrow.mk_right,
+          mapShortComplex_obj, Arrow.mk_left, ShortComplex.π₁_obj, ShortComplex.π₃_obj,
+          Arrow.mk_hom, ShortComplex.comp_τ₂, ShortComplex.map_X₂, ShortComplex.isoMk_hom_τ₂,
+          Iso.symm_hom, ι_preservesColimitIso_inv_assoc, ShortComplex.π₂_map,
+          mapShortComplex_map_τ₂, ShortComplex.FunctorEquivalence.inverse_map_τ₂,
+          whiskerRight_twice, ι_colimMap_assoc, NatTrans.comp_app, associator_hom_app,
+          whiskerRight_app, Functor.comp_map, HomologicalComplex.shortComplexFunctor_map_τ₂,
+          associator_inv_app, Category.comp_id, Category.id_comp, ι_preservesColimitIso_inv, e]
         exact congrArg (fun k => k.τ₂) (colimit.ι_map
           (whiskerRight α (HomologicalComplex.shortComplexFunctor C _ i)) n)
-      · simp [e]
+      · simp only [ShortComplex.FunctorEquivalence.inverse_obj_X₃, comp_obj, ShortComplex.π₃_obj,
+          HomologicalComplex.shortComplexFunctor_obj_X₃, colim_obj, colim_map, Arrow.mk_right,
+          mapShortComplex_obj, Arrow.mk_left, ShortComplex.π₁_obj, ShortComplex.π₂_obj,
+          Arrow.mk_hom, ShortComplex.comp_τ₃, ShortComplex.map_X₃, ShortComplex.isoMk_hom_τ₃,
+          Iso.symm_hom, ι_preservesColimitIso_inv_assoc, ShortComplex.π₃_map,
+          mapShortComplex_map_τ₃, ShortComplex.FunctorEquivalence.inverse_map_τ₃,
+          whiskerRight_twice, ι_colimMap_assoc, NatTrans.comp_app, associator_hom_app,
+          whiskerRight_app, Functor.comp_map, HomologicalComplex.shortComplexFunctor_map_τ₃,
+          associator_inv_app, Category.comp_id, Category.id_comp, ι_preservesColimitIso_inv, e]
         exact congrArg (fun k => k.τ₃) (colimit.ι_map
           (whiskerRight α (HomologicalComplex.shortComplexFunctor C _ i)) n))
-  letI : ShortComplex.QuasiIso (colim.map (whiskerRight α
+  let : ShortComplex.QuasiIso (colim.map (whiskerRight α
       (HomologicalComplex.shortComplexFunctor C _ i))) := hB
   apply ShortComplex.quasiIso_of_arrow_mk_iso
     (colim.map (whiskerRight α
@@ -117,10 +141,10 @@ lemma isEventuallyConstantFrom_canonicalFiltration_eval
   have hmz : ((p.natAbs + 1 : ℕ) : ℤ) ≤ (m : ℤ) := by
     exact_mod_cast hm
   have hpm : p < (m : ℤ) := by omega
-  letI : IsIso (((canonicalFiltration D).toA (p.natAbs + 1)).f p) := by
+  let : IsIso (((canonicalFiltration D).toA (p.natAbs + 1)).f p) := by
     apply isIso_ιTruncLE_f_of_lt
     exact hp₀
-  letI : IsIso (((canonicalFiltration D).toA m).f p) := by
+  let : IsIso (((canonicalFiltration D).toA m).f p) := by
     apply isIso_ιTruncLE_f_of_lt
     simpa using hpm
   change IsIso (((filtrationDiagram (canonicalFiltration D)).map f).f p)
@@ -148,7 +172,7 @@ lemma isIso_filtrationColimitToA_f [HasColimitsOfShape ℕ C]
   have hp : p < ((p.natAbs + 1 : ℕ) : ℤ) := by
     have := Int.le_natAbs (a := p)
     omega
-  letI : IsIso ((E.mapCocone c).ι.app (p.natAbs + 1)) := by
+  let : IsIso ((E.mapCocone c).ι.app (p.natAbs + 1)) := by
     simp only [E, c, Functor.mapCocone_ι_app, HomologicalComplex.eval_map,
       filtrationToACocone, NatTrans.ofSequence_app]
     exact isIso_ιTruncLE_f_of_lt A _ _ hp
@@ -173,9 +197,9 @@ to the complex. Exactness of sequential colimits is not needed for this field. -
 lemma quasiIso_colimitToA_canonical [HasColimitsOfShape ℕ C]
     (A : CochainComplex C ℤ) (D : CanonicalTruncationData A) :
     QuasiIso (filtrationColimitToA (canonicalFiltration D)) := by
-  letI (p : ℤ) : IsIso ((filtrationColimitToA (canonicalFiltration D)).f p) :=
+  let (p : ℤ) : IsIso ((filtrationColimitToA (canonicalFiltration D)).f p) :=
     isIso_filtrationColimitToA_f A D p
-  letI : IsIso (filtrationColimitToA (canonicalFiltration D)) :=
+  let : IsIso (filtrationColimitToA (canonicalFiltration D)) :=
     HomologicalComplex.Hom.isIso_of_components _
   infer_instance
 

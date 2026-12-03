@@ -25,7 +25,8 @@ lemma stageCoproduct_isZero (c n : ℤ) (hn : n ≠ c) :
   rw [IsZero.iff_id_eq_zero]
   apply (complexCoproductEvalCofan_isColimit (stageComplex A s c) n).hom_ext
   intro i
-  exact (HomologicalComplex.isZero_single_obj_X (.up ℤ) c (stageModule A s i.as) n hn).eq_of_src _ _
+  exact (HomologicalComplex.isZero_single_obj_X (.up ℤ) c (stageModule A s i.as) n hn).eq_of_src
+    _ _
 
 instance stageCoproduct_isStrictlyGE (c : ℤ) : (stageCoproduct A s c).IsStrictlyGE c := by
   rw [CochainComplex.isStrictlyGE_iff]
@@ -89,7 +90,7 @@ def stageProjectionMap : L.X c ⟶ (stageCoproduct A s c).X c :=
   ModuleCat.ofHom (tailMap b s) ≫ (stageEvalIso A s c).inv
 
 instance stageProjectionMap_epi : Epi (stageProjectionMap A s L c b) := by
-  letI : Epi (ModuleCat.ofHom (tailMap b s)) :=
+  let : Epi (ModuleCat.ofHom (tailMap b s)) :=
     (ModuleCat.epi_iff_surjective _).mpr (tailMap_surjective b s)
   dsimp [stageProjectionMap]
   infer_instance
@@ -110,7 +111,8 @@ lemma stageProjection_f_c (h : L.d (c - 1) c ≫ stageProjectionMap A s L c b = 
 
 lemma stageProjection_f_of_ne (h : L.d (c - 1) c ≫ stageProjectionMap A s L c b = 0)
     (n : ℤ) (hn : n ≠ c) : (stageProjection A s L c b h).f n = 0 := by
-  simp [stageProjection, HomologicalComplex.mkHomToSingle, hn]
+  simp only [HomologicalComplex.coconeOfHasColimitEval_pt_X, stageProjection,
+    HomologicalComplex.mkHomToSingle, HomologicalComplex.comp_f, hn, ↓reduceDIte]
   exact zero_comp
 
 instance stageProjection_epi (h : L.d (c - 1) c ≫ stageProjectionMap A s L c b = 0) :
@@ -174,7 +176,7 @@ def kernelStageProjectionCEquiv
 lemma moduleFinite_kernelStageProjection_c
     (h : L.d (c - 1) c ≫ stageProjectionMap A s L c b = 0) :
     Module.Finite A ((kernel (stageProjection A s L c b h)).X c) := by
-  letI : Finite s := Finite.of_fintype s
+  let : Finite s := Finite.of_fintype s
   exact Module.Finite.equiv (kernelStageProjectionCEquiv A s L c b h).symm
 
 lemma moduleFree_kernelStageProjection_c

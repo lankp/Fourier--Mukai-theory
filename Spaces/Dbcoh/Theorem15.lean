@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Theorem616
 import Spaces.Dbcoh.Corollary618
 
@@ -24,18 +27,15 @@ The analogous statement holds for `Y₂` in place of `Y₁`.
 ## What is proved
 
 `isRelPerfOverFst_baseChangeKernel_tfae`, `isRelPerfOverSnd_baseChangeKernel_tfae` (the two cases,
-each with flatness of the other morphism
-only) and `isRelPerfOver_baseChangeKernel_tfae` (both, as stated).  As in GL26, the theorem is
-Theorem 6.16
+each with flatness of the other morphism only) and `isRelPerfOver_baseChangeKernel_tfae` (both, as
+stated).  As in GL26, the theorem is Theorem 6.16
 (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`,
 `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
 `isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae`: its items (1), (5), (6)) combined with
-Corollary 6.18
-(`cor:noetherian_base_change_for_relative_perfectness`,
+Corollary 6.18 (`cor:noetherian_base_change_for_relative_perfectness`,
 `isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
 `isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace`) for (1) ⇒ (2); (2) ⇒ (3) because the
-spectrum of a field is a Noetherian
-algebraic space and every point has a representative.
+spectrum of a field is a Noetherian algebraic space and every point has a representative.
 
 `Y₁ ×_S T` is `pullback f₁ t`, `Y₁ ×_S Y₂ ×_S T` is the vertex
 `pullback (pullback.snd f₁ t) (pullback.snd f₂ t)` of the cube of Setup 2.20, and "relatively
@@ -47,9 +47,9 @@ difference.
 
 Those of `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
 `isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (`Spaces/Dbcoh/Theorem616.lean`): the
-statements `h44` (GL26 Lemma 4.4),
-`h312`, `h312c` (GL26 Proposition 3.12) proved in `SpacesVerified`, `h62` (GL26 Proposition 6.2,
-proved: `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), and tagged AxiomMath inputs.
+statements `h44` (GL26 Lemma 4.4), `h312`, `h312c` (GL26 Proposition 3.12) proved in
+`SpacesVerified`, `h62` (GL26 Proposition 6.2, proved:
+`Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), and tagged AxiomMath inputs.
 
 ## Non-vacuity
 
@@ -83,14 +83,15 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (h08IN : BaseChange.Tag08INInput B S hS)
   (h073B : LP26.Tag073BInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
-  (hsrc : LP26.QuasiCompactSourceInput B S hS) (h44 : Lemma44Statement B S hS hZ)
+  (hsrc : LP26.QuasiCompactSourceInput B S hS)
+  (h44 : QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (htor : Mates.TorIndependentOfFlatInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
   (hN : ProperNoetherianInput B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
-  (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
-  (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
+  (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS) (hPq : LP26.PerfectQcohInput B S hS)

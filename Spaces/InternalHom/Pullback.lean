@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.InternalHom.Basic
 
 /-!
@@ -33,8 +36,7 @@ the isomorphisms of Lemma 2.11 and `ρ_f`.
   `ρ_f` is an isomorphism"): if `R𝓗om(E, G)` has quasi-coherent cohomology and `ρ_f` is
   invertible at `(E, G)`, the canonical morphism is an isomorphism.
 * **`isIso_qcHomPullbackMap_of_perf`: case (1)**, from Stacks 0A8A (`Tag0A8AInput`) and Stacks 08I3
-  out of a
-  perfect object (`Tag08I3PerfectInput`, AxiomMath's
+  out of a perfect object (`Tag08I3PerfectInput`, AxiomMath's
   `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect`).
 * `isIso_qcHomPullbackMap_coheratorAdj_of_perf`: case (1) with the coherators of Stacks 0CR4 for
   qcqs `X, Y`.
@@ -45,8 +47,8 @@ the isomorphisms of Lemma 2.11 and `ρ_f`.
 
 Case (2) needs `ρ_f` invertible for `E` pseudo-coherent, `G ∈ D^+_qc(X)` and `f` of finite Tor
 dimension.  AxiomMath (commit `f56a316`) proves this for ringed spaces
-(`isIso_derivedPullbackSheafHomMap_of_hasFiniteTorDimensionOverInverseImage`, Stacks 0GM7) and,
-over algebraic spaces, for *affine* `f`
+(`isIso_derivedPullbackSheafHomMap_of_hasFiniteTorDimensionOverInverseImage`, Stacks 0GM7) and, over
+algebraic spaces, for *affine* `f`
 (`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isAffineHom_of_isPseudoCoherent`) and in the
 base-change form of Stacks 0DKI (3) (`geometricPointwiseBaseChange_sheafHom_of_isPseudoCoherent`).
 The étale-local proof of GL26 also needs AxiomMath's composition law for `ρ`
@@ -54,9 +56,9 @@ The étale-local proof of GL26 also needs AxiomMath's composition law for `ρ`
 (`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`) and the definition
 `AlgebraicGeometry.Space.HasFiniteTorDimension`, in modules outside the `Spaces` closure.  So case
 (2) is stated here conditionally on that invertibility
-(`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`), and
-proved in `SpacesVerified` (`isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`); the statement
-as printed is `SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional`.
+(`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`), and proved in `SpacesVerified`
+(`isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`); the statement as printed is
+`SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional`.
 
 ## Implementation notes
 
@@ -137,9 +139,8 @@ theorem isIso_qcHomPullbackMap_of_isIso (h4 : Tag08F4Input B S hS) (f : Y ⟶ X)
 /-- **Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom`, `lem:gortz_wedhorn_internal_hom1`).  Let
 `f : Y ⟶ X` be a morphism of algebraic spaces with coherators `adjX`, `adjY` (they exist for `X`,
 `Y` quasi-compact and quasi-separated, Stacks 0CR4; `isIso_qcHomPullbackMap_coheratorAdj_of_perf`).
-For
-`E ∈ Perf(X)` and `G ∈ D_qc(X)`, the canonical morphism
-`Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism. -/
+For `E ∈ Perf(X)` and `G ∈ D_qc(X)`, the canonical morphism `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is
+an isomorphism. -/
 theorem isIso_qcHomPullbackMap_of_perf (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (f : Y ⟶ X)
     {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)

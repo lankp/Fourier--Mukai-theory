@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Modules.Tilde
 import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
@@ -64,7 +67,7 @@ variable {X : Scheme.{u}} {M N : X.Modules}
 instance toIsLocallyFree [hM : IsFiniteLocallyFree M] :
     SheafOfModules.IsLocallyFree.{u, u, u} M := by
   obtain ⟨q, hq, _⟩ := hM.exists_isFiniteLocallyFreeData
-  letI := hq
+  let := hq
   exact q.isLocallyFree
 
 /-- Finite local freeness is invariant under isomorphism: carry the same local
@@ -88,14 +91,14 @@ theorem of_iso (e : M ≅ N) (hM : IsFiniteLocallyFree M) : IsFiniteLocallyFree 
       ((SheafOfModules.overFunctor X.ringCatSheaf (q.X i)).mapIso e).hom)) h₁
   · constructor
     intro i
-    letI : (q.generators i).IsFiniteType := hqfinite.isFiniteType i
+    let : (q.generators i).IsFiniteType := hqfinite.isFiniteType i
     infer_instance
 
 /-- A finitely based free `𝒪_X`-module is a vector bundle. -/
 instance free (I : Type u) [Finite I] :
     IsFiniteLocallyFree (SheafOfModules.free (R := X.ringCatSheaf) I) := by
   let G := SheafOfModules.free.generatingSections (R := X.ringCatSheaf) I
-  haveI : G.IsFiniteType := ⟨by change Finite I; infer_instance⟩
+  have : G.IsFiniteType := ⟨by change Finite I; infer_instance⟩
   let q : SheafOfModules.LocalGeneratorsData.{u}
       (SheafOfModules.free (R := X.ringCatSheaf) I) := G.localGeneratorsData
   refine ⟨q, inferInstance, ?_⟩
@@ -123,7 +126,7 @@ theorem of_isZero (hM : IsZero M) : IsFiniteLocallyFree M :=
 construction (Stacks Tags **01C6** and **01BD**). -/
 instance toIsQuasicoherent [hM : IsFiniteLocallyFree M] : M.IsQuasicoherent := by
   obtain ⟨q, hq, _⟩ := hM.exists_isFiniteLocallyFreeData
-  letI := hq
+  let := hq
   exact q.quasiCoherentData.isQuasicoherent
 
 end IsFiniteLocallyFree
@@ -133,7 +136,8 @@ local model in Stacks Tag **0BCJ**.  We deliberately do not call it “strictly
 perfect”: the latter also has a global direct-summand-of-finite-free model.
 On a scheme, Tag **0BCJ** says that the two local notions give the same perfect
 objects. -/
-structure IsBoundedVectorBundleComplex {X : Scheme.{u}} (P : CochainComplex X.Modules ℤ) : Prop where
+structure IsBoundedVectorBundleComplex {X : Scheme.{u}} (P : CochainComplex X.Modules ℤ) :
+    Prop where
   finiteLocallyFree (n : ℤ) : IsFiniteLocallyFree (P.X n)
   boundedBelow : ∃ a : ℤ, P.IsStrictlyGE a
   boundedAbove : ∃ b : ℤ, P.IsStrictlyLE b
@@ -150,11 +154,11 @@ theorem of_iso {Q : CochainComplex X.Modules ℤ} (e : P ≅ Q)
     (hP.finiteLocallyFree n)
   boundedBelow := by
     obtain ⟨a, ha⟩ := hP.boundedBelow
-    letI := ha
+    let := ha
     exact ⟨a, CochainComplex.isStrictlyGE_of_iso e a⟩
   boundedAbove := by
     obtain ⟨b, hb⟩ := hP.boundedAbove
-    letI := hb
+    let := hb
     exact ⟨b, CochainComplex.isStrictlyLE_of_iso e b⟩
 
 /-- The zero complex is a bounded vector-bundle complex. -/
@@ -180,16 +184,17 @@ theorem single (M : X.Modules) [IsFiniteLocallyFree M] (n : ℤ) :
 
 /-- Shifting a bounded vector-bundle complex preserves its terms up to the
 canonical shift isomorphisms and translates its two cohomological bounds. -/
-theorem shift (hP : IsBoundedVectorBundleComplex P) (a : ℤ) : IsBoundedVectorBundleComplex (P⟦a⟧) where
+theorem shift (hP : IsBoundedVectorBundleComplex P) (a : ℤ) :
+    IsBoundedVectorBundleComplex (P⟦a⟧) where
   finiteLocallyFree n := IsFiniteLocallyFree.of_iso
     (P.shiftFunctorObjXIso a n (n + a) rfl) (hP.finiteLocallyFree (n + a))
   boundedBelow := by
     obtain ⟨b, hb⟩ := hP.boundedBelow
-    letI := hb
+    let := hb
     exact ⟨b - a, P.isStrictlyGE_shift b a (b - a) (by omega)⟩
   boundedAbove := by
     obtain ⟨b, hb⟩ := hP.boundedAbove
-    letI := hb
+    let := hb
     exact ⟨b - a, P.isStrictlyLE_shift b a (b - a) (by omega)⟩
 
 end IsBoundedVectorBundleComplex
@@ -223,7 +228,8 @@ variable {X : Scheme.{u}} {K L : CochainComplex X.Modules ℤ}
 
 /-- The zero complex is perfect, using the one-member cover by the top open. -/
 theorem zero : IsPerfectComplex (0 : CochainComplex X.Modules ℤ) := by
-  refine ⟨ULift.{u} Unit, fun _ ↦ ⊤, by simp, fun _ ↦ ⟨0, IsBoundedVectorBundleComplex.zero, 0, ?_⟩⟩
+  refine ⟨ULift.{u} Unit, fun _ ↦ ⊤, by simp,
+    fun _ ↦ ⟨0, IsBoundedVectorBundleComplex.zero, 0, ?_⟩⟩
   have : IsIso (0 : (0 : CochainComplex (⊤ : X.Opens).toScheme.Modules ℤ) ⟶
       restrictComplex (⊤ : X.Opens) (0 : CochainComplex X.Modules ℤ)) :=
     (isIsoZero_iff_source_target_isZero _ _).2
@@ -235,7 +241,7 @@ theorem of_iso (e : K ≅ L) (hK : IsPerfectComplex K) : IsPerfectComplex L := b
   obtain ⟨I, U, hU, models⟩ := hK
   refine ⟨I, U, hU, fun i ↦ ?_⟩
   obtain ⟨P, hP, f, hf⟩ := models i
-  letI := hf
+  let := hf
   exact ⟨P, hP, f ≫
     (((Scheme.Modules.restrictFunctor (U i).ι).mapHomologicalComplex
       (ComplexShape.up ℤ)).mapIso e).hom, inferInstance⟩
@@ -247,7 +253,7 @@ theorem shift (hK : IsPerfectComplex K) (a : ℤ) : IsPerfectComplex (K⟦a⟧) 
   obtain ⟨I, U, hU, models⟩ := hK
   refine ⟨I, U, hU, fun i ↦ ?_⟩
   obtain ⟨P, hP, f, hf⟩ := models i
-  letI := hf
+  let := hf
   exact ⟨P⟦a⟧, hP.shift a, f⟦a⟧' ≫
     ((Scheme.Modules.restrictFunctor (U i).ι).mapCochainComplexShiftIso a).inv.app K,
     inferInstance⟩
@@ -352,11 +358,11 @@ theorem restrict (H : VectorBundleCalculus.{u}) {X : Scheme.{u}}
   finiteLocallyFree n := H.restrict U.ι (P.X n) (hP.finiteLocallyFree n)
   boundedBelow := by
     obtain ⟨a, ha⟩ := hP.boundedBelow
-    letI := ha
+    let := ha
     exact ⟨a, inferInstance⟩
   boundedAbove := by
     obtain ⟨b, hb⟩ := hP.boundedAbove
-    letI := hb
+    let := hb
     exact ⟨b, inferInstance⟩
 
 end IsBoundedVectorBundleComplex
@@ -384,7 +390,8 @@ theorem of_boundedVectorBundleComplex (H : VectorBundleCalculus.{u}) {X : Scheme
 theorem single (H : VectorBundleCalculus.{u}) {X : Scheme.{u}}
     [HasDerivedCategory.{w} X.Modules] (M : X.Modules) [IsFiniteLocallyFree M] (n : ℤ) :
     IsPerfect ((DerivedCategory.singleFunctor X.Modules n).obj M) :=
-  of_complex (IsPerfectComplex.of_boundedVectorBundleComplex H (IsBoundedVectorBundleComplex.single M n))
+  of_complex
+    (IsPerfectComplex.of_boundedVectorBundleComplex H (IsBoundedVectorBundleComplex.single M n))
 
 end IsPerfect
 
@@ -427,14 +434,14 @@ variable {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 
 /-- The supplied `08CR` fact, together with the proved zero and shift results,
 makes `Perf(X)` a triangulated object property. -/
-@[instance_reducible] def triangulated (H : PerfectThicknessInterface X) :
+theorem triangulated (H : PerfectThicknessInterface X) :
     (perfect (X := X)).IsTriangulated where
   toContainsZero := ⟨⟨0, isZero_zero _, IsPerfect.zero⟩⟩
   toIsStableUnderShift := inferInstance
   toIsTriangulatedClosed₂ := ObjectProperty.IsTriangulatedClosed₂.mk' H.cone
 
 /-- The supplied `08CS` fact makes `Perf(X)` stable under categorical retracts. -/
-@[instance_reducible] def stableUnderRetracts (H : PerfectThicknessInterface X) :
+theorem stableUnderRetracts (H : PerfectThicknessInterface X) :
     (perfect (X := X)).IsStableUnderRetracts where
   of_retract r hF := H.retract r hF
 
@@ -458,7 +465,7 @@ structure PerfectToDQCohInterface (X : Scheme.{u}) [HasDerivedCategory.{w} X.Mod
 /-- With R1's interface supplied, every perfect object lies in `D_qc(X)`. -/
 theorem perfect_le_dqcoh {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
     (H : PerfectToDQCohInterface X) : perfect (X := X) ≤ H.DQCoh := by
-  letI := H.isoClosed
+  let := H.isoClosed
   intro E hE
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
   exact H.DQCoh.prop_of_iso e (H.complex_mem K hK)
@@ -503,14 +510,14 @@ def AffinePerfectCharacterization (A : CommRingCat.{u})
   perfect (X := Spec A) = affineThickGenerated A
 
 /-- Modulo the affine comparison, `Perf(Spec A)` is triangulated. -/
-@[instance_reducible] def perfect_isTriangulated_of_affine (A : CommRingCat.{u})
+theorem perfect_isTriangulated_of_affine (A : CommRingCat.{u})
     [HasDerivedCategory.{w} (Spec A).Modules] (h : AffinePerfectCharacterization A) :
     (perfect (X := Spec A)).IsTriangulated := by
   rw [h]
   infer_instance
 
 /-- Modulo the affine comparison, `Perf(Spec A)` is stable under retracts. -/
-@[instance_reducible] def perfect_stableUnderRetracts_of_affine (A : CommRingCat.{u})
+theorem perfect_stableUnderRetracts_of_affine (A : CommRingCat.{u})
     [HasDerivedCategory.{w} (Spec A).Modules] (h : AffinePerfectCharacterization A) :
     (perfect (X := Spec A)).IsStableUnderRetracts := by
   rw [h]
@@ -522,8 +529,8 @@ theorem affineThickGenerated_le_perfect (A : CommRingCat.{u})
     [HasDerivedCategory.{w} (Spec A).Modules]
     (HB : VectorBundleCalculus.{u}) (HT : PerfectThicknessInterface (Spec A)) :
     affineThickGenerated A ≤ perfect (X := Spec A) := by
-  letI := HT.triangulated
-  letI := HT.stableUnderRetracts
+  let := HT.triangulated
+  let := HT.stableUnderRetracts
   refine (ObjectProperty.triangEnvelope_le_iff (affineUnitGenerators A)).2 ?_
   intro E hE
   obtain ⟨e⟩ := hE

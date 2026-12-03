@@ -20,14 +20,13 @@ of `L(-)^*` is monoidal (GL26 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`, monoida
 
 * `isMonoidal_moduleCompIso_hom`: the compositor `d_{f,g} : Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` of Stacks
   0D6D is a monoidal natural isomorphism, for the monoidal structures `pullMonoidal` (Stacks 07A4);
-* `isMonoidal_pullComp_hom`, `isMonoidal_pullComp_qc`: hence so are the composition isomorphisms
-  of `pullPushData` on `D(𝒪)` (`pullComp_hom_eq`) and of `dqcPullPushData` on `D_qc`;
+* `isMonoidal_pullComp_hom`, `isMonoidal_pullComp_qc`: hence so are the composition isomorphisms of
+  `pullPushData` on `D(𝒪)` (`pullComp_hom_eq`) and of `dqcPullPushData` on `D_qc`;
 * `isMonoidal_lam_qc`: hence so is `λ_□` of `dqcPullPushData`;
 * `isMonoidal_theta_qc`: hence (doctrinal adjunction, `isMonoidal_mateEquiv`) `θ_□` of
   `dqcPullPushData`, the mate of `λ_□`, is monoidal for the lax monoidal structures of `Rf_*`,
-  `Rf'_*`
-  as right adjoints (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup
-  product, `pushPairing_eq_μ`).
+  `Rf'_*` as right adjoints (`Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative
+  cup product, `pushPairing_eq_μ`).
 
 ## Inputs
 
@@ -162,8 +161,7 @@ include hcomp hA in
 /-- **`λ_□` of `D_qc` is monoidal**: for a commutative square of quasi-compact quasi-separated
 spaces, the pseudofunctoriality isomorphism `λ_□ : Lq^* ⋙ L(p')^* ≅ Lp^* ⋙ L(q')^*` of
 `dqcPullPushData` (composition isomorphisms of Stacks 0D6D) is a monoidal natural transformation for
-the
-monoidal structures `pullQcMonoidal` (`isMonoidal_pullComp_qc`). -/
+the monoidal structures `pullQcMonoidal` (`isMonoidal_pullComp_qc`). -/
 theorem isMonoidal_lam_qc (sq : CommSq p' q' q p) :
     letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Z.obj h08F5
     letI := monoidalDqc X'.obj h08F5; letI := monoidalDqc Z'.obj h08F5
@@ -199,9 +197,9 @@ commutative square of quasi-compact quasi-separated spaces, `θ_□ : Lq^* Rp_* 
 structures `pullQcMonoidal` of the pullbacks and the lax monoidal structures
 `Adjunction.rightAdjointLaxMonoidal` of `Rp_*`, `Rp'_*` (the relative cup products,
 `pushPairing_eq_μ`).  Doctrinal adjunction (`isMonoidal_mateEquiv`) for `θ_□ = mate(λ_□)`, with
-`λ_□` monoidal (`isMonoidal_lam_qc`).  (Comparing the components of `θ_□` on `D_qc` with
-those on `D(𝒪)` instead makes the kernel unfold `PullPushData.theta`; see
-`Mates.isIso_theta_of_forall_app`.) -/
+`λ_□` monoidal (`isMonoidal_lam_qc`).  (Comparing the components of `θ_□` on `D_qc` with those on
+`D(𝒪)` instead makes the kernel unfold `PullPushData.theta`; see `Mates.isIso_theta_of_forall_app`.)
+-/
 theorem isMonoidal_theta_qc (sq : CommSq p' q' q p) :
     letI := monoidalDqc X.obj h08F5; letI := monoidalDqc Z.obj h08F5
     letI := monoidalDqc X'.obj h08F5; letI := monoidalDqc Z'.obj h08F5

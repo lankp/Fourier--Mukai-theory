@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.InternalHom.TensorHom
 import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.DerivedBidualNaturality
 import FourierMukai.Tags.Attribute
@@ -6,11 +9,10 @@ import FourierMukai.Tags.Attribute
 /-!
 # GL26 Lemma 2.10 (`lem:rhom_tensor_morphism`): naturality in `K` and `M`
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2,
-**Lemma 2.10**: for `K` perfect and `L, M ∈ D(X)` a *functorial* isomorphism
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §2.2, **Lemma
+2.10**: for `K` perfect and `L, M ∈ D(X)` a *functorial* isomorphism
 `K ⊗^L R𝓗om(M, L) ≅ R𝓗om(R𝓗om(K, M), L)`.  `TensorHom.lean` constructs it (`tensorSheafHomIso`) as
-an
-isomorphism of functors of `L`.  Here it is shown natural in the two other variables:
+an isomorphism of functors of `L`.  Here it is shown natural in the two other variables:
 
 * `tensorSheafHomIsoApp_naturality_M`: for `m : M' ⟶ M`, the square with `K ⊗ R𝓗om(m, L)` and
   `R𝓗om(R𝓗om(K, m), L)` commutes (both sides are contravariant in `M`);

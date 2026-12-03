@@ -141,7 +141,7 @@ lemma cohomologyWithin_truncGE
 
 /-- A triangulated cohomological inverse image inherits the canonical
 t-structure whenever the defining property contains zero. -/
-noncomputable def cohomologyWithin_hasInducedStandardTStructure
+theorem cohomologyWithin_hasInducedStandardTStructure
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
     (P : ObjectProperty C) [P.IsClosedUnderIsomorphisms] [P.ContainsZero]
     [(cohomologyWithin P).IsTriangulated] :
@@ -150,8 +150,7 @@ noncomputable def cohomologyWithin_hasInducedStandardTStructure
   intro X hX n
   constructor
   · exact cohomologyWithin_truncLE P X hX n
-  · change cohomologyWithin P ((DerivedCategory.TStructure.t.truncGE n).obj X)
-    simpa using cohomologyWithin_truncGE P X hX (n - 1)
+  · simpa using cohomologyWithin_truncGE P X hX (n - 1)
 
 /-! ## The restricted standard t-structure on `D_qc(X)` -/
 
@@ -159,7 +158,7 @@ noncomputable def cohomologyWithin_hasInducedStandardTStructure
 inherits the canonical t-structure on `Derived X`. -/
 noncomputable instance isDQCoh_hasInducedStandardTStructure (X : Scheme.{u}) :
     (IsDQCoh X).HasInducedTStructure DerivedCategory.TStructure.t := by
-  letI : (cohomologyWithin (quasiCoherent X)).IsTriangulated :=
+  let : (cohomologyWithin (quasiCoherent X)).IsTriangulated :=
     SchemeNeemanAffineM5.isDQCohTriangulated01IE X
   exact cohomologyWithin_hasInducedStandardTStructure (quasiCoherent X)
 
@@ -258,7 +257,7 @@ lemma isZero_affine_inverse_homology_iff (A : CommRingCat.{u})
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
       ((affineRingDqcEquivalence A I).inverse.obj Y)) ↔
     IsZero (cohomologySheaf Y.obj n) := by
-  letI := I.tildeExact
+  let := I.tildeExact
   let M : DerivedCategory (ModuleCat.{u} A) := I.RΓ.obj Y.obj
   change IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj M) ↔ _
   let eTilde :
@@ -267,7 +266,7 @@ lemma isZero_affine_inverse_homology_iff (A : CommRingCat.{u})
       (tilde.functor A).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj M) :=
     mapDerivedCategoryHomologyIso (tilde.functor A) M n
-  letI : IsIso ((DerivedCategory.homologyFunctor (Spec A).Modules n).map
+  let : IsIso ((DerivedCategory.homologyFunctor (Spec A).Modules n).map
       (I.adjunction.counit.app Y.obj)) :=
     I.counit_cohomology Y.obj Y.property n
   let eCounit :
@@ -375,7 +374,8 @@ theorem regularModule_neemanWeakApproximability (A : CommRingCat.{u})
 zero.  This is the kernel of open restriction. -/
 abbrev SheafSupportedOn (X : Scheme.{u}) (Z : TopologicalSpace.Closeds X) :
     ObjectProperty X.Modules :=
-  Functor.kernel (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Scheme.Opens.ι (X := X) Z.compl))
+  Functor.kernel
+    (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Scheme.Opens.ι (X := X) Z.compl))
 
 /-- Objects of the repository's `D_qc,Z(X)` model: quasicoherent cohomology
 sheaves, each supported on `Z`. -/
@@ -399,14 +399,13 @@ theorem isDQCohSupported_iff {X : Scheme.{u}} {Z : TopologicalSpace.Closeds X}
 
 /-- The empty open subscheme has empty underlying type. -/
 lemma isEmpty_bot_scheme (X : Scheme.{u}) : IsEmpty (⊥ : X.Opens).toScheme := by
-  change IsEmpty (⊥ : X.Opens)
   exact ⟨fun x => by simpa using x.property⟩
 
 /-- Every sheaf of modules on the empty open subscheme is zero.  This follows
 from the sheaf condition on the empty cover. -/
 lemma isZero_module_on_bot (X : Scheme.{u})
     (M : (⊥ : X.Opens).toScheme.Modules) : IsZero M := by
-  letI : IsEmpty (⊥ : X.Opens).toScheme := isEmpty_bot_scheme X
+  let : IsEmpty (⊥ : X.Opens).toScheme := isEmpty_bot_scheme X
   rw [IsZero.iff_id_eq_zero]
   apply Scheme.Modules.hom_ext
   intro V
@@ -431,7 +430,7 @@ is the kernel of an exact open-restriction functor. -/
 noncomputable instance isDQCohSupported_isTriangulated
     (X : Scheme.{u}) (Z : TopologicalSpace.Closeds X) :
     (IsDQCohSupported X Z).IsTriangulated := by
-  letI : (IsDQCoh X).IsTriangulated :=
+  let : (IsDQCoh X).IsTriangulated :=
     SchemeNeemanAffineM5.isDQCohTriangulated01IE X
   unfold IsDQCohSupported
   infer_instance
@@ -440,7 +439,7 @@ noncomputable instance isDQCohSupported_isTriangulated
 noncomputable instance isDQCohSupported_hasInducedStandardTStructure
     (X : Scheme.{u}) (Z : TopologicalSpace.Closeds X) :
     (IsDQCohSupported X Z).HasInducedTStructure DerivedCategory.TStructure.t := by
-  letI : (cohomologyWithin (SheafSupportedOn X Z)).HasInducedTStructure
+  let : (cohomologyWithin (SheafSupportedOn X Z)).HasInducedTStructure
       DerivedCategory.TStructure.t :=
     cohomologyWithin_hasInducedStandardTStructure (SheafSupportedOn X Z)
   unfold IsDQCohSupported

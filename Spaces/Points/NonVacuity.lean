@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Points.QuasiAffine
 import Spaces.Points.Support
 import Spaces.NonVacuity
@@ -9,18 +12,15 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SpectralPoints
 # Non-vacuity of GL26 Lemmas 2.8, 2.9 (independence) and 2.19 over algebraic spaces
 
 CLAUDE.md, verification step 5: the hypotheses of `ofHom_represents_of_mem_range`
-(`Spaces/Points/Residual.lean`),
-`isQuasiAffineHom_of_isQuasiAffine` (`Spaces/Points/QuasiAffine.lean`) and
-`isZero_pull_iff_of_point_eq`
-(`Spaces/Points/Support.lean`) are satisfiable.  The witness is the spectrum of a field `k` (with
-`Spec k` in the site), over the base `Spec k`:
+(`Spaces/Points/Residual.lean`), `isQuasiAffineHom_of_isQuasiAffine`
+(`Spaces/Points/QuasiAffine.lean`) and `isZero_pull_iff_of_point_eq` (`Spaces/Points/Support.lean`)
+are satisfiable.  The witness is the spectrum of a field `k` (with `Spec k` in the site), over the
+base `Spec k`:
 
 * `ofHom_represents_of_mem_range_nonVacuity`: `t = 𝟙 : Spec k ⟶ Spec k` has the one point of
-  `Spec k` in its
-  image;
+  `Spec k` in its image;
 * `isQuasiAffineHom_of_isQuasiAffine_nonVacuity`: `Spec k` is quasi-separated, it is a quasi-affine
-  scheme (affine), and
-  `𝟙 : Spec k ⟶ Spec k` is a morphism from it;
+  scheme (affine), and `𝟙 : Spec k ⟶ Spec k` is a morphism from it;
 * `isZero_pull_iff_of_point_eq_nonVacuity`: `0 ∈ D_qc(Spec k)`, and the tautological point
   represents the one point.
 
@@ -54,8 +54,8 @@ theorem isAbsolutelyQuasiSeparated_specSpace (hqs : AffineQuasiSeparatedInput B 
     IsAbsolutelyQuasiSeparated B _ hk hZ (specSpace k B hk).1 :=
   hqs hZ ⟨fieldObject hk hk (𝟙 _), inferInstanceAs (IsAffine (Spec (.of k))), ⟨Iso.refl _⟩⟩
 
-/-- **Lemma 2.8, non-vacuity**: the point `[𝟙]` lies in the image of `𝟙 : Spec k ⟶ Spec k`, so
-the hypotheses of `ofHom_represents_of_mem_range` hold. -/
+/-- **Lemma 2.8, non-vacuity**: the point `[𝟙]` lies in the image of `𝟙 : Spec k ⟶ Spec k`, so the
+hypotheses of `ofHom_represents_of_mem_range` hold. -/
 theorem ofHom_represents_of_mem_range_nonVacuity :
     (tautological hk hk (𝟙 _)).point ∈ Set.range (ptsMap (𝟙 (specSpace k B hk))) := by
   have h : Set.range (ptsMap (𝟙 (specSpace k B hk))) = {(tautological hk hk (𝟙 _)).point} := by
@@ -73,9 +73,8 @@ theorem isQuasiAffineHom_of_isQuasiAffine_nonVacuity (hqs : AffineQuasiSeparated
   ⟨isAbsolutelyQuasiSeparated_specSpace k B hk hqs hZ,
     inferInstanceAs (Scheme.IsQuasiAffine (Spec (.of k))), ⟨𝟙 _⟩⟩
 
-/-- **Lemma 2.9 (independence), non-vacuity**: `0 ∈ D_qc(Spec k)`, and the tautological point
-`x` of `Spec k` satisfies `x.point = x.point`; so the hypotheses of `isZero_pull_iff_of_point_eq`
-hold
+/-- **Lemma 2.9 (independence), non-vacuity**: `0 ∈ D_qc(Spec k)`, and the tautological point `x` of
+`Spec k` satisfies `x.point = x.point`; so the hypotheses of `isZero_pull_iff_of_point_eq` hold
 (with `x = y`). -/
 theorem isZero_pull_iff_of_point_eq_nonVacuity :
     Dqc (specSpace k B hk) 0 ∧

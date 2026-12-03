@@ -81,8 +81,8 @@ def EssentialDensityStatement : Prop :=
 abbrev structureQc (X : Sp B S hS hZ) : (dqcPullPushData hZ h08F4 h08FA).obj X :=
   ⟨Kernels.structureObj X.obj, Kernels.Dqc_structureObj X.obj⟩
 
-/-- The base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* Lq'^*` of Lemma 2.13 for a fibered square `sq`
-is invertible at `𝒪_X` (`X` the source of `p`).  A named predicate, so that the hypothesis of
+/-- The base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* Lq'^*` of Lemma 2.13 for a fibered square `sq` is
+invertible at `𝒪_X` (`X` the source of `p`).  A named predicate, so that the hypothesis of
 `AffineLipmanStatement` and its proof in `torIndep_of_isIso_theta_of_chartData` (by
 `thetaIsoAtStructure_of_isIso`) are compared by the kernel without unfolding `dqcPullPushData`. -/
 def ThetaIsoAtStructure {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'}

@@ -33,7 +33,7 @@ of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of `D_qc(
 
 * The tagged input `EtaleBaseChangeInput` (Stacks 08GE) of `Spaces/BoxGeneration/Inputs.lean` is
   proved by AxiomMath's `isIso_smallEtaleDerivedModuleBaseChangeMap` (`etaleBaseChange`).
-* `lemma_5_4_unconditional`: **the paper's statement** (`Spaces.BoxGeneration.Lemma54Statement`),
+* `lemma_5_4_unconditional`: **the paper's statement** (`Spaces.BoxGeneration.BoxObjIsCompactGeneratorQcStatement`),
   proved by GL26's argument.
 * Non-vacuity: `exists_isCompactGeneratorQc_unconditional` (every qcqs space has a compact
   generator of `D_qc`).
@@ -56,7 +56,7 @@ is quasi-affine:
    `U ×_T Y₂` quasi-compact and quasi-separated, so `Rh₂_*` is conservative on `D_qc` (Lemma 3.2,
    `lemma_3_2_unconditional`); apply `BoxGeneration.isCompactGeneratorQc_boxObj_of_conservative`.
 
-This is GL26's proof.  The statement proved is `Lemma54Statement`, the paper's.
+This is GL26's proof.  The statement proved is `BoxObjIsCompactGeneratorQcStatement`, the paper's.
 -/
 
 noncomputable section
@@ -85,10 +85,10 @@ variable {B S hS}
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`), the statement of the paper, unconditional: for
 morphisms `f_i : Y_i ⟶ T` of quasi-compact quasi-separated algebraic spaces and compact
 generators `P_i` of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` lies in `D_qc(Y₁ ×_T Y₂)` and is a compact
-generator of it (`Spaces.BoxGeneration.Lemma54Statement`).  Proof: module docstring. -/
+generator of it (`Spaces.BoxGeneration.BoxObjIsCompactGeneratorQcStatement`).  Proof: module docstring. -/
 @[paper GL26 "lem:neeman2023cor5_10"]
 theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
-    BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ := by
+    BoxGeneration.BoxObjIsCompactGeneratorQcStatement (B := B) (S := S) (hS := hS) hZ := by
   intro T Y₁ Y₂ f₁ f₂ hTqc hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂
   -- Step 1: an affine étale surjection `v : V ⟶ T`; it is quasi-affine (082J).
   obtain ⟨V, v₀, hVaff, hvs, hvet⟩ :=

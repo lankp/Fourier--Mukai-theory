@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Stacks.Corollaries
 import Spaces.Supported.CompactGeneration
 
@@ -16,16 +19,16 @@ This file checks CLAUDE.md verification step 5 for them at `w = u`, `v = u + 1`.
 ## What is proved
 
 * `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero_D`: every hypothesis of
-  `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ` at `w = u` holds for the
-  trivial recollement of the zero subcategory of `D(𝒪_X)`, a category with morphisms in
-  `Type (u + 1)`; no input is used.
+  `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ` at `w = u` holds for the trivial
+  recollement of the zero subcategory of `D(𝒪_X)`, a category with morphisms in `Type (u + 1)`; no
+  input is used.
 * `isCompactAb_zero_D`: `0 : D(𝒪_X)` is compact for `Type u`-indexed sums.
 * `lemma_A_9_sumUniverse`: for `X` quasi-compact quasi-separated and `T ⊆ |X|` closed with
-  quasi-compact complement, `D_{qc,T}(X)` (morphisms in `Type (u + 1)`) has `Type u`-indexed
-  direct sums (AxiomMath's, Stacks 08F3) and a single generator `P` that is compact in the
-  sense of `SumUniverse.IsCompactAb.{u}`, detects zero objects through its shifts, and
-  classically generates the compact objects (`SumUniverse.IsClassicalGeneratorOnCompacts.{u}`).
-  From `Spaces.Supported.dqcZ_compactlyGenerated` through the bridges of `Spaces/Stacks/Bridges.lean`.
+  quasi-compact complement, `D_{qc,T}(X)` (morphisms in `Type (u + 1)`) has `Type u`-indexed direct
+  sums (AxiomMath's, Stacks 08F3) and a single generator `P` that is compact in the sense of
+  `SumUniverse.IsCompactAb.{u}`, detects zero objects through its shifts, and classically generates
+  the compact objects (`SumUniverse.IsClassicalGeneratorOnCompacts.{u}`).  From
+  `Spaces.Supported.dqcZ_compactlyGenerated` through the bridges of `Spaces/Stacks/Bridges.lean`.
 * `lemma_A_9_sumUniverse_affine`: at an affine `X = h_{T₀}` and `T = |X|`, with every
   hypothesis discharged, `D_{qc}(X)` has `Type u`-indexed direct sums and an
   `IsCompactAb.{u}` object (the perfect generator).
@@ -33,11 +36,11 @@ This file checks CLAUDE.md verification step 5 for them at `w = u`, `v = u + 1`.
 ## Assumptions
 
 `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero_D` and `isCompactAb_zero_D`: none.
-`lemma_A_9_sumUniverse` and
-`lemma_A_9_sumUniverse_affine`: the tagged AxiomMath inputs of `Spaces/Supported/Inputs.lean`
-and `Spaces.Tag06UQInput` already used by `Spaces.Supported.dqcZ_compactlyGenerated` (08F3, 0AEC, 0AED,
-0GFD, the two remarks preceding 0AED, 03JX, `BigFppfSite.contains_terminal`), all AxiomMath
-theorems discharged in `SpacesVerified` or to be.  No new input.
+`lemma_A_9_sumUniverse` and `lemma_A_9_sumUniverse_affine`: the tagged AxiomMath inputs of
+`Spaces/Supported/Inputs.lean` and `Spaces.Tag06UQInput` already used by
+`Spaces.Supported.dqcZ_compactlyGenerated` (08F3, 0AEC, 0AED, 0GFD, the two remarks preceding 0AED,
+03JX, `BigFppfSite.contains_terminal`), all AxiomMath theorems discharged in `SpacesVerified` or to
+be.  No new input.
 -/
 
 noncomputable section
@@ -58,8 +61,8 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **LP26 Theorem 1.1** for a coproduct universe `w`
-(`satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`), non-vacuity at
-`w = u` on AxiomMath's `D(𝒪_X)`, whose morphisms are in `Type (u + 1)`: the trivial recollement
+(`satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`), non-vacuity at `w = u` on
+AxiomMath's `D(𝒪_X)`, whose morphisms are in `Type (u + 1)`: the trivial recollement
 `0 → ZeroSub D(𝒪_X) → ZeroSub D(𝒪_X)` meets every hypothesis
 (`satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero`). -/
 theorem satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero_D (X : AlgebraicSpaces B S
@@ -153,7 +156,8 @@ end Supported
 
 end RelativeFM.Spaces.Stacks
 
-#print axioms RelativeFM.Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero_D
+#print axioms
+  RelativeFM.Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero_D
 #print axioms RelativeFM.Spaces.Stacks.isCompactAb_zero_D
 #print axioms RelativeFM.Spaces.Stacks.lemma_A_9_sumUniverse
 #print axioms RelativeFM.Spaces.Stacks.lemma_A_9_sumUniverse_affine

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Points.Residual
 import Spaces.Conservative.Flat
 import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Cancellation
@@ -21,11 +24,10 @@ representative `i` of `p` is the set of `p` with `Li^*E ≇ 0` for *every* repre
 (`derivedFibreSupport_eq`), the set GL26's statement refers to.
 
 **The equality** `Supp(E) = {p : Li^*E ≇ 0}` itself is stated here
-(`SuppEqDerivedFibreSupportStatement`) and
-proved, by GL26's argument on an affine étale chart, in `SpacesVerified`
-(`lemma_2_9_unconditional`): GL26's proof uses Iyengar–Lipman–Neeman, Lemma A.1 (on a Noetherian
-ring, a prime lies in the support of a complex with finitely generated cohomology iff the derived
-fibre there is nonzero), which is formalized in `Spaces/Points/DerivedNakayama.lean`
+(`SuppEqDerivedFibreSupportStatement`) and proved, by GL26's argument on an affine étale chart, in
+`SpacesVerified` (`lemma_2_9_unconditional`): GL26's proof uses Iyengar–Lipman–Neeman, Lemma A.1 (on
+a Noetherian ring, a prime lies in the support of a complex with finitely generated cohomology iff
+the derived fibre there is nonzero), which is formalized in `Spaces/Points/DerivedNakayama.lean`
 (`isZero_extendScalars_residueField_iff`); AxiomMath has the derived Nakayama lemma only for
 pseudo-coherent complexes (Stacks 068U, 068V), and GL26's `E` is not assumed bounded above.
 
@@ -34,11 +36,11 @@ pseudo-coherent complexes (Stacks 068U, 068V), and GL26's `E` is not assumed bou
 If `x : Spec k ⟶ X` and `y : Spec l ⟶ X` represent the same point, they have a common extension
 `r : Spec K ⟶ X`, `r = a ≫ x = b ≫ y` (Stacks 03BU, AxiomMath's `class_eq_class_iff`).  Then
 `Lr^*E ≅ La^*(Lx^*E)` (Stacks 0D6D), and `a : Spec K ⟶ Spec k` is flat (Mathlib: every morphism to
-the spectrum of a field is flat) and surjective (`Spec k` has one point), so `La^*` is
-conservative on `D_qc(Spec k)` (**GL26 Lemma 2.14**,
-`Conservative.isZero_of_isZero_pull_of_isFlat_of_isSurjective`, already proved
-over algebraic spaces), and `Lx^*E ∈ D_qc` (Stacks 08F4).  So `Lx^*E ≅ 0` iff `Lr^*E ≅ 0` iff
-`Ly^*E ≅ 0`.  GL26 argues the same way, citing its Lemma 2.15 (`lem:zero_object_via_covers`).
+the spectrum of a field is flat) and surjective (`Spec k` has one point), so `La^*` is conservative
+on `D_qc(Spec k)` (**GL26 Lemma 2.14**,
+`Conservative.isZero_of_isZero_pull_of_isFlat_of_isSurjective`, already proved over algebraic
+spaces), and `Lx^*E ∈ D_qc` (Stacks 08F4).  So `Lx^*E ≅ 0` iff `Lr^*E ≅ 0` iff `Ly^*E ≅ 0`.  GL26
+argues the same way, citing its Lemma 2.15 (`lem:zero_object_via_covers`).
 
 ## Rendering
 
@@ -152,8 +154,8 @@ theorem exists_represents {X : AlgebraicSpaces B S hS} (p : Pts X) :
   Quot.exists_rep p
 
 include hex hsupp hempty h08F4 in
-/-- For `E ∈ D_qc(X)`, "`Li^*E ≇ 0` for some representative" and "for every representative" of
-`p` agree (from `isZero_pull_iff_of_point_eq`). -/
+/-- For `E ∈ D_qc(X)`, "`Li^*E ≇ 0` for some representative" and "for every representative" of `p`
+agree (from `isZero_pull_iff_of_point_eq`). -/
 theorem derivedFibreSupport_eq {X : AlgebraicSpaces B S hS} (E : D B S hS X) (hE : Dqc X E) :
     derivedFibreSupport X E =
       {p | ∀ x : Representative X, x.Represents p → ¬ IsZero ((pull x.hom).obj E)} := by

@@ -71,8 +71,8 @@ fully faithful case (GL26 needs it for Proposition 9.3, `prop:right_adjoint_pull
 ## Inputs
 
 Tagged AxiomMath inputs (all of `Spaces/AxiomMathInputs.lean` conventions); `h312`
-(`Properness.Proposition312_3_1Statement`, proved in `SpacesVerified`); for the equivalence case
-`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`.
+(`Properness.PerfOfTensorPointBoundedStatement`, proved in `SpacesVerified`); for the equivalence
+case `BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`.
 
 ## Non-vacuity
 
@@ -211,7 +211,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : SupportTriangulatedInput B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0E55 : Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -430,7 +430,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Tag08F3Input B S hS)
   (h09M8 : LP26.Tag09M8Input B S hS) (hsuppT : SupportTriangulatedInput B S hS)
   (h0AEC : Tag0AECInput B S hS) (h0AED : Tag0AEDInput B S hS) (h0E55 : Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
