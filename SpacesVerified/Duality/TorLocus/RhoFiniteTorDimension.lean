@@ -56,6 +56,7 @@ variable {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
 /-- **`ρ(f,g)` is invertible for `f` perfect** (GL26 Lemma 2.21, case (1), `lem:neeman186`;
 [Nee23], Proposition 9.12 (i)): for a datum `D` defining `ρ(f,g)`, `X`, `Y`, `Z` Noetherian and
 `f` perfect, `ρ(f,g) : (g ∘ f)^!E ⟶ f^!g^!E` is an isomorphism for every `E ∈ D_qc(X)`. -/
+@[paper Nee23 "9.12" "(i), Noetherian algebraic spaces, f perfect"]
 theorem isIso_rho_app_of_isPerfect (D : RhoData f g) (hXN : IsNoetherian B S hS hZ X.1)
     (hYN : IsNoetherian B S hS hZ Y.1) (hZN : IsNoetherian B S hS hZ Z.1)
     (hperf : Space.IsPerfect B S hS f.hom) (E : (Spaces.Dqc X).FullSubcategory) :

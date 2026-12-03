@@ -40,6 +40,7 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 /-- **A morphism of finite type between affine schemes is a closed immersion into an open
 subscheme of `ℙⁿ` followed by the projection** ([Nee23], Lemma 6.9, over an affine base with free
 modules). -/
+@[paper Nee23 "6.9" "over an affine base, with free modules"]
 theorem exists_locallyClosed_projectiveSpace {V Z : Scheme.{u}} (h : V ⟶ Z) [IsAffine V]
     [IsAffine Z] [LocallyOfFiniteType h] :
     ∃ (n : ℕ) (U : (projectiveSpaceOver n Z).Opens) (e : V ⟶ U),

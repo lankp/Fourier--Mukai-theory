@@ -317,7 +317,8 @@ The statement as printed, with `f` of finite Tor dimension, is
 `isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension`: `f` is proper with Noetherian
 target, so it is perfect iff it has finite Tor dimension (Stacks 068B / 069C,
 `isPerfect_iff_hasFiniteTorDimension`). -/
-@[paper GL26 "lem:neeman188" "second part (1), f perfect"]
+@[paper GL26 "lem:neeman188" "second part (1), f perfect",
+  paper Nee23 "5.20" "(i), Noetherian algebraic spaces, f perfect"]
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

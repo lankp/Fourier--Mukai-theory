@@ -295,6 +295,7 @@ theorem range_pointsMap_subset_perfectLocus (hZ : B.Contains (⊤_ Scheme.{u}))
 arXiv:1406.7599, Lemma 5.14, with Stacks 03BZ): under the hypotheses of
 `range_pointsMap_subset_perfectLocus`, `v` factors through the open immersion
 `perfectLocusι C`. -/
+@[paper Nee23 "5.14" "algebraic spaces, the perfect locus by étale neighbourhoods"]
 theorem exists_lift_perfectLocusι (hZ : B.Contains (⊤_ Scheme.{u}))
     (hZN : HasEtaleLocalProperty B S hS Z.1 (fun T : Scheme.{u} => IsLocallyNoetherian T))
     (hCq : QcohDerived B S hS Z C)

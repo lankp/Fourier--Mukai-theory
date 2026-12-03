@@ -110,7 +110,8 @@ def sigmaLeft {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compactification
 Proposition 13.11): let `f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` which is perfect,
 `c : f = p ∘ j` a compactification defining `f^!`, and `E, G ∈ D_qc(X)`.  Then
 `σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)` is an isomorphism. -/
-@[paper GL26 "lem:neeman189" "(σ, f perfect)"]
+@[paper GL26 "lem:neeman189" "(σ, f perfect)",
+  paper Nee23 "13.11" "Noetherian algebraic spaces, f perfect"]
 theorem isIso_sigma_of_isPerfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (hperf : Space.IsPerfect B S hS f.hom) (c : Compactification f)
     (E G : (Spaces.Dqc X).FullSubcategory) :

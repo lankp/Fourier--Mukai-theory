@@ -146,6 +146,7 @@ case (1), `lem:neeman188`; [Nee23], Proposition 11.13 (i)): for a cartesian squa
 algebraic spaces with `v` flat and locally of finite presentation and `f'` perfect, the base
 change morphism (`shriekBaseChange`, with `f'^!` computed at the base change of the
 compactification `c` of `f`) is an isomorphism at every `E ∈ D_qc(X)`. -/
+@[paper Nee23 "11.13" "(i), Noetherian spaces, v flat of finite presentation, f perfect"]
 theorem isIso_shriekBaseChange_app_of_isPerfect (hXN : IsNoetherian B S hS hZ X.1)
     (hX'N : IsNoetherian B S hS hZ X'.1) (hYN : IsNoetherian B S hS hZ Y.1)
     (hY'N : IsNoetherian B S hS hZ Y'.1) (hvf : IsFlat B S hS v.hom)
