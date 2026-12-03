@@ -61,11 +61,10 @@ containing `G` is all of `T`.
 
 * Compactness is `RelativeWeakApprox.IsCompactAb` (the additive `Hom(G, -)` preserves
   `Type v₁`-small coproducts), and `⟨G⟩‾` is formed with `Type v₁`-small coproducts.
-* The converse direction depends on Stacks 09SN, here the hypothesis `Tag09SN C`, with
-  AxiomMath's `IsCompactObject` replaced by `IsCompactAb` (see `Prelim/Stacks09SN.lean`); it
-  is discharged in `Spaces.Stacks.isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb`,
-  whose docstring records the differences from
-  the paper.
+* The converse direction depends on Stacks 09SN, here the hypothesis `Tag09SN C`, with AxiomMath's
+  `IsCompactObject` replaced by `IsCompactAb` (see `Prelim/Stacks09SN.lean`); it is discharged in
+  `Spaces.Stacks.isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb`, whose docstring
+  records the differences from the paper.
 -/
 
 @[expose] public section

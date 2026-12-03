@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.SmallCoproducts
 import Spaces.QuasiPerfectRest.Prop512Perfect
 import Spaces.QuasiPerfect.Neeman53
@@ -12,20 +15,19 @@ import Spaces.Perfectness.Affine
 # GL26 Proposition 5.12
 
 Guisado Villalgordo–Lank (GL26), §5, **Proposition 5.12**
-(`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`): let `f : Y ⟶ X`
-be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
-`f`-quasi-perfect.  For all `G, B ∈ D_qc(X)` the canonical morphism
-`𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))`, natural in `G` and `B`, is an isomorphism
-(`isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`).
+(`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`): let `f : Y ⟶ X` be a
+morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect.  For
+all `G, B ∈ D_qc(X)` the canonical morphism `𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))`,
+natural in `G` and `B`, is an isomorphism (`isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`).
 
 ## Proof
 
 The canonical morphism is `tensorComparisonQc` (`Prop512Perfect.lean`); it is natural in `B`
 (`tensorComparisonQcNatTrans`) and in `G` (`tensorComparisonQc_naturality_left`), and it is
-invertible for `B` perfect (`isIso_tensorComparisonQc_of_perf`, part (I) of
-GL26's proof).  This file does part (II), GL26's localizing argument: both sides are triangulated
-functors of `B` (AxiomMath's exactness of `⊗^L`, `Lf^*` and `Rf_*`; `𝐑𝓗om(E, f^×(-))` is the right
-adjoint of the triangulated `Rf_*(- ⊗^L E)`, Mathlib's `Adjunction.rightAdjointCommShift` and
+invertible for `B` perfect (`isIso_tensorComparisonQc_of_perf`, part (I) of GL26's proof).  This
+file does part (II), GL26's localizing argument: both sides are triangulated functors of `B`
+(AxiomMath's exactness of `⊗^L`, `Lf^*` and `Rf_*`; `𝐑𝓗om(E, f^×(-))` is the right adjoint of the
+triangulated `Rf_*(- ⊗^L E)`, Mathlib's `Adjunction.rightAdjointCommShift` and
 `Adjunction.isTriangulated_rightAdjoint`) preserving small (`Type u`-indexed) coproducts (left
 adjoints, and Lemma 5.11 for `𝐑𝓗om(E, f^×(-))`, `E` being `f`-quasi-perfect).  A compact generator
 `P` of `D_qc(X)` (Stacks 09IY) is perfect with all its shifts (Stacks 09M8), and AxiomMath's
@@ -51,22 +53,20 @@ that `G ⊗^L -` preserves coproducts).
 
 ## Inputs
 
-AxiomMath theorems only, as tagged inputs already in the tree: those of Lemma 5.11
-(`Tag06UQInput`, `Tag08F3Input`, `Tag08F5Input`, `Tag08FAInput`, `Tag0E55Input`,
-`LP26.Tag09M8Input`, `SupportTriangulatedInput`, `Tag0AECInput`, `Tag0AEDInput`,
-`LP26.PerfectQcohInput`) and of `isIso_tensorComparisonQc_of_perf` (`Mates.PullTensorAssocInput`,
-`Mates.PullTensorBraidingInput`, `Mates.TensorHomDiagonalPerfectInput`, `Tag08F4Input`,
-`BaseChange.Tag08INInput`, `Tag0A8AInput`).  The dévissage is an AxiomMath theorem of the `Spaces`
-closure (`scripts/axiommath/spaces-imports.txt`).
+AxiomMath theorems only, as tagged inputs already in the tree: those of Lemma 5.11 (`Tag06UQInput`,
+`Tag08F3Input`, `Tag08F5Input`, `Tag08FAInput`, `Tag0E55Input`, `LP26.Tag09M8Input`,
+`SupportTriangulatedInput`, `Tag0AECInput`, `Tag0AEDInput`, `LP26.PerfectQcohInput`) and of
+`isIso_tensorComparisonQc_of_perf` (`Mates.PullTensorAssocInput`, `Mates.PullTensorBraidingInput`,
+`Mates.TensorHomDiagonalPerfectInput`, `Tag08F4Input`, `BaseChange.Tag08INInput`, `Tag0A8AInput`).
+The dévissage is an AxiomMath theorem of the `Spaces` closure
+(`scripts/axiommath/spaces-imports.txt`).
 
 ## Non-vacuity
 
 The hypotheses of `isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect` hold for `f = 𝟙` on an affine
-space and `E = 0`
-(`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
+space and `E = 0` (`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
 `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`: `IsQcqsHom`,
-quasi-compactness, coherators,
-`IsQuasiPerfect 𝟙 0`).
+quasi-compactness, coherators, `IsQuasiPerfect 𝟙 0`).
 -/
 
 noncomputable section
@@ -198,7 +198,7 @@ def rhomUpperCommShift : (rhomUpper h08FA h0E55 f hf adjY E).CommShift ℤ :=
 theorem rhomUpper_isTriangulated :
     letI := rhomUpperCommShift h08F5 h08FA h0E55 f hf adjY E
     (rhomUpper h08FA h0E55 f hf adjY E).IsTriangulated := by
-  letI := rhomUpperCommShift h08F5 h08FA h0E55 f hf adjY E
+  let := rhomUpperCommShift h08F5 h08FA h0E55 f hf adjY E
   have := (pushTensorQcHomAdj h08F5 h08FA h0E55 f hf adjY E).commShift_of_leftAdjoint ℤ
   exact (pushTensorQcHomAdj h08F5 h08FA h0E55 f hf adjY E).isTriangulated_rightAdjoint
 
@@ -226,7 +226,7 @@ theorem isIso_tensorComparisonQcNatTrans_of_generator (G : (Dqc X).FullSubcatego
       hf adjY E G).app (P⟦n⟧))) :
     IsIso (tensorComparisonQcNatTrans hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E
       G) := by
-  letI := rhomUpperCommShift h08F5 h08FA h0E55 f hf adjY E
+  let := rhomUpperCommShift h08F5 h08FA h0E55 f hf adjY E
   have := rhomUpper_isTriangulated h08F5 h08FA h0E55 f hf adjY E
   have heq : ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => P) = ObjectProperty.singleton P := by
     ext K

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Perfectness.Inputs
 import Spaces.BaseChange.Inputs
 import Spaces.BoxGeneration.Lemma54
@@ -11,10 +14,10 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 algebraic space `X` (`Statements.Representative`):
 
 * **Lemma 3.1** (`lem:23`): `Ri_*E ∈ D^b_qc(X)` for every `E ∈ D^b_qc(Spec k)`
-  (`dbqc_push_representative`);
-  in particular `Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` (`dbqc_push_representative_unitD`).
-* **Lemma 3.3** (`lem:34`): if `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` then
-  `Li^*E ∈ D^b_qc(Spec k)` (`dbqc_pull_representative_of_dbqc_tensorObj_push`).
+  (`dbqc_push_representative`); in particular `Ri_*𝒪_{Spec k} ∈ D^b_qc(X)`
+  (`dbqc_push_representative_unitD`).
+* **Lemma 3.3** (`lem:34`): if `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` then `Li^*E ∈ D^b_qc(Spec k)`
+  (`dbqc_pull_representative_of_dbqc_tensorObj_push`).
 
 ## Proofs
 

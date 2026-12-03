@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import StacksFrontier.CategoryTheory.Monoidal.ProjectionFormulaDualizable
 import StacksFrontier.CategoryTheory.Monoidal.InternalHomStrengthTensorDual
@@ -111,6 +114,7 @@ theorem isIso_projectionFormulaMap [∀ (E : D) (K : C), IsIso (projectionMapRig
   rw [projectionFormulaMap_eq]
   infer_instance
 
+omit [BraidedCategory D] in
 /-- The strength `K ⊗ H(L) ⟶ H(K ⊗ L)` of an internal-hom adjunction is natural in `L`. -/
 @[reassoc]
 theorem internalHomStrength_naturality_right {M : D} {H : D ⥤ D} (a : tensorRight M ⊣ H) (K : D)

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.RelPerfect.Locality
 import Spaces.Conservative.NonVacuity
 import Spaces.NonVacuity
@@ -17,18 +20,16 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of GL26 §4
   `E = 𝒪_X` when `𝒪_X ∈ D_qc(X)` (`isRelativelyPerfect_id_unitD`), so `IsRelativelyPerfect` is
   not only satisfied by zero objects;
 * `PushReflectsBounded (𝟙 X ≫ 𝟙 X)` holds (`pushReflectsBounded_comp_of_factorization`), so the
-  predicate is
-  inhabited, and the factorization hypotheses of `pushReflectsBounded_comp_of_factorization` and
-  `isRelativelyPerfect_pull_of_factorization` hold for `j = p = 𝟙 X`;
+  predicate is inhabited, and the factorization hypotheses of
+  `pushReflectsBounded_comp_of_factorization` and `isRelativelyPerfect_pull_of_factorization` hold
+  for `j = p = 𝟙 X`;
 * `T₀` is a quasi-compact quasi-separated scheme of the site (`isQcqsScheme_of_isAffine`), and the
   conditions `FlatLocallyRelativelyPerfect`, `EtaleLocallyRelativelyPerfect` hold for `E = 0`;
 * `X` is separated (`AffineSeparatedInput`), so
-  `isRelativelyPerfect_iff_etaleLocally_of_isAbsolutelySeparated` applies; in
-  particular the hypothesis `haffu` of `isRelativelyPerfect_iff_etaleLocally_of_affine_charts` and
-  `hrefl` of
+  `isRelativelyPerfect_iff_etaleLocally_of_isAbsolutelySeparated` applies; in particular the
+  hypothesis `haffu` of `isRelativelyPerfect_iff_etaleLocally_of_affine_charts` and `hrefl` of
   `isRelativelyPerfect_iff_etaleLocally_of_pushReflectsBounded` are satisfiable (every morphism from
-  an affine scheme to `X` is
-  affine, Stacks 08GB (4)).
+  an affine scheme to `X` is affine, Stacks 08GB (4)).
 
 So Lemmas 4.3, 4.4 (factorized), Propositions 4.5, 4.6, Corollary 4.7 and Theorem 4.8 apply
 (`nonVacuity_section_4`).  Inputs used beyond those of the statements:
@@ -90,9 +91,8 @@ variable (h06UQ : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
 
 include h06UQ h08F4 h08F5 h08FA h08FAb hle htr haff hcounit hF hIN hex hsupp hempty h073B
   h073B2 hsrc haffqs h08GB hsep in
-/-- **Non-vacuity of GL26 §4 as rendered in `Spaces/RelPerfect/`**: on the affine space
-`X = h_{T₀}` with `f = 𝟙 X` and `E = 0`, every hypothesis of
-`dbqc_push_of_isQuasiCompact_of_isQuasiSeparated`,
+/-- **Non-vacuity of GL26 §4 as rendered in `Spaces/RelPerfect/`**: on the affine space `X = h_{T₀}`
+with `f = 𝟙 X` and `E = 0`, every hypothesis of `dbqc_push_of_isQuasiCompact_of_isQuasiSeparated`,
 `pushReflectsBounded_comp_of_factorization`, `isRelativelyPerfect_pull_of_factorization`,
 `isRelativelyPerfect_of_pull_of_isPullback`, `isRelativelyPerfect_of_flatLocally` and
 `isRelativelyPerfect_iff_etaleLocally_of_isAbsolutelySeparated` holds, and their conclusions follow.

@@ -26,8 +26,8 @@ are left and right mates under the square of categories `D_qc(Y₁)`, `D_qc(Y₂
 `tensorPullPushData B S hS`) as natural transformations of functors on `D(𝒪)`, their invertibility
 at the objects of `D_qc` (`isIso_alpha_app_of_flatBaseChangeRightQc`,
 `isIso_beta_app_of_projectionFormulaQc`) and
-`BaseChange.mateEquiv_alpha_eq_beta_tensorPullPushData`: `β^K` is the
-right mate of `α^K` on `D(𝒪)`.  Here the statement is made **on `D_qc`, as in the manuscript**:
+`BaseChange.mateEquiv_alpha_eq_beta_tensorPullPushData`: `β^K` is the right mate of `α^K` on `D(𝒪)`.
+Here the statement is made **on `D_qc`, as in the manuscript**:
 
 * `PhiQc`, `PhiTQc`: `Φ_K`, `Φ_{L(t')^*K}` as functors between the full subcategories `D_qc`;
   `pullQcP`, `pushQcP`, `adjQc`: `L t^*`, `R t_*` and `L t^* ⊣ R t_*` on `D_qc`;
@@ -60,13 +60,11 @@ Lemma 7.4.
   `D_qc` (Stacks 08FA (1)).  In Setup 2.20 all spaces are Noetherian and this holds; that
   implication is not formalized, as for Lemmas 6.11 and 10.1.
 * Invertibility: `isIso_alphaQc_betaQc_and_mateEquiv_eq` takes the hypotheses of
-  `isIso_alpha_app_of_flatBaseChangeRightQc` and
-  `isIso_beta_app_of_projectionFormulaQc` of
-  `Cube.lean` (flat base change on `D_qc` for the two faces, projection formula on `D_qc` for
-  `t'`).  `isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat` derives them from `f'₁`, `f'₂` flat and
-  `t'` quasi-compact
-  quasi-separated: `flatBaseChangeRightQc_of_isFlat`, `Mates.isIso_theta_app_of_isFlat`
-  (Stacks 08IR), `projectionFormulaQc_of` (Stacks 08IN).
+  `isIso_alpha_app_of_flatBaseChangeRightQc` and `isIso_beta_app_of_projectionFormulaQc` of
+  `Cube.lean` (flat base change on `D_qc` for the two faces, projection formula on `D_qc` for `t'`).
+  `isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat` derives them from `f'₁`, `f'₂` flat and `t'`
+  quasi-compact quasi-separated: `flatBaseChangeRightQc_of_isFlat`,
+  `Mates.isIso_theta_app_of_isFlat` (Stacks 08IR), `projectionFormulaQc_of` (Stacks 08IN).
 * The functors on `D_qc` are restrictions (`ObjectProperty.lift`) of those of
   `tensorPullPushData B S hS`; `pullQcP f` is `Spaces.pullQc h4 f` and `pushQcP f` is
   `Spaces.pushQc hFA f _ _` up to the spelling `(tensorPullPushData B S hS).pull f` of
@@ -215,10 +213,9 @@ theorem mateEquiv_alphaQc_eq_betaQc :
     (congrArg (fun b => resTwoCell b _ _ _ _) (C.mateEquiv_alpha_eq_beta (tensorPullPushData B S hS)
         K))
 
-/-- **Lemma 6.11 on `D_qc`**: `α^K` is an isomorphism of functors `D_qc(Y₁) ⥤ D_qc(Y₂ ×_S T)`,
-under the hypothesis of `isIso_alpha_app_of_flatBaseChangeRightQc` (flat base change on `D_qc` for
-the face
-`Y₁₂T = Y₁₂ ×_{Y₂} Y₂T`). -/
+/-- **Lemma 6.11 on `D_qc`**: `α^K` is an isomorphism of functors `D_qc(Y₁) ⥤ D_qc(Y₂ ×_S T)`, under
+the hypothesis of `isIso_alpha_app_of_flatBaseChangeRightQc` (flat base change on `D_qc` for the
+face `Y₁₂T = Y₁₂ ×_{Y₂} Y₂T`). -/
 theorem isIso_alphaQc (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₂).app E)) :
     IsIso (alphaQc h4 h5 hFA hC hK) :=
@@ -244,10 +241,9 @@ quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)`, the natural transformations
 `β^K`) with respect to `L t₁^* ⊣ R(t₁)_*` and `L t₂^* ⊣ R(t₂)_*`.
 
 Hypotheses `h₂`, `h₁`, `hp`: those of `isIso_alpha_app_of_flatBaseChangeRightQc` and
-`isIso_beta_app_of_projectionFormulaQc` (flat
-base change on `D_qc`
-for the two faces of the cube, projection formula on `D_qc` for `t'`);
-`isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat` derives them from AxiomMath's theorems. -/
+`isIso_beta_app_of_projectionFormulaQc` (flat base change on `D_qc` for the two faces of the cube,
+projection formula on `D_qc` for `t'`); `isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat` derives
+them from AxiomMath's theorems. -/
 theorem isIso_alphaQc_betaQc_and_mateEquiv_eq (h₂ : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₂).app E))
     (h₁ : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →

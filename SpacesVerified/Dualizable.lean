@@ -227,10 +227,10 @@ theorem isIso_bidualNu_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
   proposition_5_16_unconditional f _ adjY E hE
 
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
-(`QuasiPerfectRest.Proposition516Statement`: `f` proper, `X`, `Y` Noetherian, `E` `f`-quasi-perfect
+(`QuasiPerfectRest.IsIsoBidualNuStatement`: `f` proper, `X`, `Y` Noetherian, `E` `f`-quasi-perfect
 and pseudo-coherent), unconditional. -/
 theorem proposition516Statement_holds_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
-    QuasiPerfectRest.Proposition516Statement (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS)
+    QuasiPerfectRest.IsIsoBidualNuStatement (tag08F5 B S hS) (tag08FA B S hS) (tag0E55 B S hS)
       hZ :=
   QuasiPerfectRest.proposition516Statement_holds (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08F4 := tag08F4 B S hS)

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.AxiomMathInputs
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.SmallEtaleDerivedPullbackSheafHomMap
 
@@ -9,11 +12,15 @@ Conventions of `Spaces/AxiomMathInputs.lean` (CLAUDE.md rule 2, `results/STACKS_
 input is a `Prop` whose statement is the AxiomMath statement verbatim, discharged in
 `SpacesVerified` by the AxiomMath declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag0CR4Input` | 0CR4 (coherator of a qcqs space) | `AlgebraicGeometry.Space.isLeftAdjoint_ι_qcohDerived` | `Spaces/CompactGeneration/QcqsDerivedCoherator.lean` |
-| `Tag0A8AInput` | 0A8A | `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedSheafHom` | `Spaces/Perfect/DerivedSheafHomQuasicoherent.lean` |
-| `Tag08I3PerfectInput` | 08I3 / 08JP, perfect source | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect` | `Spaces/Perfect/SmallEtaleDerivedPullbackSheafHomMapPerfect.lean` |
+* `Tag0CR4Input` — Stacks: 0CR4 (coherator of a qcqs space); AxiomMath declaration:
+  `AlgebraicGeometry.Space.isLeftAdjoint_ι_qcohDerived`; AxiomMath file:
+  `Spaces/CompactGeneration/QcqsDerivedCoherator.lean`
+* `Tag0A8AInput` — Stacks: 0A8A; AxiomMath declaration:
+  `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedSheafHom`; AxiomMath file:
+  `Spaces/Perfect/DerivedSheafHomQuasicoherent.lean`
+* `Tag08I3PerfectInput` — Stacks: 08I3 / 08JP, perfect source; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect`; AxiomMath file:
+  `Spaces/Perfect/SmallEtaleDerivedPullbackSheafHomMapPerfect.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 

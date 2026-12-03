@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.InternalHom.Inputs
 
 /-!
@@ -25,13 +28,11 @@ subsection `sec:prelim_stacks_internal_homs`, over an algebraic space `X`:
 
 GL26 defines `𝐑𝓗om(E, -)` as *the* right adjoint of `- ⊗^L E` on `D_qc(X)` and proves
 `𝐑𝓗om(E, L) ≅ Q(R𝓗om(i E, i L))` by uniqueness of adjoints.  Here: `tensorQcRightAdjointIsoQcHom`
-gives, for
-every right adjoint `R` of `- ⊗^L E` on `D_qc(X)`, the canonical natural isomorphism
+gives, for every right adjoint `R` of `- ⊗^L E` on `D_qc(X)`, the canonical natural isomorphism
 `R ≅ Q ∘ R𝓗om(i E, i -)`; `tensorQcRightAdjointObjIsoSheafHomObjOfDqc` gives
-`i(R L) ≅ R𝓗om(i E, i L)` when
-`R𝓗om(i E, i L)` has quasi-coherent cohomology (the counit of `i ⊣ Q` is invertible there);
-`sheafHomObj_mem_Dqc_of_isPseudoCoherent` is the last sentence of the lemma (Stacks 0A8A,
-`Tag0A8AInput`), and `sheafHomObj_mem_Dqc_of_perfect` its perfect variant.
+`i(R L) ≅ R𝓗om(i E, i L)` when `R𝓗om(i E, i L)` has quasi-coherent cohomology (the counit of `i ⊣ Q`
+is invertible there); `sheafHomObj_mem_Dqc_of_isPseudoCoherent` is the last sentence of the lemma
+(Stacks 0A8A, `Tag0A8AInput`), and `sheafHomObj_mem_Dqc_of_perfect` its perfect variant.
 
 ## Rendering
 
@@ -125,7 +126,8 @@ def tensorQcRightQcHomAdj (h : Tag08F5Input B S hS) {X : AlgebraicSpaces B S hS}
     {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q)
     (E : (Dqc X).FullSubcategory) : tensorQcRight h E ⊣ qcHom adj E :=
   Adjunction.restrictFullyFaithful (iC := 𝟭 _) (iD := (Dqc X).ι)
-    (adj.comp (tensorSheafHomAdj E.obj)) (Functor.FullyFaithful.id _) (ObjectProperty.fullyFaithfulι _)
+    (adj.comp (tensorSheafHomAdj E.obj)) (Functor.FullyFaithful.id _)
+    (ObjectProperty.fullyFaithfulι _)
     (Functor.leftUnitor _ ≪≫ ((Dqc X).liftCompιIso _ _).symm) (Functor.rightUnitor _).symm
 
 /-- **Lemma 2.11** (`lem:internal_hom`), main statement.  Let `X` be an algebraic space with a
@@ -140,8 +142,7 @@ def tensorQcRightAdjointIsoQcHom (h : Tag08F5Input B S hS) {X : AlgebraicSpaces 
 
 /-- **Lemma 2.11** (`lem:internal_hom`), "in particular": if `R𝓗om(i E, i L)` has quasi-coherent
 cohomology, then `i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)`, the isomorphism of `tensorQcRightAdjointIsoQcHom`
-followed by the
-counit of `i ⊣ Q`. -/
+followed by the counit of `i ⊣ Q`. -/
 def tensorQcRightAdjointObjIsoSheafHomObjOfDqc (h : Tag08F5Input B S hS) {X : AlgebraicSpaces B S
     hS}
     {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q)
@@ -153,8 +154,7 @@ def tensorQcRightAdjointObjIsoSheafHomObjOfDqc (h : Tag08F5Input B S hS) {X : Al
     @asIso _ _ _ _ (adj.counit.app (sheafHomObj E.obj L.obj)) (isIso_counit_app_of_mem adj hEL)
 
 /-- The isomorphism of `tensorQcRightAdjointObjIsoSheafHomObjOfDqc` is the image of the isomorphism
-of `tensorQcRightAdjointIsoQcHom` followed
-by the counit. -/
+of `tensorQcRightAdjointIsoQcHom` followed by the counit. -/
 theorem tensorQcRightAdjointObjIsoSheafHomObjOfDqc_hom (h : Tag08F5Input B S hS) {X :
     AlgebraicSpaces B S hS}
     {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q)

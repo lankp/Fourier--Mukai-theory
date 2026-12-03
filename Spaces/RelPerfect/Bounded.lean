@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.RelPerfect.Inputs
 import Spaces.Perfectness.Affine
 import Spaces.BaseChange.PullPush
@@ -16,8 +19,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`): for a quasi-compact
   quasi-separated morphism `f : Y ⟶ X` of algebraic spaces with `X` quasi-compact,
   `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` (`dbqc_push_of_isQuasiCompact_of_isQuasiSeparated`;
-  `dbqc_push_of_isQcqsHom` is the special case of a
-  morphism of quasi-compact quasi-separated algebraic spaces).
+  `dbqc_push_of_isQcqsHom` is the special case of a morphism of quasi-compact quasi-separated
+  algebraic spaces).
 * **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object lies in `D^b_qc(Y)`
   (`dbqc_of_isRelativelyPerfect`).
 * The tools the rest of §4 uses: `D^b_qc` as "`D_qc`, in `D^{≥ a} ∩ D^{≤ b}` for some `a`, `b`"
@@ -30,19 +33,19 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 ## Proofs
 
-*Lemma 4.3.*  GL26 reduces to quasi-coherent modules by the truncation triangles and applies
-Stacks 08FA.  Here the two bounds are AxiomMath's statements for complexes: `Rf_*` is left
-`t`-exact (`isGE_push`, proved here from AxiomMath's left `t`-exactness of total right derived
-functors, `Stacks.DerivedFunctor.isGE_totalRightDerived_obj`, and
-`smallEtaleDerivedModulePushforwardIso`, both in the import closure), and Stacks 08FA (2) gives
-`N` with `Rf_*(D_qc ∩ D^{≤ c}) ⊆ D^{≤ c + N}` (`LP26.Tag08FABoundInput`; this is where `f`
-quasi-compact quasi-separated and `X` quasi-compact are used); `Rf_* D_qc ⊆ D_qc` is Stacks 08FA (1) (`Tag08FAInput`).
+*Lemma 4.3.*  GL26 reduces to quasi-coherent modules by the truncation triangles and applies Stacks
+08FA.  Here the two bounds are AxiomMath's statements for complexes: `Rf_*` is left `t`-exact
+(`isGE_push`, proved here from AxiomMath's left `t`-exactness of total right derived functors,
+`Stacks.DerivedFunctor.isGE_totalRightDerived_obj`, and `smallEtaleDerivedModulePushforwardIso`,
+both in the import closure), and Stacks 08FA (2) gives `N` with `Rf_*(D_qc ∩ D^{≤ c}) ⊆ D^{≤ c + N}`
+(`LP26.Tag08FABoundInput`; this is where `f` quasi-compact quasi-separated and `X` quasi-compact are
+used); `Rf_* D_qc ⊆ D_qc` is Stacks 08FA (1) (`Tag08FAInput`).
 
 *Remark 4.2 (1).*  Take `A = 𝒪_X ∈ D^b_qc(X)`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`.
 
-*Flat pullback.*  For flat `f`, `Hⁱ(Lf^*M) ≅ f^*Hⁱ(M)` (`Conservative.homologyPullIsoOfIsFlat`),
-so `Lf^*` preserves the vanishing of cohomology sheaves; for `f` flat and surjective it reflects
-it on quasi-coherent cohomology
+*Flat pullback.*  For flat `f`, `Hⁱ(Lf^*M) ≅ f^*Hⁱ(M)` (`Conservative.homologyPullIsoOfIsFlat`), so
+`Lf^*` preserves the vanishing of cohomology sheaves; for `f` flat and surjective it reflects it on
+quasi-coherent cohomology
 (`Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`, GL26 Lemma 2.15).
 
 ## Scope

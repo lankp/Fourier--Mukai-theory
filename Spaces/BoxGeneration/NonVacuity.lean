@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BoxGeneration.Lemma54
 import Spaces.Supported.CompactGeneration
 
@@ -13,13 +16,11 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of
   Lemma A.9 at `Z = |X|` (`Supported.exists_perfect_compact_generator`, Stacks 0AEC, 0AED) and
   Stacks 09M8.
 * `isCompactGeneratorQc_boxObj_nonVacuity`: at an affine `X = h_{T₀}` (for instance `T₀ = S` for an
-  affine base
-  `S`, e.g. `S = Spec ℤ`, `Supported.isAffine_terminal`), with `T = Y₁ = Y₂ = X` and
+  affine base `S`, e.g. `S = Spec ℤ`, `Supported.isAffine_terminal`), with `T = Y₁ = Y₂ = X` and
   `f₁ = f₂ = 𝟙`, every hypothesis of `isCompactGeneratorQc_boxObj_of_isAffineHom` is met (`𝟙` is
-  affine) and the
-  lemma applies; so do the hypotheses of `isCompactGeneratorQc_boxObj_of_factorization`
-  (`s = j = 𝟙`, `p = 𝟙`) and,
-  through these, of `isCompactGeneratorQc_boxObj_of_conservative`.
+  affine) and the lemma applies; so do the hypotheses of
+  `isCompactGeneratorQc_boxObj_of_factorization` (`s = j = 𝟙`, `p = 𝟙`) and, through these, of
+  `isCompactGeneratorQc_boxObj_of_conservative`.
 
 ## Assumptions
 
@@ -80,9 +81,8 @@ theorem exists_isCompactGeneratorQc (h06 : Tag06UQInput B S hS)
 
 /-- **Non-vacuity of Lemma 5.4** (`lem:neeman2023cor5_10`): at an affine `X = h_{T₀}`, with
 `T = Y₁ = Y₂ = X` and `f₁ = f₂ = 𝟙`, the hypotheses of `isCompactGeneratorQc_boxObj_of_isAffineHom`
-hold (`X` is
-qcqs, `𝟙` is affine, compact generators exist by `exists_isCompactGeneratorQc`), and the lemma
-gives a compact generator `Lg₁^*P ⊗^L Lg₂^*P` of `D_qc(X ×_X X)`. -/
+hold (`X` is qcqs, `𝟙` is affine, compact generators exist by `exists_isCompactGeneratorQc`), and
+the lemma gives a compact generator `Lg₁^*P ⊗^L Lg₂^*P` of `D_qc(X ×_X X)`. -/
 theorem isCompactGeneratorQc_boxObj_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     (h4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS) (h0A8A : Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (hpp : PerfectPullbackInput B S hS)
@@ -113,8 +113,7 @@ theorem isCompactGeneratorQc_boxObj_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}
     hXqs P P hP hP⟩
 
 /-- **Non-vacuity of `isCompactGeneratorQc_boxObj_of_factorization`**: at an affine `X = h_{T₀}`,
-with
-`T = Y₁ = Y₂ = U = P = X` and `f₁ = f₂ = s = j = p = 𝟙`, every hypothesis is met (`𝟙` is étale,
+with `T = Y₁ = Y₂ = U = P = X` and `f₁ = f₂ = s = j = p = 𝟙`, every hypothesis is met (`𝟙` is étale,
 surjective, a quasi-compact open immersion and affine), and the lemma applies. -/
 theorem isCompactGeneratorQc_boxObj_of_factorization_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     (h4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS) (h0A8A : Tag0A8AInput B S hS)

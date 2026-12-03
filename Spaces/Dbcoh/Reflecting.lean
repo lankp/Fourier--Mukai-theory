@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.TorIndependent
 import Spaces.Dbcoh.Coherent
 import Spaces.RelPerfect.Locality
@@ -32,18 +35,18 @@ The cube, `t' = cubeMap f₁ f₂ t` and `L(t')^*K = baseChangeKernel f₁ f₂ 
 
 * **Part (1)**: `isRelPerfOver_of_faithfullyFlat_baseChangeKernel`
   (`isRelPerfOverFst_of_faithfullyFlat_baseChangeKernel`,
-  `isRelPerfOverSnd_of_faithfullyFlat_baseChangeKernel`), for `t` flat and surjective,
-  as stated, from tagged AxiomMath inputs only.
+  `isRelPerfOverSnd_of_faithfullyFlat_baseChangeKernel`), for `t` flat and surjective, as stated,
+  from tagged AxiomMath inputs only.
 * **Part (3)**: `isRelPerfOverFst_of_closedFibres` (`f₂` flat), `isRelPerfOverSnd_of_closedFibres`
   (`f₁` flat), GL26's statement.
 * **Part (2)**: the case of part (3) in which every point has a representative
   (`SpacesVerified.Section6.isRelPerfOverFst_of_fibres`, `isRelPerfOverSnd_of_fibres`).
-* Parts (2), (3) are from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`,
-  `prop:stacky_all_coincide`, of which "`f`-quasi-perfect ⇒ `f`-perfect" is used; it is proved:
+* Parts (2), (3) are from GL26 Proposition 6.2
+  (`h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement`, `prop:stacky_all_coincide`, of
+  which "`f`-quasi-perfect ⇒ `f`-perfect" is used; it is proved:
   `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`, `Spaces/Properness/Converse.lean`).
-  The two other statement
-  hypotheses, `Properness.Proposition312_3_1Statement` and `Proposition312SomeClosedStatement`
-  (GL26 Proposition 3.12), are proved in `SpacesVerified`.
+  The two other statement hypotheses, `Properness.PerfOfTensorPointBoundedStatement` and
+  `PerfOfFibreBoundedSomeClosedStatement` (GL26 Proposition 3.12), are proved in `SpacesVerified`.
 * The general form of (2), (3) for one proper flat morphism:
   `isRelativelyPerfect_of_closedFibres`, with `perf_pull_push_tensorObj`.
 * Points: `exists_representative_over` (lifting a common extension along a morphism),
@@ -53,10 +56,10 @@ The cube, `t' = cubeMap f₁ f₂ t` and `L(t')^*K = baseChangeKernel f₁ f₂ 
 
 *Part (1).*  GL26 Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`,
 `RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`) for the face of the cube over `Y_i`, which
-is cartesian
-(`isPullback_cubeMap_fst`, `isPullback_cubeMap_snd`), the base change `t_i` of `t` being flat and
-surjective: for `A ∈ D^b_qc(Y₁)`, `L(t')^*(K ⊗^L L(p₁)^*A) ≅ L(t')^*K ⊗^L L(q₁)^*Lt₁^*A` is
-bounded, and `L(t')^*` reflects boundedness on `D_qc` (GL26 Lemma 2.15).
+is cartesian (`isPullback_cubeMap_fst`, `isPullback_cubeMap_snd`), the base change `t_i` of `t`
+being flat and surjective: for `A ∈ D^b_qc(Y₁)`,
+`L(t')^*(K ⊗^L L(p₁)^*A) ≅ L(t')^*K ⊗^L L(q₁)^*Lt₁^*A` is bounded, and `L(t')^*` reflects
+boundedness on `D_qc` (GL26 Lemma 2.15).
 
 *Parts (2), (3)*, over `Y₁`, following GL26.  For `P ∈ Perf(Y₁ ×_S Y₂)` put
 `M = R(p₁)_*(K ⊗^L P) ∈ D^b_coh(Y₁)` (Stacks 08GK).  For a representative `y : Spec ℓ ⟶ Y₁`
@@ -178,7 +181,7 @@ whose chart model is outside the import closure, `Spaces/Perfectness/Proposition
 hypothesis of Proposition 6.15 (2), (3) here.  Its binders are those of
 `RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional`
 (`SpacesVerified/Lemma39.lean`, unconditional), which therefore discharges it verbatim. -/
-def Proposition312SomeClosedStatement (B : BigFppfSite.{u}) (S : Scheme.{u})
+def PerfOfFibreBoundedSomeClosedStatement (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (_hXqc : IsQuasiCompactSpace B S hS X.1) (_hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -244,9 +247,9 @@ theorem dbqc_of_perf (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input 
 
 /-! #### The criterion for one proper flat morphism -/
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
-  (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -399,13 +402,12 @@ theorem isRelPerfOverFst_of_closedFibres (hS' : IsNoetherianSpace hZ S') (hf₁ 
 include h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt
   hF hpp h08H4 hN hqs in
 /-- **Proposition 6.15 (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness3`), over `Y₂`,
-from Proposition 6.2 (`h62`, proved).  Let `S'` be a Noetherian algebraic space,
-`f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If every
-closed point `p ∈ |S'|` has a representative `t : Spec k ⟶ S'` such that `L(t')^*K` is relatively
-perfect over `Y₂ ×_{S'} Spec k`, then `K` is relatively perfect over `Y₂`.  As stated in GL26.
-Proof as `isRelPerfOverFst_of_closedFibres`, for `p₂ = pullback.snd f₁ f₂ : Y₁ ×_{S'} Y₂ ⟶ Y₂` and
-the face of the
-cube over `Y₂`. -/
+from Proposition 6.2 (`h62`, proved).  Let `S'` be a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'`
+proper and flat, `f₂ : Y₂ ⟶ S'` proper, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If every closed point
+`p ∈ |S'|` has a representative `t : Spec k ⟶ S'` such that `L(t')^*K` is relatively perfect over
+`Y₂ ×_{S'} Spec k`, then `K` is relatively perfect over `Y₂`.  As stated in GL26.  Proof as
+`isRelPerfOverFst_of_closedFibres`, for `p₂ = pullback.snd f₁ f₂ : Y₁ ×_{S'} Y₂ ⟶ Y₂` and the face
+of the cube over `Y₂`. -/
 theorem isRelPerfOverSnd_of_closedFibres (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K)

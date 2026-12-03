@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Converse
 import Spaces.Perfectness.Affine
 
@@ -8,22 +11,21 @@ import Spaces.Perfectness.Affine
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §5
 (`sec:quasi-perfect`):
 
-* **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): let `f : Y ⟶ X` be a morphism of
-  quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`.  Then
-  `E ∈ D_qc(Y)` is zero iff `Rf_*(E ⊗^L P) ≅ 0` (`isZero_iff_isZero_push_tensorObj`).  Proved, as
-  stated.
+* **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): let `f : Y ⟶ X` be a morphism of quasi-compact
+  quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`.  Then `E ∈ D_qc(Y)` is
+  zero iff `Rf_*(E ⊗^L P) ≅ 0` (`isZero_iff_isZero_push_tensorObj`).  Proved, as stated.
 
 ## Proof
 
 The objects `Q` of `D_qc(Y)` with `Rf_*(E ⊗^L Q) ≅ 0` form a triangulated subcategory
-(`pushTensorKernel`, the kernel of `Rf_*(E ⊗^L -)`; `Rf_*` and `E ⊗^L -` are exact), closed
-under direct summands.  If it contains `P`, it contains the thick envelope of `P`,
-which is the whole of `Perf(Y)` (GL26 Lemma A.9 in its classical-generation form,
-`Supported.triangEnvelope_singleton_eq_isCompactObject`: Stacks 0GFD with 0AED), in particular the dual `P^∨`.  Then
-`Rf_* R𝓗om(P, E) ≅ Rf_*(E ⊗^L P^∨) ≅ 0` (Stacks 08JJ, `sheafHomIsoTensorDualRight`), so every
-morphism `P[n] ⟶ E` vanishes (`BoxGeneration.subsingleton_hom_of_isZero_push_sheafHom`: the
-unit of `⊗^L`, tensor/hom, `Lf^*𝒪_X ≅ 𝒪_Y`, `Lf^* ⊣ Rf_*`), and `E ≅ 0` because `P` is a
-generator.
+(`pushTensorKernel`, the kernel of `Rf_*(E ⊗^L -)`; `Rf_*` and `E ⊗^L -` are exact), closed under
+direct summands.  If it contains `P`, it contains the thick envelope of `P`, which is the whole of
+`Perf(Y)` (GL26 Lemma A.9 in its classical-generation form,
+`Supported.triangEnvelope_singleton_eq_isCompactObject`: Stacks 0GFD with 0AED), in particular the
+dual `P^∨`.  Then `Rf_* R𝓗om(P, E) ≅ Rf_*(E ⊗^L P^∨) ≅ 0` (Stacks 08JJ,
+`sheafHomIsoTensorDualRight`), so every morphism `P[n] ⟶ E` vanishes
+(`BoxGeneration.subsingleton_hom_of_isZero_push_sheafHom`: the unit of `⊗^L`, tensor/hom,
+`Lf^*𝒪_X ≅ 𝒪_Y`, `Lf^* ⊣ Rf_*`), and `E ≅ 0` because `P` is a generator.
 
 GL26 argues with `Hom(𝒪_X, Rf_*(E ⊗^L P)[n]) ≅ Hom(P^∨, E[n])` and the assertion that `P^∨` is
 a compact generator; the thick-envelope step above is the reason why `P^∨` is one, so the two
@@ -172,8 +174,8 @@ theorem isZero_iff_isZero_push_tensorObj (hZ : B.Contains (⊤_ Scheme.{u})) {Y 
         (Dbcoh.forall_shift_hom_eq_zero_iff Y Set.univ P' F n).1 (hF n) g
     exact IsZero.of_full_of_faithful_of_isZero (ιZ Y Set.univ) F h0
   -- the kernel of `Rf_*(E ⊗^L -)` contains the thick envelope of `P`, hence `P^∨`
-  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hf.srcQc hZ hf.srcQs Set.univ hT hTc P' hPp
-    hPg
+  have henv := triangEnvelope_singleton_eq_isCompactObject h0AED h0GFD Y hf.srcQc hZ hf.srcQs
+    Set.univ hT hTc P' hPp hPg
   have hle : (ObjectProperty.singleton P').triangEnvelope ≤
       pushTensorKernelZ f E := by
     rw [ObjectProperty.triangEnvelope_le_iff, ObjectProperty.singleton_le_iff]

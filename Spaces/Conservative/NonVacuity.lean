@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Conservative.Flat
 import Spaces.Conservative.QuasiAffine
 import Spaces.LP26.Corollary12
@@ -9,12 +12,11 @@ import Spaces.Statements.NonVacuity
 # Non-vacuity of GL26 Lemmas 2.14, 2.15, 2.18 and 3.2 over algebraic spaces
 
 CLAUDE.md, verification step 5: the hypotheses of `isZero_of_isZero_pull_of_isFlat_of_isSurjective`,
-`isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`,
-`tfae_isZero_pull`, `isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`
+`isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`, `tfae_isZero_pull`,
+`isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`
 (`Spaces/Conservative/Flat.lean`), `isQuasiAffineHom_of_comp_of_diagonal` and
 `isZero_of_isZero_push_of_factorization` (`Spaces/Conservative/QuasiAffine.lean`) are satisfiable,
-for every
-algebraic space `X` (for instance the base `baseSpace B S hS`, `Spaces.NonVacuity`):
+for every algebraic space `X` (for instance the base `baseSpace B S hS`, `Spaces.NonVacuity`):
 
 * `nonVacuity_faithfullyFlat`: `𝟙 X` is flat and surjective (flat: smooth by AxiomMath's
   `isSmooth_id`, and `FlatOfSmoothInput`; surjective: `|𝟙 X| = id`), and `0 ∈ D_qc(X)`; so the
@@ -24,9 +26,8 @@ algebraic space `X` (for instance the base `baseSpace B S hS`, `Spaces.NonVacuit
   (`Statements.isQuasiAffineHom_id`) and so is the diagonal of `𝟙 X`, an isomorphism
   (`isQuasiAffineHom_of_isIso`, by base change of `𝟙` along an isomorphism, Stacks 03WO);
 * `nonVacuity_isZero_of_isZero_push_of_factorization`: `j = p = 𝟙 X`; the identity is an open
-  immersion
-  (`LP26.isOpenImmersion_of_isIso'`), quasi-compact (`LP26.isQuasiCompact_of_isIso'`) and affine
-  (AxiomMath's `isAffineHom_id`), and `0 ∈ D_qc(X)`.
+  immersion (`LP26.isOpenImmersion_of_isIso'`), quasi-compact (`LP26.isQuasiCompact_of_isIso'`) and
+  affine (AxiomMath's `isAffineHom_id`), and `0 ∈ D_qc(X)`.
 -/
 
 noncomputable section
@@ -82,8 +83,7 @@ theorem nonVacuity_isQuasiAffineHom_of_comp_of_diagonal (X : AlgebraicSpaces B S
   ⟨Category.id_comp _, Statements.isQuasiAffineHom_id X, isQuasiAffineHom_of_isIso _⟩
 
 /-- **Non-vacuity of `isZero_of_isZero_push_of_factorization`**: `j = p = 𝟙 X` is a quasi-compact
-open
-immersion followed by an affine morphism, and `D_qc(X)` contains the zero object. -/
+open immersion followed by an affine morphism, and `D_qc(X)` contains the zero object. -/
 theorem nonVacuity_isZero_of_isZero_push_of_factorization (X : AlgebraicSpaces B S hS) :
     IsOpenImmersion B S hS (𝟙 X : X ⟶ X).hom ∧ IsQuasiCompact B S hS (𝟙 X : X ⟶ X).hom ∧
       IsAffineHom B S hS (𝟙 X : X ⟶ X).hom ∧ Dqc X (0 : D B S hS X) := by

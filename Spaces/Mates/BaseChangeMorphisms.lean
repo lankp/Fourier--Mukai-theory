@@ -40,16 +40,15 @@ of quasi-compact quasi-separated algebraic spaces fixed throughout that section,
 
 ## Implementation notes
 
-The square, the functors and the adjunctions are those of `Mates.dqcPullPushData`
-(GL26 Lemma 2.13, `lem:spacey_Lipman_Hashimoto`): the category `Sp` of quasi-compact
-quasi-separated algebraic spaces, `X ↦ D_qc(X)`, `Lf^* ⊣ Rf_*`, with the pseudofunctoriality
-isomorphisms of Stacks 0D6D and 0D6E.  The right adjoint `p^×` of `Rp_*` is `Mates.upperTimes`
-(Stacks 0E55).  Each result is the instance at `Mates.dqcPullPushData` of the corresponding result
-of
+The square, the functors and the adjunctions are those of `Mates.dqcPullPushData` (GL26 Lemma 2.13,
+`lem:spacey_Lipman_Hashimoto`): the category `Sp` of quasi-compact quasi-separated algebraic spaces,
+`X ↦ D_qc(X)`, `Lf^* ⊣ Rf_*`, with the pseudofunctoriality isomorphisms of Stacks 0D6D and 0D6E.
+The right adjoint `p^×` of `Rp_*` is `Mates.upperTimes` (Stacks 0E55).  Each result is the instance
+at `Mates.dqcPullPushData` of the corresponding result of
 `FourierMukai/Prelim/BaseChangeMates.lean`, which is proved there along the paper's route for any
 adjoint pair of pseudofunctors (the abstract setting of §7.2); the proofs are recorded in the
-docstrings of those results.  Mathlib's `CommSq.vert_comp` is GL26's horizontal pasting
-(Mathlib's `CommSq` being drawn transposed).
+docstrings of those results.  Mathlib's `CommSq.vert_comp` is GL26's horizontal pasting (Mathlib's
+`CommSq` being drawn transposed).
 
 ## References
 

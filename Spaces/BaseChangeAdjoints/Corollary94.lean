@@ -38,11 +38,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   (`prop:right_adjoint_pullback`) at `t = 1`: `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and
   pseudo-coherent.  GL26 derives it from Lemma 5.15 (`lem:upper_shriek_coherent_cohomology`,
   open here) and `lem:quasi-perfect_bounded`; it is a premise here, and is derived from
-  `Reflexive.Lemma515Statement` in `Proposition93.lean`
+  `Reflexive.UpperShriekPreservesDplusCohStatement` in `Proposition93.lean`
   (`rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`).
 * **`rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`: Corollary 9.4**, from
-  `RightAdjointKernelBoundedPseudoCoherentStatement` (open: it rests on
-  Lemma 5.15) and Proposition 6.2 (`Properness.Proposition62Statement`, premise `h62`, proved:
+  `RightAdjointKernelBoundedPseudoCoherentStatement` (open: it rests on Lemma 5.15) and Proposition
+  6.2 (`Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement`, premise `h62`, proved:
   `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), by GL26's proof:
   1. `K` is `f'₁`-quasi-perfect (Proposition 6.2, "⇒"), so Proposition 5.12 at `G = 𝒪` identifies
      the right adjoint of `Φ_K` with `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)` (`transformAdjOfIso`;
@@ -67,10 +67,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 ## Inputs
 
 The statements and helpers use none.  `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`:
-those of Proposition 5.12
-(`QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`), Lemma 5.10 and of the proof
-of Proposition 6.8 (Stacks 08IK,
-08GK, 09J9 and the support inputs); premises `h62` and `h93`, proved in `SpacesVerified`.
+those of Proposition 5.12 (`QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`),
+Lemma 5.10 and of the proof of Proposition 6.8 (Stacks 08IK, 08GK, 09J9 and the support inputs);
+premises `h62` and `h93`, proved in `SpacesVerified`.
 -/
 
 noncomputable section
@@ -190,21 +189,21 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hle : TensorIsLEInput B S hS)
   (h08GK : Properness.Tag08GKInput B S hS) (hps : Properness.ProperFiniteTypeSupportInput B S hS)
   (hft : Properness.CoherentFiniteTypeInput B S hS) (hN : ProperNoetherianInput B S hS)
-  (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
+  (h62 : Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
 
 set_option maxHeartbeats 800000 in
+-- Elaborating this proof (large instance terms) exceeds the default limits.
 set_option maxRecDepth 8000 in
 include hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 hT h0A8A h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq
   h0CR4 h08FAb htr h09JB hGEt hpt h08IK h08IKp h08H4 h08HP h073B hqcs hiso hle h08GK hps hft
   hN h62 in
-/-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`),
-**from the "in particular" clause of Proposition 9.3** (`h93`, which rests on Lemma 5.15; both are
-proved in `SpacesVerified`, `rightAdjointKernelBoundedPseudoCoherentStatement_unconditional`),
-by GL26's proof (module docstring): Proposition 5.12 identifies the right adjoint with
+/-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`), **from
+the "in particular" clause of Proposition 9.3** (`h93`, which rests on Lemma 5.15; both are proved
+in `SpacesVerified`, `rightAdjointKernelBoundedPseudoCoherentStatement_unconditional`), by GL26's
+proof (module docstring): Proposition 5.12 identifies the right adjoint with
 `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)`; `K'` is `f'₁`-quasi-perfect (Lemma 5.10), hence `f'₁`-perfect
 (Proposition 6.2, `h62`, proved: `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`);
-then the argument of
-Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`. -/
+then the argument of Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`. -/
 theorem rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (h93 :
     RightAdjointKernelBoundedPseudoCoherentStatement h08FA h0E55) :
     RightAdjointPreservesDbCohStatement B S hS := by

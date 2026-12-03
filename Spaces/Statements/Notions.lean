@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.RelativePerfect
 import Spaces.IntegralTransform
 import StacksFrontier.AlgebraicGeometry.Spaces.Flat
@@ -28,21 +31,27 @@ theorem is used.
 
 ## Dictionary
 
-| GL26 | here | AxiomMath / Mathlib |
-|---|---|---|
-| `X` Noetherian (Stacks 03EA) | `IsNoetherianSpace hZ X` | `Space.IsNoetherian B S hS hZ X.1` |
-| `f` proper (03ZM) | `IsProperHom f` | `Space.IsProper B S hS f.hom` |
-| `f` flat (03MK, 03ML(1)) | `IsFlatHom f` | `Space.IsFlat B S hS f.hom` |
-| `f` of finite type (03XF) | `IsFiniteTypeHom f` | `Space.IsFiniteType B S hS f.hom` |
-| `f` quasi-affine (03WL) | `IsQuasiAffineHom f` | the body of `Space.IsQuasiAffineHom` (see below) |
-| `|X|` (03BT, 03BU) and its topology (03BY) | `Pts X`, `ptsTopology X` | `points`, `pointTopology` |
-| `|f| : |X| → |Y|` | `ptsMap f` | `pointsMap` |
-| representative `t : Spec k ⟶ X` of `p ∈ |X|` | `x : Representative X`, `x.hom`, `x.Represents p` | `FieldValuedPoint`, its class |
-| `Y₁ ×_S T`, `g_i`, `t_i`, `t'` of Setup 2.20 | `pullback f₁ t`, `pullback.snd f₁ t`, `pullback.fst f₁ t`, `cubeMap f₁ f₂ t` | Mathlib's `pullback` in `AlgebraicSpaces B S hS` |
-| `L(t')^*K` | `baseChangeKernel f₁ f₂ t K` | `pull` |
-| `Φ_{L(t')^*K}` | `fibreTransform f₁ f₂ t K` | `transformOver` |
-| "`F` is fully faithful (an equivalence) on `P → Q`" | `FullyFaithfulOn P Q F` (`IsEquivalenceOn P Q F`) | Mathlib's `ObjectProperty.lift` |
-| `fm(K)`, `FM(K)` (Def 12.1) | `fmLocus f₁ f₂ K`, `FMLocus f₁ f₂ K` | |
+* `X` Noetherian (Stacks 03EA) — here: `IsNoetherianSpace hZ X`; AxiomMath / Mathlib:
+  `Space.IsNoetherian B S hS hZ X.1`
+* `f` proper (03ZM) — here: `IsProperHom f`; AxiomMath / Mathlib: `Space.IsProper B S hS f.hom`
+* `f` flat (03MK, 03ML(1)) — here: `IsFlatHom f`; AxiomMath / Mathlib: `Space.IsFlat B S hS f.hom`
+* `f` of finite type (03XF) — here: `IsFiniteTypeHom f`; AxiomMath / Mathlib:
+  `Space.IsFiniteType B S hS f.hom`
+* `f` quasi-affine (03WL) — here: `IsQuasiAffineHom f`; AxiomMath / Mathlib: the body of
+  `Space.IsQuasiAffineHom` (see below)
+* `|X|` (03BT, 03BU) and its topology (03BY) — here: `Pts X`, `ptsTopology X`; AxiomMath / Mathlib:
+  `points`, `pointTopology`
+* `|f| : |X| → |Y|` — here: `ptsMap f`; AxiomMath / Mathlib: `pointsMap`
+* representative `t : Spec k ⟶ X` of `p ∈ |X|` — here: `x : Representative X`, `x.hom`,
+  `x.Represents p`; AxiomMath / Mathlib: `FieldValuedPoint`, its class
+* `Y₁ ×_S T`, `g_i`, `t_i`, `t'` of Setup 2.20 — here: `pullback f₁ t`, `pullback.snd f₁ t`,
+  `pullback.fst f₁ t`, `cubeMap f₁ f₂ t`; AxiomMath / Mathlib: Mathlib's `pullback` in
+  `AlgebraicSpaces B S hS`
+* `L(t')^*K` — here: `baseChangeKernel f₁ f₂ t K`; AxiomMath / Mathlib: `pull`
+* `Φ_{L(t')^*K}` — here: `fibreTransform f₁ f₂ t K`; AxiomMath / Mathlib: `transformOver`
+* "`F` is fully faithful (an equivalence) on `P → Q`" — here: `FullyFaithfulOn P Q F`
+  (`IsEquivalenceOn P Q F`); AxiomMath / Mathlib: Mathlib's `ObjectProperty.lift`
+* `fm(K)`, `FM(K)` (Def 12.1) — here: `fmLocus f₁ f₂ K`, `FMLocus f₁ f₂ K`
 
 ## Conventions and differences from GL26
 

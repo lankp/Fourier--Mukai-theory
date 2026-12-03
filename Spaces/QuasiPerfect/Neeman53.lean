@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Duality.Basic
 import Spaces.InternalHom.TensorHom
 import Spaces.BaseChange.Inputs
@@ -34,11 +37,9 @@ The isomorphism is therefore natural in `P` (an isomorphism of functors `D_qc(X)
 ## Statement and differences from GL26
 
 * `pushQcQcHomUpperTimesIsoOfAdj` is stated for *any* right adjoints `R_E` of `- ⊗^L E` on `D_qc(Y)`
-  and
-  `R_{Rf_*E}` of `- ⊗^L Rf_*E` on `D_qc(X)` (GL26 defines `𝐑𝓗om(E, -)` as such a right adjoint);
+  and `R_{Rf_*E}` of `- ⊗^L Rf_*E` on `D_qc(X)` (GL26 defines `𝐑𝓗om(E, -)` as such a right adjoint);
   `pushQcQcHomUpperTimesIso` is the case `𝐑𝓗om = Q ∘ R𝓗om(i -, i -)` of Lemma 2.11 for any
-  coherators `Q` of `X`
-  and `Y` (which exist for qcqs spaces, `coheratorAdj`).
+  coherators `Q` of `X` and `Y` (which exist for qcqs spaces, `coheratorAdj`).
 * The hypothesis on `f` is `IsQcqsHom hZ f` (`Y` quasi-compact and quasi-separated, `X`
   quasi-separated, `f` quasi-compact and quasi-separated), the hypotheses of Stacks 0E55 under
   which `f^×` is defined.  GL26 asks `X` and `Y` qcqs, which implies it; quasi-compactness of `X`

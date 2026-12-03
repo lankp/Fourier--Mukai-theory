@@ -26,7 +26,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   left mate `λ^K` of `α^{K'}` is an isomorphism.  From Lemma 10.2 for `K'` and the categorical
   `isIso_mateEquiv_symm_of_isIso`.
 * GL26 Lemma 3.2 (`lem:quasi-affine_is_conservative`) is the premise
-  `Conservative.Lemma32Statement` (proved in `SpacesVerified`, `lemma_3_2_unconditional`).
+  `Conservative.QuasiAffinePushConservativeStatement` (proved in `SpacesVerified`,
+  `lemma_3_2_unconditional`).
 * `ascent_dqc`: if `Φ_K` is fully faithful (an equivalence) on `D_qc`, so is `Φ_{L(t')^*K}`.
 * **`AscentDbCohQuasiAffineStatement`, `ascent_dbCoh_quasiAffine_fullyFaithful`,
   `ascent_dbCoh_quasiAffine_of_rightAdjoint_dbCoh`: Proposition 10.12** (`prop:ascending`): the
@@ -56,7 +57,7 @@ adjoint of `Φ_{L(t')^*K}` is invertible when `Φ_K` is fully faithful (resp. an
   (`Spaces/DescentAscent/SetupCube.lean`).
 * Proposition 10.12 takes GL26's hypotheses (`K ∈ D_qc` pseudo-coherent, relatively perfect over
   each `Y_i`, `t` quasi-affine, Setup 2.20).
-* Lemma 3.2 is a premise `Conservative.Lemma32Statement`, stated as
+* Lemma 3.2 is a premise `Conservative.QuasiAffinePushConservativeStatement`, stated as
   `SpacesVerified.lemma_3_2_unconditional` proves it (no quasi-compactness of `X`).
 
 ## Inputs
@@ -237,7 +238,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -257,7 +258,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h32 : Conservative.Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS)
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
@@ -437,7 +439,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -457,7 +459,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h32 : Conservative.Lemma32Statement B S hS) (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS)
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
 
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA

@@ -63,14 +63,14 @@ is closed because `f` is proper.
 ## Premises
 
 Statements of GL26 results proved in `SpacesVerified` (hypotheses in `Spaces`):
-`Lemma67Statement` (Lemma 6.7, `lem:perfect_locus_open`; `SpacesVerified/Lemma67.lean`,
-`lemma_6_7_unconditional`), `BoxGeneration.Lemma54Statement` (Lemma 5.4,
-`lemma_5_4_unconditional`), `Dbcoh.Proposition312SomeClosedStatement` (Proposition 3.12),
-`Conservative.Lemma32Statement` (Lemma 3.2).  `Properness.Proposition62Statement` is GL26
-Proposition 6.2, through which Theorem 1.3, (1) ⇔ (3), is proved
+`PerfectLocusIsOpenStatement` (Lemma 6.7, `lem:perfect_locus_open`; `SpacesVerified/Lemma67.lean`,
+`lemma_6_7_unconditional`), `BoxGeneration.BoxObjIsCompactGeneratorQcStatement` (Lemma 5.4,
+`lemma_5_4_unconditional`), `Dbcoh.PerfOfFibreBoundedSomeClosedStatement` (Proposition 3.12),
+`Conservative.QuasiAffinePushConservativeStatement` (Lemma 3.2).
+`Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement` is GL26 Proposition 6.2, through which
+Theorem 1.3, (1) ⇔ (3), is proved
 (`Properness.isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`).  AxiomMath inputs: those
-of
-`Spaces/Dbcoh/Reflecting.lean`, of `QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`, of
+of `Spaces/Dbcoh/Reflecting.lean`, of `QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`, of
 `BoxGeneration.exists_isCompactGeneratorQc` and `BoxGeneration.perf_boxObj` (Stacks 09JB),
 `LP26.OpenSubspaceQuasiCompactInput`, `Conservative.FlatPullbackExactInput`.
 
@@ -129,7 +129,7 @@ end Loci
 `s : Spec k ⟶ X` is a representative of `p`, is open in `|X|`.  Proved in `SpacesVerified`
 (`SpacesVerified.Lemma67.lemma_6_7_unconditional`, of which this is the statement); here it is a
 premise. -/
-def Lemma67Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def PerfectLocusIsOpenStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}, IsNoetherianSpace hZ X →
     ∀ {E : D B S hS X}, DbCoh X E →
       IsOpen {p : Pts X | ∃ s : Representative X, s.Represents p ∧
@@ -139,10 +139,11 @@ def Lemma67Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) 
 
 section Criterion
 
-variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
-  (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h67 : Lemma67Statement B S hS) (h32 : Conservative.Lemma32Statement B S hS)
+variable (h312 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
+  (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h67 : PerfectLocusIsOpenStatement B S hS)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS)
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -358,9 +359,10 @@ end Criterion
 
 section Proposition
 
-variable (h312c : Proposition312SomeClosedStatement B S hS)
-  (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
-  (h67 : Lemma67Statement B S hS) (h32 : Conservative.Lemma32Statement B S hS)
+variable (h312c : PerfOfFibreBoundedSomeClosedStatement B S hS)
+  (h62 : IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS))
+  (h67 : PerfectLocusIsOpenStatement B S hS)
+  (h32 : Conservative.QuasiAffinePushConservativeStatement B S hS)
   (h08IK : Tag08IKInput B S hS) (h08GK : Tag08GKInput B S hS)
   (hps : ProperFiniteTypeSupportInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hpct : PerfectTensorPseudoCoherentInput B S hS)
@@ -370,7 +372,7 @@ variable (h312c : Proposition312SomeClosedStatement B S hS)
   (hF : BaseChange.FlatBaseChangeInput B S hS) (hpp : LP26.PerfectPullbackInput B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u}))
-  (h54 : BoxGeneration.Lemma54Statement (B := B) (S := S) (hS := hS) hZ)
+  (h54 : BoxGeneration.BoxObjIsCompactGeneratorQcStatement (B := B) (S := S) (hS := hS) hZ)
   (hN : ProperNoetherianInput B S hS) (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hqcO : LP26.OpenSubspaceQuasiCompactInput B S hS)

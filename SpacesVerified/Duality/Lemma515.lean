@@ -21,7 +21,7 @@ Guisado Villalgordo–Lank (GL26), **Lemma 5.15** (`lem:upper_shriek_coherent_co
 `f : Y ⟶ X` a separated morphism of finite presentation between Noetherian algebraic spaces,
 `f^! D^+_coh(X) ⊆ D^+_coh(Y)`.
 
-`lemma_5_15` proves `Reflexive.Lemma515Statement` (the form consumed by GL26 Lemma 8.5): for every
+`lemma_5_15` proves `Reflexive.UpperShriekPreservesDplusCohStatement` (the form consumed by GL26 Lemma 8.5): for every
 compactification `c` of `f` (`f^! = Lj^*p^×`) and `E ∈ D^+_coh(X)`, `f^!E ∈ D^+_coh(Y)`, with
 `D^+_coh` stated through the cohomology sheaves (`Spaces.Coherence.DplusCoh`).
 
@@ -178,7 +178,7 @@ theorem dplusCoh_pull_chart_upperShriek {Y' : AlgebraicSpaces B S hS} {TU : BigF
 /-- **GL26 Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`), over algebraic spaces: for a
 separated morphism of finite presentation `f : Y ⟶ X` of Noetherian algebraic spaces and any
 compactification `c` of `f`, `f^! = Lj^*p^×` maps `D^+_coh(X)` into `D^+_coh(Y)`.  This is
-exactly `Reflexive.Lemma515Statement` (the premise of GL26 Lemma 8.5,
+exactly `Reflexive.UpperShriekPreservesDplusCohStatement` (the premise of GL26 Lemma 8.5,
 `isIso_reflexMap_and_isDerivedReflexive_upperShriek`).
 
 Proof (the paper's): `s : U ⟶ X` an affine étale chart, surjective; `Y' = Y ×_X U`; `t : V ⟶ Y'`
@@ -188,7 +188,7 @@ Stacks 0FWI, Lemma 2.21 case (4), Stacks 0E6E and 0AU1 on the affine chart, the 
 the compactification), and `s' ∘ t` is an étale chart of `Y`, surjective, along which `D^+_coh`
 descends (Stacks 07UB). -/
 @[paper GL26 "lem:upper_shriek_coherent_cohomology"]
-theorem lemma_5_15 : Reflexive.Lemma515Statement hZ (tag08FA B S hS) (tag08F4 B S hS)
+theorem lemma_5_15 : Reflexive.UpperShriekPreservesDplusCohStatement hZ (tag08FA B S hS) (tag08F4 B S hS)
     (tag0E55 B S hS) (quasiCompactSource B S hS) := by
   intro Y X f hf c E hE
   have hXN : IsNoetherian B S hS hZ X.1 := hf.noetherian_target

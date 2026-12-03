@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Coherent
 import Spaces.InternalHom.TensorHom
 import Spaces.PerfectLocality.Descent
@@ -16,23 +19,22 @@ projections.  For a pseudo-coherent `E ∈ D_qc(Y₁ ×_S Y₂)` the following a
 
 ## What is proved
 
-* `Proposition68Statement`: the statement of the paper, as a `Prop` (no gap: `S'` Noetherian,
-  `f₁`, `f₂` proper, `E ∈ D_qc` pseudo-coherent; `Φ_E = transformOver f₁ f₂ E`, `p₁`-perfect is
-  `IsRelativelyPerfect (pullback.fst f₁ f₂) E`, `D^b_coh` is `DbCoh`).
+* `IsRelativelyPerfectFstIffPreservesDbCohStatement`: the statement of the paper, as a `Prop` (no
+  gap: `S'` Noetherian, `f₁`, `f₂` proper, `E ∈ D_qc` pseudo-coherent;
+  `Φ_E = transformOver f₁ f₂ E`, `p₁`-perfect is `IsRelativelyPerfect (pullback.fst f₁ f₂) E`,
+  `D^b_coh` is `DbCoh`).
 * `transformOver_preserves_dbCoh_of_isRelativelyPerfect`: **(1) ⇒ (2)**, from tagged AxiomMath
-  inputs only.  GL26's proof:
-  `E ⊗^L Lp₁^*A ∈ D^b_coh(Y₁ ×_S Y₂)` for `A ∈ D^b_coh(Y₁)` (bounded because `E` is
-  `p₁`-perfect, pseudo-coherent because `E` and `Lp₁^*A` are, Stacks 08H4 and 09J9), and
-  `R(p₂)_*` preserves `D^b_coh` because `p₂` is proper (Stacks 08GK).
+  inputs only.  GL26's proof: `E ⊗^L Lp₁^*A ∈ D^b_coh(Y₁ ×_S Y₂)` for `A ∈ D^b_coh(Y₁)` (bounded
+  because `E` is `p₁`-perfect, pseudo-coherent because `E` and `Lp₁^*A` are, Stacks 08H4 and 09J9),
+  and `R(p₂)_*` preserves `D^b_coh` because `p₂` is proper (Stacks 08GK).
 * `dbCoh_tensorObj_pull`: the first step, for any proper `f₂`.
 
 **(2) ⇒ (1)** is in `Spaces/Dbcoh/Converse.lean`
-(`isRelativelyPerfect_of_transformOver_preserves_dbCoh`), GL26's proof,
-**conditional** on Theorem 1.3 (`thm:stacky_all_coincide`) and Lemma 5.4
-(`lem:neeman2023cor5_10`), taken there as hypotheses in the form of their statements (Lemma 6.1,
-`lem:boundedness_via_coaisle`, is proved: `Properness.exists_isGE_iff_hom_shift_eq_zero`).  So of
-Proposition 6.8 only
-(1) ⇒ (2) is proved from AxiomMath inputs alone.
+(`isRelativelyPerfect_of_transformOver_preserves_dbCoh`), GL26's proof, **conditional** on Theorem
+1.3 (`thm:stacky_all_coincide`) and Lemma 5.4 (`lem:neeman2023cor5_10`), taken there as hypotheses
+in the form of their statements (Lemma 6.1, `lem:boundedness_via_coaisle`, is proved:
+`Properness.exists_isGE_iff_hom_shift_eq_zero`).  So of Proposition 6.8 only (1) ⇒ (2) is proved
+from AxiomMath inputs alone.
 
 ## Inputs of `transformOver_preserves_dbCoh_of_isRelativelyPerfect`
 
@@ -54,14 +56,14 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SheafOfModules.instAbelian
 
-/-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), the statement of the paper: for a
-Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
+/-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), the statement of the paper: for a Noetherian
+algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`.  No gap.
 `transformOver_preserves_dbCoh_of_isRelativelyPerfect` proves (1) ⇒ (2); (2) ⇒ (1) is
-`isRelativelyPerfect_of_transformOver_preserves_dbCoh`
-(`Spaces/Dbcoh/Converse.lean`), conditional on Theorem 1.3 and Lemmas 5.4, 6.1 (module
-docstring). -/
-def Proposition68Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh` (`Spaces/Dbcoh/Converse.lean`), conditional
+on Theorem 1.3 and Lemmas 5.4, 6.1 (module docstring). -/
+def IsRelativelyPerfectFstIffPreservesDbCohStatement (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' → IsProperHom f₁ → IsProperHom f₂ →

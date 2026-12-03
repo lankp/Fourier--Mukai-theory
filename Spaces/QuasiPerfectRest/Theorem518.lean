@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Ballard
 import Spaces.QuasiPerfectRest.TensorUnit
@@ -17,8 +20,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 ## What is proved
 
 * `pushTensorQcHomDualizingAdjPullTensor`: **Theorem 5.18**, from tagged AxiomMath inputs only, as
-  an adjunction of
-  functors `D_qc(Y) ⇄ D_qc(X)`:
+  an adjunction of functors `D_qc(Y) ⇄ D_qc(X)`:
   `tensorQcRight K₀ ⋙ pushQc f ⊣ pullQc f ⋙ tensorQc E`, `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`
   (`(qcHom adjY E).obj (dualizingQc f)`, the internal Hom of `D_qc(Y)` for a coherator `adjY`).
   This is the shape of the premise `adj518` of `Spaces/BaseChangeAdjoints/Transform.lean`
@@ -57,8 +59,7 @@ and `RingedSite.isPerfect_derivedStructureSheaf` (in the import closure).
 The hypotheses are those of Lemma 5.10 together with a coherator of `Y`:
 `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
 `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`
-(`Spaces/QuasiPerfectRest/NonVacuity.lean`; an affine space, `f = 𝟙`,
-`E = 0`).
+(`Spaces/QuasiPerfectRest/NonVacuity.lean`; an affine space, `f = 𝟙`, `E = 0`).
 -/
 
 noncomputable section

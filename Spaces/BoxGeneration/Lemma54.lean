@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BoxGeneration.Inputs
 import Spaces.Conservative.Flat
 import Spaces.Conservative.QuasiAffine
@@ -19,41 +22,37 @@ quasi-compact quasi-separated algebraic spaces and `P_i` a compact generator of 
 ## What is proved
 
 * `perf_boxObj_and_isCompactObject`: `G` is perfect, lies in `D_qc(W)` (`W = Y₁ ×_{S'} Y₂`) and is a
-  compact
-  object of `D_qc(W)`; `W` is quasi-compact and quasi-separated (`pullback_isQcqs`).
+  compact object of `D_qc(W)`; `W` is quasi-compact and quasi-separated (`pullback_isQcqs`).
   Unconditional (AxiomMath inputs only).
 * `isCompactGeneratorQc_boxObj_of_conservative`: **GL26's proof, the cover argument, over algebraic
-  spaces**, for an
-  arbitrary étale surjection `s : U ⟶ Y₁` from a quasi-compact quasi-separated `U`: if
-  `Rh₂_*` is conservative on `D_qc(U ×_{S'} Y₂)` (`h₂ : U ×_{S'} Y₂ ⟶ Y₂` the projection), then
+  spaces**, for an arbitrary étale surjection `s : U ⟶ Y₁` from a quasi-compact quasi-separated `U`:
+  if `Rh₂_*` is conservative on `D_qc(U ×_{S'} Y₂)` (`h₂ : U ×_{S'} Y₂ ⟶ Y₂` the projection), then
   `G` is a compact generator of `D_qc(W)`.  The zero-detection half is `isZero_of_orthogonal_box`.
 * `isCompactGeneratorQc_boxObj_of_factorization`: the same when `s ≫ f₁ = j ≫ p` with `j` a
-  quasi-compact open
-  immersion and `p` affine; the conservativity of `Rh₂_*` then follows from
+  quasi-compact open immersion and `p` affine; the conservativity of `Rh₂_*` then follows from
   `Conservative.isZero_of_isZero_push_of_factorization` applied to the base change `h₂ = j' ≫ p'`.
 * `isCompactGeneratorQc_boxObj_of_isAffineHom`: **unconditional** (AxiomMath inputs only) when `f₁`
-  is affine
-  (`U = Y₁`, `s = 𝟙`, `h₂` affine).
-* `isZero_of_orthogonal_box_unit_iff`: conversely, the conservativity of `Rh₂_*` is equivalent
-  to the conclusion of the lemma for `Y₁ = U`, `P₁ = 𝒪_U` (zero detection by
-  `Lh₁^*𝒪_U ⊗^L Lh₂^*P₂`); for `U` affine `𝒪_U` is a compact generator of `D_qc(U)` (Stacks 09IS),
-  so Lemma 5.4 implies the residue of `isCompactGeneratorQc_boxObj_of_conservative`: it is exactly
-  what remains,
-  and no proof of Lemma 5.4 avoids it.
+  is affine (`U = Y₁`, `s = 𝟙`, `h₂` affine).
+* `isZero_of_orthogonal_box_unit_iff`: conversely, the conservativity of `Rh₂_*` is equivalent to
+  the conclusion of the lemma for `Y₁ = U`, `P₁ = 𝒪_U` (zero detection by `Lh₁^*𝒪_U ⊗^L Lh₂^*P₂`);
+  for `U` affine `𝒪_U` is a compact generator of `D_qc(U)` (Stacks 09IS), so Lemma 5.4 implies the
+  residue of `isCompactGeneratorQc_boxObj_of_conservative`: it is exactly what remains, and no proof
+  of Lemma 5.4 avoids it.
 
 ## Lemma 5.4 as stated
 
 GL26 takes an étale surjection `v : V ⟶ S'` from an affine `V`, quasi-affine by Zariski's main
 theorem (Stacks 082J), and `U` an affine étale cover of `Y₁ ×_{S'} V`, so that `U ⟶ S'` is
-quasi-affine (Stacks 03WN) and so is its base change `h₂` (Stacks 03WO); it concludes with
-Lemma 3.2 (`lem:quasi-affine_is_conservative`: `Rh₂_*` is conservative).  Lemma 3.2 needs the
-factorization of a quasi-affine morphism through `\underline{Spec}(f_* 𝒪)` (Stacks 081X, 086S),
-whose AxiomMath modules are outside the `Spaces` closure (`Spaces/Conservative/QuasiAffine.lean`,
-"Lemma 3.2 as stated"); here it is proved for a morphism given with such a factorization
+quasi-affine (Stacks 03WN) and so is its base change `h₂` (Stacks 03WO); it concludes with Lemma 3.2
+(`lem:quasi-affine_is_conservative`: `Rh₂_*` is conservative).  Lemma 3.2 needs the factorization of
+a quasi-affine morphism through `\underline{Spec}(f_* 𝒪)` (Stacks 081X, 086S), whose AxiomMath
+modules are outside the `Spaces` closure (`Spaces/Conservative/QuasiAffine.lean`, "Lemma 3.2 as
+stated"); here it is proved for a morphism given with such a factorization
 (`Conservative.isZero_of_isZero_push_of_factorization`), and
-`isCompactGeneratorQc_boxObj_of_factorization` is Lemma 5.4 in that
-case.  With Lemma 3.2 proved in `SpacesVerified` (`lemma_3_2_unconditional`), GL26's argument gives
-`Lemma54Statement`, the statement as printed: `SpacesVerified.lemma_5_4_unconditional`.
+`isCompactGeneratorQc_boxObj_of_factorization` is Lemma 5.4 in that case.  With Lemma 3.2 proved in
+`SpacesVerified` (`lemma_3_2_unconditional`), GL26's argument gives
+`BoxObjIsCompactGeneratorQcStatement`, the statement as printed:
+`SpacesVerified.lemma_5_4_unconditional`.
 
 ## Proof of `isCompactGeneratorQc_boxObj_of_conservative` (GL26's)
 
@@ -69,9 +68,9 @@ Let `E ∈ D_qc(W)` with `Hom(G[n], E) = 0` for all `n`, and `M = R𝓗om(Lg₂^
    Stacks 0FPT, `Lh₁^*𝒪_U ≅ 𝒪_{W'}`, tensor/hom, adjunction).  This is where GL26 uses `U` affine;
    the argument does not need it.
 4. So `Hom(P₂[m], Rh₂_*Lt^*E) = 0` for all `m`, `Rh₂_*Lt^*E ∈ D_qc(Y₂)`, and `Rh₂_*Lt^*E ≅ 0`.
-5. Conservativity of `Rh₂_*` (the hypothesis) gives `Lt^*E ≅ 0`; `t` is étale and surjective
-   (base change of `s`), and Lemma 2.14
-   (`Conservative.isZero_of_isZero_pull_of_isFlat_of_isSurjective`) gives `E ≅ 0`.
+5. Conservativity of `Rh₂_*` (the hypothesis) gives `Lt^*E ≅ 0`; `t` is étale and surjective (base
+   change of `s`), and Lemma 2.14 (`Conservative.isZero_of_isZero_pull_of_isFlat_of_isSurjective`)
+   gives `E ≅ 0`.
 
 Compactness: `G` is perfect (Stacks 08H6, 09JB), so in `D_qc(W)` (AxiomMath's
 `qcohDerived_of_isPerfect_derivedCategoryB`) and compact there (Stacks 09M8); `W` is qcqs by
@@ -398,9 +397,9 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` lies in `D_qc(Y₁ ×_T Y₂)` and is a compact generator of it.
 Proved in `SpacesVerified` (module docstring, "Lemma 5.4 as stated"); see
 `isCompactGeneratorQc_boxObj_of_conservative`, `isCompactGeneratorQc_boxObj_of_factorization`,
-`isCompactGeneratorQc_boxObj_of_isAffineHom`.  Proved,
-by GL26's argument, in `SpacesVerified.lemma_5_4_unconditional`. -/
-def Lemma54Statement : Prop :=
+`isCompactGeneratorQc_boxObj_of_isAffineHom`.  Proved, by GL26's argument, in
+`SpacesVerified.lemma_5_4_unconditional`. -/
+def BoxObjIsCompactGeneratorQcStatement : Prop :=
   ∀ {T Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T) (f₂ : Y₂ ⟶ T),
     IsQuasiCompactSpace B S hS T.1 → IsAbsolutelyQuasiSeparated B S hS hZ T.1 →
     IsQuasiCompactSpace B S hS Y₁.1 → IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1 →
@@ -492,13 +491,11 @@ include h4 h08FA h0A8A h08I3 hpp hbc hex hsupp hempty h073B h073B2 hsrc h09M8 h0
   hcounit in
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`) **given a factorization of the cover**: as in
 `isCompactGeneratorQc_boxObj_of_conservative`, with the conservativity of `Rh₂_*` replaced by a
-factorization
-`s ≫ f₁ = j ≫ p` of `U ⟶ T` into a quasi-compact open immersion `j` and an affine morphism `p`. Then
-`h₂ = j' ≫ p'` is the base change of that factorization, and `Rh₂_*` is conservative by
-`Conservative.isZero_of_isZero_push_of_factorization` (Lemma 3.2 for a factorized morphism). In
-GL26's proof
-`U ⟶ T` is quasi-affine (Stacks 082J, 03WN), and such a factorization is Stacks 081X, 086S
-(`SpacesVerified.lemma_5_4_unconditional`). -/
+factorization `s ≫ f₁ = j ≫ p` of `U ⟶ T` into a quasi-compact open immersion `j` and an affine
+morphism `p`. Then `h₂ = j' ≫ p'` is the base change of that factorization, and `Rh₂_*` is
+conservative by `Conservative.isZero_of_isZero_push_of_factorization` (Lemma 3.2 for a factorized
+morphism). In GL26's proof `U ⟶ T` is quasi-affine (Stacks 082J, 03WN), and such a factorization is
+Stacks 081X, 086S (`SpacesVerified.lemma_5_4_unconditional`). -/
 theorem isCompactGeneratorQc_boxObj_of_factorization {T Y₁ Y₂ U P : AlgebraicSpaces B S hS} (f₁ : Y₁
     ⟶ T)
     (f₂ : Y₂ ⟶ T) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)
@@ -563,13 +560,11 @@ theorem conservative_of_isZero_of_orthogonal_box {T Y₂ U : AlgebraicSpaces B S
   exact Subsingleton.elim _ _
 
 /-- **The residue of `isCompactGeneratorQc_boxObj_of_conservative` is the case `P₁ = 𝒪_U` of Lemma
-5.4**
-(`lem:neeman2023cor5_10`): for `a : U ⟶ T`, `f₂ : Y₂ ⟶ T`, `P₂` generating `D_qc(Y₂)` and the
+5.4** (`lem:neeman2023cor5_10`): for `a : U ⟶ T`, `f₂ : Y₂ ⟶ T`, `P₂` generating `D_qc(Y₂)` and the
 projection `h₂ : U ×_T Y₂ ⟶ Y₂` quasi-compact and quasi-separated, `Lh₁^*𝒪_U ⊗^L Lh₂^*P₂` detects
 zero objects of `D_qc(U ×_T Y₂)` if and only if `Rh₂_*` is conservative on `D_qc(U ×_T Y₂)`.
-Applied with `Y₁ = U` and `P₁ = 𝒪_U` (a compact generator of `D_qc(U)` for `U` affine,
-Stacks 09IS), Lemma 5.4 therefore implies the hypothesis `hcons` of
-`isCompactGeneratorQc_boxObj_of_conservative`:
+Applied with `Y₁ = U` and `P₁ = 𝒪_U` (a compact generator of `D_qc(U)` for `U` affine, Stacks 09IS),
+Lemma 5.4 therefore implies the hypothesis `hcons` of `isCompactGeneratorQc_boxObj_of_conservative`:
 no proof of Lemma 5.4 avoids it. -/
 theorem isZero_of_orthogonal_box_unit_iff (h08FA : Tag08FAInput B S hS)
     {T Y₂ U : AlgebraicSpaces B S hS} (a : U ⟶ T) (f₂ : Y₂ ⟶ T) (P₂ : D B S hS Y₂)

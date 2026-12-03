@@ -17,10 +17,10 @@ import SpacesVerified.RelPerfect
 The statements of `Spaces/Dbcoh/{Reflecting,Lemma614,Theorem616,Corollary14}.lean` that do not
 use GL26 Theorem 1.3, with every input proved:
 
-* the two statement-inputs: `proposition312_3_1` (`Proposition312_3_1Statement`, Proposition 3.12
+* the two statement-inputs: `proposition312_3_1` (`PerfOfTensorPointBoundedStatement`, Proposition 3.12
   (3) ⟹ (1), `proposition_3_12_3_1_unconditional`) and `proposition312SomeClosed`
-  (`Proposition312SomeClosedStatement`, `Lemma39.proposition_3_12_4someclosed_1_unconditional`);
-  `Lemma44Statement` is `lemma_4_4_unconditional`;
+  (`PerfOfFibreBoundedSomeClosedStatement`, `Lemma39.proposition_3_12_4someclosed_1_unconditional`);
+  `QuasiAffinePushReflectsBoundedStatement` is `lemma_4_4_unconditional`;
 * **Proposition 6.15 (1)** (`prop:reflecting_bounded_pseudocoherence_perfectness1`):
   `prop_6_15_1_unconditional`;
 * **Lemma 6.14** (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`):
@@ -59,12 +59,12 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Proposition 3.12, (3) ⟹ (1)** as the statement-input of `Spaces/Properness`, proved
 (`proposition_3_12_3_1_unconditional`). -/
-theorem proposition312_3_1 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS) :=
+theorem proposition312_3_1 : PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS) :=
   fun hZ hXqc hXqs hE hpc h => proposition_3_12_3_1_unconditional hZ hXqc hXqs hE hpc h
 
 /-- **Proposition 3.12, `prop:perfectness4_some_closed` ⟹ (1)** as the statement-input of
 `Spaces/Dbcoh/Reflecting.lean`, proved (`Lemma39.proposition_3_12_4someclosed_1_unconditional`). -/
-theorem proposition312SomeClosed : Proposition312SomeClosedStatement B S hS :=
+theorem proposition312SomeClosed : PerfOfFibreBoundedSomeClosedStatement B S hS :=
   fun hZ _ hXqc hXqs _ hE hpc h =>
     Lemma39.proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc h
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfect.Bounded
 import Spaces.Conservative.Flat
 import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartBaseChange
@@ -13,8 +16,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`): for `f : Y ⟶ X` a separated morphism of
   finite presentation between Noetherian algebraic spaces, `f^!(D^+_qc(X)) ⊆ D^+_qc(Y)`
   (`exists_isGE_upperShriek_obj`).  Proved, as stated, for `f^! = Lj^* ∘ p^×` defined by **every**
-  Nagata
-  compactification `f = p ∘ j`, and with a bound uniform in the object
+  Nagata compactification `f = p ∘ j`, and with a bound uniform in the object
   (`exists_isGE_upperShriek_obj_uniform`: there is `N` with `f^!(D^{≥ c}) ⊆ D^{≥ c - N}` for every
   `c`).
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Perfectness.Affine
 import FourierMukai.Tags.Attribute
 
@@ -31,8 +34,8 @@ GL26 states that the following are equivalent:
 ## What is proved here
 
 * (1) ⇒ (2) ⇒ (3) ⇒ (4), (1) ⇒ (8) ⇒ (9) (`hasFiniteFlatDimension_of_perf`, `…_2_3`, `…_3_4`,
-  `…_1_5`,
-  `…_5_6`, following GL26's proof: Lemmas 3.1, 3.3 and the perfect-object bounds of AxiomMath);
+  `…_1_5`, `…_5_6`, following GL26's proof: Lemmas 3.1, 3.3 and the perfect-object bounds of
+  AxiomMath);
 * (4) ⇒ (5), (4) ⇒ (6), (5) ⇒ (7), (6) ⇒ (7) (the trivial directions; every point has a
   representative);
 * Lemma 3.4 (`lem:45`) with its hypothesis made uniform in the point
@@ -111,9 +114,9 @@ def FibreBoundedSomeClosed : Prop :=
     ∃ x : Representative X, x.Represents p ∧ Dbqc x.space ((pull x.hom).obj E)
 
 /-- Condition (5) of Proposition 3.12 (`prop:perfectness5`): `R𝓗om(E, A) ∈ D^b_qc(X)` for every
-`A ∈ D^b_qc(X)`.  `R𝓗om` is the internal Hom of `D(𝒪_X)` (`sheafHomObj`); for `E`
-pseudo-coherent and `A ∈ D^+_qc(X)` it agrees with GL26's internal Hom of `D_qc(X)` (GL26
-Lemma 2.11, `lem:internal_hom`: `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`). -/
+`A ∈ D^b_qc(X)`.  `R𝓗om` is the internal Hom of `D(𝒪_X)` (`sheafHomObj`); for `E` pseudo-coherent
+and `A ∈ D^+_qc(X)` it agrees with GL26's internal Hom of `D_qc(X)` (GL26 Lemma 2.11,
+`lem:internal_hom`: `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`). -/
 def HomBounded : Prop :=
   ∀ A : D B S hS X, Dbqc X A → Dbqc X (sheafHomObj E A)
 

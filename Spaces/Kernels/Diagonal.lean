@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Kernels.Basic
 import StacksFrontier.AlgebraicGeometry.Stacks.QuasiSeparatedDiagonal
 
@@ -39,9 +42,8 @@ The tagged AxiomMath inputs `Tag08INInput` (Stacks 08IN, `Spaces/BaseChange/Inpu
 
 * "`Φ ≅ id_{D_qc(Y)}`" is rendered as an isomorphism of functors `D_qc(Y) ⥤ D(𝒪_Y)`,
   `(Dqc Y).ι ⋙ Φ_{RΔ_*𝒪_Y} ≅ (Dqc Y).ι` (`diagKernelTransformIso`); since `(Dqc Y).ι` is fully
-  faithful, this
-  is the same as an isomorphism of the induced functor `D_qc(Y) ⥤ D_qc(Y)` with the identity
-  (`diagKernelTransformIsoQc`).
+  faithful, this is the same as an isomorphism of the induced functor `D_qc(Y) ⥤ D_qc(Y)` with the
+  identity (`diagKernelTransformIsoQc`).
 * The base `S` of GL26 is an object `S'` of `AlgebraicSpaces B S hS` (`Spaces/Statements/Main.lean`,
   common conventions); `Y ×_{S'} Y` is `pullback f f` and `Δ` is Mathlib's `pullback.diagonal f`.
 -/

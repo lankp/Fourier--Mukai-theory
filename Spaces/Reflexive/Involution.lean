@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Reflexive.QcBridge
 import Spaces.Coherence.EtaleLocal
 import Spaces.Duality.ProperShriek
@@ -18,14 +21,14 @@ canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact
 ## What is proved
 
 `isIso_reflexMap_and_isDerivedReflexive_upperShriek`: the lemma, **given** the statement of **Lemma
-5.15**
-(`lem:upper_shriek_coherent_cohomology`, `Lemma515Statement`: `f^!` preserves `D^+_coh` for `f`
-separated of finite presentation between Noetherian spaces; proved in `SpacesVerified`,
-`SpacesVerified.Duality.lemma_5_15`), and of two results of the tree proved in `SpacesVerified`
-but not in `Spaces`, stated with the binders of their unconditional versions, which therefore
-discharge them verbatim:
-* **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`, `Properness.Lemma57Statement`; the part of
-  Proposition 6.2, ⇒, that GL26's proof uses): `SpacesVerified.gl26_lemma_5_7_unconditional`;
+5.15** (`lem:upper_shriek_coherent_cohomology`, `UpperShriekPreservesDplusCohStatement`: `f^!`
+preserves `D^+_coh` for `f` separated of finite presentation between Noetherian spaces; proved in
+`SpacesVerified`, `SpacesVerified.Duality.lemma_5_15`), and of two results of the tree proved in
+`SpacesVerified` but not in `Spaces`, stated with the binders of their unconditional versions, which
+therefore discharge them verbatim:
+* **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`,
+  `Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement`; the part of Proposition 6.2, ⇒, that
+  GL26's proof uses): `SpacesVerified.gl26_lemma_5_7_unconditional`;
 * **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
   `IsPseudoCoherentSheafHomObjUpperTimesStatement`):
   `SpacesVerified.lemma_5_3_pseudoCoherent_unconditional`.
@@ -90,7 +93,7 @@ morphism of finite presentation `f : Y ⟶ X` of Noetherian algebraic spaces,
 `f^!(D^+_coh(X)) ⊆ D^+_coh(Y)`, for `f^! = Lj^* ∘ p^×` defined by any Nagata compactification
 `c : f = p ∘ j`.  Proved in `SpacesVerified` (`lemma_5_15`); a premise of
 `isIso_reflexMap_and_isDerivedReflexive_upperShriek`. -/
-def Lemma515Statement : Prop :=
+def UpperShriekPreservesDplusCohStatement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (c : Compactification f) (E : (Dqc X).FullSubcategory), DplusCoh X E.obj →
       DplusCoh Y ((upperShriek h08FA h08F4 h0E55 hqcs c hf.noetherian_target.1
@@ -172,8 +175,8 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
   (h06 : Tag06UQInput B S hS) (h0AEC : Supported.Tag0AECInput B S hS)
   (h0AED : Supported.Tag0AEDInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
 
-include hcoi hcoz h08F5 h0A8A h0CR4 h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres
-  hsuppT hEDS h08GGu hdisj h0AFJ h08IN hassoc hbraid hT h06 h0AEC h0AED h0GFD in
+include hcoi hcoz h08F5 h0A8A h0CR4 h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B hcounit
+  hres hsuppT hEDS h08GGu hdisj h0AFJ h08IN hassoc hbraid hT h06 h0AEC h0AED h0GFD in
 /-- **Lemma 8.5** (`lem:involution_for_f_perfect`).  Let `f : Y ⟶ X` be a proper morphism of
 Noetherian algebraic spaces, taken separated of finite presentation (`IsNoethSepFpHom`, which
 follows; module docstring, "Rendering"), and `f = p ∘ j` a Nagata compactification defining `f^!`.
@@ -182,9 +185,10 @@ If `E` is an `f`-perfect pseudo-coherent complex on `Y`, then the canonical morp
 
 Premises: Lemma 5.15, Lemma 5.7 and Lemma 5.3 (3), proved in `SpacesVerified`; see the module
 docstring. -/
-theorem isIso_reflexMap_and_isDerivedReflexive_upperShriek (h57 : Properness.Lemma57Statement (B :=
+theorem isIso_reflexMap_and_isDerivedReflexive_upperShriek
+    (h57 : Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement (B :=
     B) (S := S) (hS := hS))
-    (h515 : Lemma515Statement hZ h08FA h08F4 h0E55 hqcs)
+    (h515 : UpperShriekPreservesDplusCohStatement hZ h08FA h08F4 h0E55 hqcs)
     (h53 : IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO)
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : IsProperHom f) (c : Compactification f) {E : D B S hS Y}

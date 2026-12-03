@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Kernels.Diagonal
 import Spaces.Kernels.Convolution
 import Spaces.Statements.NonVacuity
@@ -8,12 +11,13 @@ import Spaces.Statements.NonVacuity
 
 CLAUDE.md, verification step 5.  The hypotheses of GL26's Lemma 2.25 (`lem:funct_on_kernel`,
 `nonempty_transformOver_diagKernel_iso_of_isProper`: `f` proper) and Lemma 2.26 (`lem:convolution`,
-`nonempty_transformOver_comp_iso_convolution_of_isProper`: `f₁`
-proper and flat, `f₂` proper, kernels in `D_qc`) are met by the identity of the base space `S`
-(an affine locally Noetherian scheme, e.g. `Spec k`) with zero kernels, by `setup_hypotheses_satisfiable` (`Spaces/Statements/NonVacuity.lean`, from the
-tagged inputs of `Spaces/Statements/Inputs.lean`) and `Dqc_of_isZero`; the objects of `D_qc` at
-which the isomorphisms are evaluated include the zero object and `𝒪_Y` (`Dqc_structureObj`).  So
-both lemmas apply (`nonempty_transformOver_diagKernel_iso_nonVacuity`,
+`nonempty_transformOver_comp_iso_convolution_of_isProper`: `f₁` proper and flat, `f₂` proper,
+kernels in `D_qc`) are met by the identity of the base space `S` (an affine locally Noetherian
+scheme, e.g. `Spec k`) with zero kernels, by `setup_hypotheses_satisfiable`
+(`Spaces/Statements/NonVacuity.lean`, from the tagged inputs of `Spaces/Statements/Inputs.lean`) and
+`Dqc_of_isZero`; the objects of `D_qc` at which the isomorphisms are evaluated include the zero
+object and `𝒪_Y` (`Dqc_structureObj`).  So both lemmas apply
+(`nonempty_transformOver_diagKernel_iso_nonVacuity`,
 `nonempty_transformOver_comp_iso_convolution_nonVacuity`).
 -/
 

@@ -29,7 +29,7 @@ Then, with every input proved:
   **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`), **Corollary 4.7**
   (`cor:smooth_locally_f_perfect_implies_f_perfect`), and Theorem 4.8 for `X` separated;
 * **Lemma 4.4** (`lem:quasi_affine_reflects_boundedness`) **as stated** (`lemma_4_4_unconditional :
-  Lemma44Statement`): for `f` quasi-affine and qcqs, the canonical factorization
+  QuasiAffinePushReflectsBoundedStatement`): for `f` quasi-affine and qcqs, the canonical factorization
   `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` (Stacks 081X), whose first map is a quasi-compact open
   immersion (Stacks 086S, 03KS) and second map affine, and
   `pushReflectsBounded_comp_of_factorization`;
@@ -108,12 +108,12 @@ theorem lemma_4_3_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 
 /-- **Lemma 4.4** (`lem:quasi_affine_reflects_boundedness`), as stated in GL26, unconditional:
 for a quasi-affine morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces, `Rf_*`
-reflects boundedness on `D_qc(Y)` (`Spaces.RelPerfect.Lemma44Statement`).  Proof: the canonical
+reflects boundedness on `D_qc(Y)` (`Spaces.RelPerfect.QuasiAffinePushReflectsBoundedStatement`).  Proof: the canonical
 factorization of Stacks 081X, the first map an open immersion (086S) and quasi-compact (03KS),
 the second affine; then `Spaces.RelPerfect.pushReflectsBounded_comp_of_factorization`. -/
 @[paper GL26 "lem:quasi_affine_reflects_boundedness"]
 theorem lemma_4_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
-    RelPerfect.Lemma44Statement B S hS hZ := by
+    RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ := by
   intro Y X f hf _ hfqa
   have hfqc : IsQuasiCompact B S hS f.hom := hf.qc
   have hfqs : IsQuasiSeparated B S hS f.hom := hf.qs

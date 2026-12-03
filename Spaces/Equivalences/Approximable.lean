@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Equivalences.Intrinsic
 import Spaces.LP26.Lemma59
 import Spaces.Supported.NeemanAbstract
@@ -31,7 +34,8 @@ compact and `F ∈ 𝒯^{≤ -n}`.  It depends on the `t`-structure only up to e
   and `P`).
 * `genCoaisle_map_iff`, `genAisle_map_iff`, `approximable_map_iff`: for a fully faithful,
   essentially surjective exact functor `L` commuting with shifts and classes `P`, `Q` with
-  `P X ↔ Q (L X)`, `Q` closed under isomorphisms: `E` is in `approximable G P` iff `L E` is in `approximable (L G) Q`.
+  `P X ↔ Q (L X)`, `Q` closed under isomorphisms: `E` is in `approximable G P` iff `L E` is in
+  `approximable (L G) Q`.
 
 Nothing is assumed.
 -/

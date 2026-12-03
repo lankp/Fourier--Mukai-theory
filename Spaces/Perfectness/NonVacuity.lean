@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Perfectness.Proposition
 import Spaces.NonVacuity
 import Spaces.Statements.Inputs
@@ -97,9 +100,9 @@ end Zero
 
 /-! ### Lemmas 3.1 and 3.3 -/
 
-/-- **Lemma 3.1, non-vacuity**: over the spectrum of a field `k`, the base space is
-quasi-compact and quasi-separated, it has a representative, and `0 ∈ D^b_qc(Spec k)`; so all
-hypotheses of `dbqc_push_representative` hold at once. -/
+/-- **Lemma 3.1, non-vacuity**: over the spectrum of a field `k`, the base space is quasi-compact
+and quasi-separated, it has a representative, and `0 ∈ D^b_qc(Spec k)`; so all hypotheses of
+`dbqc_push_representative` hold at once. -/
 theorem dbqc_push_representative_nonVacuity (k : Type u) [Field k] (B : BigFppfSite.{u})
     (hk : B.Contains (Spec (.of k))) (hqs : AffineQuasiSeparatedInput B _ hk)
     (hZ : B.Contains (⊤_ Scheme.{u})) :

@@ -162,7 +162,7 @@ Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseud
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
 (`proposition_6_8_mp_unconditional` and `proposition_6_8_mpr_unconditional`). -/
 @[paper GL26 "prop:preservation_of_dbcoh"]
-theorem proposition_6_8_unconditional : Proposition68Statement B S hS :=
+theorem proposition_6_8_unconditional : IsRelativelyPerfectFstIffPreservesDbCohStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hf₂ _ hEq hEpc =>
     ⟨fun hrel A hA => proposition_6_8_mp_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel A hA,
       fun h2 => proposition_6_8_mpr_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc h2⟩

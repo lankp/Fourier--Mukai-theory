@@ -39,23 +39,19 @@ satisfiable.
 * **Theorem 12.9, Theorem 1.2**
   (`isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq`,
   `isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase`,
-  `isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq`): Setup 2.20
-  is satisfiable and the zero kernel lies in `D^b_coh` and in `D^-_coh`
+  `isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq`): Setup 2.20 is satisfiable and
+  the zero kernel lies in `D^b_coh` and in `D^-_coh`
   (`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`); the open subspace
-  `Locus.openSubspace W hW` is defined for
-  every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premises
-  `Statements.FibreRepresentativeIndependenceStatement`,
-  `Statements.FMLociIsOpenStatement`, `Statements.FMLociBaseChangeStatement` are GL26 Lemma 12.2,
-  Theorem 12.3, Corollary 12.4.
+  `Locus.openSubspace W hW` is defined for every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premises
+  `Statements.FibreRepresentativeIndependenceStatement`, `Statements.FMLociIsOpenStatement`,
+  `Statements.FMLociBaseChangeStatement` are GL26 Lemma 12.2, Theorem 12.3, Corollary 12.4.
 * **Remark 2.7, the case of `D_qc`** (`isRelPerfOver_of_isEquivalenceOn_dqc`,
-  `isPseudoCoherent_push_of_isProper`,
-  `ProperPushforwardMinusCohInput`): proper morphisms exist (identities), the zero kernel lies in
-  `D^-_coh` (`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`), and
-  "`Φ_K` induces an equivalence on `D_qc`" is
-  satisfiable for a functor (`Statements.isEquivalenceOn_id`); no kernel inducing an equivalence
-  is constructed here.  The premises `Dbcoh.RelativelyPerfectIffPreservesStatement`,
-  `Dbcoh.Lemma61Statement` are
-  GL26 Corollary 1.4 and Lemma 6.1.
+  `isPseudoCoherent_push_of_isProper`, `ProperPushforwardMinusCohInput`): proper morphisms exist
+  (identities), the zero kernel lies in `D^-_coh`
+  (`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`), and "`Φ_K` induces an equivalence on
+  `D_qc`" is satisfiable for a functor (`Statements.isEquivalenceOn_id`); no kernel inducing an
+  equivalence is constructed here.  The premises `Dbcoh.RelativelyPerfectIffPreservesStatement`,
+  `Dbcoh.ExistsIsGEIffHomShiftEqZeroStatement` are GL26 Corollary 1.4 and Lemma 6.1.
 * **Fourier–Mukai partners** (`AreFourierMukaiPartners`, `areFourierMukaiPartners_baseChange`):
   the definition asks for a kernel in `D^b_coh` (the zero kernel is one) inducing an equivalence
   on `D_qc` (`Statements.isEquivalenceOn_id` for the notion); the hypotheses of the base change
@@ -94,8 +90,9 @@ satisfiable.
   (identities), and `cubeIso` is defined for every pair of composable morphisms.
 * `fFOrEquivOn_conj`: identity functors and `𝟭 ⋙ F ⋙ 𝟭 ≅ F`.
 
-The premises `Properness.Proposition312_3_1Statement`, `RelPerfect.Lemma44Statement`,
-`Conservative.Lemma32Statement` are GL26 results proved in `SpacesVerified`.
+The premises `Properness.PerfOfTensorPointBoundedStatement`,
+`RelPerfect.QuasiAffinePushReflectsBoundedStatement`,
+`Conservative.QuasiAffinePushConservativeStatement` are GL26 results proved in `SpacesVerified`.
 -/
 
 noncomputable section

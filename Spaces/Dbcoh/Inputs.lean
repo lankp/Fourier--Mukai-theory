@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Statements.Notions
 import Spaces.LP26.Inputs
 import Spaces.PerfectLocality.Inputs
@@ -17,10 +20,12 @@ Guisado Villalgordo–Lank (GL26), §6 (`sec:properness`): the AxiomMath theorem
 tree, each stated verbatim (conventions of `Spaces/AxiomMathInputs.lean`, CLAUDE.md rule 2,
 `results/STACKS_POLICY.md`) and discharged in `SpacesVerified` by the declaration it names.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `ProperNoetherianInput` | 04ZK, 03ZM | `AlgebraicGeometry.Space.isNoetherian_of_isProper` | `Spaces/SurfaceTransfer/DominatingNormalizationReduction.lean` |
-| `TensorIsLEInput` | 06YU (right `t`-exactness of `⊗^L`) | `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general` | `CategoryTheory/Sites/Cohomology/DerivedTensor/RightTExactnessGeneral.lean` † |
+* `ProperNoetherianInput` — Stacks: 04ZK, 03ZM; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isNoetherian_of_isProper`; AxiomMath file:
+  `Spaces/SurfaceTransfer/DominatingNormalizationReduction.lean`
+* `TensorIsLEInput` — Stacks: 06YU (right `t`-exactness of `⊗^L`); AxiomMath declaration:
+  `Stacks.SheafOfModules.DerivedTensorProduct.isLE_tensor_general`; AxiomMath file:
+  `CategoryTheory/Sites/Cohomology/DerivedTensor/RightTExactnessGeneral.lean` †
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, or to `StacksFrontier/` when marked †,
 AxiomMath commit `f56a316`.)

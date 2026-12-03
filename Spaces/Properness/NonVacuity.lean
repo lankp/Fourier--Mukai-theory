@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Properness.Coaisle
 import Spaces.Properness.Proposition62
 import Spaces.NonVacuity
@@ -11,20 +14,18 @@ CLAUDE.md, verification step 5: every hypothesis-carrying notion of `Spaces/Prop
 satisfiable.
 
 * **Lemma 5.7, Proposition 6.2** (`isQuasiPerfect_of_isRelativelyPerfect_nonVacuity`): over an
-  affine, locally Noetherian
-  base scheme `S`, the base space is a Noetherian algebraic space, its identity is proper, and the
-  zero object is pseudo-coherent, in `D^-_coh`, `f`-perfect (and `f`-quasi-perfect), so every
-  hypothesis of `isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`,
+  affine, locally Noetherian base scheme `S`, the base space is a Noetherian algebraic space, its
+  identity is proper, and the zero object is pseudo-coherent, in `D^-_coh`, `f`-perfect (and
+  `f`-quasi-perfect), so every hypothesis of
+  `isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`,
   `dbCoh_push_tensorObj_and_tensorPointBounded` and
   `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded` holds at once.
-  (`Proposition312_3_1Statement` is a
-  hypothesis that is a paper result, GL26 Proposition 3.12 (3) ⇒ (1), to be proved in
-  `SpacesVerified`; it is not a notion that could be vacuous.)
+  (`PerfOfTensorPointBoundedStatement` is a hypothesis that is a paper result, GL26 Proposition 3.12
+  (3) ⇒ (1), to be proved in `SpacesVerified`; it is not a notion that could be vacuous.)
 * **Lemma 6.1** (`exists_isGE_iff_hom_shift_eq_zero_nonVacuity`): for every quasi-compact
-  quasi-separated `X` and closed
-  `Z` with quasi-compact complement a compact generator of `D_{qc,Z}(X)` exists (Stacks 0AEC);
-  such `(X, Z)` exist (`X` represented by an affine object of the site, `Z = |X|`,
-  `exists_isGE_iff_hom_shift_eq_zero_nonVacuity_affine`).
+  quasi-separated `X` and closed `Z` with quasi-compact complement a compact generator of
+  `D_{qc,Z}(X)` exists (Stacks 0AEC); such `(X, Z)` exist (`X` represented by an affine object of
+  the site, `Z = |X|`, `exists_isGE_iff_hom_shift_eq_zero_nonVacuity_affine`).
 -/
 
 noncomputable section
@@ -41,8 +42,8 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SheafOfModules.instAbelian
 
-/-- **Lemma 5.7 and Proposition 6.2, non-vacuity**: over an affine, locally Noetherian base
-scheme `S`, with `X = Y` the base space and `f = 𝟙`, the zero object satisfies every hypothesis of
+/-- **Lemma 5.7 and Proposition 6.2, non-vacuity**: over an affine, locally Noetherian base scheme
+`S`, with `X = Y` the base space and `f = 𝟙`, the zero object satisfies every hypothesis of
 `isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded` and
 `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded`: `X`, `Y` Noetherian,
 `f` proper, `E` pseudo-coherent, in `D^-_coh(Y)`, and `f`-perfect. -/
@@ -73,11 +74,10 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
   Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
-/-- **Lemma 6.1, non-vacuity**: for every quasi-compact quasi-separated `X` and closed
-`T ⊆ |X|` with quasi-compact complement, a compact generator `G` of `D_{qc,T}(X)` exists
-(Stacks 0AEC, `exists_perfect_compact_generator`), and the zero object of `D_{qc,T}(X)` satisfies
-both sides
-of `exists_isGE_iff_hom_shift_eq_zero`. -/
+/-- **Lemma 6.1, non-vacuity**: for every quasi-compact quasi-separated `X` and closed `T ⊆ |X|`
+with quasi-compact complement, a compact generator `G` of `D_{qc,T}(X)` exists (Stacks 0AEC,
+`exists_perfect_compact_generator`), and the zero object of `D_{qc,T}(X)` satisfies both sides of
+`exists_isGE_iff_hom_shift_eq_zero`. -/
 theorem exists_isGE_iff_hom_shift_eq_zero_nonVacuity (h0AEC : Tag0AECInput B S hS) (h0AED :
     Tag0AEDInput B S hS)
     (X : AlgebraicSpaces B S hS) [(qcohDerived X).IsTriangulated]
@@ -93,9 +93,9 @@ theorem exists_isGE_iff_hom_shift_eq_zero_nonVacuity (h0AEC : Tag0AECInput B S h
   exact ⟨G, hGc, hGg, ⟨0, (stdT X T).isGE_of_isZero (isZero_zero _) 0⟩,
     ⟨0, le_rfl, fun _ _ f => (isZero_zero _).eq_of_tgt f 0⟩⟩
 
-/-- **Lemma 6.1, non-vacuity, an instance**: at `X = h_{T₀}` with `T₀` affine and `T = |X|`,
-`X` is quasi-compact and quasi-separated and `|X| ∖ T = ∅` is quasi-compact
-(`nonVacuity_affine_univ`), so `exists_isGE_iff_hom_shift_eq_zero_nonVacuity` applies. -/
+/-- **Lemma 6.1, non-vacuity, an instance**: at `X = h_{T₀}` with `T₀` affine and `T = |X|`, `X` is
+quasi-compact and quasi-separated and `|X| ∖ T = ∅` is quasi-compact (`nonVacuity_affine_univ`), so
+`exists_isGE_iff_hom_shift_eq_zero_nonVacuity` applies. -/
 theorem exists_isGE_iff_hom_shift_eq_zero_nonVacuity_affine (h0AEC : Tag0AECInput B S hS) (h0AED :
     Tag0AEDInput B S hS)
     (hqs : Supported.AffineQuasiSeparatedInput B S hS) (hterm : ContainsTerminalInput.{u})

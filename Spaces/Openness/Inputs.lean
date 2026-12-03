@@ -13,9 +13,9 @@ theorem that `Spaces/Openness/Remark27.lean` uses, that the import list does not
 is not already tagged elsewhere in the tree.  Its statement is AxiomMath's verbatim (conventions
 of `Spaces/AxiomMathInputs.lean`, CLAUDE.md "Building"); `SpacesVerified` discharges it.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `ProperPushforwardMinusCohInput` | 08GK, 0GG5 (way-out form) | `AlgebraicGeometry.Space.derivedCategoryBMinus_derivedModulePushforward` | `Spaces/DualityPushforwardTraceProper.lean` |
+* `ProperPushforwardMinusCohInput` — Stacks: 08GK, 0GG5 (way-out form); AxiomMath declaration:
+  `AlgebraicGeometry.Space.derivedCategoryBMinus_derivedModulePushforward`; AxiomMath file:
+  `Spaces/DualityPushforwardTraceProper.lean`
 
 (path relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)  The file lies
 outside the import closure of `Spaces`; its closure contains `MilnorPatching.Relative`.

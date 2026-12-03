@@ -26,19 +26,18 @@ over algebraic spaces.
 ## Proof
 
 Let `K ∈ D^b_coh` with `Φ_K` an equivalence on `D_qc`.  By Remark 2.7
-(`isRelPerfOver_of_isEquivalenceOn_dqc`), `K` is
-relatively perfect over each `Y_i`; so `Φ_K` is an equivalence on `D^b_coh` (Lemma 10.9, with
-Corollary 9.4),
-hence so is `Φ_{L(t')^*K}` (Corollary 12.5 (1)), hence `Φ_{L(t')^*K}` is an equivalence on `D_qc`
-(Lemma 10.9 over `T`, `L(t')^*K` being pseudo-coherent and relatively perfect over each
-`Y_i ×_S T` by Corollary 6.18), and `L(t')^*K ∈ D^b_coh` (Remark 4.2 (1)).  GL26 gives no separate
-argument ("In particular"); the use of Remark 2.7 is implicit there.
+(`isRelPerfOver_of_isEquivalenceOn_dqc`), `K` is relatively perfect over each `Y_i`; so `Φ_K` is an
+equivalence on `D^b_coh` (Lemma 10.9, with Corollary 9.4), hence so is `Φ_{L(t')^*K}` (Corollary
+12.5 (1)), hence `Φ_{L(t')^*K}` is an equivalence on `D_qc` (Lemma 10.9 over `T`, `L(t')^*K` being
+pseudo-coherent and relatively perfect over each `Y_i ×_S T` by Corollary 6.18), and
+`L(t')^*K ∈ D^b_coh` (Remark 4.2 (1)).  GL26 gives no separate argument ("In particular"); the use
+of Remark 2.7 is implicit there.
 
 ## Premises
 
 Those of `fFOrEquivOn_dbCoh_baseChange_and_surjective_descent` (Proposition 10.12, Theorem 10.13,
-Corollary 12.4, Corollary 9.4) and
-of `isRelPerfOver_of_isEquivalenceOn_dqc` (Corollary 1.4, Lemma 6.1).
+Corollary 12.4, Corollary 9.4) and of `isRelPerfOver_of_isEquivalenceOn_dqc` (Corollary 1.4, Lemma
+6.1).
 
 ## Non-vacuity
 
@@ -80,7 +79,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
   (h0E55 : Duality.Tag0E55Input B S hS)
   (h0CR4 : Tag0CR4Input B S hS)
-  (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
+  (h312 : Properness.PerfOfTensorPointBoundedStatement (B := B) (S := S) (hS := hS))
   (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h08IK : LP26.Tag08IKInput B S hS) (h08IKp : Properness.Tag08IKInput B S hS)
@@ -99,7 +98,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08IR : Mates.Tag08IRInput B S hS) (hTF : Mates.TorIndependentOfFlatInput B S hS)
   (hTS : Mates.TorIndependentSymmInput B S hS) (h073B2 : LP26.Tag073BTwoInput B S hS)
   (hsrc : LP26.QuasiCompactSourceInput B S hS)
-  (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
+  (h44 : ∀ hZ, RelPerfect.QuasiAffinePushReflectsBoundedStatement B S hS hZ)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
@@ -116,11 +115,11 @@ flat), if `Y₁` and `Y₂` are Fourier–Mukai `S'`-partners, then `Y₁ ×_{S'
 Fourier–Mukai `T`-partners; the kernel is `L(t')^*K`.
 
 From Remark 2.7 for `D_qc` (`isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4, `h14`, and Lemma
-6.1, `h61`),
-Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4
-(`h124`) and Corollary 9.4 (`h94`); module docstring. -/
+6.1, `h61`), Proposition 10.12 (`h1012`), Theorem 10.13 (`h1013`), Corollary 12.4 (`h124`) and
+Corollary 9.4 (`h94`); module docstring. -/
 theorem areFourierMukaiPartners_baseChange (h14 : RelativelyPerfectIffPreservesStatement B S hS)
-    (h61 : Lemma61Statement B S hS) (hpush : ProperPushforwardMinusCohInput B S hS)
+    (h61 : ExistsIsGEIffHomShiftEqZeroStatement B S hS)
+    (hpush : ProperPushforwardMinusCohInput B S hS)
     (h1012 : AscentDbCohQuasiAffineStatement B S hS) (h1013 : DescentAscentTFAEStatement B S hS)
     (h124 : FMLociBaseChangeStatement B S hS)
     (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)

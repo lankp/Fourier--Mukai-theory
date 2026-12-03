@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.PerfectLocality.Etale
 import Spaces.PerfectLocality.Descent
 import Spaces.PerfectLocality.Representatives
@@ -12,10 +15,9 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of GL26 Lemmas 3
 (`lem:perf_pullback_characterize`), 3.7 (`lem:pseudocoherence_affine_faithfully_flat_cover`) and
 3.8 (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`) are satisfiable.
 
-* **Lemma 3.5**: over an affine, locally Noetherian base scheme `S` (e.g. `Spec k`), the base
-  space is quasi-compact and quasi-separated (it is Noetherian,
-  `Statements.isNoetherianSpace_baseSpace`), so it has an étale presentation
-  (`exists_isEtalePresentation`), and `0` is perfect
+* **Lemma 3.5**: over an affine, locally Noetherian base scheme `S` (e.g. `Spec k`), the base space
+  is quasi-compact and quasi-separated (it is Noetherian, `Statements.isNoetherianSpace_baseSpace`),
+  so it has an étale presentation (`exists_isEtalePresentation`), and `0` is perfect
   (`nonVacuity_perf_iff_exists_isEtalePresentation_perf_pull`).
 * **Lemma 3.7**: the base space is Noetherian, `𝟙` is faithfully flat
   (`Conservative.nonVacuity_faithfullyFlat`), and `0 ∈ D_qc` is pseudo-coherent and perfect

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Perfectness.Proposition
 import StacksFrontier.AlgebraicGeometry.Spaces.Properness.ProperSupport
 import StacksFrontier.AlgebraicGeometry.Spaces.CoherentModules
@@ -13,13 +16,21 @@ whose statement is AxiomMath's verbatim (conventions of `Spaces/AxiomMathInputs.
 rule 2, `results/STACKS_POLICY.md`); `SpacesVerified` discharges each by the AxiomMath
 declaration named in its docstring.
 
-| input | Stacks | AxiomMath declaration | AxiomMath file |
-|---|---|---|---|
-| `Tag08IKInput` | 08IK | `AlgebraicGeometry.Space.isPseudoCoherent_iff_isCoherent_homology` | `Spaces/PseudoCoherent/PseudoCoherentIffCoherentHomology.lean` |
-| `Tag08GKInput` | 08GK | `AlgebraicGeometry.Space.derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport` | `Spaces/Perfect/DerivedPushforwardCoherentProperSupport.lean` |
-| `ProperFiniteTypeSupportInput` | 0CZD, 0CZI (cf. 07TZ) | `AlgebraicGeometry.Space.hasProperSupport_toSheaf_of_isProper` | `Spaces/Properness/ProperMorphismSupport.lean` |
-| `CoherentFiniteTypeInput` | — (coherent ⇒ finite type; cf. 01BV, 07UA) | `AlgebraicGeometry.Space.isFiniteTypeOnSite_of_isCoherentOnSite` | `Spaces/CoherentStalkLocalProperties.lean` |
-| `PerfectTensorPseudoCoherentInput` | 09J9 (2), perfect factor | `AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect` | `Spaces/Perfect/SmallEtalePerfectTensorPseudoCoherent.lean` |
+* `Tag08IKInput` — Stacks: 08IK; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isPseudoCoherent_iff_isCoherent_homology`; AxiomMath file:
+  `Spaces/PseudoCoherent/PseudoCoherentIffCoherentHomology.lean`
+* `Tag08GKInput` — Stacks: 08GK; AxiomMath declaration:
+  `AlgebraicGeometry.Space.derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport`;
+  AxiomMath file: `Spaces/Perfect/DerivedPushforwardCoherentProperSupport.lean`
+* `ProperFiniteTypeSupportInput` — Stacks: 0CZD, 0CZI (cf. 07TZ); AxiomMath declaration:
+  `AlgebraicGeometry.Space.hasProperSupport_toSheaf_of_isProper`; AxiomMath file:
+  `Spaces/Properness/ProperMorphismSupport.lean`
+* `CoherentFiniteTypeInput` — Stacks: — (coherent ⇒ finite type; cf. 01BV, 07UA); AxiomMath
+  declaration: `AlgebraicGeometry.Space.isFiniteTypeOnSite_of_isCoherentOnSite`; AxiomMath file:
+  `Spaces/CoherentStalkLocalProperties.lean`
+* `PerfectTensorPseudoCoherentInput` — Stacks: 09J9 (2), perfect factor; AxiomMath declaration:
+  `AlgebraicGeometry.Space.isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect`; AxiomMath file:
+  `Spaces/Perfect/SmallEtalePerfectTensorPseudoCoherent.lean`
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)  The five
 AxiomMath files lie outside the import closure of `Spaces`; their closures contain
@@ -71,10 +82,12 @@ an object `X` of `AlgebraicSpaces`, and coherence of a cohomology sheaf is Axiom
 étale site.  Both are Stacks 08IK; each is kept verbatim (CLAUDE.md, tagged inputs). -/
 def Tag08IKInput : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
-    (_hX : IsNoetherian B S hS hZ X.1) (E : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2),
+    (_hX : IsNoetherian B S hS hZ X.1)
+    (E : Space.QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2),
     (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E.obj ↔
       (∃ b : ℤ, ∀ i : ℤ, b < i →
-          IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E.obj)) ∧
+          IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj
+            E.obj)) ∧
         ∀ i : ℤ, IsCoherent B S hS X.1 X.2
           ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) i).obj E.obj)
 

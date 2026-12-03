@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Equivalences.Compact
 import Spaces.Equivalences.BoundedBelow
 import Spaces.Equivalences.PseudoCoherent
@@ -24,31 +27,28 @@ satisfiable.
 * A compact generator of `D_qc(X)` exists for `X` quasi-compact quasi-separated
   (`BoxGeneration.exists_isCompactGeneratorQc`), so the hypotheses of
   `approximable_iff_isPseudoCoherent` and `isCompactGeneratorQc_map` are satisfiable.
-* "`Φ` restricts to an equivalence `P → Q`" (`Statements.IsEquivalenceOn`), "`Φ` is an
-  equivalence", "`Φ` commutes with shifts", "`Φ` is exact", "`Φ` preserves coproducts": the
-  identity functor of `D_qc(Y)` (`Statements.isEquivalenceOn_id`; Mathlib's instances for `𝟭`).
-  So the hypotheses of `isEquivalenceOn_perf_of_isEquivalence`,
-  `isEquivalence_of_isEquivalenceOn_perf`, `isEquivalenceOn_dminusCoh_of_isEquivalence`,
-  `isEquivalenceOn_dbCoh_of_dminusCoh`, `isEquivalenceOn_perf_of_dbCoh` and `isEquivalenceOn_tfae`
-  hold for
-  `Y₁ = Y₂` Noetherian and `Φ = 𝟭` (`nonVacuity_isEquivalenceOn_tfae`); Noetherian algebraic spaces
-  exist
+* "`Φ` restricts to an equivalence `P → Q`" (`Statements.IsEquivalenceOn`), "`Φ` is an equivalence",
+  "`Φ` commutes with shifts", "`Φ` is exact", "`Φ` preserves coproducts": the identity functor of
+  `D_qc(Y)` (`Statements.isEquivalenceOn_id`; Mathlib's instances for `𝟭`).  So the hypotheses of
+  `isEquivalenceOn_perf_of_isEquivalence`, `isEquivalence_of_isEquivalenceOn_perf`,
+  `isEquivalenceOn_dminusCoh_of_isEquivalence`, `isEquivalenceOn_dbCoh_of_dminusCoh`,
+  `isEquivalenceOn_perf_of_dbCoh` and `isEquivalenceOn_tfae` hold for `Y₁ = Y₂` Noetherian and
+  `Φ = 𝟭` (`nonVacuity_isEquivalenceOn_tfae`); Noetherian algebraic spaces exist
   (`Statements.setup_hypotheses_satisfiable`).
 * `homologicallyFinite_of_perf`, `perf_of_homologicallyFinite` (`Perfect.lean`): a zero object is
   perfect, lies in `D^b_coh` and is homologically finite (`homologicallyFinite_of_isZero`).
 * **Remark 2.7** (`isRelPerfOver_of_isEquivalenceOn`): proper morphisms of Noetherian algebraic
-  spaces exist
-  (identities), the zero kernel lies in `D^-_coh` (`DminusCoh_of_isZero`), and "`Φ_K` induces an
-  equivalence on `𝒮`" is satisfiable as a notion (`Statements.isEquivalenceOn_id`); no kernel
-  inducing an equivalence is constructed here (as for
-  `Openness.isRelPerfOver_of_isEquivalenceOn_dqc`).  Its premises are
-  GL26 Remark 2.6, Corollary 1.4 and Lemma 6.1.
+  spaces exist (identities), the zero kernel lies in `D^-_coh` (`DminusCoh_of_isZero`), and "`Φ_K`
+  induces an equivalence on `𝒮`" is satisfiable as a notion (`Statements.isEquivalenceOn_id`); no
+  kernel inducing an equivalence is constructed here (as for
+  `Openness.isRelPerfOver_of_isEquivalenceOn_dqc`).  Its premises are GL26 Remark 2.6, Corollary 1.4
+  and Lemma 6.1.
 * `FieldDualStatement` (a premise): representatives of points exist
   (`Perfectness.exists_represents`), and for a zero object `N` of `D_qc(Spec k)` the hypothesis
   "every `N ⟶ 𝒪[n]` is zero" holds, as does the conclusion (`nonVacuity_fieldDual`).  The premises
-  `Dbcoh.Proposition312SomeClosedStatement` and `Properness.ClosedPointResidueStatement` are
+  `Dbcoh.PerfOfFibreBoundedSomeClosedStatement` and `Properness.ClosedPointResidueStatement` are
   proved in `SpacesVerified`.
-* The premise `Dbcoh.Lemma61Statement` is GL26 Lemma 6.1 (proved,
+* The premise `Dbcoh.ExistsIsGEIffHomShiftEqZeroStatement` is GL26 Lemma 6.1 (proved,
   `Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero`).
 -/
 

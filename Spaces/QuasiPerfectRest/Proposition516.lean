@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.QuasiPerfectRest.Proposition512
 import Spaces.QuasiPerfectRest.StructureQc
 import Spaces.QuasiPerfectRest.Zero
@@ -14,8 +17,7 @@ for `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces a
 `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)`
 
 is an isomorphism.  **Proved** (`isIso_bidualNu_of_isQuasiPerfect`; the special case with `f`
-proper, the
-spaces Noetherian and `E` pseudo-coherent, is `proposition516Statement_holds`).
+proper, the spaces Noetherian and `E` pseudo-coherent, is `proposition516Statement_holds`).
 
 ## The canonical morphism
 
@@ -47,18 +49,17 @@ uses compact generators of `D_qc(Y)` only.
 
 ## Inputs
 
-AxiomMath theorems only, as tagged inputs already in the tree: those of Lemma 5.13
-(`Tag06UQInput`, `SupportTriangulatedInput`, `Tag0AEDInput`, `Tag0GFDInput`, `LP26.Tag09M8Input`,
-`LP26.PerfectQcohInput`), Stacks 09IY through `exists_isCompactGeneratorQc` (`Tag0AECInput`),
-those of `isIso_tensorComparisonQc_of_perf` (`Mates.PullTensorAssocInput`,
-`Mates.PullTensorBraidingInput`,
-`Mates.TensorHomDiagonalPerfectInput`, `Tag0A8AInput`, `Tag08F4Input`,
-`BaseChange.Tag08INInput`), `Tag08F5Input`, `Tag08FAInput`, `Duality.Tag0E55Input`.
+AxiomMath theorems only, as tagged inputs already in the tree: those of Lemma 5.13 (`Tag06UQInput`,
+`SupportTriangulatedInput`, `Tag0AEDInput`, `Tag0GFDInput`, `LP26.Tag09M8Input`,
+`LP26.PerfectQcohInput`), Stacks 09IY through `exists_isCompactGeneratorQc` (`Tag0AECInput`), those
+of `isIso_tensorComparisonQc_of_perf` (`Mates.PullTensorAssocInput`,
+`Mates.PullTensorBraidingInput`, `Mates.TensorHomDiagonalPerfectInput`, `Tag0A8AInput`,
+`Tag08F4Input`, `BaseChange.Tag08INInput`), `Tag08F5Input`, `Tag08FAInput`, `Duality.Tag0E55Input`.
 
 ## Non-vacuity
 
-`isIso_bidualNu_zero` (the zero object is `f`-quasi-perfect); `IsQcqsHom` and coherators exist
-for `f = 𝟙` on an affine space (`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
+`isIso_bidualNu_zero` (the zero object is `f`-quasi-perfect); `IsQcqsHom` and coherators exist for
+`f = 𝟙` on an affine space (`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
 `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`).
 -/
 
@@ -155,7 +156,7 @@ proved as `prop516PushStatement`): for `f : Y ⟶ X` a morphism of quasi-compact
 algebraic spaces, `E ∈ D_qc(Y)` `f`-quasi-perfect and `P ∈ D_qc(Y)` perfect, `Rf_*(ν_E ⊗^L P)` is an
 isomorphism.  GL26: `ν_E ⊗ P ≅ ν_{E ⊗ P}`, and `Rf_*(ν_{E ⊗ P})` is, up to the isomorphisms of
 Lemma 5.9, the biduality morphism of the perfect object `Rf_*(E ⊗ P)`. -/
-def Prop516PushStatement : Prop :=
+def IsIsoPushTensorBidualNuStatement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
     (E : (Dqc Y).FullSubcategory) (_hE : IsQuasiPerfect f E.obj)
@@ -165,13 +166,13 @@ def Prop516PushStatement : Prop :=
 
 variable {hZ : B.Contains (⊤_ Scheme.{u})} in
 include h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
-/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) **from its pushed-forward
-step** `Prop516PushStatement` (proved, `prop516PushStatement`; `isIso_bidualNu_of_isQuasiPerfect`):
-for
-`f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
-`f`-quasi-perfect, the canonical morphism
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) **from its pushed-forward step**
+`IsIsoPushTensorBidualNuStatement` (proved, `prop516PushStatement`;
+`isIso_bidualNu_of_isQuasiPerfect`): for `f : Y ⟶ X` a morphism of quasi-compact quasi-separated
+algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect, the canonical morphism
 `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an isomorphism. -/
-theorem isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor (hpush : Prop516PushStatement h08F5
+theorem isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor
+    (hpush : IsIsoPushTensorBidualNuStatement h08F5
     h08FA h0E55 hZ)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
@@ -185,14 +186,14 @@ theorem isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor (hpush : Prop516Pus
       ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb (P : (Dqc Y).FullSubcategory)).1 hP.1)))
 
 variable (hZ : B.Contains (⊤_ Scheme.{u})) in
-/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
-(proper, Noetherian, pseudo-coherent; statement): let `f : Y ⟶ X` be a proper morphism of Noetherian
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case (proper,
+Noetherian, pseudo-coherent; statement): let `f : Y ⟶ X` be a proper morphism of Noetherian
 algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect and pseudo-coherent.  Then the canonical
 morphism `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of `D_qc(Y)` for
 any coherator `adjY`) is an isomorphism.  `hf : IsQcqsHom hZ f` is the argument through which `f^×`
 is defined (Stacks 0E55); it follows from the other hypotheses.  GL26's statement is
 `isIso_bidualNu_of_isQuasiPerfect`. -/
-def Proposition516Statement : Prop :=
+def IsIsoBidualNuStatement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (_hfp : Statements.IsProperHom f) (_hY : Statements.IsNoetherianSpace hZ Y)
     (_hX : Statements.IsNoetherianSpace hZ X) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
@@ -202,13 +203,13 @@ def Proposition516Statement : Prop :=
 
 variable {hZ : B.Contains (⊤_ Scheme.{u})} in
 include h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
-/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
-(proper, Noetherian, pseudo-coherent; `Proposition516Statement`) from `Prop516PushStatement`
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case (proper,
+Noetherian, pseudo-coherent; `IsIsoBidualNuStatement`) from `IsIsoPushTensorBidualNuStatement`
 (proved, `prop516PushStatement`): the specialization of
-`isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor`, which does not use
-properness, Noetherianity or pseudo-coherence. -/
-theorem proposition516Statement_of (hpush : Prop516PushStatement h08F5 h08FA h0E55 hZ) :
-    Proposition516Statement h08F5 h08FA h0E55 hZ :=
+`isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor`, which does not use properness, Noetherianity
+or pseudo-coherence. -/
+theorem proposition516Statement_of (hpush : IsIsoPushTensorBidualNuStatement h08F5 h08FA h0E55 hZ) :
+    IsIsoBidualNuStatement h08F5 h08FA h0E55 hZ :=
   fun f hf _ _ _ _ adjY E hE _ =>
     isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor h08F5 h08FA h0E55 h06 hsuppT h0AEC h0AED
         h0GFD h09M8 hPq hpush f hf adjY E
@@ -275,7 +276,7 @@ theorem `isIso_map_whiskerLeft_of_biduality` (`BidualityPush.lean`) for the mono
 `Rf_*(P ⊗^L E)` dualizable because perfect (Stacks 0FPV, `exactPairingDqc`; `Rf_*(E ⊗^L P)` is
 perfect because `E` is `f`-quasi-perfect), and the symmetry of `⊗^L` to pass from `P ⊗^L ν` to
 `ν ⊗^L P`. -/
-theorem prop516PushStatement : Prop516PushStatement h08F5 h08FA h0E55 hZ := by
+theorem prop516PushStatement : IsIsoPushTensorBidualNuStatement h08F5 h08FA h0E55 hZ := by
   intro Y X f hf Q adjY E hE P hP
   let _ := Mates.monoidalDqc X h08F5
   let _ := Mates.monoidalDqc Y h08F5
@@ -348,9 +349,9 @@ theorem isIso_bidualNu_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f : Y �
 variable (hZ : B.Contains (⊤_ Scheme.{u})) in
 include h08F4 h08IN hassoc hbraid hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
-(`Proposition516Statement`: `f` proper, `X` and `Y` Noetherian, `E` `f`-quasi-perfect and
+(`IsIsoBidualNuStatement`: `f` proper, `X` and `Y` Noetherian, `E` `f`-quasi-perfect and
 pseudo-coherent). -/
-theorem proposition516Statement_holds : Proposition516Statement h08F5 h08FA h0E55 hZ :=
+theorem proposition516Statement_holds : IsIsoBidualNuStatement h08F5 h08FA h0E55 hZ :=
   proposition516Statement_of h08F5 h08FA h0E55 h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq
     (prop516PushStatement h08F5 h08FA h0E55 h08F4 h08IN hassoc hbraid hT h0A8A hZ)
 

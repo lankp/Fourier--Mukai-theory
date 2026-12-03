@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Perfectness.Affine
 import Spaces.NonVacuity
 import StacksFrontier.CategoryTheory.Sites.Cohomology.PseudoCoherent.TriangulatedSubcategory
@@ -16,9 +19,9 @@ units and counits in §§10–12, the cone `C_f` of §11).
   vertices lie in `D^b_qc(X)`, so does the third (Stacks 06UQ and the standard `t`-structure).
 * `dbCoh_obj₃`, `dbCoh_shift`: `D^b_coh(X)` is closed under cones and shifts.
 * `isTriangulated_dbCoh`: `D^b_coh(X)` is a triangulated subcategory of `D(𝒪_X)` (Mathlib's
-  `ObjectProperty.IsTriangulated`), so `(DbCoh X).FullSubcategory` is pretriangulated.  Pseudo-coherence:
-  AxiomMath's `RingedSite.isPseudoCoherent_of_distinguished_general` (Stacks 08FV) and
-  `RingedSite.isPseudoCoherentObject_shift`, both in the `Spaces` import closure.
+  `ObjectProperty.IsTriangulated`), so `(DbCoh X).FullSubcategory` is pretriangulated.
+  Pseudo-coherence: AxiomMath's `RingedSite.isPseudoCoherent_of_distinguished_general` (Stacks 08FV)
+  and `RingedSite.isPseudoCoherentObject_shift`, both in the `Spaces` import closure.
 
 ## Inputs
 

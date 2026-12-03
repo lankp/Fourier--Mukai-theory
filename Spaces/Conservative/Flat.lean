@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Conservative.Inputs
 import Spaces.Supported.Detecting
 
@@ -7,15 +10,15 @@ import Spaces.Supported.Detecting
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26):
 
-* **Lemma 2.14** (`lem:faithfully_flat_is_conservative`): for a faithfully flat morphism
-  `f : Y ⟶ X` of algebraic spaces, `Lf^* : D_qc(X) → D_qc(Y)` is conservative
+* **Lemma 2.14** (`lem:faithfully_flat_is_conservative`): for a faithfully flat morphism `f : Y ⟶ X`
+  of algebraic spaces, `Lf^* : D_qc(X) → D_qc(Y)` is conservative
   (`isZero_of_isZero_pull_of_isFlat_of_isSurjective`: an object of `D_qc(X)` killed by `Lf^*` is
-  zero; `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`:
-  `Lf^*` reflects isomorphisms between objects of `D_qc(X)`).
-* **Lemma 2.15** (`lem:zero_object_via_covers`): for `E ∈ D_qc(X)` the four conditions
-  (1) `E ≅ 0`, (2) `Lf^*E ≅ 0` for all flat `f`, (3) `Lf^*E ≅ 0` for some smooth surjective `f`,
-  (4) `Lf^*E ≅ 0` for some flat surjective `f`, are equivalent (`tfae_isZero_pull`), and
-  `Hʲ(Lf^*E) ≅ 0` implies `Hʲ(E) ≅ 0` for faithfully flat `f`
+  zero; `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`: `Lf^*` reflects isomorphisms between
+  objects of `D_qc(X)`).
+* **Lemma 2.15** (`lem:zero_object_via_covers`): for `E ∈ D_qc(X)` the four conditions (1) `E ≅ 0`,
+  (2) `Lf^*E ≅ 0` for all flat `f`, (3) `Lf^*E ≅ 0` for some smooth surjective `f`, (4) `Lf^*E ≅ 0`
+  for some flat surjective `f`, are equivalent (`tfae_isZero_pull`), and `Hʲ(Lf^*E) ≅ 0` implies
+  `Hʲ(E) ≅ 0` for faithfully flat `f`
   (`isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`).
 
 ## Proof
@@ -43,8 +46,7 @@ AxiomMath's `isSmooth_id` and surjective since `|𝟙 X| = id`; (3) ⇒ (4) is "
   the (true, Stacks 08F4) fact that `Lf^*` lands in `D_qc(Y)`, which is not needed.
 * "Faithfully flat" is `IsFlatHom f ∧ IsSurjective B S hS f.hom`.
 * `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective` takes `D_qc(X)` triangulated
-  (`Spaces.Tag06UQInput`) to put the cone of a
-  morphism of `D_qc(X)` in `D_qc(X)`.
+  (`Spaces.Tag06UQInput`) to put the cone of a morphism of `D_qc(X)` in `D_qc(X)`.
 
 ## Assumptions
 
@@ -124,8 +126,9 @@ end FlatHomology
 `DerivedCategory.isIso_iff`; the argument of AxiomMath's
 `Stacks.SmallDerivedCategory.isZero_of_isZero_homologyFunctor_obj`). -/
 theorem isZero_of_isZero_homology {X : AlgebraicSpaces B S hS} (E : D B S hS X)
-    (h : ∀ n : ℤ, IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) n).obj
-      E)) : IsZero E := by
+    (h : ∀ n : ℤ,
+      IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) n).obj E)) :
+    IsZero E := by
   have hiso : IsIso (0 : E ⟶ E) := by
     rw [DerivedCategory.isIso_iff]
     intro n
@@ -165,9 +168,9 @@ theorem isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective {X Y :
 
 include hex hsupp hempty in
 /-- **Lemma 2.14** (`lem:faithfully_flat_is_conservative`): for a faithfully flat (flat and
-surjective) morphism `f : Y ⟶ X` of algebraic spaces, `Lf^*` is conservative on `D_qc(X)`, in
-the form "an object `E ∈ D_qc(X)` with `Lf^*E ≅ 0` is zero" (the form GL26's proof proves, and
-the meaning of "conservative" GL26 gives in Lemma 3.2).  The reflection of isomorphisms is
+surjective) morphism `f : Y ⟶ X` of algebraic spaces, `Lf^*` is conservative on `D_qc(X)`, in the
+form "an object `E ∈ D_qc(X)` with `Lf^*E ≅ 0` is zero" (the form GL26's proof proves, and the
+meaning of "conservative" GL26 gives in Lemma 3.2).  The reflection of isomorphisms is
 `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`. -/
 theorem isZero_of_isZero_pull_of_isFlat_of_isSurjective {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsFlatHom f)
@@ -209,8 +212,8 @@ equivalent:
 4. `Lf^*E ≅ 0` for some flat surjective morphism `f : Y ⟶ X`.
 
 The last clause of the lemma is `isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`.
-As in GL26, (4) ⇒ (1) is Lemma 2.14
-(`lem:faithfully_flat_is_conservative`), "faithfully flat" being "flat and surjective". -/
+As in GL26, (4) ⇒ (1) is Lemma 2.14 (`lem:faithfully_flat_is_conservative`), "faithfully flat" being
+"flat and surjective". -/
 theorem tfae_isZero_pull {X : AlgebraicSpaces B S hS} (E : D B S hS X) (hE : Dqc X E) :
     List.TFAE
       [IsZero E,

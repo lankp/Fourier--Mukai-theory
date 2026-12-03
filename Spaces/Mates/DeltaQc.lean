@@ -1,35 +1,35 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.Delta
 import Spaces.Mates.ShiftRestrict
 
 /-!
 # Lemma 2.13, `Δ`, on `D_qc`
 
-Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26),
-**Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`): on the category `Sp` of quasi-compact
-quasi-separated algebraic spaces, `(^*, _*)` on `D_qc` is an adjoint pair of monoidal
-`Δ`-pseudofunctors.  This file proves the `Δ` part for the adjoint pair of pseudofunctors
-`dqcPullPushData` (`Spaces/Mates/Qcqs.lean`), on `D_qc`.
+Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), **Lemma
+2.13** (`lem:spacey_Lipman_Hashimoto`): on the category `Sp` of quasi-compact quasi-separated
+algebraic spaces, `(^*, _*)` on `D_qc` is an adjoint pair of monoidal `Δ`-pseudofunctors.  This file
+proves the `Δ` part for the adjoint pair of pseudofunctors `dqcPullPushData`
+(`Spaces/Mates/Qcqs.lean`), on `D_qc`.
 
 ## Results
 
-`D_qc(X) ⊆ D(𝒪_X)` is a triangulated subcategory (Stacks 06UQ, `Spaces.Tag06UQInput`), so
-`D_qc(X)` (Mathlib's `ObjectProperty.FullSubcategory`) carries the shift and the triangulated
-structure of a triangulated subcategory, and the restrictions of `Lf^*`, `Rf_*` commute with the
-shifts (`ObjectProperty.commShiftLift`).  For morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of `Sp`, with
+`D_qc(X) ⊆ D(𝒪_X)` is a triangulated subcategory (Stacks 06UQ, `Spaces.Tag06UQInput`), so `D_qc(X)`
+(Mathlib's `ObjectProperty.FullSubcategory`) carries the shift and the triangulated structure of a
+triangulated subcategory, and the restrictions of `Lf^*`, `Rf_*` commute with the shifts
+(`ObjectProperty.commShiftLift`).  For morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of `Sp`, with
 `R := dqcRestriction hZ h08F4 h08FA` (so that `R.pull f`, `R.push f`, `R.adj f`, `R.pullComp f g`,
 `R.pullId X`, `(dqc …).pushComp f g`, `(dqc …).pushId X` are the fields of `dqcPullPushData`, by
 `dqcPullPushData_fields_eq`):
 
 * `dqcRestriction_pull_isTriangulated`, `dqcRestriction_push_isTriangulated`: `Lf^*` and `Rf_*` on
-  `D_qc` are triangulated
-  functors;
+  `D_qc` are triangulated functors;
 * `dqcRestriction_adj_commShift`: the adjunction `Lf^* ⊣ Rf_*` on `D_qc` is compatible with the
-  shifts
-  (its unit and counit are morphisms of `Δ`-functors);
+  shifts (its unit and counit are morphisms of `Δ`-functors);
 * `dqcRestriction_pullComp_hom_commShift`, `dqcRestriction_pullId_hom_commShift`: `d_{f,g}` (Stacks
-  0D6D) and
-  `L(𝟙)^* ≅ 𝟭` on `D_qc` commute with the shifts;
+  0D6D) and `L(𝟙)^* ≅ 𝟭` on `D_qc` commute with the shifts;
 * `dqc_pushComp_hom_commShift`, `dqc_pushId_hom_commShift`: `c_{f,g}` (Stacks 0D6E) and
   `R(𝟙)_* ≅ 𝟭` on `D_qc` commute with the shifts.
 
