@@ -268,6 +268,15 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 variable {hZ : B.Contains (⊤_ Scheme.{u})}
 
+variable (hZ) in
+/-- **Lemma 7.20, (1) ⟹ (3)** (`lem:characterize_tor-independence`) as the premise
+`Mates.TorIndepOfIsIsoThetaStatement` of Lemma 7.21 (1): for a fibered square of quasi-compact
+quasi-separated algebraic spaces whose `^*`-`_*` base change map `θ_□` is invertible, the square
+is Tor independent (`Lemma720Charts.torIndep_of_isIso_theta_unconditional`). -/
+theorem torIndepOfIsIsoThetaStatement_holds :
+    TorIndepOfIsIsoThetaStatement hZ (tag08F4 B S hS) (tag08FA B S hS) :=
+  fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ
+
 section Pasting
 
 variable {X'' X' X Y'' Y' Y : Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h' : Y'' ⟶ Y'}
@@ -285,7 +294,7 @@ theorem isPullback_and_torIndep_vert_comp_unconditional
     IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom :=
   Mates.isPullback_and_torIndep_vert_comp (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
       (compIsoAgree B S hS)
-    (fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ) sl sr hl hr
+    (torIndepOfIsIsoThetaStatement_holds hZ) sl sr hl hr
 
 /-- **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`), unconditional: for a horizontal
 pasting of two fibered Tor independent squares of quasi-compact quasi-separated algebraic spaces,
@@ -325,7 +334,7 @@ theorem isPullback_and_torIndep_and_beta_vert_comp_unconditional
               (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
   Mates.isPullback_and_torIndep_and_beta_vert_comp (tag08F4 B S hS) (tag08FA B S hS)
     (tag0E55 B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
-    (fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ) sl sr hl hr
+    (torIndepOfIsIsoThetaStatement_holds hZ) sl sr hl hr
 
 end Pasting
 
@@ -340,6 +349,6 @@ theorem isPullback_and_torIndep_vert_comp_id_unconditional :
   Mates.isPullback_and_torIndep_vert_comp_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
       (compIsoAgree B S hS)
     (torIndependentOfFlat B S hS) (tag0E55 B S hS)
-    (fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ)
+    (torIndepOfIsIsoThetaStatement_holds hZ)
 
 end RelativeFM.SpacesVerified
