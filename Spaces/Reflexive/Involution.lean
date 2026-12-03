@@ -23,7 +23,8 @@ canonical isomorphism `E ⟶ R𝓗om(R𝓗om(E, f^!𝒪_X), f^!𝒪_X)`; in fact
 `isIso_reflexMap_and_isDerivedReflexive_upperShriek`: the lemma, **given** the statement of **Lemma
 5.15** (`lem:upper_shriek_coherent_cohomology`, `UpperShriekPreservesDplusCohStatement`: `f^!`
 preserves `D^+_coh` for `f` separated of finite presentation between Noetherian spaces; proved in
-`SpacesVerified`, `SpacesVerified.Duality.lemma_5_15`), and of two results of the tree proved in
+`SpacesVerified`, `SpacesVerified.Duality.upperShriekPreservesDplusCohStatement_holds`), and of two
+results of the tree proved in
 `SpacesVerified` but not in `Spaces`, stated with the binders of their unconditional versions, which
 therefore discharge them verbatim:
 * **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`,

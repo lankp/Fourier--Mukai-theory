@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Projective
 import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.ShriekBounded
@@ -21,16 +24,19 @@ Guisado Villalgordo–Lank (GL26), **Lemma 5.15** (`lem:upper_shriek_coherent_co
 `f : Y ⟶ X` a separated morphism of finite presentation between Noetherian algebraic spaces,
 `f^! D^+_coh(X) ⊆ D^+_coh(Y)`.
 
-`lemma_5_15` proves `Reflexive.UpperShriekPreservesDplusCohStatement` (the form consumed by GL26 Lemma 8.5): for every
+`upperShriekPreservesDplusCohStatement_holds` proves
+`Reflexive.UpperShriekPreservesDplusCohStatement` (the form consumed by GL26 Lemma 8.5): for every
 compactification `c` of `f` (`f^! = Lj^*p^×`) and `E ∈ D^+_coh(X)`, `f^!E ∈ D^+_coh(Y)`, with
 `D^+_coh` stated through the cohomology sheaves (`Spaces.Coherence.DplusCoh`).
 
 The proof is the paper's, over affine étale charts (`s : U ⟶ X`, `t : V ⟶ Y ×_X U`):
 * `exists_noetherian_chart`: affine étale charts, surjective, of a Noetherian space;
-* Lemma 2.23 (`lemma_2_23_shriek_etale`) for `s`; Stacks 07UB (`Spaces.Coherence`) for `Ls^*` and
+* Lemma 2.23 (`isIso_shriekBaseChange_app_of_isEtale`) for `s`; Stacks 07UB (`Spaces.Coherence`) for
+  `Ls^*` and
   for the descent along `s' ∘ t`;
 * `dplusCoh_pull_chart_upperShriek`: on the chart `V`, `Lt^*f'^! ≅ t^!f'^!` (Stacks 0FWI,
-  `upperShriekIsoPullQcOfIsEtale`) `≅ (f' ∘ t)^!` (Lemma 2.21 case (4), `lemma_2_21_dplus`, with
+  `upperShriekIsoPullQcOfIsEtale`) `≅ (f' ∘ t)^!` (Lemma 2.21 case (4), `isIso_rho_app_of_dplusQc`,
+  with
   the data from Nagata, `nonempty_compactification`), and `(f' ∘ t)^!` preserves `D^+_coh` for a
   compactification by a projective scheme (`exists_compactification_dplusCoh_upperShriek`: Stacks
   0E6E, 0AU1), hence for every one (`nonempty_upperShriek_iso`).
@@ -160,7 +166,7 @@ theorem dplusCoh_pull_chart_upperShriek {Y' : AlgebraicSpaces B S hS} {TU : BigF
   let ct := (nonempty_compactification hZ tV hY'N.1 hY'N.2.1 htsep htft).some
   let c₃ := (nonempty_compactification_p_comp_j hZ ct cB hY'N.1 hUN.1 hUN.2.1).some
   let D : RhoData tV f' := ⟨ct, cB, c₃⟩
-  have hρ := lemma_2_21_dplus D hUN hY'N F ⟨hF.1, F.property⟩
+  have hρ := isIso_rho_app_of_dplusQc D hUN hY'N F ⟨hF.1, F.property⟩
   let e2 := upperShriekIsoPullQcOfIsEtale tV hY'N hVN ct hét hqa G hG
   -- a compactification of `f' ∘ t` along which `D^+_coh` is preserved
   have key : ∀ (φ : chartSpace B S hS Y' Ut ⟶ representedSpace TU)
@@ -182,13 +188,15 @@ exactly `Reflexive.UpperShriekPreservesDplusCohStatement` (the premise of GL26 L
 `isIso_reflexMap_and_isDerivedReflexive_upperShriek`).
 
 Proof (the paper's): `s : U ⟶ X` an affine étale chart, surjective; `Y' = Y ×_X U`; `t : V ⟶ Y'`
-an affine étale chart, surjective.  `Ls'^*f^!E ≅ f'^!Ls^*E` (Lemma 2.23, `lemma_2_23_shriek_etale`),
+an affine étale chart, surjective.  `Ls'^*f^!E ≅ f'^!Ls^*E` (Lemma 2.23,
+`isIso_shriekBaseChange_app_of_isEtale`),
 `Ls^*E ∈ D^+_coh(U)` (Stacks 07UB), `Lt^*f'^!Ls^*E ∈ D^+_coh(V)` (`dplusCoh_pull_chart_upperShriek`:
 Stacks 0FWI, Lemma 2.21 case (4), Stacks 0E6E and 0AU1 on the affine chart, the independence of
 the compactification), and `s' ∘ t` is an étale chart of `Y`, surjective, along which `D^+_coh`
 descends (Stacks 07UB). -/
 @[paper GL26 "lem:upper_shriek_coherent_cohomology"]
-theorem lemma_5_15 : Reflexive.UpperShriekPreservesDplusCohStatement hZ (tag08FA B S hS) (tag08F4 B S hS)
+theorem upperShriekPreservesDplusCohStatement_holds :
+    Reflexive.UpperShriekPreservesDplusCohStatement hZ (tag08FA B S hS) (tag08F4 B S hS)
     (tag0E55 B S hS) (quasiCompactSource B S hS) := by
   intro Y X f hf c E hE
   have hXN : IsNoetherian B S hS hZ X.1 := hf.noetherian_target
@@ -208,7 +216,7 @@ theorem lemma_5_15 : Reflexive.UpperShriekPreservesDplusCohStatement hZ (tag08FA
   have hF : Spaces.Coherence.DplusCoh (chartSpace B S hS X Us) F.obj :=
     Spaces.Coherence.dplusCoh_pull_of_isFlat (flatPullbackExact B S hS) (coherentOfIso B S hS)
       (coherentPullback B S hS) s hsf hUN.2.2 hE
-  have h23 := lemma_2_23_shriek_etale sq c hXN hUN hsf hsét hsqa E ⟨hE.1, E.property⟩
+  have h23 := isIso_shriekBaseChange_app_of_isEtale sq c hXN hUN hsf hsét hsqa E ⟨hE.1, E.property⟩
   -- `Y' = Y ×_X U` is Noetherian and `f' : Y' ⟶ U` is locally of finite type
   have hsnd : IsQcqsHom hZ (pullback.snd f s) :=
     isQcqsHom_of_isPullback sq hf.isQcqsHom hUN.1 hUN.2.1
@@ -259,4 +267,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.exists_noetherian_chart
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_compactification_p_comp_j
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_pull_chart_upperShriek
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriekPreservesDplusCohStatement_holds

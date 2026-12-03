@@ -19,9 +19,9 @@ the last claim (descent of perfectness) is `perf_of_perf_pull_of_flat_surjective
 (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (8) ⇒ (9) ⇒ (1), the steps being `proposition_3_12_1_2_unconditional`,
 Lemma 3.1 (`proposition_3_12_2_3_unconditional`), Lemma 3.3 (`proposition_3_12_3_4_unconditional`),
 Lemma 3.4 (`homBounded_of_fibreBounded`), (8) ⇒ (9) (`proposition_3_12_5_6_unconditional`) and
-Lemma 3.6 (`lemma_3_6_unconditional`); (4) ⇒ (5), (6) ⇒ (7) are immediate, and (5) ⇒ (1),
+Lemma 3.6 (`perf_of_homPointBounded`); (4) ⇒ (5), (6) ⇒ (7) are immediate, and (5) ⇒ (1),
 (7) ⇒ (1) are Lemma 3.8 and Lemma 3.9 with (4) ⇒ (1) (`proposition_3_12_4some_1_unconditional`,
-`Lemma39.proposition_3_12_4someclosed_1_unconditional`).
+`Lemma39.perf_of_fibreBoundedSomeClosed`).
 -/
 
 namespace RelativeFM.SpacesVerified
@@ -59,12 +59,12 @@ theorem proposition_3_12_tfae_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   tfae_have 3 → 4 := proposition_3_12_3_4_unconditional hZ hXqs ((dbqc_iff E).1 hE).2
   tfae_have 4 → 8 := homBounded_of_fibreBounded hZ hXqc hXqs hE hpc
   tfae_have 8 → 9 := proposition_3_12_5_6_unconditional hZ hXqs
-  tfae_have 9 → 1 := lemma_3_6_unconditional hZ hXqc hXqs hE hpc
+  tfae_have 9 → 1 := perf_of_homPointBounded hZ hXqc hXqs hE hpc
   tfae_have 4 → 5 := fibreBoundedSome_of_fibreBounded
   tfae_have 5 → 1 := proposition_3_12_4some_1_unconditional hXqc hE hpc
   tfae_have 4 → 6 := fibreBoundedClosed_of_fibreBounded
   tfae_have 6 → 7 := fibreBoundedSomeClosed_of_fibreBoundedClosed
-  tfae_have 7 → 1 := Lemma39.proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc
+  tfae_have 7 → 1 := Lemma39.perf_of_fibreBoundedSomeClosed hZ hXqc hXqs hE hpc
   tfae_finish
 
 end RelativeFM.SpacesVerified

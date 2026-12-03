@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Lemma67
 import SpacesVerified.Perfectness
 import SpacesVerified.Properness
@@ -13,7 +16,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.RelationFibers
 Guisado Villalgordo–Lank (GL26), **Lemma 6.5** (`lem:perfectness_via_coherence`): let `X` be a
 Noetherian scheme.  Then `E ∈ D^b_coh(X)` is perfect iff `E ⊗^L Ri_*𝒪_{Spec κ(p)} ∈ D^b_coh(X)`
 for every closed point `p ∈ X`, `i : Spec κ(p) ⟶ X` the canonical morphism
-(`lemma_6_5_unconditional`; non-vacuity `lemma_6_5_nonVacuity`).
+(`perf_iff_forall_dbCoh_tensorObj_push_residueRep`; non-vacuity
+`perf_iff_forall_dbCoh_tensorObj_push_residueRep_nonVacuity`).
 
 The scheme `X` is an object `T₀` of the site with `X = toScheme T₀` Noetherian, seen as the
 algebraic space `h_{T₀}` it represents (on which `D(𝒪)` is the derived category of the small étale
@@ -118,7 +122,8 @@ scheme (an object `T₀` of the site, seen as the algebraic space `h_{T₀}`).  
 `E ∈ D^b_coh(X)` is perfect iff `E ⊗^L Ri_*𝒪_{Spec κ(p)} ∈ D^b_coh(X)` for every closed point
 `p ∈ X`, where `i : Spec κ(p) ⟶ X` is the canonical morphism (module docstring). -/
 @[paper GL26 "lem:perfectness_via_coherence"]
-theorem lemma_6_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
+theorem perf_iff_forall_dbCoh_tensorObj_push_residueRep (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ :
+    BigFppfOver B S hS)
     [IsNoetherian ((BigFppfOver.toScheme B S hS).obj T₀)]
     {E : D B S hS (Supported.representedSpace T₀)}
     (hE : DbCoh (Supported.representedSpace T₀) E) :
@@ -135,7 +140,7 @@ theorem lemma_6_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigF
     exact perfectTensorPseudoCoherent B S hS _ _ hP
       (isPseudoCoherent_push_unit hZ T₀ p hp)
   · intro h
-    refine Lemma39.proposition_3_12_4someclosed_1_unconditional hZ hN.1 hN.2.1 hE.1 hE.2
+    refine Lemma39.perf_of_fibreBoundedSomeClosed hZ hN.1 hN.2.1 hE.1 hE.2
       fun q hq => ?_
     let p := schemePointsHomeomorph B S hS T₀ q
     have hp : IsClosed ({p} : Set _) := by
@@ -148,10 +153,11 @@ theorem lemma_6_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigF
 
 /-- **Non-vacuity of Lemma 6.5**: for a Noetherian base scheme `S`, the object `S` of the site
 (`Over.mk (𝟙 S)`, the base space) is a Noetherian scheme and `E = 0` lies in `D^b_coh` there, so
-the hypotheses of `lemma_6_5_unconditional` are satisfiable. -/
-theorem lemma_6_5_nonVacuity [IsNoetherian S] :
+the hypotheses of `perf_iff_forall_dbCoh_tensorObj_push_residueRep` are satisfiable. -/
+theorem perf_iff_forall_dbCoh_tensorObj_push_residueRep_nonVacuity [IsNoetherian S] :
     ∃ T₀ : BigFppfOver B S hS, IsNoetherian ((BigFppfOver.toScheme B S hS).obj T₀) ∧
       DbCoh (Supported.representedSpace T₀) (0 : D B S hS (Supported.representedSpace T₀)) :=
-  ⟨Over.mk (𝟙 (B.obj hS)), inferInstanceAs (IsNoetherian S), Lemma67.lemma_6_7_nonVacuity _⟩
+  ⟨Over.mk (𝟙 (B.obj hS)), inferInstanceAs (IsNoetherian S),
+      Lemma67.isOpen_setOf_exists_represents_perf_pull_nonVacuity _⟩
 
 end RelativeFM.SpacesVerified.Lemma65

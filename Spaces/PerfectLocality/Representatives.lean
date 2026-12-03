@@ -42,7 +42,8 @@ argues in the same way, through Lemmas 2.15 and 3.7.
 ## Lemma 3.9
 
 **Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`) is
-`SpacesVerified.Lemma39.lemma_3_9_unconditional`; its chart comparison of derived fibres is
+`SpacesVerified.Lemma39.exists_dbCoh_pull_iff_forall_generalization`; its chart comparison of
+derived fibres is
 outside the `Spaces` closure.
 
 ## Assumptions

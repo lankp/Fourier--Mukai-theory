@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.FlatBaseChange
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.PerfectProperPushforward
 import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.PerfectFlatBaseChange
@@ -17,7 +20,8 @@ presentation, `isPerfect_of_isFlat_of_isLocallyOfFinitePresentation`):
 The same case along a **quasi-compact open immersion** `v`, with GL26's hypothesis on `f` (the base
 change): `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`, for `f` perfect (for `f`
 of finite type with Noetherian target, equivalently of finite Tor dimension: Stacks 068B / 069C,
-`isPerfect_iff_hasFiniteTorDimension` in `FiniteTorDimension.lean`).  Proof: Neeman's Lemma 5.20 (i) for
+`isPerfect_iff_hasFiniteTorDimension` in `FiniteTorDimension.lean`).  Proof: Neeman's Lemma 5.20 (i)
+for
 open immersions (`isIso_upperTimesBaseChange_app_of_isPerfect_pull`), whose perfectness hypothesis
 `Lv^*Rg_*c ≅ Rf_*Lu^*c` perfect holds by Stacks 0E4U for `f` (`isPerfect_pull_push_of_isPerfect`,
 Neeman's Corollary 5.18 (i)).
@@ -110,7 +114,8 @@ theorem isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect (sq : IsPullback 
     hYN.1 hYN.2.1 (torIndependent_of_isFlat g hvf) huqc huqs M hM hMgen E hTr hTr'
     (isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale v hv _ _)
     (isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale u hu _ _)
-    (fun E' hE' => (isZero_iff_isZero_obj _).2 (lemma_3_2_unconditional hZ u huqa hWN.1 hWN.2.1
+    (fun E' hE' => (isZero_iff_isZero_obj _).2
+        (isZero_of_isZero_push_of_isQuasiAffineHom_unconditional hZ u huqa hWN.1 hWN.2.1
       hXN.2.1 E'.obj E'.property ((isZero_iff_isZero_obj _).1 hE')))
 
 /-- **The perfectness hypothesis of `isIso_upperTimesBaseChange_app_of_isPerfect_pull` when `f` is

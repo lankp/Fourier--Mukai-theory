@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.FieldPoint
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineMorphismCohomologyIso
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineQuasicoherentDerivedPerfect
@@ -22,7 +25,8 @@ that need AxiomMath outside the `Spaces` import closure.
   `representedAffineAssociatedAdjunction`, whose counit is invertible on quasi-coherent modules),
   `M` is the associated module of its sections `Γ(M)`, a finite-dimensional `k`-vector space
   (AxiomMath's `moduleFinite_representedAffineSections` from the finiteness of the sections of a
-  coherent module on an affine chart, `module_finite_sections_of_isFiniteTypeOnSite`); a basis gives `Γ(M) ≅ k^d`, and the associated module of
+  coherent module on an affine chart, `module_finite_sections_of_isFiniteTypeOnSite`); a basis gives
+  `Γ(M) ≅ k^d`, and the associated module of
   `k^d` is the free module `𝒪^{⊕ d}` (AxiomMath's `representedAffineAssociatedSigmaUnitIso`).
 -/
 

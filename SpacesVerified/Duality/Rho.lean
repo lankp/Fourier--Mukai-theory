@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Domination
 import SpacesVerified.Duality.ProperRestriction
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityRightAdjointBoundedBelow
@@ -31,12 +34,13 @@ computed with these compactifications.
 ## What is proved
 
 * `rho`, `rho_app`: the map, for every such datum;
-* `lemma_2_21_dplus`: **case (4)**: `ρ` is invertible on `D^+_qc(X)` (`p₂^×` preserves `D^+_qc`,
+* `isIso_rho_app_of_dplusQc`: **case (4)**: `ρ` is invertible on `D^+_qc(X)` (`p₂^×` preserves
+  `D^+_qc`,
   Stacks 0E56, and the base change map is invertible on `D^+_qc` for the open immersion `j₂`,
   `isIso_upperTimesBaseChange_app_of_isOpenImmersion`).
 
-Case (2) (`g` proper) is `lemma_2_21_proper_g` (`RhoProper.lean`), case (3) (`g ∘ f` proper)
-`lemma_2_21_proper_comp` (`RhoComposite.lean`).  The datum exists for composable separated
+Case (2) (`g` proper) is `isIso_rho_app_of_isProper` (`RhoProper.lean`), case (3) (`g ∘ f` proper)
+`isIso_rho_app_of_isProper_comp` (`RhoComposite.lean`).  The datum exists for composable separated
 morphisms of finite type (`nonempty_rhoData`, `Nagata.lean`, Stacks 0F4D).  Case (1) (`f` of
 finite tor-dimension) is `exists_rhoData_isIso_rho_of_hasFiniteTorDimension`
 (`SpacesVerified/Duality/TorLocus/RhoFiniteTorDimension.lean`).
@@ -192,7 +196,7 @@ isomorphism on `D^+_qc(X)`.  The only non-invertible constituent of `ρ` is `Lj�
 change map of `(u', p', p₃, j₂)` at `p₂^×E`; `p₂^×E ∈ D^+_qc(Ȳ)` (Stacks 0E56), and that base
 change map is invertible on `D^+_qc` (`isIso_upperTimesBaseChange_app_of_isOpenImmersion`). -/
 @[paper GL26 "lem:neeman186" "(4)"]
-theorem lemma_2_21_dplus (E : (Spaces.Dqc X).FullSubcategory) (hE : DplusQc X E.obj) :
+theorem isIso_rho_app_of_dplusQc (E : (Spaces.Dqc X).FullSubcategory) (hE : DplusQc X E.obj) :
     IsIso ((rho D hXN hYN).app E) := by
   have hF := D.facts hXN hYN
   have hp₂ := pQcqs hZ D.c₂ hXN.1 hXN.2.1
@@ -219,4 +223,4 @@ end Rho
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.rho
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_dplusQc

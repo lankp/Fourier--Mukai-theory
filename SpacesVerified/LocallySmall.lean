@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Discharge
 import SpacesVerified.Supported
@@ -25,15 +28,18 @@ preceding 0AED, proved in `SpacesVerified/Supported.lean`),
 `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ` applies to every
 recollement of supported categories over algebraic spaces with nothing assumed:
 
-* `theorem_1_1_dqcZ_unconditional`: **LP26 Theorem 1.1** for a recollement
+* `exists_hom_shift_eq_zero_of_recollement_dqcZ`: **LP26 Theorem 1.1** for a recollement
   `D_{qc,T₁}(X₁) → D_{qc,T}(X) → D_{qc,T₂}(X₂)` with `T₁, T, T₂` closed;
-* `theorem_1_1_dqcZ_nonVacuity_unconditional`: for every quasi-compact quasi-separated `X`
-  (for instance `X = h_{T₀}` with `T₀` affine, `theorem_1_1_dqcZ_nonVacuity_affine_unconditional`),
+* `exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity`: for every quasi-compact quasi-separated
+  `X`
+  (for instance `X = h_{T₀}` with `T₀` affine,
+  `exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity_affine`),
   the recollement of GL26 Lemma A.4 (`lem:spacey_recollement`) along `𝟙 : X ⟶ X` with `W = |X|`
-  meets every hypothesis (its outer terms are weakly approximable by LP26 Corollary 1.2, the middle term has
+  meets every hypothesis (its outer terms are weakly approximable by LP26 Corollary 1.2, the middle
+  term has
   a compact generator by GL26 Lemma A.9).
 
-The statement of `theorem_1_1_dqcZ_unconditional` is that of
+The statement of `exists_hom_shift_eq_zero_of_recollement_dqcZ` is that of
 `Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`
 at `w = u` with compactness written `IsCompactObject.{u}` (AxiomMath's, equivalent to
 `SumUniverse.IsCompactAb.{u}`: `Stacks.isCompactObject_iff_sumUniverse_isCompactAb`).
@@ -104,7 +110,7 @@ if `Hom(G', G'[n]) = 0` for `n ≫ 0`.
 smallness (Stacks 079Q, `locallySmall_dqcZ_unconditional`), direct sums (Stacks 08F3 and the
 remark preceding 0AED) and the triangulated structures (Stacks 06UQ,
 `SupportTriangulatedInput`) proved. -/
-theorem theorem_1_1_dqcZ_unconditional {X₁ X X₂ : AlgebraicSpaces B S hS}
+theorem exists_hom_shift_eq_zero_of_recollement_dqcZ {X₁ X X₂ : AlgebraicSpaces B S hS}
     {T₁ : Set (points B S hS X₁.1)} {T : Set (points B S hS X.1)}
     {T₂ : Set (points B S hS X₂.1)} (hT₁ : IsClosed T₁) (hT : IsClosed T) (hT₂ : IsClosed T₂)
     (R : Recollement (DqcZ X₁ T₁) (DqcZ X T) (DqcZ X₂ T₂))
@@ -122,15 +128,16 @@ theorem theorem_1_1_dqcZ_unconditional {X₁ X X₂ : AlgebraicSpaces B S hS}
   exact Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ.{u} R hZ hU G'
     ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb G').1 hG'c) hG'g
 
-/-- **Non-vacuity of `theorem_1_1_dqcZ_unconditional`**: for every quasi-compact
+/-- **Non-vacuity of `exists_hom_shift_eq_zero_of_recollement_dqcZ`**: for every quasi-compact
 quasi-separated algebraic space `X`, the recollement of GL26 Lemma A.4
 (`exists_recollement_dqcZ_of_isOpenImmersion_unconditional`) along `𝟙 : X ⟶ X` with `W = |X|` has
 closed supports, its outer
-terms are weakly approximable (LP26 Corollary 1.2, `corollary_1_2_unconditional`), and its middle
+terms are weakly approximable (LP26 Corollary 1.2, `satisfiesWA_of_qcqs_unconditional`), and its
+middle
 term `D_qc(X)` has a compact generator (GL26 Lemma A.9, `dqcZ_compactlyGenerated_unconditional`).
 Such `X`
-exist: `theorem_1_1_dqcZ_nonVacuity_affine_unconditional`. -/
-theorem theorem_1_1_dqcZ_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+exist: `exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity_affine`. -/
+theorem exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     ∃ (T₁ T₂ : Set (points B S hS X.1))
@@ -147,7 +154,7 @@ theorem theorem_1_1_dqcZ_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.
   have hjqc : IsQuasiCompact B S hS (𝟙 X : X ⟶ X).hom := isQuasiCompact_of_isIso' (𝟙 X.1)
   obtain ⟨R, -⟩ := exists_recollement_dqcZ_of_isOpenImmersion_unconditional hZ hqc hqs (𝟙 X) hoi
       hjqc Set.univ hcl hco
-  have hWA := corollary_1_2_unconditional hZ X hqc hqs
+  have hWA := satisfiesWA_of_qcqs_unconditional hZ X hqc hqs
   have hid : pointsMap B S hS X.1 (𝟙 X : X ⟶ X).hom = id := by
     change pointsMap B S hS _ (𝟙 X.1) = id
     rw [pointsMap_id]
@@ -167,9 +174,10 @@ theorem theorem_1_1_dqcZ_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.
   · rw [h₂, Set.compl_empty]; exact isCompact_univ
 
 /-- **Non-vacuity, an instance**: at `X = h_{T₀}` with `T₀` affine (`hX`, satisfied by `rfl`),
-`X` is quasi-compact and quasi-separated, so `theorem_1_1_dqcZ_nonVacuity_unconditional` applies;
-such `T₀` exist over `Spec ℤ` (`corollary_1_2_int_witness_unconditional`). -/
-theorem theorem_1_1_dqcZ_nonVacuity_affine_unconditional
+`X` is quasi-compact and quasi-separated, so
+`exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity` applies;
+such `T₀` exist over `Spec ℤ` (`exists_site_intObject_isAffine_nonempty_unconditional`). -/
+theorem exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity_affine
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (X : AlgebraicSpaces B S hS) (hX : X = Supported.representedSpace T₀) :
     ∃ (T₁ T₂ : Set (points B S hS X.1))
@@ -181,13 +189,14 @@ theorem theorem_1_1_dqcZ_nonVacuity_affine_unconditional
   obtain ⟨hqc, hqs, -, -⟩ :=
     nonVacuity_affine_univ (affineQuasiSeparatedYoneda B S hS) (containsTerminal B) T₀ hT₀
   rw [← hX] at hqc hqs
-  exact theorem_1_1_dqcZ_nonVacuity_unconditional (containsTerminal B) X hqc hqs
+  exact exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity (containsTerminal B) X hqc hqs
 
 end RelativeFM.SpacesVerified
 
 #print axioms RelativeFM.SpacesVerified.locallySmall_D
 #print axioms RelativeFM.SpacesVerified.locallySmall_dqcZ_unconditional
 #print axioms RelativeFM.SpacesVerified.locallySmall_qcohDerived
-#print axioms RelativeFM.SpacesVerified.theorem_1_1_dqcZ_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_1_dqcZ_nonVacuity_unconditional
-#print axioms RelativeFM.SpacesVerified.theorem_1_1_dqcZ_nonVacuity_affine_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_hom_shift_eq_zero_of_recollement_dqcZ
+#print axioms RelativeFM.SpacesVerified.exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity
+#print axioms
+    RelativeFM.SpacesVerified.exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity_affine

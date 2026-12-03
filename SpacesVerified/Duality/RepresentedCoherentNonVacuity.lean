@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.RepresentedCoherent
 import SpacesVerified.Coherence
@@ -15,7 +18,8 @@ CLAUDE.md, verification step 5, over an affine Noetherian base `S`:
   satisfy every hypothesis of `dplusCoh_representedRightAdjoint`;
 * `exists_compactification_dplusCoh_upperShriek_nonVacuity`: likewise for
   `exists_compactification_dplusCoh_upperShriek`;
-* `lemma_5_15_nonVacuity`: for **Lemma 5.15** (`lemma_5_15`), `f = 𝟙_{h_S}` is a 1-morphism of
+* `upperShriekPreservesDplusCohStatement_holds_nonVacuity`: for **Lemma 5.15**
+  (`upperShriekPreservesDplusCohStatement_holds`), `f = 𝟙_{h_S}` is a 1-morphism of
   `(Sp/S)_{Noeth,sep,fp}` with a compactification, and `E = 0 ∈ D^+_coh`.
 
 A separate file: the imports of `RepresentedCoherent.lean` disturb instance resolution in
@@ -90,11 +94,13 @@ theorem exists_compactification_dplusCoh_upperShriek_nonVacuity (hZ : B.Contains
   exact ⟨hN, hA, hS₀, hft, h0, exists_compactification_dplusCoh_upperShriek hZ
     (𝟙 (baseObj B S hS)) hN.1 hN.2.1 (zeroQc _) h0⟩
 
-/-- **Non-vacuity of Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`, `lemma_5_15`),
+/-- **Non-vacuity of Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`,
+`upperShriekPreservesDplusCohStatement_holds`),
 unconditionally: over an affine Noetherian base `S`, `f = 𝟙_{h_S}` is a 1-morphism of
 `(Sp/S)_{Noeth,sep,fp}` with a compactification `c`, `E = 0 ∈ D^+_coh(h_S)`, and the conclusion
 `f^!E ∈ D^+_coh` holds. -/
-theorem lemma_5_15_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsNoetherian S] :
+theorem upperShriekPreservesDplusCohStatement_holds_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    [IsAffine S] [IsNoetherian S] :
     ∃ (hf : IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS)))
       (c : Compactification (𝟙 (baseSpace B S hS))),
       Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj ∧
@@ -107,10 +113,12 @@ theorem lemma_5_15_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [
     (affineQuasiSeparated B S hS) hZ
   have h0 : Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
     Spaces.Coherence.dplusCoh_of_isZero (coherentOfIsZero B S hS) (isZero_zero _)
-  exact ⟨hf, c, h0, lemma_5_15 hZ hf c (zeroQc _) h0⟩
+  exact ⟨hf, c, h0, upperShriekPreservesDplusCohStatement_holds hZ hf c (zeroQc _) h0⟩
 
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.dplusCoh_representedRightAdjoint_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_5_15_nonVacuity
+#print axioms
+    RelativeFM.SpacesVerified.Duality.exists_compactification_dplusCoh_upperShriek_nonVacuity
+#print axioms
+    RelativeFM.SpacesVerified.Duality.upperShriekPreservesDplusCohStatement_holds_nonVacuity

@@ -22,7 +22,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 `isQuasiPerfect_snd_iff_perf_transformOver_obj`, GL26's statement, **conditional on GL26 Lemma 5.4**
 (`lem:neeman2023cor5_10`, the box product of compact generators is a compact generator) in the form
 of its statement `BoxGeneration.BoxObjIsCompactGeneratorQcStatement`, which is proved
-unconditionally in `SpacesVerified` (`SpacesVerified.lemma_5_4_unconditional`); in `Spaces` it is a
+unconditionally in `SpacesVerified`
+(`SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`); in `Spaces` it is a
 hypothesis.  The implication (1) ⇒ (2) (`perf_transformOver_obj_of_isQuasiPerfect_snd`) does not use
 it.
 

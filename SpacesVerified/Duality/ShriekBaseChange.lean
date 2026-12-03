@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.FlatBaseChange
 import SpacesVerified.Duality.Rho
 
@@ -18,9 +21,10 @@ the base change morphism (`shriekBaseChange`) is
 
 `Lj'^*` of the base change map of the cartesian square `(ū, p', p, v)` (Stacks 0E5D).
 
-* `lemma_2_23_shriek_etale`: **case (2) for `v` étale and quasi-affine** (the case GL26 uses,
+* `isIso_shriekBaseChange_app_of_isEtale`: **case (2) for `v` étale and quasi-affine** (the case
+  GL26 uses,
   `lem:upper_shriek_coherent_cohomology`), from `isIso_upperTimesBaseChange_app_of_isEtale`;
-* `lemma_2_23_shriek_open`: case (2) for `v` a quasi-compact open immersion.
+* `isIso_shriekBaseChange_app_of_isOpenImmersion`: case (2) for `v` a quasi-compact open immersion.
 
 Nothing is assumed: every input is an AxiomMath theorem.  Case (2) for any flat `v` is
 `isIso_shriekBaseChange_app_of_isFlat` (`SpacesVerified/Duality/FlatBoundedBaseChange.lean`);
@@ -104,7 +108,7 @@ theorem isIso_shriekBaseChange_app (E : (Spaces.Dqc X).FullSubcategory)
 quasi-affine and `X`, `X'` Noetherian, `Lu^* f^! E ≅ f'^! Lv^* E` (`shriekBaseChange`) for every
 `E ∈ D^+_qc(X)`. -/
 @[paper GL26 "lem:neeman188" "first part (2), v étale quasi-affine"]
-theorem lemma_2_23_shriek_etale (hv : IsEtale B S hS v.hom)
+theorem isIso_shriekBaseChange_app_of_isEtale (hv : IsEtale B S hS v.hom)
     (hvqa : Statements.IsQuasiAffineHom v) (E : (Spaces.Dqc X).FullSubcategory)
     (hE : DplusQc X E.obj) : IsIso ((shriekBaseChange sq c hXN hX'N hvf).app E) :=
   isIso_shriekBaseChange_app sq c hXN hX'N hvf E
@@ -115,7 +119,7 @@ theorem lemma_2_23_shriek_etale (hv : IsEtale B S hS v.hom)
 for `v : X' ⟶ X` a quasi-compact open immersion, `Lu^* f^! E ≅ f'^! Lv^* E` for
 `E ∈ D^+_qc(X)`. -/
 @[paper GL26 "lem:neeman188" "first part (2), v a quasi-compact open immersion"]
-theorem lemma_2_23_shriek_open (hv : IsOpenImmersion B S hS v.hom)
+theorem isIso_shriekBaseChange_app_of_isOpenImmersion (hv : IsOpenImmersion B S hS v.hom)
     (hvqc : IsQuasiCompact B S hS v.hom) (E : (Spaces.Dqc X).FullSubcategory)
     (hE : DplusQc X E.obj) : IsIso ((shriekBaseChange sq c hXN hX'N hvf).app E) :=
   isIso_shriekBaseChange_app sq c hXN hX'N hvf E
@@ -126,5 +130,5 @@ theorem lemma_2_23_shriek_open (hv : IsOpenImmersion B S hS v.hom)
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.shriekBaseChange
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_etale
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_open
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isEtale
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isOpenImmersion

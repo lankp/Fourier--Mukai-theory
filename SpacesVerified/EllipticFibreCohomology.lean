@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.EllipticFibre
 import StacksFrontier.AlgebraicGeometry.Curves.GenusCurve.RiemannRoch
 import StacksFrontier.AlgebraicGeometry.Curves.VanishingResults.DualizingExtension
@@ -47,7 +50,8 @@ abbrev representedZariskiBaseRingHom : k →+* Γ((BigFppfOver.toScheme B S hS).
 
 /-- **The `k`-structure of the global functions of `h_T`**: `k ⟶ Γ(T, 𝒪_T) ≅ Γ(h_T, 𝒪)`. -/
 def representedBaseRingHom :
-    k →+* Stacks.Cohomology.SiteModules.GlobalSectionRing (representedStructureRingSheaf B S hS U) :=
+    k →+* Stacks.Cohomology.SiteModules.GlobalSectionRing (representedStructureRingSheaf B S hS
+        U) :=
   (representedGlobalSectionsRingEquiv U).symm.toRingHom.comp (representedZariskiBaseRingHom U π)
 
 /-- **`Hⁿ(h_T, 𝓕ᵃ) ≅ Hⁿ(T, 𝓕)` as `k`-modules** (Stacks 03DW, 03DX), for `π : T ⟶ Spec k`, `T` the

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.RhoComposite
 import SpacesVerified.Statements
 import StacksFrontier.AlgebraicGeometry.Spaces.NagataCompactification.Nagata
@@ -20,7 +23,8 @@ to the structure `Spaces.Duality.Compactification`:
   `g : Y ⟶ X` with `X`, `Y` quasi-compact and quasi-separated, the data `RhoData f g` defining
   `ρ(f,g)` (GL26 Lemma 2.21, `lem:neeman186`) exist: compactifications of `f`, `g` and of
   `p₁ ∘ j₂`, which is separated (Stacks 03KR) and of finite type;
-* `lemma_2_21_exists`, `lemma_2_21_proper_g_exists`, `lemma_2_21_proper_comp_exists`: GL26
+* `exists_rhoData_isIso_rho_app_of_dplusQc`, `exists_rhoData_isIso_rho_app_of_isProper`,
+  `exists_rhoData_isIso_rho_app_of_isProper_comp`: GL26
   Lemma 2.21, cases (4), (2), (3), for every composable pair of 1-morphisms of
   `(Sp/S)_{Noeth,sep,fp}`: a datum defining `ρ(f,g)` exists, and `ρ(f,g)` is invertible on
   `D^+_qc` (case (4)), on all of `D_qc` for `g` proper (case (2)) or `g ∘ f` proper (case (3)).
@@ -112,46 +116,51 @@ theorem nonempty_rhoData_of_isNoethSepFpHom {Z Y X : AlgebraicSpaces B S hS} {f 
 Theorem 1.8 (iii)): for composable 1-morphisms `f : Z ⟶ Y`, `g : Y ⟶ X` of
 `(Sp/S)_{Noeth,sep,fp}`, compactifications defining `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` exist
 (Nagata, Stacks 0F4D: `nonempty_rhoData`), and for any such datum `ρ(f,g)` is an isomorphism on
-`D^+_qc(X)` (`lemma_2_21_dplus`).  Non-vacuity: `f = g = 𝟙_{h_S}` over an affine Noetherian base
-(`nagata_nonVacuity`, `lemma_2_22_hypotheses_satisfiable_unconditional`).  The other cases of
+`D^+_qc(X)` (`isIso_rho_app_of_dplusQc`).  Non-vacuity: `f = g = 𝟙_{h_S}` over an affine Noetherian
+base
+(`nagata_nonVacuity`, `nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable_unconditional`).
+The other cases of
 Lemma 2.21: (1) `exists_rhoData_isIso_rho_of_hasFiniteTorDimension`,
-(2) `lemma_2_21_proper_g_exists`, (3) `lemma_2_21_proper_comp_exists`. -/
-theorem lemma_2_21_exists {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
+(2) `exists_rhoData_isIso_rho_app_of_isProper`, (3) `exists_rhoData_isIso_rho_app_of_isProper_comp`.
+-/
+theorem exists_rhoData_isIso_rho_app_of_dplusQc {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y
+    ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (hg : IsNoethSepFpHom hZ g) :
     ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory), DplusQc X E.obj →
       IsIso ((rho D hg.noetherian_target hf.noetherian_target).app E) := by
   obtain ⟨D⟩ := nonempty_rhoData_of_isNoethSepFpHom hZ hf hg
-  exact ⟨D, fun E hE => lemma_2_21_dplus D _ _ E hE⟩
+  exact ⟨D, fun E hE => isIso_rho_app_of_dplusQc D _ _ E hE⟩
 
 /-- **Lemma 2.21, case (2), for every composable pair** (`lem:neeman186`): for composable
 1-morphisms `f`, `g` of `(Sp/S)_{Noeth,sep,fp}` with `g` proper, a datum defining `ρ(f,g)` exists
 (`nonempty_rhoData`), and `ρ(f,g)` is an isomorphism on all of `D_qc(X)`
-(`lemma_2_21_proper_g`). -/
-theorem lemma_2_21_proper_g_exists {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
+(`isIso_rho_app_of_isProper`). -/
+theorem exists_rhoData_isIso_rho_app_of_isProper {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y
+    ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (hg : IsNoethSepFpHom hZ g) (hgp : IsProper B S hS g.hom) :
     ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory),
       IsIso ((rho D hg.noetherian_target hf.noetherian_target).app E) := by
   obtain ⟨D⟩ := nonempty_rhoData_of_isNoethSepFpHom hZ hf hg
-  exact ⟨D, fun E => lemma_2_21_proper_g D _ _ hgp E⟩
+  exact ⟨D, fun E => isIso_rho_app_of_isProper D _ _ hgp E⟩
 
 /-- **Lemma 2.21, case (3), for every composable pair** (`lem:neeman186`): for composable
 1-morphisms `f`, `g` of `(Sp/S)_{Noeth,sep,fp}` with `g ∘ f` proper, a datum defining `ρ(f,g)`
 exists (`nonempty_rhoData`), and `ρ(f,g)` is an isomorphism on all of `D_qc(X)`
-(`lemma_2_21_proper_comp`). -/
-theorem lemma_2_21_proper_comp_exists {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y}
+(`isIso_rho_app_of_isProper_comp`). -/
+theorem exists_rhoData_isIso_rho_app_of_isProper_comp {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y}
     {g : Y ⟶ X} (hf : IsNoethSepFpHom hZ f) (hg : IsNoethSepFpHom hZ g)
     (hgfp : IsProper B S hS (f ≫ g).hom) :
     ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory),
       IsIso ((rho D hg.noetherian_target hf.noetherian_target).app E) := by
   obtain ⟨D⟩ := nonempty_rhoData_of_isNoethSepFpHom hZ hf hg
-  exact ⟨D, fun E => lemma_2_21_proper_comp D _ _ hgfp E⟩
+  exact ⟨D, fun E => isIso_rho_app_of_isProper_comp D _ _ hgfp E⟩
 
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_compactification
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData
 #print axioms RelativeFM.SpacesVerified.Duality.isFiniteType_of_isNoethSepFpHom
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_exists
+#print axioms RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_app_of_dplusQc
 #print axioms RelativeFM.SpacesVerified.Duality.nonempty_rhoData_of_isNoethSepFpHom
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_exists
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_exists
+#print axioms RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_app_of_isProper
+#print axioms RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_app_of_isProper_comp

@@ -22,7 +22,7 @@ import SpacesVerified.Supported
 
 Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The results of
 `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean` use only tagged inputs proved in
-`SpacesVerified` and GL26 Lemma 5.4 (`lemma_5_4_unconditional`,
+`SpacesVerified` and GL26 Lemma 5.4 (`boxObjIsCompactGeneratorQcStatement_holds_unconditional`,
 `SpacesVerified/BoxGeneration.lean`):
 
 * **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): `lemma_5_10_unconditional`;
@@ -196,7 +196,8 @@ theorem proposition_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS) (hpp := perfectPullback B S hS)
     (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
     (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS) (h0AEC := tag0AEC B S hS)
-    (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS) (lemma_5_4_unconditional hZ)
+    (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
+        (boxObjIsCompactGeneratorQcStatement_holds_unconditional hZ)
     hS'qc hS'qs hY₁qc hY₁qs hY₂qc hY₂qs E hE
 
 /-- **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`), from GL26 Theorem 1.3
@@ -215,7 +216,8 @@ theorem proposition_6_8_mpr_of_theorem_1_3 (hZ : B.Contains (⊤_ Scheme.{u}))
     Spaces.IsRelativelyPerfect (pullback.fst f₁ f₂) E :=
   Dbcoh.isRelativelyPerfect_of_transformOver_preserves_dbCoh hZ h13 (tag08F3 B S hS)
       (supportedDirectSums B S hS) (tag0GFD B S hS)
-    (stepInputs B S hS) (perfectQcohSupported B S hS) (lemma_5_4_unconditional hZ)
+    (stepInputs B S hS) (perfectQcohSupported B S hS)
+        (boxObjIsCompactGeneratorQcStatement_holds_unconditional hZ)
     (tag08F4 B S hS) (tag08F5 B S hS) (pseudoCoherentPullback B S hS) (tag08IK B S hS)
     (perfectQcoh B S hS) (tag08HP B S hS) (tag073B B S hS)
     (openSubspaceQuasiCompact B S hS) (coherentOfIso B S hS) (tensorIsLE B S hS)

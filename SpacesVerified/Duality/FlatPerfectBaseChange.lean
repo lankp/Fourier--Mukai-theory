@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.UnboundedRestriction
 import SpacesVerified.Duality.FiniteTorDimension
 import SpacesVerified.Duality.PerfectBaseChange
@@ -280,7 +283,8 @@ theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
         ((quasicoherentDerivedModulePullback v').obj K') hYN.1 hu'M hfM)
       (isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect v' _ hgVM K'.obj)
       (isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect u' MV.obj hMV _)
-      (fun E' hE' => (isZero_iff_isZero_obj _).2 (lemma_3_2_unconditional hZ u' hu'qa hWN.1
+      (fun E' hE' => (isZero_iff_isZero_obj _).2
+          (isZero_of_isZero_push_of_isQuasiAffineHom_unconditional hZ u' hu'qa hWN.1
         hWN.2.1 hXVN.2.1 E'.obj E'.property ((isZero_iff_isZero_obj _).1 hE')))
   -- paste (Stacks 0E5F)
   change IsIso ((quasicoherentDerivedRightAdjointBaseChangeMap hZ (sql.paste_horiz sqr)
@@ -369,7 +373,7 @@ theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u
   let φ := (upperTimesBaseChange sq hg hYN.1 hYN.2.1 hvf).app E
   have hφ : IsIso ((pull t').map φ.hom) :=
     Iso.isIso_hom ((ObjectProperty.ι _).mapIso (@asIso _ _ _ _ _ hB))
-  have := lemma_2_14_isIso_unconditional t' ht'f ht's φ.hom
+  have := isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional t' ht'f ht's φ.hom
     ((upperTimes g hg ⋙ pullQc u).obj E).property
     ((pullQc v ⋙ upperTimes f (isQcqsHom_of_isPullback sq hg hYN.1 hYN.2.1)).obj E).property hφ
   have : IsIso ((ObjectProperty.ι (Spaces.Dqc W)).map φ) := this
@@ -387,7 +391,8 @@ target, so it is perfect (Stacks 068B / 069C, `isPerfect_of_hasFiniteTorDimensio
 The other cases of Lemma 2.23 (the first part, case (1); case (2) for a flat `v` that is neither
 étale nor an open immersion) go through Neeman, arXiv:1406.7599, Theorem 6.10
 (`results/swarm/wave15/neeman-thm610.md`); proved here: the first part, case (2), for `v` étale
-quasi-affine or open (`lemma_2_23_shriek_etale`, `lemma_2_23_shriek_open`), the second part,
+quasi-affine or open (`isIso_shriekBaseChange_app_of_isEtale`,
+`isIso_shriekBaseChange_app_of_isOpenImmersion`), the second part,
 case (2), for the same `v` (`isIso_upperTimesBaseChange_app_of_isEtale`,
 `isIso_upperTimesBaseChange_app_of_isOpenImmersion`). -/
 @[paper GL26 "lem:neeman188" "(second part, (1))"]

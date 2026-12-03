@@ -25,7 +25,7 @@ Fix `G` and a compactification `c : f = p ∘ j`, `f^! = Lj^*p^×`.  Both
 coproducts: `Lf^*` and `- ⊗^L G` do (they are left adjoints), and `f^! = Lj^*p^×` does by
 [Nee23, Theorem 6.10], coproduct clause (`preservesCoproducts_upperTimes_comp_pullQc`: `p` is
 proper, `j` étale and `p ∘ j = f` perfect).  `σ(f,-,G)` is invertible at perfect `E`
-(`lemma_2_24_sigma`), hence at every `E` by the localizing argument
+(`isIso_sigma_of_perf`), hence at every `E` by the localizing argument
 (`isIso_of_isIso_app_of_isCompactObject`, Stacks 09SN): the compact objects of `D_qc(X)` are
 the perfect ones.  Nothing is assumed.
 -/
@@ -159,7 +159,7 @@ theorem isIso_sigma_of_isPerfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     infer_instance
   have : IsIso (sigmaLeft c hXN.1 hXN.2.1 G) :=
     isIso_of_isIso_app_of_isCompactObject hXN.1 hXN.2.1 (sigmaLeft c hXN.1 hXN.2.1 G)
-      fun E hE => lemma_2_24_sigma c hXN.1 hXN.2.1 E G
+      fun E hE => isIso_sigma_of_perf c hXN.1 hXN.2.1 E G
         ((isCompactObject_iff_isPerfect X hXN.1 hXN.2.1 E).1 hE)
   exact NatIso.isIso_app_of_isIso (sigmaLeft c hXN.1 hXN.2.1 G) E
 

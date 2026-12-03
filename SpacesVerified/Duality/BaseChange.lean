@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Chi
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityBaseChangeMap
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityRightAdjointBaseChangeAffineTorDimension
@@ -28,7 +31,8 @@ isomorphism (1) if `f` is of finite tor-dimension and `E ∈ D_qc(Z)`, or (2) on
   the invertible mate `Ru_* f^× ≅ g^× Rv_*` of Stacks 0E5B/0E5C, counit of `Lu^* ⊣ Ru_*`).  A flat
   `v` makes `X` and `Y` Tor independent over `Z` (Stacks 08IP, AxiomMath's
   `torIndependent_of_isFlat_left`).
-* `lemma_2_23_times_affine`: **case (2) when `Z` and `Y` are affine**: the base change map is an
+* `isIso_upperTimesBaseChange_app_of_isAffine`: **case (2) when `Z` and `Y` are affine**: the base
+  change map is an
   isomorphism at every `E ∈ D^+_qc(Z)` (Stacks 0E5I (3), AxiomMath's
   `isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_hasFiniteTorDimension`; a flat
   morphism has finite Tor dimension, `HasFiniteTorDimension.of_isFlat`).
@@ -47,7 +51,8 @@ isomorphism (1) if `f` is of finite tor-dimension and `E ∈ D_qc(Z)`, or (2) on
 
 ## Scope
 
-The base `Z` and `Y` of `lemma_2_23_times_affine` are AxiomMath's represented affine schemes
+The base `Z` and `Y` of `isIso_upperTimesBaseChange_app_of_isAffine` are AxiomMath's represented
+affine schemes
 `yoneda.obj U` (`U` an object of the big fppf site whose underlying scheme is affine), the form
 in which AxiomMath states 0E5I; GL26 asks for Noetherian spaces, here only `Z` is required to be
 Noetherian (as in Stacks 0E5I).
@@ -110,7 +115,7 @@ cartesian square `W = X ×_Z Y` with `Z = Spec A` Noetherian and `Y = Spec A'` a
 represented spaces `yoneda.obj U`, `yoneda.obj U'`), `v : Y ⟶ Z` flat and `g : X ⟶ Z` proper, the
 base change map `Lu^* g^× E ⟶ f^× Lv^* E` is an isomorphism for every `E ∈ D^+_qc(Z)`
 (Stacks 0E5I (3)). -/
-theorem lemma_2_23_times_affine {U' U : BigFppfOver B S hS}
+theorem isIso_upperTimesBaseChange_app_of_isAffine {U' U : BigFppfOver B S hS}
     [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
     (v₀ : U' ⟶ U) {X W : AlgebraicSpaces B S hS}
@@ -130,4 +135,4 @@ theorem lemma_2_23_times_affine {U' U : BigFppfOver B S hS}
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_times_affine
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isAffine

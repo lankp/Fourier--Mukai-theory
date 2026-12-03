@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in
+the file LICENSE.
 -/
 import Spaces
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentWeakSerre
@@ -18,7 +19,8 @@ unconditionally.
 | input | Stacks | proved by |
 |---|---|---|
 | `Tag06UQInput` | 06UQ | `AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory` |
-| `Tag08F4Input` | 08F4 | `AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback` |
+| `Tag08F4Input` | 08F4 |
+`AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback` |
 | `Tag08F5Input` | 08F5 | `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor` |
 | `Tag08FAInput` | 08FA (1) | `AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj` |
 

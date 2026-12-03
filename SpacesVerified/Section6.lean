@@ -19,7 +19,7 @@ use GL26 Theorem 1.3, with every input proved:
 
 * the two statement-inputs: `proposition312_3_1` (`PerfOfTensorPointBoundedStatement`, Proposition 3.12
   (3) ⟹ (1), `proposition_3_12_3_1_unconditional`) and `proposition312SomeClosed`
-  (`PerfOfFibreBoundedSomeClosedStatement`, `Lemma39.proposition_3_12_4someclosed_1_unconditional`);
+  (`PerfOfFibreBoundedSomeClosedStatement`, `Lemma39.perf_of_fibreBoundedSomeClosed`);
   `QuasiAffinePushReflectsBoundedStatement` is `lemma_4_4_unconditional`;
 * **Proposition 6.15 (1)** (`prop:reflecting_bounded_pseudocoherence_perfectness1`):
   `prop_6_15_1_unconditional`;
@@ -63,10 +63,10 @@ theorem proposition312_3_1 : PerfOfTensorPointBoundedStatement (B := B) (S := S)
   fun hZ hXqc hXqs hE hpc h => proposition_3_12_3_1_unconditional hZ hXqc hXqs hE hpc h
 
 /-- **Proposition 3.12, `prop:perfectness4_some_closed` ⟹ (1)** as the statement-input of
-`Spaces/Dbcoh/Reflecting.lean`, proved (`Lemma39.proposition_3_12_4someclosed_1_unconditional`). -/
+`Spaces/Dbcoh/Reflecting.lean`, proved (`Lemma39.perf_of_fibreBoundedSomeClosed`). -/
 theorem proposition312SomeClosed : PerfOfFibreBoundedSomeClosedStatement B S hS :=
   fun hZ _ hXqc hXqs _ hE hpc h =>
-    Lemma39.proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc h
+    Lemma39.perf_of_fibreBoundedSomeClosed hZ hXqc hXqs hE hpc h
 
 variable {B S hS}
 

@@ -12,9 +12,10 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHom
 
 * `etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput` (étale pullback commutes with
   `R𝓗om`), proved: AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`;
-* `lemma67Statement : Locus.PerfectLocusIsOpenStatement` (GL26 Lemma 6.7), proved: `lemma_6_7_unconditional`;
+* `lemma67Statement : Locus.PerfectLocusIsOpenStatement` (GL26 Lemma 6.7), proved:
+  `isOpen_setOf_exists_represents_perf_pull`;
 * `lemma32Statement : Conservative.QuasiAffinePushConservativeStatement` (GL26 Lemma 3.2), proved:
-  `lemma_3_2_unconditional`;
+  `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`;
 * **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4): `lemma_8_3_unconditional`
   ((2) ⟹ (1) and all four conditions: `SpacesVerified/Reflexive/Lemma83.lean`);
 * **Proposition 12.8** (`prop:relatively_perfect_locus`): `isOpen_relPerfLocusFst` (over `Y₁`,
@@ -54,14 +55,15 @@ theorem etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput B S hS :=
   fun a ha M K => isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale a ha M K
 
 /-- **Lemma 6.7** (`lem:perfect_locus_open`) as the statement-input of `Spaces/Locus`, proved
-(`lemma_6_7_unconditional`). -/
+(`isOpen_setOf_exists_represents_perf_pull`). -/
 theorem lemma67Statement : Locus.PerfectLocusIsOpenStatement B S hS :=
-  fun hZ _ hN _ hE => Lemma67.lemma_6_7_unconditional hZ hN hE
+  fun hZ _ hN _ hE => Lemma67.isOpen_setOf_exists_represents_perf_pull hZ hN hE
 
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`) as the statement-input of
-`Spaces/Conservative`, proved (`lemma_3_2_unconditional`). -/
+`Spaces/Conservative`, proved (`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`). -/
 theorem lemma32Statement : Conservative.QuasiAffinePushConservativeStatement B S hS :=
-  fun hZ _ _ f hf hYqc hYqs hXqs E hE h => lemma_3_2_unconditional hZ f hf hYqc hYqs hXqs E hE h
+  fun hZ _ _ f hf hYqc hYqs hXqs E hE h => isZero_of_isZero_push_of_isQuasiAffineHom_unconditional
+      hZ f hf hYqc hYqs hXqs E hE h
 
 end Inputs
 
@@ -115,7 +117,7 @@ theorem isOpen_relPerfLocusFst (hZ : B.Contains (⊤_ Scheme.{u}))
     (h06 := tag06UQ B S hS) (h09M8 := tag09M8 B S hS) (h073B := tag073B B S hS)
     (h073B2 := tag073BTwo B S hS) (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
-    (h54 := lemma_5_4_unconditional hZ) (h09JB := tag09JB B S hS)
+    (h54 := boxObjIsCompactGeneratorQcStatement_holds_unconditional hZ) (h09JB := tag09JB B S hS)
     (hZ := hZ) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁) (hf₂ := hf₂) (hfl₂ := hfl₂)
     (hK := hK)
 
@@ -146,7 +148,7 @@ theorem isOpen_relPerfLocusSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     (h06 := tag06UQ B S hS) (h09M8 := tag09M8 B S hS) (h073B := tag073B B S hS)
     (h073B2 := tag073BTwo B S hS) (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
-    (h54 := lemma_5_4_unconditional hZ) (h09JB := tag09JB B S hS)
+    (h54 := boxObjIsCompactGeneratorQcStatement_holds_unconditional hZ) (h09JB := tag09JB B S hS)
     (hZ := hZ) (f₁ := f₁) (f₂ := f₂) (hS' := hS') (hf₁ := hf₁) (hfl₁ := hfl₁) (hf₂ := hf₂)
     (hK := hK)
 

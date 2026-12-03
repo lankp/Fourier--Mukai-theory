@@ -128,7 +128,8 @@ theorem isOpen_FMLocus_fmLocus_and_preimage_eq_unconditional :
     (h94 := BaseChangeAdjoints.rightAdjointPreservesDbCoh_unconditional B S hS)
     (h29 := PointsSupport.lemma_2_9_unconditional (B := B) (S := S) (hS := hS))
     (h312c := Section6.proposition312SomeClosed B S hS) (h67 := Section6.lemma67Statement B S hS)
-    (h0GFD := tag0GFD B S hS) (h54 := fun hZ => lemma_5_4_unconditional hZ)
+    (h0GFD := tag0GFD B S hS) (h54 := fun hZ =>
+        boxObjIsCompactGeneratorQcStatement_holds_unconditional hZ)
     (h09JB := tag09JB B S hS)
     (h14 := Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional (B := B) (S := S)
         (hS := hS))
@@ -202,7 +203,7 @@ theorem isOpen_FMLocus_and_preimage_FMLocus_eq (hZ : B.Contains (⊤_ Scheme.{u}
     (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsuppT := supportTriangulated B S hS) (h08F3 := tag08F3 B S hS) (h0AEC := tag0AEC B S hS)
     (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
-    (h54 := lemma_5_4_unconditional hZ) (h09JB := tag09JB B S hS)
+    (h54 := boxObjIsCompactGeneratorQcStatement_holds_unconditional hZ) (h09JB := tag09JB B S hS)
     (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IR := tag08IR B S hS) (hsrc := quasiCompactSource B S hS)
     (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)

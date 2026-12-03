@@ -340,7 +340,7 @@ the cube obtained by base change along `t` (`FMCube`) with `p₂ = f'₁ : Y₁ 
 quasi-compact and quasi-separated, and `K ∈ D_qc(Y₁ ×_S Y₂)`, `α^K : L t₂^* ∘ Φ_K ⟶
 Φ_{L(t')^*K} ∘ L t₁^*` is invertible at every object of `D_qc(Y₁)`: the hypotheses of the lemma,
 with the tagged inputs 0A1K/08IR (`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5.
-The unconditional form is `SpacesVerified.lemma_6_11_unconditional`. -/
+The unconditional form is `SpacesVerified.isIso_alpha_app_of_isFlat_unconditional`. -/
 theorem isIso_alpha_app_of_isFlat (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hfl : IsFlat B S hS C.f'₁.hom)
     (hqc : IsQuasiCompact B S hS C.f'₁.hom) (hqs : IsQuasiSeparated B S hS C.f'₁.hom)

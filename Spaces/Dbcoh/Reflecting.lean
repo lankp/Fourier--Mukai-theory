@@ -179,7 +179,7 @@ open RelativeFM.Spaces.Perfectness RelativeFM.Spaces.Properness
 is perfect.  **Not proved** in `Spaces` (it needs GL26 Lemma 3.9 and Proposition 3.12 (4) ⇒ (1),
 whose chart model is outside the import closure, `Spaces/Perfectness/Proposition.lean`); it is a
 hypothesis of Proposition 6.15 (2), (3) here.  Its binders are those of
-`RelativeFM.SpacesVerified.Lemma39.proposition_3_12_4someclosed_1_unconditional`
+`RelativeFM.SpacesVerified.Lemma39.perf_of_fibreBoundedSomeClosed`
 (`SpacesVerified/Lemma39.lean`, unconditional), which therefore discharges it verbatim. -/
 def PerfOfFibreBoundedSomeClosedStatement (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) : Prop :=

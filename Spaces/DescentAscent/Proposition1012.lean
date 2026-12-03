@@ -58,7 +58,8 @@ adjoint of `Φ_{L(t')^*K}` is invertible when `Φ_K` is fully faithful (resp. an
 * Proposition 10.12 takes GL26's hypotheses (`K ∈ D_qc` pseudo-coherent, relatively perfect over
   each `Y_i`, `t` quasi-affine, Setup 2.20).
 * Lemma 3.2 is a premise `Conservative.QuasiAffinePushConservativeStatement`, stated as
-  `SpacesVerified.lemma_3_2_unconditional` proves it (no quasi-compactness of `X`).
+  `SpacesVerified.isZero_of_isZero_push_of_isQuasiAffineHom_unconditional` proves it (no
+  quasi-compactness of `X`).
 
 ## Inputs
 

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.RhoProper
 
 /-!
@@ -222,7 +225,7 @@ include hXN hYN in
 /-- **Lemma 2.21, case (3)** (`lem:neeman186`; Neeman 2023, Theorem 1.8 (iii)): for `g ∘ f`
 proper, `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` is an isomorphism on all of `D_qc(X)`. -/
 @[paper GL26 "lem:neeman186" "(3)"]
-theorem lemma_2_21_proper_comp (hgf : IsProper B S hS (f ≫ g).hom)
+theorem isIso_rho_app_of_isProper_comp (hgf : IsProper B S hS (f ≫ g).hom)
     (E : (Spaces.Dqc X).FullSubcategory) : IsIso ((rho D hXN hYN).app E) := by
   have hF := D.facts hXN hYN
   have hp₂ := pQcqs hZ D.c₂ hXN.1 hXN.2.1
@@ -302,4 +305,4 @@ end RelativeFM.SpacesVerified.Duality
 #print axioms RelativeFM.SpacesVerified.Duality.hom_eq_zero_of_supported
 #print axioms RelativeFM.SpacesVerified.Duality.isZero_upperTimes_of_range_subset
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_pull_upperTimesBaseChange_app_of_isZero
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isProper_comp

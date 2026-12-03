@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.PerfectLocality
 import SpacesVerified.Perfectness
 import SpacesVerified.Supported
@@ -24,13 +27,14 @@ Guisado Villalgordo–Lank (GL26), §3:
 * **Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`): for `X` quasi-compact
   quasi-separated, `p ∈ |X|` and `E ∈ D^b_qc(X)` pseudo-coherent, `Li^*E ∈ D^b_coh(k)` for
   some representative `i` of `p` iff `Lt^*E ∈ D^b_coh(L)` for every representative `t` of every
-  generalization of `p` (`lemma_3_9_unconditional`, by GL26's own argument, steps 1–7 in its
+  generalization of `p` (`exists_dbCoh_pull_iff_forall_generalization`, by GL26's own argument,
+  steps 1–7 in its
   docstring);
 * **Proposition 3.12** (`prop:perfectness`), the closed-point variants ⇒ (1)
   (`prop:perfectness4_some_closed`, `prop:perfectness4_any_closed` ⇒ `prop:perfectness1`):
-  `proposition_3_12_4someclosed_1_unconditional`, `proposition_3_12_4closed_1_unconditional`,
+  `perf_of_fibreBoundedSomeClosed`, `perf_of_fibreBoundedClosed`,
   through GL26 Remark 3.11 (`rmk:topological_fact_for_stacks`, `exists_isClosedPt_mem_closure`);
-* non-vacuity: `lemma_3_9_nonVacuity`.
+* non-vacuity: `exists_dbCoh_pull_iff_forall_generalization_nonVacuity`.
 
 The algebra of steps 4–6 (Stacks 068W at a prime, base change of perfect complexes) is in the
 section `Algebra`; the comparison of derived fibres with the derived sections of an affine chart
@@ -267,11 +271,13 @@ theorem isZero_homology_pull_chartRepresentative_iff (E : Spaces.D B S hS X)
   refine (((DerivedCategory.homologyFunctor _ n).mapIso (e' ≪≫ e)).isZero_iff).trans
     ((e₄.isZero_iff).trans ((isZero_representedAffineAssociated_obj_iff B S hS _ _).trans ?_))
   have hψ : (representedAffineCommRingCatHom B S hS r.value).hom =
-      ((Scheme.ΓSpecIso (.of (chartResidueField U z))).commRingCatIsoToRingEquiv.symm.toRingHom).comp
+      ((Scheme.ΓSpecIso (.of (chartResidueField U
+          z))).commRingCatIsoToRingEquiv.symm.toRingHom).comp
         (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U z)) :=
     congrArg CommRingCat.Hom.hom (chartResidueMap_appTop U z)
   exact (congrArg (fun φ => IsZero ((DerivedCategory.homologyFunctor _ n).obj
-      ((totalDerivedExtensionScalars.{u, u, u} φ).functor.obj (chartSections U E)))) hψ).to_iff.trans
+      ((totalDerivedExtensionScalars.{u, u, u} φ).functor.obj (chartSections U E))))
+          hψ).to_iff.trans
     (isZero_homology_comp_ringEquiv _ _ _ n)
 
 /-- `RΓ(U, u^*E)` is pseudo-coherent when `E` is (AxiomMath's
@@ -383,7 +389,8 @@ Proof (GL26's, steps 1–7):
 Steps 4–6 are carried out on the rings `R → R_u → R_v → κ(v)` of the chart rather than on the
 spaces `Spec 𝒪_{U,u}`, `Spec 𝒪_{U,v}`, `Spec κ(v)`; they are the same derived base changes. -/
 @[paper GL26 "lem:pullback_is_perfect_iff_closed_pt"]
-theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+theorem exists_dbCoh_pull_iff_forall_generalization (hZ : B.Contains (⊤_ Scheme.{u})) {X :
+    AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (p : Pts X) (E : D B S hS X) (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) :
@@ -396,7 +403,8 @@ theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
     -- step 1: an étale presentation by an affine scheme, and `u` over `p`
     obtain ⟨A, _, hA, gA, φ, hφe, hφs⟩ :=
       exists_specFppfOver_surjective_etale_chart B S hS X hXqc
-    let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk φ.hom, isEtaleChart_of_isEtale B S hS φ.hom hφe⟩
+    let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk φ.hom, isEtaleChart_of_isEtale B S hS
+        φ.hom hφe⟩
     have : IsAffine (chartScheme U) := inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
     let T := (SmallEtale.toOver B S hS X.1).obj U
     obtain ⟨w, hw⟩ := hφs p
@@ -483,34 +491,37 @@ pseudo-coherent, if every closed point has a representative `i` with `Li^*E ∈ 
 then `E` is perfect.  Every point `q` is a generalization of a closed point `p`
 (`exists_isClosedPt_mem_closure`), so Lemma 3.9 at `p` bounds the derived fibres at `q`, and
 (4) ⇒ (1) concludes (`proposition_3_12_4_1_unconditional`). -/
-theorem proposition_3_12_4someclosed_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem perf_of_fibreBoundedSomeClosed (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
-    (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedSomeClosed X E) : Spaces.Perf X E := by
+    (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedSomeClosed X E) : Spaces.Perf X E :=
+        by
   refine proposition_3_12_4_1_unconditional hXqc hE hpc fun x => ?_
   obtain ⟨p, hp, hpq⟩ := exists_isClosedPt_mem_closure hZ hXqc hXqs x.point
   obtain ⟨i, hi, hib⟩ := h p hp
   have hic : DbCoh i.space ((pull i.hom).obj E) := ⟨hib, pseudoCoherentPullback B S hS i.hom E hpc⟩
-  exact ((lemma_3_9_unconditional hZ hXqc hXqs p E hE hpc).1 ⟨i, hi, hic⟩ x.point hpq x
+  exact ((exists_dbCoh_pull_iff_forall_generalization hZ hXqc hXqs p E hE hpc).1 ⟨i, hi, hic⟩
+      x.point hpq x
     rfl).1
 
 /-- **Proposition 3.12, the other closed-point variant ⇒ (1)** (`prop:perfectness4_any_closed` ⇒
 `prop:perfectness1`), unconditional: if every representative of every closed point has a bounded
 derived fibre, `E` is perfect (via `fibreBoundedSomeClosed_of_fibreBoundedClosed`). -/
-theorem proposition_3_12_4closed_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem perf_of_fibreBoundedClosed (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedClosed X E) : Spaces.Perf X E :=
-  proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc
+  perf_of_fibreBoundedSomeClosed hZ hXqc hXqs hE hpc
     (Perfectness.fibreBoundedSomeClosed_of_fibreBoundedClosed h)
 
 /-- **Non-vacuity of Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`) and of the closed-point
 variants of Proposition 3.12: a represented affine space `X = h_{T₀}` with a point `z` is
 quasi-compact and quasi-separated, has a closed point `p` (a specialization of `z`,
 `exists_isClosedPt_mem_closure`), and `E = 0` is in `D^b_qc(X)` and pseudo-coherent.  So all
-hypotheses of `lemma_3_9_unconditional`, `proposition_3_12_4someclosed_1_unconditional` and
-`proposition_3_12_4closed_1_unconditional` hold (e.g. for `T₀ = Spec k`, a field in the site). -/
-theorem lemma_3_9_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
+hypotheses of `exists_dbCoh_pull_iff_forall_generalization`, `perf_of_fibreBoundedSomeClosed` and
+`perf_of_fibreBoundedClosed` hold (e.g. for `T₀ = Spec k`, a field in the site). -/
+theorem exists_dbCoh_pull_iff_forall_generalization_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    (T₀ : BigFppfOver B S hS)
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (z : (BigFppfOver.toScheme B S hS).obj T₀) :
     IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1 ∧
@@ -523,7 +534,8 @@ theorem lemma_3_9_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppf
     Supported.nonVacuity_affine_univ (affineQuasiSeparatedYoneda B S hS) hZ T₀ hT₀
   obtain ⟨p, hp, -⟩ := exists_isClosedPt_mem_closure hZ hqc hqs
     ((pointsEquivScheme B S hS T₀).symm z)
-  exact ⟨hqc, hqs, ⟨p, hp⟩, Dbqc_of_isZero (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero _)⟩
+  exact ⟨hqc, hqs, ⟨p, hp⟩, Dbqc_of_isZero (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero
+      _)⟩
 
 end Main
 

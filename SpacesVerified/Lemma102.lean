@@ -119,7 +119,7 @@ variable {hZ : B.Contains (⊤_ Scheme.{u})} {X Y Z : Sp B S hS hZ} (f : X ⟶ Y
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `Lf^*` is triangulated on
 `D_qc`. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, f^*)"]
-theorem lemma_2_13_delta_pull_unconditional :
+theorem dqcRestriction_pull_isTriangulated_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).pull f).IsTriangulated :=
   dqcRestriction_pull_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS) f
@@ -127,7 +127,7 @@ theorem lemma_2_13_delta_pull_unconditional :
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `Rf_*` is triangulated on
 `D_qc`. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, f_*)"]
-theorem lemma_2_13_delta_push_unconditional :
+theorem dqcRestriction_push_isTriangulated_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).push f).IsTriangulated :=
   dqcRestriction_push_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS) f
@@ -135,7 +135,7 @@ theorem lemma_2_13_delta_push_unconditional :
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `Lf^* ⊣ Rf_*` on `D_qc`
 commutes with the shifts. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, adjunction)"]
-theorem lemma_2_13_delta_adj_unconditional :
+theorem dqcRestriction_adj_commShift_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).adj f).CommShift ℤ :=
   dqcRestriction_adj_commShift hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS) f
@@ -143,7 +143,7 @@ theorem lemma_2_13_delta_adj_unconditional :
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `L(f ≫ g)^* ≅ Lf^* Lg^*`
 on `D_qc` is a `Δ`-isomorphism. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, d_{f,g})"]
-theorem lemma_2_13_delta_pullComp_unconditional :
+theorem dqcRestriction_pullComp_hom_commShift_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp f g).hom ℤ :=
   dqcRestriction_pullComp_hom_commShift hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS) f g
@@ -151,7 +151,7 @@ theorem lemma_2_13_delta_pullComp_unconditional :
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `L(𝟙)^* ≅ 𝟭` on `D_qc` is
 a `Δ`-isomorphism. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, d for identities)"]
-theorem lemma_2_13_delta_pullId_unconditional (X : Sp B S hS hZ) :
+theorem dqcRestriction_pullId_hom_commShift_unconditional (X : Sp B S hS hZ) :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).pullId X).hom ℤ :=
   dqcRestriction_pullId_hom_commShift hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS) X
@@ -159,7 +159,7 @@ theorem lemma_2_13_delta_pullId_unconditional (X : Sp B S hS hZ) :
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `R(f ≫ g)_* ≅ Rg_* Rf_*`
 on `D_qc` is a `Δ`-isomorphism. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, c_{f,g})"]
-theorem lemma_2_13_delta_pushComp_unconditional :
+theorem dqc_pushComp_hom_commShift_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift (((dqc hZ (tag08F4 B S hS) (tag08FA B S hS)).pushComp f g).hom :
       (dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).push (f ≫ g) ⟶
@@ -170,7 +170,7 @@ theorem lemma_2_13_delta_pushComp_unconditional :
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `R(𝟙)_* ≅ 𝟭` on `D_qc` is
 a `Δ`-isomorphism. -/
 @[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, c for identities)"]
-theorem lemma_2_13_delta_pushId_unconditional (X : Sp B S hS hZ) :
+theorem dqc_pushId_hom_commShift_unconditional (X : Sp B S hS hZ) :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift (((dqc hZ (tag08F4 B S hS) (tag08FA B S hS)).pushId X).hom :
       (dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).push (𝟙 X) ⟶

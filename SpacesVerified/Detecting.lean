@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Discharge
 import SpacesVerified.Supported
@@ -394,4 +397,5 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.tStructureEquivalent_stdT_unconditional
 #print axioms RelativeFM.SpacesVerified.detectsBelowUniformly_stdT_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_unconditional
-#print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_general_unconditional
+#print axioms
+    RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_general_unconditional
