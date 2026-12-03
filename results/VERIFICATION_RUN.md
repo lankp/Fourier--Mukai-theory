@@ -3,7 +3,7 @@
 Written by `scripts/verify_all.sh --full`; do not edit by hand.
 Procedure: [`VERIFICATION.md`](VERIFICATION.md), "End-to-end run".
 
-Commit `a810c34c4ac7127bca8e8fc4ff7b9239d472bc66`, 2026-12-03T13:28:15Z.
+Commit `dfbf93b3d3e23db71ce73dac57a4711ccc991dc9`, 2026-12-03T21:04:48Z.
 
 | step | check | result | counts |
 |---|---|---|---|
@@ -12,15 +12,15 @@ Commit `a810c34c4ac7127bca8e8fc4ff7b9239d472bc66`, 2026-12-03T13:28:15Z.
 | 3 | axioms | PASS | audit-FourierMukai: 250 declarations, 0 outside the three axioms, 0 sorryAx; audit-Spaces: 1500 declarations, 0 outside the three axioms, 0 sorryAx; statement-check-StatementCheck: 18 declarations, 0 outside the three axioms, 0 sorryAx; statement-check-StatementCheckSpaces: 15 declarations, 0 outside the three axioms, 0 sorryAx; statement-check-StatementCheckVerified: 668 declarations, 0 outside the three axioms, 0 sorryAx |
 | 3 | sources | PASS | scan: 0 forbidden construct(s) |
 | 4 | statements | PASS | default: identical; --spaces: identical; --verified: identical |
-| 5 | tags | PASS | 403 tag(s) from FourierMukai, WeakApprox, Spaces, SpacesVerified; 14 source(s), 204 numbered environment(s) in 2 TeX source(s); 0 unknown key, 0 bad label, 0 duplicate, 0 untagged, 0 unlabelled |
+| 5 | tags | PASS | 406 tag(s) from FourierMukai, WeakApprox, Spaces, SpacesVerified; 14 source(s), 204 numbered environment(s) in 2 TeX source(s); 0 unknown key, 0 bad label, 0 duplicate, 0 untagged, 0 unlabelled |
 | 5 | inputs | PASS | inputs: 189 propositions, 189 proved, 0 open, 0 unaccounted |
-| 5 | docs | PASS | check_docs: 0 problem(s) in 21 Markdown files |
+| 5 | docs | PASS | check_docs: 0 problem(s) in 19 Markdown files |
 
 ## Versions
 
 ```
-commit a810c34c4ac7127bca8e8fc4ff7b9239d472bc66 (tracked files modified: 0)
-date 2026-12-03T13:28:15Z
+commit dfbf93b3d3e23db71ce73dac57a4711ccc991dc9 (tracked files modified: 0)
+date 2026-12-03T21:04:48Z
 lean-toolchain leanprover/lean4:v4.35.0
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
