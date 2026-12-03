@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import WeakApprox.CompactVanishing
 
 /-!
@@ -29,12 +32,39 @@ Stacks Tag 09MB, not Neeman's Theorem 3.2.
 article and the statement occurs with proof.  arXiv is used as the accessible
 primary text, not as evidence of journal publication.
 
-| input | exact scheme theorem | hypotheses | status |
-|---|---|---|---|
-| (i) weak approximation | Amnon Neeman, *Bounded t-structures on the category of perfect complexes*, Theorem 3.2(iv): `D_qc,Z(X)` is weakly approximable | `X` qcqs, `Z` closed with qc complement; take `Z=X` for `D_qc(X)` | **Published and proved**, Acta Math. 233 (2024), no. 2, 239--284, DOI `10.4310/ACTA.2024.v233.n2.a2`; final published arXiv text: https://arxiv.org/html/2202.08861v4#S3.Thmtheorem2 |
-| (ii.a) compacts | Stacks Project, Tag 0AED (Lemma 75.16.3): an object of `D_QCoh,T(O_X)` is compact **iff** it is perfect as an object of `D(O_X)`.  The easy direction is Tag 09M8 (Proposition 75.16.1, perfect objects are compact); the converse uses the perfect compact generator of Tag 0AEC and the generator theorem Tag 09SR | `X` qcqs algebraic space over a scheme, `T` closed with quasi-compact complement; take `T = |X|` for all of `D_qc(X)` | **Published with proof**, https://stacks.math.columbia.edu/tag/0AED (with Tags 09M8, 0AEC, 09SR), which is the textbook form of Neeman, Theorem 3.2(i) |
-| (ii.b) one generator | Stacks Project, Tag 0AEC (Lemma 75.15.6): there is a generator of `D_QCoh,T(O_X)` which is a perfect complex; it is compact by Tag 09M8 and it generates the compacts by Tag 09SR | qcqs; `T` closed with quasi-compact complement | **Published with proof**, https://stacks.math.columbia.edu/tag/0AEC (with Tags 09M8, 09SR), the textbook form of Neeman, Theorem 3.2(ii) |
-| (iii) eventual Hom zero | Stacks Project, Tag 09MB (Lemma 75.17.2): for a perfect `K` there are integers `a ≤ b` with `Hom(K,L) = 0` for every `L ∈ D_QCoh` whose cohomology sheaves vanish in degrees `[a,b]`, and `Ext^n(K,L) = 0` for all but finitely many `n` when `L` is bounded.  With Tag 0AED (compacts are perfect) and Tag 0BCJ (perfect complexes have bounded cohomology), this gives `Hom(G,G'[n]) = 0` for `n ≫ 0` | qcqs; also gives the supported statement because compacts of `D_QCoh,T` are perfect on `X` (Tag 0AED) and the subcategory is full | **Published with proof**, https://stacks.math.columbia.edu/tag/09MB.  It is not accurate to attribute (iii) to Neeman's Theorem 3.2 alone |
+* (i) weak approximation.
+  - *exact scheme theorem*: Amnon Neeman, *Bounded t-structures on the category of perfect
+    complexes*, Theorem 3.2(iv): `D_qc,Z(X)` is weakly approximable.
+  - *hypotheses*: `X` qcqs, `Z` closed with qc complement; take `Z=X` for `D_qc(X)`.
+  - *status*: **Published and proved**, Acta Math. 233 (2024), no. 2, 239--284, DOI
+    `10.4310/ACTA.2024.v233.n2.a2`; final published arXiv text:
+    https://arxiv.org/html/2202.08861v4#S3.Thmtheorem2
+* (ii.a) compacts.
+  - *exact scheme theorem*: Stacks Project, Tag 0AED (Lemma 75.16.3): an object of `D_QCoh,T(O_X)`
+    is compact **iff** it is perfect as an object of `D(O_X)`. The easy direction is Tag 09M8
+    (Proposition 75.16.1, perfect objects are compact); the converse uses the perfect compact
+    generator of Tag 0AEC and the generator theorem Tag 09SR.
+  - *hypotheses*: `X` qcqs algebraic space over a scheme, `T` closed with quasi-compact complement;
+    take `T = |X|` for all of `D_qc(X)`.
+  - *status*: **Published with proof**, https://stacks.math.columbia.edu/tag/0AED (with Tags 09M8,
+    0AEC, 09SR), which is the textbook form of Neeman, Theorem 3.2(i).
+* (ii.b) one generator.
+  - *exact scheme theorem*: Stacks Project, Tag 0AEC (Lemma 75.15.6): there is a generator of
+    `D_QCoh,T(O_X)` which is a perfect complex; it is compact by Tag 09M8 and it generates the
+    compacts by Tag 09SR.
+  - *hypotheses*: qcqs; `T` closed with quasi-compact complement.
+  - *status*: **Published with proof**, https://stacks.math.columbia.edu/tag/0AEC (with Tags 09M8,
+    09SR), the textbook form of Neeman, Theorem 3.2(ii).
+* (iii) eventual Hom zero.
+  - *exact scheme theorem*: Stacks Project, Tag 09MB (Lemma 75.17.2): for a perfect `K` there are
+    integers `a ≤ b` with `Hom(K,L) = 0` for every `L ∈ D_QCoh` whose cohomology sheaves vanish in
+    degrees `[a,b]`, and `Ext^n(K,L) = 0` for all but finitely many `n` when `L` is bounded. With
+    Tag 0AED (compacts are perfect) and Tag 0BCJ (perfect complexes have bounded cohomology), this
+    gives `Hom(G,G'[n]) = 0` for `n ≫ 0`.
+  - *hypotheses*: qcqs; also gives the supported statement because compacts of `D_QCoh,T` are
+    perfect on `X` (Tag 0AED) and the subcategory is full.
+  - *status*: **Published with proof**, https://stacks.math.columbia.edu/tag/09MB. It is not
+    accurate to attribute (iii) to Neeman's Theorem 3.2 alone.
 
 For (iii), the proof is literally two lines.  Compacts `G,G'` are perfect by
 Tag 0AED, and a perfect complex has bounded cohomology by Tag 0BCJ.  If
@@ -68,17 +98,57 @@ The local source file was read directly.  Searches for the internal labels
 were cross-checked against the main text rather than inferring dependencies
 from theorem names.
 
-| GL26 location | use of (i)--(iii) and other inputs | scheme replacement / status |
-|---|---|---|
-| §2, Example 2.2 | compact = perfect and a classical compact generator; supported generation cites Rouquier | Stacks Tags 0AED and 0AEC, or Neeman 3.2(i,ii); published |
-| Remark 2.6 (`rmk:equivalences_induced`) | assumes `D_qc(Y_i)` weakly approximable **and coherent**, then CHNS Theorem B gives equivalence on `D_qc ⇒ D^-_coh ⇒ D^b_coh ⇒ Perf`; the return implication uses a coproduct-preserving right adjoint and compacts | Neeman 3.2(iii,iv) gives the weak/preferred parts.  Coherence for qcqs coherent schemes (in particular Noetherian) is Neeman, arXiv:1806.06471v2, Example 5.4 (**preprint**, no journal reference on the abstract page): https://arxiv.org/html/1806.06471v2#S5.Thmtheorem4 .  CHNS Theorem B is Canonaco--Haesemeyer--Neeman--Stellari, arXiv:2402.04605v1 (**preprint**, no journal reference on the abstract page): https://arxiv.org/abs/2402.04605 .  The right-adjoint/compact input is Neeman, *The Grothendieck duality theorem via Bousfield's techniques and Brown representability*, JAMS 9 (1996), Theorem 5.1 (published) |
-| §10, Lemma 10.9 (`lem:equivalences_induced`) | alternative generation proof of `(D_qc ⇔ D^b_coh ⇔ Perf)` under relative-perfect hypotheses | weak approximability is expressly **not used**; Remark 2.6 itself says so.  Compact generation remains |
-| §12, Definition 12.1 | defines the loci only | no approximability input |
-| §12, Theorem 12.3 and Proposition 12.8 | chooses compact generators and identifies compacts with perfect complexes to detect relative perfection and openness | covered by Stacks Tags 0AED / 0AEC (or Neeman 3.2(i,ii)); no eventual-vanishing step |
-| §12, Theorem 12.9 (`thm:fm_locus_weak_approx`) | through Remark 2.7 (`rem:rel_perfect_is_free`), an equivalence on any decorated category forces the kernel to be relatively perfect.  This puts `FM(E)` inside the open relative-perfect locus; Theorem 12.3 finishes | weak approximability **is used** (together with coherence and CHNS B via Remark 2.6).  Compact generation is also used.  There is no direct use of eventual Hom vanishing |
-| Theorem 1.2(1) (`thm:fm_locus`) | is exactly Theorem 12.9(1) | therefore (i) and (ii) are genuinely used, indirectly as above; (iii) is not directly used |
-| Appendix A, Lemmas `lem:BNP_weak_version_for_glueing` and `lem:etale_nbhd_preferred_class` | the gluing hypothesis includes eventual self-Hom vanishing, and the second proof asserts it for a perfect compact generator (with the paper's negative-shift convention) | covered by the same boundedness argument, but this is not a dependency of Theorem 1.2(1) |
-| Appendix A, Lemma `lem:preferred_eq_class` | proves the standard `t`-structure is preferred first on the schematic locus, then by algebraic-space induction | Neeman 3.2(iii) is the scheme base case.  The whole induction disappears if only schemes are being formalized |
+* §2, Example 2.2.
+  - *use of (i)--(iii) and other inputs*: compact = perfect and a classical compact generator;
+    supported generation cites Rouquier.
+  - *scheme replacement / status*: Stacks Tags 0AED and 0AEC, or Neeman 3.2(i,ii); published.
+* Remark 2.6 (`rmk:equivalences_induced`).
+  - *use of (i)--(iii) and other inputs*: assumes `D_qc(Y_i)` weakly approximable **and coherent**,
+    then CHNS Theorem B gives equivalence on `D_qc ⇒ D^-_coh ⇒ D^b_coh ⇒ Perf`; the return
+    implication uses a coproduct-preserving right adjoint and compacts.
+  - *scheme replacement / status*: Neeman 3.2(iii,iv) gives the weak/preferred parts. Coherence for
+    qcqs coherent schemes (in particular Noetherian) is Neeman, arXiv:1806.06471v2, Example 5.4
+    (**preprint**, no journal reference on the abstract page):
+    https://arxiv.org/html/1806.06471v2#S5.Thmtheorem4 . CHNS Theorem B is
+    Canonaco--Haesemeyer--Neeman--Stellari, arXiv:2402.04605v1 (**preprint**, no journal reference
+    on the abstract page): https://arxiv.org/abs/2402.04605 . The right-adjoint/compact input is
+    Neeman, *The Grothendieck duality theorem via Bousfield's techniques and Brown
+    representability*, JAMS 9 (1996), Theorem 5.1 (published).
+* §10, Lemma 10.9 (`lem:equivalences_induced`).
+  - *use of (i)--(iii) and other inputs*: alternative generation proof of `(D_qc ⇔ D^b_coh ⇔ Perf)`
+    under relative-perfect hypotheses.
+  - *scheme replacement / status*: weak approximability is expressly **not used**; Remark 2.6 itself
+    says so. Compact generation remains.
+* §12, Definition 12.1.
+  - *use of (i)--(iii) and other inputs*: defines the loci only.
+  - *scheme replacement / status*: no approximability input.
+* §12, Theorem 12.3 and Proposition 12.8.
+  - *use of (i)--(iii) and other inputs*: chooses compact generators and identifies compacts with
+    perfect complexes to detect relative perfection and openness.
+  - *scheme replacement / status*: covered by Stacks Tags 0AED / 0AEC (or Neeman 3.2(i,ii)); no
+    eventual-vanishing step.
+* §12, Theorem 12.9 (`thm:fm_locus_weak_approx`).
+  - *use of (i)--(iii) and other inputs*: through Remark 2.7 (`rem:rel_perfect_is_free`), an
+    equivalence on any decorated category forces the kernel to be relatively perfect. This puts
+    `FM(E)` inside the open relative-perfect locus; Theorem 12.3 finishes.
+  - *scheme replacement / status*: weak approximability **is used** (together with coherence and
+    CHNS B via Remark 2.6). Compact generation is also used. There is no direct use of eventual Hom
+    vanishing.
+* Theorem 1.2(1) (`thm:fm_locus`).
+  - *use of (i)--(iii) and other inputs*: is exactly Theorem 12.9(1).
+  - *scheme replacement / status*: therefore (i) and (ii) are genuinely used, indirectly as above;
+    (iii) is not directly used.
+* Appendix A, Lemmas `lem:BNP_weak_version_for_glueing` and `lem:etale_nbhd_preferred_class`.
+  - *use of (i)--(iii) and other inputs*: the gluing hypothesis includes eventual self-Hom
+    vanishing, and the second proof asserts it for a perfect compact generator (with the paper's
+    negative-shift convention).
+  - *scheme replacement / status*: covered by the same boundedness argument, but this is not a
+    dependency of Theorem 1.2(1).
+* Appendix A, Lemma `lem:preferred_eq_class`.
+  - *use of (i)--(iii) and other inputs*: proves the standard `t`-structure is preferred first on
+    the schematic locus, then by algebraic-space induction.
+  - *scheme replacement / status*: Neeman 3.2(iii) is the scheme base case. The whole induction
+    disappears if only schemes are being formalized.
 
 The paper's `cor:weak_approx_spaces` is in **LP**, not GL26.  LP Corollary 1.2
 is the arXiv preprint https://arxiv.org/html/2610.22161v1#S1.Thmtheorem2 .  Its

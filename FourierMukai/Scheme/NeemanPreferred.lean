@@ -62,10 +62,10 @@ lemma exists_nonzero_derivedHom_of_nonzero_homology_map
     (α : P ⟶ K.homology i) (hα : α ≠ 0) :
     ∃ f : DerivedCategory.Q.obj ((CochainComplex.singleFunctor C i).obj P) ⟶
       DerivedCategory.Q.obj (K⟦(0 : ℤ)⟧), f ≠ 0 := by
-  letI (n : ℤ) : Projective (((CochainComplex.singleFunctor C i).obj P).X n) := by
+  let (n : ℤ) : Projective (((CochainComplex.singleFunctor C i).obj P).X n) := by
     change Projective (((HomologicalComplex.single C (ComplexShape.up ℤ) i).obj P).X n)
     infer_instance
-  letI : ((CochainComplex.singleFunctor C i).obj P).IsKProjective :=
+  let : ((CochainComplex.singleFunctor C i).obj P).IsKProjective :=
     CochainComplex.isKProjective_of_projective _ i
   let z : P ⟶ K.cycles i := Projective.factorThru α (K.homologyπ i)
   let k : P ⟶ K.X i := z ≫ K.iCycles i
@@ -170,8 +170,8 @@ theorem ringObject_isPaperGenerator : IsPaperGenerator (ringObject A) := by
       rw [← cancel_epi s.hom]
       simpa only [Limits.comp_zero] using hzero'
     exact ⟨fun x y => (hz x).trans (hz y).symm⟩
-  letI : E.IsLE 0 := (DerivedCategory.isLE_iff E 0).2 (fun i _ => hH i)
-  letI : E.IsGE 1 := (DerivedCategory.isGE_iff E 1).2 (fun i _ => hH i)
+  let : E.IsLE 0 := (DerivedCategory.isLE_iff E 0).2 (fun i _ => hH i)
+  let : E.IsGE 1 := (DerivedCategory.isGE_iff E 1).2 (fun i _ => hH i)
   exact DerivedCategory.TStructure.t.isZero E 0 1 (by omega)
 
 end RingGenerator
@@ -263,9 +263,9 @@ needed: compactness of the displayed generator and its shifts suffices. -/
 theorem le_zero_eq_coprod_compactInAisle (t : TStructure C) (G : C)
     (hGc : IsCompactAb G) (hgen : t.le 0 = Coprod (shiftTail G 0)) :
     t.le 0 = Coprod (compactInAisle t) := by
-  letI (J : Type v) : (t.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type v) : (t.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
     TStructure.le_isClosedUnderColimitsOfShape t 0 (Discrete J)
-  letI : (t.le 0).IsTriangulatedClosed₂ :=
+  let : (t.le 0).IsTriangulatedClosed₂ :=
     TStructure.le_isTriangulatedClosed₂ t 0
   apply le_antisymm
   · rw [hgen]
@@ -282,8 +282,8 @@ lemma isLE_of_retract' (t : TStructure C) {X Y : C} (r : Retract X Y)
     (n : ℤ) (hY : t.IsLE Y n) : t.IsLE X n := by
   rw [t.isLE_iff_orthogonal n (n + 1) rfl]
   intro Z f hZ
-  letI := hY
-  letI := hZ
+  let := hY
+  let := hZ
   calc
     f = 𝟙 X ≫ f := (Category.id_comp f).symm
     _ = (r.i ≫ r.r) ≫ f := by rw [r.retract]
@@ -325,9 +325,9 @@ lemma exists_positive_le_of_isClassicalGeneratorOnCompacts
 that same bound. -/
 lemma coprod_shiftTail_le_le (t : TStructure C) (G : C) (n : ℤ)
     (hG : t.le n G) : Coprod (shiftTail G 0) ≤ t.le n := by
-  letI (J : Type v) : (t.le n).IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type v) : (t.le n).IsClosedUnderColimitsOfShape (Discrete J) :=
     TStructure.le_isClosedUnderColimitsOfShape t n (Discrete J)
-  letI : (t.le n).IsTriangulatedClosed₂ :=
+  let : (t.le n).IsTriangulatedClosed₂ :=
     TStructure.le_isTriangulatedClosed₂ t n
   apply Coprod.le
   rintro X ⟨m, hm, ⟨e⟩⟩

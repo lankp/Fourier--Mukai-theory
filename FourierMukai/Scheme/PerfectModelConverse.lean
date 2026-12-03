@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.PerfectModel
 import Mathlib.Algebra.Homology.DerivedCategory.KProjective
 import Mathlib.Algebra.Homology.HomotopyCategory.Plus
@@ -19,7 +22,7 @@ namespace RelativeFM.AffinePerfect
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open CategoryTheory.Triangulated
-open scoped ZeroObject Classical
+open scoped ZeroObject
 
 universe u
 noncomputable section
@@ -29,7 +32,7 @@ variable (A : Type u) [CommRing A]
 
 /-- Finitely generated modules are preserved by zero objects. -/
 lemma moduleFinite_of_isZero {M : ModuleCat.{u} A} (hM : IsZero M) : Module.Finite A M := by
-  letI : Subsingleton M := ModuleCat.subsingleton_of_isZero hM
+  let : Subsingleton M := ModuleCat.subsingleton_of_isZero hM
   rw [Module.finite_def, show (⊤ : Submodule A M) = ⊥ from
     (Submodule.eq_bot_iff _).2 (fun x _ ↦ Subsingleton.elim x 0)]
   exact Submodule.fg_bot
@@ -37,7 +40,7 @@ lemma moduleFinite_of_isZero {M : ModuleCat.{u} A} (hM : IsZero M) : Module.Fini
 /-- A zero module is projective. -/
 lemma moduleProjective_of_isZero {M : ModuleCat.{u} A} (hM : IsZero M) :
     Module.Projective A M := by
-  letI : Subsingleton M := ModuleCat.subsingleton_of_isZero hM
+  let : Subsingleton M := ModuleCat.subsingleton_of_isZero hM
   infer_instance
 
 /-- The object property whose reversal of `boundedFiniteProjectiveModel_mem_perf`
@@ -112,11 +115,11 @@ noncomputable def shiftModel {X : DerivedCategory (ModuleCat.{u} A)}
       isStrictlyGE := H.complex.isStrictlyGE_shift H.lower a _ (by omega)
       isStrictlyLE := H.complex.isStrictlyLE_shift H.upper a _ (by omega)
       finite n := by
-        letI := H.finite (n + a)
+        let := H.finite (n + a)
         exact Module.Finite.equiv
           (H.complex.shiftFunctorObjXIso a n (n + a) rfl).symm.toLinearEquiv
       projective n := by
-        letI := H.projective (n + a)
+        let := H.projective (n + a)
         exact Module.Projective.of_equiv'
           (H.complex.shiftFunctorObjXIso a n (n + a) rfl).symm.toLinearEquiv
       iso := (shiftFunctor _ a).mapIso H.iso ≪≫
@@ -134,9 +137,9 @@ lemma moduleProjective_biprod (M N : ModuleCat.{u} A) [Module.Projective A M]
 particular bounded above. -/
 lemma isKProjective_model_complex {X : DerivedCategory (ModuleCat.{u} A)}
     (H : BoundedFiniteProjectiveModel A X) : H.complex.IsKProjective := by
-  letI := H.isStrictlyLE
-  letI : ∀ n, CategoryTheory.Projective (H.complex.X n) := fun n ↦ by
-    letI := H.projective n
+  let := H.isStrictlyLE
+  let : ∀ n, CategoryTheory.Projective (H.complex.X n) := fun n ↦ by
+    let := H.projective n
     infer_instance
   exact CochainComplex.isKProjective_of_projective H.complex H.upper
 
@@ -180,14 +183,14 @@ noncomputable def mappingConeModel {X Y : DerivedCategory (ModuleCat.{u} A)}
         exact ⟨H.complex.isZero_of_isStrictlyLE H.upper _ (by omega),
           K.complex.isZero_of_isStrictlyLE K.upper _ (by omega)⟩
       finite n := by
-        letI := H.finite (n + 1)
-        letI := K.finite n
+        let := H.finite (n + 1)
+        let := K.finite n
         exact Module.Finite.equiv
           ((HomologicalComplex.homotopyCofiber.XIsoBiprod f n (n + 1) rfl ≪≫
             ModuleCat.biprodIsoProd _ _).symm.toLinearEquiv)
       projective n := by
-        letI := H.projective (n + 1)
-        letI := K.projective n
+        let := H.projective (n + 1)
+        let := K.projective n
         exact Module.Projective.of_equiv'
           ((HomologicalComplex.homotopyCofiber.XIsoBiprod f n (n + 1) rfl ≪≫
             ModuleCat.biprodIsoProd _ _).symm.toLinearEquiv)
@@ -206,7 +209,7 @@ lemma Q_map_modelMapLift {X Y : DerivedCategory (ModuleCat.{u} A)}
     (H : BoundedFiniteProjectiveModel A X) (K : BoundedFiniteProjectiveModel A Y)
     (f : X ⟶ Y) : DerivedCategory.Q.map (modelMapLift A H K f) =
       H.iso.inv ≫ f ≫ K.iso.hom := by
-  letI := isKProjective_model_complex A H
+  let := isKProjective_model_complex A H
   exact (exists_cochain_map_of_isKProjective A
     (H.iso.inv ≫ f ≫ K.iso.hom)).choose_spec
 
@@ -254,7 +257,7 @@ zero, shifts and mapping cones are already proved above. -/
 theorem perf_le_hasModel_of_stableUnderRetracts
     (hR : (HasBoundedFiniteProjectiveModel A).IsStableUnderRetracts) :
     Perf A ≤ HasBoundedFiniteProjectiveModel A := by
-  letI := hR
+  let := hR
   change (ObjectProperty.singleton (ringObject A)).triangEnvelope ≤
     HasBoundedFiniteProjectiveModel A
   exact (@ObjectProperty.triangEnvelope_le_iff
@@ -269,7 +272,7 @@ theorem model_of_perf_of_stableUnderRetracts
     (hR : (HasBoundedFiniteProjectiveModel A).IsStableUnderRetracts)
     (X : DerivedCategory (ModuleCat.{u} A)) (hX : Perf A X) :
     Nonempty (BoundedFiniteProjectiveModel A X) := by
-  letI := hR
+  let := hR
   exact perf_le_hasModel_of_stableUnderRetracts A hR X hX
 
 lemma hasModel_le_perf : HasBoundedFiniteProjectiveModel A ≤ Perf A := by

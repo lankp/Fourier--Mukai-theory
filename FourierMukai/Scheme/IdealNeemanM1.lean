@@ -108,8 +108,8 @@ supported class `D_{V(f₁,…,fₙ)}` is closed under every coproduct that exis
 theorem idealSupportedCoproductInput (fs : List A) :
     StacksInterface.IdealSupportedCoproductInput A (functionIdeal A fs) where
   closed J := by
-    haveI := isLeftAdjoint_affineDZIdealι A fs
-    letI : (AffineIsSupportedIdeal A (functionIdeal A fs)).IsStableUnderRetracts := by
+    have := isLeftAdjoint_affineDZIdealι A fs
+    let : (AffineIsSupportedIdeal A (functionIdeal A fs)).IsStableUnderRetracts := by
       unfold AffineIsSupportedIdeal
       infer_instance
     exact isClosedUnderColimitsOfShape_of_adjunction _
@@ -121,9 +121,9 @@ left adjoint. -/
 theorem idealSupportedCompactnessInput (fs : List A) :
     StacksInterface.IdealSupportedCompactnessInput A (functionIdeal A fs) where
   preserves J := by
-    haveI := isLeftAdjoint_affineDZIdealι A fs
-    exact (Adjunction.ofIsLeftAdjoint
-      (affineDZIdealι A (functionIdeal A fs))).leftAdjoint_preservesColimits.preservesColimitsOfShape
+    have := isLeftAdjoint_affineDZIdealι A fs
+    exact (Adjunction.ofIsLeftAdjoint (affineDZIdealι A (functionIdeal A fs))
+      ).leftAdjoint_preservesColimits.preservesColimitsOfShape
 
 end RelativeFM.KoszulInputs
 
@@ -146,7 +146,6 @@ universe w u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -160,11 +159,11 @@ lemma affineIsSupportedIdeal_of_ambient_coprod_interval
     (G : AffineDZIdeal A I) (a b : ℤ) {X : AffineD A}
     (hX : Coprod (shiftInterval G.obj a b) X) : AffineIsSupportedIdeal A I X := by
   let P := AffineIsSupportedIdeal A I
-  letI : P.IsClosedUnderIsomorphisms := by
+  let : P.IsClosedUnderIsomorphisms := by
     dsimp [P]
     unfold AffineIsSupportedIdeal
     infer_instance
-  letI (J : Type (u + 1)) : P.IsClosedUnderColimitsOfShape (Discrete J) := hD.closed J
+  let (J : Type (u + 1)) : P.IsClosedUnderColimitsOfShape (Discrete J) := hD.closed J
   refine Coprod.le (Q := P) ?_ X hX
   rintro Y ⟨n, hn₀, hn₁, ⟨e⟩⟩
   exact P.prop_of_iso e.symm (P.le_shift (-n) G.obj G.property)
@@ -193,12 +192,12 @@ lemma supported_coprod_preimage_of_ambient_ideal
     | @of_colimitPresentation Y J pres hmem ih =>
         let D : Discrete J ⥤ AffineDZIdeal A I :=
           S.lift pres.diag (fun j => (rep (hmem j)).property)
-        letI : HasColimit (D ⋙ affineDZIdealι A I) := pres.hasColimit
-        letI : (AffineIsSupportedIdeal A I).IsClosedUnderColimitsOfShape (Discrete J) :=
+        let : HasColimit (D ⋙ affineDZIdealι A I) := pres.hasColimit
+        let : (AffineIsSupportedIdeal A I).IsClosedUnderColimitsOfShape (Discrete J) :=
           hD.closed J
-        letI : HasColimit D :=
+        let : HasColimit D :=
           hasColimit_of_closedUnderColimits (Discrete J) (AffineIsSupportedIdeal A I) D
-        letI : CreatesColimit D (affineDZIdealι A I) :=
+        let : CreatesColimit D (affineDZIdealι A I) :=
           createsColimitFullSubcategoryInclusionOfClosed (Discrete J) (AffineIsSupportedIdeal A I) D
         let e : colimit D ≅ rep (Coprod.of_colimitPresentation pres hmem) :=
           S.fullyFaithfulι.preimageIso
@@ -267,15 +266,15 @@ theorem idealSupportedH0Cover (A : Type u) [CommRing A] (fs : List A)
   intro F hF
   let H0 := DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0
   let M : Type u := H0.obj F.obj
-  letI : F.obj.IsLE 0 := (DerivedCategory.TStructure.t.le_iff_isLE F.obj 0).mp hF
+  let : F.obj.IsLE 0 := (DerivedCategory.TStructure.t.le_iff_isLE F.obj 0).mp hF
   obtain ⟨K, hK, ⟨eFK⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE F.obj 0
-  letI : K.IsStrictlyLE 0 := hK
+  let : K.IsStrictlyLE 0 := hK
   let ρ : (ModuleCat.free A).obj M ⟶ H0.obj F.obj :=
     PrincipalH0CoverM1.freeLinearCombination A (H0.obj F.obj)
-  letI : Epi ρ := by
+  let : Epi ρ := by
     dsimp [ρ]
     infer_instance
-  letI : Projective ((ModuleCat.free A).obj M) := inferInstance
+  let : Projective ((ModuleCat.free A).obj M) := inferInstance
   obtain ⟨ψ, hψ⟩ := FreeDerivedCoverM1.exists_derived_from_single_projective K eFK.symm ρ
   have hψepi : Epi (H0.map ψ) := by
     rw [← hψ]
@@ -291,7 +290,7 @@ theorem idealSupportedH0Cover (A : Type u) [CommRing A] (fs : List A)
   let R := fun i : M => S.resolution ((koszulListData A (fs.zip (ns i))).obj)
   let K' : M → CochainComplex (ModuleCat.{u} A) ℤ := fun i => (R i).complex
   have hK' : ∀ i : M, (K' i).IsKProjective := fun i => (R i).isKProjective
-  letI := hK'
+  let := hK'
   let t : Cofan (fun i : M => DerivedCategory.Q.obj (K' i)) :=
     Cofan.mk F.obj (fun i => (R i).iso.hom ≫ β i)
   let α : (RelativeFM.DerivedCoproducts.derivedCoproductCofan K').pt ⟶ F.obj :=
@@ -333,7 +332,7 @@ theorem idealSupportedH0Cover (A : Type u) [CommRing A] (fs : List A)
           (RelativeFM.DerivedCoproducts.derivedCoproductCofan K').inj i from rfl]
         rw [Category.assoc, Category.assoc,
           RelativeFM.DerivedCoproducts.derivedCoproductDesc_fac]
-        simp [t, Category.assoc]
+        simp [t]
     simp [qfree]
   let P₀ : ObjectProperty (AffineD A) := shiftInterval G.obj 0 0
   have hmem (i : M) : Coprod P₀ (DerivedCategory.Q.obj (K' i)) := by
@@ -359,9 +358,9 @@ theorem idealSupportedH0Cover (A : Type u) [CommRing A] (fs : List A)
     exact ObjectProperty.le_retractClosure _ E hEcop
   have hEb : (affineDZIdealStandardTStructure A (functionIdeal A fs)).le 0 E := by
     let t₀ := affineDZIdealStandardTStructure A (functionIdeal A fs)
-    letI (J : Type (u + 1)) : (t₀.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
+    let (J : Type (u + 1)) : (t₀.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
       TStructure.le_isClosedUnderColimitsOfShape t₀ 0 (Discrete J)
-    letI : (t₀.le 0).IsTriangulatedClosed₂ := TStructure.le_isTriangulatedClosed₂ t₀ 0
+    let : (t₀.le 0).IsTriangulatedClosed₂ := TStructure.le_isTriangulatedClosed₂ t₀ 0
     refine Coprod.le (Q := t₀.le 0) ?_ E hEcop
     rintro Y ⟨k, hk₀, hk₁, ⟨e⟩⟩
     have hk : k = 0 := by omega
@@ -369,11 +368,12 @@ theorem idealSupportedH0Cover (A : Type u) [CommRing A] (fs : List A)
     apply (t₀.le 0).prop_of_iso e.symm
     have hG0 : (affineDZIdealStandardTStructure A (functionIdeal A fs)).le 0 G :=
       (koszulListData A (unitExponents A fs)).mem_le_zero
-    exact (t₀.le 0).prop_of_iso ((shiftFunctorZero (AffineDZIdeal A (functionIdeal A fs)) ℤ).symm.app _) hG0
+    exact (t₀.le 0).prop_of_iso
+      ((shiftFunctorZero (AffineDZIdeal A (functionIdeal A fs)) ℤ).symm.app _) hG0
   let qfree' : E ⟶ F := (affineDZIdealι A (functionIdeal A fs)).preimage α
   refine ⟨E, qfree', hEnv, hEb, ?_⟩
   have hαepi : Epi (H0.map α) := by
-    letI : Epi (H0.map ψ) := hψepi
+    let : Epi (H0.map ψ) := hψepi
     exact epi_of_epi_fac (f := H0.map qfree) (g := H0.map α) (h := H0.map ψ)
       (by rw [← Functor.map_comp, ← hfactor])
   change Epi (H0.map ((affineDZIdealι A (functionIdeal A fs)).map qfree'))

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.Derived
 import FourierMukai.Scheme.Perfect
 import FourierMukai.Scheme.PerfectRing
@@ -33,7 +36,7 @@ The off-path inputs `AffineAllSheavesBridgeInput` (with
 namespace RelativeFM
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open CategoryTheory.Triangulated AlgebraicGeometry
-open scoped ZeroObject Classical
+open scoped ZeroObject
 universe vC vD uC uD u w₁ w₂ w₃
 namespace AffinePerfect
 section Transport
@@ -43,6 +46,7 @@ variable {C : Type uC} [Category.{vC} C] [HasZeroObject C] [Preadditive C]
   {D : Type uD} [Category.{vD} D] [HasZeroObject D] [Preadditive D]
   [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
   [CategoryTheory.IsTriangulated D]
+omit [CategoryTheory.IsTriangulated C] in
 /-- A triangulated functor maps the thick envelope of `G` into the thick
 envelope of its image. -/
 theorem mem_triangEnvelope_singleton_map (F : C ⥤ D) [F.CommShift ℤ]
@@ -51,9 +55,9 @@ theorem mem_triangEnvelope_singleton_map (F : C ⥤ D) [F.CommShift ℤ]
     (ObjectProperty.singleton (F.obj G)).triangEnvelope (F.obj X) := by
   let Q := (ObjectProperty.singleton (F.obj G)).triangEnvelope
   let P := Q.inverseImage F
-  letI : P.IsStableUnderRetracts :=
+  let : P.IsStableUnderRetracts :=
     ⟨fun r hr ↦ Q.prop_of_retract (r.map F) hr⟩
-  letI : P.IsTriangulated := inferInstance
+  let : P.IsTriangulated := inferInstance
   have hle : ObjectProperty.singleton G ≤ P := by
     rw [ObjectProperty.singleton_le_iff]
     exact ObjectProperty.le_triangEnvelope _ _
@@ -68,12 +72,12 @@ theorem mem_triangEnvelope_singleton_map_iff (F : C ⥤ D) [F.IsEquivalence]
   constructor
   · intro h
     let E := F.asEquivalence
-    letI : E.functor.CommShift ℤ := by change F.CommShift ℤ; infer_instance
-    letI : E.functor.IsTriangulated := by change F.IsTriangulated; infer_instance
-    letI : F.inv.CommShift ℤ := E.commShiftInverse ℤ
-    letI : E.inverse.CommShift ℤ := by change F.inv.CommShift ℤ; infer_instance
-    letI : E.CommShift ℤ := E.commShift_of_functor ℤ
-    letI : F.inv.IsTriangulated := E.toAdjunction.isTriangulated_rightAdjoint
+    let : E.functor.CommShift ℤ := by change F.CommShift ℤ; infer_instance
+    let : E.functor.IsTriangulated := by change F.IsTriangulated; infer_instance
+    let : F.inv.CommShift ℤ := E.commShiftInverse ℤ
+    let : E.inverse.CommShift ℤ := by change F.inv.CommShift ℤ; infer_instance
+    let : E.CommShift ℤ := E.commShift_of_functor ℤ
+    let : F.inv.IsTriangulated := E.toAdjunction.isTriangulated_rightAdjoint
     have h' := mem_triangEnvelope_singleton_map F.inv (F.obj G) h
     have hbase : (ObjectProperty.singleton G).triangEnvelope G :=
       ObjectProperty.le_triangEnvelope _ _ (ObjectProperty.ofObj_apply _ Unit.unit)
@@ -107,8 +111,8 @@ theorem triangEnvelope_map_ι {D : Type uD} [Category.{vD} D] [HasZeroObject D]
       (ObjectProperty.singleton (P.ι.obj G)).triangEnvelope := by
   let T := (ObjectProperty.singleton G).triangEnvelope
   let Q := T.map P.ι
-  letI : Q.IsTriangulated := inferInstance
-  letI : Q.IsStableUnderRetracts := ⟨by
+  let : Q.IsTriangulated := inferInstance
+  let : Q.IsStableUnderRetracts := ⟨by
     intro Y Z r hZ
     obtain ⟨X, hX, ⟨e⟩⟩ := hZ
     have hPZ : P Z := P.prop_of_iso e X.property
@@ -240,7 +244,7 @@ noncomputable def affineUnitDerivedQC : (QuasicoherentCohomology A).FullSubcateg
   property := cohomologyWithin_single_zero (quasiCoherent (Spec A))
     (SheafOfModules.unit (Spec A).ringCatSheaf) (by
       change (SheafOfModules.unit (Spec A).ringCatSheaf).IsQuasicoherent
-      letI : IsFiniteLocallyFree (SheafOfModules.unit (Spec A).ringCatSheaf) := inferInstance
+      let : IsFiniteLocallyFree (SheafOfModules.unit (Spec A).ringCatSheaf) := inferInstance
       exact IsFiniteLocallyFree.toIsQuasicoherent)
 
 /-- Existing `affineUnitGenerators` is precisely the iso-closure of the
@@ -337,15 +341,16 @@ lemma stupidTrunc_d_of_mem (K : HomologicalComplex C c')
     (((K.restriction e).extendXIso e rfl ≪≫ eqToIso rfl).hom ≫ K.d _ _ ≫
       ((K.restriction e).extendXIso e rfl ≪≫ eqToIso rfl).inv)
   rw [(K.restriction e).extend_d_eq e rfl rfl, K.restriction_d_eq e rfl rfl]
-  simp [HomologicalComplex.stupidTrunc, HomologicalComplex.stupidTruncXIso,
-    HomologicalComplex.restrictionXIso, HomologicalComplex.restriction, Category.assoc]
+  simp [HomologicalComplex.restrictionXIso, HomologicalComplex.restriction, Category.assoc]
 
+open scoped Classical in
 /-- The components of the inclusion of a stupid truncation bounded below. -/
 noncomputable def stupidTruncιGEF (K : HomologicalComplex C c')
     (e : c.Embedding c') [e.IsRelIff] (i' : ι') : (K.stupidTrunc e).X i' ⟶ K.X i' :=
   if hi : ∃ i, e.f i = i' then (K.stupidTruncXIso e hi.choose_spec).hom else 0
 
-/-- On the support, the inclusion is the canonical component isomorphism; proved directly from the definition. -/
+/-- On the support, the inclusion is the canonical component isomorphism; proved directly from
+the definition. -/
 lemma stupidTruncιGEF_of_mem (K : HomologicalComplex C c')
     (e : c.Embedding c') [e.IsRelIff] {i : ι} {i' : ι'} (hi : e.f i = i') :
     stupidTruncιGEF K e i' = (K.stupidTruncXIso e hi).hom := by
@@ -380,12 +385,14 @@ noncomputable def stupidTruncιGE (K : HomologicalComplex C c')
         exact hzi.eq_of_src _ _
       · rw [stupidTruncιGEF_of_not_mem K e j' (by simpa using hj), comp_zero]
 
+open scoped Classical in
 /-- The components of the projection onto a stupid truncation bounded above. -/
 noncomputable def stupidTruncπLEF (K : HomologicalComplex C c')
     (e : c.Embedding c') [e.IsRelIff] (i' : ι') : K.X i' ⟶ (K.stupidTrunc e).X i' :=
   if hi : ∃ i, e.f i = i' then (K.stupidTruncXIso e hi.choose_spec).inv else 0
 
-/-- On the support, the projection is the inverse canonical component isomorphism; proved directly from the definition. -/
+/-- On the support, the projection is the inverse canonical component isomorphism; proved
+directly from the definition. -/
 lemma stupidTruncπLEF_of_mem (K : HomologicalComplex C c')
     (e : c.Embedding c') [e.IsRelIff] {i : ι} {i' : ι'} (hi : e.f i = i') :
     stupidTruncπLEF K e i' = (K.stupidTruncXIso e hi).inv := by
@@ -498,7 +505,9 @@ variable [HasDerivedCategory C]
   (T : ObjectProperty (DerivedCategory C)) [T.IsTriangulated]
   [T.IsClosedUnderIsomorphisms]
 
-/-- Stupid truncation preserves any iso-closed property containing zero; support terms use their canonical isomorphisms and other terms are zero. -/
+omit [HasDerivedCategory C] in
+/-- Stupid truncation preserves any iso-closed property containing zero; support terms use their
+canonical isomorphisms and other terms are zero. -/
 lemma prop_stupidTrunc_X (K : HomologicalComplex C c')
     (e : c.Embedding c') [e.IsRelIff] (hK : ∀ i, P (K.X i)) (i' : ι') :
     P ((K.stupidTrunc e).X i') := by
@@ -507,7 +516,9 @@ lemma prop_stupidTrunc_X (K : HomologicalComplex C c')
     exact P.prop_of_iso (K.stupidTruncXIso e rfl).symm (hK _)
   · exact P.prop_of_isZero (K.isZero_stupidTrunc_X e i' (by simpa using hi))
 
-/-- A complex supported in precisely one degree belongs to `T` when its term does; this is the base of the proved 066T induction. -/
+omit [P.ContainsZero] [T.IsTriangulated] in
+/-- A complex supported in precisely one degree belongs to `T` when its term does; this is the
+base of the proved 066T induction. -/
 lemma mem_Q_of_single (hsingle : ∀ (M : C) (n : ℤ), P M →
     T ((DerivedCategory.singleFunctor C n).obj M))
     (K : CochainComplex C ℤ) (n : ℤ) [K.IsStrictlyGE n] [K.IsStrictlyLE n]
@@ -582,28 +593,28 @@ theorem boundedFiniteProjectiveModel_mem_perf
     (X : DerivedCategory (ModuleCat A)) (H : BoundedFiniteProjectiveModel A X) :
     Perf A X := by
   let P : ObjectProperty (ModuleCat A) := fun M ↦ Module.Finite A M ∧ Module.Projective A M
-  letI : P.IsClosedUnderIsomorphisms :=
+  let : P.IsClosedUnderIsomorphisms :=
     { of_iso e h := by
-        letI : Module.Finite A _ := h.1
-        letI : Module.Projective A _ := h.2
+        let : Module.Finite A _ := h.1
+        let : Module.Projective A _ := h.2
         exact ⟨Module.Finite.equiv e.toLinearEquiv,
           Module.Projective.of_equiv' e.toLinearEquiv⟩ }
-  letI : P.ContainsZero :=
+  let : P.ContainsZero :=
     { exists_zero := ⟨0, isZero_zero _, by
-      letI : Subsingleton (0 : ModuleCat A) :=
+      let : Subsingleton (0 : ModuleCat A) :=
         ModuleCat.subsingleton_of_isZero (isZero_zero _)
       constructor
       · rw [Module.finite_def, show (⊤ : Submodule A (0 : ModuleCat A)) = ⊥ from
           (Submodule.eq_bot_iff _).2 (fun x _ ↦ Subsingleton.elim x 0)]
         exact Submodule.fg_bot
       · infer_instance⟩ }
-  letI := H.isStrictlyGE
-  letI := H.isStrictlyLE
+  let := H.isStrictlyGE
+  let := H.isStrictlyLE
   have hsingle : ∀ (M : ModuleCat A) (n : ℤ), P M →
       Perf A ((DerivedCategory.singleFunctor (ModuleCat A) n).obj M) := by
     intro M n h
-    letI : Module.Finite A M := h.1
-    letI : Module.Projective A M := h.2
+    let : Module.Finite A M := h.1
+    let : Module.Projective A M := h.2
     exact finiteProjective_single_mem_perf A M n
   have hQ : Perf A (DerivedCategory.Q.obj H.complex) :=
     mem_Q_of_bounded P (Perf A) hsingle H.complex H.lower H.upper

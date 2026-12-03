@@ -40,7 +40,7 @@ theorem exists_approximation_triangle (A : Type u) [CommRing A]
       Triangle.mk f g h ∈ distTriang (SmallAffineD A H) ∧
       envelope (smallRingObject A H) (-1) 1 E ∧
       (NeemanGeneratorM5.smallStandardTStructure A H).le (-1) D := by
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   have stupidTruncLE_neg_one_mem_standard_le     (K : CochainComplex (ModuleCat.{u} A) ℤ) :
       (NeemanGeneratorM5.smallStandardTStructure A H).le (-1)
@@ -50,7 +50,6 @@ theorem exists_approximation_triangle (A : Type u) [CommRing A]
     let _ : D.IsStrictlyLE (-1) := inferInstance
     change DerivedCategory.TStructure.t.le (-1) (DerivedCategory.Q.obj D)
     exact ⟨D, Iso.refl _, inferInstance⟩
-
   /- The regular module in degree zero lies in the interval `[-1,1]`. -/
   have single_regular_zero_mem :
       Coprod (shiftInterval (smallRingObject A H) (-1) 1) (DerivedCategory.Q.obj
@@ -60,7 +59,6 @@ theorem exists_approximation_triangle (A : Type u) [CommRing A]
     refine ⟨0, by omega, by omega, ⟨?_⟩⟩
     exact (((DerivedCategory.singleFunctors (ModuleCat.{u} A)).shiftIso
       0 0 0 (by omega)).app (ModuleCat.of A A)).symm
-
   /- A free module in degree zero lies in the coproduct/extension closure of the
   regular module shifted in the interval `[-1,1]`. -/
   have single_free_zero_mem (I : Type u) :
@@ -105,8 +103,6 @@ theorem exists_approximation_triangle (A : Type u) [CommRing A]
     exact (Coprod (shiftInterval (smallRingObject A H) (-1) 1)).prop_of_iso
       (DerivedCategory.Q.mapIso (e₁ ≪≫
         (HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).mapIso e₂)) hcop
-
-
   /- A projective module in degree zero belongs to the `[-1,1]` envelope. -/
   have single_projective_zero_mem_envelope     (M : ModuleCat.{u} A) [Projective M] :
       envelope (smallRingObject A H) (-1) 1 (DerivedCategory.Q.obj
@@ -120,8 +116,6 @@ theorem exists_approximation_triangle (A : Type u) [CommRing A]
           exact LinearMap.ext hs }
     exact ObjectProperty.prop_retractClosure (single_free_zero_mem M)
       (r.map (CochainComplex.singleFunctor (ModuleCat.{u} A) 0 ⋙ DerivedCategory.Q))
-
-
   /- The degree-zero brutal truncation of a projective complex strictly bounded
   above by zero belongs to the `[-1,1]` envelope. -/
   have brutalGE_zero_mem_envelope     (P : CochainComplex (ModuleCat.{u} A) ℤ) [P.IsStrictlyLE 0]
@@ -139,8 +133,6 @@ theorem exists_approximation_triangle (A : Type u) [CommRing A]
           (brutalGEXIso P 0 0 le_rfl)
     exact (envelope (smallRingObject A H) (-1) 1).prop_of_iso
       (DerivedCategory.Q.mapIso e).symm (single_projective_zero_mem_envelope (P.X 0))
-
-
   change DerivedCategory.TStructure.t.le 0 F at hF
   let _ : F.IsLE 0 := (DerivedCategory.TStructure.t.le_iff_isLE F 0).mp hF
   obtain ⟨K, hK, ⟨eFK⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE F 0
@@ -179,7 +171,7 @@ theorem exists_approximation_triangle_of_one_le (A : Type u) [CommRing A]
       Triangle.mk f g h ∈ distTriang (SmallAffineD A H) ∧
       envelope (smallRingObject A H) (-N) N E ∧
       (NeemanGeneratorM5.smallStandardTStructure A H).le (-1) D := by
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   obtain ⟨E, D, f, g, h, hT, hE, hD⟩ := exists_approximation_triangle A H F hF
   refine ⟨E, D, f, g, h, hT, ?_, hD⟩

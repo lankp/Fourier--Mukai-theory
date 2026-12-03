@@ -64,17 +64,17 @@ theorem transport_le_zero_eq_coprod (F : C ⥤ D) [F.IsEquivalence]
     [F.CommShift ℤ] [F.IsTriangulated] (G : C) (t : TStructure C)
     (hgen : t.le 0 = Coprod (shiftTail G 0)) :
     (transportTStructure F t).le 0 = Coprod (shiftTail (F.obj G) 0) := by
-  letI : F.asEquivalence.functor.CommShift ℤ := by
+  let : F.asEquivalence.functor.CommShift ℤ := by
     change F.CommShift ℤ
     infer_instance
-  letI : F.asEquivalence.functor.IsTriangulated := by
+  let : F.asEquivalence.functor.IsTriangulated := by
     change F.IsTriangulated
     infer_instance
-  letI : F.inv.CommShift ℤ := F.asEquivalence.commShiftInverse ℤ
-  letI : F.asEquivalence.inverse.CommShift ℤ := by
+  let : F.inv.CommShift ℤ := F.asEquivalence.commShiftInverse ℤ
+  let : F.asEquivalence.inverse.CommShift ℤ := by
     change F.inv.CommShift ℤ
     infer_instance
-  letI : F.asEquivalence.CommShift ℤ := F.asEquivalence.commShift_of_functor ℤ
+  let : F.asEquivalence.CommShift ℤ := F.asEquivalence.commShift_of_functor ℤ
   apply le_antisymm
   · intro Y hY
     have hsource : Coprod (shiftTail G 0) (F.inv.obj Y) := by
@@ -86,9 +86,9 @@ theorem transport_le_zero_eq_coprod (F : C ⥤ D) [F.IsEquivalence]
         exact .of_mem _ ⟨n, hn, ⟨F.mapIso e ≪≫ (F.commShiftIso n).app G⟩⟩) hsource
     exact (Coprod (shiftTail (F.obj G) 0)).prop_of_iso
       (F.objObjPreimageIso Y) hmap
-  · letI (J : Type v) : ((transportTStructure F t).le 0).IsClosedUnderColimitsOfShape
+  · let (J : Type v) : ((transportTStructure F t).le 0).IsClosedUnderColimitsOfShape
         (Discrete J) := TStructure.le_isClosedUnderColimitsOfShape _ _ _
-    letI : ((transportTStructure F t).le 0).IsTriangulatedClosed₂ :=
+    let : ((transportTStructure F t).le 0).IsTriangulatedClosed₂ :=
       TStructure.le_isTriangulatedClosed₂ _ _
     apply Coprod.le
     rintro X ⟨n, hn, ⟨e⟩⟩
@@ -101,6 +101,8 @@ theorem transport_le_zero_eq_coprod (F : C ⥤ D) [F.IsEquivalence]
     rw [hgen]
     exact .of_mem _ ⟨n, hn, ⟨Iso.refl _⟩⟩
 
+omit [HasZeroObject C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+  [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
 /-- Neeman's zero-detection generation is invariant under equivalence. -/
 lemma isPaperGenerator_of_equivalence (F : C ⥤ D) [F.IsEquivalence]
     [F.CommShift ℤ] [F.Additive] {G : C}
@@ -118,11 +120,13 @@ lemma isPaperGenerator_of_equivalence (F : C ⥤ D) [F.IsEquivalence]
       (by simpa only [Limits.zero_comp] using h'))
   exact (F.map_isZero hz).of_iso (F.objObjPreimageIso E).symm
 
+omit [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+  [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
 /-- Compactness transports along an equivalence, with no ambient coproduct
 existence assumptions. -/
 lemma isCompactAb_of_equivalence (F : C ⥤ D) [F.IsEquivalence] [F.Additive]
     {G : C} (hG : IsCompactAb G) : IsCompactAb (F.obj G) := by
-  letI : F.asEquivalence.functor.Additive := by
+  let : F.asEquivalence.functor.Additive := by
     change F.Additive
     infer_instance
   exact isCompactAb_leftAdjoint_obj' F.asEquivalence.toAdjunction hG
@@ -162,21 +166,21 @@ theorem exists_paper_weakApproximation_of_equivalence
           Triangle.mk f g h ∈ distTriang D ∧
           envelope (F.obj G) (-N) N E ∧
           (transportTStructure F t).le (-1) Z := by
-  letI : F.asEquivalence.functor.CommShift ℤ := by
+  let : F.asEquivalence.functor.CommShift ℤ := by
     change F.CommShift ℤ
     infer_instance
-  letI : F.asEquivalence.functor.Additive := by
+  let : F.asEquivalence.functor.Additive := by
     change F.Additive
     infer_instance
-  letI : F.asEquivalence.functor.IsTriangulated := by
+  let : F.asEquivalence.functor.IsTriangulated := by
     change F.IsTriangulated
     infer_instance
-  letI : F.inv.CommShift ℤ := F.asEquivalence.commShiftInverse ℤ
-  letI : F.asEquivalence.inverse.CommShift ℤ := by
+  let : F.inv.CommShift ℤ := F.asEquivalence.commShiftInverse ℤ
+  let : F.asEquivalence.inverse.CommShift ℤ := by
     change F.inv.CommShift ℤ
     infer_instance
-  letI : F.asEquivalence.CommShift ℤ := F.asEquivalence.commShift_of_functor ℤ
-  letI : F.inv.IsTriangulated := F.asEquivalence.toAdjunction.isTriangulated_rightAdjoint
+  let : F.asEquivalence.CommShift ℤ := F.asEquivalence.commShift_of_functor ℤ
+  let : F.inv.IsTriangulated := F.asEquivalence.toAdjunction.isTriangulated_rightAdjoint
   refine ⟨N, hN, isCompactAb_of_equivalence F hGc,
     isPaperGenerator_of_equivalence F hGg, ?_, ?_, ?_⟩
   · exact (t.le N).prop_of_iso (F.asEquivalence.unitIso.app G) hGmem
@@ -203,7 +207,8 @@ theorem exists_paper_weakApproximation_of_equivalence
 
 end RelativeWeakApprox.SchemeNeemanTransportM5
 
-#print axioms RelativeWeakApprox.SchemeNeemanTransportM5.exists_paper_weakApproximation_of_equivalence
+#print axioms
+  RelativeWeakApprox.SchemeNeemanTransportM5.exists_paper_weakApproximation_of_equivalence
 #print axioms RelativeWeakApprox.SchemeNeemanTransportM5.map_coprod_of_equivalence
 #print axioms RelativeWeakApprox.SchemeNeemanTransportM5.map_envelope_of_equivalence
 #print axioms RelativeWeakApprox.SchemeNeemanTransportM5.isPaperGenerator_of_equivalence
@@ -263,8 +268,8 @@ extension-closure input rather than adding a Serre-class hypothesis. -/
 noncomputable instance affineRingDqcEquivalence_isTriangulated01IE
     (A : CommRingCat.{u}) (I : AffineDerivedGammaInput A) :
     (affineRingDqcEquivalence A I).functor.IsTriangulated := by
-  letI := I.tildeExact
-  letI : (QuasicoherentCohomology A).IsTriangulated := by
+  let := I.tildeExact
+  let : (QuasicoherentCohomology A).IsTriangulated := by
     rw [quasicoherentCohomology_eq_isDQCoh]
     infer_instance
   dsimp only [affineRingDqcEquivalence, affineRingCohomologyEquivalence]

@@ -8,7 +8,7 @@ namespace RelativeFM.Stacks07LT.M4
 open CategoryTheory CategoryTheory.Limits Module
 open CategoryTheory.Pretriangulated CategoryTheory.Triangulated
 open RelativeFM RelativeFM.DerivedCoproducts RelativeFM.NeemanM1 RelativeWeakApprox
-open scoped ZeroObject Classical
+open scoped ZeroObject
 
 universe uA
 
@@ -23,17 +23,17 @@ variable (A : Type uA) [CommRing A]
 
 /-- The explicit one-degree improvement from Stacks 07LT, valid when `c`
 lies between the existing bounds. -/
-def degreeImprovementDatum_of_bounds {X : AffineD A}
+theorem degreeImprovementDatum_of_bounds {X : AffineD A}
     (F : RelativeFM.Stacks07LT.BoundedFreeFactorization A X) (c : ℤ)
     (hfin : RelativeFM.Stacks07LT.FiniteBelow A F c)
     (hc : c ≤ F.model.upper) (hlow : F.model.lower ≤ c) :
     Nonempty (RelativeFM.Stacks07LT.DegreeImprovementTriangleDatum A F c) := by
   let L := F.model.complex
-  letI := F.model.isStrictlyGE
-  letI := F.model.isStrictlyLE
-  letI : Module.Free A (L.X c) := F.model.free c
+  let := F.model.isStrictlyGE
+  let := F.model.isStrictlyLE
+  let : Module.Free A (L.X c) := F.model.free c
   let b := Module.Free.chooseBasis A (L.X c)
-  letI : Module.Finite A (L.X (c - 1)) := hfin (c - 1) (by omega)
+  let : Module.Finite A (L.X (c - 1)) := hfin (c - 1) (by omega)
   obtain ⟨s₀, hs₀⟩ := exists_finset_tailMap_comp_eq_zero b (L.d (c - 1) c).hom
   have hd₀ : L.d (c - 1) c ≫ ModuleCat.ofHom (tailMap b s₀) = 0 := by
     apply ModuleCat.hom_ext
@@ -78,7 +78,7 @@ def degreeImprovementDatum_of_bounds {X : AffineD A}
         by_cases hnc : n = c
         · subst n
           exact moduleFree_kernelStageProjection_c A s₁ L c b hπ₁
-        · letI := F.model.free n
+        · let := F.model.free n
           exact moduleFree_kernelStageProjection_of_ne A s₁ L c b hπ₁ n hnc
       iso := Iso.refl _ }
   let S := stageProjectionShortComplex A s₁ L c b hπ₁
@@ -91,7 +91,8 @@ def degreeImprovementDatum_of_bounds {X : AffineD A}
   have hdist : T ∈ distTriang (AffineD A) := by
     refine isomorphic_distinguished _ (DerivedCategory.triangleOfSES_distinguished hS) _
       (Triangle.isoMk T₀ T (Iso.refl _)
-      (show DerivedCategory.Q.obj F.model.complex ≅ F.Y from F.model.iso.symm) (Iso.refl _) ?_ ?_ ?_).symm
+      (show DerivedCategory.Q.obj F.model.complex ≅ F.Y from F.model.iso.symm) (Iso.refl _)
+        ?_ ?_ ?_).symm
     · dsimp [T₀, T, S, stageProjectionShortComplex, ι]
       simp
       rfl
@@ -118,11 +119,11 @@ def degreeImprovementDatum_of_bounds {X : AffineD A}
         · subst n
           exact moduleFinite_kernelStageProjection_c A s₁ L c b hπ₁
         · have hnc' : n ≠ c := hnc
-          letI : Module.Finite A (L.X n) := hfin n (by omega)
+          let : Module.Finite A (L.X n) := hfin n (by omega)
           exact moduleFinite_kernelStageProjection_of_ne A s₁ L c b hπ₁ n hnc' }⟩
 
 /-- The complete one-degree improvement input for Stacks 07LT. -/
-def finiteFreeImprovementInputM4 : RelativeFM.Stacks07LT.FiniteFreeImprovementInput A where
+theorem finiteFreeImprovementInputM4 : RelativeFM.Stacks07LT.FiniteFreeImprovementInput A where
   improve F c hfin hc := by
     by_cases hlow : c < F.model.lower
     · refine ⟨F, rfl, rfl, ?_⟩
@@ -131,7 +132,7 @@ def finiteFreeImprovementInputM4 : RelativeFM.Stacks07LT.FiniteFreeImprovementIn
       · exact hfin n hnc
       · have hn' : n = c := by omega
         subst n
-        letI := F.model.isStrictlyGE
+        let := F.model.isStrictlyGE
         exact RelativeFM.AffinePerfect.moduleFinite_of_isZero A
           (F.model.complex.isZero_of_isStrictlyGE F.model.lower c hlow)
     · exact RelativeFM.Stacks07LT.exists_improved_factorization_of_triangleDatum A F c

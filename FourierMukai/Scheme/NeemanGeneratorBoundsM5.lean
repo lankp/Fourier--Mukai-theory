@@ -48,7 +48,7 @@ in degree zero. -/
 theorem smallRingObject_mem_standard_le_zero (A : Type u) [CommRing A]
     (H : AffineSpaltensteinInput A) :
     (smallStandardTStructure A H).le 0 (smallRingObject A H) := by
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   change DerivedCategory.TStructure.t.le 0 (smallRingObject A H)
   unfold smallRingObject
@@ -70,7 +70,7 @@ theorem smallRingObject_hom_zero_of_standard_le_neg_one
     {Y : SmallAffineD A H}
     (hY : (smallStandardTStructure A H).le (-1) Y)
     (f : smallRingObject A H ⟶ Y) : f = 0 := by
-  letI : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
+  let : HasDerivedCategory.{u} (ModuleCat.{u} A) :=
     UniverseDecision.hasDerivedCategoryOfKProjectiveReplacementData H
   change DerivedCategory.TStructure.t.le (-1) Y at hY
   let _ : Y.IsLE (-1) :=

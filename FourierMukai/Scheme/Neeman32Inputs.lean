@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.OpenClosedCompletion
 import FourierMukai.Scheme.AffineMain
 import FourierMukai.Scheme.PerfectField
@@ -35,8 +38,9 @@ affine instances of LP26 Theorem 1.1 (`thm:glueing_weak_approx`) in the tree.
   proved);
 * the small model has `u`-small coproducts (`smallAffineHasCoproducts`, proved);
 * **Stacks Tag 09SR** (2) ⇒ (1) for one generator, as the existing `Prop`
-  `OpenClosedCompletionW3.Tag09SRPaper` (AxiomMath/Stacks
-  `CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`;
+  `OpenClosedCompletionW3.Tag09SRPaper` (AxiomMath/Stacks, namespace
+  `CategoryTheory.Pretriangulated`:
+  `isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`;
   row "09SR (open/closed glue, wave 3)" of `results/ASSUMPTIONS.md`), instantiated
   at the category `SmallAffineD A H`, says the compacts are in the thick envelope
   of `A[0]`, which is `SmallPerf A H` by definition.

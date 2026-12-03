@@ -63,8 +63,9 @@ This module removes that dependence.
 
 * `Tag09SRPaper` -- Stacks Tag 09SR, direction (2) ⇒ (1), single generator:
   in a triangulated category with coproducts, a compact zero-detecting object
-  classically generates the compact objects.  AxiomMath/Stacks:
-  `CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`
+  classically generates the compact objects.  AxiomMath/Stacks, namespace
+  `CategoryTheory.Pretriangulated`:
+  `isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`
   (`StacksFrontier/CategoryTheory/Triangulated/CompactObjects/CompactGenerators.lean`),
   with `IsCompactObject.{v}` rendered as `RelativeWeakApprox.IsCompactAb` and
   `IsWeakTriangulatedGenerator (singleton E)` as `IsPaperGenerator E`
@@ -287,8 +288,8 @@ theorem exists_changeGenerator
 triangulated category with small coproducts, a compact object detecting zero by
 its shifts classically generates the compact objects.
 
-AxiomMath/Stacks:
-`CategoryTheory.Pretriangulated.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`,
+AxiomMath/Stacks, namespace `CategoryTheory.Pretriangulated`:
+`isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated`,
 with `IsCompactObject.{v}` rendered by `IsCompactAb` and
 `(ObjectProperty.singleton E).IsWeakTriangulatedGenerator` by `IsPaperGenerator E`.
 The coproduct hypothesis of the tag is the antecedent.  Like AxiomMath's theorem, it is

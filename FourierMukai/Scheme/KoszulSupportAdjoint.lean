@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.FiniteKoszulM1
 import FourierMukai.Scheme.AffineLocalCohomology
 
@@ -51,18 +54,18 @@ lemma idealPowerTorsion_restrictExtend (A : Type u) [CommRing A] (f : A) (I : Id
   have key : ∀ (b : A) (t : TensorProduct A R M),
       @HSMul.hSMul A T T _ b t = (b • t : TensorProduct A R M) := by
     intro b t
-    induction t using TensorProduct.induction_on with
-    | zero => exact (smul_zero (A := T) b).trans (smul_zero b).symm
+    induction t using TensorProduct.inductionOn with
     | tmul r m => rfl
-    | add x y hx hy => exact (smul_add (M := A) (A := T) b x y).trans (by rw [hx, hy]; exact (smul_add b x y).symm)
+    | add x y hx hy =>
+      exact (smul_add (M := A) (A := T) b x y).trans
+        (by rw [hx, hy]; exact (smul_add b x y).symm)
   intro x a ha
   change ∃ n : ℕ, @HSMul.hSMul A T T _ (a ^ n) x = 0
   suffices h : ∀ t : TensorProduct A R M, ∃ n : ℕ, a ^ n • t = 0 by
     obtain ⟨n, hn⟩ := h x
     exact ⟨n, (key _ x).trans hn⟩
   intro t
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨0, smul_zero _⟩
+  induction t using TensorProduct.inductionOn with
   | tmul r m =>
       obtain ⟨n, hn⟩ := hM m a ha
       exact ⟨n, by rw [← TensorProduct.tmul_smul, hn, TensorProduct.tmul_zero]⟩
@@ -81,11 +84,11 @@ lemma affineIsSupportedIdeal_localization (A : Type u) [CommRing A] (f : A) (I :
       ((derivedRestrictionScalars A f).obj ((derivedExtensionScalars A f).obj X)) := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   intro n
@@ -93,7 +96,7 @@ lemma affineIsSupportedIdeal_localization (A : Type u) [CommRing A] (f : A) (I :
   let Rs := ModuleCat.restrictScalars.{u} (algebraMap A (Away A f))
   have e1 := mapDerivedCategoryHomologyIso Rs (E.mapDerivedCategory.obj X) n
   have e2 := mapDerivedCategoryHomologyIso E X n
-  letI : (IdealPowerTorsion A I).IsClosedUnderIsomorphisms := inferInstance
+  let : (IdealPowerTorsion A I).IsClosedUnderIsomorphisms := inferInstance
   exact (IdealPowerTorsion A I).prop_of_iso (e1 ≪≫ Rs.mapIso e2).symm
     (idealPowerTorsion_restrictExtend A f I _ (hX n))
 
@@ -102,11 +105,11 @@ lemma affineIsSupportedIdeal_localization (A : Type u) [CommRing A] (f : A) (I :
 lemma jStar_supportedIdeal (A : Type u) [CommRing A] (f : A) (I : Ideal A)
     {X : AffineD A} (hX : AffineIsSupportedIdeal A I X) :
     AffineIsSupportedIdeal A I ((AffineLocalCohomology.jStar A f).obj X).obj := by
-  letI : (AffineIsSupportedIdeal A I).IsClosedUnderIsomorphisms := by
+  let : (AffineIsSupportedIdeal A I).IsClosedUnderIsomorphisms := by
     unfold AffineIsSupportedIdeal
     infer_instance
-  have hT := AffineLocalCohomology.supportedFirstTriangle_distinguished A f (AffineLocalCohomology.jStar A f)
-    (AffineLocalCohomology.jStarFactors A f) X
+  have hT := AffineLocalCohomology.supportedFirstTriangle_distinguished A f
+    (AffineLocalCohomology.jStar A f) (AffineLocalCohomology.jStarFactors A f) X
   exact (AffineIsSupportedIdeal A I).ext_of_isTriangulatedClosed₂ _
     (inv_rot_of_distTriang _ hT)
     ((AffineIsSupportedIdeal A I).le_shift (-1) _ (affineIsSupportedIdeal_localization A f I hX)) hX
@@ -233,7 +236,7 @@ theorem isLeftAdjoint_affineDZIdealι :
       subst a
       exact ⟨1, by simp⟩)
   | a :: fs => by
-      haveI := isLeftAdjoint_affineDZIdealι fs
+      have := isLeftAdjoint_affineDZIdealι fs
       exact isLeftAdjoint_ι_of_inf (AffineIsSupported A a)
         (AffineIsSupportedIdeal A (functionIdeal A fs))
         (AffineIsSupportedIdeal A (functionIdeal A (a :: fs)))

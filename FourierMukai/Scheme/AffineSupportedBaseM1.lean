@@ -38,7 +38,7 @@ lemma derivedMultiplication_comp (A : Type u) [CommRing A] (a b : A) :
     F.map (regularMultiplication A (a * b))
   rw [← F.map_comp]
   congr 1
-  ext x
+  ext
   simp [regularMultiplication, mul_comm]
 
 /-- The octahedron on `a^n`, `a`, and their composite exhibits the Koszul
@@ -118,8 +118,8 @@ theorem isCompactAb_of_fullyFaithful (F : C ⥤ D) [F.Full] [F.Faithful]
     IsCompactAb X := by
   constructor
   intro J
-  letI : PreservesColimitsOfShape (Discrete J) F := hF J
-  letI : PreservesColimitsOfShape (Discrete J)
+  let : PreservesColimitsOfShape (Discrete J) F := hF J
+  let : PreservesColimitsOfShape (Discrete J)
       (preadditiveCoyoneda.obj (.op (F.obj X))) := hX.preserves J
   exact preservesColimitsOfShape_of_natIso (fullyFaithfulCoyonedaIso F X).symm
 

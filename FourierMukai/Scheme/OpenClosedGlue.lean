@@ -331,9 +331,9 @@ theorem neemanSupportedWeakApproximability_of_completion
     (WU : DqcSupportedStandardPaperWeakApproximationData g.U SU)
     (K : SupportedNeemanOpenClosedCompletion I WZ WU) :
     NeemanSupportedWeakApproximability g.X SX := by
-  letI := K.coproductZ
-  letI := K.coproductX
-  letI := K.coproductU
+  let := K.coproductZ
+  let := K.coproductX
+  let := K.coproductU
   have hZ : TStructureEquivalent WZ.1.t I.setup.tZ := by
     rw [WZ.2]
     exact K.preferredZ
@@ -410,7 +410,7 @@ theorem compactSupported_toOpenCoverInductionData :
       exact hcU.union hcV
     rw [hcover] at hcTop
     have hcUniv : _root_.IsCompact (Set.univ : Set X) := by simpa using hcTop
-    letI : CompactSpace X := isCompact_univ_iff.mp hcUniv
+    let : CompactSpace X := isCompact_univ_iff.mp hcUniv
     apply J.open_closed_glue V Z hZ hcZ hcV
     · apply J.excision U (Z \ (V : Set X)) hZ₁closed hZ₁U
       exact hU _ (hZ₁closed.preimage U.ι.isOpenEmbedding.isEmbedding.continuous)
@@ -492,10 +492,13 @@ end RelativeFM.SchemeOpenClosedGlueM3Smww27cuj
 #print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.replaceClosedApproximationIso
 #print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.replaceOpenApproximationIso
 #print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.replaceOpenApproximationSeedIso
-#print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.satisfiesPaperWAAt_of_openClosed_endpointsIso
+#print axioms
+  RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.satisfiesPaperWAAt_of_openClosed_endpointsIso
 
-#print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.neemanSupportedWeakApproximability_of_openClosed_endpointsIso
-#print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.neemanSupportedWeakApproximability_of_completion
+open RelativeFM.SchemeOpenClosedGlueM3Smww27cuj in
+#print axioms neemanSupportedWeakApproximability_of_openClosed_endpointsIso
+#print axioms
+  RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.neemanSupportedWeakApproximability_of_completion
 
 #print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.compactSupported_toOpenCoverInductionData
 #print axioms RelativeFM.SchemeOpenClosedGlueM3Smww27cuj.compactSupported_of_qcqs

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Homology.HomotopyCategory.MappingCone
 import Mathlib.Algebra.Homology.Linear
 
@@ -43,7 +46,6 @@ noncomputable def innerMap : cone b K ⟶ cone b (cone c K) :=
       (zero_add _))
     (mappingCone.inr (c • 𝟙 K) ≫ mappingCone.inr (b • 𝟙 (cone c K))) (by
       rw [δ_ofHom_comp, mappingCone.δ_inl, Cochain.ofHom_comp, ← Cochain.ofHom_comp]
-      congr 1
       simp [Linear.smul_comp])
 
 /-- The cochain `cone(b, K) ⟶ cone(b, cone(c, K))` of degree `-1` used to build the swap. -/

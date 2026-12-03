@@ -21,7 +21,6 @@ universe u
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -61,11 +60,11 @@ lemma quasiIso_openComplexMap (A : Type u) [CommRing A] (f : A)
         (ComplexShape.up ℤ)).map a) := by
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   change QuasiIso
@@ -89,8 +88,7 @@ noncomputable def coneFunctor (A : Type u) [CommRing A] (f : A) :
   map_id K := by
     convert CochainComplex.mappingCone.map_id (localizationMap A f K) using 1
     ext n
-    simp [CochainComplex.mappingCone.map,
-      CochainComplex.mappingCone.ext_from_iff _ (n + 1) n rfl]
+    simp [CochainComplex.mappingCone.map]
   map_comp {K L M} a b := by
     convert CochainComplex.mappingCone.map_comp
         (localizationMap A f K) (localizationMap A f L) (localizationMap A f M)
@@ -103,8 +101,8 @@ noncomputable def coneFunctor (A : Type u) [CommRing A] (f : A) :
           (ComplexShape.up ℤ) ⋙
           (ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
             (ComplexShape.up ℤ)).map b)
-        ((openComplexAdjunction A f).unit.naturality b) using 1 <;>
-      simp only [Functor.map_comp]
+        ((openComplexAdjunction A f).unit.naturality b) using 1
+    simp only [Functor.map_comp]
 
 /-- The localization unit is an isomorphism on modules coming from `A[1/f]`.
 This is the underived form of idempotence of open localization. -/
@@ -113,7 +111,7 @@ lemma unit_isIso_restrictScalars (A : Type u) [CommRing A] (f : A)
     IsIso ((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).unit.app
         ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj N)) := by
-  haveI : IsIso ((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+  have : IsIso ((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).unit.app
         ((ModuleCat.restrictScalars (algebraMap A (Away A f))).obj N) ≫
       (ModuleCat.restrictScalars (algebraMap A (Away A f))).map
@@ -188,10 +186,10 @@ lemma quasiIso_coneFunctor_map (A : Type u) [CommRing A] (f : A)
           (ComplexShape.up ℤ)).map a)
       ((openComplexAdjunction A f).unit.naturality a))
   change IsIso Φ.hom₃
-  haveI : IsIso Φ.hom₁ := by
+  have : IsIso Φ.hom₁ := by
     change IsIso (DerivedCategory.Q.map a)
     infer_instance
-  haveI : IsIso Φ.hom₂ := by
+  have : IsIso Φ.hom₂ := by
     change IsIso (DerivedCategory.Q.map
       (((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
         (ComplexShape.up ℤ) ⋙
@@ -221,7 +219,7 @@ noncomputable def complexFunctorObjIso (A : Type u) [CommRing A] (f : A)
 lemma quasiIso_complexFunctor_map (A : Type u) [CommRing A] (f : A)
     {K L : CochainComplex (ModuleCat.{u} A) ℤ} (a : K ⟶ L) [QuasiIso a] :
     QuasiIso ((complexFunctor A f).map a) := by
-  letI : QuasiIso ((coneFunctor A f).map a) := quasiIso_coneFunctor_map A f a
+  let : QuasiIso ((coneFunctor A f).map a) := quasiIso_coneFunctor_map A f a
   change QuasiIso (((coneFunctor A f).map a)⟦(-1 : ℤ)⟧')
   infer_instance
 
@@ -230,7 +228,7 @@ lemma complexFunctor_invertsQuasiIso (A : Type u) [CommRing A] (f : A) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} A)
       (ComplexShape.up ℤ)).IsInvertedBy (complexFunctor A f ⋙ DerivedCategory.Q) := by
   intro K L a ha
-  letI : QuasiIso a := ha
+  let : QuasiIso a := ha
   change IsIso (DerivedCategory.Q.map ((complexFunctor A f).map a))
   exact Localization.inverts DerivedCategory.Q
     (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)) _
@@ -257,7 +255,7 @@ lemma isIso_localizationMap_restrictScalars (A : Type u) [CommRing A] (f : A)
     IsIso (localizationMap A f
       (((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj Y)) := by
-  letI : ∀ n, IsIso ((localizationMap A f
+  let : ∀ n, IsIso ((localizationMap A f
       (((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj Y)).f n) := by
     intro n
@@ -274,7 +272,7 @@ lemma isZero_Q_complexFunctor_restrictScalars (A : Type u) [CommRing A] (f : A)
     IsZero (DerivedCategory.Q.obj ((complexFunctor A f).obj
       (((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj Y))) := by
-  letI := isIso_localizationMap_restrictScalars A f Y
+  let := isIso_localizationMap_restrictScalars A f Y
   let φ := localizationMap A f
     (((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj Y)
@@ -282,7 +280,7 @@ lemma isZero_Q_complexFunctor_restrictScalars (A : Type u) [CommRing A] (f : A)
   have hT : T ∈ distTriang (AffineD A) :=
     DerivedCategory.mappingCocone_triangle_distinguished φ
   change IsZero T.obj₁
-  haveI : IsIso T.mor₂ := by
+  have : IsIso T.mor₂ := by
     change IsIso (DerivedCategory.Q.map φ)
     infer_instance
   exact T.isZero₁_of_isIso₂ hT inferInstance
@@ -336,21 +334,21 @@ lemma isIso_derived_unit_Q_of_isZero (A : Type u) [CommRing A] (f : A)
       (DerivedCategory.Q.obj K)) := by
   have hcone : IsZero (DerivedCategory.Q.obj ((complexFunctor A f).obj K)) :=
     h.of_iso ((derivedFunctorFactors A f).app K).symm
-  letI := isIso_Q_localizationMap_of_isZero_Q_complexFunctor A f K hcone
+  let := isIso_Q_localizationMap_of_isZero_Q_complexFunctor A f K hcone
   have hf : (algebraMap A (Away A f)).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat _ (Submonoid.powers f))
-  letI : (ModuleCat.extendScalars.{u, u, u}
+  let : (ModuleCat.extendScalars.{u, u, u}
       (algebraMap A (Away A f))).Additive :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Away A f))).left_adjoint_additive
-  letI : PreservesFiniteLimits
+  let : PreservesFiniteLimits
       (ModuleCat.extendScalars.{u, u, u} (algebraMap A (Away A f))) :=
     ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
-  letI : CatCommSq ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
+  let : CatCommSq ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q
       (derivedExtensionScalars A f) :=
     ⟨(derivedExtensionScalarsFactors A f).symm⟩
-  letI : CatCommSq ((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
+  let : CatCommSq ((ModuleCat.restrictScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q
       (derivedRestrictionScalars A f) :=
     ⟨(derivedRestrictionScalarsFactors A f).symm⟩
@@ -361,7 +359,7 @@ lemma isIso_derived_unit_Q_of_isZero (A : Type u) [CommRing A] (f : A)
       (HomologicalComplex.quasiIso (ModuleCat.{u} (Away A f)) (ComplexShape.up ℤ))
       (derivedExtensionScalars A f) (derivedRestrictionScalars A f)).unit.app
         (DerivedCategory.Q.obj K))
-  haveI : IsIso (DerivedCategory.Q.map
+  have : IsIso (DerivedCategory.Q.map
       ((Adjunction.mapComplex (ModuleCat.extendRestrictScalarsAdj
         (algebraMap A (Away A f))) (ComplexShape.up ℤ)).unit.app K)) := by
     change IsIso (DerivedCategory.Q.map (localizationMap A f K))
@@ -378,7 +376,7 @@ lemma isIso_derived_unit_of_isZero (A : Type u) [CommRing A] (f : A)
   let e := DerivedCategory.Q.objObjPreimageIso X
   have hQ : IsZero ((derivedFunctor A f).obj (DerivedCategory.Q.obj K)) :=
     h.of_iso ((derivedFunctor A f).mapIso e)
-  haveI := isIso_derived_unit_Q_of_isZero A f K hQ
+  have := isIso_derived_unit_Q_of_isZero A f K hQ
   rw [← NatTrans.isIso_app_iff_of_iso _ e]
   infer_instance
 
@@ -396,7 +394,7 @@ lemma isIso_extendScalars_localizationMap (A : Type u) [CommRing A] (f : A)
     (K : CochainComplex (ModuleCat.{u} A) ℤ) :
     IsIso (((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
       (ComplexShape.up ℤ)).map (localizationMap A f K)) := by
-  letI : ∀ n, IsIso ((((ModuleCat.extendScalars
+  let : ∀ n, IsIso ((((ModuleCat.extendScalars
       (algebraMap A (Away A f))).mapHomologicalComplex
         (ComplexShape.up ℤ)).map (localizationMap A f K)).f n) := by
     intro n
@@ -414,8 +412,8 @@ lemma isIso_derivedExtensionScalars_localizationMap
     (A : Type u) [CommRing A] (f : A) (K : CochainComplex (ModuleCat.{u} A) ℤ) :
     IsIso ((derivedExtensionScalars A f).map
       (DerivedCategory.Q.map (localizationMap A f K))) := by
-  letI := isIso_extendScalars_localizationMap A f K
-  haveI : IsIso ((derivedExtensionScalarsFactors A f).hom.app K ≫
+  let := isIso_extendScalars_localizationMap A f K
+  have : IsIso ((derivedExtensionScalarsFactors A f).hom.app K ≫
       ((ModuleCat.extendScalars (algebraMap A (Away A f))).mapHomologicalComplex
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).map (localizationMap A f K)) := by
     change IsIso ((derivedExtensionScalarsFactors A f).hom.app K ≫
@@ -440,7 +438,7 @@ lemma isZero_derivedExtensionScalars_derivedFunctor_Q
   have hLT : LT ∈ distTriang (AffineD (Away A f)) :=
     (derivedExtensionScalars A f).map_distinguished T hT
   have hzero : IsZero LT.obj₁ := by
-    haveI : IsIso LT.mor₂ := by
+    have : IsIso LT.mor₂ := by
       change IsIso ((derivedExtensionScalars A f).map (DerivedCategory.Q.map φ))
       exact isIso_derivedExtensionScalars_localizationMap A f K
     exact LT.isZero₁_of_isIso₂ hLT inferInstance
@@ -475,7 +473,7 @@ lemma derivedFunctor_kernel (A : Type u) [CommRing A] (f : A) (X : AffineD A) :
   constructor
   · rintro ⟨e⟩
     have hX : IsZero ((derivedFunctor A f).obj X) := (isZero_zero _).of_iso e
-    letI := isIso_derived_unit_of_isZero A f hX
+    let := isIso_derived_unit_of_isZero A f hX
     exact ⟨derivedExtensionScalars A f |>.obj X,
       ⟨asIso ((derivedExtensionRestrictionAdjunction A f).unit.app X)⟩⟩
   · rintro ⟨Y, ⟨e⟩⟩

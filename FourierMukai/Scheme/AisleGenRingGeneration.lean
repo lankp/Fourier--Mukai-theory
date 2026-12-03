@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.AisleGenUnbounded
 import FourierMukai.Scheme.AisleGenFreeResolution
 import FourierMukai.Scheme.AisleGenRingAisle
@@ -130,7 +133,7 @@ lemma single_module_zero_mem (A : Type u) [CommRing A] (M : ModuleCat.{u} A) :
   have hR := Unbounded.coprod_Q_obj_projective_of_isStrictlyLE_zero
     (shiftTail (ringObject A) 0) R.cochainComplex hterm
     (fun {_} h => coprod_shiftTail_shift_one (ringObject A) h)
-  letI : IsIso (DerivedCategory.Q.map R.π') := by
+  let : IsIso (DerivedCategory.Q.map R.π') := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   exact (Coprod (shiftTail (ringObject A) 0)).prop_of_iso
@@ -155,14 +158,14 @@ lemma coprod_Q_obj_of_strictlyLE_zero (A : Type u) [CommRing A]
     Coprod (shiftTail (ringObject A) 0) (DerivedCategory.Q.obj K) := by
   obtain ⟨P, π, hπ, hP, hproj⟩ :=
     KProjectiveResolution.exists_projective_resolution_of_isStrictlyLE K 0
-  letI : QuasiIso π := hπ
-  letI : P.IsStrictlyLE 0 := hP
-  letI (i : ℤ) : Projective (P.X i) := hproj i
+  let : QuasiIso π := hπ
+  let : P.IsStrictlyLE 0 := hP
+  let (i : ℤ) : Projective (P.X i) := hproj i
   have hmem := Unbounded.coprod_Q_obj_projective_of_isStrictlyLE_zero
     (shiftTail (ringObject A) 0) P
     (fun i hi => single_module_mem A (P.X i) i hi)
     (fun {_} h => coprod_shiftTail_shift_one (ringObject A) h)
-  letI : IsIso (DerivedCategory.Q.map π) := by
+  let : IsIso (DerivedCategory.Q.map π) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
   exact (Coprod (shiftTail (ringObject A) 0)).prop_of_iso

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.AffineMain
 
 /-! # Generation of the standard aisle for a ring (direction dD) -/
@@ -19,9 +22,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 /-- The closure inclusion for a generator lying in the degree-zero aisle. -/
 theorem coprod_shiftTail_le (t : TStructure C) (H : C) (hH : t.le 0 H) :
     Coprod (shiftTail H 0) ≤ t.le 0 := by
-  letI (J : Type v) : (t.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
+  let (J : Type v) : (t.le 0).IsClosedUnderColimitsOfShape (Discrete J) :=
     TStructure.le_isClosedUnderColimitsOfShape t 0 (Discrete J)
-  letI : (t.le 0).IsTriangulatedClosed₂ :=
+  let : (t.le 0).IsTriangulatedClosed₂ :=
     TStructure.le_isTriangulatedClosed₂ t 0
   apply Coprod.le
   rintro X ⟨n, hn, ⟨e⟩⟩

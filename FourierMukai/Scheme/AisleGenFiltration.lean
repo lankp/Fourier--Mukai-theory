@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.AisleGenBounded
 import FourierMukai.Scheme.SpaltensteinSequentialComparisons
 import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
@@ -53,6 +56,7 @@ section Derived
 
 variable [HasDerivedCategory.{w} C] [HasCoproductsOfShape ℕ C] [HasColimitsOfShape ℕ C]
 
+omit [HasColimitsOfShape ℕ C] in
 /-- The explicit coproduct complex of a sequence of K-projective complexes
 maps to a derived coproduct. -/
 theorem coprod_Q_complexCoproduct (S : ObjectProperty (DerivedCategory C))
@@ -103,12 +107,13 @@ variable [HasColimitsOfShape ℕ C]
 leg is an isomorphism and the evaluated diagram is eventually constant. -/
 lemma isIso_filtrationColimitToA_f_of_eventually {A : CochainComplex C ℤ}
     (F : BoundedAboveFiltration A) (N : ℕ) (p : ℤ)
-    (h : (filtrationDiagram F ⋙ HomologicalComplex.eval C (ComplexShape.up ℤ) p).IsEventuallyConstantFrom N)
+    (h : (filtrationDiagram F ⋙
+      HomologicalComplex.eval C (ComplexShape.up ℤ) p).IsEventuallyConstantFrom N)
     [IsIso ((F.toA N).f p)] :
     IsIso ((filtrationColimitToA F).f p) := by
   let E := HomologicalComplex.eval C (ComplexShape.up ℤ) p
   let c := filtrationToACocone F
-  letI : IsIso ((E.mapCocone c).ι.app N) := by
+  let : IsIso ((E.mapCocone c).ι.app N) := by
     simp only [E, c, Functor.mapCocone_ι_app, HomologicalComplex.eval_map,
       filtrationToACocone, NatTrans.ofSequence_app]
     infer_instance
@@ -126,11 +131,13 @@ lemma isIso_filtrationColimitToA_f_of_eventually {A : CochainComplex C ℤ}
     (preservesColimitIso E (filtrationDiagram F)).inv
     (E.map (filtrationColimitToA F))
 
+omit [HasColimitsOfShape ℕ C] in
 /-- The brutal filtration is degreewise eventually constant from `p.natAbs + 1`. -/
 lemma isEventuallyConstantFrom_brutalFiltration_eval (K : CochainComplex C ℤ)
     [K.IsStrictlyLE 0] (p : ℤ) :
     (filtrationDiagram (brutalFiltration K) ⋙
-      HomologicalComplex.eval C (ComplexShape.up ℤ) p).IsEventuallyConstantFrom (p.natAbs + 1) := by
+      HomologicalComplex.eval C (ComplexShape.up ℤ) p).IsEventuallyConstantFrom
+        (p.natAbs + 1) := by
   intro m f
   have hm : p.natAbs + 1 ≤ m := leOfHom f
   have hN : -(((p.natAbs + 1 : ℕ) : ℤ)) ≤ p := by
@@ -138,9 +145,9 @@ lemma isEventuallyConstantFrom_brutalFiltration_eval (K : CochainComplex C ℤ)
     omega
   have hmz : ((p.natAbs + 1 : ℕ) : ℤ) ≤ (m : ℤ) := by exact_mod_cast hm
   have hp : -((m : ℤ)) ≤ p := by omega
-  letI : IsIso (((brutalFiltration K).toA (p.natAbs + 1)).f p) :=
+  let : IsIso (((brutalFiltration K).toA (p.natAbs + 1)).f p) :=
     isIso_brutalGEι_f K _ _ hN
-  letI : IsIso (((brutalFiltration K).toA m).f p) :=
+  let : IsIso (((brutalFiltration K).toA m).f p) :=
     isIso_brutalGEι_f K _ _ hp
   change IsIso (((filtrationDiagram (brutalFiltration K)).map f).f p)
   refine IsIso.of_isIso_fac_right
@@ -157,14 +164,14 @@ lemma isEventuallyConstantFrom_brutalFiltration_eval (K : CochainComplex C ℤ)
 
 lemma quasiIso_colimitToA_brutal (K : CochainComplex C ℤ) [K.IsStrictlyLE 0] :
     QuasiIso (filtrationColimitToA (brutalFiltration K)) := by
-  letI (p : ℤ) : IsIso ((filtrationColimitToA (brutalFiltration K)).f p) := by
-    letI : IsIso (((brutalFiltration K).toA (p.natAbs + 1)).f p) :=
+  let (p : ℤ) : IsIso ((filtrationColimitToA (brutalFiltration K)).f p) := by
+    let : IsIso (((brutalFiltration K).toA (p.natAbs + 1)).f p) :=
       isIso_brutalGEι_f K _ _ (by
         have := Int.le_natAbs (a := p)
         omega)
     exact isIso_filtrationColimitToA_f_of_eventually (brutalFiltration K) (p.natAbs + 1) p
       (isEventuallyConstantFrom_brutalFiltration_eval K p)
-  letI : IsIso (filtrationColimitToA (brutalFiltration K)) :=
+  let : IsIso (filtrationColimitToA (brutalFiltration K)) :=
     HomologicalComplex.Hom.isIso_of_components _
   infer_instance
 

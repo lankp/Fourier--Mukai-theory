@@ -50,7 +50,7 @@ lemma quasiIso_colim_mapShortComplex
       ((CategoryTheory.Functor.mapShortComplex (colim : (ℕ ⥤ D) ⥤ D)).map
         ((ShortComplex.FunctorEquivalence.inverse ℕ D).map φ)) := by
   let E := ShortComplex.FunctorEquivalence.inverse ℕ D
-  letI : ShortComplex.QuasiIso (E.map φ) :=
+  let : ShortComplex.QuasiIso (E.map φ) :=
     (ShortComplex.quasiIso_iff_evaluation _).2 (fun n => by
       change ShortComplex.QuasiIso (φ.app n)
       infer_instance)
@@ -100,7 +100,7 @@ lemma quasiIso_filteredColimitMap [EnoughProjectives C]
     {A : CochainComplex C ℤ} (F : BoundedAboveFiltration A)
     [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
     (H : SequentialColimitQuasiIsoInput C) : QuasiIso (filteredColimitMap F) := by
-  letI (n : ℕ) : QuasiIso ((filteredResolutionNatTrans F).app n) := by
+  let (n : ℕ) : QuasiIso ((filteredResolutionNatTrans F).app n) := by
     exact (filteredResolution F n).quasiIso
   apply H.quasiIso_colim_map
 
@@ -108,7 +108,7 @@ lemma isKProjective_filteredColimit [EnoughProjectives C]
     {A : CochainComplex C ℤ} (F : BoundedAboveFiltration A)
     [HasColimitsOfShape ℕ C] [HasCoproductsOfShape ℕ C] :
     (colimit (filteredResolutionDiagram F)).IsKProjective := by
-  letI (n : ℕ) : ((filteredResolutionDiagram F).obj n).IsKProjective := by
+  let (n : ℕ) : ((filteredResolutionDiagram F).obj n).IsKProjective := by
     exact (filteredResolution F n).isKProjective
   apply SpecialDirectLimits.isKProjective_colimit
   intro n i

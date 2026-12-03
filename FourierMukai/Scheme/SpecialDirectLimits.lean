@@ -35,6 +35,7 @@ abbrev inj (A : ℕ ⥤ C) (n : ℕ) : A.obj n ⟶ ∐ A.obj :=
 def telescopeShift (A : ℕ ⥤ C) : (∐ A.obj) ⟶ (∐ A.obj) :=
   Sigma.desc (fun n ↦ step A n ≫ inj A (n + 1))
 
+omit [Preadditive C] in
 @[simp, reassoc]
 lemma inj_telescopeShift (A : ℕ ⥤ C) (n : ℕ) :
     inj A n ≫ telescopeShift A = step A n ≫ inj A (n + 1) :=
@@ -53,6 +54,7 @@ lemma inj_telescopeDifference (A : ℕ ⥤ C) (n : ℕ) :
 def telescopeToCocone (A : ℕ ⥤ C) (c : Cocone A) : (∐ A.obj) ⟶ c.pt :=
   Sigma.desc (fun n ↦ c.ι.app n)
 
+omit [Preadditive C] in
 @[simp, reassoc]
 lemma inj_telescopeToCocone (A : ℕ ⥤ C) (c : Cocone A) (n : ℕ) :
     inj A n ≫ telescopeToCocone A c = c.ι.app n :=
@@ -64,7 +66,7 @@ lemma telescopeDifference_toCocone (A : ℕ ⥤ C) (c : Cocone A) :
   apply Sigma.hom_ext
   intro n
   rw [inj_telescopeDifference_assoc]
-  simp only [Preadditive.sub_comp, Category.assoc, inj_telescopeToCocone, zero_comp]
+  simp only [Preadditive.sub_comp, Category.assoc, inj_telescopeToCocone]
   dsimp only [step]
   rw [c.w]
   simp
@@ -97,7 +99,7 @@ lemma step_sectionComponent (A : ℕ ⥤ C) (q : ∀ n, A.obj (n + 1) ⟶ A.obj 
     step A n ≫ sectionComponent A q (n + 1) = sectionComponent A q n := by
   rw [sectionComponent, sectionComponent, Preadditive.comp_add,
     step_correction_assoc A q hq]
-  simp only [Preadditive.add_comp, Category.assoc, inj_telescopeDifference]
+  simp only [Preadditive.add_comp, inj_telescopeDifference]
   abel
 
 /-- The compatible family of corrected coproduct injections, as a cocone. -/
@@ -150,12 +152,14 @@ def telescopeRetraction (A : ℕ ⥤ D) (q : ∀ n, A.obj (n + 1) ⟶ A.obj n) :
     (∐ A.obj) ⟶ (∐ A.obj) :=
   Sigma.desc (fun n ↦ -correction A q n)
 
+omit [HasZeroObject D] in
 @[simp, reassoc]
 lemma inj_telescopeRetraction (A : ℕ ⥤ D) (q : ∀ n, A.obj (n + 1) ⟶ A.obj n)
     (n : ℕ) :
     inj A n ≫ telescopeRetraction A q = -correction A q n :=
   Sigma.ι_comp_desc _ n
 
+omit [HasZeroObject D] in
 @[simp, reassoc]
 lemma telescopeDifference_retraction (A : ℕ ⥤ D)
     (q : ∀ n, A.obj (n + 1) ⟶ A.obj n) (hq : ∀ n, step A n ≫ q n = 𝟙 _) :
@@ -164,9 +168,10 @@ lemma telescopeDifference_retraction (A : ℕ ⥤ D)
   intro n
   rw [inj_telescopeDifference_assoc]
   simp only [Preadditive.sub_comp, Category.assoc, inj_telescopeRetraction,
-    Preadditive.comp_neg, neg_neg, step_correction A q hq, Category.comp_id]
+    Preadditive.comp_neg, step_correction A q hq, Category.comp_id]
   abel
 
+omit [HasZeroObject D] in
 lemma telescope_retraction_add_section (A : ℕ ⥤ D) (c : Cocone A)
     (hc : IsColimit c) (q : ∀ n, A.obj (n + 1) ⟶ A.obj n)
     (hq : ∀ n, step A n ≫ q n = 𝟙 _) :
@@ -382,6 +387,7 @@ def complexTelescopeSplitting [HasColimitsOfShape ℕ E]
     isColimitOfPreserves (HomologicalComplex.eval E (.up ℤ) i) hc
   exact telescopeSplitting (stages P i) (stageCocone P c i) hc' (q · i) (hq · i)
 
+omit [HasCoproductsOfShape ℕ E] in
 /-- The two-out-of-three closure step for degreewise-split short complexes. -/
 lemma isKProjective_obj₃_of_degreewiseSplit
     (S : ShortComplex (CochainComplex E ℤ))
@@ -406,11 +412,11 @@ theorem isKProjective_colimit_of_degreewiseSplit [HasColimitsOfShape ℕ E]
     (q : ∀ n i, (P.obj (n + 1)).X i ⟶ (P.obj n).X i)
     (hq : ∀ n i, (step P n).f i ≫ q n i = 𝟙 _) :
     c.pt.IsKProjective := by
-  letI : (complexCoproduct P).IsKProjective := isKProjectiveComplexCoproduct P
-  letI : (complexTelescopeShortComplex P c).X₁.IsKProjective := by
+  let : (complexCoproduct P).IsKProjective := isKProjectiveComplexCoproduct P
+  let : (complexTelescopeShortComplex P c).X₁.IsKProjective := by
     change (complexCoproduct P).IsKProjective
     infer_instance
-  letI : (complexTelescopeShortComplex P c).X₂.IsKProjective := by
+  let : (complexTelescopeShortComplex P c).X₂.IsKProjective := by
     change (complexCoproduct P).IsKProjective
     infer_instance
   exact isKProjective_obj₃_of_degreewiseSplit (complexTelescopeShortComplex P c)

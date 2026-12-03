@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import FourierMukai.Scheme.AisleGenBrutal
 import WeakApprox.Setup44
 import WeakApprox.Setup44Vanishing
@@ -39,14 +42,14 @@ theorem coprod_Q_obj_of_support (S : ObjectProperty (DerivedCategory C))
     Coprod S (DerivedCategory.Q.obj K) := by
   induction n generalizing K a with
   | zero =>
-      letI : K.IsStrictlyLE a :=
+      let : K.IsStrictlyLE a :=
         (CochainComplex.isStrictlyLE_iff K a).2 (fun i hi =>
           K.isZero_of_isStrictlyLE (a + ((0 : ℕ) : ℤ)) i (by simpa using hi))
       exact (Coprod S).prop_of_iso
         (DerivedCategory.Q.mapIso (isoSingleOfBounds K a)).symm
         (hterm a le_rfl (by simp))
   | succ n ih =>
-      letI : K.IsStrictlyLE (a + 1 + (n : ℤ)) :=
+      let : K.IsStrictlyLE (a + 1 + (n : ℤ)) :=
         (CochainComplex.isStrictlyLE_iff K _).2 (fun i hi =>
           K.isZero_of_isStrictlyLE (a + ((n + 1 : ℕ) : ℤ)) i (by
             push_cast at hi ⊢

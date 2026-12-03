@@ -85,10 +85,10 @@ lemma preservesFiniteColimits_toSheaf :
     PreservesFiniteColimits (SheafOfModules.toSheaf.{v} 𝓡) := by
   let L := PresheafOfModules.sheafification (J := J) (𝟙 𝓡.obj)
   let T := SheafOfModules.toSheaf.{v} 𝓡
-  letI : T.PreservesZeroMorphisms :=
+  let : T.PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  letI : T.Additive := T.additive_of_preserves_binary_products
-  letI : PreservesFiniteColimits (L ⋙ T) :=
+  let : T.Additive := T.additive_of_preserves_binary_products
+  let : PreservesFiniteColimits (L ⋙ T) :=
     preservesFiniteColimits_of_natIso
       (PresheafOfModules.sheafificationCompToSheaf (J := J) (𝟙 𝓡.obj)).symm
   rw [((Functor.preservesFiniteColimits_tfae T).out 4 3 :)]
@@ -109,12 +109,12 @@ lemma preservesFiniteColimits_toSheaf :
 set_option backward.isDefEq.respectTransparency false in
 lemma epi_toSheaf {M N : SheafOfModules.{v} 𝓡} (f : M ⟶ N) (hf : Epi f) :
     Epi ((SheafOfModules.toSheaf 𝓡).map f) := by
-  letI := hf
+  let := hf
   let T := SheafOfModules.toSheaf.{v} 𝓡
-  letI : PreservesFiniteColimits T := preservesFiniteColimits_toSheaf 𝓡
-  letI : T.PreservesZeroMorphisms :=
+  let : PreservesFiniteColimits T := preservesFiniteColimits_toSheaf 𝓡
+  let : T.PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  letI : T.PreservesEpimorphisms := by infer_instance
+  let : T.PreservesEpimorphisms := by infer_instance
   exact Functor.map_epi T f
 
 
@@ -125,9 +125,9 @@ lemma f_app_injective {R : CommRingCat.{u}}
     {S : ShortComplex (Spec R).Modules} (hS : S.ShortExact) (U : (Spec R).Opens) :
     Function.Injective (S.f.app U) := by
   let F := SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U)
-  letI : F.PreservesZeroMorphisms :=
+  let : F.PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  letI : F.Additive := F.additive_of_preserves_binary_products
+  let : F.Additive := F.additive_of_preserves_binary_products
   have hmono := ((Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono F).mp
     inferInstance S hS).2
   exact (ModuleCat.mono_iff_injective _).mp hmono
@@ -137,9 +137,9 @@ lemma exists_preimage_f_app_of_g_app_eq_zero {R : CommRingCat.{u}}
     {S : ShortComplex (Spec R).Modules} (hS : S.ShortExact) {U : (Spec R).Opens}
     (s : Γ(S.X₂, U)) (hs : S.g.app U s = 0) :
     ∃ t : Γ(S.X₁, U), S.f.app U t = s := by
-  haveI : (SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U)).PreservesZeroMorphisms :=
+  have : (SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  haveI : (SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U)).Additive :=
+  have : (SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U)).Additive :=
     (SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U)).additive_of_preserves_binary_products
   have hmap := ((Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
     (SheafOfModules.evaluation (Spec R).ringCatSheaf (.op U))).mp inferInstance S hS).1
@@ -326,6 +326,7 @@ lemma exists_power_eq_on_intersection {R : CommRingCat.{u}}
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
+-- The patching over a finite affine cover elaborates large restriction diagrams.
 /-- Stacks 01IE's finite patching step. -/
 lemma exists_global_lift_of_finite_cover {R : CommRingCat.{u}}
     {S : ShortComplex (Spec R).Modules} (hS : S.ShortExact) [S.X₁.IsQuasicoherent]
@@ -438,14 +439,15 @@ lemma exists_global_lift_of_finite_cover {R : CommRingCat.{u}}
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
+-- The reduction to the finite patching step elaborates large restriction diagrams.
 /-- **Stacks 01IE.** Global sections are surjective on the right map of a short
 exact sequence on `Spec R` with quasicoherent kernel. -/
 theorem surjective_appTop {R : CommRingCat.{u}}
     (S : ShortComplex (Spec R).Modules) (hS : S.ShortExact)
     (h₁ : S.X₁.IsQuasicoherent) : Function.Surjective (S.g.app ⊤) := by
   classical
-  letI : S.X₁.IsQuasicoherent := h₁
-  letI : Epi S.g := hS.epi_g
+  let : S.X₁.IsQuasicoherent := h₁
+  let : Epi S.g := hS.epi_g
   intro m
   choose g hg t ht using fun p => exists_basicOpen_lift S.g m p
   have hAll : (⨆ p : Spec R, basicOpen (g p)) = ⊤ := by

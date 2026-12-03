@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.AlgebraicGeometry.Modules.Tilde
 import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
@@ -246,16 +249,16 @@ instance isDQCoh_isClosedUnderColimitsOfShape
 /-!
 ## What had to be added to Mathlib
 
-| ingredient | status here |
-|---|---|
-| `D(X)` | defined directly as `DerivedCategory X.Modules`, using `HasDerivedCategory.standard` |
-| cohomology sheaves | direct use of `DerivedCategory.homologyFunctor` |
-| quasi-coherence | no new predicate: Mathlib already has `SheafOfModules.IsQuasicoherent`, including affine `tildeEquiv` |
-| `D_qc(X)` | the new `IsDQCoh` and its full subcategory `Dqc` |
-| iso, zero, shift closure | proved; zero uses a presentation with no generators |
-| cone/extension closure | proved if `Qcoh(X)` is Serre; from 01LA(6) alone in `QCohSerre.lean` |
-| thickness | proved from subobject closure in `Qcoh(X)` |
-| coproduct/localizing closure | not proved here (the input `DQCohCoproductInput` was deleted in wave 6); the geometric content is Stacks Tag 01LA(3) and coproduct exactness of cohomology |
+* `D(X)`: defined directly as `DerivedCategory X.Modules`, using `HasDerivedCategory.standard`.
+* cohomology sheaves: direct use of `DerivedCategory.homologyFunctor`.
+* quasi-coherence: no new predicate: Mathlib already has `SheafOfModules.IsQuasicoherent`, including
+  affine `tildeEquiv`.
+* `D_qc(X)`: the new `IsDQCoh` and its full subcategory `Dqc`.
+* iso, zero, shift closure: proved; zero uses a presentation with no generators.
+* cone/extension closure: proved if `Qcoh(X)` is Serre; from 01LA(6) alone in `QCohSerre.lean`.
+* thickness: proved from subobject closure in `Qcoh(X)`.
+* coproduct/localizing closure: not proved here (the input `DQCohCoproductInput` was deleted in wave
+  6); the geometric content is Stacks Tag 01LA(3) and coproduct exactness of cohomology.
 
 The `.{v}` universe appearing in `cohomologyWithin` is the morphism universe of
 the abelian category.  Coproduct shapes have independent object and morphism
