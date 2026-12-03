@@ -22,9 +22,10 @@ the step of GL26 Lemma 2.22), so that
 
 `Lu^*g^×C ≅ u^×g^×C ≅ (g ∘ u)^×C = (v ∘ f)^×C ≅ f^×v^×C ≅ f^×Lv^*C = 0`.
 
-Nothing is assumed: every input is an AxiomMath theorem.  As for `lemma_2_21_dplus`, the datum
-`RhoData` (the compactifications) is given; its existence for arbitrary `f`, `g` (Nagata,
-Stacks 0F4D) is not proved here.
+Nothing is assumed: every input is an AxiomMath theorem.  As for `lemma_2_21_dplus`, the
+statement is for any datum `RhoData` (the compactifications defining `ρ(f,g)`); such a datum
+exists for composable separated morphisms of finite type between quasi-compact quasi-separated
+spaces (Nagata, Stacks 0F4D: `nonempty_rhoData`, `Duality/Nagata.lean`).
 -/
 
 noncomputable section

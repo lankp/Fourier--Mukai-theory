@@ -442,9 +442,10 @@ theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
   · intro h
     exact hsupp.2 (hfib.1 (h _ hrep))
 
-/-- **Lemma 2.9, independence of the representative** (`Spaces.Points.lemma_2_9_independent`),
-unconditional: its inputs (flat pullback exact, flat pullback and supports, empty support) are
-proved in `SpacesVerified`. -/
+/-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), last claim,
+unconditional: for `E ∈ D_qc(X)` and two representatives `x`, `y` of the same point,
+`Lx^*E ≅ 0` if and only if `Ly^*E ≅ 0` (`Spaces.Points.lemma_2_9_independent`, with its inputs,
+flat pullback exact, flat pullback and supports, empty support, proved in `SpacesVerified`). -/
 @[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(last claim)"]
 theorem lemma_2_9_independent_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS X)
     (hE : Spaces.Dqc X E) {x y : Spaces.Statements.Representative X} (hxy : x.point = y.point) :

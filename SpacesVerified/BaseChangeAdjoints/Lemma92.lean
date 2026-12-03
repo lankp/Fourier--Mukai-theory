@@ -21,7 +21,7 @@ and **Lemma 9.2** (`isIso_relativeDualBaseChange_unconditional`):
 premises proved, Lemma A.7 (`pullbackCompactGeneratorStatement_unconditional`, from
 `isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`) and Lemma 5.7
 (`gl26_lemma_5_7_unconditional`), and every input proved.  The statement is
-`BaseChangeAdjoints.RelativeDualBaseChangeStatement`, with the deviations from GL26 recorded there.
+`BaseChangeAdjoints.RelativeDualBaseChangeStatement` (GL26's, with the spaces named as there).
 Non-vacuity: `Spaces.BaseChangeAdjoints` (the identity square of the base space, `E = 0`).
 -/
 
@@ -56,10 +56,12 @@ theorem pullbackCompactGeneratorStatement_unconditional :
     isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional hZ hYqc hYqs
         hXqc hXqs f hf W hW hWc G hGc hGg
 
-/-- **Lemma 9.2**, unconditional:
-`BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator` with Lemma A.7, Lemma
-5.7 and
-every input proved. -/
+/-- **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`), unconditional: for a fibered
+square of Noetherian algebraic spaces with `f` proper and flat, `g` quasi-affine and
+`E ∈ D^b_coh(X)` `f`-perfect, the
+canonical base change morphism `θ_E` of relative duals is an isomorphism
+(`BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator` with Lemma A.7,
+Lemma 5.7 and every input proved). -/
 @[paper GL26 "lem:base_change_relative_dualizing_complex"]
 theorem isIso_relativeDualBaseChange_unconditional :
     RelativeDualBaseChangeStatement (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) :=

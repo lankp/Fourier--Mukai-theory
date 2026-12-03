@@ -121,8 +121,8 @@ theorem chi_naturality {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqs
           ((tensorQcBi B S hS Y).obj E').map g) :=
   (chiData f hf).compareWithPullbackTensor_naturality (upperTimesAdj f hf) h g
 
-/-- **`χ` as a natural transformation of bifunctors** `D_qc(Y) × D_qc(Y) ⥤ D_qc(X)`:
-`(E, G) ↦ (Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G))`. -/
+/-- **Lemma 2.24** (`lem:neeman189`), the map `χ`, as a natural transformation of bifunctors
+`D_qc(Y) × D_qc(Y) ⥤ D_qc(X)`: `(E, G) ↦ (Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G))`. -/
 @[paper GL26 "lem:neeman189" "(χ, bifunctorial)"]
 def chiNat {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f) :
     (pullQc f).prod (upperTimes f hf) ⋙ Functor.uncurry.obj (tensorQcBi B S hS X) ⟶

@@ -25,8 +25,10 @@ isomorphism on all of `D_qc(X)`.
   `Lm^* ≅ m^×` (`upperTimesIsoPullQc`) and `Lm^*p₃^×C ≅ (p₃ ∘ m)^×C`, with
   `p₃ ∘ m = j₂ ∘ f` proper and its image inside `j₂(|Y|)`: the previous point applies.
 
-Nothing is assumed: every input is an AxiomMath theorem.  As for the other cases, the datum
-`RhoData` is given; its existence for arbitrary `f`, `g` (Nagata, Stacks 0F4D) is not proved here.
+Nothing is assumed: every input is an AxiomMath theorem.  As for the other cases, the statement
+is for any datum `RhoData`; such a datum exists for composable separated morphisms of finite type
+between quasi-compact quasi-separated spaces (Nagata, Stacks 0F4D: `nonempty_rhoData`,
+`Duality/Nagata.lean`).
 -/
 
 noncomputable section

@@ -28,9 +28,9 @@ of `δ(q, p₁)` (`upperTimesCompIso`), the base change map of the cartesian squ
 `(𝟙_Y)^× ≅ L(𝟙_Y)^*` (`upperTimesIsoPullQc`, from the proof of GL26 Lemma 2.22) and Stacks 0D6D.
 
 Any two compactifications are dominated by a third through such morphisms (the closure of `Y`
-in `X̄₁ ×_X X̄₂`, Neeman's Construction 9.4; for algebraic spaces Stacks 088G); that geometric
-step is not formalized here, so this file does not yet give the independence for two arbitrary
-compactifications.
+in `X̄₁ ×_X X̄₂`, Neeman's Construction 9.4; for algebraic spaces Stacks 088G:
+`exists_dominating_compactification`, `Duality/Domination.lean`), so `f^!` does not depend on
+the compactification (`nonempty_upperShriek_iso`, `Duality/Domination.lean`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
 -/
