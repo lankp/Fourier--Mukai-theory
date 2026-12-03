@@ -9,28 +9,45 @@ import SpacesVerified.BaseChangeAdjoints.Lemma92
 /-!
 # GL26 Propositions 9.3, 9.6 and Lemma 9.5 with the paper's hypotheses, unconditional
 
-Guisado Villalgordo–Lank (GL26), §9:
+Guisado Villalgordo–Lank (GL26), §9: Propositions 9.3 and 9.6, Corollary 9.4 and Lemma 9.5, with
+every premise proved.
 
-* `exists_adjunction_rightAdjointKernel` (**Proposition 9.3 (1)**, `prop:right_adjoint_pullback1`);
+## Main results
+
+* `exists_adjunction_rightAdjointKernel` (**Proposition 9.3 (1)**,
+  `prop:right_adjoint_pullback1`);
 * `rightAdjointKernel_baseChange` (**Proposition 9.3 (2)**, `prop:right_adjoint_pullback2`);
 * `dbCoh_obj_of_rightAdjointKernel`, `exists_adjunction_dbCoh_rightAdjointKernel` (**Corollary
   9.4**, `cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`: `Φ_{K^r}` restricts
-  to `D^b_coh`, and `Φ_K ⊣ Φ_{K^r}` on `D^b_coh`), from Proposition 9.3 (1) and
-  `rightAdjointPreservesDbCoh_unconditional`;
+  to `D^b_coh`, and `Φ_K ⊣ Φ_{K^r}` on `D^b_coh`);
 * `exists_adjunction_leftAdjointKernel` (**Lemma 9.5**, `lem:left_adjoint`);
 * `leftAdjointKernel_baseChange` (**Proposition 9.6**, `prop:left_adjoint_pullback`).
 
-They are the theorems of the same names in `Spaces/BaseChangeAdjoints/Proposition93AsStated.lean`
+## Implementation notes
+
+Corollary 9.4 follows from Proposition 9.3 (1) and `rightAdjointPreservesDbCoh_unconditional`.
+They are the theorems of the same names in
+`Spaces/BaseChangeAdjoints/Proposition93AsStated.lean`
 (statements and rendering there), with every premise proved: Lemma 9.2
 (`isIso_relativeDualBaseChange_unconditional`), Proposition 6.2
 (`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`),
 Lemma 4.4
-(`quasiAffinePushReflectsBoundedStatement_unconditional`), Lemma 5.15 (`Duality.lemma_5_15`), Lemma
-5.3 (3)
+(`quasiAffinePushReflectsBoundedStatement_unconditional`), Lemma 5.15 (`Duality.lemma_5_15`),
+Lemma 5.3 (3)
 (`isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional`), and every tagged input.
 Non-vacuity: Setup
 2.20 with `S' = T = h_S` affine Noetherian, `f₁ = f₂ = t = 𝟙` and `K = 0`
 (`setup_hypotheses_satisfiable_unconditional`).
+
+## References
+
+* GL26, §9: Proposition 9.3 (`prop:right_adjoint_pullback1`, `prop:right_adjoint_pullback2`),
+  Corollary 9.4, Lemma 9.5 (`lem:left_adjoint`), Proposition 9.6 (`prop:left_adjoint_pullback`);
+  Lemmas 4.4, 5.3, 5.15, 9.2, Proposition 6.2, Setup 2.20.
+
+## Tags
+
+Fourier–Mukai transform, integral transform, adjoint kernel, base change, algebraic space
 -/
 
 noncomputable section

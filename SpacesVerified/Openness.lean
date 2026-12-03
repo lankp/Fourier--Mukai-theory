@@ -11,28 +11,38 @@ import StacksFrontier.AlgebraicGeometry.Spaces.CoherentDevissage
 /-!
 # GL26 Remark 2.7 (the case of `D_qc`), unconditional
 
-The input of `Spaces/Openness/Inputs.lean`, proved from AxiomMath:
+The input of `Spaces/Openness/Inputs.lean` is proved from AxiomMath, and with every input and
+premise proved, **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`) of
+Guisado Villalgordo–Lank (GL26) holds unconditionally.
+
+## Main results
 
 * `properPushforwardMinusCoh : Openness.ProperPushforwardMinusCohInput` (`Rf_*` carries
   `D^-_Coh` into `D^-_Coh` for `f` proper with Noetherian target; Stacks 08GK with the way-out
   argument): AxiomMath's `derivedCategoryBMinus_derivedModulePushforward`, stated there for
   `derivedModulePushforward` and transported along `derivedModulePushforwardIsoTotalRightDerived`
   (the input's docstring calls it verbatim; it differs by that canonical isomorphism);
-
-and with every input and premise proved:
-
-* `isPseudoCoherent_push_of_isProper_unconditional`: proper pushforward preserves pseudo-coherence
-  (`Openness.isPseudoCoherent_push_of_isProper`);
+* `isPseudoCoherent_push_of_isProper_unconditional`: proper pushforward preserves
+  pseudo-coherence (`Openness.isPseudoCoherent_push_of_isProper`);
 * **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`),
   `isRelPerfOver_of_isEquivalenceOn_dqc_unconditional`:
   `Openness.isRelPerfOver_of_isEquivalenceOn_dqc` with Corollary 1.4
   (`Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional`) and
   Lemma 6.1 (`Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero` with its inputs proved).
 
+## Implementation notes
+
 Statements are those of `Spaces/Openness/`.  Non-vacuity: `Spaces/Openness/NonVacuity.lean`
 (`isRelPerfOver_of_isEquivalenceOn_dqc` applies to `K = 0` over the identities of the base space,
-whose hypotheses
-`setup_hypotheses_satisfiable_unconditional` provides).
+whose hypotheses `setup_hypotheses_satisfiable_unconditional` provides).
+
+## References
+
+* GL26 Remark 2.7, Corollary 1.4, Lemma 6.1; Stacks Project, Tag 08GK.
+
+## Tags
+
+relatively perfect object, Fourier–Mukai equivalence, proper pushforward, algebraic spaces
 -/
 
 noncomputable section

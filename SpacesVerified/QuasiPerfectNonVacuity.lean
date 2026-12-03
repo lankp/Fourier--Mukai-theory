@@ -17,7 +17,21 @@ Guisado Villalgordo–Lank (GL26), **Lemma 5.3** (`lem:quasi-perfect_bounded`), 
 assumes that `Y`
 is Noetherian and that `f^× 𝒪_X` has coherent cohomology.  Here all its hypotheses are exhibited
 at once, for `f = 𝟙` on a Noetherian algebraic space and `E = 0`
-(`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc_nonVacuity`):
+(`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc_nonVacuity`).
+
+## Main definitions
+
+* `pushQcIdIso`: `R𝟙_* ≅ 𝟭` on `D_qc(X)`.
+* `upperTimesIdIso`: `𝟙^× ≅ 𝟭` on `D_qc(X)`.
+
+## Main results
+
+* `upperTimes_id_structureSheaf_coh`: `𝟙^× 𝒪_X` has coherent cohomology on a Noetherian
+  algebraic space `X`.
+* `isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc_nonVacuity`: non-vacuity of Lemma
+  5.3, claim (3).
+
+## Implementation notes
 
 * `𝟙^× ≅ 𝟭` on `D_qc(X)`, by uniqueness of right adjoints from `R𝟙_* ≅ 𝟭`
   (`upperTimesIdIso`);
@@ -26,6 +40,15 @@ at once, for `f = 𝟙` on a Noetherian algebraic space and `E = 0`
   `isCoherent_structureSheaf`) (`upperTimes_id_structureSheaf_coh`);
 * a Noetherian algebraic space exists: the base space of an affine Noetherian `S`
   (`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`).
+
+## References
+
+* GL26, Lemma 5.3 (`lem:quasi-perfect_bounded`).
+* Stacks Project, tag 07UB.
+
+## Tags
+
+non-vacuity, quasi-perfect, pseudo-coherent, upper cross functor, Noetherian algebraic space
 -/
 
 noncomputable section

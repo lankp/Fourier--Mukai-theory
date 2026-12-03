@@ -25,7 +25,18 @@ with `f` proper, flat and of finite presentation, the base change morphism of St
 (`isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper`).
 (GL26 writes `S` for `X`; for `f` proper, `f^! ≅ f^×`, GL26 Lemma 2.22.)
 
-## Rendering
+## Main results
+
+* `isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper`: **Lemma 9.1**, for the
+  base change map of Stacks 0E5D.
+* `rightAdjointBaseChange_map_eq_mateEquiv_inv`: the base change map of Stacks 0E5D is the mate
+  of the inverse of `θ` (the description of GL26 Lemma-Definition 7.15).
+* `isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isProper_nonVacuity`: non-vacuity
+  of Lemma 9.1 (the square of identities of `h_S` over an affine, locally Noetherian base).
+
+## Implementation notes
+
+### Rendering
 
 The map is AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap` (Stacks 0E5D), for the Tor
 independence of `X'` and `Y` over `X` given by the flatness of `f`; `g` is arbitrary.  This is the
@@ -41,11 +52,14 @@ by `Spaces.BaseChangeAdjoints.isIso_upperTimesBeta_app_of_etaleChartBaseChange` 
 `isIso_upperTimesBeta_app_of_etaleChartBaseChange`
 (`isIso_upperTimesBeta_app_of_isProper_unconditional`).
 
+### Proof
+
 **Proof** (GL26's, with the two étale charts composed): choose an affine étale surjective chart
-`s : U ⟶ X` and an affine étale surjective chart `r : W ⟶ X' ×_X U`, and put `t = r ≫ pr₁ : W ⟶ X'`,
-`c = r ≫ pr₂ : W ⟶ U`, so that `t ≫ g = c ≫ s`.  The rectangle `Y'_W ⟶ Y` over `W ⟶ X` is the
-pasting of the squares of `g` and `t`, and also of the squares of `s` and `c` (Stacks 0E5F,
-AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap_horizontal`):
+`s : U ⟶ X` and an affine étale surjective chart `r : W ⟶ X' ×_X U`, and put
+`t = r ≫ pr₁ : W ⟶ X'`, `c = r ≫ pr₂ : W ⟶ U`, so that `t ≫ g = c ≫ s`.  The rectangle
+`Y'_W ⟶ Y` over `W ⟶ X` is the pasting of the squares of `g` and `t`, and also of the squares
+of `s` and `c` (Stacks 0E5F, AxiomMath's
+`quasicoherentDerivedRightAdjointBaseChangeMap_horizontal`):
 
 * the maps for `s` and `t` (flat) are invertible by GL26 Lemma 2.23, second part, case (1)
   (`Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect`: the base changes of `f` are
@@ -55,6 +69,16 @@ AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap_horizontal`):
 
 Hence `L(t')^*` of the map for `g` is invertible, and so is the map for `g`, `t'` being flat and
 surjective (GL26 Lemma 2.14).  No boundedness is assumed of `E`.
+
+## References
+
+* GL26, §9, Lemma 9.1 (`lem:base_change_relative_formula`); Lemma-Definition 7.15
+  (`def:upper_star_upper_cross_bc`); Lemmas 2.14, 2.22, 2.23.
+* Stacks Project, tags 0E5D, 0E5F, 0E5I.
+
+## Tags
+
+base change, upper shriek, right adjoint, Tor independence, proper flat morphism, algebraic space
 -/
 
 noncomputable section

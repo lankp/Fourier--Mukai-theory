@@ -8,8 +8,10 @@ import SpacesVerified.Theorem13
 # GL26 §6 and §1 after Theorem 1.3, unconditional
 
 With Theorem 1.3 (`isRelativelyPerfect_tfae_unconditional`) and Proposition 6.2
-(`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`)
-proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
+(`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`) proved, the remaining results
+of `Spaces/Dbcoh/` hold with every input proved.
+
+## Main results
 
 * **Proposition 6.15 (2), (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`, `…3`),
   as stated (`f₁`, `f₂` proper, one of them flat): `isRelPerfOverFst_of_fibres`,
@@ -24,14 +26,27 @@ proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
   `isRelPerfOver_baseChangeKernel_of_isNoetherianSpace_unconditional`;
 * **Corollary 1.4** (`cor:preservation`), both equivalences:
   `isRelativelyPerfect_iff_transformOver_preserves_unconditional`;
-* **Proposition 6.8, (2) ⟹ (1) ** (`prop:preservation_of_dbcoh`) :
-    `isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`.
+* **Proposition 6.8, (2) ⟹ (1)** (`prop:preservation_of_dbcoh`):
+  `isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`; Proposition 6.8 as
+  stated (both directions): `isRelativelyPerfect_iff_transformOver_preserves_dbCoh_unconditional`.
+
+## Implementation notes
 
 The statements are those of `Spaces/Dbcoh` (copied verbatim; deviations from GL26 are recorded
 there).  Non-vacuity: as for `Section6` (`setup_hypotheses_satisfiable_unconditional` and zero
 kernels, `Dbcoh.nonVacuity_isRelPerfOver_of_baseChangeKernel`,
 `Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`,
 `Dbcoh.nonVacuity_transformOver_preserves_dbCoh_of_isZero`).
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §1 (Theorems 1.3, 1.5, Corollary 1.4) and §6 (Propositions 6.2, 6.8, 6.15,
+  Theorem 6.16, Corollary 6.18).
+
+## Tags
+
+relative perfectness, Fourier–Mukai transform, base change, bounded coherent, algebraic spaces
 -/
 
 noncomputable section

@@ -17,9 +17,11 @@ import StacksFrontier.Homology.PseudoCoherent.Coherent
 # Perfectness spreads out along a morphism of affine objects
 
 A step of Neeman, arXiv:1406.7599, Lemma 5.14 with Lemma 5.17, piece N1 of
-`results/swarm/wave14/gl26-neeman-thm610.md`, on one affine chart.  Let `g : U' ⟶ U` be a morphism
-of affine objects of the big fppf site, with rings `R = Γ(U)`, `R' = Γ(U')`, and let
+`results/swarm/wave14/gl26-neeman-thm610.md`, on one affine chart.  Let `g : U' ⟶ U` be a
+morphism of affine objects of the big fppf site, with rings `R = Γ(U)`, `R' = Γ(U')`, and let
 `E ∈ D_qc(h_U)` with derived sections `K = RΓ(E) ∈ D(R)` (so `E ≅ K^~`).
+
+## Main results
 
 * `isPerfect_sections_extension_of_isPerfect_pull`: if `Lg^*E` is perfect, then `K ⊗^L_R R'` is
   perfect (`Lg^*(K^~) ≅ (K ⊗^L_R R')^~`, AxiomMath's `representedAffineDerivedBaseChangeIso`,
@@ -31,10 +33,24 @@ of affine objects of the big fppf site, with rings `R = Γ(U)`, `R' = Γ(U')`, a
   restriction of `E` to the basic open `D(s) ⊂ U` is perfect
   (`exists_away_isPerfect_of_isPerfect_baseChange`; the ring map `R ⟶ Γ(D(s))` factors
   through `R_s`, `s` being a unit on `D(s)`).
+* `isPseudoCoherent_sections_and_isGE`: for `U` affine Noetherian and `E ∈ D_qc(h_U)`
+  pseudo-coherent and bounded below, `RΓ(E)` is pseudo-coherent and bounded below (Stacks 066E).
+
+## Implementation notes
 
 Boundedness: `K` bounded below is a hypothesis (it is used by Stacks 0BYP).
 
 Nothing is assumed.
+
+## References
+
+* A. Neeman, *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599,
+  Lemmas 5.14, 5.17.
+* Stacks Project, Tags 066E, 0BYP.
+
+## Tags
+
+perfect complex, pseudo-coherent, basic open, affine, derived base change, algebraic spaces
 -/
 
 noncomputable section

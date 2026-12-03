@@ -17,39 +17,57 @@ import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.DetectingBoundedBelow
 /-!
 # Quasi-perfect objects over algebraic spaces, unconditional: GL26 Lemmas 5.3 and 5.9
 
-Guisado Villalgordo–Lank (GL26), §5.  The five tagged inputs of `Spaces/QuasiPerfect/Inputs.lean`
-are proved here by the AxiomMath/Stacks declarations they name (commit `f56a316`):
+Guisado Villalgordo–Lank (GL26), §5.  The five tagged inputs of
+`Spaces/QuasiPerfect/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
+(commit `f56a316`).  Then, with every input proved (the other inputs from
+`SpacesVerified/Discharge.lean`, `BaseChange.lean`, `LP26Inputs.lean`, `Duality.lean`,
+`InternalHom.lean`), Lemmas 5.9 and 5.3 hold.
 
-| input | Stacks | proved by (`AlgebraicGeometry.Space.`) |
-|---|---|---|
-| `Tag09JBInput` | 09JB | `isPerfect_derivedTensorProductFunctor_obj_obj` |
-| `Tag0GFHInput` | 0GFH | `exists_isLE_of_highHomVanishingOnCompact` |
-| `Tag0GFIInput` | 0GFI | `exists_isGE_of_lowHomVanishingOnCompact` |
-| `QcohTruncLEInput` | 06UQ | `qcohDerived_truncLE` |
-| `StructureSheafQcohInput` | 06UQ | `qcohDerived_singleFunctor_structureModule` |
-
-The inputs `Tag0GFHInput`, `Tag0GFIInput` bind `hZ` where AxiomMath writes
-`B.contains_terminal`; the two proofs are equal by proof irrelevance.  `StructureSheafQcohInput`
-writes AxiomMath's `structureModule ⟨X, hX⟩` as `SheafOfModules.unit _` (same term).
-
-Then, with every input proved (the other inputs from `SpacesVerified/Discharge.lean`,
-`BaseChange.lean`, `LP26Inputs.lean`, `Duality.lean`, `InternalHom.lean`):
+## Main definitions
 
 * **Lemma 5.9** (`lem:neeman23lem5_3`): `pushQcQcHomUpperTimesIso_unconditional`,
-  `pushQcQcHomUpperTimesIsoApp_unconditional`;
+  `pushQcQcHomUpperTimesIsoApp_unconditional`: the isomorphism
+  `Rf_* 𝐑𝓗om(E, f^× P) ≅ 𝐑𝓗om(Rf_* E, P)`, natural in `P ∈ D_qc(X)`, and at one `P`.
+
+## Main results
+
+* `tag09JB`, `tag0GFH`, `tag0GFIQuasiPerfect`, `qcohTruncLE`, `structureSheafQcoh`: the five
+  tagged inputs, proved.
 * **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (1):
   `isQuasiPerfect_tensorObj_of_perf_unconditional`;
   claim (2): `dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE_unconditional` (GL26's statement, any
   `P ∈ D^b_qc(X)`) and `dbqc_sheafHomObj_upperTimes_structureSheafQc_unconditional` (the case
   `P = 𝒪_X`);
 * **Lemma 5.3**, claim (3): `isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc` (for `Y`
-  Noetherian and
-  `f^× 𝒪_X` with coherent cohomology, `ℝ𝓗om(E, f^× 𝒪_X)` is pseudo-coherent) and
-  `dbCoh_sheafHomObj_upperTimes_structureSheafQc` (hence in `D^b_coh(Y)`), through Stacks 0D0S for
-  `ℝ𝓗om`
-  (`SpacesVerified/InternalHomCoherence.lean`).
+  Noetherian and `f^× 𝒪_X` with coherent cohomology, `ℝ𝓗om(E, f^× 𝒪_X)` is pseudo-coherent) and
+  `dbCoh_sheafHomObj_upperTimes_structureSheafQc` (hence in `D^b_coh(Y)`), through Stacks 0D0S
+  for `ℝ𝓗om` (`SpacesVerified/InternalHomCoherence.lean`).
+
+## Implementation notes
+
+The inputs and the declarations that prove them (in `AlgebraicGeometry.Space.`):
+
+* `Tag09JBInput` (Stacks 09JB): `isPerfect_derivedTensorProductFunctor_obj_obj`;
+* `Tag0GFHInput` (Stacks 0GFH): `exists_isLE_of_highHomVanishingOnCompact`;
+* `Tag0GFIInput` (Stacks 0GFI): `exists_isGE_of_lowHomVanishingOnCompact`;
+* `QcohTruncLEInput` (Stacks 06UQ): `qcohDerived_truncLE`;
+* `StructureSheafQcohInput` (Stacks 06UQ): `qcohDerived_singleFunctor_structureModule`.
+
+The inputs `Tag0GFHInput`, `Tag0GFIInput` bind `hZ` where AxiomMath writes
+`B.contains_terminal`; the two proofs are equal by proof irrelevance.  `StructureSheafQcohInput`
+writes AxiomMath's `structureModule ⟨X, hX⟩` as `SheafOfModules.unit _` (same term).
 
 The statements are those of `Spaces/QuasiPerfect/` with the inputs filled in.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §5 (Lemmas 5.3, 5.9).
+* Stacks Project, Tags 06UQ, 09JB, 0D0S, 0GFH, 0GFI.
+
+## Tags
+
+quasi-perfect, perfect complex, internal Hom, twisted inverse image, algebraic spaces
 -/
 
 noncomputable section

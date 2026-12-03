@@ -10,23 +10,39 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHom
 /-!
 # GL26 Lemma 8.3 and Proposition 12.8, unconditional (item 17 (a))
 
+Guisado Villalgordo–Lank (GL26): the inputs of `Spaces/Reflexive` and `Spaces/Locus` are proved,
+and with them **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4), and
+**Proposition 12.8** (`prop:relatively_perfect_locus`) hold unconditionally.
+
+## Main results
+
 * `etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput` (étale pullback commutes with
   `R𝓗om`), proved: AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`;
-* `perfectLocusIsOpenStatement_unconditional : Locus.PerfectLocusIsOpenStatement` (GL26 Lemma 6.7),
-  proved: `lemma_6_7_unconditional`;
+* `perfectLocusIsOpenStatement_unconditional : Locus.PerfectLocusIsOpenStatement` (GL26
+  Lemma 6.7), proved: `lemma_6_7_unconditional` (`SpacesVerified/Lemma67.lean`);
 * `quasiAffinePushConservativeStatement_unconditional`
   (`Conservative.QuasiAffinePushConservativeStatement`) (GL26 Lemma 3.2), proved:
-  `lemma_3_2_unconditional`;
+  `lemma_3_2_unconditional` (`SpacesVerified/Conservative.lean`);
 * **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4):
   `tfae_isDerivedReflexive_pull_unconditional`
   ((2) ⟹ (1) and all four conditions: `SpacesVerified/Reflexive/Lemma83.lean`);
 * **Proposition 12.8** (`prop:relatively_perfect_locus`): `isOpen_relPerfLocusFst` (over `Y₁`,
   `f₂` flat) and `isOpen_relPerfLocusSnd` (over `Y₂`, `f₁` flat).
 
-Statements copied verbatim from `Spaces/Reflexive/Lemma83.lean`, `Spaces/Locus/Proposition128.lean`
-(inputs passed by name).  Non-vacuity: those of the `Spaces` files
-    (`Spaces/Reflexive/NonVacuity.lean`,
-`Spaces/Locus`), whose hypotheses on spaces are met by `setup_hypotheses_satisfiable_unconditional`.
+## Implementation notes
+
+Statements copied verbatim from `Spaces/Reflexive/Lemma83.lean`,
+`Spaces/Locus/Proposition128.lean` (inputs passed by name).  Non-vacuity: those of the `Spaces`
+files (`Spaces/Reflexive/NonVacuity.lean`, `Spaces/Locus`), whose hypotheses on spaces are met by
+`setup_hypotheses_satisfiable_unconditional`.
+
+## References
+
+* GL26 Lemmas 3.2, 6.7, 8.3, Proposition 12.8.
+
+## Tags
+
+derived reflexivity, relatively perfect locus, openness, algebraic spaces
 -/
 
 noncomputable section

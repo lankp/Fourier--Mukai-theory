@@ -27,17 +27,26 @@ Guisado Villalgordo–Lank (GL26), §2.2, **Lemma 2.9**
 and `E ∈ D_qc(X)` with coherent cohomology sheaves, `Supp(E)` is the set of points `p ∈ |X|` with
 `Li^*E ≇ 0` for a representative `i : Spec k ⟶ X` of `p` (independently of the representative).
 
-* `supp_eq_derivedFibreSupport_unconditional`
-  (`Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS`): the statement
-  as written
-  in GL26 (`Spaces/Points/Support.lean`);
-* `isZero_pull_iff_of_point_eq_unconditional`, `derivedFibreSupport_eq_unconditional`: the
-  independence of the representative (`Spaces.Points.isZero_pull_iff_of_point_eq`) with its inputs
-  proved;
-* `supp_eq_derivedFibreSupport_unconditional_nonVacuity`: `𝒪_X[0]` satisfies the hypotheses on every
-  Noetherian `X`.
+## Main definitions
 
-## Proof (GL26's, on an affine étale chart)
+* `sectionsHomologyIso`: `Hⁱ(RΓ(U, u^*E)) ≅ Γ(U, Hⁱ(E))` for an affine étale chart `u : U ⟶ X`.
+* `chartRepresentative`: the residue field point `Spec κ(𝔮) ⟶ U ⟶ X` of a point of a chart, as
+  a representative of a point of `X`.
+
+## Main results
+
+* `supp_eq_derivedFibreSupport_unconditional`
+  (`Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS`): the statement as written in GL26
+  (`Spaces/Points/Support.lean`);
+* `isZero_pull_iff_of_point_eq_unconditional`, `derivedFibreSupport_eq_unconditional`: the
+  independence of the representative (`Spaces.Points.isZero_pull_iff_of_point_eq`) with its
+  inputs proved;
+* `supp_eq_derivedFibreSupport_unconditional_nonVacuity`: `𝒪_X[0]` satisfies the hypotheses on
+  every Noetherian `X`.
+
+## Implementation notes
+
+### Proof (GL26's, on an affine étale chart)
 
 Fix `p ∈ |X|` and an affine étale chart `u : U = Spec R ⟶ X` with a point `z` over `p`, of prime
 `𝔮 ⊆ R` (AxiomMath's `exists_affine_etale_chart_at_point`).  `R` is Noetherian (`X` is étale
@@ -63,6 +72,15 @@ So `p ∈ Supp(E)` iff `Lx^*E ≇ 0`, and the independence of the representative
 GL26 cites Stacks 071Q and 07TY for the passage to the small étale site of the chart; here it is
 the comparison of supports and sections above.  The statement is GL26's; the module uses only
 AxiomMath theorems and results proved in `Spaces`/`SpacesVerified`.
+
+## References
+
+* GL26 §2.2, Lemma 2.9; Iyengar–Lipman–Neeman, Lemma A.1; Stacks Project, Tags 03E6, 0D6D,
+  071Q, 07TY.
+
+## Tags
+
+support, derived fibre, coherent cohomology, derived Nakayama lemma, algebraic spaces
 -/
 
 noncomputable section

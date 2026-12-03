@@ -31,26 +31,30 @@ Guisado Villalgordo–Lank (GL26), **Lemma 2.16 (2)** (`lem:gortz_wedhorn_intern
 `E` pseudo-coherent on `X` and `G ∈ D^+_qc(X)`, the canonical morphism
 `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism.
 
+## Main results
+
 * `isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`: the map `ρ_f` of Stacks 08JF,
-  `Lf^*R𝓗om(E, G) ⟶ R𝓗om(Lf^*E, Lf^*G)` on `D(𝒪_Y)`, is an isomorphism (for every `f` of finite
-  Tor dimension, no quasi-compactness needed).
+  `Lf^*R𝓗om(E, G) ⟶ R𝓗om(Lf^*E, Lf^*G)` on `D(𝒪_Y)`, is an isomorphism (for every `f` of
+  finite Tor dimension, no quasi-compactness needed).
 * `isIso_qcHomPullbackMap_of_isPseudoCoherent_unconditional` (any coherators) and
   `isIso_qcHomPullbackMap_coheratorAdj_of_isPseudoCoherent_unconditional` (GL26's setting, the
-  coherators of Stacks 0CR4):
-  the lemma, from `Spaces.isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` with Stacks 08F4,
-  0A8A, 0CR4 proved.
-* Non-vacuity: `isIso_qcHomPullbackMap_of_isPseudoCoherent_unconditional_nonVacuity` (the identity,
-  zero objects).
+  coherators of Stacks 0CR4): the lemma, from
+  `Spaces.isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` with Stacks 08F4, 0A8A, 0CR4
+  proved.
+* Non-vacuity: `isIso_qcHomPullbackMap_of_isPseudoCoherent_unconditional_nonVacuity` (the
+  identity, zero objects).
 
-## Proof of `isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`
+## Implementation notes
+
+### Proof of `isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`
 
 GL26 reduces to schemes (Görtz–Wedhorn, Prop. 22.70).  Here the argument is étale local, as in
 AxiomMath's proof of the perfect case (`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect`):
 
 1. Isomorphisms of `D(𝒪_Y)` are étale local on `Y`
    (`isIso_of_forall_covering_isIso_smallEtaleDerivedModulePullback_chartToSpace`).  Every chart
-   of `Y` is covered by charts `v : V ⟶ Y` carrying an affine chart diagram over `f`: `V` affine and
-   `v ≫ f = g ≫ w` for an affine étale chart `w : W ⟶ X` and `g : V ⟶ W`
+   of `Y` is covered by charts `v : V ⟶ Y` carrying an affine chart diagram over `f`: `V` affine
+   and `v ≫ f = g ≫ w` for an affine étale chart `w : W ⟶ X` and `g : V ⟶ W`
    (`exists_hasAffineChartDiagram`).
 2. On such a chart, the composition law (`isIso_smallEtaleDerivedPullbackSheafHomMap_comp_iff`)
    writes `ρ_{v ≫ f}` through `Lv^*ρ_f` and `ρ_v`, and `ρ_{g ≫ w}` through `Lg^*ρ_w` and `ρ_g`.
@@ -67,7 +71,7 @@ AxiomMath's proof of the perfect case (`isIso_smallEtaleDerivedPullbackSheafHomM
    `isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_hasFiniteTorDimensionRingHom`.
 4. Since `v ≫ f = g ≫ w`, `ρ_{v ≫ f}` is an isomorphism, hence `Lv^*ρ_f` is.
 
-## Rendering
+### Rendering
 
 "`f` of finite Tor dimension" is AxiomMath's `AlgebraicGeometry.Space.HasFiniteTorDimension f`:
 for every square of affine étale charts over `f`, the ring map has finite Tor dimension (the
@@ -75,6 +79,15 @@ for every square of affine étale charts over `f`, the ring map has finite Tor d
 `D^+_qc` is `Spaces.DplusQc`, as in `Spaces/InternalHom/`.  The quasi-compactness and
 quasi-separatedness of `X`, `Y` are used only for the existence of the coherators
 (`isIso_qcHomPullbackMap_coheratorAdj_of_isPseudoCoherent_unconditional`).
+
+## References
+
+* GL26 Lemma 2.16; Görtz–Wedhorn, Prop. 22.70; Stacks Project, Tags 06B2, 08CG, 08F4, 08JF,
+  0A8A, 0CR4, 0E4Q, 0E4R.
+
+## Tags
+
+derived pullback, internal hom, pseudo-coherent, finite Tor dimension, algebraic spaces
 -/
 
 noncomputable section

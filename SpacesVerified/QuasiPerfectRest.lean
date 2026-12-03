@@ -26,10 +26,13 @@ import SpacesVerified.Supported
 Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The results of
 `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean` use only tagged inputs proved in
 `SpacesVerified` and GL26 Lemma 5.4 (`lemma_5_4_unconditional`,
-`SpacesVerified/BoxGeneration.lean`):
+`SpacesVerified/BoxGeneration.lean`).
+
+## Main results
 
 * **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`):
-  `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional`;
+  `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional`, and as stated, for the internal
+  Hom of `D_qc(Y)`, `isQuasiPerfect_qcHom_upperTimes`;
 * **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`):
   `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional`;
 * **Lemma 5.13** (`lem:zero_iff_pushforward_zero`):
@@ -40,17 +43,30 @@ Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The resul
   `isQuasiPerfect_snd_iff_perf_transformOver_obj_unconditional`;
 * **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`):
   `isRelativelyPerfect_of_transformOver_preserves_dbCoh_of_isRelativelyPerfectTFAE`, from GL26
-  Theorem 1.3 (`IsRelativelyPerfectTFAEStatement`),
-  every other premise proved; with Theorem 1.3 proved (`isRelativelyPerfect_tfae_unconditional`,
-  `Theorem13.lean`) it is
-  `Section6.isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`
-  (`Section6Rest.lean`).
+  Theorem 1.3, every other premise proved.
+
+## Implementation notes
+
+Proposition 6.8, (2) ⇒ (1) takes GL26 Theorem 1.3 (`IsRelativelyPerfectTFAEStatement`) as a
+premise, every other premise proved; with Theorem 1.3 proved
+(`isRelativelyPerfect_tfae_unconditional`, `Theorem13.lean`) it is
+`Section6.isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`
+(`Section6Rest.lean`).
 
 The statements are those of `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean`.
 Non-vacuity of Lemmas 5.10 and 5.11:
 `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional_nonVacuity`,
-`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional_nonVacuity` (`f = 𝟙` on
-an affine space).
+`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional_nonVacuity`
+(`f = 𝟙` on an affine space).
+
+## References
+
+* GL26, §5 (`sec:quasi-perfect`): Lemmas 5.4, 5.10, 5.11, 5.13, 5.14, Proposition 5.6; §6,
+  Proposition 6.8 (`prop:preservation_of_dbcoh`); Theorem 1.3.
+
+## Tags
+
+quasi-perfect, relatively perfect, upper cross functor, Fourier–Mukai transform, algebraic space
 -/
 
 noncomputable section

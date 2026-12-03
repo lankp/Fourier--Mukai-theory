@@ -10,19 +10,36 @@ import SpacesVerified.QuasiPerfect
 /-!
 # GL26 Theorem 5.18, unconditional
 
-Guisado Villalgordo–Lank (GL26), **Theorem 5.18** (`thm:adjoint_dqc_for_f-quasi-perfect`),
-`pushTensorQcHomDualizingAdjPullTensor_unconditional`: for `f : Y ⟶ X` a morphism of quasi-compact
-quasi-separated
+Guisado Villalgordo–Lank (GL26), **Theorem 5.18** (`thm:adjoint_dqc_for_f-quasi-perfect`): for
+`f : Y ⟶ X` a morphism of quasi-compact quasi-separated
 algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect and pseudo-coherent,
 `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) ⊣ E ⊗^L Lf^*(-)` on `D_qc`.
 
+## Main definitions
+
+* `pushTensorQcHomDualizingAdjPullTensor_unconditional`: **Theorem 5.18**, the adjunction
+  `Rf_*((-) ⊗^L 𝐑𝓗om(E, f^×𝒪_X)) ⊣ E ⊗^L Lf^*(-)`.
+
+## Main results
+
+* `pushTensorQcHomDualizingAdjPullTensor_unconditional_nonVacuity`: non-vacuity of Theorem 5.18.
+
+## Implementation notes
+
 It is `Spaces.QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor` with every tagged input
-proved; the statement is that
-(an adjunction, hence a `def`).
+proved; the statement is that (an adjunction, hence a `def`).
 Non-vacuity: `pushTensorQcHomDualizingAdjPullTensor_unconditional_nonVacuity` (`E = 0` is
-`f`-quasi-perfect and pseudo-coherent, for
-every `f`; for `f` one can take the identity of the base space over an affine locally Noetherian
-`S`, a proper morphism of Noetherian spaces: `setup_hypotheses_satisfiable_unconditional`).
+`f`-quasi-perfect and pseudo-coherent, for every `f`; for `f` one can take the identity of the
+base space over an affine locally Noetherian `S`, a proper morphism of Noetherian spaces:
+`setup_hypotheses_satisfiable_unconditional`).
+
+## References
+
+* GL26, Theorem 5.18 (`thm:adjoint_dqc_for_f-quasi-perfect`).
+
+## Tags
+
+adjunction, quasi-perfect, upper cross functor, dualizing complex, algebraic space
 -/
 
 noncomputable section

@@ -20,20 +20,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherentCohomologyUnconditi
 # Locality of perfectness over algebraic spaces, unconditional: GL26 Lemmas 3.5, 3.7, 3.8
 
 Guisado Villalgordo–Lank (GL26), §3.  The five tagged inputs of
-`Spaces/PerfectLocality/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
-(commit `f56a316`):
-
-| input | Stacks | proved by (`AlgebraicGeometry.Space.`) |
-|---|---|---|
-| `PerfectEtaleCoveringInput` | 08G5, 04LX | `isPerfect_of_isEtaleCovering` |
-| `PseudoCoherentPullbackInput` | 08H4 | `isPseudoCoherent_smallEtaleDerivedModulePullback` |
-| `Tag0DL1Input` | 0DL1 | `isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering` |
-| `FpqcOfFlatSurjectiveInput` | 03MQ | `isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective`
-|
-| `Tag08JLInput` | 08JL | `derivedCategoryB_of_isPseudoCoherent_unconditional` |
-
-`Tag0DL1Input` and `FpqcOfFlatSurjectiveInput` state AxiomMath's theorems with the index universe
-set to `0`; the discharges are AxiomMath's theorems at that universe.
+`Spaces/PerfectLocality/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they
+name (commit `f56a316`).
 
 Then **Lemma 3.5** (`lem:perf_pullback_characterize`; its second claim is
 `perf_of_perf_pull_of_etale_surjective`), **Lemma 3.7**
@@ -46,6 +34,52 @@ statements are those of `Spaces/PerfectLocality/`.
 the **last claim** (`perf_of_perf_pull_of_flat_surjective`): for `f` flat and surjective between
 Noetherian algebraic spaces, `Lf^*E` perfect implies `E` perfect.  As in GL26, it is proved by
 Lemmas 3.7 and 2.15 and Proposition 3.12, (5) ⇒ (1).
+
+## Main results
+
+* `perfectEtaleCovering`, `pseudoCoherentPullback`, `tag0DL1`, `fpqcOfFlatSurjective`,
+  `tag08JL`: the five tagged inputs, proved.
+* `perf_iff_exists_isEtalePresentation_perf_pull_unconditional`,
+  `perf_iff_forall_isEtalePresentation_perf_pull_unconditional`: Lemma 3.5, `E` is perfect iff
+  `Ls^*E` is perfect for some (every) étale presentation `s : U ⟶ X`.
+* `perf_of_perf_pull_of_etale_surjective`: Lemma 3.5, second claim.
+* `isPseudoCoherent_pull`, `perf_pull`: Lemma 3.7, first claim (`Lf^*` preserves
+  pseudo-coherence and perfectness).
+* `isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional`: Lemma 3.7, the Noetherian case, as
+  an equivalence.
+* `isPseudoCoherent_of_pull_of_flat_surjective`: Lemma 3.7, second claim.
+* `exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional`: Lemma 3.8.
+* `perf_of_fibreBoundedSome`: Proposition 3.12, (5) ⇒ (1).
+* `perf_of_perf_pull_of_flat_surjective`: Proposition 3.12, last claim.
+
+## Implementation notes
+
+The inputs and the declarations that prove them (in `AlgebraicGeometry.Space.`):
+
+* `PerfectEtaleCoveringInput` (Stacks 08G5, 04LX): `isPerfect_of_isEtaleCovering`;
+* `PseudoCoherentPullbackInput` (Stacks 08H4):
+  `isPseudoCoherent_smallEtaleDerivedModulePullback`;
+* `Tag0DL1Input` (Stacks 0DL1):
+  `isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering`;
+* `FpqcOfFlatSurjectiveInput` (Stacks 03MQ):
+  `isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective`;
+* `Tag08JLInput` (Stacks 08JL): `derivedCategoryB_of_isPseudoCoherent_unconditional`.
+
+`Tag0DL1Input` and `FpqcOfFlatSurjectiveInput` state AxiomMath's theorems with the index universe
+set to `0`; the discharges are AxiomMath's theorems at that universe.
+
+Non-vacuity: `perf_iff_exists_isEtalePresentation_perf_pull_unconditional_nonVacuity`,
+`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §3 (Lemmas 3.5, 3.7, 3.8, Proposition 3.12; Lemma 2.15).
+* Stacks Project, Tags 03MQ, 04LX, 08G5, 08H4, 08JL, 0DL1.
+
+## Tags
+
+perfect complex, pseudo-coherent, étale local, fpqc descent, algebraic spaces
 -/
 
 noncomputable section

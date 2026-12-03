@@ -14,17 +14,31 @@ quasi-separated algebraic space `X` and a pseudo-coherent `E ∈ D^b_qc(X)`, the
 The "moreover" claim ((4) ⇒ (1) for `X` quasi-compact) is `perf_of_fibreBounded`,
 the last claim (descent of perfectness) is `perf_of_perf_pull_of_flat_surjective`.
 
-## Proof (GL26's)
+## Main results
+
+* `perf_tfae_unconditional`: **Proposition 3.12**, the nine conditions are equivalent.
+
+## Implementation notes
+
+### Proof (GL26's)
 
 (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (8) ⇒ (9) ⇒ (1), the steps being
 `hasFiniteFlatDimension_of_perf_unconditional`,
 Lemma 3.1 (`tensorPointBounded_of_hasFiniteFlatDimension_unconditional`), Lemma 3.3
 (`fibreBounded_of_tensorPointBounded_unconditional`),
-Lemma 3.4 (`homBounded_of_fibreBounded`), (8) ⇒ (9) (`homPointBounded_of_homBounded_unconditional`)
-and
+Lemma 3.4 (`homBounded_of_fibreBounded`), (8) ⇒ (9)
+(`homPointBounded_of_homBounded_unconditional`) and
 Lemma 3.6 (`lemma_3_6_unconditional`); (4) ⇒ (5), (6) ⇒ (7) are immediate, and (5) ⇒ (1),
 (7) ⇒ (1) are Lemma 3.8 and Lemma 3.9 with (4) ⇒ (1) (`perf_of_fibreBoundedSome`,
 `Lemma39.proposition_3_12_4someclosed_1_unconditional`).
+
+## References
+
+* GL26 §3, Proposition 3.12, Lemmas 3.1, 3.3, 3.4, 3.6, 3.8, 3.9.
+
+## Tags
+
+perfect complex, derived fibre, algebraic spaces
 -/
 
 namespace RelativeFM.SpacesVerified

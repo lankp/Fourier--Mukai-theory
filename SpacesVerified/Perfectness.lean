@@ -20,28 +20,61 @@ import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherent.SingleDegreeFreeFi
 
 Guisado Villalgordo–Lank (GL26), §3 (`sec:perfectness`).  The five tagged inputs of
 `Spaces/Perfectness/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
-(commit `f56a316`):
+(commit `f56a316`).
 
-| input | Stacks | proved by (`AlgebraicGeometry.Space.`) |
-|---|---|---|
-| `AffinePushforwardLEInput` | 08D5 (2), 073H | `isLE_derivedModulePushforward_obj_of_isAffineHom` |
-| `PushforwardGEInput` | — | `isGE_obj_of_isRightDerivedFunctor_modulePushforward` |
-| `Tag068VInput` | 068V | `isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology`
-|
-| `PerfectTensorGEInput` | — | `exists_isGE_smallEtaleDerivedTensor_of_isPerfect` |
-| `PerfectTensorLEInput` | — | `exists_isLE_smallEtaleDerivedTensor_of_isPerfect_of_isLE` |
-
-Then, with every input proved (the others from `SpacesVerified/Discharge.lean`, `BaseChange.lean`,
-`Conservative.lean`, `LP26Inputs.lean`, `QuasiPerfect.lean`): **Lemma 3.1**
-(`lem:23`), **Lemma 3.3** (`lem:34`), the proved
-implications of **Proposition 3.12** (`prop:perfectness`): (1) ⇒ (2) ⇒ (3) ⇒ (4), (1) ⇒ (8) ⇒ (9)
-in GL26's numbering, and (1) ⟺ (4u) (`isPerfect_iff_fibreUniformlyBoundedBelow_unconditional`), and
-Lemma 3.4 for a uniform bound.
+Then, with every input proved (the others from `SpacesVerified/Discharge.lean`,
+`BaseChange.lean`, `Conservative.lean`, `LP26Inputs.lean`, `QuasiPerfect.lean`): **Lemma 3.1**
+(`lem:23`), **Lemma 3.3** (`lem:34`), the proved implications of **Proposition 3.12**
+(`prop:perfectness`): (1) ⇒ (2) ⇒ (3) ⇒ (4), (1) ⇒ (8) ⇒ (9) in GL26's numbering, and
+(1) ⟺ (4u) (`isPerfect_iff_fibreUniformlyBoundedBelow_unconditional`), and Lemma 3.4 for a
+uniform bound.
 
 Then, by Stacks 068W on `X` (`SpacesVerified/PerfectFibres.lean`), Proposition 3.12 **(4) ⇒ (1)**
 as stated (pointwise bounds), hence **(1) ⟺ (4)** and **(3) ⇒ (1)**, and **Lemma 3.4**
-(`lem:45`) as stated.  The statements are those of `Spaces/Perfectness/` with the inputs
-filled in.
+(`lem:45`) as stated.
+
+## Main results
+
+* `affinePushforwardLE`, `pushforwardGE`, `tag068V`, `perfectTensorGE`, `perfectTensorLE`: the
+  five inputs, proved (list below).
+* `dbqc_push_representative_unconditional` (and `dbqc_push_representative_unitD_unconditional`
+  at `𝒪_{Spec k}`): **Lemma 3.1**.
+* `dbqc_pull_representative_of_dbqc_tensorObj_push_unconditional`: **Lemma 3.3**.
+* `hasFiniteFlatDimension_of_perf_unconditional`,
+  `tensorPointBounded_of_hasFiniteFlatDimension_unconditional`,
+  `fibreBounded_of_tensorPointBounded_unconditional`: Proposition 3.12, (1) ⇒ (2) ⇒ (3) ⇒ (4).
+* `homBounded_of_perf_unconditional`, `homPointBounded_of_homBounded_unconditional`:
+  Proposition 3.12, (1) ⇒ (8) ⇒ (9).
+* `isPerfect_iff_fibreUniformlyBoundedBelow_unconditional`: Proposition 3.12, (1) ⟺ (4u).
+* `homBounded_of_fibreUniformlyBoundedBelow_unconditional`: Lemma 3.4 for a uniform bound.
+* `perf_of_fibreBounded`: Proposition 3.12, (4) ⇒ (1), as stated (also its "Moreover" clause,
+  for `X` quasi-compact).
+* `perf_iff_fibreBounded`, `perf_of_tensorPointBounded`: Proposition 3.12, (1) ⟺ (4) and
+  (3) ⇒ (1).
+* `homBounded_of_fibreBounded`: **Lemma 3.4** as stated (and
+  `homBounded_of_fibreBounded_unconditional`, without quasi-separatedness).
+
+## Implementation notes
+
+The inputs and the AxiomMath/Stacks declarations (in `AlgebraicGeometry.Space.`) that prove them:
+
+* `AffinePushforwardLEInput` (Stacks 08D5 (2), 073H):
+  `isLE_derivedModulePushforward_obj_of_isAffineHom`;
+* `PushforwardGEInput`: `isGE_obj_of_isRightDerivedFunctor_modulePushforward`;
+* `Tag068VInput` (Stacks 068V):
+  `isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology`;
+* `PerfectTensorGEInput`: `exists_isGE_smallEtaleDerivedTensor_of_isPerfect`;
+* `PerfectTensorLEInput`: `exists_isLE_smallEtaleDerivedTensor_of_isPerfect_of_isLE`.
+
+The statements are those of `Spaces/Perfectness/` with the inputs filled in.
+
+## References
+
+* GL26 §3; Stacks Project, Tags 068V, 068W, 073H, 08D5.
+
+## Tags
+
+perfect complex, derived fibre, finite flat dimension, algebraic spaces
 -/
 
 noncomputable section

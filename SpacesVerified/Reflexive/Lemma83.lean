@@ -13,12 +13,24 @@ import StacksFrontier.Homology.DerivedCategory.IsZero
 Guisado Villalgordo–Lank (GL26), **Lemma 8.3** (`lem:derived_reflexive_by_covers`): for `X`
 Noetherian and `E, A ∈ D^b_coh(X)` with `E` and `R𝓗om(E, A)` bounded pseudo-coherent, an
 isomorphism `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive
-(`isDerivedReflexive_of_nonempty_iso_bidual`);
-with the implications already proved (`Spaces.Reflexive.tfae_isDerivedReflexive_nonempty_iso_pull`)
-all four
-conditions of the lemma are equivalent (`tfae_isDerivedReflexive_nonempty_iso_pull_unconditional`).
+(`isDerivedReflexive_of_nonempty_iso_bidual`); with the implications already proved
+(`Spaces.Reflexive.tfae_isDerivedReflexive_nonempty_iso_pull`) all four conditions of the lemma
+are equivalent (`tfae_isDerivedReflexive_nonempty_iso_pull_unconditional`).
 
-## Proof of (2) ⇒ (1)
+## Main results
+
+* `isDerivedReflexive_of_nonempty_iso_bidual`: **Lemma 8.3**, (2) ⇒ (1).
+* `tfae_isDerivedReflexive_nonempty_iso_pull_unconditional`: **Lemma 8.3**, the four conditions
+  are equivalent.
+* `reflexMap_comp_map_reflexMap`: the triangle identity of biduality (Stacks 0A89).
+* `comp_reflexMap`: the naturality of the canonical morphism `δ`.
+* `isZero_of_iso_biprod`: cancellation for quasi-coherent modules of finite type.
+* `isIso_of_isSplitMono_of_iso`: a split monomorphism `i : P ⟶ Q` with `Q ≅ P` is invertible
+  when `P` has coherent cohomology.
+
+## Implementation notes
+
+### Proof of (2) ⇒ (1)
 
 GL26 cites Avramov–Iyengar–Lipman, *Reflexivity and rigidity for complexes, II*, Proposition
 1.3.3, on an étale presentation.  Here the argument is made directly on `X`, with `(-)^† =
@@ -34,8 +46,8 @@ R𝓗om(-, A)` and `δ` the canonical morphism (`Reflexive.reflexMap`):
   pseudo-coherent with quasi-coherent cohomology, Stacks 0A8A and 08IK), so `δ_F` is an
   isomorphism (`isIso_of_isSplitMono_of_iso`, below).  The triangle identity at `F` makes
   `δ_{F^†} = δ_{E^{††}}` invertible, and naturality along `α` makes `δ_E` invertible.
-* **A split monomorphism `i : P ⟶ Q` with `Q ≅ P` is invertible when `P` has coherent cohomology**
-  (`isIso_of_isSplitMono_of_iso`): `Q ≅ P ⊕ C` for the cone `C` of `i`, so
+* **A split monomorphism `i : P ⟶ Q` with `Q ≅ P` is invertible when `P` has coherent
+  cohomology** (`isIso_of_isSplitMono_of_iso`): `Q ≅ P ⊕ C` for the cone `C` of `i`, so
   `H^n(P) ≅ H^n(P) ⊕ H^n(C)`, and **cancellation** (`isZero_of_iso_biprod`) gives `H^n(C) = 0`:
   over an affine étale chart `W` the sections `M(W)` of a quasi-coherent module of finite type
   form a finite `Γ(W, 𝒪)`-module (AxiomMath's `module_finite_sections_of_isFiniteTypeOnSite`), a
@@ -46,9 +58,19 @@ R𝓗om(-, A)` and `δ` the canonical morphism (`Reflexive.reflexMap`):
 This replaces GL26's appeal to [AIL, II, Proposition 1.3.3] and to Lemma 2.14 on an étale
 presentation by the finiteness of `H^n(R𝓗om(E, A))` on `X` itself; the statement is GL26's.
 
-Non-vacuity: `Spaces.Reflexive.tfae_isDerivedReflexive_pull_hypotheses_satisfiable` with its input
-proved
+### Non-vacuity
+
+`Spaces.Reflexive.tfae_isDerivedReflexive_pull_hypotheses_satisfiable` with its input proved
 (`tfae_isDerivedReflexive_nonempty_iso_pull_unconditional_nonVacuity`).
+
+## References
+
+* GL26 Lemma 8.3; Avramov–Iyengar–Lipman, *Reflexivity and rigidity for complexes, II*,
+  Proposition 1.3.3; Stacks Project, Tags 08IK, 0A89, 0A8A.
+
+## Tags
+
+derived reflexivity, biduality, split monomorphism, coherent cohomology, algebraic spaces
 -/
 
 noncomputable section

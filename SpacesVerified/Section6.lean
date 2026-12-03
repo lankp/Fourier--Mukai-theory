@@ -14,11 +14,14 @@ import SpacesVerified.QuasiPerfect
 import SpacesVerified.RelPerfect
 
 /-!
-# GL26 §6: Lemma 6.14, Proposition 6.15 (1), Theorem 6.16 (without Theorem 1.3), Corollary 1.4
-# (1) ⟹ (2), unconditional
+# GL26 §6, unconditional: Lemma 6.14, Proposition 6.15 (1), Theorem 6.16, Corollary 1.4
 
-The statements of `Spaces/Dbcoh/{Reflecting,Lemma614,Theorem616,Corollary14}.lean` that do not
-use GL26 Theorem 1.3, with every input proved:
+Lemma 6.14, Proposition 6.15 (1), Theorem 6.16 (without Theorem 1.3) and Corollary 1.4,
+(1) ⟹ (2), unconditional: the statements of
+`Spaces/Dbcoh/{Reflecting,Lemma614,Theorem616,Corollary14}.lean` that do not use GL26
+Theorem 1.3, with every input proved.
+
+## Main results
 
 * the two statement-inputs: `perfOfTensorPointBoundedStatement_holds`
   (`PerfOfTensorPointBoundedStatement`, Proposition 3.12
@@ -39,12 +42,26 @@ use GL26 Theorem 1.3, with every input proved:
 * **Corollary 1.4, (1) ⟹ (2)** (`cor:preservation`):
   `transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect_unconditional`.
 
-The comparison with GL26 is recorded at the `Spaces` statements (see their docstrings). Non-vacuity:
-the hypotheses on spaces and morphisms hold for the base space over an affine locally Noetherian `S`
-with all morphisms `𝟙` (`setup_hypotheses_satisfiable_unconditional`: Noetherian, `𝟙` proper, flat,
-quasi-affine; `𝟙` is surjective, `Dbcoh.nonVacuity_faithfullyFlat`), and those on kernels for a zero
-kernel (`Dbcoh.nonVacuity_isRelPerfOver_of_baseChangeKernel`,
-`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`, which use no input). -/
+## Implementation notes
+
+The comparison with GL26 is recorded at the `Spaces` statements (see their docstrings).
+Non-vacuity: the hypotheses on spaces and morphisms hold for the base space over an affine locally
+Noetherian `S` with all morphisms `𝟙` (`setup_hypotheses_satisfiable_unconditional`: Noetherian,
+`𝟙` proper, flat, quasi-affine; `𝟙` is surjective, `Dbcoh.nonVacuity_faithfullyFlat`), and those
+on kernels for a zero kernel (`Dbcoh.nonVacuity_isRelPerfOver_of_baseChangeKernel`,
+`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`, which use no input).
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §6 (Lemma 6.14, Proposition 6.15, Theorem 6.16), Corollary 1.4,
+  Proposition 3.12.
+
+## Tags
+
+relative perfectness, Fourier–Mukai transform, faithfully flat base change, quasi-affine,
+algebraic spaces
+-/
 
 noncomputable section
 

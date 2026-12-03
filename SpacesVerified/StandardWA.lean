@@ -14,24 +14,40 @@ import SpacesVerified.LP26
 
 The results of `Spaces/LP26/StandardWA.lean` with every tagged AxiomMath input proved
 (`SpacesVerified/Discharge.lean`, `Affine.lean`, `Supported.lean`, `LP26Inputs.lean`), so that
-they hold with axioms `propext`, `Classical.choice`, `Quot.sound` only:
+they hold with axioms `propext`, `Classical.choice`, `Quot.sound` only.
+
+## Main results
 
 * **LP26 Proposition 5.8** (`prop:A8`), standard-W.A. part:
   `satisfiesStandardWA_of_isElementaryDistinguishedSquare_unconditional`;
 * **LP26 Corollary 1.2** (`cor:weak_approx_spaces`), first claim in LP26's stronger form
-  (standard W.A., Definition 5.3): `satisfiesStandardWA_of_qcqs_unconditional`;
-* non-vacuity: `satisfiesStandardWA_of_isElementaryDistinguishedSquare_unconditional_nonVacuity`,
-  `satisfiesStandardWA_of_qcqs_unconditional_nonVacuity` (a witness: `Spec ℤ`,
-  `corollary_1_2_int_witness_unconditional`).
+  (standard W.A., Definition 5.3): `satisfiesStandardWA_of_qcqs_unconditional`.
+
+## Implementation notes
+
+Non-vacuity: `satisfiesStandardWA_of_isElementaryDistinguishedSquare_unconditional_nonVacuity`,
+`satisfiesStandardWA_of_qcqs_unconditional_nonVacuity` (a witness: `Spec ℤ`,
+`corollary_1_2_int_witness_unconditional`).
 
 `Spaces/LP26/StandardWA.lean` adds no tagged input: its inputs are those of
-`Spaces.LP26.satisfiesWA_of_isElementaryDistinguishedSquare` and `satisfiesWA_of_qcqs`, and Stacks
-08FA (2) (`Tag08FABoundInput`,
+`Spaces.LP26.satisfiesWA_of_isElementaryDistinguishedSquare` and `satisfiesWA_of_qcqs`, and
+Stacks 08FA (2) (`Tag08FABoundInput`,
 `tag08FABound`), all proved in `SpacesVerified/LP26Inputs.lean`.  The instance hypotheses that
 `D_QCoh(𝒪_X)` and `D_T(𝒪_X)` are triangulated (Stacks 06UQ and `SupportTriangulatedInput`, both
 proved) are supplied by the local instances `isTriangulated_qcohDerived'`,
 `isTriangulated_support'`.  The statements are otherwise those of the `Spaces` theorems cited in
 each docstring, with the differences from the paper recorded there.
+
+## References
+
+* Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), Proposition 5.8
+  (`prop:A8`), Corollary 1.2 (`cor:weak_approx_spaces`), Definition 5.3.
+* Stacks Project, tags 06UQ, 08FA.
+
+## Tags
+
+weak approximability, standard weak approximability, algebraic space, elementary distinguished
+square
 -/
 
 noncomputable section

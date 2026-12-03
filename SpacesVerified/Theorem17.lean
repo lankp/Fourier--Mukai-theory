@@ -15,25 +15,41 @@ import Spaces.Elliptic.IdealSheafResults
 /-!
 # GL26 Theorem 1.7, unconditional
 
-Guisado Villalgordo–Lank (GL26), **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`): for an
-elliptic `X`-fibration `f : Y ⟶ X` (Reminder 11.2), `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of
-`D^b_coh(Y)`.
+Guisado Villalgordo–Lank (GL26), **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`): for
+an elliptic `X`-fibration `f : Y ⟶ X` (Reminder 11.2), `Φ_{𝓘_{Δ_f}}` induces an autoequivalence
+of `D^b_coh(Y)`.
+
+## Main results
+
+* `isEquivalenceOn_transformOver_diagIdeal_unconditional`: **Theorem 1.7**.
+* `isEquivalenceOn_transformOver_idealSheaf_unconditional`: Theorem 1.7 for the ideal sheaf of
+  the diagonal itself (`Elliptic.idealSheaf f`).
+* `ellipticFibreStatement`: the fibres of an elliptic fibration are spherical.
+
+## Implementation notes
 
 `isEquivalenceOn_transformOver_diagIdeal_unconditional` is
 `Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre` with every
-premise and input proved:
-Theorem 10.13 (`tfae_descentAscent_unconditional`), Corollary 9.4
-(`rightAdjointPreservesDbCoh_unconditional`), the
-fibre statement (`ellipticFibreStatement`, from S1 `structureExtVanishing`, S2 `structureExtOne`,
-S4 `serreVanishing` and S5 `structureEndPullback`), and the field-point statements
-(`Elliptic.fieldPointExt_of`, `Elliptic.fieldPointSplit_of` with Stacks 03DW and
-`fieldPointCoherentFree`).  The hypothesis is satisfiable
-(`isEllipticFibration_nonVacuity`: the Weierstrass curve `y² = x³ - x` over `Spec ℚ`).
+premise and input proved: Theorem 10.13 (`tfae_descentAscent_unconditional`), Corollary 9.4
+(`rightAdjointPreservesDbCoh_unconditional`), the fibre statement (`ellipticFibreStatement`, from
+S1 `structureExtVanishing`, S2 `structureExtOne`, S4 `serreVanishing` and S5
+`structureEndPullback`), and the field-point statements (`Elliptic.fieldPointExt_of`,
+`Elliptic.fieldPointSplit_of` with Stacks 03DW and `fieldPointCoherentFree`).  The hypothesis is
+satisfiable (`isEllipticFibration_nonVacuity`: the Weierstrass curve `y² = x³ - x` over
+`Spec ℚ`).
 
 The proof is GL26's, as recorded at
 `Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`
 (`Spaces/Elliptic/Theorem17.lean`): the reduction to the fibres over closed points by
 Theorem 10.13, and the spherical twist on the fibre (`Spaces/Elliptic/EllipticFibre.lean`).
+
+## References
+
+* GL26 Theorem 1.7, Corollary 9.4, Theorem 10.13, Reminder 11.2; Stacks Project, Tag 03DW.
+
+## Tags
+
+elliptic fibration, Fourier–Mukai transform, autoequivalence, spherical twist, algebraic spaces
 -/
 
 noncomputable section

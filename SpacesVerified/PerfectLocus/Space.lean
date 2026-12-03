@@ -38,17 +38,31 @@ second part, case (1)).
 
 For `C ∈ D(𝒪_Z)` on an algebraic space `Z`, the **perfect locus** `perfectLocus C ⊂ |Z|` is
 the set of points lying in the image of an étale morphism `e : h_T ⟶ Z` from an object of the
-site with `Le^*C` perfect.  Proved here:
+site with `Le^*C` perfect.
+
+## Main definitions
+
+* `perfectLocus`: the perfect locus of `C`, rendered by étale neighbourhoods.
+* `perfectLocusSpace`, `perfectLocusι`: the open subspace `V ⊂ Z` with `|V| = perfectLocus C`
+  and its open immersion into `Z`.
+
+## Main results
 
 * `isOpen_perfectLocus`: it is open (the image of an étale morphism is open, Stacks 03IR);
 * `isPerfect_pull_perfectLocusι`: `C` is perfect on the open subspace `V ⊂ Z` with
-  `|V| = perfectLocus C` (Stacks 03BZ for the subspace; perfectness descends along the jointly
-  surjective étale family of the witnesses, AxiomMath's
-  `isPerfect_of_forall_isPerfect_etaleRestrict`);
+  `|V| = perfectLocus C`;
 * `range_pointsMap_subset_perfectLocus` (**Lemma 5.14**): if `Z` is locally Noetherian and `C` is
   quasi-coherent, pseudo-coherent and bounded below, then every morphism `v : Y ⟶ Z` of algebraic
   spaces with `Lv^*C` perfect maps `|Y|` into the perfect locus;
-* `exists_lift_perfectLocusι`: such a `v` factors through `V ⟶ Z`.
+* `exists_lift_perfectLocusι`: such a `v` factors through `V ⟶ Z`;
+* `exists_isQuasiCompactSpace_lift_isPerfect`: for `Y` quasi-compact, `v` factors through a
+  quasi-compact open subspace `j : V ⟶ Z` with `Lj^*C` perfect.
+
+## Implementation notes
+
+`C` is perfect on its locus (`isPerfect_pull_perfectLocusι`): Stacks 03BZ for the subspace;
+perfectness descends along the jointly surjective étale family of the witnesses, AxiomMath's
+`isPerfect_of_forall_isPerfect_etaleRestrict`.
 
 Proof of Lemma 5.14: for `y ∈ |Y|` choose an affine étale chart `s : h_U ⟶ Z` through `v(y)`
 (`U` affine Noetherian, Stacks 03FX), an affine étale chart `h_W ⟶ Y ×_Z h_U` through a point
@@ -71,6 +85,17 @@ quasi-separatedness: it gives Stacks 066E on the affine charts.
 Boundedness: `C ∈ D^{≥ c}` is a hypothesis; the pullback along the étale chart `s` stays in
 `D^{≥ c}` (étale pullback is exact on homology); no
 boundedness is claimed for the pullback along `v`, which is assumed perfect.
+
+## References
+
+* [N] A. Neeman, *An improvement on the base-change theorem and the functor f^!*,
+  arXiv:1406.7599, Lemma 5.14.
+* GL26, Lemma 5.20 (`lem:neeman188`).
+* Stacks Project, tags 03BZ, 03FX, 03H4, 03IR, 066E, 08H5, 0BYP.
+
+## Tags
+
+perfect locus, perfect complex, pseudo-coherent, algebraic space, étale neighbourhood
 -/
 
 noncomputable section

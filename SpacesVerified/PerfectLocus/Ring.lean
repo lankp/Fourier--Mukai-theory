@@ -12,27 +12,42 @@ import StacksFrontier.Homology.Perfect.Filtration
 /-!
 # Perfectness spreads out from a flat base change (ring level)
 
-A step of Neeman, arXiv:1406.7599, Lemma 5.14 and Lemma 5.17 (the open locus where a pseudo-coherent
-complex is perfect, and its behaviour under flat base change), piece N1 of
-`results/swarm/wave14/gl26-neeman-thm610.md`, at the level of rings:
+A step of Neeman, arXiv:1406.7599, Lemma 5.14 and Lemma 5.17 (the open locus where a
+pseudo-coherent complex is perfect, and its behaviour under flat base change), piece N1 of
+`results/swarm/wave14/gl26-neeman-thm610.md`, at the level of rings.
 
-* `fibreCohomologyVanishes_of_isPerfect_baseChange`: let `f : R ⟶ R'` be a ring map, `q'` a prime
-  of `R'`, and `K ∈ D(R)` pseudo-coherent with `K ⊗^L_R R'` perfect.  Then the derived fibre
-  `K ⊗^L_R κ(q' ∩ R)` has no cohomology below some degree: the fibre `(K ⊗^L R') ⊗^L κ(q')` of the
-  perfect complex `K ⊗^L R'` is bounded below (Stacks 066W), it is
+## Main results
+
+* `fibreCohomologyVanishes_of_isPerfect_baseChange`: let `f : R ⟶ R'` be a ring map, `q'` a
+  prime of `R'`, and `K ∈ D(R)` pseudo-coherent with `K ⊗^L_R R'` perfect.  Then the derived
+  fibre `K ⊗^L_R κ(q' ∩ R)` has no cohomology below some degree: the fibre
+  `(K ⊗^L R') ⊗^L κ(q')` of the perfect complex `K ⊗^L R'` is bounded below (Stacks 066W), it is
   `(K ⊗^L κ(q' ∩ R)) ⊗ κ(q')`, and the field extension `κ(q' ∩ R) ⟶ κ(q')` is faithfully flat.
 * `exists_away_isPerfect_of_isPerfect_baseChange`: if moreover `K` is bounded below, there is
-  `g ∈ R` outside `q' ∩ R` with `K ⊗^L_R R_g` perfect (Stacks 0BYP,
-  `StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below`).
+  `g ∈ R` outside `q' ∩ R` with `K ⊗^L_R R_g` perfect (Stacks 0BYP).
 
+## Implementation notes
+
+Stacks 0BYP is
+`StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below`.
 No flatness of `f` is needed.  Boundedness: `K` bounded below is a hypothesis of the second
 statement (it is used by Stacks 0BYP); the fibre of a perfect complex is bounded below by
 perfectness.  The three auxiliary facts `homology_isZero_below_of_isPerfect`,
 `isPseudoCoherent_totalDerivedExtensionScalars`, `totalDerivedExtensionScalars_comp_obj` are
 private lemmas of AxiomMath's `StacksFrontier/Homology/Perfect/Local.lean`, restated and proved
-here by the same arguments.
+here by the same arguments.  Non-vacuity: `exists_away_isPerfect_nonVacuity`.
 
 Nothing is assumed.
+
+## References
+
+* A. Neeman, *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599,
+  Lemmas 5.14 and 5.17.
+* Stacks Project, tags 066W, 0BYP.
+
+## Tags
+
+perfect complex, pseudo-coherent, derived base change, derived fibre, localization
 -/
 
 noncomputable section

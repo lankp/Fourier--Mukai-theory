@@ -9,24 +9,42 @@ import SpacesVerified.Openness
 /-!
 # GL26 Remarks 2.6 and 2.7, unconditional
 
-Guisado Villalgordo–Lank (GL26), §2.1:
+Guisado Villalgordo–Lank (GL26), §2.1: Remarks 2.6 and 2.7 with every input proved.
 
-* **Remark 2.6** (`rmk:equivalences_induced`), `isEquivalenceOn_tfae_unconditional`: for Noetherian
-  algebraic
-  spaces `Y₁`, `Y₂` and an exact coproduct-preserving functor `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)`, `Φ` is an
-  equivalence iff it restricts to one on `D^-_coh`, iff on `D^b_coh`, iff on `Perf`
-  (`Spaces.Equivalences.isEquivalenceOn_tfae` with its premises proved: Lemma 6.1,
-  `Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero`; Proposition 3.12,
-  `Section6.perfOfFibreBoundedSomeClosedStatement_holds`;
-  the closed-point step of Theorem 1.3, `closedPointResidue`; duality over a field, `fieldDual`);
+## Main results
+
+* **Remark 2.6** (`rmk:equivalences_induced`), `isEquivalenceOn_tfae_unconditional`: for
+  Noetherian algebraic spaces `Y₁`, `Y₂` and an exact coproduct-preserving functor
+  `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)`, `Φ` is an equivalence iff it restricts to one on `D^-_coh`, iff on
+  `D^b_coh`, iff on `Perf`;
 * **Remark 2.7** (`rem:rel_perfect_is_free`), all four cases,
-  `isRelPerfOver_of_isEquivalenceOn_unconditional`
-  (`Spaces.Equivalences.isRelPerfOver_of_isEquivalenceOn` with Remark 2.6, Corollary 1.4 and every
-  input proved).
+  `isRelPerfOver_of_isEquivalenceOn_unconditional`;
+* `existsIsGEIffHomShiftEqZeroStatement_unconditional`: Lemma 6.1 for `Z = |X|`
+  (`Dbcoh.ExistsIsGEIffHomShiftEqZeroStatement`), a premise of Remark 2.6.
+
+## Implementation notes
+
+`isEquivalenceOn_tfae_unconditional` is `Spaces.Equivalences.isEquivalenceOn_tfae` with its
+premises proved: Lemma 6.1, `Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero`; Proposition 3.12,
+`Section6.perfOfFibreBoundedSomeClosedStatement_holds`; the closed-point step of Theorem 1.3,
+`closedPointResidue`; duality over a field, `fieldDual`.
+`isRelPerfOver_of_isEquivalenceOn_unconditional` is
+`Spaces.Equivalences.isRelPerfOver_of_isEquivalenceOn` with Remark 2.6, Corollary 1.4 and every
+input proved.
 
 Statements are those of `Spaces/Equivalences/`.  Non-vacuity:
 `Spaces.Equivalences.nonVacuity_isEquivalenceOn_tfae`
 (the identity functor of `D_qc` of the base space).
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §2.1 (Remarks 2.6, 2.7), Theorem 1.3, Corollary 1.4, Proposition 3.12,
+  Lemma 6.1.
+
+## Tags
+
+equivalence of derived categories, Fourier–Mukai transform, relatively perfect, algebraic spaces
 -/
 
 noncomputable section

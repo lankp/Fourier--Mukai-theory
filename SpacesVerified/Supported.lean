@@ -17,32 +17,52 @@ import StacksFrontier.AlgebraicGeometry.Spaces.FiniteEtaleAtlasQuasiSeparated
 
 The eight tagged AxiomMath inputs of `Spaces/Supported/Inputs.lean` are proved here by the
 AxiomMath/Stacks declarations they name (commit `f56a316`), so that **GL26 Lemma A.9**
-(`lem:preferred_eq_class`), in the form of `Spaces.Supported.dqcZ_compactlyGenerated` (direct sums,
-a single
-compact perfect generator whose thick envelope is the compact objects, compact = perfect), holds
-with nothing assumed: `dqcZ_compactlyGenerated_unconditional`, with the non-vacuity witness
-`dqcZ_compactlyGenerated_nonVacuity_unconditional`.
+(`lem:preferred_eq_class`), in the form of `Spaces.Supported.dqcZ_compactlyGenerated` (direct
+sums, a single compact perfect generator whose thick envelope is the compact objects, compact =
+perfect), holds with nothing assumed: `dqcZ_compactlyGenerated_unconditional`, with the
+non-vacuity witness `dqcZ_compactlyGenerated_nonVacuity_unconditional`.
 
-| input | Stacks | proved by |
-|---|---|---|
-| `Tag08F3Input` | 08F3 |
-`AlgebraicGeometry.Space.hasCoproducts_quasicoherentDerivedCategory_ringUniverse` |
-| `SupportTriangulatedInput` | 0AED (remark), 08GF |
-`AlgebraicGeometry.Space.isTriangulated_cohomologySupportedOn` |
-| `SupportedDirectSumsInput` | 0AED (remark) |
-`AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_quasicoherentDerivedSupportedOn` |
-| `Tag0AECInput` | 0AEC | `AlgebraicGeometry.Space.exists_isPerfect_generator_of_supported` |
-| `Tag0AEDInput` | 0AED | `AlgebraicGeometry.Space.isCompactObject_iff_isPerfect_of_supported` |
-| `Tag0GFDInput` | 0GFD |
-`AlgebraicGeometry.Space.triangEnvelope_singleton_eq_isPerfect_of_supported` |
-| `AffineQuasiSeparatedInput` | 03JX (ι), 03BS (3) |
-`AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_yoneda_of_isAffine` |
-| `ContainsTerminalInput` | — | `AlgebraicGeometry.BigFppfSite.contains_terminal` |
+## Main results
+
+* `tag08F3`, `supportTriangulated`, `supportedDirectSums`, `tag0AEC`, `tag0AED`, `tag0GFD`,
+  `affineQuasiSeparatedYoneda`, `containsTerminal`: the eight tagged inputs, proved.
+* `dqcZ_compactlyGenerated_unconditional`: GL26 Lemma A.9, generation part.
+* `dqcZ_compactlyGenerated_nonVacuity_unconditional`: its non-vacuity witness.
+
+## Implementation notes
+
+The inputs and the declarations that prove them:
+
+* `Tag08F3Input` (Stacks 08F3):
+  `AlgebraicGeometry.Space.hasCoproducts_quasicoherentDerivedCategory_ringUniverse`;
+* `SupportTriangulatedInput` (Stacks 0AED (remark), 08GF):
+  `AlgebraicGeometry.Space.isTriangulated_cohomologySupportedOn`;
+* `SupportedDirectSumsInput` (Stacks 0AED (remark)):
+  `AlgebraicGeometry.Space.isClosedUnderColimitsOfShape_quasicoherentDerivedSupportedOn`;
+* `Tag0AECInput` (Stacks 0AEC): `AlgebraicGeometry.Space.exists_isPerfect_generator_of_supported`;
+* `Tag0AEDInput` (Stacks 0AED):
+  `AlgebraicGeometry.Space.isCompactObject_iff_isPerfect_of_supported`;
+* `Tag0GFDInput` (Stacks 0GFD):
+  `AlgebraicGeometry.Space.triangEnvelope_singleton_eq_isPerfect_of_supported`;
+* `AffineQuasiSeparatedInput` (Stacks 03JX (ι), 03BS (3)):
+  `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_yoneda_of_isAffine`;
+* `ContainsTerminalInput` (no tag): `AlgebraicGeometry.BigFppfSite.contains_terminal`.
 
 The instance context is AxiomMath's, as in `Spaces/Supported/Inputs.lean`.
 
 The clause of Lemma A.9 on the preferred equivalence class of `t`-structures is
-`Spaces.Supported.tStructureEquivalent_stdT`, whose docstring records the comparison with the paper.
+`Spaces.Supported.tStructureEquivalent_stdT`, whose docstring records the comparison with the
+paper.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, Lemma A.9 (`lem:preferred_eq_class`).
+* Stacks Project, Tags 03BS, 03JX, 08F3, 08GF, 0AEC, 0AED, 0GFD.
+
+## Tags
+
+supported derived category, compact generator, perfect complex, algebraic spaces
 -/
 
 noncomputable section

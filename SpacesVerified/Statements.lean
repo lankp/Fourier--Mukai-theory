@@ -19,14 +19,30 @@ are proved here by the AxiomMath theorems they name (commit `f56a316`).  Consequ
 every hypothesis of those statements holds at once (identity maps, `K = 0`), with nothing
 assumed.
 
-| input | proved by |
+## Main results
+
+* `tag06LT`, `isQuasiCompactOfIsIso`, `universallyClosedOfIsIso`, `isFlatId`,
+  `affineQuasiSeparated`: the five inputs, proved (table below).
+* `setup_hypotheses_satisfiable_unconditional`: for an affine locally Noetherian base `S`, every
+  hypothesis of GL26's headline statements holds at once.
+
+## Implementation notes
+
+| input | proved by (`AlgebraicGeometry.Space.`) |
 |---|---|
-| `Tag06LTInput` (Stacks 06LT) | `AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale'` |
-| `IsQuasiCompactOfIsIsoInput` | `AlgebraicGeometry.Space.isQuasiCompact_of_isIso` |
-| `UniversallyClosedOfIsIsoInput` | `AlgebraicGeometry.Space.universallyClosed_of_isIso` |
-| `IsFlatIdInput` | `AlgebraicGeometry.Space.isFlat_id` |
-| `AffineQuasiSeparatedInput` |
-`AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isAffineSpace` |
+| `Tag06LTInput` (Stacks 06LT) | `isLocallyOfFiniteType_of_isEtale'` |
+| `IsQuasiCompactOfIsIsoInput` | `isQuasiCompact_of_isIso` |
+| `UniversallyClosedOfIsIsoInput` | `universallyClosed_of_isIso` |
+| `IsFlatIdInput` | `isFlat_id` |
+| `AffineQuasiSeparatedInput` | `isAbsolutelyQuasiSeparated_of_isAffineSpace` |
+
+## References
+
+* GL26 (the headline statements); Stacks Project, Tag 06LT.
+
+## Tags
+
+non-vacuity, tagged inputs, algebraic spaces
 -/
 
 noncomputable section

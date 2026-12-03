@@ -10,25 +10,38 @@ import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherent.SingleDegreeFreeFi
 Guisado Villalgordo–Lank (GL26), §3, the step of **Proposition 3.12** (`prop:perfectness`),
 (4) ⇒ (1), that AxiomMath's Stacks 068V on spaces does not give: there the derived fibres `Ly^*E`
 of a pseudo-coherent `E` at the field-valued points `y` are assumed to vanish outside one window
-`[a, b]`
-(`Space.isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology`);
+`[a, b]` (`Space.isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology`);
 GL26's (4) only bounds each `Ly^*E`, with bounds that may depend on `y`.
 
-**Theorem** (`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint`).  Let `Y` be a
-quasi-compact algebraic space and `E ∈ D(𝒪_Y)` pseudo-coherent and bounded below.  If for every
-field-valued point `y` there is `c` with `Hⁱ(Ly^*E) = 0` for `i < c`, then `E` is perfect.
+## Main results
+
+* **Theorem** (`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint`).  Let `Y` be
+  a quasi-compact algebraic space and `E ∈ D(𝒪_Y)` pseudo-coherent and bounded below.  If for
+  every field-valued point `y` there is `c` with `Hⁱ(Ly^*E) = 0` for `i < c`, then `E` is
+  perfect.
+
+## Implementation notes
 
 The proof follows AxiomMath's proof of 068V on spaces, with the ring-level Stacks 068W
 (`StacksDraft.Perfect.isPerfect_iff_isPerfect_at_primes_of_isBoundedBelow_and_stalkwise_criteria`)
-in place of the ring-level 068V: on a surjective étale chart `φ : h_{Spec A} ⟶ Y`, `φ^*E ≅ ε^*(P~)`
-for a bounded above complex `P` of finite free `A`-modules; the derived fibre of `P` at a prime
-`𝔮` of `A` is a derived fibre of `E` at a field-valued point, so it vanishes in low degrees; `P`
-is bounded below since `E` is and `ε^*((-)~)` reflects vanishing of cohomology; so `P` is perfect
-by 068W, and then perfect on the chart (Stacks 08HG) and on `Y` (perfectness is étale local).
+in place of the ring-level 068V: on a surjective étale chart `φ : h_{Spec A} ⟶ Y`,
+`φ^*E ≅ ε^*(P~)` for a bounded above complex `P` of finite free `A`-modules; the derived fibre of
+`P` at a prime `𝔮` of `A` is a derived fibre of `E` at a field-valued point, so it vanishes in
+low degrees; `P` is bounded below since `E` is and `ε^*((-)~)` reflects vanishing of cohomology;
+so `P` is perfect by 068W, and then perfect on the chart (Stacks 08HG) and on `Y` (perfectness
+is étale local).
 
 The boundedness of `E` from below is needed: it is part of GL26's hypothesis `E ∈ D^b_qc(X)`.
 
 Everything used is an AxiomMath theorem (commit `f56a316`); no input.
+
+## References
+
+* GL26 §3, Proposition 3.12; Stacks Project, Tags 068V, 068W, 08HG.
+
+## Tags
+
+perfect complex, pseudo-coherent, derived fibre, field-valued point, algebraic spaces
 -/
 
 noncomputable section

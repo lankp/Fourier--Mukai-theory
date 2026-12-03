@@ -14,23 +14,38 @@ import SpacesVerified.Section6
 # GL26 Lemma 10.9, Propositions 10.11 (1) and 10.12, Theorem 10.13 (1) ⇔ (2)
 
 The `§10` results of `Spaces/DescentAscent/` with Corollary 9.4 proved
-(`rightAdjointPreservesDbCoh_unconditional`) and every tagged input discharged:
+(`rightAdjointPreservesDbCoh_unconditional`) and every tagged input discharged.
 
-* `tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional`: **Lemma 10.9** (`lem:equivalences_induced`), as
-  stated;
+## Main results
+
+* `tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional`: **Lemma 10.9** (`lem:equivalences_induced`),
+  as stated;
 * `ascent_dbCoh_quasiAffine_unconditional`: **Proposition 10.12** (`prop:ascending`), as stated;
 * `descent_dbCoh_quasiAffine_faithfullyFlat_unconditional`: **Proposition 10.11 (1)**
   (`prop:descent`,
   `prop:descent1`), as stated, with **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`)
-  proved (`isIso_relativeDualBaseChange_unconditional`);
+  proved;
 * `fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional`: **Theorem 10.13**
   (`thm:descent_ascent`), (1) ⇔ (2),
   likewise.
 
+## Implementation notes
+
+Lemma 9.2 is `isIso_relativeDualBaseChange_unconditional`.
 The statements are those of `Spaces`; their deviations are recorded there.  Non-vacuity: the
-hypotheses (Setup 2.20 with `K` pseudo-coherent and relatively perfect over both factors) hold for
-`S' = h_S` affine Noetherian, `f₁ = f₂ = 𝟙` and `K = 0`
+hypotheses (Setup 2.20 with `K` pseudo-coherent and relatively perfect over both factors) hold
+for `S' = h_S` affine Noetherian, `f₁ = f₂ = 𝟙` and `K = 0`
 (`setup_hypotheses_satisfiable_unconditional`); `t = 𝟙` is quasi-affine, flat and surjective.
+
+## References
+
+* GL26, §10: Lemma 10.9 (`lem:equivalences_induced`), Proposition 10.11 (`prop:descent`),
+  Proposition 10.12 (`prop:ascending`), Theorem 10.13 (`thm:descent_ascent`); Corollary 9.4,
+  Lemma 9.2, Setup 2.20.
+
+## Tags
+
+descent, ascent, Fourier–Mukai transform, equivalence, quasi-affine morphism, algebraic space
 -/
 
 noncomputable section

@@ -11,27 +11,44 @@ import SpacesVerified.PerfectLocality
 /-!
 # GL26 Proposition 9.3 ("in particular") and Corollary 9.4, unconditional
 
+The "in particular" clause of GL26 Proposition 9.3 and Corollary 9.4, with every input proved.
+
+## Main results
+
 * `rightAdjointKernelBoundedPseudoCoherentStatement_unconditional`: **Proposition 9.3**
   (`prop:right_adjoint_pullback`),
   the "in particular" clause at `t = 1`
   (`Spaces.BaseChangeAdjoints.RightAdjointKernelBoundedPseudoCoherentStatement`):
   in Setup 2.20, for `K` pseudo-coherent and relatively perfect over `Y₂`,
-  `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and pseudo-coherent.  It is
-  `BaseChangeAdjoints.rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`
-  with Lemma 5.15
-  (`Duality.lemma_5_15`) and Lemma 5.3 (3)
-  (`isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional`)
-  proved, and its tagged inputs and Proposition 6.2
-  (`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`) discharged.
+  `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and pseudo-coherent.
 * `rightAdjointPreservesDbCoh_unconditional`: **Corollary 9.4**
   (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`), as stated
-  (`Spaces.BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`):
-  `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel` applied to the above.
+  (`Spaces.BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`).
+
+## Implementation notes
+
+`rightAdjointKernelBoundedPseudoCoherentStatement_unconditional` is
+`BaseChangeAdjoints.rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`
+with Lemma 5.15 (`Duality.lemma_5_15`) and Lemma 5.3 (3)
+(`isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional`) proved, and its tagged inputs
+and Proposition 6.2 (`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`)
+discharged.  `rightAdjointPreservesDbCoh_unconditional` is
+`rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel` applied to the above.
 
 The statements are those of `Spaces`; their deviations are recorded there.  Non-vacuity: the
 hypotheses (Setup 2.20 with `K ∈ D_qc` pseudo-coherent and relatively perfect over both factors)
 hold for `S' = h_S` affine Noetherian, `f₁ = f₂ = 𝟙` and `K = 0`
 (`setup_hypotheses_satisfiable_unconditional`).
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, Setup 2.20, Lemmas 5.3, 5.15, Proposition 6.2, Proposition 9.3,
+  Corollary 9.4.
+
+## Tags
+
+Fourier–Mukai transform, right adjoint, relatively perfect, bounded coherent, algebraic spaces
 -/
 
 noncomputable section

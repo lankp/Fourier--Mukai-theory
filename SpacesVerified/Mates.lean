@@ -14,20 +14,17 @@ import StacksFrontier.AlgebraicGeometry.Spaces.TorIndependenceComp
 /-!
 # GL26 Lemmas 7.19, 7.20, 7.21 over algebraic spaces, unconditional
 
-Guisado Villalgordo–Lank (GL26), §7.2.  The four tagged inputs of `Spaces/Mates/Inputs.lean` are
-discharged by the AxiomMath declarations they name:
-
-| input | Stacks | discharge | AxiomMath declaration |
-|---|---|---|---|
-| `Tag08IRInput` | 08IR | `tag08IR` | `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` |
-| `TorIndependentOfFlatInput` | (cf. 08IP) | `torIndependentOfFlat` |
-`torIndependent_of_isFlat_left` |
-| `TorIndependentSymmInput` | (08IP is symmetric) | `torIndependentSymm` | `TorIndependent.symm` |
-
+Guisado Villalgordo–Lank (GL26), §7.2.  The three tagged inputs of
+`Spaces/BaseChange/TorIndependence.lean` are discharged by the AxiomMath declarations they name.
 With them and the discharges of 08F4, 08FA (`SpacesVerified/Discharge.lean`), 0D6D
 (`compIsoAgree`, `SpacesVerified/BaseChange.lean`) and 0E55 (`SpacesVerified/Duality.lean`), the
-results of `Spaces/Mates/BaseChange.lean` hold with no hypothesis beyond GL26's:
+results of `Spaces/Mates/BaseChange.lean` hold with no hypothesis beyond GL26's.
 
+## Main results
+
+* `tag08IR`, `torIndependentOfFlat`, `torIndependentSymm`: the inputs, discharged (list below).
+* `torIndependent_of_isFlat_or_isFlat`: Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`),
+  first claim: a fibered square with a flat morphism to its corner is Tor independent.
 * **Lemma 7.19** (`lem:etale_presen_bc`): `isIso_theta_of_isEtale_unconditional`
   (and the flat case `isIso_theta_of_isFlat_unconditional`);
 * **Lemma 7.20** (`lem:characterize_tor-independence`), (3) ⇒ (1), (1) ⇔ (2),
@@ -35,9 +32,21 @@ results of `Spaces/Mates/BaseChange.lean` hold with no hypothesis beyond GL26's:
   `isIso_theta_iff_isIso_upperTimesXi_unconditional`,
   `isIso_upperTimesXi_of_torIndep_unconditional`;
 * **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`; parts `lem:tor-independence_pastes`,
-  `lem:upper_star_upper_cross_pastes_horizontally`):
-  `isPullback_and_torIndep_vert_comp_unconditional`,
-  `beta_vert_comp_qc_unconditional`, `isPullback_and_torIndep_and_beta_vert_comp_unconditional`.
+  `lem:upper_star_upper_cross_pastes_horizontally`): `beta_vert_comp_qc_unconditional`.
+
+## Implementation notes
+
+The inputs, their discharges and the AxiomMath declarations used:
+
+* `Tag08IRInput` (Stacks 08IR): `tag08IR`, by
+  `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent`;
+* `TorIndependentOfFlatInput` (cf. Stacks 08IP): `torIndependentOfFlat`, by
+  `torIndependent_of_isFlat_left`;
+* `TorIndependentSymmInput` (08IP is symmetric): `torIndependentSymm`, by `TorIndependent.symm`.
+
+The other parts of Lemma 7.21, `isPullback_and_torIndep_vert_comp_unconditional` and
+`isPullback_and_torIndep_and_beta_vert_comp_unconditional`, are in
+`SpacesVerified/Lemma720Charts.lean`.
 
 The statements are those of `Spaces/Mates/BaseChange.lean` (the squares are fibered, as there);
 Lemma 7.20, (1) ⇒ (3) is not covered.  Non-vacuity (CLAUDE.md step 5): the identity squares of
@@ -45,6 +54,14 @@ Lemma 7.20, (1) ⇒ (3) is not covered.  Non-vacuity (CLAUDE.md step 5): the ide
 `torIndep_and_isIso_theta_and_isIso_upperTimesXi_id_unconditional`,
 `isPullback_and_torIndep_vert_comp_id_unconditional`), and `Sp` is not empty over an affine
 locally Noetherian base (`nonempty_sp_unconditional`).
+
+## References
+
+* GL26 §7.2; Stacks Project, Tags 08IP, 08IR, 08F4, 08FA, 0D6D, 0E55.
+
+## Tags
+
+base change morphism, Tor independence, mates, algebraic spaces
 -/
 
 noncomputable section

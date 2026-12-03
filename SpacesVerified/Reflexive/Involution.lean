@@ -24,12 +24,34 @@ GL26 **Lemma 8.5** (`lem:involution_for_f_perfect`) with every input proved:
 * its tagged inputs (those of Lemma 2.22, Lemma 5.3 (2) and Proposition 5.16) discharged by the
   AxiomMath theorems recorded in `SpacesVerified`.
 
-The statement is that of `Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek`, as
-stated in GL26 (with `f` taken
+## Main results
+
+* `isIso_reflexMap_and_isDerivedReflexive_upperShriek_unconditional`: **Lemma 8.5** for `f`
+  separated of finite presentation, with the derived sheaf Hom:
+  `E ⟶ ℝ𝓗om(ℝ𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism and `E` is derived
+  `f^!𝒪_X`-reflexive.
+* `isIso_qcReflexMap_upperShriek_of_isRelativelyPerfect`: **Lemma 8.5**, as stated, for `f`
+  proper between Noetherian algebraic spaces and the internal Hom `𝐑𝓗om` of `D_qc(Y)`.
+* `isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional`: Lemma 5.3 (3) in the statement
+  form taken by Lemma 8.5 and Proposition 9.3.
+
+## Implementation notes
+
+The statement is that of `Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek`,
+as stated in GL26 (with `f` taken
 separated of finite presentation, which follows from `f` proper between Noetherian spaces).
 Non-vacuity: `isIso_reflexMap_and_isDerivedReflexive_upperShriek_unconditional_nonVacuity`
 (`f = 𝟙_{h_S}` over an
 affine Noetherian base, `E = 0`).
+
+## References
+
+* GL26, Lemma 8.5 (`lem:involution_for_f_perfect`); Lemmas 2.22, 5.3, 5.7, 5.15, Proposition
+  5.16, Proposition 9.3.
+
+## Tags
+
+reflexive complex, dualizing complex, upper shriek, relatively perfect, algebraic space
 -/
 
 noncomputable section
