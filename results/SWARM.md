@@ -62,25 +62,21 @@ Briefs of finished waves: `results/swarm/archive/`.
 
 ## Current state
 
-Every numbered result of GL26 and LP26 has a Lean declaration with the statement as printed in
-`manuscripts/`, proved along the manuscript's route (`results/COVERAGE.md`).  The open items are
-in `results/TODO.md`: the three finite-tor-dimension clauses of GL26 Lemmas 2.21, 2.23 and 2.24
-(through Neeman's Theorem 6.10), the as-printed forms of Lemma 10.2, Proposition 10.5 and
-Definition C.3, and the remaining tags.  The end-to-end verification is recorded in
-`results/VERIFICATION_RUN.md`.
+**GL26 and LP26 are fully formalized** (3 December 2026): every numbered result has a Lean
+declaration with the statement as printed in `manuscripts/`, proved along the manuscript's route
+and tagged (`results/COVERAGE.md`); the only row of `results/TODO.md` is the paper's open
+Question 1.1.  The finite tor-dimension clauses of GL26 Lemmas 2.21, 2.23, 2.24 are proved
+through Neeman's Theorem 6.10 for Noetherian algebraic spaces.  Dependencies: Mathlib and
+AxiomMath/Stacks only; every AxiomMath input of `Spaces` is discharged in `SpacesVerified`.
 
-Wave 15 (briefs in `results/swarm/wave15/`; finished ones in `results/swarm/archive/wave15/`).
-Merged: the round trips of GL26 §§2-6, 8, §§1, 7, 9-12 and the appendices, and LP26; Mathlib's
-conventions and tags for `FourierMukai/Prelim/`, `WeakApprox/`, `Spaces/LP26/`,
-`Spaces/Supported/`, `Spaces/AppendixA/`; GL26 Lemmas A.8, A.9 by the manuscript's proofs; LP26
-Lemma 5.7 by LP26's route; the pruning of the older layers (73 modules).
+Wave 15 is complete (briefs in `results/swarm/archive/wave15/`): the round trips of GL26 and
+LP26, Mathlib's conventions and tags for `FourierMukai/Prelim/`, `WeakApprox/`, `Spaces/LP26/`,
+`Spaces/Supported/`, `Spaces/AppendixA/` and GL26 §§1, 7, 9-12, the appendices; Neeman's
+Theorem 6.10; the pruning of the older layers (73 modules).
 
-| task | session | content |
-|---|---|---|
-| `wave15/neeman-thm610` | `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) | Neeman's Theorem 6.10 for Noetherian algebraic spaces and GL26 Lemmas 2.21(1), 2.23 (first part, case (1)), 2.24 (last clause) |
-| `wave15/mathlib-sections-7-12` | `session_0111iGd6z8BVNkQUPrFwevgT` | tags, names, style for GL26 §§1, 7, 9-12 and the appendices; as-printed forms of Definition 12.1, Lemmas 10.2, 12.7, Proposition 10.5, Definition C.3 |
-| verifier | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent, full build) | full builds and the verified baseline at each merge |
+Sessions: `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) and
+`session_0111iGd9ceBjn6Kwy76sLfgW` (full build) stay; `session_0111iGd6z8BVNkQUPrFwevgT` idle.
 
-Next: the remaining directories to Mathlib's conventions and tags (ORCHESTRATOR.md, procedure 16),
-`scripts/verify_all.sh` on the result, then the pilot (public verification and tags of GL26 and
-LP26).
+Next: `scripts/verify_all.sh` on the result; Mathlib's conventions for the remaining
+directories; the pilot (public verification and tags of GL26 and LP26); then the textbook in a
+new, self-contained repository.

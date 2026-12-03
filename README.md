@@ -67,13 +67,21 @@ except the dependencies: whatever a proof needs that they lack is proved in this
   needs: the maps `χ`, `σ`; base change for `f^×` along open and étale maps (Stacks 0A9C, 0A9P
   for spaces; Neeman 5.19/5.20, with Lemma 5.20 (i) on all of `D_qc` for flat base change); the open perfect locus of a
   pseudo-coherent complex (Lemma 5.14; Stacks 0BYP); independence of `f^!` from the compactification
-  (Construction 9.4); `ρ(f,g)` on `D^+`.
+  (Construction 9.4); `ρ(f,g)` on `D^+`; and, for Noetherian algebraic spaces, Lemmas 6.2, 6.5 (ii)
+  (for `v = id`), 6.9 (over an affine base, with free modules), Theorem 6.10 (its coproduct and
+  base change clauses, for `v` flat and locally of finite presentation), Propositions 9.12 (i),
+  11.13 (i) and 13.11, which give the finite tor-dimension clauses of GL26 Lemmas 2.21, 2.23 and
+  2.24 (`SpacesVerified/Duality/TorLocus/`).
 * **Lank 2026c**, Proposition 1.4: for `s` separated étale, `Ls^*` is essentially dense.
 * **Stacks Project results not in AxiomMath for algebraic spaces**: Tag 068W (perfectness from
   the fibres), Tag 08J9 (tensor–hom), the tensor product of pseudo-coherent complexes on a
   Noetherian space (09J9), 0FPV in the derived tensor structure (perfect complexes are
   dualizable), 0A9C and 0A9P (base change for `f^×` across open immersions), 0FWI (`t^! ≅ Lt^*` for `t` étale), 07UB for
-  complexes (`D^+_coh` and `D^b_coh` are preserved by flat pullback and descend along étale charts).
+  complexes (`D^+_coh` and `D^b_coh` are preserved by flat pullback and descend along étale charts),
+  068B/069C (finite tor-dimension of a morphism is perfectness), 068D (cancelling a smooth
+  morphism), 042S with 069D (perfectness on the open image of a flat morphism of finite
+  presentation), 0E9U (flat base change for `f^!` on `D^+`), 0EMV (the residue field of a point of
+  a quasi-separated space).
 * **Canonaco–Haesemeyer–Neeman–Stellari**, Theorem B, in the form GL26 Remark 2.6 uses it: for
   Noetherian algebraic spaces, an equivalence of `D_qc` restricts to equivalences of `D^-_coh`,
   `D^b_coh` and `Perf`; proved directly (`Spaces/Equivalences/`): `D^-_coh` is Neeman's `𝒯^-_c`
