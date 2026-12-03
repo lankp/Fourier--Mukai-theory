@@ -53,6 +53,7 @@ import SpacesVerified.Duality.TorLocus.LocallyClosedEmbedding
 import SpacesVerified.Duality.TorLocus.AffineEmbedding
 import SpacesVerified.Duality.TorLocus.CoproductClause
 import SpacesVerified.Duality.TorLocus.CoproductInduction
+import SpacesVerified.Duality.TorLocus.SigmaFiniteTorDimension
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
 import SpacesVerified.EllipticFibrationNonVacuity

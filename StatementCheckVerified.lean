@@ -566,6 +566,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_pushQc_comp_upperTimes_comp_pullQc
 #check @RelativeFM.SpacesVerified.Duality.preservesColimit_comp_of_preservesColimit
 #check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc
+#check @RelativeFM.SpacesVerified.Duality.isTriangulated_tensorQcBi_flip_obj
+#check @RelativeFM.SpacesVerified.Duality.preservesCoproducts_tensorQcBi_flip_obj
+#check @RelativeFM.SpacesVerified.Duality.upperShriek'
+#check @RelativeFM.SpacesVerified.Duality.sigmaLeft
+#check @RelativeFM.SpacesVerified.Duality.isIso_sigma_of_isPerfect
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
@@ -1195,6 +1200,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_pushQc_comp_upperTimes_comp_pullQc
 #print axioms RelativeFM.SpacesVerified.Duality.preservesColimit_comp_of_preservesColimit
 #print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_upperTimes_comp_pullQc
+#print axioms RelativeFM.SpacesVerified.Duality.isTriangulated_tensorQcBi_flip_obj
+#print axioms RelativeFM.SpacesVerified.Duality.preservesCoproducts_tensorQcBi_flip_obj
+#print axioms RelativeFM.SpacesVerified.Duality.upperShriek'
+#print axioms RelativeFM.SpacesVerified.Duality.sigmaLeft
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_sigma_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity

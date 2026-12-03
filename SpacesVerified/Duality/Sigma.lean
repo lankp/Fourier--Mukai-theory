@@ -35,12 +35,9 @@ the inverse of `Lj^*(A ⊗ B) ≅ Lj^*A ⊗ Lj^*B` (Stacks 07A4, AxiomMath's
   compactification.  `f^!` itself does not depend on `c` up to isomorphism
   (`SpacesVerified/Duality/Domination.lean`, `nonempty_upperShriek_iso`); the compatibility of
   `σ` with those isomorphisms is not proved.
-* **Not formalized: the clause "if `f` is of finite tor-dimension, `σ(f,E,G)` is an
-  isomorphism"** (for all `E`; unused in GL26, see `lemma_2_24_perfect`).  It needs that `Lj^*χ(p,E,G)` is invertible when `p` is of finite tor-dimension on
-  the open `j(Y)` only (Neeman 2023, Theorem 1.8.9; for schemes Lipman, Theorem 4.9.4), i.e. a
-  local form of Stacks 0E5U/0E9U for algebraic spaces, which AxiomMath does not have (its
-  `isIso_quasicoherentDerivedCompareWithPullback_app_of_isProper` (0E5U) is global, for `p`
-  proper, flat and of finite presentation).  Not stated here.
+* The clause "if `f` is of finite tor-dimension, `σ(f,E,G)` is an isomorphism" (for all `E`) is
+  `isIso_sigma_of_isPerfect` (`SpacesVerified/Duality/TorLocus/SigmaFiniteTorDimension.lean`),
+  through Neeman 2023, Proposition 13.11 and Theorem 6.10.
 
 ## Assumptions
 
@@ -149,13 +146,8 @@ theorem lemma_2_24_sigma {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compa
 `f : Y ⟶ X` be a 1-morphism of `(Sp/S)_{Noeth,sep,fp}`, `c : f = p ∘ j` a Nagata
 compactification defining `f^!`, and `E, G ∈ D_qc(X)`.  If `E` is perfect, the bifunctorial maps
 `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)` and `σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)` are
-isomorphisms.
-
-Deviation (statement): the last clause of Lemma 2.24 (`σ(f,E,G)` invertible for all
-`E, G ∈ D_qc(X)` when `f` is of finite tor-dimension) is not formalized.  GL26 does not cite
-Lemma 2.24 elsewhere.  The clause seems obtainable from Neeman, arXiv:1406.7599,
-Proposition 13.11, through his Theorem 6.10, by the route of
-`results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+isomorphisms.  The last clause of Lemma 2.24 (`σ(f,E,G)` invertible for all `E, G ∈ D_qc(X)`
+when `f` is of finite tor-dimension) is `isIso_sigma_of_isPerfect`. -/
 theorem lemma_2_24_perfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (c : Compactification f) (E G : (Spaces.Dqc X).FullSubcategory)
     (hE : Spaces.Perf X E.obj) :
