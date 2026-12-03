@@ -1,25 +1,26 @@
 # Verification run
 
-Written by `scripts/verify_all.sh`; do not edit by hand.
+Written by `scripts/verify_all.sh --full`; do not edit by hand.
 Procedure: [`VERIFICATION.md`](VERIFICATION.md), "End-to-end run".
 
-Commit `f9422d097160f267ded205ab79810082beee206c`, 2026-12-01T17:36:58Z.
+Commit `a810c34c4ac7127bca8e8fc4ff7b9239d472bc66`, 2026-12-03T13:28:15Z.
 
-| step | result | details |
-|---|---|---|
-| 1 | PASS | commit `f9422d0`, leanprover/lean4:v4.35.0, Stacks `f56a316`, 1 modified file(s) |
-| 2 | PASS | FourierMukai: exit 0, 0 error(s), 4140 jobs; WeakApprox: exit 0, 0 error(s), 3918 jobs; StatementCheck: exit 0, 0 error(s), 4153 jobs; Spaces: exit 0, 0 error(s), 16238 jobs; SpacesVerified: exit 0, 0 error(s), 28557 jobs |
-| 3 | PASS | FourierMukai/Audit.lean: 247 declarations, 0 outside the three axioms, 0 sorryAx; Spaces/Audit.lean: 1454 declarations, 0 outside the three axioms, 0 sorryAx; SpacesVerified pins: 595 declarations, 0 outside the three axioms, 0 sorryAx |
-| 4 | PASS | default: identical; --spaces: identical; --verified: identical |
-| 5 | PASS | scan: 0 forbidden construct(s) |
-| 6 | PASS | inputs: 187 propositions, 186 proved, 1 open, 0 unaccounted |
-| 7 | PASS | check_docs.py: ok; progress.py: ok; deviations.py: ok; todo.py: ok |
+| step | check | result | counts |
+|---|---|---|---|
+| 1 | build | PASS | lake build: exit 0, 3991 jobs; lake build Spaces Spaces.Audit: exit 0, 16222 jobs; lake build SpacesVerified: exit 0, 28581 jobs |
+| 2 | errors | PASS | 0 error line(s) in 8 log(s) |
+| 3 | axioms | PASS | audit-FourierMukai: 250 declarations, 0 outside the three axioms, 0 sorryAx; audit-Spaces: 1500 declarations, 0 outside the three axioms, 0 sorryAx; statement-check-StatementCheck: 18 declarations, 0 outside the three axioms, 0 sorryAx; statement-check-StatementCheckSpaces: 15 declarations, 0 outside the three axioms, 0 sorryAx; statement-check-StatementCheckVerified: 668 declarations, 0 outside the three axioms, 0 sorryAx |
+| 3 | sources | PASS | scan: 0 forbidden construct(s) |
+| 4 | statements | PASS | default: identical; --spaces: identical; --verified: identical |
+| 5 | tags | PASS | 403 tag(s) from FourierMukai, WeakApprox, Spaces, SpacesVerified; 14 source(s), 204 numbered environment(s) in 2 TeX source(s); 0 unknown key, 0 bad label, 0 duplicate, 0 untagged, 0 unlabelled |
+| 5 | inputs | PASS | inputs: 189 propositions, 189 proved, 0 open, 0 unaccounted |
+| 5 | docs | PASS | check_docs: 0 problem(s) in 21 Markdown files |
 
 ## Revisions
 
 ```
-commit f9422d097160f267ded205ab79810082beee206c (tracked files modified: 1)
-date 2026-12-01T17:36:58Z
+commit a810c34c4ac7127bca8e8fc4ff7b9239d472bc66 (tracked files modified: 0)
+date 2026-12-03T13:28:15Z
 lean-toolchain leanprover/lean4:v4.35.0
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
@@ -35,11 +36,10 @@ Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
 Stacks f56a316ddf7a930906d88b78d6f9a2668cffd0cf
 ```
 
-## Open inputs and statements (step 6)
+## Open inputs and statements
 
 ```
-## open: 1
-  MonoidalShiftStatement (Spaces/Mates/DeltaMonoidal.lean:218) — open, listed at results/COVERAGE.md:70
+## open: 0
 ## unaccounted: 0
-inputs: 187 propositions, 186 proved, 1 open, 0 unaccounted
+inputs: 189 propositions, 189 proved, 0 open, 0 unaccounted
 ```
