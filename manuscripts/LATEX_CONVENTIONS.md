@@ -37,9 +37,8 @@ this repository (anything prepared for the papers) follows them.  The citation k
   - curvature and spacing are the author's: keep each diagram's `bend left/right=...`,
     `curve={height=...}`, `shorten <=..., shorten >=...` and `between={...}{...}` options as
     written, and never normalize them (maintainer, 3 December 2026);
-  - an arrow that literally crosses another arrow (as in the cube of Setup 2.20): `crossing over`
-    instead of `dashed`, listed after the arrows it crosses; a dashed arrow that crosses nothing
-    stays `dashed`.
+  - the back arrows of a cube (as in Setup 2.20) are `dashed`, as quiver exports them, not
+    `crossing over` (maintainer, 3 December 2026).
 - Every diagram has its q.uiver.app URL comment directly above `\begin{tikzcd}` (inside the
   `displaymath` or `equation`).
 - Layout: `\begin{displaymath}`, then `\begin{tikzcd}` indented 4 spaces, then the diagram body
