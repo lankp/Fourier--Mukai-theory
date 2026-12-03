@@ -37,7 +37,9 @@ computed with these compactifications.
 
 Case (2) (`g` proper) is `lemma_2_21_proper_g` (`RhoProper.lean`), case (3) (`g ∘ f` proper)
 `lemma_2_21_proper_comp` (`RhoComposite.lean`).  The datum exists for composable separated
-morphisms of finite type (`nonempty_rhoData`, `Nagata.lean`, Stacks 0F4D).  Not proved: case (1).
+morphisms of finite type (`nonempty_rhoData`, `Nagata.lean`, Stacks 0F4D).  Case (1) (`f` of
+finite tor-dimension) is `isIso_rho_app_of_isPerfect`
+(`SpacesVerified/Duality/TorLocus/RhoFiniteTorDimension.lean`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
 -/

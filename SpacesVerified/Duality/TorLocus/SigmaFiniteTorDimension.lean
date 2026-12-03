@@ -73,7 +73,8 @@ theorem preservesCoproducts_tensorQcBi_flip_obj (X : AlgebraicSpaces B S hS)
   have : PreservesColimitsOfShape (Discrete J)
       ((quasicoherentDerivedTensor B S hS X).flip.obj G ⋙ (QcohDerived B S hS X).ι) :=
     preservesColimitsOfShape_of_natIso
-      (CategoryTheory.Pretriangulated.K0.liftBifunctorFlipObjCompιIso (QcohDerived B S hS X) (smallEtaleDerivedTensor B S hS X)
+      (CategoryTheory.Pretriangulated.K0.liftBifunctorFlipObjCompιIso (QcohDerived B S hS X)
+        (smallEtaleDerivedTensor B S hS X)
         (fun K L hK hL => qcohDerived_smallEtaleDerivedTensor X K L hK hL) G).symm
   exact preservesColimitsOfShape_of_reflects_of_preserves _ (QcohDerived B S hS X).ι
 

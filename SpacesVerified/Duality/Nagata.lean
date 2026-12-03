@@ -113,16 +113,9 @@ Theorem 1.8 (iii)): for composable 1-morphisms `f : Z ⟶ Y`, `g : Y ⟶ X` of
 `(Sp/S)_{Noeth,sep,fp}`, compactifications defining `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` exist
 (Nagata, Stacks 0F4D: `nonempty_rhoData`), and for any such datum `ρ(f,g)` is an isomorphism on
 `D^+_qc(X)` (`lemma_2_21_dplus`).  Non-vacuity: `f = g = 𝟙_{h_S}` over an affine Noetherian base
-(`nagata_nonVacuity`, `lemma_2_22_hypotheses_satisfiable_unconditional`).
-
-Deviation (statement): of the four cases of Lemma 2.21, cases (2), (3), (4) are proved
-(`lemma_2_21_proper_g_exists`, `lemma_2_21_proper_comp_exists`, this theorem); case (1)
-(`ρ(f,g)` invertible on all of `D_qc(X)` for `f` of finite tor-dimension) is not formalized.  GL26
-does not use case (1): Lemma 2.21 is applied in the proof of Lemma 5.15
-(`lem:upper_shriek_coherent_cohomology`) and in the example-claim `cmp:ex:unit`, both times to
-objects of `D^+_qc` (case (4); the second use is also covered by cases (2) and (3)).  Case (1)
-seems obtainable from Neeman, arXiv:1406.7599, Proposition 9.12 (i), through his Theorem 6.10,
-by the route of `results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+(`nagata_nonVacuity`, `lemma_2_22_hypotheses_satisfiable_unconditional`).  The other cases of
+Lemma 2.21: (1) `exists_rhoData_isIso_rho_of_isPerfect`, (2) `lemma_2_21_proper_g_exists`,
+(3) `lemma_2_21_proper_comp_exists`. -/
 theorem lemma_2_21_exists {Z Y X : AlgebraicSpaces B S hS} {f : Z ⟶ Y} {g : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (hg : IsNoethSepFpHom hZ g) :
     ∃ D : RhoData f g, ∀ (E : (Spaces.Dqc X).FullSubcategory), DplusQc X E.obj →
