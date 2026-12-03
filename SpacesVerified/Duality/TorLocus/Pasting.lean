@@ -26,6 +26,10 @@ of the rectangle is `Lu'^*Φ` followed by the map of the left square (Stacks 0E5
 "Of finite Tor dimension" is rendered by `Space.IsPerfect`, as in
 `isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect`; the two agree for morphisms of finite
 type of locally Noetherian spaces (Stacks 068B).
+
+## Main results
+
+* `isIso_pullQc_map_upperTimesBaseChange_app`: [Nee23, Lemma 6.2].
 -/
 
 noncomputable section

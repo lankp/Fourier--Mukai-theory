@@ -41,6 +41,34 @@ section `Algebra`; the comparison of derived fibres with the derived sections of
 is `PointsSupport.isZero_pull_chartRepresentative_iff`, read degree by degree
 (`isZero_homology_pull_chartRepresentative_iff`).  Every input is an AxiomMath theorem or proved
 in `Spaces`/`SpacesVerified`.
+
+## Main results
+
+* `isZero_extendScalars_iff_of_bijective`: Extension of scalars along a bijective ring map reflects
+  zero modules.
+* `isZero_homology_of_flat`: The cohomology of a derived extension of scalars along a flat map
+  vanishes where the cohomology of the object …
+* `isZero_homology_comp_ringEquiv`: Cohomology across a ring isomorphism..
+* `isBounded_of_isPerfect`: A perfect object of `D(R)` is cohomologically bounded.
+* `isPerfect_localization_of_fibre`: Stacks 068W at a prime (GL26 Lemma 3.9, step 4).
+* `isBounded_of_iso`: `IsBounded` is invariant under isomorphism.
+* `isBounded_fibre_of_isPerfect_localization`: GL26 Lemma 3.9, steps 5 and 6, on rings..
+* `isZero_homology_pull_chartRepresentative_iff`: The cohomology of the derived fibre at the residue
+  field point..
+* `isPseudoCoherent_chartSections`: `RΓ(U, u^*E)` is pseudo-coherent when `E` is (AxiomMath's …
+* `isZero_homology_chartSections`: `Hⁿ(RΓ(U, u^*E)) = 0` where `Hⁿ(E) = 0`.
+* `exists_chart_generalization`: GL26 Lemma 3.9, step 2 (Stacks 03JX, 03K2).
+* `exists_dbCoh_pull_iff_forall_generalization`: Lemma 3.9
+  (`lem:pullback_is_perfect_iff_closed_pt`).
+* `compactSpace_pts`: `|X|` is compact for `X` quasi-compact: it is the image of `|U|` for an affine
+  étale presentation `U ⟶ X` …
+* `exists_isClosedPt_mem_closure`: GL26 Remark 3.11 (`rmk:topological_fact_for_stacks`).
+* `perf_of_fibreBoundedSomeClosed`: Proposition 3.12, closed-point variant ⇒ (1)
+  (`prop:perfectness4_some_closed` ⇒ `prop:perfectness1`).
+* `perf_of_fibreBoundedClosed`: Proposition 3.12, the other closed-point variant ⇒ (1)
+  (`prop:perfectness4_any_closed` ⇒ `prop:perfectness1`).
+* `exists_dbCoh_pull_iff_forall_generalization_nonVacuity`: Non-vacuity of Lemma 3.9
+  (`lem:pullback_is_perfect_iff_closed_pt`).
 -/
 
 noncomputable section
@@ -166,9 +194,8 @@ theorem isPerfect_localization_of_fibre (K : DerivedCategory (ModuleCat.{u} R))
         ((totalDerivedExtensionScalarsComp.{u, u} (algebraMap R q.ResidueField) l).app K).symm
     exact (isZero_homology_of_flat l hl N i (ha i hi)).of_iso
       ((DerivedCategory.homologyFunctor _ i).mapIso e)
-  obtain ⟨-, hPM, -, hMF, hbdd⟩ :=
-    StacksDraft.Perfect.isPerfect_iff_isPerfect_at_primes_of_isBoundedBelow_and_stalkwise_criteria.{u, u}
-      Kq hKq
+  obtain ⟨-, hPM, -, hMF, hbdd⟩ := open StacksDraft.Perfect in
+    isPerfect_iff_isPerfect_at_primes_of_isBoundedBelow_and_stalkwise_criteria.{u, u} Kq hKq
   exact (hbdd hKqge).2 (hPM.2 (hMF.2 hmax))
 
 /-- `IsBounded` is invariant under isomorphism. -/

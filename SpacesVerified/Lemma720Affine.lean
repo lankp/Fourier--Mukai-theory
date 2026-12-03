@@ -24,6 +24,21 @@ and 08FA discharged.  For affine `U₀ ⟶ W₀ ⟵ V₀` with rings `A ⟵ R �
 `X' ⟶ U, X' ⟶ V` over `W` of represented spaces, if `θ` is invertible at `𝒪_U` then
 `Tor_i^R(A, C) = 0` for `i > 0`.
 
+## Main results
+
+* `torIndependent_of_isZero_homology`: Tor independence from the cohomology of a derived base
+  change..
+* `torIndependent_congr`: `Algebra.TorIndependent` along equal structure maps.
+* `pushedRing`: `Γ(U₀, 𝒪)` as a `Γ(W₀, 𝒪)`-module, placed in degree `0`.
+* `pushStructureIso`: `R(uw)_*𝒪_U ≅ Φ_R(A[0])`.
+* `appLE_top_top`: The ring map `Γ(W₀) ⟶ Γ(U₀)` of the statement (`appLE ⊤ ⊤`) is `appTop`.
+* `theta_source_eq`: The source of `θ` at `𝒪_U`, as an object of `D(𝒪_V)`.
+* `theta_target_eq`: The target of `θ` at `𝒪_U`, as an object of `D(𝒪_V)`.
+* `isZero_homology_of_iso`: The geometric step of the affine case (Lipman, Lemma 3.10.3.1).
+* `affineLipman_unconditional`: The affine case of Lemma 7.20, (1) ⟹ (3)
+  (`lem:characterize_tor-independence`; Lipman, Lemma 3.10.3.1).
+* `affineLipman_nonVacuity`: Non-vacuity of the affine case of Lemma 7.20, (1) ⟹ (3).
+
 ## Proof (Lipman's, as in the brief `results/swarm/wave14/gl26-lemma720-affine-lipman.md`)
 
 1. The source: `R(uw)_*𝒪_U ≅ Φ_R(A[0])` (`pushStructureIso`: the affine pushforward, AxiomMath's

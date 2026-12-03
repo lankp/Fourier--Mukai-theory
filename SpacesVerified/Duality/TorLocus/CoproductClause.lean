@@ -19,6 +19,15 @@ functor `La^*g^× : D_qc(Z) ⥤ D_qc(V)` respects coproducts.
 * `preservesCoproducts_upperTimes_comp_pullQc_of_isAffine_base`: the case of an affine `Z`, from
   the case of an affine `V` (`preservesCoproducts_upperTimes_comp_pullQc_of_isAffine`) through an
   affine étale surjective chart of `V`.
+
+## Main results
+
+* `reflectsIsomorphisms_pullQc`: `Lt^* : D_qc(V) ⥤ D_qc(V')` reflects isomorphisms for `t` flat and
+  surjective (GL26 Lemma 2.14 …
+* `preservesCoproducts_of_comp_pullQc`: Respecting coproducts can be tested after a flat surjective
+  pullback.
+* `preservesCoproducts_upperTimes_comp_pullQc_of_isAffine_base`: [Nee23, Theorem 6.10], coproduct
+  clause, for the trivial square over an affine base.
 -/
 
 noncomputable section

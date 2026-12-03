@@ -11,6 +11,16 @@ Guisado Villalgordo–Lank (GL26), **Lemma 2.21** (`lem:neeman186`; Neeman 2023,
 **case (3)**: for composable `f : Z ⟶ Y`, `g : Y ⟶ X` with `g ∘ f` proper, `ρ(f,g)` is an
 isomorphism on all of `D_qc(X)`.
 
+## Main results
+
+* `hom_eq_zero_of_supported`: For an adjunction `L ⊣ R`, `homEquiv (L.map ψ) = ψ ≫ η`.
+* `isZero_upperTimes_of_range_subset`: `h^×` kills what vanishes on an open containing the image of
+  `h`.
+* `isIso_pull_upperTimesBaseChange_app_of_isZero`: The reduction of Stacks 0A9N, after a
+  restriction.
+* `isIso_rho_app_of_isProper_comp`: Lemma 2.21, case (3) (`lem:neeman186`; Neeman 2023, Theorem 1.8
+  (iii)).
+
 ## Proof
 
 * `hom_eq_zero_of_supported`: a morphism from an object supported on a closed `T` to an object

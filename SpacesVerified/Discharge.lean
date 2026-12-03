@@ -26,6 +26,17 @@ unconditionally.
 
 Building this file compiles the AxiomMath theorem modules above (part of the full
 AxiomMath build; see README, "Building").
+
+## Main results
+
+* `tag06UQ`: Stacks 06UQ.
+* `tag08F4`: Stacks 08F4.
+* `tag08F5`: Stacks 08F5.
+* `tag08FA`: Stacks 08FA (1).
+* `Dqc_isTriangulated`: `D_qc(X)` is a triangulated subcategory of `D(X)`, unconditionally.
+* `pullQc`: `Lf^* : D_qc(X) ⥤ D_qc(Y)`, unconditionally.
+* `tensorQc`: `E ⊗^L - : D_qc(X) ⥤ D_qc(X)`, unconditionally.
+* `pushQc`: `Rf_* : D_qc(X) ⥤ D_qc(Y)` for `f` quasi-compact and quasi-separated, unconditionally.
 -/
 
 noncomputable section

@@ -38,6 +38,17 @@ below): `Rg_*M` and `Rf_*Lu^*M` are perfect by Stacks 0E4U
 (`isPerfect_derivedModulePushforward_of_isProper`).
 
 Nothing is assumed.
+
+## Main results
+
+* `isPerfect_of_isFlat_of_isLocallyOfFinitePresentation`: A flat morphism locally of finite
+  presentation is perfect (Stacks 06C2).
+* `isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect`: GL26 Lemma 2.23, second part, case (1),
+  along an étale quasi-affine morphism, for `g` perfect …
+* `isPerfect_pull_push_of_isPerfect`: The perfectness hypothesis of
+  `isIso_upperTimesBaseChange_app_of_isPerfect_pull` when `f` is proper and …
+* `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect`: GL26 Lemma 2.23, second part,
+  case (1), for a quasi-compact open immersion (`lem:neeman188`; Neeman …
 -/
 
 noncomputable section

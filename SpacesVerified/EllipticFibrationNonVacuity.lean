@@ -30,6 +30,26 @@ by the plane cubic `E : y² = x³ - x` and its projection to `Spec ℚ`
 fibrations with nonempty base exist in every big fppf site.  (`Spaces/Elliptic/NonVacuity.lean`
 gives only the empty base.)
 
+## Main results
+
+* `contains_specRat`: `Spec ℚ` lies in every big fppf site: `ℚ` is countable and the cutoff is
+  uncountable.
+* `curveProjection`: The projection of the plane cubic `y² = x³ - x` to `Spec ℚ`.
+* `contains_curve`: The plane cubic `y² = x³ - x` lies in every big fppf site: it is of finite type
+  over `Spec ℚ`.
+* `curveObj`: The plane cubic `y² = x³ - x`, with its projection to `Spec ℚ`, as an object of the
+  big fppf site over …
+* `curveHom`: The projection of the plane cubic to `Spec ℚ`, as a morphism of the big fppf site over
+  `Spec ℚ` to the …
+* `ellipticFibrationXCubedMinusX`: The elliptic fibration `h_E ⟶ h_{Spec ℚ}`.
+* `ratPoint`: The representative `Spec ℚ ⟶ h_{Spec ℚ}` of the unique point of the base: the field
+  `ℚ` with the identity of …
+* `ratPoint_hom`: The morphism of algebraic spaces of `ratPoint` is the identity of `h_{Spec ℚ}`.
+* `isEllipticFibration_ellipticFibrationXCubedMinusX`: An elliptic fibration with nonempty base
+  (GL26 Reminder 11.2, `rem:elliptic_fibration`; the hypothesis of …
+* `isEllipticFibration_nonVacuity`: Non-vacuity of `Spaces.Elliptic.IsEllipticFibration` (GL26
+  Reminder 11.2, `rem:elliptic_fibration`; Theorem …
+
 ## Proof, field by field
 
 * **Membership in the site.** `Spec ℚ` lies in `B` (`ℚ` is countable and the cutoff of `B` is

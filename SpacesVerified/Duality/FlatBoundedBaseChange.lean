@@ -34,6 +34,25 @@ charts:
   (`isBoundedBelow_pull_of_isFlat`).
 
 First `Z` affine (chart of `Y`), then any `Z` (chart `Z' ⟶ Z`, and `Y ×_Z Z'` in place of `Y`).
+
+## Main results
+
+* `isBoundedBelow_pull_of_isFlat`: `Lv^*` preserves `D^+` for `v` flat.
+* `dplusQc_pullQc_of_isFlat`: `Lv^*` maps `D^+_qc(X)` into `D^+_qc(Y)` for `v` flat.
+* `isIso_upperTimesBaseChange_app_congr₂`: The base change map of a square depends on its top and
+  bottom arrows only through their values.
+* `upperTimesBaseChange_paste_app`: The base change maps paste (Stacks 0E5F).
+* `isIso_upperTimesBaseChange_app_comp`: Pasting isomorphisms.
+* `isIso_upperTimesBaseChange_app_of_comp`: Descent of isomorphisms along a flat surjective base
+  change.
+* `isIso_upperTimesBaseChange_app_of_isFlat_of_isAffine`: Lemma 2.23, second part, case (2), over an
+  affine base (`lem:neeman188`).
+* `isIso_upperTimesBaseChange_app_of_isFlat`: GL26 Lemma 2.23, second part, case (2)
+  (`lem:neeman188`; Neeman, arXiv:1406.7599, Theorem 1.8.8; Stacks 0E9U).
+* `isIso_shriekBaseChange_app_of_isFlat`: GL26 Lemma 2.23, first part, case (2) (`lem:neeman188`;
+  Stacks 0E9U for algebraic spaces).
+* `upperTimesBaseChange_flat_nonVacuity`: Non-vacuity of Lemma 2.23, case (2), for a flat base
+  change (`lem:neeman188`).
 -/
 
 noncomputable section

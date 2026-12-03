@@ -92,6 +92,51 @@ input writes out by their bodies.
 | `EDSOfComplSubsetInput` | 08GM | `isElementaryDistinguishedSquare_of_compl_subset` |
 
 The instance context is that of `Spaces/LP26/Inputs.lean`.
+
+## Main results
+
+* `tag0GFI`: Stacks 0GFI.
+* `perfectBoundedAboveSupported`: A perfect object over a quasi-compact space is bounded above,
+  proved (the input of …
+* `tag09M8`: Stacks 09M8.
+* `perfectBoundedAbove`: A perfect object over a quasi-compact space is bounded above, proved (the
+  input of `Spaces/LP26/Inputs.lean`).
+* `tag09MB`: Stacks 09MB (1).
+* `tag08FB`: Stacks 08FB.
+* `tag08FBQcoh`: Stacks 08FB.
+* `tag08FABound`: Stacks 08FA (2).
+* `tag0AFJ`: Stacks 0AFJ.
+* `perfectPseudoCoherent`: Stacks 08G8.
+* `tag08FVTwo`: Stacks 08FV (2).
+* `pseudoCoherentFromOfIsLE`: An object of `D^{≤ t - 1}` is `t`-pseudo-coherent: proved in `Spaces`
+  (`Spaces.LP26.pseudoCoherentFromOfIsLE`).
+* `tag08FU2`: Stacks 08FU (2).
+* `perfectQcoh`: A perfect object lies in `D_QCoh`, proved.
+* `tag08HP`: Stacks 08HP.
+* `tag073B`: Stacks 073B (1).
+* `openSubspaceQuasiCompact`: An open subspace with compact set of points is quasi-compact, proved.
+* `tag08IK`: Stacks 08IK.
+* `tag079Q`: Stacks 079Q.
+* `tag0A8G`: Stacks 0A8G (Brown representability).
+* `rightAdjointCoproducts`: A right adjoint preserving compactness of a weak generator's image
+  commutes with direct sums, proved.
+* `pullbackSupport`: Stacks 08GF.
+* `pullbackDisjoint`: The derived pullback along a morphism missing the support vanishes, proved.
+* `etaleRestrictionSupport`: Vanishing étale restriction forces support off the image, proved.
+* `openImmersionCounit`: The counit of restriction to an open immersion is invertible, proved.
+* `quasiCompactSource`: The source of a quasi-compact morphism to a quasi-compact space is
+  quasi-compact, proved.
+* `tag073BTwo`: Stacks 073B (2).
+* `compactComplPreimage`: The complement of a preimage of a closed set with quasi-compact complement
+  is quasi-compact, proved.
+* `perfectPullback`: Stacks 08H6.
+* `tag08GGUnit`: Stacks 08GG (1)(a).
+* `tag08GGCounit`: Stacks 08GG (2)(b).
+* `edsTop`: An open subspace and the identity form an elementary distinguished square, proved.
+* `supportEmpty`: Stacks 04K5.
+* `tag09IT`: Stacks 09IT.
+* `edsOfComplSubset`: An open subspace and an open immersion covering its complement form an
+  elementary distinguished square, proved.
 -/
 
 noncomputable section

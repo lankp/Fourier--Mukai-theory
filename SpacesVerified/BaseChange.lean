@@ -46,6 +46,25 @@ Consequences, with the inputs of `Spaces/AxiomMathInputs.lean` proved in
 Setup 2.20 (`setup:fm_cube_pullback`) is `IsFMCubeSetup`; the statements of Lemmas 6.11 and 10.1
 are those of `Spaces/BaseChange/Cube.lean`.  The instance context is that of
 `Spaces/BaseChange/Inputs.lean`.
+
+## Main results
+
+* `compIsoAgree`: Stacks 0D6D, the two spellings agree.
+* `flatBaseChange`: Stacks 0A1K / 08IR (flat base change, pushed morphism flat).
+* `tag08IN`: Stacks 08IN (the projection formula).
+* `flatBaseChangePulled`: Stacks 08IR, flat base change with the pulled morphism flat.
+* `flatBaseChangeLeftQc_of_isFlat`: Flat base change on `D_qc` for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T`.
+* `IsFMCubeSetup`: Setup 2.20 (`setup:fm_cube_pullback`).
+* `isIso_alpha_app_of_isFlat_unconditional`: `T` is Noetherian.
+* `isIso_beta_app_of_flatBaseChangeLeftQc_unconditional`: GL26 Lemma 10.1
+  (`lem:fm_cube_pullback_natural_isomorphism`).
+* `isIso_beta_app_of_qcqs`: `β^K` is invertible on `D_qc` (the general form of GL26 Lemma 10.1).
+* `isIso_alpha_app_id_unconditional`: Non-vacuity of Lemma 6.11, unconditional: the identity cube on
+  any algebraic space, at a zero kernel …
+* `isIso_beta_app_id_unconditional`: Non-vacuity of Lemma 10.1, unconditional: the identity cube on
+  any algebraic space, at a zero kernel …
+* `isIso_beta_app_of_isFlat_unconditional_nonVacuity`: Non-vacuity of
+  `isIso_beta_app_of_isFlat_unconditional`.
 -/
 
 noncomputable section

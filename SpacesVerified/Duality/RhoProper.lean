@@ -11,6 +11,13 @@ Guisado Villalgordo–Lank (GL26), **Lemma 2.21** (`lem:neeman186`; Neeman 2023,
 **case (2)**: for composable `f : Z ⟶ Y`, `g : Y ⟶ X` with `g` proper, `ρ(f,g) : (g ∘ f)^! ⟶
 f^! ∘ g^!` is an isomorphism on all of `D_qc(X)`.
 
+## Main results
+
+* `isIso_upperTimesBaseChange_app_of_isClosed`: The base change map along an open and closed
+  immersion is invertible on all of `D_qc`.
+* `isIso_rho_app_of_isProper`: Lemma 2.21, case (2) (`lem:neeman186`; Neeman 2023, Theorem 1.8
+  (iii)).
+
 ## Proof
 
 The only constituent of `ρ` (`Rho.lean`) that is not an isomorphism by construction is

@@ -20,6 +20,11 @@ Guisado Villalgordo–Lank (GL26), **Lemma 3.6** (`lem:61`), steps 1 and 2 of th
 quasi-separated `X`, if `E` is pseudo-coherent and `ℝ𝓗om(E, Ri_*𝒪) ∈ D^b_qc(X)`, then
 `Hom(Li^*E, 𝒪[m]) = 0` for all `m ≫ 0` (`exists_subsingleton_hom_pull_shift_unitD`).  Every input
 used is proved in `SpacesVerified`.
+
+## Main results
+
+* `exists_subsingleton_hom_pull_shift_unitD`: The `Hom`s from the derived fibre into shifts of `𝒪`
+  vanish in high degrees.
 -/
 noncomputable section
 

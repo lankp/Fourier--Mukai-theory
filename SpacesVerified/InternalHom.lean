@@ -44,6 +44,24 @@ is stated (`Spaces.tensorQcRightAdjointIsoQcHom`) for every algebraic space `X` 
 `i : D_qc(X) ⟶ D(X)`; here `Q` is the coherator of a qcqs `X` (Stacks 0CR4).  Non-vacuity:
 `exists_coherator_affine_unconditional`,
 `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity_unconditional`.
+
+## Main results
+
+* `tag0CR4`: Stacks 0CR4.
+* `tag0A8A`: Stacks 0A8A.
+* `tag08I3Perfect`: Stacks 08I3 / 08JP out of a perfect object.
+* `internalHomAdj_unconditional`: The internal Hom of `D_qc(X)`.
+* `qcHomIso`: Lemma 2.11 (`lem:internal_hom`).
+* `qcHomIsoSheafHomObj`: Lemma 2.11 (`lem:internal_hom`).
+* `qcHomIsoSheafHomObjOfIsPseudoCoherent`: Lemma 2.11 (`lem:internal_hom`).
+* `tensorQcRightAdjointIsoQcHomUnconditional`: Lemma 2.11 (`lem:internal_hom`).
+* `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherentUnconditional`: Lemma 2.11
+  (`lem:internal_hom`).
+* `isIso_qcHomPullbackMap_coheratorAdj_of_perf_unconditional`: Lemma 2.16 (1)
+  (`lem:gortz_wedhorn_internal_hom1`).
+* `exists_coherator_affine_unconditional`: A coherator exists on every affine space.
+* `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity_unconditional`: Non-vacuity of
+  Lemma 2.11.
 -/
 
 noncomputable section

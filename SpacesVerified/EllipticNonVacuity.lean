@@ -32,6 +32,15 @@ global functions are one-dimensional (`Weierstrass.genus_projectionOf`,
 `isIso_globalSections_tfae_geometricallyConnected_irreducible_integral`); an irreducible scheme
 smooth of relative dimension one over a field has dimension one
 (`topologicalKrullDim_eq_of_smoothOfRelativeDimension`).
+
+## Main results
+
+* `curveXCubedMinusX`: The Weierstrass curve `y² = x³ - x` over `ℚ`.
+* `isUnit_Δ_curveXCubedMinusX`: The discriminant of `y² = x³ - x` is `64`, a unit of `ℚ`.
+* `isGenusOneCurve_curveXCubedMinusX`: `y² = x³ - x` is a genus-one curve over `ℚ` (GL26 Reminder
+  11.2, `rem:elliptic_fibration`).
+* `isGenusOneCurve_nonVacuity`: Non-vacuity of `Elliptic.IsGenusOneCurve` (GL26 Reminder 11.2,
+  `rem:elliptic_fibration`).
 -/
 
 noncomputable section

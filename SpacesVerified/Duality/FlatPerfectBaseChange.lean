@@ -50,6 +50,21 @@ The proof works with `f` perfect; GL26's hypothesis, `f` of finite Tor dimension
 `isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension` is the statement as printed.
 Boundedness: none is assumed of `E`; the only bounded object is `Rg_*M ∈ D^{≥ a}` for the perfect
 generator `M ∈ D^{≥ a}` (pushforward is left t-exact), which is what Lemma 5.14 needs.
+
+## Main results
+
+* `isPerfect_pull_push_of_isCompactObject`: Perfectness of `Lj^*Rg_*` on a compact generator
+  propagates to all compact objects.
+* `isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion`: The restriction of a
+  compact weak generator to a quasi-compact open is a compact weak generator.
+* `isIso_upperTimesBaseChange_app_congr`: The base change map of a square depends on the top arrow
+  only through its value.
+* `isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine`: GL26 Lemma 2.23, second
+  part, case (1), for a flat base change from a quasi-affine scheme (`lem:neeman188` …
+* `isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension`: GL26 Lemma 2.23, second part,
+  case (1), for a flat base change (`lem:neeman188`; Neeman, arXiv:1406.7599 …
+* `upperTimesBaseChange_flat_perfect_nonVacuity`: Non-vacuity of Lemma 2.23, case (1), for a flat
+  base change (`lem:neeman188`).
 -/
 
 noncomputable section
@@ -434,10 +449,10 @@ theorem upperTimesBaseChange_flat_perfect_nonVacuity (B : BigFppfSite.{u}) (S : 
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.isPerfect_pull_push_of_isCompactObject
-#print axioms
-  RelativeFM.SpacesVerified.Duality.isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
-#print axioms
-  RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
+open RelativeFM.SpacesVerified.Duality in
+#print axioms isCompactObject_and_isWeakTriangulatedGenerator_pull_of_isOpenImmersion
+open RelativeFM.SpacesVerified.Duality in
+#print axioms isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
 #print axioms
   RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_flat_perfect_nonVacuity

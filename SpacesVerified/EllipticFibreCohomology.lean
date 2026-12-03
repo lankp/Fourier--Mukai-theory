@@ -27,6 +27,18 @@ computes the étale cohomology of `h_T` from the Zariski cohomology of `T`, over
 * `isZero_representedCohomology_of_topologicalKrullDim_le`: `Hⁱ(h_T, 𝓕ᵃ) = 0` for `i > dim T`,
   `T` proper over `k` (Stacks 02UZ, AxiomMath's
   `isZero_cohomologyOverField_of_topologicalKrullDim_le`).
+
+## Main results
+
+* `representedZariskiBaseRingHom`: The structure map `k ⟶ Γ(T, 𝒪_T)` of `π : T ⟶ Spec k`, as in
+  AxiomMath's `cohomologyOverField`.
+* `representedBaseRingHom`: The `k`-structure of the global functions of `h_T`.
+* `representedCohomologyIsoCohomologyOverField`: `Hⁿ(h_T, 𝓕ᵃ) ≅ Hⁿ(T, 𝓕)` as `k`-modules (Stacks
+  03DW, 03DX).
+* `finrank_representedCohomology_eq`: `dim_k Hⁿ(h_T, 𝓕ᵃ) = dim_k Hⁿ(T, 𝓕)`.
+* `finrank_representedCohomology_one_unit_eq_genus`: `dim_k H¹(h_T, 𝒪ᵃ) = genus(T/k)` (Stacks 0BY7;
+  AxiomMath's `finrank_cohomologyOverField_one_unit_eq_genus`).
+* `isZero_representedCohomology_of_topologicalKrullDim_le`: `Hⁱ(h_T, 𝓕ᵃ) = 0` for `i > dim T`.
 -/
 
 noncomputable section

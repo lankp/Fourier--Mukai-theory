@@ -15,6 +15,20 @@ compactification `c` (`t^! = Lj^*p^×`), and `E ∈ D^+_qc(Y)`,
 
 `upperShriekIsoPullQcOfIsEtale : t^!E ≅ Lt^*E`.
 
+## Main results
+
+* `selfFibre`: `V ×_Y V`, the fibre product of presheaves, as an algebraic space.
+* `selfFibreFst`: The first projection `V ×_Y V ⟶ V`.
+* `selfFibreSnd`: The second projection `V ×_Y V ⟶ V`.
+* `selfFibreDiag`: The diagonal `V ⟶ V ×_Y V`.
+* `isPullback_selfFibre`: `V ×_Y V` is the fibre product in algebraic spaces.
+* `pullQcIdIso`: `L𝟙^* ≅ 𝟭` on `D_qc` (AxiomMath's `smallEtaleDerivedModulePullbackIdIso`).
+* `selfFibreFstIso`: `LΔ^*Lpr₁^* ≅ L𝟙^*`.
+* `selfFibreSndIso`: `LΔ^*pr₂^! ≅ L𝟙^*` for the base-changed compactification `pr₂ = p' ∘ j'`:
+  `m = j' ∘ Δ` is an open immersion …
+* `upperShriekIsoPullQcOfIsEtale`: Stacks 0FWI for algebraic spaces, on `D^+_qc` (a step of GL26
+  `lem:upper_shriek_coherent_cohomology`).
+
 ## Proof
 
 Let `W = V ×_Y V` (the fibre product of presheaves, an algebraic space) with projections

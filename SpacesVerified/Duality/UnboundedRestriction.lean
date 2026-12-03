@@ -48,6 +48,20 @@ case: `isPerfect_pull_push_of_isPerfect`, `Duality/PerfectBaseChange.lean`), in 
 GL26 Lemma 2.23, second part, case (1)
 (`isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension`,
 `Duality/FlatPerfectBaseChange.lean`).
+
+## Main results
+
+* `isPseudoCoherent_isBoundedBelow_of_isCompactObject`: A compact object of `D_qc(Z)`, `Z`
+  quasi-compact and quasi-separated, is pseudo-coherent and bounded below …
+* `annihilates_of_isPerfect_pull`: Annihilating maps into unbounded objects supported off an open
+  (Neeman, arXiv:1406.7599, Lemma 5.19 (i), in …
+* `isZero_pull_upperTimes_of_isPerfect_pull`: `g^×` of an unbounded object supported off an open
+  (Neeman, arXiv:1406.7599, Lemma 5.20 (i), for an open …
+* `isIso_upperTimesBaseChange_app_of_isPerfect_pull`: The base change map on all of `D_qc` (GL26
+  `lem:neeman188`, second part, case (1), for an open immersion `v` …
+* `isPerfect_pull_push_of_isIso`: The perfectness hypothesis when `g` is an isomorphism over `Y`.
+* `isIso_upperTimesBaseChange_app_of_isIso`: `g^×` commutes with restriction to an open over which
+  `g` is an isomorphism, on all of `D_qc` (the case of …
 -/
 
 noncomputable section

@@ -15,6 +15,19 @@ Noetherian algebraic space `Z`: for `g : X ⟶ Z` proper and `a : V ⟶ X` étal
 perfect, `La^*g^× : D_qc(Z) ⥤ D_qc(V)` respects coproducts
 (`preservesCoproducts_upperTimes_comp_pullQc`).
 
+## Main results
+
+* `pushQcPullQcIso`: Flat base change for the direct image on `D_qc` (Stacks 08IR).
+* `pushQcUpperTimesIso`: `(-)^×` commutes with flat direct images.
+* `isPerfect_of_isIso`: An isomorphism of algebraic spaces is perfect (it is étale).
+* `preservesCoproducts_upperTimes_comp_pullQc_of_isAffineSpace`: [Nee23, Theorem 6.10], coproduct
+  clause, for the trivial square over an affine base.
+* `preservesCoproducts_pushQc_comp_upperTimes_comp_pullQc`: The step on an affine étale `y : Y ⟶ Z`.
+* `preservesColimit_comp_of_preservesColimit`: If `F` and `F ⋙ H` preserve the colimit of `K`, which
+  exists, then `H` preserves the colimit of `K ⋙ F`.
+* `preservesCoproducts_upperTimes_comp_pullQc`: [Nee23, Theorem 6.10], coproduct clause, for the
+  trivial square.
+
 ## Proof
 
 [Nee23] passes from an affine étale cover of `Z` to `Z` by Proposition 6.8.  Here the passage is

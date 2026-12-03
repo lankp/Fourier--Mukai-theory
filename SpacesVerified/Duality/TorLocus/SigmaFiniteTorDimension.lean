@@ -18,6 +18,19 @@ The statement as printed, with `f` of finite tor-dimension, is
 `isIso_sigma_of_hasFiniteTorDimension`; it reduces to the form with `f` perfect
 (`isIso_sigma_of_isPerfect`) by Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`).
 
+## Main results
+
+* `isTriangulated_tensorQcBi_flip_obj`: `- ⊗^L G : D_qc(X) ⥤ D_qc(X)` is exact (AxiomMath's
+  `liftBifunctor_isTriangulatedLeft`, for the restriction …
+* `preservesCoproducts_tensorQcBi_flip_obj`: `- ⊗^L G : D_qc(X) ⥤ D_qc(X)` respects coproducts: it
+  does on `D(𝒪_X)`, and `D_qc(X)` is closed under …
+* `upperShriek'`: `f^! = Lj^* ∘ p^×` for a compactification `c : f = p ∘ j`, spelled with
+  AxiomMath's functors (definitionally …
+* `sigmaLeft`: `σ(f,-,G)` as a natural transformation `Lf^*(-) ⊗^L f^!G ⟶ f^!(- ⊗^L G)` of functors
+  `D_qc(X) ⥤ D_qc(Y)`.
+* `isIso_sigma_of_hasFiniteTorDimension`: GL26 Lemma 2.24, last sentence, for `f` perfect
+  (`lem:neeman189`; [Nee23], Proposition 13.11).
+
 ## Proof ([Nee23], Proposition 13.11)
 
 Fix `G` and a compactification `c : f = p ∘ j`, `f^! = Lj^*p^×`.  Both

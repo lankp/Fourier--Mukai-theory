@@ -41,6 +41,16 @@ For a proper Gorenstein curve `π : W ⟶ Spec k` of genus one over a field-valu
 `x : Spec k ⟶ X` and `F ∈ D^b_coh(W)` with `Hom(𝒪_W[n], F) = 0` for all `n`, also
 `Hom(F, 𝒪_W[n]) = 0` for all `n`.
 
+## Main results
+
+* `isoShiftSingleOfHomology`: A complex with cohomology only in degree `-n` is a shifted object.
+* `isTrivial_dualizingSheafOverField`: `ω_X ≅ 𝒪_X` on a proper Gorenstein curve of genus one.
+* `isZero_homology_dualizingComplexOverField_of_ne`: `ω_X^•` has cohomology only in degree `-1`.
+* `isZero_push_of_forall_hom_eq_zero`: `Rg_*F = 0` over a field-valued point when `RΓ(F) = 0`.
+* `rightAdjointStructureSheafIso`: `a(𝒪_{Spec k}) ≅ 𝒪_W[1]`.
+* `serreVanishing`: S4 (GL26 Theorem 1.7, `thm:elliptic_fibration_autoequivalence`, Serre vanishing
+  on the fibre).
+
 ## Proof
 
 * On the scheme `W`, `ω_W ≅ 𝒪_W` (`isTrivial_dualizingSheafOverField`): `ω_W` is invertible
@@ -171,7 +181,7 @@ theorem isZero_push_of_forall_hom_eq_zero (hZ : B.Contains (⊤_ Scheme.{u}))
     (affineEtaleVanishing B S hS) (affineQuasiSeparatedYoneda B S hS) (tag08IK B S hS)
     (fieldPointCoherentFree B S hS) hZ x _ hD
   have := (pullPushAdj g).isRightAdjoint
-  letI : (pull g).CommShift ℤ := commShift_smallEtaleDerivedModulePullback B S hS g
+  let : (pull g).CommShift ℤ := commShift_smallEtaleDerivedModulePullback B S hS g
   have ha : ∀ i, a i = 0 := fun i => by
     let e : (pull g).obj ((structureObj x.space)⟦n i⟧) ≅ (structureObj C)⟦n i⟧ :=
       ((pull g).commShiftIso (n i)).app _ ≪≫

@@ -31,7 +31,7 @@ change map of the cartesian square `(u', p', p₃, j₂)` (Stacks 0E5D), `i^× �
 independence of the compactification (`Domination.lean`), `f^!`, `g^!`, `(g ∘ f)^!` may be
 computed with these compactifications.
 
-## What is proved
+## Main results
 
 * `rho`, `rho_app`: the map, for every such datum;
 * `isIso_rho_app_of_dplusQc`: **case (4)**: `ρ` is invertible on `D^+_qc(X)` (`p₂^×` preserves

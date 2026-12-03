@@ -35,6 +35,18 @@ The triangulated-subcategory instances `(qcohDerived X).IsTriangulated` and
 arguments, are the local instances `isTriangulated_qcohDerived'`, `isTriangulated_support'`
 (`SpacesVerified/Supported.lean`, Stacks 06UQ).  The statements are otherwise those of
 `Spaces/AppendixA/`.
+
+## Main results
+
+* `pull_mem_dqc_supportedOn_preimage`: Supports along `Lf^*` (the general form of Lemma A.2, for any
+  subset).
+* `pull_mem_dqc_supportedOn_preimage_of_isClosed`: Lemma A.2 (`lem:support_for_pullback`).
+* `push_mem_dqc_supportedOn`: Lemma A.3 (`lem:support_for_pushforward`).
+* `isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`: Lemma A.7
+  (`lem:pullback_compact_generator`).
+* `pec_of_isElementaryDistinguishedSquare_unconditional`: Lemma A.8
+  (`lem:etale_nbhd_preferred_class`).
+* `pec_of_qcqs_unconditional`: Lemma A.9 (`lem:preferred_eq_class`).
 -/
 
 noncomputable section

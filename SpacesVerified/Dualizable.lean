@@ -46,6 +46,22 @@ and the forms of the results that use them with every input proved:
   (`QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect`,
   `proposition516Statement_holds` with all inputs proved); non-vacuity
   `isIso_bidualNu_zero_unconditional`.
+
+## Main results
+
+* `pullTensorBraiding`: Stacks 0FPT for `Lg^*`.
+* `tensorHomDiagonalPerfect`: Stacks 0E4Q (1).
+* `exactPairingDqc_unconditional`: A perfect object of `D_qc(X)` is dualizable (Stacks 0FPV).
+* `pullQcBraided_unconditional`: `Lg^* : D_qc(X) ⥤ D_qc(X')` is braided.
+* `isIso_tensorComparisonQc_of_perf_unconditional`: Proposition 5.12 for perfect `B` …
+* `isIso_tensorComparisonQc_of_perf_nonVacuity_unconditional`: Non-vacuity of Proposition 5.12 for
+  perfect `B` (and of `exactPairingDqc_unconditional`).
+* `isIso_bidualNu_of_isQuasiPerfect_unconditional`: Proposition 5.12
+  (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`).
+* `isIso_bidualNu_of_isQuasiPerfect`: Proposition 5.16 (`prop:ballard_quasi_perfect_involution`).
+* `isIsoBidualNuStatement_holds_unconditional`: Proposition 5.16
+  (`prop:ballard_quasi_perfect_involution`).
+* `isIso_bidualNu_zero_unconditional`: Non-vacuity of Proposition 5.16.
 -/
 
 noncomputable section
@@ -81,6 +97,7 @@ variable {B S hS}
 
 /-- **A perfect object of `D_qc(X)` is dualizable** (Stacks 0FPV), unconditional:
 `Mates.exactPairingDqc` with its inputs proved. -/
+@[instance_reducible]
 def exactPairingDqc_unconditional {X : AlgebraicSpaces B S hS} (E : (Spaces.Dqc X).FullSubcategory)
     (hE : Spaces.Perf X E.obj) :
     @ExactPairing (Spaces.Dqc X).FullSubcategory _ (monoidalDqc X (tag08F5 B S hS)) E
@@ -89,6 +106,7 @@ def exactPairingDqc_unconditional {X : AlgebraicSpaces B S hS} (E : (Spaces.Dqc 
 
 /-- **`Lg^* : D_qc(X) ⥤ D_qc(X')` is braided**, unconditional: `Mates.pullQcBraided` with its
 inputs proved. -/
+@[instance_reducible]
 def pullQcBraided_unconditional {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) :
     @Functor.Braided _ _ (monoidalDqc X (tag08F5 B S hS))
       (symmetricDqc X (tag08F5 B S hS)).toBraidedCategory _ _ (monoidalDqc X' (tag08F5 B S hS))

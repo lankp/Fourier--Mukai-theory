@@ -28,6 +28,15 @@ that need AxiomMath outside the `Spaces` import closure.
   coherent module on an affine chart, `module_finite_sections_of_isFiniteTypeOnSite`); a basis gives
   `Γ(M) ≅ k^d`, and the associated module of
   `k^d` is the free module `𝒪^{⊕ d}` (AxiomMath's `representedAffineAssociatedSigmaUnitIso`).
+
+## Main results
+
+* `affineEtaleVanishing`: Stacks 03DW (higher étale cohomology of a quasi-coherent module on an
+  affine scheme vanishes).
+* `isFiniteSumOf_unit_of_isField`: A coherent module on an affine `U` with `Γ(U, 𝒪)` a field is a
+  finite sum of copies of `𝒪` (module docstring).
+* `fieldPointCoherentFree`: A coherent module on `Spec k` is a finite sum of copies of `𝒪`
+  (`Elliptic.FieldPointCoherentFreeStatement`).
 -/
 
 noncomputable section
@@ -66,7 +75,7 @@ theorem isFiniteSumOf_unit_of_isField (U : BigFppfOver B S hS)
   have hMT := module_finite_sections_of_isFiniteTypeOnSite M hq
     (isFiniteTypeOnSite_of_isCoherentOnSite B S hS
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ M) (idEtaleChart B S hS U) hTa
-  haveI := moduleFinite_representedAffineSections B S hS U M hq _
+  have := moduleFinite_representedAffineSections B S hS U M hq _
     (isTerminalIdEtaleChart B S hS U) hTa hMT
   let W := (representedAffineSections B S hS U).obj M
   let d := Module.finrank R W
@@ -83,7 +92,7 @@ theorem isFiniteSumOf_unit_of_isField (U : BigFppfOver B S hS)
       (representedAffineAssociated B S hS U).mapIso eW ≪≫
       representedAffineAssociatedSigmaUnitIso (B := B) (S := S) (hS := hS) (U := U) d
   refine ⟨Fin d, inferInstance, fun i => SheafOfModules.ιFree (ULift.up i) ≫ eP.inv, ⟨?_⟩⟩
-  refine mkCofanColimit _
+  refine Cofan.IsColimit.mk _
     (fun s => eP.hom ≫ Cofan.IsColimit.desc (SheafOfModules.isColimitFreeCofan _)
       (fun j => s.inj j.down)) (fun s i => ?_) (fun s m hm => ?_)
   · change (SheafOfModules.ιFree (ULift.up i) ≫ eP.inv) ≫ eP.hom ≫ _ = _
@@ -104,7 +113,7 @@ theorem isFiniteSumOf_unit_of_isField (U : BigFppfOver B S hS)
 `Spec k ⟶ X` of a point: `isFiniteSumOf_unit_of_isField` at `U = Spec k`. -/
 theorem fieldPointCoherentFree : Spaces.Elliptic.FieldPointCoherentFreeStatement B S hS := by
   intro X x M hM
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj (x.siteObject B S hS X.1)) :=
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (x.siteObject B S hS X.1)) :=
     inferInstanceAs (IsAffine (Spec (.of x.carrier)))
   have : SheafOfModules.IsCoherentOnSite M := hM.2
   exact isFiniteSumOf_unit_of_isField B S hS (x.siteObject B S hS X.1)

@@ -15,6 +15,11 @@ Guisado Villalgordo–Lank (GL26), **Lemma 3.6** (`lem:61`), i.e. Proposition 3.
 `E ∈ D^b_qc(X)` pseudo-coherent, if `ℝ𝓗om(E, Ri_*𝒪_{Spec k}) ∈ D^b_qc(X)` for every
 representative `i` of every point, then `E` is perfect (`perf_of_homPointBounded`).
 
+## Main results
+
+* `perf_of_homPointBounded`: Lemma 3.6 (`lem:61`).
+* `perf_of_homBounded`: Proposition 3.12, (8) ⇒ (1) (`prop:perfectness5` ⇒ `prop:perfectness1`).
+
 ## Proof
 
 Fix a representative `i : Spec k ⟶ X`, `K = Li^*E` and `M = ℝ𝓗om(K, 𝒪_{Spec k})`.

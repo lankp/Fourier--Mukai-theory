@@ -14,7 +14,7 @@ second half: for `f : Y ⟶ X` in `(Sp/S)_{Noeth,sep,fp}` and `E, G ∈ D_qc(X)`
 bifunctorial morphism `σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)`, an isomorphism if `E` is
 perfect, and an isomorphism if `f` is of finite tor-dimension.
 
-## What is proved
+## Main results
 
 For a Nagata compactification `c : f = p ∘ j` (`j` an open immersion, `p` proper) and
 `f^! = Lj^* ∘ p^×` (`Spaces.Duality.upperShriek`, GL26 `sec:duality_functors`, Neeman's

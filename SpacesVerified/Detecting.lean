@@ -71,7 +71,7 @@ The remaining fields of `Spaces.Supported.StepInputs` are Stacks 06UQ (`tag06UQ`
 instance context of `Spaces/Supported/DetectingInputs.lean` (AxiomMath's); the headline theorems
 that of `Spaces/Supported/Preferred.lean`.
 
-## Headline results
+## Main results
 
 * `supportedDetectsBelowStatement_unconditional`: the supported Stacks 0GFI on `D_{qc,T}(X)`;
 * `tStructureEquivalent_stdT_unconditional`, `detectsBelowUniformly_stdT_unconditional`: **GL26

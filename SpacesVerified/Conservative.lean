@@ -62,6 +62,28 @@ Lemma 3.2: the quasi-compactness of `X` is not a hypothesis (recorded at
 Non-vacuity: `isZero_of_isZero_push_of_isQuasiAffineHom_nonVacuity` (the identity of an affine
 space, which is
 quasi-compact and quasi-separated), `nonVacuity_faithfullyFlat_unconditional`.
+
+## Main results
+
+* `flatPullbackExact`: Stacks 05VQ, 03LU.
+* `flatPullbackSupport`: Stacks 07TZ (3), 03MK.
+* `flatOfSmooth`: Stacks 04TA.
+* `affinePushforwardConservative`: The derived direct image along an affine morphism is conservative
+  on `D_QCoh` (GL26 cites Stacks 0E4R).
+* `isZero_of_isZero_pull_of_isFlat_of_isSurjective_unconditional`: Lemma 2.14
+  (`lem:faithfully_flat_is_conservative`).
+* `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional`: Lemma 2.14
+  (`lem:faithfully_flat_is_conservative`).
+* `isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective_unconditional`: Lemma 2.15,
+  last clause (`lem:zero_object_via_covers`).
+* `tfae_isZero_pull_unconditional`: Lemma 2.15 (`lem:zero_object_via_covers`).
+* `isQuasiAffineHom_of_comp_of_diagonal_unconditional`: Lemma 2.18
+  (`lem:quasi-affine_via_diagonal`).
+* `isZero_of_isZero_push_of_factorization_unconditional`: Lemma 3.2 for a given factorization.
+* `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`: Lemma 3.2
+  (`lem:quasi-affine_is_conservative`).
+* `nonVacuity_faithfullyFlat_unconditional`: Non-vacuity of Lemmas 2.14 and 2.15.
+* `isZero_of_isZero_push_of_isQuasiAffineHom_nonVacuity`: Non-vacuity of Lemma 3.2.
 -/
 
 noncomputable section

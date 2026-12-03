@@ -39,6 +39,24 @@ The premises discharged here include Lemma 9.2, Corollary 9.4
 Corollary 1.4 and Propositions 3.12, 6.2.  The statements are those of `Spaces/DescentAscent/` and
 `Spaces/Openness/`, with the deviations recorded there.  Non-vacuity: the identities of the base
 space with `K = 0` (`setup_hypotheses_satisfiable_unconditional`).
+
+## Main results
+
+* `fFOrEquivOn_fibreTransform_iff_of_point_eq_unconditional`: Lemma 12.2
+  (`lem:independence_for_rep_with_ff_or_eq`).
+* `isOpen_FMLocus_fmLocus_and_preimage_eq_unconditional`: Theorem 1.2 (`thm:fm_locus`).
+* `isOpen_FMLocus_and_isOpen_fmLocus_unconditional`: Theorem 12.3
+  (`thm:openness_for_equivalence_fullfaithful_dbcoh`).
+* `isOpen_FMLocus_and_preimage_FMLocus_eq`: Theorem 12.9 (`thm:fm_locus_weak_approx`).
+* `descent_dbCoh_closedFibres_unconditional`: Proposition 10.11 (2) (`prop:descent`, case
+  `prop:descent2_closed`).
+* `tfae_descentAscent_unconditional`: Theorem 10.13 (`thm:descent_ascent`).
+* `tfae_descentAscent_closedFibres_unconditional`: Theorem 1.6 (`introthm:descent_ascent`).
+* `preimage_fmLocus_eq_and_preimage_FMLocus_eq_unconditional`: Corollary 12.4 (`cor:deform`).
+* `fFOrEquivOn_dbCoh_baseChange_and_surjective_descent_unconditional`: Corollary 12.5
+  (`cor:FM_partners_detects_surjectivity`).
+* `areFourierMukaiPartners_baseChange_unconditional`: Corollary 12.5 (1), "in particular"
+  (`cor:FM_partners_detects_surjectivity`).
 -/
 
 noncomputable section

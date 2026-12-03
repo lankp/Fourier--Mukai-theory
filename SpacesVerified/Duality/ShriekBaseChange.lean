@@ -29,6 +29,22 @@ the base change morphism (`shriekBaseChange`) is
 Nothing is assumed: every input is an AxiomMath theorem.  Case (2) for any flat `v` is
 `isIso_shriekBaseChange_app_of_isFlat` (`SpacesVerified/Duality/FlatBoundedBaseChange.lean`);
 case (1) is open (`results/swarm/wave15/neeman-thm610.md`).
+
+## Main results
+
+* `compactificationBaseChangeJ`: The open immersion `j' : Y' ⟶ Ȳ ×_X X'` induced by `j ∘ u` and
+  `f'`.
+* `isPullback_compactificationBaseChangeJ`: The square `(j', u, ū, j)` is cartesian:
+  `Y' = Y ×_Ȳ (Ȳ ×_X X')`.
+* `compactificationBaseChange`: The base change of a compactification.
+* `shriekBaseChange`: The base change morphism `Lu^* f^! ⟶ f'^! Lv^*` (GL26 `lem:neeman188`, first
+  part).
+* `isIso_shriekBaseChange_app`: `Lu^* f^! ⟶ f'^! Lv^*` is invertible at `E` once the base change map
+  of `(ū, p', p, v)` is.
+* `isIso_shriekBaseChange_app_of_isEtale`: GL26 Lemma 2.23, first part, case (2), along an étale
+  quasi-affine morphism (`lem:neeman188`).
+* `isIso_shriekBaseChange_app_of_isOpenImmersion`: GL26 Lemma 2.23, first part, case (2), along an
+  open immersion (`lem:neeman188`).
 -/
 
 noncomputable section

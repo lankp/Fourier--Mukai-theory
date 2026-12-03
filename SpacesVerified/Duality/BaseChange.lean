@@ -22,7 +22,7 @@ Y --v--> Z
 with `v` flat and `g` proper, the base change morphism `Lu^* g^× E ⟶ f^× Lv^* E` is an
 isomorphism (1) if `f` is of finite tor-dimension and `E ∈ D_qc(Z)`, or (2) on `D^+_qc(Z)`.
 
-## What is proved
+## Main results
 
 * `upperTimesBaseChange sq hg hYqc hYqs hv`: **the base change map
   `Lu^* ∘ g^× ⟶ f^× ∘ Lv^*`** of a cartesian square with `v` flat, for `g` satisfying the

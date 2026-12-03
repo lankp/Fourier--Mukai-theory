@@ -32,6 +32,18 @@ Each discharge is the AxiomMath declaration applied to the input's binders; that
 typechecks is the check that the input's statement is AxiomMath's (up to unfolding the
 AxiomMath abbreviations written out by their bodies in `Spaces/Affine/Inputs.lean`).
 The instance context is that of `Spaces/Affine/Inputs.lean`.
+
+## Main results
+
+* `tag06Z0Exact`: Stacks 06Z0.
+* `tag06Z0Qcoh`: Stacks 06Z0 / 03DX (2).
+* `tag06Z0`: Stacks 06Z0.
+* `tag07TY`: Stacks 04KA, 07TY.
+* `tag021R`: Stacks 021R (000J).
+* `exists_satisfiesPaperWA_dqcSupported_unconditional`: LP26 Corollary 1.2, affine base case
+  (`cor:weak_approx_spaces`).
+* `exists_satisfiesPaperWA_dqcSupported_int_unconditional`: Non-vacuity of LP26 Corollary 1.2,
+  affine base case.
 -/
 
 noncomputable section

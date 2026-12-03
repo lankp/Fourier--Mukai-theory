@@ -30,6 +30,24 @@ to the structure `Spaces.Duality.Compactification`:
   `D^+_qc` (case (4)), on all of `D_qc` for `g` proper (case (2)) or `g ∘ f` proper (case (3)).
 
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `nonempty_compactification`: Nagata's compactification theorem for algebraic spaces (Stacks 0F4D).
+* `qcqs_compactification_space`: The compactifying space of a compactification over a quasi-compact
+  and quasi-separated space is quasi-compact …
+* `nonempty_rhoData`: The data defining `ρ(f,g)` exist (GL26 `lem:neeman186`; Neeman 2023, Theorem
+  1.8 (iii)).
+* `isFiniteType_of_isNoethSepFpHom`: A 1-morphism of `(Sp/S)_{Noeth,sep,fp}` is separated and of
+  finite type.
+* `nonempty_rhoData_of_isNoethSepFpHom`: The data defining `ρ(f,g)` exist for every composable pair
+  of 1-morphisms of `(Sp/S)_{Noeth,sep,fp}` …
+* `exists_rhoData_isIso_rho_app_of_dplusQc`: Lemma 2.21, case (4), for every composable pair
+  (`lem:neeman186`; Neeman 2023, Theorem 1.8 (iii)).
+* `exists_rhoData_isIso_rho_app_of_isProper`: Lemma 2.21, case (2), for every composable pair
+  (`lem:neeman186`).
+* `exists_rhoData_isIso_rho_app_of_isProper_comp`: Lemma 2.21, case (3), for every composable pair
+  (`lem:neeman186`).
 -/
 
 noncomputable section

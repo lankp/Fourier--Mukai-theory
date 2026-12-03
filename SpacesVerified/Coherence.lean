@@ -43,6 +43,25 @@ hypotheses that
 `D_QCoh(𝒪_X)` and `D_T(𝒪_X)` are triangulated (Stacks 06UQ and `SupportTriangulatedInput`,
 proved) are supplied by the local instances `isTriangulated_qcohDerived'`,
 `isTriangulated_support'`.  The instance context is that of `Spaces/LP26/Coherence.lean`.
+
+## Main results
+
+* `coherentOfIso`: Coherence is invariant under isomorphism (Stacks 03DL), proved.
+* `coherentOfIsZero`: A zero sheaf of modules is coherent (Stacks 03DL), proved.
+* `isCoherent_dqcZ_of_isNoetherianSpace_unconditional`: LP26 Corollary 1.2
+  (`cor:weak_approx_spaces`).
+* `isCoherent_dqcZ_of_isNoetherianSpace_nonVacuity_unconditional`: Non-vacuity of
+  `isCoherent_dqcZ_of_isNoetherianSpace_unconditional` …
+* `inPreferredClass_standardTStructure_of_standardWA_unconditional`: The standard `t`-structure of
+  `D_{qc,T}(X)` lies in the preferred equivalence class (LP26, proof of Lemma …
+* `inPreferredClass_standardTStructure_unconditional`: The standard `t`-structure of `D_{qc,T}(X)`
+  lies in the preferred equivalence class.
+* `minusC_boundedC_eq_standard_of_standardWA_unconditional`: `𝒯^-_c` and `𝒯^b_c` may be computed for
+  the standard `t`-structure (LP26, proof of Lemma 5.9).
+* `minusC_boundedC_eq_standard_unconditional`: `𝒯^-_c` and `𝒯^b_c` may be computed for the standard
+  `t`-structure.
+* `exists_isCoherent_dqcZ_int_unconditional`: A concrete instance of
+  `isCoherent_dqcZ_of_isNoetherianSpace_unconditional`.
 -/
 
 noncomputable section

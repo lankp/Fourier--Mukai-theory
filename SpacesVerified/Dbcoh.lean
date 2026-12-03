@@ -30,6 +30,21 @@ Then, with every input proved: **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_d
 **Lemma 6.12** (`lem:pushforward_coherent_support_is_image`), **Lemma 6.13**
 (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`) and **Proposition 6.8,
 (1) ⇒ (2)** (`prop:preservation_of_dbcoh`).  The statements are those of `Spaces/Dbcoh/`.
+
+## Main results
+
+* `properNoetherian`: Stacks 04ZK, 03ZM.
+* `tensorIsLE`: Stacks 06YU.
+* `isTorIndependentSquare_cube_faces_of_isFlatHom_unconditional`: Lemma 6.10
+  (`lem:fm_cube_locally_finite_tor_dimension`).
+* `dbCohSupported_push_of_isProper_unconditional`: Lemma 6.12
+  (`lem:pushforward_coherent_support_is_image`).
+* `isRelPerfOver_and_isZero_fibreTransform_of_notMem_unconditional`: Lemma 6.13
+  (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`).
+* `baseChangeKernel_trivial_of_not_mem_image_supp`: Lemma 6.13
+  (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`).
+* `transformOver_preserves_dbCoh_of_isRelativelyPerfect_unconditional`: Proposition 6.8, (1) ⇒ (2)
+  (`prop:preservation_of_dbcoh`).
 -/
 
 noncomputable section

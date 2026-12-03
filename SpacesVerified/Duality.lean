@@ -34,6 +34,14 @@ proper 1-morphism `f` of `(Sp/S)_{Noeth,sep,fp}` and any Nagata compactification
 `f^× ≅ f^!` on `D_qc`.  Its statement is that of
 `Spaces.Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`.  Non-vacuity:
 `nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable_unconditional`.
+
+## Main results
+
+* `tag0E55`: Stacks 0E55.
+* `tag04NX`: Stacks 04NX (2).
+* `nonempty_upperTimes_iso_upperShriek_of_isProperHom_unconditional`: Lemma 2.22 (`lem:neeman187`).
+* `nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable_unconditional`: Non-vacuity of Lemma
+  2.22.
 -/
 
 noncomputable section

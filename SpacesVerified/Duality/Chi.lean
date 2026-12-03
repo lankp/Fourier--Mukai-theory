@@ -15,7 +15,7 @@ first half: for `f : Y ⟶ X` and `E, G ∈ D_qc(X)` there is a morphism
 `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)`, bifunctorial in `(E, G)`, which is an isomorphism
 if `E` is perfect.  (The second half, `σ` for `f^!`, is `SpacesVerified/Duality/Sigma.lean`.)
 
-## What is proved, and how
+## Main results
 
 * `tag0E55` proves the tagged input `Spaces.Duality.Tag0E55Input` (Stacks 0E55) by AxiomMath's
   `AlgebraicGeometry.Space.isLeftAdjoint_quasicoherentDerivedPushforward`, so `f^×`

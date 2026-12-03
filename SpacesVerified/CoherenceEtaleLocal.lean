@@ -26,6 +26,16 @@ surjective étale scheme chart of a locally Noetherian space).  Non-vacuity: the
 in `D^+_coh`, `D^b_coh` (`Spaces.Coherence.dplusCoh_of_isZero`, `dbCohH_of_isZero`, with
 `coherentOfIsZero`), and the base space over a locally Noetherian affine `S` is locally Noetherian
 (`hasEtaleLocalProperty_baseSpace`): `coherence_etaleLocal_nonVacuity`.
+
+## Main results
+
+* `coherentPullback`: Stacks 07UB (1) ⇔ (2).
+* `coherentEtaleChart`: Stacks 07UB (1) ⇔ (5).
+* `dplusCoh_pull_of_isFlat_unconditional`: Stacks 07UB for `D^+_coh`, pullback.
+* `dbCohH_pull_of_isFlat_unconditional`: Stacks 07UB for `D^b_coh`, pullback.
+* `dplusCoh_of_pull_chart_unconditional`: Stacks 07UB for `D^+_coh`, descent.
+* `dbCohH_of_pull_chart_unconditional`: Stacks 07UB for `D^b_coh`, descent.
+* `coherence_etaleLocal_nonVacuity`: Non-vacuity.
 -/
 
 noncomputable section

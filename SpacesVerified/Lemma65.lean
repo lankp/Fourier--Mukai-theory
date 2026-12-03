@@ -24,6 +24,22 @@ algebraic space `h_{T₀}` it represents (on which `D(𝒪)` is the derived cate
 site).  `i` is AxiomMath's `schemePointRepresentative T₀ p` (`Spec κ(p) ⟶ X`,
 `X.fromSpecResidueField p`).
 
+## Main results
+
+* `isNoetherianSpace_representedSpace`: A Noetherian scheme of the site represents a Noetherian
+  algebraic space (quasi-compact; quasi-separated …
+* `residueRep`: The canonical morphism `i : Spec κ(p) ⟶ X` at a point `p` of the scheme
+  `X = toScheme T₀`, as a …
+* `residueRep_hom`: `i` is the Yoneda image of the morphism of the site underlying `Spec κ(p) ⟶ X`.
+* `isClosedImmersion_residueRep`: At a closed point, `i : Spec κ(p) ⟶ X` is a closed immersion
+  (Mathlib's …
+* `schemePointsHomeomorph_residueRep`: The class of `i : Spec κ(p) ⟶ X` in `|X|` corresponds to `p`
+  under `|h_{T₀}| ≅ X`.
+* `isPseudoCoherent_push_unit`: `Ri_*𝒪_{Spec κ(p)}` is pseudo-coherent at a closed point `p` of a
+  Noetherian scheme: it is `i_*𝒪[0]` (`i` …
+* `perf_iff_forall_dbCoh_tensorObj_push_residueRep`: Lemma 6.5 (`lem:perfectness_via_coherence`).
+* `perf_iff_forall_dbCoh_tensorObj_push_residueRep_nonVacuity`: Non-vacuity of Lemma 6.5.
+
 ## Proof
 
 GL26's:

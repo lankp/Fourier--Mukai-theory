@@ -21,6 +21,10 @@ AxiomMath keeps it private).
 In Neeman, arXiv:1406.7599, proof of Lemma 6.5, this is the step "since `p` is smooth, the open
 subset on which `f = p ∘ i` is of finite Tor-dimension is the one on which `i` is" ([19, p. 246,
 3.6] there).  Nothing is assumed.
+
+## Main results
+
+* `isPerfect_of_comp_of_isSmooth`: Stacks 068D for algebraic spaces.
 -/
 
 noncomputable section

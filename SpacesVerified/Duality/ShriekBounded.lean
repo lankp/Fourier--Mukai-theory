@@ -13,6 +13,10 @@ does `Lj^*` (`j` étale).  A separate, lightly importing file: the imports of th
 disturb instance resolution for `IsBoundedBelow`.
 
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `dplusQc_upperShriek`: `f^!` preserves `D^+_qc`.
 -/
 
 noncomputable section

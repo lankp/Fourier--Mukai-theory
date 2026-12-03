@@ -30,6 +30,20 @@ A step of GL26 **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`), piece P4
   `g₀^×` under 071Q (Stacks 0E6E, `representedRightAdjointIso`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `derivedCategoryBPlus_twistedInverseImage_of_isProper`: Stacks 0AU1 for a proper morphism.
+* `dplusCoh_of_iso`: `D^+_coh` is closed under isomorphisms.
+* `isZero_representedZariskiPullback_iff`: `ε^*` (the comparison of the Zariski topos of the scheme
+  `T₀` with the small étale topos of `h_T`) kills a …
+* `coh_iff_isCoherent`: `coh X` (quasi-coherent and coherent on the small étale site) is AxiomMath's
+  `IsCoherent`.
+* `coh_representedZariskiPullback_iff`: Coherence under `ε^*`.
+* `coh_of_iso`: `coh X` is closed under isomorphisms.
+* `dplusCoh_representedDuality_iff`: `D^+_coh` across Stacks 071Q.
+* `dplusCoh_representedRightAdjoint`: `p^×` preserves `D^+_coh` for a proper morphism of represented
+  spaces (a step of GL26 …
 -/
 
 noncomputable section

@@ -77,6 +77,36 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
   `isIso_upperTimesBaseChange_app_of_isAffine` holds.
+
+## Main results
+
+* `isIso_chi_and_isIso_sigma_of_perf_nonVacuity`: Non-vacuity of Lemma 2.24 (`lem:neeman189`).
+* `baseObj`: The base object `S → S` of the big fppf site, whose represented space is the base
+  space.
+* `isIso_upperTimesBaseChange_app_nonVacuity`: Non-vacuity of Lemma 2.23, second part, affine case
+  (`lem:neeman188`).
+* `upperTimesBaseChange_open_nonVacuity`: Non-vacuity of the `D^+` open-immersion case of Lemma 2.23
+  (`lem:neeman188`, second part, case (2)).
+* `upperTimesBaseChange_open_perfect_nonVacuity`: Non-vacuity of Lemma 2.23, case (1), for a
+  quasi-compact open immersion and `f` perfect (`lem:neeman188`).
+* `upperTimesBaseChange_isIso_nonVacuity`: Non-vacuity of the unbounded open-immersion case of Lemma
+  2.23 (`lem:neeman188`, second part, case (1)).
+* `compactificationHom_nonVacuity`: Non-vacuity of `upperShriekIsoOfHom`.
+* `upperShriek_independence_nonVacuity`: Non-vacuity of the independence of the compactification.
+* `upperTimesBaseChange_etale_nonVacuity`: Non-vacuity of the étale case of Lemma 2.23
+  (`lem:neeman188`, second part, case (2)).
+* `upperTimesBaseChange_etale_perfect_nonVacuity`: Non-vacuity of Lemma 2.23, case (1), along an
+  étale chart, for `g` perfect (`lem:neeman188`).
+* `isIso_rho_app_of_dplusQc_nonVacuity`: Non-vacuity of Lemma 2.21, case (4) (`lem:neeman186`).
+* `isIso_shriekBaseChange_app_nonVacuity`: Non-vacuity of the `f^!` form of Lemma 2.23, case (2)
+  (`lem:neeman188`).
+* `isIso_rho_app_of_isProper_nonVacuity`: Non-vacuity of Lemma 2.21, case (2) (`lem:neeman186`).
+* `isIso_rho_app_of_isProper_comp_nonVacuity`: Non-vacuity of Lemma 2.21, case (3)
+  (`lem:neeman186`).
+* `upperShriek_etale_nonVacuity`: Non-vacuity of Stacks 0FWI for spaces
+  (`upperShriekIsoPullQcOfIsEtale`).
+* `nagata_nonVacuity`: Non-vacuity of Nagata's theorem for spaces (`nonempty_compactification`,
+  `nonempty_rhoData`).
 -/
 
 noncomputable section

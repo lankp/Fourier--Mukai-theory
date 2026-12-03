@@ -54,6 +54,58 @@ differences from the papers recorded there.  Non-vacuity: the `…_nonVacuity_un
 theorems below.
 
 The labels are those recorded in `results/COVERAGE.md`.
+
+## Main results
+
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_unconditional`: LP26 Lemma 5.5
+  (`lem:compact_ext_vanishing`).
+* `exists_hom_shift_eq_zero_of_isCompactObject_unconditional`: LP26 Lemma 5.5
+  (`lem:compact_ext_vanishing`).
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_unconditional`: LP26 Lemma 5.6
+  (`lem:perf_vanishing`).
+* `exists_hom_shift_eq_zero_of_isCompactObject_dqcZ_unconditional`: LP26 Lemma 5.6
+  (`lem:perf_vanishing`).
+* `push_of_isOpenImmersion_unconditional`: LP26 Lemma 5.7 (`lem:qcqs_open_pushforward`).
+* `push_of_isOpenImmersion_supported_unconditional`: LP26 Lemma 5.7 (`lem:qcqs_open_pushforward`).
+* `standardMinusC_iff_isPseudoCoherent_unconditional`: LP26 Lemma 5.9 (`lem:characterize_T-_c`).
+* `standardMinusC_iff_of_isNoetherian_unconditional`: LP26 Lemma 5.9 (`lem:characterize_T-_c`).
+* `standardBoundedC_iff_of_isNoetherian_unconditional`: LP26 Lemma 5.9 (`lem:characterize_T-_c`).
+* `exists_standardMinusC_iff_derivedCategoryBMinus_coh_unconditional`: LP26 Lemma 5.9
+  (`lem:characterize_T-_c`).
+* `exists_standardBoundedC_iff_derivedCategoryBBounded_coh_unconditional`: LP26 Lemma 5.9
+  (`lem:characterize_T-_c`).
+* `satisfiesWA_of_isElementaryDistinguishedSquare_unconditional`: LP26 Proposition 5.8 (`prop:A8`).
+* `satisfiesWA_of_qcqs_unconditional`: LP26 Corollary 1.2 (`cor:weak_approx_spaces`).
+* `satisfiesPaperWA_dqc_of_qcqs_unconditional`: LP26 Corollary 1.2 (`cor:weak_approx_spaces`).
+* `exists_recollement_dqcZ_of_isOpenImmersion_unconditional`: GL26 Lemma A.4
+  (`lem:spacey_recollement`).
+* `isIso_edsAdj_unit_counit_and_tExact_unconditional`: GL26 Lemma A.6
+  (`lem:etale_nbhd_preferred_class_equivalences`).
+* `isBounded_pullZ_iff_and_isBounded_pushZ_edsEtaleMap_unconditional`: GL26 Lemma A.6
+  (`lem:etale_nbhd_preferred_class_equivalences`).
+* `tStructureEquivalent_stdT_univ_unconditional`: GL26 Lemma A.9 (`lem:preferred_eq_class`).
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_nonVacuity_unconditional`: Non-vacuity of LP26
+  Lemma 5.5, unconditional …
+* `exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity_unconditional`: Non-vacuity of
+  LP26 Lemma 5.6, unconditional …
+* `push_of_isOpenImmersion_nonVacuity_unconditional`: Non-vacuity of LP26 Lemma 5.7, unconditional
+  (`Spaces.LP26.push_of_isOpenImmersion_nonVacuity`).
+* `standardMinusC_iff_isPseudoCoherent_nonVacuity_unconditional`: Non-vacuity of LP26 Lemma 5.9,
+  unconditional (`Spaces.LP26.standardMinusC_iff_isPseudoCoherent_nonVacuity`).
+* `standardMinusC_iff_of_isNoetherian_nonVacuity_unconditional`: Non-vacuity of the Noetherian forms
+  of LP26 Lemma 5.9, unconditional: an affine locally Noetherian base is …
+* `satisfiesWA_of_isElementaryDistinguishedSquare_nonVacuity_unconditional`: Non-vacuity of LP26
+  Proposition 5.8, unconditional …
+* `satisfiesWA_of_qcqs_nonVacuity_unconditional`: Non-vacuity of LP26 Corollary 1.2, unconditional:
+  a non-empty affine object of the site represents a …
+* `exists_site_intObject_isAffine_nonempty_unconditional`: A witness for
+  `satisfiesWA_of_qcqs_nonVacuity_unconditional`, unconditional: some big fppf site contains …
+* `exists_recollement_dqcZ_of_isOpenImmersion_nonVacuity_unconditional`: Non-vacuity of GL26 Lemma
+  A.4, unconditional …
+* `isIso_edsAdj_unit_counit_and_tExact_nonVacuity_unconditional`: Non-vacuity of GL26 Lemma A.6,
+  unconditional (`Spaces.LP26.isIso_edsAdj_unit_counit_and_tExact_nonVacuity`).
+* `nonVacuity_detectsBelowUniformly_affine_unconditional`: Non-vacuity of the preferred-class clause
+  of GL26 Lemma A.9, unconditional: at an affine `X = h_{T₀}` a …
 -/
 
 noncomputable section

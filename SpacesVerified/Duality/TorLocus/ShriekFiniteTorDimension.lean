@@ -28,6 +28,19 @@ hypothesis is on the base change `f' : Y' ⟶ X'` (GL26's `f`).  The statement a
 `isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension`; it reduces to the form with `f'`
 perfect by Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`).
 
+## Main results
+
+* `exists_isOpenImmersion_isPerfect_of_isFlat`: The open set where `f` is perfect, near the image of
+  a flat morphism of finite presentation ([Nee23], the …
+* `exists_isOpenImmersion_isPerfect_of_isPullback`: The open set where `f` is perfect, near the
+  image of a flat base change ([Nee23], the open set `U` of Theorem …
+* `isIso_shriekBaseChange_app_of_isPerfect`: `Lu^*f^! ⟶ f'^!Lv^*` is invertible for `f'` perfect
+  (GL26 Lemma 2.23, first part, case (1), `lem:neeman188` …
+* `isIso_shriekBaseChange_app_of_isFlat_of_isPerfect`: GL26 Lemma 2.23, first part, case (1), for
+  `f'` perfect (`lem:neeman188`; [Nee23], Proposition 11.13 (i)).
+* `isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension`: GL26 Lemma 2.23, first part, case
+  (1) (`lem:neeman188`; [Nee23], Proposition 11.13 (i)).
+
 ## Proof ([Nee23], Proposition 11.13 (i), through Theorem 6.10)
 
 `shriekBaseChange` is `Lj'^*` of the base change map of `(ū, p', p, v)` up to isomorphisms; the

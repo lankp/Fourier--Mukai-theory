@@ -29,6 +29,23 @@ big fppf site.  This file transports the ring of global functions from the schem
 
 Uses AxiomMath's comparison of the small étale sites of `h_U` and `T`
 (`StacksFrontier/AlgebraicGeometry/Spaces/RepresentedCohomologyAlongRingMap.lean`).
+
+## Main results
+
+* `bijective_globalSectionEval_of_isTerminal`: Evaluation of global sections of a sheaf of rings at
+  a terminal object is bijective..
+* `map_op_map_op_of_isTerminal`: Restricting along `f : Y ⟶ X` and then `g : X ⟶ Y` is the identity
+  when `X` is terminal.
+* `representedIdChartTopRingEquiv`: Restriction from the image of the identity chart to the open `⊤`
+  in the small étale site of the scheme `T` …
+* `representedGlobalSectionsRingEquiv`: `Γ(h_U, 𝒪) ≅ Γ(T, 𝒪_T)` as rings.
+* `structureMap_representedGlobalSectionsRingEquiv`: The ring isomorphism
+  `representedGlobalSectionsRingEquiv`, read through the structure map of the small étale …
+* `representedGlobalSectionsRingEquiv_compat`: The compatibility `hψρ` of AxiomMath's
+  `representedCohomologyAssociatedModuleIsoAlong`.
+* `globalFunctionsIsField_of_isField`: `Γ(h_U, 𝒪)` is a field when `Γ(T, 𝒪_T)` is..
+* `globalFunctionsIsField_of_isGenusOneCurve`: The global functions of a proper genus-one curve, as
+  an algebraic space, form a field.
 -/
 
 noncomputable section

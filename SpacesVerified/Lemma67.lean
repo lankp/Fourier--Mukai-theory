@@ -18,6 +18,19 @@ representative of `p`, is open (`isOpen_setOf_exists_represents_perf_pull`; inde
 representative,
 `perfectLocus_eq_forall`; non-vacuity `isOpen_setOf_exists_represents_perf_pull_nonVacuity`).
 
+## Main results
+
+* `isBounded_of_perf`: A perfect object on a quasi-compact algebraic space is cohomologically
+  bounded (`P ≅ P ⊗^L 𝒪` and `P ⊗^L -` …
+* `tautological_hom`: The tautological point `𝟙 : Spec k ⟶ Spec k` of the space of a representative
+  is the identity.
+* `perf_iff_dbqc_of_representative`: Over a field, perfect is bounded..
+* `exists_basicOpen_isBounded`: Openness on an affine chart (Stacks 0BYP).
+* `isOpen_setOf_exists_represents_perf_pull`: Lemma 6.7 (`lem:perfect_locus_open`).
+* `perfectLocus_eq_forall`: In Lemma 6.7 "for a representative" may be read as "for every
+  representative": for `E` pseudo-coherent …
+* `isOpen_setOf_exists_represents_perf_pull_nonVacuity`: Non-vacuity of Lemma 6.7.
+
 ## Proof (GL26's)
 
 * Over a field point, perfect is bounded (`perf_iff_dbqc_of_representative`: perfect objects are

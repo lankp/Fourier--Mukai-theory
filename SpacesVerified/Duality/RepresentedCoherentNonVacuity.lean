@@ -24,6 +24,15 @@ CLAUDE.md, verification step 5, over an affine Noetherian base `S`:
 
 A separate file: the imports of `RepresentedCoherent.lean` disturb instance resolution in
 `NonVacuity.lean`.
+
+## Main results
+
+* `dplusCoh_representedRightAdjoint_nonVacuity`: Non-vacuity of `dplusCoh_representedRightAdjoint`
+  (a step of GL26 `lem:upper_shriek_coherent_cohomology`).
+* `exists_compactification_dplusCoh_upperShriek_nonVacuity`: Non-vacuity of
+  `exists_compactification_dplusCoh_upperShriek`.
+* `upperShriekPreservesDplusCohStatement_holds_nonVacuity`: Non-vacuity of Lemma 5.15
+  (`lem:upper_shriek_coherent_cohomology` …
 -/
 
 noncomputable section
@@ -59,9 +68,9 @@ theorem dplusCoh_representedRightAdjoint_nonVacuity (hZ : B.Contains (⊤_ Schem
           (representedSpaceMap_isQuasiSeparated hZ _ hN.2.1)).rightAdjoint.obj
             (zeroQc (baseSpace B S hS))).obj := by
   have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
-  haveI hS₀ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+  have hS₀ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
     inferInstanceAs (IsNoetherian S)
-  haveI hp : IsProper ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS))) := by
+  have hp : IsProper ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS))) := by
     rw [CategoryTheory.Functor.map_id]; infer_instance
   have h0 : Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
     Spaces.Coherence.dplusCoh_of_isZero (coherentOfIsZero B S hS) (isZero_zero _)
@@ -83,11 +92,11 @@ theorem exists_compactification_dplusCoh_upperShriek_nonVacuity (hZ : B.Contains
         Spaces.Coherence.DplusCoh (baseSpace B S hS)
           ((upperShriek c hN.1 hN.2.1).obj (zeroQc (baseSpace B S hS))).obj := by
   have hN := isNoetherianSpace_baseSpace B S hS (affineQuasiSeparated B S hS) hZ
-  haveI hA : IsAffine ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
     inferInstanceAs (IsAffine S)
-  haveI hS₀ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
+  have hS₀ : IsNoetherian ((BigFppfOver.toScheme B S hS).obj (baseObj B S hS)) :=
     inferInstanceAs (IsNoetherian S)
-  haveI hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS))) := by
+  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (𝟙 (baseObj B S hS))) := by
     rw [CategoryTheory.Functor.map_id]; infer_instance
   have h0 : Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
     Spaces.Coherence.dplusCoh_of_isZero (coherentOfIsZero B S hS) (isZero_zero _)

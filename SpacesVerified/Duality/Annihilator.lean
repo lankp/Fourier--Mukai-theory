@@ -26,6 +26,10 @@ the compact object `𝒪_X` (Stacks 09M8; `isPerfect_unit`), so it is killed by 
 adjunction turns `s ≫ α' = 0` into the vanishing of `I ⊗ P ⟶ P ⟶ E`.
 
 Nothing is assumed.
+
+## Main results
+
+* `exists_annihilator`: Stacks 0A9C (case (2)).
 -/
 
 noncomputable section

@@ -32,6 +32,27 @@ Guisado Villalgordo–Lank (GL26):
 
 The statements are those of `Spaces/Mates/MonoidalPull.lean`, `Spaces/Mates/DeltaQc.lean` and
 `Spaces/BaseChange/Lemma102.lean`, with their inputs proved in `SpacesVerified`.
+
+## Main results
+
+* `pullTensorAssoc`: Stacks 07A4 with 0FPT.
+* `pullPushDataQc`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `pullMonoidal_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `pullQcMonoidal_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `pullQcMonoidal_unconditional_δ_hom`: The tensor structure map of `pullQcMonoidal_unconditional`
+  is the isomorphism of Stacks 07A4.
+* `dqcRestriction_pull_isTriangulated_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `dqcRestriction_push_isTriangulated_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `dqcRestriction_adj_commShift_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `dqcRestriction_pullComp_hom_commShift_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `dqcRestriction_pullId_hom_commShift_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `dqc_pushComp_hom_commShift_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `dqc_pushId_hom_commShift_unconditional`: Lemma 2.13 (`lem:spacey_Lipman_Hashimoto`).
+* `counitSquare_alphaQc_betaQc_unconditional`: Lemma 10.2
+  (`lem:integral_transform_is_morphism_of_adjoints`).
+* `unitSquare_alphaQc_betaQc_unconditional`: Lemma 10.2.
+* `isIso_alphaQc_betaQc_and_mateEquiv_eq_id_unconditional`: Lemma 10.2
+  (`lem:integral_transform_is_morphism_of_adjoints`).
 -/
 
 noncomputable section

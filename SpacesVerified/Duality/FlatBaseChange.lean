@@ -31,6 +31,13 @@ those three facts in place of their derivation from affineness.  This is the arg
 Neeman, arXiv:1406.7599, Lemma 5.20 (ii) (and of Lipman's Lemma 4.6.5).
 
 Nothing is assumed.
+
+## Main results
+
+* `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects`: The base change map of Stacks 0E5D is an
+  isomorphism once it is on a perfect generator (the argument of …
+* `isIso_upperTimesBaseChange_app_of_isEtale`: GL26 Lemma 2.23, second part, case (2), along an
+  étale quasi-affine morphism (`lem:neeman188`; Stacks 0E5I's …
 -/
 
 noncomputable section

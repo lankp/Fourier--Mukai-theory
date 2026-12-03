@@ -43,6 +43,18 @@ The statement of `exists_hom_shift_eq_zero_of_recollement_dqcZ` is that of
 `Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`
 at `w = u` with compactness written `IsCompactObject.{u}` (AxiomMath's, equivalent to
 `SumUniverse.IsCompactAb.{u}`: `Stacks.isCompactObject_iff_sumUniverse_isCompactAb`).
+
+## Main results
+
+* `locallySmall_D`: `D(𝒪_X)` is locally `u`-small (Stacks 079Q, `tag079Q`).
+* `locallySmall_dqcZ_unconditional`: `D_{qc,T}(X)` is locally `u`-small (Stacks 079Q,
+  `Spaces.LP26.locallySmall_dqcZ` with `tag079Q`).
+* `locallySmall_qcohDerived`: `D_qc(X)` is locally `u`-small (Stacks 079Q, `tag079Q`; a full
+  subcategory of `D(𝒪_X)`).
+* `exists_hom_shift_eq_zero_of_recollement_dqcZ`: LP26 Theorem 1.1 (`thm:glueing_weak_approx`).
+* `exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity`: Non-vacuity of
+  `exists_hom_shift_eq_zero_of_recollement_dqcZ`.
+* `exists_hom_shift_eq_zero_of_recollement_dqcZ_nonVacuity_affine`: Non-vacuity, an instance.
 -/
 
 noncomputable section

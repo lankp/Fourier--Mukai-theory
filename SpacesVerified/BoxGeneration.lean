@@ -42,6 +42,12 @@ of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of `D_qc(
 * Non-vacuity: `exists_isCompactGeneratorQc_unconditional` (every qcqs space has a compact
   generator of `D_qc`).
 
+## Main results
+
+* `etaleBaseChange`: Stacks 08GE (étale base change for `Rf_*`).
+* `boxObjIsCompactGeneratorQcStatement_holds_unconditional`: Lemma 5.4 (`lem:neeman2023cor5_10`).
+* `exists_isCompactGeneratorQc_unconditional`: Non-vacuity of Lemma 5.4.
+
 ## Proof of `boxObjIsCompactGeneratorQcStatement_holds_unconditional`
 
 As in GL26's proof, an étale surjection `s : U ⟶ Y₁` from a qcqs `U` is chosen so that `s ≫ f₁`

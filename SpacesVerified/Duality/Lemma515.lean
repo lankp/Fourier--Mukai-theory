@@ -44,6 +44,17 @@ The proof is the paper's, over affine étale charts (`s : U ⟶ X`, `t : V ⟶ Y
 Inputs discharged here: `CoherentEtaleChartInput` (`coherentEtaleChart`, AxiomMath's
 `isCoherent_of_isCoherent_etaleModulePullback_chartToSpace`, verbatim); `CoherentPullbackInput`
 is `coherentPullback` (`Projective.lean`).  Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `coherentEtaleChart`: `CoherentEtaleChartInput`, discharged (Stacks 07UB (1) ⇔ (5)).
+* `exists_affine_surjective_chart`: An affine étale chart surjective on points.
+* `exists_noetherian_chart`: Chart data.
+* `nonempty_compactification_p_comp_j`: The third compactification in the data defining `ρ`: for
+  compactifications `c₁` of `f` and `c₂` of `g` with …
+* `dplusCoh_pull_chart_upperShriek`: The chart step of Lemma 5.15.
+* `upperShriekPreservesDplusCohStatement_holds`: GL26 Lemma 5.15
+  (`lem:upper_shriek_coherent_cohomology`).
 -/
 noncomputable section
 
@@ -93,8 +104,8 @@ theorem exists_noetherian_chart (X : AlgebraicSpaces B S hS) (hXN : IsNoetherian
   have hLN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U.1.left) :=
     (exists_atlas_iff_forall_etale B S hS X.1 (fun T : Scheme.{u} => IsLocallyNoetherian T)
       X.2).1 hXN.2.2 U.1.left U.1.hom U.2
-  haveI := haff
-  haveI := hLN
+  have := haff
+  have := hLN
   have hN : IsNoetherian ((BigFppfOver.toScheme B S hS).obj U.1.left) := {}
   refine ⟨U, hsurj, haff, hN, ⟨isQuasiCompactSpace_yoneda_obj B S hS
       (inferInstanceAs (CompactSpace ((BigFppfOver.toScheme B S hS).obj U.1.left))),
@@ -156,7 +167,7 @@ theorem dplusCoh_pull_chart_upperShriek {Y' : AlgebraicSpaces B S hS} {TU : BigF
   have htft : IsFiniteType B S hS tV.hom :=
     ⟨tag06LT B S hS _ hét,
       isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y'.2 hY'N.2.1 hVN.1 tV.hom⟩
-  haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
+  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
     have h := isLocallyOfFiniteType_comp' B S hS tV.hom f'.hom Y'.2 (representedSpace TU).2
       htft.1 hft
     rw [← ObjectProperty.FullSubcategory.comp_hom, ← hg] at h
@@ -202,9 +213,9 @@ theorem upperShriekPreservesDplusCohStatement_holds :
   have hXN : IsNoetherian B S hS hZ X.1 := hf.noetherian_target
   have hYN : IsNoetherian B S hS hZ Y.1 := hf.noetherian_source
   obtain ⟨Us, hUsurj, hUaff, hUN0, hUN, hsqa⟩ := exists_noetherian_chart hZ X hXN
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj Us)) :=
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj Us)) :=
     hUaff
-  haveI : IsNoetherian
+  have : IsNoetherian
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj Us)) :=
     hUN0
   let s := chartToSpace B S hS X Us
@@ -231,9 +242,9 @@ theorem upperShriekPreservesDplusCohStatement_holds :
       (chartSpace B S hS X Us).2 (pullback.snd f s).hom hsndLFT hUN.2.2⟩
   -- an affine chart of `Y'`
   obtain ⟨Ut, htsurj, htaff, htN0, hVN, htqa⟩ := exists_noetherian_chart hZ (pullback f s) hY'N
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (pullback f s).1).obj Ut)) := htaff
-  haveI := htaff
+  have := htaff
   let tV := chartToSpace B S hS (pullback f s) Ut
   have h1 := dplusCoh_pull_chart_upperShriek hZ (f' := pullback.snd f s) hUN hY'N hsndLFT cB F hF
     Ut hVN htqa
