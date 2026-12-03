@@ -40,9 +40,8 @@ Consequences, with the inputs of `Spaces/AxiomMathInputs.lean` proved in
   square with a flat side (`torIndependent_of_isFlat_left`, `TorIndependent.symm`), which are
   outside the `Spaces` import list (`flatBaseChangePulled`).
 
-The differences from the paper are those recorded in `Spaces/BaseChange/Cube.lean`
-(objectwise on `D_qc`; flatness and quasi-compactness of the individual morphisms the proofs use
-in place of Setup 2.20's hypotheses).  The instance context is that of
+Setup 2.20 (`setup:fm_cube_pullback`) is `IsFMCubeSetup`; the statements of Lemmas 6.11 and 10.1
+are those of `Spaces/BaseChange/Cube.lean`.  The instance context is that of
 `Spaces/BaseChange/Inputs.lean`.
 -/
 

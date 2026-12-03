@@ -228,7 +228,8 @@ pseudo-coherent `E ∈ D^b_qc(X)` with `Li^*E ∈ D^b_qc(Spec k)` for every repr
 point satisfies `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`.  The proof is GL26's: `E` is
 perfect (Proposition 3.12, `prop:perfectness`, (4) ⇒ (1), by Stacks 068W), then (1) ⇒ (8).
 
-Deviation (stronger): `X` is not assumed quasi-separated. -/
+More general than the manuscript: `X` is not assumed quasi-separated; the statement as printed
+is `homBounded_of_fibreBounded`. -/
 @[paper GL26 "lem:45" "without quasi-separatedness"]
 theorem lemma_3_4_unconditional (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : FibreBounded X E) : HomBounded X E :=

@@ -38,7 +38,13 @@ one of his Lemma 5.19 (i), read on global morphisms instead of internal Homs:
   when `f : W ⟶ Y` is an isomorphism, the case used for the independence of the compactification.
 
 Nothing is assumed: every input is an AxiomMath theorem.  The perfectness hypothesis holds when
-`f : W ⟶ Y` is of finite tor-dimension (Neeman's Corollary 5.18), which is not formalized here.
+`f : W ⟶ Y` is proper and perfect and `v` is flat (Neeman's Corollary 5.18 (i), in the proper
+case: `isPerfect_pull_push_of_isPerfect`, `Duality/PerfectBaseChange.lean`), in particular when
+`f` is of finite tor-dimension, `Y` being Noetherian (Stacks 068B, 069C:
+`isPerfect_of_hasFiniteTorDimension`, `Duality/FiniteTorDimension.lean`); this is the route of
+GL26 Lemma 2.23, second part, case (1)
+(`isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension`,
+`Duality/FlatPerfectBaseChange.lean`).
 -/
 
 noncomputable section

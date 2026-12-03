@@ -29,15 +29,16 @@ the inverse of `Lj^*(A ⊗ B) ≅ Lj^*A ⊗ Lj^*B` (Stacks 07A4, AxiomMath's
   0E5Q);
 * `lemma_2_24_perfect`: the two perfect clauses of Lemma 2.24 together, in the paper's setting.
 
-## Rendering, and what is open
+## Rendering
 
-* `f^!` and `σ` are those of the chosen compactification `c`; the statements hold for every
-  compactification.  `f^!` itself does not depend on `c` up to isomorphism
-  (`SpacesVerified/Duality/Domination.lean`, `nonempty_upperShriek_iso`); the compatibility of
-  `σ` with those isomorphisms is not proved.
+* `f^!` and `σ` are those of the chosen compactification `c`, as in GL26 (`f^!` is defined from a
+  compactification), and the statements hold for every compactification.  `f^!` does not depend
+  on `c` up to isomorphism (`SpacesVerified/Duality/Domination.lean`, `nonempty_upperShriek_iso`);
+  Lemma 2.24 says nothing about `σ` and those isomorphisms, and nothing is claimed here.
 * The clause "if `f` is of finite tor-dimension, `σ(f,E,G)` is an isomorphism" (for all `E`) is
-  `isIso_sigma_of_hasFiniteTorDimension` (`SpacesVerified/Duality/TorLocus/SigmaFiniteTorDimension.lean`),
-  through Neeman 2023, Proposition 13.11 and Theorem 6.10.
+  `isIso_sigma_of_hasFiniteTorDimension`
+  (`SpacesVerified/Duality/TorLocus/SigmaFiniteTorDimension.lean`), through Neeman 2023,
+  Proposition 13.11 and Theorem 6.10.
 
 ## Assumptions
 
