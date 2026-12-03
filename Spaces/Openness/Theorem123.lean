@@ -31,7 +31,8 @@ Let `Φ_K ⊣ Φ_{K'}` be the adjunction of Proposition 9.3 on `D_qc`, `G_i` com
 
 1. *The cones lie in `D^b_coh`*, which is shown **before** Lemma 2.9 is used: `G_i` is perfect,
    hence in `D^b_coh(Y_i)`; `Φ_K(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` because `K` is relatively perfect over
-   `Y₁` (Proposition 6.8, `Dbcoh.proposition_6_8_mp`); `Φ_{K'}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)` is
+   `Y₁` (Proposition 6.8, `Dbcoh.transformOver_preserves_dbCoh_of_isRelativelyPerfect`);
+   `Φ_{K'}(D^b_coh(Y₂)) ⊆ D^b_coh(Y₁)` is
    Corollary 9.4 (`h94`); and `D^b_coh` is closed under cones (`Dbcoh.dbCoh_obj₃`).
 2. *At a representative `t : Spec k ⟶ S'`* (quasi-affine, Stacks 09TF; not flat in general), with
    the adjunction `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` (`DescentAscent.descentAdj'`, unit `η'`, counit
@@ -243,7 +244,7 @@ theorem fibre_iff_isIso_pull_unit (hS' : IsNoetherianSpace hZ S') (hT' : IsNoeth
       (isEquivalenceOn_iff_of_forall (fun X => X.property) (fun Y => Y.property))).trans
         (heq.trans (and_congr hu hc))⟩
 
-variable (h29 : Points.lemma_2_9Statement B S hS)
+variable (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS)
   (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS) (hex : Conservative.FlatPullbackExactInput B S hS)
@@ -290,7 +291,8 @@ theorem isOpen_FMLocus_and_isOpen_fmLocus : FMLociIsOpenStatement (B := B) (S :=
     (Kernels.isQuasiSeparated_of_isProper (isProperHom_snd hf₁)) Kq
   -- `Φ_K` and `Φ_{K'}` preserve `D^b_coh` (Proposition 6.8, Corollary 9.4)
   have hDb : ∀ A, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ K).obj A) :=
-    proposition_6_8_mp h4 h5 h08H4 h08IK hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft
+    transformOver_preserves_dbCoh_of_isRelativelyPerfect h4 h5 h08H4 h08IK hPq h08HP h073B hqcs hiso
+        hle hpt hN h08GK hps hft
       hZ f₁ f₂ hS' hf₁ hf₂ hKq hKpc h1
   have hR := fun A hA => h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2 _ e _ adj A hA
   -- the cones of `η_{G₁}`, `ε_{G₂}` lie in `D^b_coh`

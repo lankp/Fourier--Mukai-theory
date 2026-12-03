@@ -41,8 +41,9 @@ associativity, unit and symmetry isomorphisms, or of the internal Hom, with `T` 
   Lemma 2.11).
 
 The rest of Lemma 2.13 (the adjoint pair `(^*, _*)` of monoidal `Δ`-pseudofunctors of Lipman
-(3.6.10)) is `Mates.lemma_2_13` (`Spaces/Mates/Qcqs.lean`), `lemma_2_13_delta_*`
-(`Spaces/Mates/DeltaQc.lean`) and `lemma_2_13_monoidal` (`Spaces/Mates/MonoidalPseudofunctor.lean`).
+(3.6.10)) is `Mates.dqcPullPushData` (`Spaces/Mates/Qcqs.lean`), `lemma_2_13_delta_*`
+(`Spaces/Mates/DeltaQc.lean`) and `dqcPullPushData_isMonoidal`
+(`Spaces/Mates/MonoidalPseudofunctor.lean`).
 
 ## Rendering
 

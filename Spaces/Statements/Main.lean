@@ -69,9 +69,10 @@ over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y�
 `Y₂ ×_{S'} T`), i.e. perfect relative to the projection of `(Y₁ ×_{S'} T) ×_T (Y₂ ×_{S'} T)`
 onto that factor.
 
-Supersedes `RelativeFM.corollary_6_18` of `Paper/Statements.lean` (an interface rendering over
+Supersedes `RelativeFM.isRelPerfOver_baseChangeKernel_of_isNoetherianSpace` of
+`Paper/Statements.lean` (an interface rendering over
 an abstract base-change square).  No gap. -/
-def corollary_6_18Statement : Prop :=
+def IsRelPerfOverBaseChangeKernelStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ T : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S'),
     IsNoetherianSpace hZ S' → IsNoetherianSpace hZ T → IsProperHom f₁ → IsProperHom f₂ →
@@ -208,7 +209,7 @@ triangulated structures (Stacks 06UQ; the instances are hypotheses), and "preser
 is for `Type u`-indexed ones.  GL26 proves (1) ⇒ (2) ⇒ (3) ⇒ (4) directly (also citing
 Canonaco–Haesemeyer–Neeman–Stellari, Theorem B) and (4) ⇒ (1) by Neeman 1996, Theorem 5.1, and
 Lemma 2.5. -/
-def remark_2_6Statement : Prop :=
+def IsEquivalenceOnTFAEStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y₁ Y₂ : AlgebraicSpaces B S hS},
     IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
     ∀ [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangulated]
@@ -232,7 +233,7 @@ GL26 deduces it from Corollary 1.4 (`cor:preservation`) and Remark 2.6
 (`rmk:equivalences_induced`).  A premise of Theorem 12.9
 (`Openness.isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq`), which uses
 the case of `D_qc` for the fibres over fields.  No gap. -/
-def remark_2_7Statement : Prop :=
+def IsRelPerfOverOfIsEquivalenceOnStatement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →

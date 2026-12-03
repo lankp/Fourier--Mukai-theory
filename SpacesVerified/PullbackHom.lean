@@ -32,7 +32,8 @@ Guisado Villalgordo–Lank (GL26), **Lemma 2.16 (2)** (`lem:gortz_wedhorn_intern
   Tor dimension, no quasi-compactness needed).
 * `lemma_2_16_pseudoCoherent_unconditional` (any coherators) and
   `lemma_2_16_pseudoCoherent_qcqs_unconditional` (GL26's setting, the coherators of Stacks 0CR4):
-  the lemma, from `Spaces.lemma_2_16_pseudoCoherent_of_isIso` with Stacks 08F4, 0A8A, 0CR4 proved.
+  the lemma, from `Spaces.isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` with Stacks 08F4,
+  0A8A, 0CR4 proved.
 * Non-vacuity: `lemma_2_16_pseudoCoherent_nonVacuity_unconditional` (the identity, zero objects).
 
 ## Proof of `isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`
@@ -166,7 +167,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **Lemma 2.16 (2)** (`lem:gortz_wedhorn_internal_hom2`), for any coherators: for `f : Y ⟶ X`
 of finite Tor dimension, coherators `adjX`, `adjY`, `E` pseudo-coherent and `G ∈ D^+_qc(X)`, the
 canonical morphism `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism
-(`Spaces.lemma_2_16_pseudoCoherent_of_isIso` with `ρ_f` invertible,
+(`Spaces.isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso` with `ρ_f` invertible,
 `isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`, and 08F4, 0A8A proved). -/
 @[paper GL26 "lem:gortz_wedhorn_internal_hom" "(2), for any coherators"]
 theorem lemma_2_16_pseudoCoherent_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
@@ -176,7 +177,8 @@ theorem lemma_2_16_pseudoCoherent_unconditional {X Y : AlgebraicSpaces B S hS} (
     (E G : (Spaces.Dqc X).FullSubcategory) (hE : IsPseudoCoherent X E.obj)
     (hG : DplusQc X G.obj) :
     IsIso (qcHomPullbackMap (tag08F4 B S hS) f adjX adjY E G) :=
-  lemma_2_16_pseudoCoherent_of_isIso (tag08F4 B S hS) (tag0A8A B S hS) f adjX adjY E G hE hG
+  isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso (tag08F4 B S hS) (tag0A8A B S hS) f adjX adjY
+      E G hE hG
     (isIso_sheafHomPullbackMap_of_hasFiniteTorDimension f hf E.obj hE G.obj hG)
 
 /-- **Lemma 2.16 (2)** (`lem:gortz_wedhorn_internal_hom2`) in GL26's setting: for `f : Y ⟶ X` a

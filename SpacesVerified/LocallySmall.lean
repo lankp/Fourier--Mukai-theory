@@ -10,7 +10,8 @@ import SpacesVerified.LP26
 
 AxiomMath's derived category `D(𝒪_X)` of an algebraic space (`Spaces.D`) has morphisms in
 `Type (u + 1)` and direct sums indexed by `Type u`.  LP26 Theorem 1.1 (`thm:glueing_weak_approx`)
-in the form that fits it, `Spaces.Stacks.theorem_1_1_univ` at `w = u`, asks the three categories
+in the form that fits it, `Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`
+at `w = u`, asks the three categories
 of the recollement to be locally `u`-small ("Hom sets are sets").  This is Stacks 079Q
 (`Tag079QInput`, proved in `SpacesVerified/LP26Inputs.lean` by AxiomMath's
 `Stacks.ModulesOnACategory.CartesianSubcategory.locallySmall_derivedCategory`):
@@ -20,7 +21,8 @@ of the recollement to be locally `u`-small ("Hom sets are sets").  This is Stack
 * `locallySmall_dqcZ_unconditional`: `LocallySmall.{u}` for `D_{qc,T}(X)`, an instance.
 
 With these and the direct sums of `D_{qc,T}(X)` for `T` closed (Stacks 08F3 and the remark
-preceding 0AED, proved in `SpacesVerified/Supported.lean`), `theorem_1_1_univ` applies to every
+preceding 0AED, proved in `SpacesVerified/Supported.lean`),
+`satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ` applies to every
 recollement of supported categories over algebraic spaces with nothing assumed:
 
 * `theorem_1_1_dqcZ_unconditional`: **LP26 Theorem 1.1** for a recollement
@@ -31,7 +33,8 @@ recollement of supported categories over algebraic spaces with nothing assumed:
   meets every hypothesis (its outer terms are weakly approximable by LP26 Corollary 1.2, the middle term has
   a compact generator by GL26 Lemma A.9).
 
-The statement of `theorem_1_1_dqcZ_unconditional` is that of `Spaces.Stacks.theorem_1_1_univ`
+The statement of `theorem_1_1_dqcZ_unconditional` is that of
+`Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ`
 at `w = u` with compactness written `IsCompactObject.{u}` (AxiomMath's, equivalent to
 `SumUniverse.IsCompactAb.{u}`: `Stacks.isCompactObject_iff_sumUniverse_isCompactAb`).
 -/
@@ -96,7 +99,8 @@ instance locallySmall_qcohDerived (X : AlgebraicSpaces B S hS) :
 `D_{qc,T₁}(X₁) → D_{qc,T}(X) → D_{qc,T₂}(X₂)` be a recollement of supported derived categories
 of algebraic spaces, `T₁, T, T₂` closed, with the outer terms weakly approximable, and let `G'`
 be a compact generator of `D_{qc,T}(X)`.  Then `D_{qc,T}(X)` is weakly approximable if and only
-if `Hom(G', G'[n]) = 0` for `n ≫ 0`.  `Spaces.Stacks.theorem_1_1_univ` at `w = u`, with local
+if `Hom(G', G'[n]) = 0` for `n ≫ 0`.
+`Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ` at `w = u`, with local
 smallness (Stacks 079Q, `locallySmall_dqcZ_unconditional`), direct sums (Stacks 08F3 and the
 remark preceding 0AED) and the triangulated structures (Stacks 06UQ,
 `SupportTriangulatedInput`) proved. -/
@@ -115,7 +119,7 @@ theorem theorem_1_1_dqcZ_unconditional {X₁ X X₂ : AlgebraicSpaces B S hS}
     hasCoproducts (tag08F3 B S hS) (supportedDirectSums B S hS) X T hT
   have : HasCoproducts.{u} (DqcZ X₂ T₂) :=
     hasCoproducts (tag08F3 B S hS) (supportedDirectSums B S hS) X₂ T₂ hT₂
-  exact Stacks.theorem_1_1_univ.{u} R hZ hU G'
+  exact Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ.{u} R hZ hU G'
     ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb G').1 hG'c) hG'g
 
 /-- **Non-vacuity of `theorem_1_1_dqcZ_unconditional`**: for every quasi-compact

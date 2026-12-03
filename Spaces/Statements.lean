@@ -33,7 +33,8 @@ by AxiomMath's notion of Noetherian algebraic space; always satisfied, AxiomMath
 | Theorem 1.3 (= Props 6.2 + 6.8) | `thm:stacky_all_coincide` | `IsRelativelyPerfectTFAEStatement` | none |
 | Theorem 1.6 | `introthm:descent_ascent` | `DescentAscentClosedFibresTFAEStatement` | none |
 | Theorem 10.13 | `thm:descent_ascent` | `DescentAscentTFAEStatement` | none |
-| Corollary 6.18 | `cor:noetherian_base_change_for_relative_perfectness` | `corollary_6_18Statement` | none |
+| Corollary 6.18 | `cor:noetherian_base_change_for_relative_perfectness` |
+`IsRelPerfOverBaseChangeKernelStatement` | none |
 | Lemma 12.2 | `lem:independence_for_rep_with_ff_or_eq` | `FibreRepresentativeIndependenceStatement` | none |
 | Theorem 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | `FMLociIsOpenStatement` | none |
 | Theorem 1.7 (= Prop 11.4) | `thm:elliptic_fibration_autoequivalence` | `EllipticFibrationAutoequivalenceStatement` (`Spaces/Elliptic/Statement.lean`) | none |

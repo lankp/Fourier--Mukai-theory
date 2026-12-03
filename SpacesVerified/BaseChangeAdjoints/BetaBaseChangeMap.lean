@@ -18,12 +18,13 @@ and §9, **Lemma 9.1** (`lem:base_change_relative_formula`), **Lemma 9.2**
 GL26 defines the base change morphism `β_{f,g} : L(g')^* f^× ⟶ (f')^× Lg^*` of a fibered square
 as that of Stacks 0E5D.  `Spaces` renders it as the mate of `θ⁻¹` for the adjunctions
 `Rf_* ⊣ f^×` (`Spaces.BaseChangeAdjoints.upperTimesBeta`, Lemma-Definition 7.15 (1)), with `θ` the
-`^*`-`_*` base change map of `Mates.lemma_2_13`; AxiomMath defines the map of 0E5D as
+`^*`-`_*` base change map of `Mates.dqcPullPushData`; AxiomMath defines the map of 0E5D as
 `quasicoherentDerivedRightAdjointBaseChangeMap`.  This file proves that they are equal and draws
 the consequences:
 
-* `theta_eq_squareBaseChange`: `θ` of `lemma_2_13` is AxiomMath's base change map on `D_qc`
-  (`squareBaseChange`, Stacks 07A7), from `Mates.lemma_2_13_theta_eq_dqcBaseChange_of_isPullback`;
+* `theta_eq_squareBaseChange`: `θ` of `dqcPullPushData` is AxiomMath's base change map on `D_qc`
+  (`squareBaseChange`, Stacks 07A7), from
+  `Mates.dqcPullPushData_theta_eq_dqcBaseChange_of_isPullback`;
 * **`upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap`**: for a fibered square of
   quasi-compact quasi-separated algebraic spaces that is Tor independent, `β_{f,g}` is the base
   change map of Stacks 0E5D, as natural transformations; `isIso_upperTimesBeta_app_iff` is the
@@ -81,13 +82,13 @@ variable {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'
 
 /-- **`θ_□` of Lemma 2.13 is AxiomMath's base change map on `D_qc`** (GL26 Lemma-Definition 7.13,
 `def:upper_star_lower_star_bc`; Stacks 07A7): for a fibered square of quasi-compact
-quasi-separated algebraic spaces, the `^*`-`_*` base change map of `lemma_2_13` is AxiomMath's
+quasi-separated algebraic spaces, the `^*`-`_*` base change map of `dqcPullPushData` is AxiomMath's
 `squareBaseChange` (`quasicoherentDerivedBaseChange`), with all inputs discharged. -/
 theorem theta_eq_squareBaseChange (sq : IsPullback q'.hom p'.hom p.hom q.hom) :
-    (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq) =
+    (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq) =
       squareBaseChange hZ sq X.property.1 X.property.2 Z.property.2 Z'.property.1
         Z'.property.2 :=
-  (lemma_2_13_theta_eq_dqcBaseChange_of_isPullback (tag08F4 B S hS) (tag08FA B S hS)
+  (dqcPullPushData_theta_eq_dqcBaseChange_of_isPullback (tag08F4 B S hS) (tag08FA B S hS)
     (compIsoAgree B S hS) sq).trans rfl
 
 /-- **The `^*`-`^×` base change map is the base change map of Stacks 0E5D** (GL26
@@ -98,7 +99,7 @@ AxiomMath's `quasicoherentDerivedRightAdjointBaseChangeMap`, as natural transfor
 `p^× ⋙ L(q')^* ⟶ Lq^* ⋙ (p')^×` of functors `D_qc(Z) ⥤ D_qc(X')`. -/
 theorem upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
     (sq : IsPullback q'.hom p'.hom p.hom q.hom)
-    (hθ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+    (hθ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback sq)))
     (hTor : TorIndependent X.obj.2 Z'.obj.2 Z.obj.2 p.hom.hom q.hom.hom) :
     upperTimesBeta (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sq hθ =
@@ -106,7 +107,7 @@ theorem upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
         Z.property.2 Z'.property.1 Z'.property.2 hTor := by
   have := isIso_squareBaseChange hZ sq X.property.1 X.property.2 Z.property.2 Z'.property.1
     Z'.property.2 hTor
-  have hinv : inv ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+  have hinv : inv ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback sq)) =
       inv (squareBaseChange hZ sq X.property.1 X.property.2 Z.property.2 Z'.property.1
         Z'.property.2) :=
@@ -125,7 +126,7 @@ theorem upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap
 /-- Componentwise form of `upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap`:
 `β_□(E)` is invertible if and only if the base change map of Stacks 0E5D is invertible at `E`. -/
 theorem isIso_upperTimesBeta_app_iff (sq : IsPullback q'.hom p'.hom p.hom q.hom)
-    (hθ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+    (hθ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback sq)))
     (hTor : TorIndependent X.obj.2 Z'.obj.2 Z.obj.2 p.hom.hom q.hom.hom)
     (E : (Spaces.Dqc Z.obj).FullSubcategory) :
@@ -134,8 +135,8 @@ theorem isIso_upperTimesBeta_app_iff (sq : IsPullback q'.hom p'.hom p.hom q.hom)
         Z.property.2 Z'.property.1 Z'.property.2 hTor).app E) :=
   iff_of_eq (congrArg
     (fun t : upperTimes (tag08FA B S hS) (tag0E55 B S hS) p ⋙
-        (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull q' ⟶
-      (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull q ⋙
+        (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull q' ⟶
+      (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull q ⋙
         upperTimes (tag08FA B S hS) (tag0E55 B S hS) p' => IsIso (NatTrans.app t E))
     (upperTimesBeta_eq_quasicoherentDerivedRightAdjointBaseChangeMap sq hθ hTor))
 
@@ -199,7 +200,7 @@ theorem isIso_upperTimesBeta_app_of_isProper_unconditional {Y X X' Y' : Sp B S h
     (hXN : IsNoetherian B S hS hZ X.obj.1) (hX'N : IsNoetherian B S hS hZ X'.obj.1)
     (hf : IsProper B S hS f.hom.hom) (hfl : IsFlat B S hS f.hom.hom)
     (hfp : IsFinitePresentation B S hS f.hom.hom)
-    (hθ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+    (hθ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback sq)))
     (E : (Spaces.Dqc X.obj).FullSubcategory) :
     IsIso ((upperTimesBeta (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sq hθ).app E) :=
@@ -220,7 +221,7 @@ quasi-separated algebraic spaces. -/
 theorem betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap
     {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y}
     (sq : IsPullback g'.hom f'.hom f.hom g.hom)
-    (hθ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+    (hθ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
       (commSq_of_isPullback sq)))
     (hTor : TorIndependent Y.obj.2 X'.obj.2 X.obj.2 f.hom.hom g.hom.hom) :
     betaStructure (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S hS) sq hθ =
@@ -230,8 +231,8 @@ theorem betaStructure_eq_quasicoherentDerivedRightAdjointBaseChangeMap
         (pullStructureQcIso (tag08F4 B S hS) g.hom).hom :=
   congrArg
     (fun t : upperTimes (tag08FA B S hS) (tag0E55 B S hS) f ⋙
-        (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g' ⟶
-      (lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g ⋙
+        (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g' ⟶
+      (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull g ⋙
         upperTimes (tag08FA B S hS) (tag0E55 B S hS) f' =>
       NatTrans.app t (structureQcObj X.obj) ≫
         (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f').map
@@ -250,7 +251,7 @@ theorem isIso_upperTimesBeta_app_of_isProper_unconditional_nonVacuity (hZ : B.Co
     [IsLocallyNoetherian S] :
     ∃ (X : Sp B S hS hZ) (sq : IsPullback (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom
         (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom)
-      (hθ : IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
+      (hθ : IsIso ((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
         (commSq_of_isPullback sq))),
       IsNoetherian B S hS hZ X.obj.1 ∧ IsProper B S hS (𝟙 X : X ⟶ X).hom.hom ∧
       IsFlat B S hS (𝟙 X : X ⟶ X).hom.hom ∧ IsFinitePresentation B S hS (𝟙 X : X ⟶ X).hom.hom ∧

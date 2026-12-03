@@ -12,9 +12,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 * **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`): for `f : Y ⟶ X` a separated morphism of
   finite presentation between Noetherian algebraic spaces, `f^!(D^+_qc(X)) ⊆ D^+_qc(Y)`
-  (`lemma_5_14`).  Proved, as stated, for `f^! = Lj^* ∘ p^×` defined by **every** Nagata
+  (`exists_isGE_upperShriek_obj`).  Proved, as stated, for `f^! = Lj^* ∘ p^×` defined by **every**
+  Nagata
   compactification `f = p ∘ j`, and with a bound uniform in the object
-  (`lemma_5_14_uniform`: there is `N` with `f^!(D^{≥ c}) ⊆ D^{≥ c - N}` for every `c`).
+  (`exists_isGE_upperShriek_obj_uniform`: there is `N` with `f^!(D^{≥ c}) ⊆ D^{≥ c - N}` for every
+  `c`).
 
 ## Proof (GL26's)
 
@@ -76,7 +78,8 @@ variable {hZ} in
 /-- **Lemma 5.14, uniform form**: for a compactification `c : f = p ∘ j` with `X` quasi-compact
 and quasi-separated, there is `N` such that `f^! = Lj^* ∘ p^×` sends `D_qc(X) ∩ D^{≥ c}` into
 `D^{≥ c - N}` for every `c`. -/
-theorem lemma_5_14_uniform {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compactification f)
+theorem exists_isGE_upperShriek_obj_uniform {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c :
+    Compactification f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     ∃ N : ℤ, ∀ (E : (Dqc X).FullSubcategory) (a : ℤ), E.obj.IsGE a →
       ((upperShriek h08FA h08F4 h0E55 hqcs c hXqc hXqs).obj E).obj.IsGE (a - N) := by
@@ -92,11 +95,12 @@ variable {hZ} in
 morphism of finite presentation between Noetherian algebraic spaces.  Then
 `f^!(D^+_qc(X)) ⊆ D^+_qc(Y)`, for `f^! = Lj^* ∘ p^×` defined by any Nagata compactification
 `c : f = p ∘ j`. -/
-theorem lemma_5_14 {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
+theorem exists_isGE_upperShriek_obj {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom
+    hZ f)
     (c : Compactification f) (E : (Dqc X).FullSubcategory) (hE : ∃ a : ℤ, E.obj.IsGE a) :
     ∃ b : ℤ, ((upperShriek h08FA h08F4 h0E55 hqcs c hf.noetherian_target.1
       hf.noetherian_target.2.1).obj E).obj.IsGE b := by
-  obtain ⟨N, hN⟩ := lemma_5_14_uniform h08FA h08F4 h0E55 hqcs h08FAb htr hex c
+  obtain ⟨N, hN⟩ := exists_isGE_upperShriek_obj_uniform h08FA h08F4 h0E55 hqcs h08FAb htr hex c
     hf.noetherian_target.1 hf.noetherian_target.2.1
   obtain ⟨a, ha⟩ := hE
   exact ⟨a - N, hN E a ha⟩

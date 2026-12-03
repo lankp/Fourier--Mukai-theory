@@ -44,7 +44,8 @@ monoidal natural isomorphism (from `Mates.PullTensorCompInput`, AxiomMath's
 `smallEtaleDerivedPullbackTensorIso_comp`) is `BaseChangeAdjoints.isMonoidal_moduleCompIso_hom`,
 with `isMonoidal_pullComp_hom` (on `D(𝒪)`) and `isMonoidal_pullComp_qc` (on `D_qc`) in
 `Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`; `L(𝟙)^* ≅ 𝟭`, `R(𝟙)_* ≅ 𝟭` and `c_{f,g}` are
-monoidal in `Spaces/Mates/MonoidalPseudofunctor.lean` (`lemma_2_13_monoidal`); "closed" is `Spaces/Mates/MonoidalClosed.lean`; the lax monoidal
+monoidal in `Spaces/Mates/MonoidalPseudofunctor.lean` (`dqcPullPushData_isMonoidal`); "closed" is
+`Spaces/Mates/MonoidalClosed.lean`; the lax monoidal
 structure of `Rf_*` is
 Mathlib's `Adjunction.rightAdjointLaxMonoidal`, whose tensorator is the relative cup product
 (`BaseChangeAdjoints.pushPairing_eq_μ`), and the base change maps are monoidal for it

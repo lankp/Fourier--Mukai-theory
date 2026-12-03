@@ -12,7 +12,7 @@ import Spaces.Mates.Qcqs
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §7.2
 (`sec:base_change_morphisms`), for `D_qc` of quasi-compact quasi-separated algebraic spaces: the
-functors, adjunctions and pseudofunctoriality are those of `lemma_2_13 hZ h08F4 h08FA`
+functors, adjunctions and pseudofunctoriality are those of `dqcPullPushData hZ h08F4 h08FA`
 (`Spaces/Mates/Qcqs.lean`), the base change maps `θ_□`, `ξ_□`, `β_□` are those of
 `FourierMukai/Prelim/BaseChangeMates.lean` (`PullPushData.theta`, `.xi`, `.beta`) for it, and
 `f^×` is `Mates.upperTimes` (Stacks 0E55).
@@ -147,7 +147,7 @@ lemma commSq_of_isPullback (sq : IsPullback q'.hom p'.hom p.hom q.hom) : CommSq 
 /-- **`θ_□` on `D_qc` is invertible as soon as `θ_□` on `D(𝒪)` is invertible at the objects of
 `D_qc`**: for a commutative square of `Sp`, the base change map
 `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` (GL26 Lemma-Definition 7.13,
-for `lemma_2_13`) is componentwise the base change map of `D(𝒪)`
+for `dqcPullPushData`) is componentwise the base change map of `D(𝒪)`
 (`PullPseudofunctor.Restriction.theta_app_hom`), which is AxiomMath's
 `smallEtaleDerivedModuleBaseChangeMap` (`BaseChange.theta_app_eq_baseChangeMap`).  (The two
 spellings of `θ_□` on `D(𝒪)` are compared as natural transformations, `theta_spelling`; comparing
@@ -155,7 +155,7 @@ components makes the kernel unfold AxiomMath's derived functors.) -/
 theorem isIso_theta_of_forall_app (sq : CommSq p' q' q p)
     (h : ∀ E : D B S hS X.obj, Dqc X.obj E → IsIso (((tensorPullPushData B S hS).theta
       (PullPseudofunctor.Restriction.commSq_hom sq)).app E)) :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta sq) :=
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta sq) :=
   ((dqcRestriction hZ h08F4 h08FA).isIso_theta_iff sq).2
     fun (E : (pullPseudofunctor B S hS).obj X.obj)
       (hE : (dqcRestriction hZ h08F4 h08FA).prop X.obj E) =>
@@ -168,7 +168,7 @@ base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ 
 isomorphism.  Inputs: 08F4, 08FA (1), 08IR, 0D6D. -/
 theorem isIso_theta_of_torIndep (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) (hTor : TorIndep p.hom q.hom) :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) :=
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) :=
   isIso_theta_of_forall_app h08F4 h08FA _ fun E hE =>
     (congrArg IsIso (theta_app_eq_baseChangeMap hA _ sq.w E)).mpr
       (h08IR sq (isQcqsHom p).qc (isQcqsHom p).qs hTor E hE)
@@ -186,7 +186,7 @@ symmetry. -/
 theorem isIso_theta_of_isEtale (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (hTF : TorIndependentOfFlatInput B S hS) (hTS : TorIndependentSymmInput B S hS)
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) (hq : IsEtale B S hS q.hom.hom) :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) :=
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) :=
   isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq
     (hTS (hTF q.hom p.hom (isFlat_of_isEtale B S hS hq)))
 
@@ -195,7 +195,7 @@ theorem isIso_theta_of_isEtale (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeI
 theorem isIso_theta_of_isFlat (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (hTF : TorIndependentOfFlatInput B S hS) (hTS : TorIndependentSymmInput B S hS)
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) (hq : IsFlat B S hS q.hom.hom) :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) :=
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) :=
   isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq (hTS (hTF q.hom p.hom hq))
 
 variable (h0E55 : Duality.Tag0E55Input B S hS)
@@ -207,11 +207,13 @@ quasi-compact quasi-separated algebraic spaces, the `^*`-`_*` base change map
 `Rp_* ⊣ p^×` of Stacks 0E55) is.  This is Lemma 7.11 (1); no fibered or Tor hypothesis.
 Inputs: 08F4, 08FA (1), 0E55. -/
 theorem isIso_theta_iff_isIso_upperTimesXi (sq : CommSq p' q' q p) :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta sq) ↔
-      IsIso ((lemma_2_13 hZ h08F4 h08FA).xi sq (upperTimesAdj h08F4 h08FA h0E55 p)
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta sq) ↔
+      IsIso ((dqcPullPushData hZ h08F4 h08FA).xi sq (upperTimesAdj h08F4 h08FA h0E55 p)
         (upperTimesAdj h08F4 h08FA h0E55 p')) :=
-  ⟨fun h => @PullPushData.isIso_xi _ _ (lemma_2_13 hZ h08F4 h08FA) _ _ _ _ _ _ _ _ _ _ sq _ _ h,
-    fun h => @PullPushData.isIso_theta_of_isIso_xi _ _ (lemma_2_13 hZ h08F4 h08FA) _ _ _ _ _ _ _ _
+  ⟨fun h => @PullPushData.isIso_xi _ _ (dqcPullPushData hZ h08F4 h08FA) _ _ _ _ _ _ _ _ _ _ sq _ _
+      h,
+    fun h => @PullPushData.isIso_theta_of_isIso_xi _ _ (dqcPullPushData hZ h08F4 h08FA) _ _ _ _ _ _
+        _ _
       _ _ sq _ _ h⟩
 
 /-- **Lemma 7.20, (3) ⟹ (2)** (`lem:characterize_tor-independence`): for a fibered, Tor
@@ -219,7 +221,7 @@ independent square of quasi-compact quasi-separated algebraic spaces, the `_*`-`
 map `ξ_□ : Rq'_* (p')^× ⟶ p^× Rq_*` is an isomorphism. -/
 theorem isIso_upperTimesXi_of_torIndep (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (sq : IsPullback q'.hom p'.hom p.hom q.hom) (hTor : TorIndep p.hom q.hom) :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).xi (commSq_of_isPullback sq)
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).xi (commSq_of_isPullback sq)
       (upperTimesAdj h08F4 h08FA h0E55 p) (upperTimesAdj h08F4 h08FA h0E55 p')) :=
   (isIso_theta_iff_isIso_upperTimesXi h08F4 h08FA h0E55 _).1
     (isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq hTor)
@@ -235,7 +237,7 @@ from `torIndep_of_isIso_theta_of_chartData`); a premise of Lemma 7.21 (1) here. 
 def TorIndepOfIsIsoThetaStatement : Prop :=
   ∀ {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'} {q' : X' ⟶ X}
     (sq : IsPullback q'.hom p'.hom p.hom q.hom),
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) → TorIndep p.hom q.hom
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)) → TorIndep p.hom q.hom
 
 /-! ### Lemma 7.21: horizontal pasting -/
 
@@ -263,7 +265,7 @@ theorem isPullback_and_torIndep_vert_comp (h08IR : Tag08IRInput B S hS) (hA : Co
     IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom := by
   have := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sl hl
   have := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sr hr
-  have hrect := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sl)
+  have hrect := (dqcPullPushData hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sl)
     (commSq_of_isPullback sr)
   exact ⟨sl.paste_horiz sr,
     h720 (p := f) (q := h' ≫ h) (p' := f'') (q' := g' ≫ g) (sl.paste_horiz sr) hrect⟩
@@ -277,22 +279,23 @@ rectangle is, under `L(g' ≫ g)^* ≅ L(g')^* Lg^*` and `L(h' ≫ h)^* ≅ L(h'
 `(β_l Lh^*) ∘ (L(g')^* β_r)` (GL26 `eq:upper_star_upper_cross_hor_paste`).  The hypotheses hold for
 fibered Tor independent squares (`isPullback_and_torIndep_and_beta_vert_comp`). -/
 theorem beta_vert_comp_qc (sl : CommSq f'' g' h' f') (sr : CommSq f' g h f)
-    [IsIso ((lemma_2_13 hZ h08F4 h08FA).theta sl)] [IsIso ((lemma_2_13 hZ h08F4 h08FA).theta sr)]
-    [IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (sl.vert_comp sr))] :
-    (lemma_2_13 hZ h08F4 h08FA).beta (sl.vert_comp sr) (upperTimesAdj h08F4 h08FA h0E55 f)
+    [IsIso ((dqcPullPushData hZ h08F4 h08FA).theta sl)] [IsIso ((dqcPullPushData hZ h08F4
+        h08FA).theta sr)]
+    [IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (sl.vert_comp sr))] :
+    (dqcPullPushData hZ h08F4 h08FA).beta (sl.vert_comp sr) (upperTimesAdj h08F4 h08FA h0E55 f)
         (upperTimesAdj h08F4 h08FA h0E55 f'') =
-      whiskerLeft (upperTimes h08FA h0E55 f) ((lemma_2_13 hZ h08F4 h08FA).pullComp g' g).hom ≫
+      whiskerLeft (upperTimes h08FA h0E55 f) ((dqcPullPushData hZ h08F4 h08FA).pullComp g' g).hom ≫
         (Functor.associator _ _ _).inv ≫
-        whiskerRight ((lemma_2_13 hZ h08F4 h08FA).beta sr (upperTimesAdj h08F4 h08FA h0E55 f)
-          (upperTimesAdj h08F4 h08FA h0E55 f')) ((lemma_2_13 hZ h08F4 h08FA).pull g') ≫
+        whiskerRight ((dqcPullPushData hZ h08F4 h08FA).beta sr (upperTimesAdj h08F4 h08FA h0E55 f)
+          (upperTimesAdj h08F4 h08FA h0E55 f')) ((dqcPullPushData hZ h08F4 h08FA).pull g') ≫
         (Functor.associator _ _ _).hom ≫
-        whiskerLeft ((lemma_2_13 hZ h08F4 h08FA).pull h)
-          ((lemma_2_13 hZ h08F4 h08FA).beta sl (upperTimesAdj h08F4 h08FA h0E55 f')
+        whiskerLeft ((dqcPullPushData hZ h08F4 h08FA).pull h)
+          ((dqcPullPushData hZ h08F4 h08FA).beta sl (upperTimesAdj h08F4 h08FA h0E55 f')
             (upperTimesAdj h08F4 h08FA h0E55 f'')) ≫
         (Functor.associator _ _ _).inv ≫
-        whiskerRight ((lemma_2_13 hZ h08F4 h08FA).pullComp h' h).inv
+        whiskerRight ((dqcPullPushData hZ h08F4 h08FA).pullComp h' h).inv
           (upperTimes h08FA h0E55 f'') :=
-  (lemma_2_13 hZ h08F4 h08FA).beta_vert_comp sl sr _ _ _
+  (dqcPullPushData hZ h08F4 h08FA).beta_vert_comp sl sr _ _ _
 
 /-- **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`): for a commutative diagram of
 quasi-compact quasi-separated algebraic spaces
@@ -317,32 +320,32 @@ theorem isPullback_and_torIndep_and_beta_vert_comp (h08IR : Tag08IRInput B S hS)
     (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)
     (hl : TorIndep f'.hom h'.hom) (hr : TorIndep f.hom h.hom) :
     (IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom) ∧
-      ∃ (_ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sl)))
-        (_ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sr)))
-        (_ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta
+      ∃ (_ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sl)))
+        (_ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sr)))
+        (_ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta
           ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr)))),
-        (lemma_2_13 hZ h08F4 h08FA).beta
+        (dqcPullPushData hZ h08F4 h08FA).beta
             ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr))
             (upperTimesAdj h08F4 h08FA h0E55 f) (upperTimesAdj h08F4 h08FA h0E55 f'') =
           whiskerLeft (upperTimes h08FA h0E55 f)
-              ((lemma_2_13 hZ h08F4 h08FA).pullComp g' g).hom ≫
+              ((dqcPullPushData hZ h08F4 h08FA).pullComp g' g).hom ≫
             (Functor.associator _ _ _).inv ≫
-            whiskerRight ((lemma_2_13 hZ h08F4 h08FA).beta (commSq_of_isPullback sr)
+            whiskerRight ((dqcPullPushData hZ h08F4 h08FA).beta (commSq_of_isPullback sr)
               (upperTimesAdj h08F4 h08FA h0E55 f) (upperTimesAdj h08F4 h08FA h0E55 f'))
-              ((lemma_2_13 hZ h08F4 h08FA).pull g') ≫
+              ((dqcPullPushData hZ h08F4 h08FA).pull g') ≫
             (Functor.associator _ _ _).hom ≫
-            whiskerLeft ((lemma_2_13 hZ h08F4 h08FA).pull h)
-              ((lemma_2_13 hZ h08F4 h08FA).beta (commSq_of_isPullback sl)
+            whiskerLeft ((dqcPullPushData hZ h08F4 h08FA).pull h)
+              ((dqcPullPushData hZ h08F4 h08FA).beta (commSq_of_isPullback sl)
                 (upperTimesAdj h08F4 h08FA h0E55 f') (upperTimesAdj h08F4 h08FA h0E55 f'')) ≫
             (Functor.associator _ _ _).inv ≫
-            whiskerRight ((lemma_2_13 hZ h08F4 h08FA).pullComp h' h).inv
+            whiskerRight ((dqcPullPushData hZ h08F4 h08FA).pullComp h' h).inv
               (upperTimes h08FA h0E55 f'') := by
   have h1 := isPullback_and_torIndep_vert_comp h08F4 h08FA h08IR hA h720 sl sr hl hr
   have hl' := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sl hl
   have hr' := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sr hr
-  have hrect : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta
+  have hrect : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta
       ((commSq_of_isPullback sl).vert_comp (commSq_of_isPullback sr))) :=
-    (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sl)
+    (dqcPullPushData hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sl)
       (commSq_of_isPullback sr)
   exact ⟨h1, hl', hr', hrect,
     beta_vert_comp_qc h08F4 h08FA h0E55 (commSq_of_isPullback sl) (commSq_of_isPullback sr)⟩

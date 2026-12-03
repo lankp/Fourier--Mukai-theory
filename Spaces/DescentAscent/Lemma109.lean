@@ -77,7 +77,8 @@ Tagged AxiomMath inputs (all of `Spaces/AxiomMathInputs.lean` conventions); `h31
 ## Non-vacuity
 
 The hypotheses on `K` are satisfied by the zero kernel (`Dbcoh/NonVacuity.lean`,
-`nonVacuity_lemma_6_14`); compact generators exist (`BoxGeneration.exists_isCompactGeneratorQc`).
+`nonVacuity_fibreTransform_preserves_dbCoh_and_perf`); compact generators exist
+(`BoxGeneration.exists_isCompactGeneratorQc`).
 -/
 
 noncomputable section
@@ -246,7 +247,9 @@ theorem transform_isCompactAb (hY₁ : IsNoetherianSpace hZ Y₁) (hY₂ : IsNoe
         hqc hqs K).obj A) := by
   rw [isCompactAb_iff_perf h09M8 hY₁.1 hY₁.2.1] at hA
   rw [isCompactAb_iff_perf h09M8 hY₂.1 hY₂.2.1]
-  exact proposition_5_6_mp f₁ f₂ hpp (lemma_5_7_of_proposition_3_12 h312 h08IKp h08GK hps hft hpt
+  exact perf_transformOver_obj_of_isQuasiPerfect_snd f₁ f₂ hpp
+      (isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IKp h08GK hps hft
+      hpt
     h08FA h08F5 h08FAb hPq h08IN hO hLE hGE hGEt hLEt hZ (pullback.snd f₁ f₂) hY₂ hW
     (isProperHom_snd hf₁) hKpc h2) A.obj hA
 
@@ -347,7 +350,8 @@ theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_core (hS' : IsNoetherianSpace hZ S') (hY
   have hFc := transform_isCompactAb h09M8 h312 h08F4 h08F5 h08IKp hPq hpt h08GK hps hft h08FA
     h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hY₁ hY₂ hW hf₁ hp₂.qc hp₂.qs Kq hKpc h2
   have hDb : ∀ A, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ K).obj A) :=
-    proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps
+    transformOver_preserves_dbCoh_of_isRelativelyPerfect h08F4 h08F5 h08H4 h08IK hPq h08HP h073B
+        hqcs hiso hle hpt hN h08GK hps
       hft hZ f₁ f₂ hS' hf₁ hf₂ hKq hKpc h1
   obtain ⟨G₁, hG₁c, hG₁⟩ := exists_compactGenerator h06 hsuppT h0AEC h0AED h09M8 hY₁.1 hY₁.2.1
   obtain ⟨G₂, hG₂c, hG₂⟩ := exists_compactGenerator h06 hsuppT h0AEC h0AED h09M8 hY₂.1 hY₂.2.1

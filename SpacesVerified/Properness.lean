@@ -100,11 +100,13 @@ variable {B S hS}
 
 /-- **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`), unconditional, as stated: for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and a pseudo-coherent `E ∈ D_qc(Y)`, if `E`
-is `f`-perfect then `E` is `f`-quasi-perfect (`Spaces.Properness.lemma_5_7_statement` with
+is `f`-perfect then `E` is `f`-quasi-perfect
+(`Spaces.Properness.isQuasiPerfect_of_isRelativelyPerfect` with
 Proposition 3.12, (3) ⇒ (1) and every input proved). -/
 @[paper GL26 "lem:f_perf_implies_perf_preserved"]
 theorem gl26_lemma_5_7_unconditional : Lemma57Statement (B := B) (S := S) (hS := hS) :=
-  lemma_5_7_statement (@proposition_3_12_3_1_unconditional B S hS) (properness08IK B S hS)
+  isQuasiPerfect_of_isRelativelyPerfect (@proposition_3_12_3_1_unconditional B S hS) (properness08IK
+      B S hS)
     (properness08GK B S hS) (properFiniteTypeSupport B S hS) (coherentFiniteType B S hS)
     (perfectTensorPseudoCoherent B S hS) (tag08FA B S hS) (tag08F5 B S hS)
     (tag08FABound B S hS) (perfectQcoh B S hS) (tag08IN B S hS) (structureSheafQcoh B S hS)
@@ -122,7 +124,8 @@ attribute [local instance] isTriangulated_qcohDerived' isTriangulated_support'
 /-- **Lemma 6.1** (`lem:boundedness_via_coaisle`), unconditional: for `X` quasi-compact
 quasi-separated, `T ⊆ |X|` closed with quasi-compact complement, `G` a compact generator of
 `D_{qc,T}(X)` and `E ∈ D_{qc,T}(X)`, `E` is bounded below iff `Hom(G[t], E) = 0` for all
-`t ≫ 0` (`Spaces.Properness.lemma_6_1` with every input proved; the triangulated-subcategory
+`t ≫ 0` (`Spaces.Properness.exists_isGE_iff_hom_shift_eq_zero` with every input proved; the
+triangulated-subcategory
 instances are those of `SpacesVerified/Supported.lean`). -/
 @[paper GL26 "lem:boundedness_via_coaisle" "(main claim)"]
 theorem lemma_6_1_unconditional (X : AlgebraicSpaces B S hS)
@@ -132,12 +135,14 @@ theorem lemma_6_1_unconditional (X : AlgebraicSpaces B S hS)
     (G : DqcZ X T) (hGc : IsCompactObject.{u} G) (hGg : IsPaperGenerator G) (E : DqcZ X T) :
     (∃ a : ℤ, (stdT X T).IsGE E a) ↔
       ∃ i : ℤ, 0 ≤ i ∧ ∀ t : ℤ, i ≤ t → ∀ f : G⟦t⟧ ⟶ E, f = 0 :=
-  lemma_6_1 X T (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S hS) (stepInputs B S hS)
+  exists_isGE_iff_hom_shift_eq_zero X T (tag08F3 B S hS) (supportedDirectSums B S hS) (tag0GFD B S
+      hS) (stepInputs B S hS)
     (perfectQcohSupported B S hS) hXqc hZ hXqs hT hTc G hGc hGg E
 
 /-- **Lemma 6.1** (`lem:boundedness_via_coaisle`), the `D^-` clause, unconditional: for `X`
 quasi-compact quasi-separated, `G` a compact generator of `D_qc(X)` and `E ∈ D_qc(X)`, `E` is
-bounded above iff `Hom(G[-t], E) = 0` for all `t ≫ 0` (`Spaces.Properness.lemma_6_1_minus` with
+bounded above iff `Hom(G[-t], E) = 0` for all `t ≫ 0`
+(`Spaces.Properness.exists_isLE_iff_hom_shift_neg_eq_zero` with
 every input proved). -/
 @[paper GL26 "lem:boundedness_via_coaisle" "(last claim)"]
 theorem lemma_6_1_minus_unconditional (X : AlgebraicSpaces B S hS)
@@ -147,7 +152,8 @@ theorem lemma_6_1_minus_unconditional (X : AlgebraicSpaces B S hS)
     (E : DqcZ X Set.univ) :
     (∃ b : ℤ, (stdT X Set.univ).IsLE E b) ↔
       ∃ i : ℤ, 0 ≤ i ∧ ∀ t : ℤ, i ≤ t → ∀ f : G⟦-t⟧ ⟶ E, f = 0 :=
-  lemma_6_1_minus X (tag0AED B S hS) (tag0GFD B S hS) (tag0GFH B S hS) (tag09MB B S hS) hXqc hZ
+  exists_isLE_iff_hom_shift_neg_eq_zero X (tag0AED B S hS) (tag0GFD B S hS) (tag0GFH B S hS)
+      (tag09MB B S hS) hXqc hZ
     hXqs G hGc hGg E
 
 end Lemma61
@@ -157,12 +163,14 @@ end Lemma61
 /-- **Proposition 6.2** (`prop:stacky_all_coincide`), forward implication with the boundedness,
 unconditional: for a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and an
 `f`-perfect `E ∈ D^-_coh(Y)`, `E` is `f`-quasi-perfect and lies in `D^b_coh(Y)`
-(`Spaces.Properness.proposition_6_2_mp_of_proposition_3_12` with every input proved). -/
+(`Spaces.Properness.isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded`
+with every input proved). -/
 theorem proposition_6_2_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
     (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) {E : D B S hS Y} (hE : DminusCoh Y E)
     (hrp : Spaces.IsRelativelyPerfect f E) : IsQuasiPerfect f E ∧ DbCoh Y E :=
-  proposition_6_2_mp_of_proposition_3_12 (@proposition_3_12_3_1_unconditional B S hS)
+  isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded
+      (@proposition_3_12_3_1_unconditional B S hS)
     (properness08IK B S hS) (properness08GK B S hS) (properFiniteTypeSupport B S hS)
     (coherentFiniteType B S hS) (perfectTensorPseudoCoherent B S hS) (tag08FA B S hS)
     (tag08F5 B S hS) (tag08FABound B S hS) (perfectQcoh B S hS) (tag08IN B S hS)

@@ -178,7 +178,8 @@ theorem dplusCoh_pull_chart_upperShriek {Y' : AlgebraicSpaces B S hS} {TU : BigF
 /-- **GL26 Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`), over algebraic spaces: for a
 separated morphism of finite presentation `f : Y ⟶ X` of Noetherian algebraic spaces and any
 compactification `c` of `f`, `f^! = Lj^*p^×` maps `D^+_coh(X)` into `D^+_coh(Y)`.  This is
-exactly `Reflexive.Lemma515Statement` (the premise of GL26 Lemma 8.5, `lemma_8_5`).
+exactly `Reflexive.Lemma515Statement` (the premise of GL26 Lemma 8.5,
+`isIso_reflexMap_and_isDerivedReflexive_upperShriek`).
 
 Proof (the paper's): `s : U ⟶ X` an affine étale chart, surjective; `Y' = Y ×_X U`; `t : V ⟶ Y'`
 an affine étale chart, surjective.  `Ls'^*f^!E ≅ f'^!Ls^*E` (Lemma 2.23, `lemma_2_23_shriek_etale`),

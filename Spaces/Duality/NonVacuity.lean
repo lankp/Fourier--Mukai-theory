@@ -15,8 +15,9 @@ the identity of the base space `S` is
   `𝟙 = 𝟙 ∘ 𝟙` (`Compactification.ofIsProper`; an identity is an open immersion,
   `isOpenImmersion_of_isIso'`, AxiomMath's proof reproduced),
 
-so the hypotheses of **Lemma 2.22** (`lem:neeman187`, `lemma_2_22`) are jointly satisfiable
-(`lemma_2_22_hypotheses_satisfiable`).
+so the hypotheses of **Lemma 2.22** (`lem:neeman187`,
+`nonempty_upperTimes_iso_upperShriek_of_isProperHom`) are jointly satisfiable
+(`nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable`).
 
 The tagged inputs used (`Statements.Tag06LTInput`, `IsQuasiCompactOfIsIsoInput`,
 `UniversallyClosedOfIsIsoInput`, `AffineQuasiSeparatedInput`) are AxiomMath theorems
@@ -75,7 +76,7 @@ variable (B S hS) in
 /-- **The hypotheses of Lemma 2.22 are jointly satisfiable**: over an affine, locally Noetherian
 base scheme `S`, the identity of the base space is a proper 1-morphism of
 `(Sp/S)_{Noeth,sep,fp}` with a Nagata compactification. -/
-theorem lemma_2_22_hypotheses_satisfiable (h06LT : Tag06LTInput B S hS)
+theorem nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable (h06LT : Tag06LTInput B S hS)
     (hqc : IsQuasiCompactOfIsIsoInput B S hS) (huc : UniversallyClosedOfIsIsoInput B S hS)
     (hqs : AffineQuasiSeparatedInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsLocallyNoetherian S] :
@@ -92,6 +93,6 @@ example (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of
     (hZ : B.Contains (⊤_ Scheme.{u})) :
     IsNoethSepFpHom hZ (𝟙 (baseSpace B _ hk)) ∧ IsProperHom (𝟙 (baseSpace B _ hk)) ∧
       Nonempty (Compactification (𝟙 (baseSpace B _ hk))) :=
-  lemma_2_22_hypotheses_satisfiable B _ hk h06LT hqc huc hqs hZ
+  nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B _ hk h06LT hqc huc hqs hZ
 
 end RelativeFM.Spaces.Duality

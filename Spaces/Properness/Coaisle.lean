@@ -20,9 +20,11 @@ there is `i ≥ 0` with `Hom(G[-t], E) = 0` for all `t ≥ i`.
 
 ## What is proved
 
-* `lemma_6_1`: the equivalence (1) ⟺ (2), for **every** closed `Z` with quasi-compact
+* `exists_isGE_iff_hom_shift_eq_zero`: the equivalence (1) ⟺ (2), for **every** closed `Z` with
+  quasi-compact
   complement, as stated.
-* `lemma_6_1_minus`: the `D^-` clause, for `Z = |X|` (GL26 writes `D^-_qc(X)`).
+* `exists_isLE_iff_hom_shift_neg_eq_zero`: the `D^-` clause, for `Z = |X|` (GL26 writes
+  `D^-_qc(X)`).
 
 ## Proofs
 
@@ -166,7 +168,8 @@ quasi-compact quasi-separated algebraic space, `Z ⊆ |X|` closed with quasi-com
 `G` a compact generator of `D_{qc,Z}(X)`.  For `E ∈ D_{qc,Z}(X)`: `E ∈ D^+_{qc,Z}(X)` iff there is
 `i ≥ 0` with `Hom(G[t], E) = 0` for every `t ≥ i`.  GL26's statement, for every such `Z`; the
 proof is GL26's (module docstring), through GL26 Lemma A.9. -/
-theorem lemma_6_1 (h08F3 : Tag08F3Input B S hS) (hsum : SupportedDirectSumsInput B S hS)
+theorem exists_isGE_iff_hom_shift_eq_zero (h08F3 : Tag08F3Input B S hS) (hsum :
+    SupportedDirectSumsInput B S hS)
     (h0GFD : Tag0GFDInput B S hS) (I : StepInputs B S hS) (hPQ : PerfectQcohInput B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -226,7 +229,8 @@ theorem homShiftNeg_eq_zero_of_isLE (h09MB : LP26.Tag09MBInput B S hS)
 0GFH): for `X` quasi-compact quasi-separated, `G` a compact generator of `D_qc(X)` (as
 `D_{qc,|X|}(X)`) and `E ∈ D_qc(X)`: `E ∈ D^-_qc(X)` iff there is `i ≥ 0` with `Hom(G[-t], E) = 0`
 for every `t ≥ i`.  Proof: module docstring (Stacks 09MB, and 0GFH for the converse). -/
-theorem lemma_6_1_minus (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B S hS)
+theorem exists_isLE_iff_hom_shift_neg_eq_zero (h0AED : Tag0AEDInput B S hS) (h0GFD : Tag0GFDInput B
+    S hS)
     (h0GFH : QuasiPerfect.Tag0GFHInput B S hS) (h09MB : LP26.Tag09MBInput B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)

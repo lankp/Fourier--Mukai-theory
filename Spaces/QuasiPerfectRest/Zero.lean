@@ -10,7 +10,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 * **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): let `f : Y ⟶ X` be a morphism of
   quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`.  Then
-  `E ∈ D_qc(Y)` is zero iff `Rf_*(E ⊗^L P) ≅ 0` (`lemma_5_13`).  Proved, as stated.
+  `E ∈ D_qc(Y)` is zero iff `Rf_*(E ⊗^L P) ≅ 0` (`isZero_iff_isZero_push_tensorObj`).  Proved, as
+  stated.
 
 ## Proof
 
@@ -146,7 +147,8 @@ include h06 hsuppT h0AED h0GFD h09M8 hPq in
 /-- **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): let `f : Y ⟶ X` be a morphism of
 quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`.  Then
 `E ∈ D_qc(Y)` is zero iff `Rf_*(E ⊗^L P) ≅ 0`. -/
-theorem lemma_5_13 (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
+theorem isZero_iff_isZero_push_tensorObj (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B
+    S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (P : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) (hP : IsCompactGeneratorQc P)
     (E : D B S hS Y) (hE : Dqc Y E) :

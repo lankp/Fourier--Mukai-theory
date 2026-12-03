@@ -26,7 +26,8 @@ to `quasicoherentDerivedPushforward` and the input's `hR` are equal by proof irr
 
 Then **Lemma 2.22** (`lem:neeman187`) with every input proved: `lemma_2_22_unconditional`; for a
 proper 1-morphism `f` of `(Sp/S)_{Noeth,sep,fp}` and any Nagata compactification `c` of `f`,
-`f^× ≅ f^!` on `D_qc`.  Its statement is that of `Spaces.Duality.lemma_2_22`.  Non-vacuity:
+`f^× ≅ f^!` on `D_qc`.  Its statement is that of
+`Spaces.Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`.  Non-vacuity:
 `lemma_2_22_hypotheses_satisfiable_unconditional`.
 -/
 
@@ -63,7 +64,8 @@ variable {B S hS}
 /-- **Lemma 2.22** (`lem:neeman187`), unconditional: let `f : Y ⟶ X` be a 1-morphism of
 `(Sp/S)_{Noeth,sep,fp}`.  If `f` is proper, there is an isomorphism `f^× ≅ f^!` on `D_qc`, for
 `f^! = Lj^* ∘ p^×` defined by any Nagata compactification `f = p ∘ j`
-(`Spaces.Duality.lemma_2_22` with its thirteen inputs proved). -/
+(`Spaces.Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom` with its thirteen inputs
+proved). -/
 @[paper GL26 "lem:neeman187"]
 theorem lemma_2_22_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
@@ -71,7 +73,8 @@ theorem lemma_2_22_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     Nonempty (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf.isQcqsHom ≅
       upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS) (quasiCompactSource B S hS)
         c hf.noetherian_target.1 hf.noetherian_target.2.1) :=
-  Duality.lemma_2_22 (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
+  Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom (tag08FA B S hS) (tag08F4 B S hS)
+      (tag0E55 B S hS)
     (quasiCompactSource B S hS) (tag04NX B S hS) (tag073B B S hS) (openImmersionCounit B S hS)
     (etaleRestrictionSupport B S hS) (supportTriangulated B S hS) (edsOfComplSubset B S hS)
     (tag08GGUnit B S hS) (pullbackDisjoint B S hS) (tag0AFJ B S hS) hf hfp c
@@ -79,13 +82,15 @@ theorem lemma_2_22_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
 variable (B S hS) in
 /-- **Non-vacuity of Lemma 2.22**, unconditional: over an affine, locally Noetherian base scheme
 `S`, the identity of the base space is a proper 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a
-Nagata compactification (`Spaces.Duality.lemma_2_22_hypotheses_satisfiable` with its inputs
+Nagata compactification (`Spaces.Duality.nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable`
+with its inputs
 proved). -/
 theorem lemma_2_22_hypotheses_satisfiable_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     [IsAffine S] [IsLocallyNoetherian S] :
     IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS)) ∧ Statements.IsProperHom (𝟙 (baseSpace B S hS)) ∧
       Nonempty (Compactification (𝟙 (baseSpace B S hS))) :=
-  Duality.lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS) (isQuasiCompactOfIsIso B S hS)
+  Duality.nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B S hS (tag06LT B S hS)
+      (isQuasiCompactOfIsIso B S hS)
     (universallyClosedOfIsIso B S hS) (affineQuasiSeparated B S hS) hZ
 
 end RelativeFM.SpacesVerified

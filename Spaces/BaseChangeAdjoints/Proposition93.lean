@@ -23,7 +23,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   proved as
   `isIso_relativeDualBaseChange_of_pullbackCompactGenerator` from Lemma A.7 and Lemma 5.7,
   `Lemma92.lean`) and the proved **Proposition 5.12**
-  (`QuasiPerfectRest.proposition_5_12`):
+  (`QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`):
   `baseChangeTransformAdjOfIsIso` with both premises discharged.  The geometric hypotheses are those
   under which
   Lemma 9.2 applies, together with `L(t')^*K` being `g'₁`-quasi-perfect (GL26: from Theorem 6.16,
@@ -43,7 +43,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`, `Reflexive.Lemma515Statement`, proved in
   `SpacesVerified`, `lemma_5_15`), and
 * **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
-  `Reflexive.lemma_5_3_pseudoCoherentStatement`),
+  `Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement`),
   proved in `SpacesVerified` (`lemma_5_3_pseudoCoherent_unconditional`, whose binders these are)
   but not in `Spaces`.
 
@@ -52,7 +52,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 GL26's ("the second claim follows from Lemmas 5.15 and 5.3").  Put `p = f'₁ : Y₁ ×_S Y₂ ⟶ Y₂`,
 proper (Stacks 04WP), between Noetherian spaces, hence separated of finite presentation (Stacks
 06G4, AxiomMath's `isFinitePresentation_of_isFiniteType`).  `K` is `p`-quasi-perfect (Proposition
-6.2, `Properness.proposition_6_2`, and Stacks 08IK).  With the trivial compactification `p = p ∘ 𝟙`,
+6.2, `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`, and Stacks 08IK).  With the
+trivial compactification `p = p ∘ 𝟙`,
 Lemma 2.22 gives `p^×𝒪 ≅ p^!𝒪`, which lies in `D^+_coh` by Lemma 5.15 (`𝒪_{Y₂}` is coherent, Stacks
 07UB).  Lemma 5.3 (2) and (3) give `R𝓗om(K, p^×𝒪) ∈ D^b_coh`, and Lemma 2.11 (the counit of the
 coherator is invertible on `D_qc`) carries this to `𝐑𝓗om(K, p^×𝒪)`.
@@ -120,7 +121,7 @@ theorem dbCoh_qcHom_upperTimes_structure
     (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4
       h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
-      Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)
+      Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO)
     {hZ : B.Contains (⊤_ Scheme.{u})} {W X : AlgebraicSpaces B S hS} (p : W ⟶ X)
     (hX : IsNoetherianSpace hZ X) (hW : IsNoetherianSpace hZ W) (hpp : IsProperHom p)
     (hp : IsQcqsHom hZ p) {Q : D B S hS W ⥤ (Dqc W).FullSubcategory} (adjW : (Dqc W).ι ⊣ Q)
@@ -131,7 +132,8 @@ theorem dbCoh_qcHom_upperTimes_structure
   have hpN := isNoethSepFpHom_of_isProperHom hZ hW hX hpp
   let c := Compactification.ofIsProper p hpp
   -- `p^×𝒪 ≅ p^!𝒪` (Lemma 2.22) lies in `D^+_coh` (Lemma 5.15)
-  obtain ⟨e⟩ := lemma_2_22 h08FA h08F4 h0E55 hqcs h04NX h073B hcounit hres hsuppT hEDS h08GGu
+  obtain ⟨e⟩ := nonempty_upperTimes_iso_upperShriek_of_isProperHom h08FA h08F4 h0E55 hqcs h04NX
+      h073B hcounit hres hsuppT hEDS h08GGu
     hdisj h0AFJ hpN hpp c
   let O := QuasiPerfectRest.structureQcObj X
   let ω := (upperTimes h08FA h0E55 p hp).obj O
@@ -143,7 +145,8 @@ theorem dbCoh_qcHom_upperTimes_structure
     (h62 hZ _ hX hW hpp E.obj (dminusCoh_of_isPseudoCoherent h08IKp hZ hW E.property hEpc)).1.1 hErp
   -- `R𝓗om(E, p^×𝒪) ∈ D^b_coh` (Lemma 5.3 (2), (3))
   have hDb : Dbqc _ (sheafHomObj E.obj ω.obj) :=
-    QuasiPerfect.lemma_5_3_bounded h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH
+    QuasiPerfect.dbqc_sheafHomObj_upperTimes_structureSheafQc h08FA h0E55 h08F5 h0A8A h08FAb htr hPq
+        h09M8 h09MB hbd h0GFH
       h0GFI hO p hp hX.1 hqp hEpc
   have hDpc : IsPseudoCoherent _ (sheafHomObj E.obj ω.obj) := h53 hZ p hp hX.1 hqp hEpc hW hω.2
   -- Lemma 2.11: `i𝐑𝓗om(E, p^×𝒪) ≅ R𝓗om(E, p^×𝒪)`
@@ -163,7 +166,7 @@ theorem rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent
     (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4
       h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
-      Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO) :
+      Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO) :
     RightAdjointKernelBoundedPseudoCoherentStatement h08FA h0E55 := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ _ hf₂ _ K hKpc hKrp hp Q adjZ
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
@@ -200,7 +203,7 @@ theorem rightAdjointPreservesDbCoh_of_upperShriekCoherent
     (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Reflexive.Lemma515Statement hZ h08FA h08F4
       h0E55 hqcs)
     (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
-      Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO) :
+      Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO) :
     RightAdjointPreservesDbCohStatement B S hS :=
   rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (hassoc := hassoc) (hbraid := hbraid)
       (h08F4 := h08F4) (h08F5 := h08F5)
@@ -233,7 +236,7 @@ variable {hZ : B.Contains (⊤_ Scheme.{u})}
 
 variable {Y X X' Y' W : Mates.Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X} {f' : Y' ⟶ X'} {g' : Y' ⟶ Y}
   (sq : IsPullback g'.hom f'.hom f.hom g.hom)
-  (hθ : IsIso ((Mates.lemma_2_13 hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)))
+  (hθ : IsIso ((Mates.dqcPullPushData hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)))
   {QY : D B S hS Y.obj ⥤ (Dqc Y.obj).FullSubcategory} (adjY : (Dqc Y.obj).ι ⊣ QY)
   {QY' : D B S hS Y'.obj ⥤ (Dqc Y'.obj).FullSubcategory} (adjY' : (Dqc Y'.obj).ι ⊣ QY')
   (q : Y' ⟶ W) (K : (Dqc Y.obj).FullSubcategory)
@@ -268,7 +271,8 @@ def baseChangeTransformAdjOfRelativeDualBaseChange (h92 : RelativeDualBaseChange
   baseChangeTransformAdjOfIsIso hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 sq hθ adjY adjY' q K
     (h92 hZ sq hXN hYN hX'N hY'N hfp hfl hg hθ adjY adjY' K hK hKrp)
     (fun A => by
-      haveI := QuasiPerfectRest.proposition_5_12 (hassoc := hassoc) (hbraid := hbraid)
+      haveI := QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (hassoc :=
+          hassoc) (hbraid := hbraid)
         (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55) (h08IN := h08IN)
         (hT := hT) (h0A8A := h0A8A) (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8)
         (hsuppT := hsuppT) (h0AEC := h0AEC) (h0AED := h0AED) (hPq := hPq) f'.hom

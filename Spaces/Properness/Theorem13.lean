@@ -20,7 +20,8 @@ are equivalent:
 
 * `isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`,
   `dbCoh_tensorObj_pull_of_isRelativelyPerfect`: (1) ⇔ (3) and (1) ⇒ (2), from
-  Proposition 6.2 (`h62 : Proposition62Statement`, proved: `proposition_6_2`,
+  Proposition 6.2 (`h62 : Proposition62Statement`, proved:
+  `isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`,
   `Spaces/Properness/Converse.lean`) and tagged AxiomMath inputs.
 * `isQuasiPerfect_of_dbCoh_tensor`: (2) ⇒ (3), **conditional on `ClosedPointResidueStatement`**
   (below), by GL26's proof.
@@ -63,7 +64,8 @@ is the separate argument above.
 
 ## Non-vacuity
 
-`Spaces/Properness/NonVacuity.lean` (`lemma_5_7_nonVacuity`): a Noetherian base, `f = 𝟙` proper,
+`Spaces/Properness/NonVacuity.lean` (`isQuasiPerfect_of_isRelativelyPerfect_nonVacuity`): a
+Noetherian base, `f = 𝟙` proper,
 `E = 0` pseudo-coherent.
 -/
 
@@ -121,7 +123,8 @@ variable (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
 include h62 h08IK in
 /-- **Theorem 1.3, (1) ⇔ (3)** (`thm:stacky_all_coincide`): for a proper morphism `f : Y ⟶ X` of
 Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is `f`-perfect iff it is
-`f`-quasi-perfect.  This is Proposition 6.2 (`h62`, proved by `proposition_6_2`), a pseudo-coherent
+`f`-quasi-perfect.  This is Proposition 6.2 (`h62`, proved by
+`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), a pseudo-coherent
 object of `D_qc(Y)` being in `D^-_coh(Y)` (Stacks 08IK). -/
 theorem isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent (hX : IsNoetherianSpace hZ X) (hY
     : IsNoetherianSpace hZ Y)
@@ -164,7 +167,7 @@ theorem isQuasiPerfect_of_dbCoh_tensor (hX : IsNoetherianSpace hZ X)
     Perfectness.dbqc_of_iso (((tensor Y).obj E).mapIso (pullUnitIso f) ≪≫
       (smallEtaleDerivedTensorProduct B S hS Y).unitIso E) (h2 _ hOc).1
   -- `M = Rf_*(E ⊗^L Q) ∈ D^b_coh(X)`
-  have hQf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hQ
+  have hQf := hasFiniteFlatDimension_of_perf hPq h08F5 hGEt hLEt hY.1 hQ
   let bE : tensorObj Q E ≅ tensorObj E Q := ((tensorBraiding Y).app E).app Q |>.symm
   have hMY : DbCoh Y (tensorObj E Q) :=
     ⟨Perfectness.dbqc_of_iso bE (hQf.2 E hEb), isPseudoCoherent_of_iso bE (hpt (Z := Y) Q E hQ hEpc)⟩
@@ -175,7 +178,7 @@ theorem isQuasiPerfect_of_dbCoh_tensor (hX : IsNoetherianSpace hZ X)
   refine ⟨x, hx, ?_⟩
   -- condition (3) of Proposition 3.12 for `M` at `x`, then Lemma 3.3
   have hA : Dbqc X ((push x.hom).obj (unitD x.space)) :=
-    lemma_3_1_structureSheaf h08FA hLE hGE hO hZ hX.2.1 x
+    dbqc_push_representative_unitD h08FA hLE hGE hO hZ hX.2.1 x
   let L := (pull f).obj ((push x.hom).obj (unitD x.space))
   have h₁ : Dbqc Y (tensorObj E L) := (h2 _ ⟨hA, hxc⟩).1
   have h₂ : Dbqc Y (tensorObj Q (tensorObj E L)) := hQf.2 _ h₁
@@ -183,9 +186,10 @@ theorem isQuasiPerfect_of_dbCoh_tensor (hX : IsNoetherianSpace hZ X)
     ((tensor Y).flip.obj L).mapIso (((tensorBraiding Y).app E).app Q) ≪≫
       (tensorAssoc E L).app Q
   have h₃ : Dbqc Y (tensorObj (tensorObj E Q) L) := Perfectness.dbqc_of_iso e₁.symm h₂
-  have h₄ := lemma_4_3 h08FA h08FAb f hfqc hfqs hX.1 h₃
+  have h₄ := dbqc_push_of_isQuasiCompact_of_isQuasiSeparated h08FA h08FAb f hfqc hfqs hX.1 h₃
   have := h08IN f hfqc hfqs (tensorObj E Q) hMY.1.2 _ hA.2
-  exact lemma_3_3 h08F4 h08IN hcons hLE hGE hO hZ hX.2.1 x hM.1.2
+  exact dbqc_pull_representative_of_dbqc_tensorObj_push h08F4 h08IN hcons hLE hGE hO hZ hX.2.1 x
+      hM.1.2
     (Perfectness.dbqc_of_iso (asIso (BaseChange.projectionFormulaMap f (tensorObj E Q) _)).symm h₄)
 
 include h62 h312c hR h08IK h08IKl h08GK hps hft hpt h08F4 h08F5 h08FA h08FAb hPq h08IN hO hLE hGE
@@ -195,7 +199,8 @@ include h62 h312c hR h08IK h08IKl h08GK hps hft hpt h08F4 h08F5 h08FA h08FAb hPq
 (`hR`, the
 residual-space step of (2) ⇒ (3), proved in `SpacesVerified`;
 module docstring).  The other statement hypotheses are proved: `h62` is
-Proposition 6.2 (`proposition_6_2`), `h312c` is GL26 Proposition 3.12, closed-point variant
+Proposition 6.2 (`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), `h312c` is GL26 Proposition
+3.12, closed-point variant
 (`SpacesVerified`).  (1) ⇔ (3): `isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`; (1) ⇒
 (2):
 `dbCoh_tensorObj_pull_of_isRelativelyPerfect`; (2) ⇒ (3): `isQuasiPerfect_of_dbCoh_tensor`. -/

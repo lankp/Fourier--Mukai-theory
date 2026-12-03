@@ -42,7 +42,7 @@ coherent module is coherent (`CoherentPullbackInput`) and `t^*0 = 0`.  Converse:
 for `t` étale (AxiomMath's `modulePullbackIsoEtaleModulePullback`, Stacks 03LW, in the closure),
 a quasi-coherent `F` with `F|_U` coherent is coherent (`CoherentEtaleChartInput`), and a
 quasi-coherent `F` with `t^*F = 0` is zero for `t` flat and surjective
-(`Conservative.lemma_2_15_homology`).
+(`Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`).
 
 ## Form of the chart
 
@@ -161,7 +161,8 @@ theorem isZero_homology_of_pull_chart (E : D B S hS Y) (hE : Dqc Y E) (n : ℤ)
       (Space.Modules.{u, u} B S hS (chartSpace B S hS Y U).1 (chartSpace B S hS Y U).2) n).obj
         ((pull (chartToSpace B S hS Y U)).obj E))) :
     IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) n).obj E) :=
-  Conservative.lemma_2_15_homology hex hsupp hempty (chartToSpace B S hS Y U)
+  Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective hex hsupp hempty
+      (chartToSpace B S hS Y U)
     (isFlat_of_isEtale B S hS (isEtale_chartToSpace B S hS Y U)) hsurj E n (hE n) h
 
 include hex hiso hdesc hsurj in

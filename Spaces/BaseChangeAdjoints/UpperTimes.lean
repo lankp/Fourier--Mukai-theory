@@ -26,14 +26,15 @@ with `f` proper, finitely presented and flat, the base change morphism (Stacks 0
 
 ## Rendering
 
-* For `f` proper, `f^! ≅ f^×` (Lemma 2.22, `Duality.lemma_2_22`), and GL26 defines `β` for `f^!`
+* For `f` proper, `f^! ≅ f^×` (Lemma 2.22,
+  `Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`), and GL26 defines `β` for `f^!`
   through this isomorphism ("the base change morphisms involving upper shriek functors are the
   base change morphisms of 0E5D induced from these natural isomorphisms").  The lemma is
   therefore a statement about `f^×`, and is rendered for `f^× = Mates.upperTimes`;
   `isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso` transports it along any isomorphisms
   `f^× ≅ F`, `(f')^× ≅ F'`.
 * `β` is the `^*`-`^×` base change map of GL26 Lemma-Definition 7.15
-  (`def:upper_star_upper_cross_bc`, `PullPushData.beta` for `Mates.lemma_2_13`), the mate of
+  (`def:upper_star_upper_cross_bc`, `PullPushData.beta` for `Mates.dqcPullPushData`), the mate of
   `θ⁻¹` for the adjunctions `Rf_* ⊣ f^×`: `upperTimesBeta`.  This is the definition of Stacks
   0E5D.  It is defined for fibered squares of quasi-compact quasi-separated spaces with
   invertible `^*`-`_*` base change map `θ`; `θ` is invertible here because `f` is flat
@@ -130,13 +131,13 @@ variable (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
 /-- **The `^*`-`^×` base change map** `β_□ : L(q')^* p^× ⟶ (p')^× Lq^*` (Stacks 0E5D; GL26
 Lemma-Definition 7.15, `def:upper_star_upper_cross_bc`) of a fibered square of quasi-compact
 quasi-separated algebraic spaces with invertible `^*`-`_*` base change map `θ_□`: the mate of
-`θ_□⁻¹` for `Rp_* ⊣ p^×` and `Rp'_* ⊣ (p')^×` (`PullPushData.beta` for `Mates.lemma_2_13`). -/
+`θ_□⁻¹` for `Rp_* ⊣ p^×` and `Rp'_* ⊣ (p')^×` (`PullPushData.beta` for `Mates.dqcPullPushData`). -/
 abbrev upperTimesBeta {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'}
     {q' : X' ⟶ X} (sq : IsPullback q'.hom p'.hom p.hom q.hom)
-    (_hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq))) :
-    upperTimes h08FA h0E55 p ⋙ (lemma_2_13 hZ h08F4 h08FA).pull q' ⟶
-      (lemma_2_13 hZ h08F4 h08FA).pull q ⋙ upperTimes h08FA h0E55 p' :=
-  (lemma_2_13 hZ h08F4 h08FA).beta (commSq_of_isPullback sq)
+    (_hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq))) :
+    upperTimes h08FA h0E55 p ⋙ (dqcPullPushData hZ h08F4 h08FA).pull q' ⟶
+      (dqcPullPushData hZ h08F4 h08FA).pull q ⋙ upperTimes h08FA h0E55 p' :=
+  (dqcPullPushData hZ h08F4 h08FA).beta (commSq_of_isPullback sq)
     (upperTimesAdj h08F4 h08FA h0E55 p) (upperTimesAdj h08F4 h08FA h0E55 p')
 
 /-- **Base change of `f^×` along étale charts** (GL26 Lemma 2.23, `lem:neeman188`, second part,
@@ -149,7 +150,7 @@ def EtaleChartBaseChange {Y X : Sp B S hS hZ} (f : Y ⟶ X) : Prop :=
     (v' : YU ⟶ YT) (fU : YU ⟶ U), IsPullback t'.hom fT.hom f.hom t.hom →
     IsNoetherian B S hS hZ T.obj.1 → IsAffineSpace B S hS U.obj.1 → IsEtale B S hS v.hom.hom →
     ∀ (sq : IsPullback v'.hom fU.hom fT.hom v.hom)
-      (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+      (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
       (E : (Dqc T.obj).FullSubcategory), IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app E)
 
 /-- **Base change of `f^×` between affine bases** (Stacks 0E5I (1), in the form used by
@@ -162,7 +163,7 @@ def AffineBaseChange {Y X : Sp B S hS hZ} (f : Y ⟶ X) : Prop :=
     (c' : YW ⟶ YU) (fW : YW ⟶ W), IsPullback s'.hom fU.hom f.hom s.hom →
     IsAffineSpace B S hS U.obj.1 → IsAffineSpace B S hS W.obj.1 →
     ∀ (sq : IsPullback c'.hom fW.hom fU.hom c.hom)
-      (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+      (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
       (E : (Dqc U.obj).FullSubcategory), IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app E)
 
 /-! ### Fibre products in `Sp` -/
@@ -214,17 +215,19 @@ variable (h08IR : Tag08IRInput B S hS) (hA : CompIsoAgreeInput B S hS)
 
 include hex hsupp hempty h06UQ in
 /-- `Lq^*` reflects isomorphisms of `D_qc` for `q` flat and surjective (Lemma 2.14,
-`Conservative.lemma_2_14_isIso`), in the form used for the functors of `lemma_2_13`. -/
+`Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`), in the form used for the functors
+of `dqcPullPushData`. -/
 theorem isIso_of_isIso_pull_map {X' X : Sp B S hS hZ} (q : X' ⟶ X)
     (hq : IsFlat B S hS q.hom.hom) (hqs : IsSurjective B S hS q.hom.hom)
     {E F : (Dqc X.obj).FullSubcategory} (φ : E ⟶ F)
-    (h : IsIso (((lemma_2_13 hZ h08F4 h08FA).pull q).map φ)) : IsIso φ := by
+    (h : IsIso (((dqcPullPushData hZ h08F4 h08FA).pull q).map φ)) : IsIso φ := by
   have h' : IsIso ((pull q.hom).map φ.hom) := by
     let e := @asIso _ _ _ _ _ h
     exact ⟨e.inv.hom, congrArg (fun ψ => ψ.hom) e.hom_inv_id,
       congrArg (fun ψ => ψ.hom) e.inv_hom_id⟩
   have h'' : IsIso ((Dqc X.obj).ι.map φ) :=
-    Conservative.lemma_2_14_isIso hex hsupp hempty h06UQ q.hom hq hqs φ.hom E.property F.property
+    Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective hex hsupp hempty h06UQ q.hom hq
+        hqs φ.hom E.property F.property
       h'
   exact (ObjectProperty.fullyFaithfulι (Dqc X.obj)).isIso_of_isIso_map φ
 
@@ -245,7 +248,7 @@ theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange {Y X X' Y' : Sp B S hS 
     (hXN : IsNoetherian B S hS hZ X.obj.1) (hX'N : IsNoetherian B S hS hZ X'.obj.1)
     (hfl : IsFlat B S hS f.hom.hom) (hét : EtaleChartBaseChange h08F4 h08FA h0E55 f)
     (haff : AffineBaseChange h08F4 h08FA h0E55 f)
-    (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+    (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
     (E : (Dqc X.obj).FullSubcategory) :
     IsIso ((upperTimesBeta h08F4 h08FA h0E55 sq hθ).app E) := by
   -- an affine étale chart `s : U ⟶ X`
@@ -298,16 +301,16 @@ theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange {Y X X' Y' : Sp B S hS 
   have hθ₁ := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq₁ (hTF f'.hom t.hom hf'fl)
   have hθ₂ := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq₂ (hTF f.hom s.hom hfl)
   have hθ₃ := isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq₃ (hTF b.hom c.hom hbfl)
-  have hθ₁₀ := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sq₁)
+  have hθ₁₀ := (dqcPullPushData hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sq₁)
     (commSq_of_isPullback sq)
-  have hθ₃₂ := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sq₃)
+  have hθ₃₂ := (dqcPullPushData hZ h08F4 h08FA).isIso_theta_vert_comp (commSq_of_isPullback sq₃)
     (commSq_of_isPullback sq₂)
   -- the base change `t'` of `t` is flat and surjective
   have ht'fl : IsFlat B S hS t'.hom.hom :=
     isFlat_of_isPullback' sq₁.flip (isFlat_of_isEtale B S hS htét)
   have ht'surj : IsSurjective B S hS t'.hom.hom :=
     isSurjective_of_isPullback B S hS sq₁.flip htsurj
-  exact (lemma_2_13 hZ h08F4 h08FA).isIso_beta_app_of_cube (commSq_of_isPullback sq)
+  exact (dqcPullPushData hZ h08F4 h08FA).isIso_beta_app_of_cube (commSq_of_isPullback sq)
     (commSq_of_isPullback sq₁) (commSq_of_isPullback sq₂) (commSq_of_isPullback sq₃) htop hbot
     (upperTimesAdj h08F4 h08FA h0E55 f) (upperTimesAdj h08F4 h08FA h0E55 f')
     (upperTimesAdj h08F4 h08FA h0E55 b) (upperTimesAdj h08F4 h08FA h0E55 fW) E
@@ -320,7 +323,8 @@ theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange {Y X X' Y' : Sp B S hS 
 
 include h08IR hA hTF hsrc haffqs hex hsupp hempty h06UQ in
 /-- **Lemma 9.1** (`lem:base_change_relative_formula`) for functors isomorphic to `f^×` and
-`(f')^×`, e.g. `f^!` and `(f')^!` for proper `f` (Lemma 2.22, `Duality.lemma_2_22`): the base
+`(f')^×`, e.g. `f^!` and `(f')^!` for proper `f` (Lemma 2.22,
+`Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`): the base
 change morphism `L(g')^* F E ⟶ F' Lg^* E` induced by `β_{f,g}` through isomorphisms `e : f^× ≅ F`
 and `e' : (f')^× ≅ F'` is an isomorphism. -/
 theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶
@@ -329,21 +333,21 @@ theorem isIso_upperTimesBeta_app_of_etaleChartBaseChange_of_iso {Y X X' Y' : Sp 
     (hXN : IsNoetherian B S hS hZ X.obj.1) (hX'N : IsNoetherian B S hS hZ X'.obj.1)
     (hfl : IsFlat B S hS f.hom.hom) (hét : EtaleChartBaseChange h08F4 h08FA h0E55 f)
     (haff : AffineBaseChange h08F4 h08FA h0E55 f)
-    (hθ : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
+    (hθ : IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback sq)))
     {F : (Dqc X.obj).FullSubcategory ⥤ (Dqc Y.obj).FullSubcategory}
     {F' : (Dqc X'.obj).FullSubcategory ⥤ (Dqc Y'.obj).FullSubcategory}
     (e : upperTimes h08FA h0E55 f ≅ F) (e' : upperTimes h08FA h0E55 f' ≅ F')
     (E : (Dqc X.obj).FullSubcategory) :
-    IsIso (((lemma_2_13 hZ h08F4 h08FA).pull g').map (e.inv.app E) ≫
+    IsIso (((dqcPullPushData hZ h08F4 h08FA).pull g').map (e.inv.app E) ≫
       (upperTimesBeta h08F4 h08FA h0E55 sq hθ).app E ≫
-        e'.hom.app (((lemma_2_13 hZ h08F4 h08FA).pull g).obj E)) := by
+        e'.hom.app (((dqcPullPushData hZ h08F4 h08FA).pull g).obj E)) := by
   have h := isIso_upperTimesBeta_app_of_etaleChartBaseChange h08F4 h08FA h0E55 h08IR hA hTF hsrc
       haffqs hex hsupp hempty h06UQ sq hXN
     hX'N hfl hét haff hθ E
   exact @IsIso.comp_isIso _ _ _ _ _ _ _
-    (Iso.isIso_hom (((lemma_2_13 hZ h08F4 h08FA).pull g').mapIso (e.symm.app E)))
+    (Iso.isIso_hom (((dqcPullPushData hZ h08F4 h08FA).pull g').mapIso (e.symm.app E)))
     (@IsIso.comp_isIso _ _ _ _ _ _ _ h
-      (Iso.isIso_hom (e'.app (((lemma_2_13 hZ h08F4 h08FA).pull g).obj E))))
+      (Iso.isIso_hom (e'.app (((dqcPullPushData hZ h08F4 h08FA).pull g).obj E))))
 
 end Lemma91
 

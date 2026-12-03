@@ -70,7 +70,7 @@ closed-point step of GL26 Theorem 1.3.
 Premises: `Dbcoh.Proposition312SomeClosedStatement` (GL26 Proposition 3.12, proved in
 `SpacesVerified`), `Properness.ClosedPointResidueStatement` (proved in `SpacesVerified`) and
 `FieldDualStatement` (above).  Tagged AxiomMath inputs: `LP26.Tag09M8Input`, `LP26.Tag09MBInput`,
-those of `Perfectness.lemma_3_1_structureSheaf` and of `DescentAscent.perf_le_dbCoh`, and
+those of `Perfectness.dbqc_push_representative_unitD` and of `DescentAscent.perf_le_dbCoh`, and
 `Tag06UQInput` (for `Dbcoh.dbCoh_shift`).
 -/
 
@@ -161,7 +161,7 @@ theorem perf_of_homologicallyFinite (hX : IsNoetherianSpace hZ X) (E : (Dqc X).F
   refine ⟨x, hx, ?_⟩
   -- `Ri_*𝒪 ∈ D^b_coh(X)`, so `Hom(E[t], Ri_*𝒪) = 0` for `t ≤ i`
   have hAb : Dbqc X ((push x.hom).obj (unitD x.space)) :=
-    lemma_3_1_structureSheaf h08FA hLE hGE hO hZ hX.2.1 x
+    dbqc_push_representative_unitD h08FA hLE hGE hO hZ hX.2.1 x
   let A : (Dqc X).FullSubcategory := ⟨(push x.hom).obj (unitD x.space), hAb.2⟩
   obtain ⟨i, hi⟩ := h A ⟨hAb, hpc⟩
   have hi' : ∀ t : ℤ, t ≤ i → ∀ g : (E.obj)⟦t⟧ ⟶ (push x.hom).obj (unitD x.space), g = 0 :=

@@ -15,10 +15,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 * **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`): for a quasi-compact
   quasi-separated morphism `f : Y ⟶ X` of algebraic spaces with `X` quasi-compact,
-  `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` (`lemma_4_3`; `lemma_4_3_of_isQcqsHom` is the special case of a
+  `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` (`dbqc_push_of_isQuasiCompact_of_isQuasiSeparated`;
+  `dbqc_push_of_isQcqsHom` is the special case of a
   morphism of quasi-compact quasi-separated algebraic spaces).
 * **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object lies in `D^b_qc(Y)`
-  (`remark_4_2_1`).
+  (`dbqc_of_isRelativelyPerfect`).
 * The tools the rest of §4 uses: `D^b_qc` as "`D_qc`, in `D^{≥ a} ∩ D^{≤ b}` for some `a`, `b`"
   (`Perfectness.dbqc_iff`), its invariance under isomorphism (`Perfectness.dbqc_of_iso`), flat
   pullback preserves
@@ -41,7 +42,8 @@ quasi-compact quasi-separated and `X` quasi-compact are used); `Rf_* D_qc ⊆ D_
 
 *Flat pullback.*  For flat `f`, `Hⁱ(Lf^*M) ≅ f^*Hⁱ(M)` (`Conservative.homologyPullIsoOfIsFlat`),
 so `Lf^*` preserves the vanishing of cohomology sheaves; for `f` flat and surjective it reflects
-it on quasi-coherent cohomology (`Conservative.lemma_2_15_homology`, GL26 Lemma 2.15).
+it on quasi-coherent cohomology
+(`Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective`, GL26 Lemma 2.15).
 
 ## Scope
 
@@ -167,7 +169,8 @@ end LeftTExact
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`):
 `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)` for `f : Y ⟶ X` quasi-compact and quasi-separated with `X`
 quasi-compact. -/
-theorem lemma_4_3 (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput B S hS)
+theorem dbqc_push_of_isQuasiCompact_of_isQuasiSeparated (h08FA : Tag08FAInput B S hS) (h08FAb :
+    LP26.Tag08FABoundInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : Dbqc Y E) :
@@ -180,12 +183,12 @@ theorem lemma_4_3 (h08FA : Tag08FAInput B S hS) (h08FAb : LP26.Tag08FABoundInput
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), the special case of a
 morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces
 (`Duality.IsQcqsHom hZ f` and `X` quasi-compact): `Rf_* D^b_qc(Y) ⊆ D^b_qc(X)`. -/
-theorem lemma_4_3_of_isQcqsHom (h08FA : Tag08FAInput B S hS)
+theorem dbqc_push_of_isQcqsHom (h08FA : Tag08FAInput B S hS)
     (h08FAb : LP26.Tag08FABoundInput B S hS)
     {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : Duality.IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y}
     (hE : Dbqc Y E) : Dbqc X ((push f).obj E) :=
-  lemma_4_3 h08FA h08FAb f hf.qc hf.qs hXqc hE
+  dbqc_push_of_isQuasiCompact_of_isQuasiSeparated h08FA h08FAb f hf.qc hf.qs hXqc hE
 
 /-! ### Flat pullback and boundedness -/
 
@@ -217,9 +220,11 @@ theorem dbqc_of_dbqc_pull {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsF
     (h : Dbqc Y ((pull f).obj E)) : Dbqc X E := by
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, -⟩ := h
   exact ⟨⟨⟨a, fun i hi =>
-      Conservative.lemma_2_15_homology hex hsupp hempty f hf hs E i (hE i) (ha i hi)⟩,
+      Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective hex hsupp
+          hempty f hf hs E i (hE i) (ha i hi)⟩,
     ⟨b, fun i hi =>
-      Conservative.lemma_2_15_homology hex hsupp hempty f hf hs E i (hE i) (hb i hi)⟩⟩, hE⟩
+      Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective hex hsupp
+          hempty f hf hs E i (hE i) (hb i hi)⟩⟩, hE⟩
 
 end Flat
 
@@ -253,7 +258,7 @@ def pullTensorSquareIso {V U Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} {p : U 
 /-- **Remark 4.2 (1)** (`rmk:relative_perfects1`): an `f`-perfect object of `D_qc(Y)` lies in
 `D^b_qc(Y)` (take `A = 𝒪_X`: `E ⊗^L Lf^*𝒪_X ≅ E ⊗^L 𝒪_Y ≅ E`).  For every morphism `f`
 (Definition 4.1). -/
-theorem remark_4_2_1 (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
+theorem dbqc_of_isRelativelyPerfect (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS Y}
     (hE : IsRelativelyPerfect f E) : Dbqc Y E :=
   Perfectness.dbqc_of_iso

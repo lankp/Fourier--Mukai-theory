@@ -28,12 +28,14 @@ Then, with every input proved:
 * **Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom1`) for `f` a morphism of qcqs spaces:
   `lemma_2_16_perfect_qcqs_unconditional`.
 
-**Lemma 2.10** (`lem:rhom_tensor_morphism`, `Spaces.lemma_2_10`) uses no tagged input, so it is
+**Lemma 2.10** (`lem:rhom_tensor_morphism`, `Spaces.tensorSheafHomIso`) uses no tagged input, so it
+is
 already unconditional in `Spaces`.  **Lemma 2.16 (2)** (`lem:gortz_wedhorn_internal_hom2`) is
 `lemma_2_16_pseudoCoherent_qcqs_unconditional` (`SpacesVerified/PullbackHom.lean`).
 
 The statements are those of `Spaces/InternalHom/` with the inputs filled in.  As in GL26, Lemma 2.11
-is stated (`Spaces.lemma_2_11`) for every algebraic space `X` with a right adjoint `Q` of
+is stated (`Spaces.tensorQcRightAdjointIsoQcHom`) for every algebraic space `X` with a right adjoint
+`Q` of
 `i : D_qc(X) ⟶ D(X)`; here `Q` is the coherator of a qcqs `X` (Stacks 0CR4).  Non-vacuity:
 `exists_coherator_affine_unconditional`, `lemma_2_11_nonVacuity_unconditional`.
 -/
@@ -87,17 +89,18 @@ def internalHomAdj_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (X : Algebr
 /-- **Lemma 2.11** (`lem:internal_hom`), main claim, unconditional, as stated: for an algebraic
 space `X` such that `i : D_qc(X) ⟶ D(X)` has a right adjoint `Q` (`adj : i ⊣ Q`) and
 `E ∈ D_qc(X)`, every right adjoint `R` of `- ⊗^L E` on `D_qc(X)` (GL26's `𝐑𝓗om(E, -)`) satisfies
-`R ≅ Q(R𝓗om(i E, i -))` (`Spaces.lemma_2_11` with Stacks 08F5 proved). -/
+`R ≅ Q(R𝓗om(i E, i -))` (`Spaces.tensorQcRightAdjointIsoQcHom` with Stacks 08F5 proved). -/
 @[paper GL26 "lem:internal_hom" "(main claim)"]
 def qcHomIso {X : AlgebraicSpaces B S hS} {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory}
     (adj : (Spaces.Dqc X).ι ⊣ Q) (E : (Spaces.Dqc X).FullSubcategory)
     {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
     (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) : R ≅ qcHom adj E :=
-  lemma_2_11 (tag08F5 B S hS) adj E adjR
+  tensorQcRightAdjointIsoQcHom (tag08F5 B S hS) adj E adjR
 
 /-- **Lemma 2.11** (`lem:internal_hom`), "in particular", unconditional, as stated: in the
 situation of `qcHomIso`, if `R𝓗om(i E, i L)` has quasi-coherent cohomology, then
-`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.lemma_2_11_of_mem` with Stacks 08F5 proved). -/
+`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.tensorQcRightAdjointObjIsoSheafHomObjOfDqc` with Stacks
+08F5 proved). -/
 @[paper GL26 "lem:internal_hom" "(in particular)"]
 def qcHomIsoSheafHomObj {X : AlgebraicSpaces B S hS}
     {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adj : (Spaces.Dqc X).ι ⊣ Q)
@@ -106,11 +109,12 @@ def qcHomIsoSheafHomObj {X : AlgebraicSpaces B S hS}
     (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) (L : (Spaces.Dqc X).FullSubcategory)
     (hEL : Spaces.Dqc X (sheafHomObj E.obj L.obj)) :
     (Spaces.Dqc X).ι.obj (R.obj L) ≅ sheafHomObj E.obj L.obj :=
-  lemma_2_11_of_mem (tag08F5 B S hS) adj E adjR L hEL
+  tensorQcRightAdjointObjIsoSheafHomObjOfDqc (tag08F5 B S hS) adj E adjR L hEL
 
 /-- **Lemma 2.11** (`lem:internal_hom`), last sentence, unconditional, as stated: in the
 situation of `qcHomIso`, for `E` pseudo-coherent and `L ∈ D^+_qc(X)`,
-`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.lemma_2_11_of_isPseudoCoherent` with Stacks 08F5 and
+`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`
+with Stacks 08F5 and
 0A8A proved). -/
 @[paper GL26 "lem:internal_hom" "(last sentence)"]
 def qcHomIsoSheafHomObjOfIsPseudoCoherent {X : AlgebraicSpaces B S hS}
@@ -120,11 +124,13 @@ def qcHomIsoSheafHomObjOfIsPseudoCoherent {X : AlgebraicSpaces B S hS}
     (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) (hE : IsPseudoCoherent X E.obj)
     (L : (Spaces.Dqc X).FullSubcategory) (hL : DplusQc X L.obj) :
     (Spaces.Dqc X).ι.obj (R.obj L) ≅ sheafHomObj E.obj L.obj :=
-  lemma_2_11_of_isPseudoCoherent (tag08F5 B S hS) (tag0A8A B S hS) adj E adjR hE L hL
+  tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent (tag08F5 B S hS) (tag0A8A B S hS) adj E
+      adjR hE L hL
 
 /-- **Lemma 2.11** (`lem:internal_hom`), unconditional, for `X` quasi-compact and
 quasi-separated: for every right adjoint `R` of `- ⊗^L E` on `D_qc(X)` (GL26's `𝐑𝓗om(E, -)`),
-`R ≅ Q(R𝓗om(i E, i -))` for the coherator `Q` (`Spaces.lemma_2_11` with 08F5 and 0CR4
+`R ≅ Q(R𝓗om(i E, i -))` for the coherator `Q` (`Spaces.tensorQcRightAdjointIsoQcHom` with 08F5 and
+0CR4
 proved). -/
 @[paper GL26 "lem:internal_hom" "for X qcqs, Q the coherator"]
 def lemma_2_11_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
@@ -133,11 +139,12 @@ def lemma_2_11_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicS
     {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
     (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) :
     R ≅ qcHom (coheratorAdj (tag0CR4 B S hS) hZ X hqc hqs) E :=
-  lemma_2_11 (tag08F5 B S hS) _ E adjR
+  tensorQcRightAdjointIsoQcHom (tag08F5 B S hS) _ E adjR
 
 /-- **Lemma 2.11** (`lem:internal_hom`) with its last sentence, unconditional, for `X`
 quasi-compact and quasi-separated: for `E` pseudo-coherent and `L ∈ D^+_qc(X)`,
-`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.lemma_2_11_of_isPseudoCoherent` with 08F5, 0CR4 and
+`i 𝐑𝓗om(E, L) ≅ R𝓗om(i E, i L)` (`Spaces.tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent`
+with 08F5, 0CR4 and
 0A8A proved). -/
 @[paper GL26 "lem:internal_hom" "last sentence, for X qcqs, Q the coherator"]
 def lemma_2_11_of_isPseudoCoherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -147,7 +154,7 @@ def lemma_2_11_of_isPseudoCoherent_unconditional (hZ : B.Contains (⊤_ Scheme.{
     (adjR : tensorQcRight (tag08F5 B S hS) E ⊣ R) (hE : IsPseudoCoherent X E.obj)
     (L : (Spaces.Dqc X).FullSubcategory) (hL : DplusQc X L.obj) :
     (Spaces.Dqc X).ι.obj (R.obj L) ≅ sheafHomObj E.obj L.obj :=
-  lemma_2_11_of_isPseudoCoherent (tag08F5 B S hS) (tag0A8A B S hS)
+  tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent (tag08F5 B S hS) (tag0A8A B S hS)
     (coheratorAdj (tag0CR4 B S hS) hZ X hqc hqs) E adjR hE L hL
 
 /-! ### Lemma 2.16 (1) -/
@@ -155,7 +162,8 @@ def lemma_2_11_of_isPseudoCoherent_unconditional (hZ : B.Contains (⊤_ Scheme.{
 /-- **Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom1`), unconditional: for `f : Y ⟶ X` a
 morphism of quasi-compact quasi-separated algebraic spaces, with the coherators of Stacks 0CR4,
 `E ∈ Perf(X)` and `G ∈ D_qc(X)`, the canonical morphism `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is
-an isomorphism (`Spaces.lemma_2_16_perfect_qcqs` with 08F4, 0A8A, 08I3 and 0CR4 proved). -/
+an isomorphism (`Spaces.isIso_qcHomPullbackMap_coheratorAdj_of_perf` with 08F4, 0A8A, 08I3 and 0CR4
+proved). -/
 @[paper GL26 "lem:gortz_wedhorn_internal_hom" "(1)"]
 theorem lemma_2_16_perfect_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
@@ -164,7 +172,8 @@ theorem lemma_2_16_perfect_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u})
     (E G : (Spaces.Dqc X).FullSubcategory) (hE : Spaces.Perf X E.obj) :
     IsIso (qcHomPullbackMap (tag08F4 B S hS) f (coheratorAdj (tag0CR4 B S hS) hZ X hXqc hXqs)
       (coheratorAdj (tag0CR4 B S hS) hZ Y hYqc hYqs) E G) :=
-  lemma_2_16_perfect_qcqs (tag08F4 B S hS) (tag0A8A B S hS) (tag08I3Perfect B S hS)
+  isIso_qcHomPullbackMap_coheratorAdj_of_perf (tag08F4 B S hS) (tag0A8A B S hS) (tag08I3Perfect B S
+      hS)
     (tag0CR4 B S hS) hZ f hXqc hXqs hYqc hYqs E G hE
 
 /-! ### Non-vacuity -/
@@ -180,7 +189,8 @@ theorem exists_coherator_affine_unconditional (T₀ : BigFppfOver B S hS)
   exists_coherator_affine (tag0CR4 B S hS) (affineQuasiSeparatedYoneda B S hS)
     (containsTerminal B) T₀ hT₀
 
-/-- **Non-vacuity of Lemma 2.11**, unconditional (`Spaces.lemma_2_11_nonVacuity` with 08F5 and
+/-- **Non-vacuity of Lemma 2.11**, unconditional
+(`Spaces.tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity` with 08F5 and
 0A8A proved): on every space with a coherator, `E = L = 0` meets every hypothesis. -/
 theorem lemma_2_11_nonVacuity_unconditional {X : AlgebraicSpaces B S hS}
     {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adj : (Spaces.Dqc X).ι ⊣ Q) :
@@ -188,6 +198,7 @@ theorem lemma_2_11_nonVacuity_unconditional {X : AlgebraicSpaces B S hS}
       IsPseudoCoherent X (zeroQc X).obj ∧ DplusQc X (zeroQc X).obj ∧
       Nonempty ((Spaces.Dqc X).ι.obj ((qcHom adj (zeroQc X)).obj (zeroQc X)) ≅
         sheafHomObj (zeroQc X).obj (zeroQc X).obj) :=
-  lemma_2_11_nonVacuity (tag08F5 B S hS) (tag0A8A B S hS) adj
+  tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity (tag08F5 B S hS) (tag0A8A B S
+      hS) adj
 
 end RelativeFM.SpacesVerified

@@ -43,7 +43,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **`rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`: Corollary 9.4**, from
   `RightAdjointKernelBoundedPseudoCoherentStatement` (open: it rests on
   Lemma 5.15) and Proposition 6.2 (`Properness.Proposition62Statement`, premise `h62`, proved:
-  `Properness.proposition_6_2`), by GL26's proof:
+  `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), by GL26's proof:
   1. `K` is `f'₁`-quasi-perfect (Proposition 6.2, "⇒"), so Proposition 5.12 at `G = 𝒪` identifies
      the right adjoint of `Φ_K` with `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)` (`transformAdjOfIso`;
      Lemma 9.2 is not needed at `t = 1`);
@@ -68,7 +68,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 The statements and helpers use none.  `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`:
 those of Proposition 5.12
-(`QuasiPerfectRest.proposition_5_12`), Lemma 5.10 and of the proof of Proposition 6.8 (Stacks 08IK,
+(`QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`), Lemma 5.10 and of the proof
+of Proposition 6.8 (Stacks 08IK,
 08GK, 09J9 and the support inputs); premises `h62` and `h93`, proved in `SpacesVerified`.
 -/
 
@@ -201,7 +202,8 @@ include hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 hT h0A8A h06 h08F3 h09M8 hsu
 proved in `SpacesVerified`, `rightAdjointKernelBoundedPseudoCoherentStatement_unconditional`),
 by GL26's proof (module docstring): Proposition 5.12 identifies the right adjoint with
 `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)`; `K'` is `f'₁`-quasi-perfect (Lemma 5.10), hence `f'₁`-perfect
-(Proposition 6.2, `h62`, proved: `Properness.proposition_6_2`); then the argument of
+(Proposition 6.2, `h62`, proved: `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`);
+then the argument of
 Proposition 6.8, (1) ⇒ (2), for the transform from `Y₂` to `Y₁`. -/
 theorem rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (h93 :
     RightAdjointKernelBoundedPseudoCoherentStatement h08FA h0E55) :
@@ -219,7 +221,8 @@ theorem rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (h93 :
   have hqp : IsQuasiPerfect (pullback.snd f₁ f₂) K :=
     (h62 hZ _ hY₂ hW (isProperHom_snd hf₁) K hKm).1.1 h2
   -- Proposition 5.12 at `G = 𝒪`: the right adjoint is `Φ_{K'}`
-  have h512 := proposition_5_12 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4)
+  have h512 := isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (hassoc := hassoc) (hbraid :=
+      hbraid) (h08F4 := h08F4)
     (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55) (h08IN := h08IN) (hT := hT) (h0A8A := h0A8A)
     (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
     (h0AED := h0AED) (hPq := hPq) (pullback.snd f₁ f₂) hp₂ hY₂.1 adjZ adjY₂ Kq hqp
@@ -241,7 +244,8 @@ theorem rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel (h93 :
     (tensorObj K'.obj ((pull (pullback.snd f₁ f₂)).obj A.obj)))
   -- `K'` is `f'₁`-perfect: Lemma 5.10 and Proposition 6.2
   obtain ⟨-, hK'pc⟩ := h93 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ Kq hKpc h2 hp₂ adjZ
-  have hB := lemma_5_10 (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55)
+  have hB := isQuasiPerfect_sheafHomObj_upperTimes_of_perf (h08F4 := h08F4) (h08F5 := h08F5) (h08FA
+      := h08FA) (h0E55 := h0E55)
     (h08IN := h08IN) (h0CR4 := h0CR4) (h0A8A := h0A8A) (h08FAb := h08FAb) (htr := htr) (hPq := hPq)
     (h09JB := h09JB) (hGEt := hGEt) (hpt := hpt) (pullback.snd f₁ f₂) hp₂ hY₂.1 hqp hKpc
     (QuasiPerfectRest.structureQcObj Y₂) (perf_structureObj Y₂)

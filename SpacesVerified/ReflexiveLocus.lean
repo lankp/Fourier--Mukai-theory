@@ -68,7 +68,7 @@ end Inputs
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4), unconditional
-(`Reflexive.lemma_8_3` with its inputs proved). -/
+(`Reflexive.tfae_isDerivedReflexive_pull` with its inputs proved). -/
 theorem lemma_8_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E A : D B S hS X}
     (hE : DbCoh X E) (hA : DbCoh X A) (hEb : IsBoundedPseudoCoherent E)
@@ -81,7 +81,8 @@ theorem lemma_8_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
         ∃ (U : BigFppfOver B S hS) (s : AlgebraicGeometry.yonedaSpace B S hS U ⟶ X),
           IsEtale B S hS s.hom ∧ IsSurjective B S hS s.hom ∧
             IsDerivedReflexive ((pull s).obj E) ((pull s).obj A)] :=
-  Reflexive.lemma_8_3 (hbr := pullTensorBraiding B S hS) (het := etalePullbackSheafHom B S hS)
+  Reflexive.tfae_isDerivedReflexive_pull (hbr := pullTensorBraiding B S hS) (het :=
+      etalePullbackSheafHom B S hS)
     (hex := flatPullbackExact B S hS) (hpc := pseudoCoherentPullback B S hS)
     (hsupp := flatPullbackSupport B S hS) (hempty := supportEmpty B S hS) (h06UQ := tag06UQ B S hS)
     (h0A8A := tag0A8A B S hS)

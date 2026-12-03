@@ -29,7 +29,7 @@ Consequences, with the inputs of `Spaces/AxiomMathInputs.lean` proved in
 `SpacesVerified/Discharge.lean`:
 
 * **GL26 Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) over algebraic spaces,
-  unconditional: `lemma_6_11_unconditional` (`Spaces.BaseChange.lemma_6_11_of_isFlat`).
+  unconditional: `lemma_6_11_unconditional` (`Spaces.BaseChange.isIso_alpha_app_of_isFlat`).
 * **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) over algebraic spaces,
   unconditional: `isIso_beta_app_of_isFlat_unconditional`.  The flat base change it needs for the
   face
@@ -133,7 +133,8 @@ structure IsFMCubeSetup (hZ : B.Contains (⊤_ Scheme.{u})) (C : FMCube (Algebra
 unconditional: in a cube of algebraic spaces (Setup 2.20, `FMCube`) with
 `f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` flat, quasi-compact and quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)` the
 natural transformation `α^K : L t₂^* ∘ Φ_K ⟶ Φ_{L(t')^*K} ∘ L t₁^*` is invertible at every object
-of `D_qc(Y₁)`.  `Spaces.BaseChange.lemma_6_11_of_isFlat` with its tagged inputs (0A1K/08IR, 0D6D,
+of `D_qc(Y₁)`.  `Spaces.BaseChange.isIso_alpha_app_of_isFlat` with its tagged inputs (0A1K/08IR,
+0D6D,
 08F4, 08F5) proved. -/
 @[paper GL26 "lem:fm_cube_flat_base_change_natural_isomorphism"]
 theorem lemma_6_11_unconditional (C : FMCube (AlgebraicSpaces B S hS))
@@ -142,7 +143,7 @@ theorem lemma_6_11_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     (hK : Spaces.Dqc C.Y₁₂ K) :
     ∀ E : Spaces.D B S hS C.Y₁, Spaces.Dqc C.Y₁ E →
       IsIso ((C.alpha (tensorPullPushData B S hS) K).app E) :=
-  lemma_6_11_of_isFlat C (flatBaseChange B S hS) (compIsoAgree B S hS) (tag08F4 B S hS)
+  isIso_alpha_app_of_isFlat C (flatBaseChange B S hS) (compIsoAgree B S hS) (tag08F4 B S hS)
     (tag08F5 B S hS) hfl hqc hqs hK
 
 /-- **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces, with
@@ -202,11 +203,11 @@ theorem isIso_beta_app_of_qcqs (C : FMCube (AlgebraicSpaces B S hS))
   isIso_beta_app_of_isFlat_unconditional C hfl ht₁qc ht₁qs hqc hqs hK
 
 /-- Non-vacuity of Lemma 6.11, unconditional: the identity cube on any algebraic space, at a zero
-kernel (`Spaces.BaseChange.lemma_6_11_id` with 08F4, 08F5 proved). -/
+kernel (`Spaces.BaseChange.isIso_alpha_app_id` with 08F4, 08F5 proved). -/
 theorem lemma_6_11_id_unconditional (X : AlgebraicSpaces B S hS) :
     ∀ E : Spaces.D B S hS X, Spaces.Dqc X E → IsIso (((constFMCube (AlgebraicSpaces B S hS) X).alpha
       (tensorPullPushData B S hS) (zeroObj X)).app E) :=
-  lemma_6_11_id X (tag08F4 B S hS) (tag08F5 B S hS)
+  isIso_alpha_app_id X (tag08F4 B S hS) (tag08F5 B S hS)
 
 /-- Non-vacuity of Lemma 10.1, unconditional: the identity cube on any algebraic space, at a zero
 kernel (`Spaces.BaseChange.isIso_beta_app_id` with 08F4 proved). -/

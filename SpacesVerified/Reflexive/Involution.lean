@@ -9,7 +9,8 @@ import SpacesVerified.QuasiPerfect
 # GL26 Lemma 8.5, unconditional
 
 GL26 **Lemma 8.5** (`lem:involution_for_f_perfect`) with every input proved:
-`lemma_8_5_unconditional`.  It is `Spaces.Reflexive.lemma_8_5` with
+`lemma_8_5_unconditional`.  It is
+`Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek` with
 
 * its premises discharged: Lemma 5.15 by `Duality.lemma_5_15`
   (`SpacesVerified/Duality/Lemma515.lean`), Lemma 5.7 by `gl26_lemma_5_7_unconditional`
@@ -18,7 +19,8 @@ GL26 **Lemma 8.5** (`lem:involution_for_f_perfect`) with every input proved:
 * its tagged inputs (those of Lemma 2.22, Lemma 5.3 (2) and Proposition 5.16) discharged by the
   AxiomMath theorems recorded in `SpacesVerified`.
 
-The statement is that of `Spaces.Reflexive.lemma_8_5`, as stated in GL26 (with `f` taken
+The statement is that of `Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek`, as
+stated in GL26 (with `f` taken
 separated of finite presentation, which follows from `f` proper between Noetherian spaces).
 Non-vacuity: `lemma_8_5_nonVacuity` (`f = 𝟙_{h_S}` over an
 affine Noetherian base, `E = 0`).
@@ -41,10 +43,10 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (3), in the statement form taken by
-Lemma 8.5 and Proposition 9.3 (`Spaces.Reflexive.lemma_5_3_pseudoCoherentStatement`):
+Lemma 8.5 and Proposition 9.3 (`Spaces.Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement`):
 `lemma_5_3_pseudoCoherent_unconditional`. -/
 theorem lemma_5_3_pseudoCoherentStatement_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
-    lemma_5_3_pseudoCoherentStatement hZ (tag08FA B S hS) (tag0E55 B S hS)
+    IsPseudoCoherentSheafHomObjUpperTimesStatement hZ (tag08FA B S hS) (tag0E55 B S hS)
       (structureSheafQcoh B S hS) :=
   fun f hf hXqc _ hE hpc hY hω => lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω
 
@@ -53,7 +55,8 @@ morphism of Noetherian algebraic spaces, taken separated of finite presentation 
 and `f = p ∘ j` a Nagata compactification defining `f^!`.  If `E` is an
 `f`-perfect pseudo-coherent complex on `Y`, then the canonical morphism
 `E ⟶ ℝ𝓗om(ℝ𝓗om(E, f^!𝒪_X), f^!𝒪_X)` is an isomorphism; in fact `E` is derived
-`f^!𝒪_X`-reflexive.  As stated in GL26.  This is `Spaces.Reflexive.lemma_8_5` with its premises
+`f^!𝒪_X`-reflexive.  As stated in GL26.  This is
+`Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek` with its premises
 (Lemmas 5.15, 5.7 and 5.3 (3)) and inputs proved. -/
 @[paper GL26
   "lem:involution_for_f_perfect" "for f separated of finite presentation, with the sheaf Hom"]
@@ -67,7 +70,8 @@ theorem lemma_8_5_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
       IsDerivedReflexive E ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
         (quasiCompactSource B S hS) c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
           (QuasiPerfectRest.structureQcObj X)).obj :=
-  Spaces.Reflexive.lemma_8_5 (hcoi := coherentOfIso B S hS) (hcoz := coherentOfIsZero B S hS)
+  Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek (hcoi := coherentOfIso B S hS)
+      (hcoz := coherentOfIsZero B S hS)
     (hZ := hZ) (h08FA := tag08FA B S hS) (h08F4 := tag08F4 B S hS) (h0E55 := tag0E55 B S hS)
     (hqcs := quasiCompactSource B S hS) (h08F5 := tag08F5 B S hS)
     (hO := structureSheafQcoh B S hS) (h0A8A := tag0A8A B S hS) (h0CR4 := tag0CR4 B S hS)
@@ -140,7 +144,8 @@ theorem lemma_8_5_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [I
         ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
           (quasiCompactSource B S hS) c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
             (QuasiPerfectRest.structureQcObj (baseSpace B S hS))).obj) := by
-  obtain ⟨hf, hfp, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+  obtain ⟨hf, hfp, ⟨c⟩⟩ := nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B S hS
+      (tag06LT B S hS)
     (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
     (affineQuasiSeparated B S hS) hZ
   have hrp := isRelativelyPerfect_of_isZero (𝟙 (baseSpace B S hS))

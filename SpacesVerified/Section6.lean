@@ -36,7 +36,8 @@ The comparison with GL26 is recorded at the `Spaces` statements (see their docst
 the hypotheses on spaces and morphisms hold for the base space over an affine locally Noetherian `S`
 with all morphisms `𝟙` (`setup_hypotheses_satisfiable_unconditional`: Noetherian, `𝟙` proper, flat,
 quasi-affine; `𝟙` is surjective, `Dbcoh.nonVacuity_faithfullyFlat`), and those on kernels for a zero
-kernel (`Dbcoh.nonVacuity_prop_6_15`, `Dbcoh.nonVacuity_lemma_6_14`, which use no input). -/
+kernel (`Dbcoh.nonVacuity_isRelPerfOver_of_baseChangeKernel`,
+`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`, which use no input). -/
 
 noncomputable section
 
@@ -74,7 +75,8 @@ section Cube
 variable {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S') (t : T ⟶ S')
 
 /-- **Proposition 6.15 (1)** (`prop:reflecting_bounded_pseudocoherence_perfectness1`),
-unconditional (`Dbcoh.prop_6_15_1` with its inputs proved): for `t : T ⟶ S'` flat and surjective
+unconditional (`Dbcoh.isRelPerfOver_of_faithfullyFlat_baseChangeKernel` with its inputs proved): for
+`t : T ⟶ S'` flat and surjective
 and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, if `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` (resp.
 `Y₂ ×_{S'} T`), then `K` is relatively perfect over `Y₁` (resp. `Y₂`). -/
 @[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(1)"]
@@ -84,12 +86,14 @@ theorem prop_6_15_1_unconditional (ht : IsFlatHom t) (hts : IsSurjective B S hS 
         IsRelPerfOverFst f₁ f₂ K) ∧
       (IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) →
         IsRelPerfOverSnd f₁ f₂ K) :=
-  Dbcoh.prop_6_15_1 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.isRelPerfOver_of_faithfullyFlat_baseChangeKernel (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5
+      B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) f₁ f₂ t ht hts hK
 
 /-- **Lemma 6.14** (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`),
-unconditional (`Dbcoh.lemma_6_14` with its inputs proved). -/
+unconditional (`Dbcoh.fibreTransform_preserves_dbCoh_and_perf_of_isQuasiAffineHom` with its inputs
+proved). -/
 @[paper GL26 "lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine"]
 theorem lemma_6_14_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
@@ -99,7 +103,8 @@ theorem lemma_6_14_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
         DbCoh (pullback f₂ t) ((fibreTransform f₁ f₂ t K).obj A)) ∧
       (IsRelPerfOverSnd f₁ f₂ K → ∀ A : D B S hS (pullback f₁ t), Spaces.Perf _ A →
         Spaces.Perf (pullback f₂ t) ((fibreTransform f₁ f₂ t K).obj A)) :=
-  Dbcoh.lemma_6_14 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.fibreTransform_preserves_dbCoh_and_perf_of_isQuasiAffineHom (h08F4 := tag08F4 B S hS) (h08F5
+      := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (hIN := tag08IN B S hS) (hZ := hZ) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
@@ -124,7 +129,7 @@ variable {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y�
 
 /-- **Theorem 6.16, (1) ⟹ (2) ⟹ (3) ⟹ (4) ⟹ (5), over `Y₁`**
 (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), unconditional
-(`Dbcoh.thm_6_16_fst_of_one` with its inputs proved). -/
+(`Dbcoh.isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres` with its inputs proved). -/
 theorem thm_6_16_fst_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
@@ -133,7 +138,8 @@ theorem thm_6_16_fst_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
         IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)) ∧
       ∀ x : Representative S', IsRelPerfOverFst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
         (baseChangeKernel f₁ f₂ x.hom K) :=
-  Dbcoh.thm_6_16_fst_of_one (hZ := hZ) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres (hZ := hZ) (h08F4 := tag08F4 B S
+      hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (h08IN := tag08IN B S hS) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
@@ -142,7 +148,7 @@ theorem thm_6_16_fst_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hqs := affineQuasiSeparatedYoneda B S hS) f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
 
 /-- **Theorem 6.16, (1) ⟹ (2) ⟹ (3) ⟹ (4) ⟹ (5), over `Y₂`**, unconditional
-(`Dbcoh.thm_6_16_snd_of_one` with its inputs proved). -/
+(`Dbcoh.isRelPerfOverSnd_baseChangeKernel_quasiAffine_and_fibres` with its inputs proved). -/
 theorem thm_6_16_snd_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
@@ -151,7 +157,8 @@ theorem thm_6_16_snd_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
         IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)) ∧
       ∀ x : Representative S', IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
         (baseChangeKernel f₁ f₂ x.hom K) :=
-  Dbcoh.thm_6_16_snd_of_one (hZ := hZ) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.isRelPerfOverSnd_baseChangeKernel_quasiAffine_and_fibres (hZ := hZ) (h08F4 := tag08F4 B S
+      hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
     (h08IN := tag08IN B S hS) (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h44 := lemma_4_4_unconditional hZ)
@@ -159,7 +166,8 @@ theorem thm_6_16_snd_of_one_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hN := properNoetherian B S hS)
     (hqs := affineQuasiSeparatedYoneda B S hS) f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
 
-/-- **Theorem 6.16, (1) ⟺ (6), over `Y₁`**, unconditional (`Dbcoh.thm_6_16_fst_one_iff_six` with
+/-- **Theorem 6.16, (1) ⟺ (6), over `Y₁`**, unconditional
+(`Dbcoh.isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel` with
 its inputs proved). -/
 theorem thm_6_16_fst_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
@@ -169,7 +177,8 @@ theorem thm_6_16_fst_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}
       ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
         IsSurjective B S hS t.hom ∧
         IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) :=
-  Dbcoh.thm_6_16_fst_one_iff_six (hZ := hZ) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel (hZ := hZ) (h08F4 := tag08F4 B S
+      hS) (h08F5 := tag08F5 B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS)
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)
@@ -178,7 +187,8 @@ theorem thm_6_16_fst_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}
     (htor := torIndependentOfFlat B S hS) (hsymm := torIndependentSymm B S hS)
     (hN := properNoetherian B S hS) f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
 
-/-- **Theorem 6.16, (1) ⟺ (6), over `Y₂`**, unconditional (`Dbcoh.thm_6_16_snd_one_iff_six` with
+/-- **Theorem 6.16, (1) ⟺ (6), over `Y₂`**, unconditional
+(`Dbcoh.isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel` with
 its inputs proved). -/
 theorem thm_6_16_snd_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
@@ -188,7 +198,8 @@ theorem thm_6_16_snd_one_iff_six_unconditional (hZ : B.Contains (⊤_ Scheme.{u}
       ∃ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T ∧ IsFlatHom t ∧
         IsSurjective B S hS t.hom ∧
         IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) :=
-  Dbcoh.thm_6_16_snd_one_iff_six (hZ := hZ) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel (hZ := hZ) (h08F4 := tag08F4 B S
+      hS) (h08F5 := tag08F5 B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS)
     (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS)

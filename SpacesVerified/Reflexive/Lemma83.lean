@@ -10,7 +10,8 @@ import StacksFrontier.Homology.DerivedCategory.IsZero
 Guisado Villalgordo–Lank (GL26), **Lemma 8.3** (`lem:derived_reflexive_by_covers`): for `X`
 Noetherian and `E, A ∈ D^b_coh(X)` with `E` and `R𝓗om(E, A)` bounded pseudo-coherent, an
 isomorphism `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive (`lemma_8_3_twoImpOne`);
-with the implications already proved (`Spaces.Reflexive.lemma_8_3_of_twoImpOne`) all four
+with the implications already proved (`Spaces.Reflexive.tfae_isDerivedReflexive_nonempty_iso_pull`)
+all four
 conditions of the lemma are equivalent (`lemma_8_3_full_unconditional`).
 
 ## Proof of (2) ⇒ (1)
@@ -41,7 +42,8 @@ R𝓗om(-, A)` and `δ` the canonical morphism (`Reflexive.reflexMap`):
 This replaces GL26's appeal to [AIL, II, Proposition 1.3.3] and to Lemma 2.14 on an étale
 presentation by the finiteness of `H^n(R𝓗om(E, A))` on `X` itself; the statement is GL26's.
 
-Non-vacuity: `Spaces.Reflexive.lemma_8_3_hypotheses_satisfiable` with its input proved
+Non-vacuity: `Spaces.Reflexive.tfae_isDerivedReflexive_pull_hypotheses_satisfiable` with its input
+proved
 (`lemma_8_3_hypotheses_satisfiable_unconditional`).
 -/
 
@@ -205,7 +207,7 @@ variable (B S hS) in
 `E, A ∈ D^b_coh(X)` with `E`, `R𝓗om(E, A)` bounded pseudo-coherent, an isomorphism
 `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive.  Proof in the module docstring. -/
 theorem lemma_8_3_twoImpOne (hZ : B.Contains (⊤_ Scheme.{u})) :
-    lemma_8_3_twoImpOneStatement hZ (B := B) (S := S) (hS := hS) := by
+    IsDerivedReflexiveOfNonemptyIsoBidualStatement hZ (B := B) (S := S) (hS := hS) := by
   intro X hX E A hE hA hEb hDb ⟨α⟩
   -- `F = R𝓗om(E, A)` has quasi-coherent cohomology sheaves of finite type
   have hFqc : Spaces.Dqc X (sheafHomObj E A) :=
@@ -242,7 +244,8 @@ theorem lemma_8_3_twoImpOne (hZ : B.Contains (⊤_ Scheme.{u})) :
 Noetherian and `E, A ∈ D^b_coh(X)` with `E`, `R𝓗om(E, A)` bounded pseudo-coherent, the following
 are equivalent: (1) `E` is derived `A`-reflexive; (2) there is an isomorphism
 `E ≅ R𝓗om(R𝓗om(E, A), A)`; (3) `Ls^*E` is derived `Ls^*A`-reflexive for every étale `s : Y ⟶ X`
-from a scheme; (4) this holds for some étale presentation `s`.  (`Reflexive.lemma_8_3_of_twoImpOne`
+from a scheme; (4) this holds for some étale presentation `s`.
+(`Reflexive.tfae_isDerivedReflexive_nonempty_iso_pull`
 with (2) ⇒ (1), `lemma_8_3_twoImpOne`, and every input proved.) -/
 @[paper GL26 "lem:derived_reflexive_by_covers" "(equivalences)"]
 theorem lemma_8_3_full_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -257,7 +260,7 @@ theorem lemma_8_3_full_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
         ∃ (U : BigFppfOver B S hS) (s : AlgebraicGeometry.yonedaSpace B S hS U ⟶ X),
           IsEtale B S hS s.hom ∧ IsSurjective B S hS s.hom ∧
             IsDerivedReflexive ((pull s).obj E) ((pull s).obj A)] :=
-  Reflexive.lemma_8_3_of_twoImpOne (hbr := pullTensorBraiding B S hS)
+  Reflexive.tfae_isDerivedReflexive_nonempty_iso_pull (hbr := pullTensorBraiding B S hS)
     (het := Section6.etalePullbackSheafHom B S hS) (hex := flatPullbackExact B S hS)
     (hpc := pseudoCoherentPullback B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h06UQ := tag06UQ B S hS) (h0A8A := tag0A8A B S hS)
@@ -266,12 +269,13 @@ theorem lemma_8_3_full_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 variable (B S hS) in
 /-- **Non-vacuity of Lemma 8.3**, unconditional: over an affine, locally Noetherian base scheme,
 the base space is Noetherian and `E = A = 0` satisfy the hypotheses
-(`Spaces.Reflexive.lemma_8_3_hypotheses_satisfiable` with its input proved). -/
+(`Spaces.Reflexive.tfae_isDerivedReflexive_pull_hypotheses_satisfiable` with its input proved). -/
 theorem lemma_8_3_hypotheses_satisfiable_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     [IsAffine S] [IsLocallyNoetherian S] :
     Statements.IsNoetherianSpace hZ (baseSpace B S hS) ∧ DbCoh (baseSpace B S hS) 0 ∧
       DbCoh (baseSpace B S hS) 0 ∧ IsBoundedPseudoCoherent (0 : D B S hS (baseSpace B S hS)) ∧
       IsBoundedPseudoCoherent (sheafHomObj (0 : D B S hS (baseSpace B S hS)) 0) :=
-  Reflexive.lemma_8_3_hypotheses_satisfiable B S hS (affineQuasiSeparated B S hS) hZ
+  Reflexive.tfae_isDerivedReflexive_pull_hypotheses_satisfiable B S hS (affineQuasiSeparated B S hS)
+      hZ
 
 end RelativeFM.SpacesVerified

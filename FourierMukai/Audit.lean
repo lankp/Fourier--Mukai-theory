@@ -81,7 +81,7 @@ open RelativeFM
 #print axioms RelativeFM.BaseChangeMates.constPullPushData
 #print axioms RelativeFM.BaseChangeMates.constPullPushData_isIso_theta
 -- GL26 Lemmas 6.11, 10.1, 10.2 in the cube of Setup 2.20 (`Scheme/FMCube.lean`):
-#print axioms RelativeFM.FMCube.lemma_6_11
+#print axioms RelativeFM.FMCube.nonempty_alphaIso
 #print axioms RelativeFM.FMCube.nonempty_betaIso
 #print axioms RelativeFM.FMCube.mateEquiv_alpha_eq_beta
 #print axioms RelativeFM.FMCube.mateEquiv_symm_beta_eq_alpha
@@ -301,6 +301,9 @@ open RelativeFM
 #print axioms RelativeFM.SphericalTwist.NonVacuity.isEquivalence_id_of_spanning
 -- Stacks 09SR and 09SN are discharged from AxiomMath/Stacks in the `Spaces` library
 -- (not a default target, so not imported here): the `#print axioms` lines for
--- `RelativeFM.Spaces.Stacks.{tag09SRPaper, tag09SN, theorem_1_1, lemma_2_4, lemma_2_5,
+-- `RelativeFM.Spaces.Stacks.{tag09SRPaper, tag09SN,
+-- satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement,
+-- isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb,
+-- isEquivalence_iff_compactRestriction_isEquivalence_of_isPaperGenerator,
 -- smallAffine_neeman_3_2_i, ...}` are at the end of
 -- `Spaces/Stacks/{Bridges,Tags,Corollaries}.lean`.

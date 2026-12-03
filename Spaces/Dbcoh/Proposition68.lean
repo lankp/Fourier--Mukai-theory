@@ -19,19 +19,22 @@ projections.  For a pseudo-coherent `E ∈ D_qc(Y₁ ×_S Y₂)` the following a
 * `Proposition68Statement`: the statement of the paper, as a `Prop` (no gap: `S'` Noetherian,
   `f₁`, `f₂` proper, `E ∈ D_qc` pseudo-coherent; `Φ_E = transformOver f₁ f₂ E`, `p₁`-perfect is
   `IsRelativelyPerfect (pullback.fst f₁ f₂) E`, `D^b_coh` is `DbCoh`).
-* `proposition_6_8_mp`: **(1) ⇒ (2)**, from tagged AxiomMath inputs only.  GL26's proof:
+* `transformOver_preserves_dbCoh_of_isRelativelyPerfect`: **(1) ⇒ (2)**, from tagged AxiomMath
+  inputs only.  GL26's proof:
   `E ⊗^L Lp₁^*A ∈ D^b_coh(Y₁ ×_S Y₂)` for `A ∈ D^b_coh(Y₁)` (bounded because `E` is
   `p₁`-perfect, pseudo-coherent because `E` and `Lp₁^*A` are, Stacks 08H4 and 09J9), and
   `R(p₂)_*` preserves `D^b_coh` because `p₂` is proper (Stacks 08GK).
 * `dbCoh_tensorObj_pull`: the first step, for any proper `f₂`.
 
-**(2) ⇒ (1)** is in `Spaces/Dbcoh/Converse.lean` (`proposition_6_8_mpr`), GL26's proof,
+**(2) ⇒ (1)** is in `Spaces/Dbcoh/Converse.lean`
+(`isRelativelyPerfect_of_transformOver_preserves_dbCoh`), GL26's proof,
 **conditional** on Theorem 1.3 (`thm:stacky_all_coincide`) and Lemma 5.4
 (`lem:neeman2023cor5_10`), taken there as hypotheses in the form of their statements (Lemma 6.1,
-`lem:boundedness_via_coaisle`, is proved: `Properness.lemma_6_1`).  So of Proposition 6.8 only
+`lem:boundedness_via_coaisle`, is proved: `Properness.exists_isGE_iff_hom_shift_eq_zero`).  So of
+Proposition 6.8 only
 (1) ⇒ (2) is proved from AxiomMath inputs alone.
 
-## Inputs of `proposition_6_8_mp`
+## Inputs of `transformOver_preserves_dbCoh_of_isRelativelyPerfect`
 
 `Tag08F4Input`, `Tag08F5Input`, `PerfectLocality.PseudoCoherentPullbackInput` (08H4), the inputs
 of `isPseudoCoherent_tensorObj` and of `dbCoh_push_of_isProper` (`Spaces/Dbcoh/Coherent.lean`).
@@ -54,7 +57,8 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 /-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), the statement of the paper: for a
 Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`.  No gap.
-`proposition_6_8_mp` proves (1) ⇒ (2); (2) ⇒ (1) is `proposition_6_8_mpr`
+`transformOver_preserves_dbCoh_of_isRelativelyPerfect` proves (1) ⇒ (2); (2) ⇒ (1) is
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh`
 (`Spaces/Dbcoh/Converse.lean`), conditional on Theorem 1.3 and Lemmas 5.4, 6.1 (module
 docstring). -/
 def Proposition68Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
@@ -99,7 +103,8 @@ end
 algebraic space, `f_i : Y_i ⟶ S'` proper and `E ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent.  If `E`
 is `p₁`-perfect, then `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`.  From tagged AxiomMath inputs only
 (module docstring). -/
-theorem proposition_6_8_mp (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
+theorem transformOver_preserves_dbCoh_of_isRelativelyPerfect (h08F4 : Tag08F4Input B S hS) (h08F5 :
+    Tag08F5Input B S hS)
     (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
     (h08IK : LP26.Tag08IKInput B S hS) (hPq : LP26.PerfectQcohInput B S hS)
     (h08HP : LP26.Tag08HPInput B S hS)

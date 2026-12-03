@@ -30,14 +30,18 @@ The cube, `t' = cubeMap f₁ f₂ t` and `L(t')^*K = baseChangeKernel f₁ f₂ 
 
 ## What is proved
 
-* **Part (1)**: `prop_6_15_1` (`prop_6_15_1_fst`, `prop_6_15_1_snd`), for `t` flat and surjective,
+* **Part (1)**: `isRelPerfOver_of_faithfullyFlat_baseChangeKernel`
+  (`isRelPerfOverFst_of_faithfullyFlat_baseChangeKernel`,
+  `isRelPerfOverSnd_of_faithfullyFlat_baseChangeKernel`), for `t` flat and surjective,
   as stated, from tagged AxiomMath inputs only.
-* **Part (3)**: `prop_6_15_3_fst` (`f₂` flat), `prop_6_15_3_snd` (`f₁` flat), GL26's statement.
+* **Part (3)**: `isRelPerfOverFst_of_closedFibres` (`f₂` flat), `isRelPerfOverSnd_of_closedFibres`
+  (`f₁` flat), GL26's statement.
 * **Part (2)**: the case of part (3) in which every point has a representative
   (`SpacesVerified.Section6.isRelPerfOverFst_of_fibres`, `isRelPerfOverSnd_of_fibres`).
 * Parts (2), (3) are from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`,
   `prop:stacky_all_coincide`, of which "`f`-quasi-perfect ⇒ `f`-perfect" is used; it is proved:
-  `Properness.proposition_6_2`, `Spaces/Properness/Converse.lean`).  The two other statement
+  `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`, `Spaces/Properness/Converse.lean`).
+  The two other statement
   hypotheses, `Properness.Proposition312_3_1Statement` and `Proposition312SomeClosedStatement`
   (GL26 Proposition 3.12), are proved in `SpacesVerified`.
 * The general form of (2), (3) for one proper flat morphism:
@@ -48,7 +52,8 @@ The cube, `t' = cubeMap f₁ f₂ t` and `L(t')^*K = baseChangeKernel f₁ f₂ 
 ## Proofs
 
 *Part (1).*  GL26 Proposition 4.6 (`prop:relative_perfect_smooth_locality_descent`,
-`RelPerfect.prop_4_6`) for the face of the cube over `Y_i`, which is cartesian
+`RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`) for the face of the cube over `Y_i`, which
+is cartesian
 (`isPullback_cubeMap_fst`, `isPullback_cubeMap_snd`), the base change `t_i` of `t` being flat and
 surjective: for `A ∈ D^b_qc(Y₁)`, `L(t')^*(K ⊗^L L(p₁)^*A) ≅ L(t')^*K ⊗^L L(q₁)^*Lt₁^*A` is
 bounded, and `L(t')^*` reflects boundedness on `D_qc` (GL26 Lemma 2.15).
@@ -112,11 +117,13 @@ include h08F4 h08F5 hex hsupp hempty in
 `Y₁`: for `t : T ⟶ S'` flat and surjective and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, if `L(t')^*K` is
 relatively perfect over `Y₁ ×_{S'} T`, then `K` is relatively perfect over `Y₁`.  As stated in
 GL26. -/
-theorem prop_6_15_1_fst (ht : IsFlatHom t) (hts : IsSurjective B S hS t.hom)
+theorem isRelPerfOverFst_of_faithfullyFlat_baseChangeKernel (ht : IsFlatHom t) (hts : IsSurjective B
+    S hS t.hom)
     {K : D B S hS (pullback f₁ f₂)} (hK : Dqc _ K)
     (h : IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)) :
     IsRelPerfOverFst f₁ f₂ K :=
-  RelPerfect.prop_4_6 h08F4 h08F5 hex hsupp hempty (pullback.fst f₁ f₂) (pullback.fst f₁ t)
+  RelPerfect.isRelativelyPerfect_of_pull_of_isPullback h08F4 h08F5 hex hsupp hempty (pullback.fst f₁
+      f₂) (pullback.fst f₁ t)
     (isPullback_cubeMap_fst f₁ f₂ t)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ t).flip ht)
     (isSurjective_of_isPullback B S hS (IsPullback.of_hasPullback f₁ t).flip hts) hK h
@@ -125,11 +132,13 @@ include h08F4 h08F5 hex hsupp hempty in
 /-- **Proposition 6.15 (1)** (`prop:reflecting_bounded_pseudocoherence_perfectness1`), over
 `Y₂`: for `t : T ⟶ S'` flat and surjective and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, if `L(t')^*K` is
 relatively perfect over `Y₂ ×_{S'} T`, then `K` is relatively perfect over `Y₂`. -/
-theorem prop_6_15_1_snd (ht : IsFlatHom t) (hts : IsSurjective B S hS t.hom)
+theorem isRelPerfOverSnd_of_faithfullyFlat_baseChangeKernel (ht : IsFlatHom t) (hts : IsSurjective B
+    S hS t.hom)
     {K : D B S hS (pullback f₁ f₂)} (hK : Dqc _ K)
     (h : IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K)) :
     IsRelPerfOverSnd f₁ f₂ K :=
-  RelPerfect.prop_4_6 h08F4 h08F5 hex hsupp hempty (pullback.snd f₁ f₂) (pullback.fst f₂ t)
+  RelPerfect.isRelativelyPerfect_of_pull_of_isPullback h08F4 h08F5 hex hsupp hempty (pullback.snd f₁
+      f₂) (pullback.fst f₂ t)
     (isPullback_cubeMap_snd f₁ f₂ t)
     (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ t).flip ht)
     (isSurjective_of_isPullback B S hS (IsPullback.of_hasPullback f₂ t).flip hts) hK h
@@ -140,14 +149,17 @@ morphisms `f₁`, `f₂` and the cube obtained by base change along `t : T ⟶ S
 faithfully flat (flat and surjective) and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`.  If `L(t')^*K` is relatively
 perfect over `Y₁ ×_{S'} T` (resp. `Y₂ ×_{S'} T`), then `K` is relatively perfect over `Y₁`
 (resp. `Y₂`).  As stated in GL26. -/
-theorem prop_6_15_1 (ht : IsFlatHom t) (hts : IsSurjective B S hS t.hom)
+theorem isRelPerfOver_of_faithfullyFlat_baseChangeKernel (ht : IsFlatHom t) (hts : IsSurjective B S
+    hS t.hom)
     {K : D B S hS (pullback f₁ f₂)} (hK : Dqc _ K) :
     (IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) →
         IsRelPerfOverFst f₁ f₂ K) ∧
       (IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) →
         IsRelPerfOverSnd f₁ f₂ K) :=
-  ⟨prop_6_15_1_fst h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht hts hK,
-    prop_6_15_1_snd h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht hts hK⟩
+  ⟨isRelPerfOverFst_of_faithfullyFlat_baseChangeKernel h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht hts
+      hK,
+    isRelPerfOverSnd_of_faithfullyFlat_baseChangeKernel h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht hts
+        hK⟩
 
 end Cube
 
@@ -228,7 +240,7 @@ theorem dbqc_of_perf (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input 
     (hO : QuasiPerfect.StructureSheafQcohInput B S hS) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS X} (hE : Perf X E) : Dbqc X E :=
   Perfectness.dbqc_of_iso ((smallEtaleDerivedTensorProduct B S hS X).unitIso E)
-    ((proposition_3_12_1_2 hPq h08F5 hGEt hLEt hXqc hE).2 _ (Perfectness.dbqc_unitD hO X))
+    ((hasFiniteFlatDimension_of_perf hPq h08F5 hGEt hLEt hXqc hE).2 _ (Perfectness.dbqc_unitD hO X))
 
 /-! #### The criterion for one proper flat morphism -/
 
@@ -263,7 +275,8 @@ theorem perf_pull_push_tensorObj {Y X X' Y' : AlgebraicSpaces B S hS} {f : Y ⟶
     (hf' : IsProperHom f') {K : D B S hS Y} (hK : Dqc Y K) (hpc : IsPseudoCoherent Y K)
     (hrel : IsRelativelyPerfect f' ((pull s').obj K)) {P : D B S hS Y} (hP : Perf Y P) :
     Perf X' ((pull s).obj ((push f).obj (tensorObj K P))) := by
-  have hq := lemma_5_7_of_proposition_3_12 h312 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
+  have hq := isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IK h08GK hps
+      hft hpct h08FA h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hZ f' hX' hY' hf' (h08H4 s' K hpc) hrel
   have h₁ : Perf X' ((push f').obj (tensorObj ((pull s').obj K) ((pull s').obj P))) :=
     hq.2 _ (hpp s' P hP)
@@ -279,7 +292,7 @@ theorem dbCoh_push_tensorObj {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
     {K : D B S hS Y} (hK : DbCoh Y K) {P : D B S hS Y} (hP : Perf Y P) :
     DbCoh X ((push f).obj (tensorObj K P)) := by
-  have hPf := proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY.1 hP
+  have hPf := hasFiniteFlatDimension_of_perf hPq h08F5 hGEt hLEt hY.1 hP
   let bK : tensorObj P K ≅ tensorObj K P := ((tensorBraiding Y).app K).app P |>.symm
   exact Properness.dbCoh_push_of_isProper h08IK h08GK hps hft hZ f hY hX hf
     ⟨Perfectness.dbqc_of_iso bK (hPf.2 K hK.1),
@@ -352,7 +365,7 @@ proper), which has a representative `t` as in the hypothesis; `q` has a represen
 `y : Spec ℓ ⟶ Y₁` with `f₁ ∘ y = t ∘ g` (`exists_representative_over`), so `y` factors through
 `t₁ : Y₁ ×_{S'} Spec k ⟶ Y₁`, over which the base change of `p₁` is `q₁` (the face of the cube
 over `Y₁`). -/
-theorem prop_6_15_3_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverFst_of_closedFibres (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K)
     (h : ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧
@@ -390,9 +403,10 @@ from Proposition 6.2 (`h62`, proved).  Let `S'` be a Noetherian algebraic space,
 `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  If every
 closed point `p ∈ |S'|` has a representative `t : Spec k ⟶ S'` such that `L(t')^*K` is relatively
 perfect over `Y₂ ×_{S'} Spec k`, then `K` is relatively perfect over `Y₂`.  As stated in GL26.
-Proof as `prop_6_15_3_fst`, for `p₂ = pullback.snd f₁ f₂ : Y₁ ×_{S'} Y₂ ⟶ Y₂` and the face of the
+Proof as `isRelPerfOverFst_of_closedFibres`, for `p₂ = pullback.snd f₁ f₂ : Y₁ ×_{S'} Y₂ ⟶ Y₂` and
+the face of the
 cube over `Y₂`. -/
-theorem prop_6_15_3_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverSnd_of_closedFibres (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K)
     (h : ∀ p : Pts S', IsClosedPt p → ∃ x : Representative S', x.Represents p ∧

@@ -24,7 +24,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `Supp(K)`, since `f₁ ∘ p₁ ∘ t'` factors through `t`, whose image is `{p}`; then Stacks 08GF and
   04K5 (AxiomMath's `isZero_smallEtaleDerivedModulePullback_of_disjoint`, the tagged input
   `LP26.PullbackDisjointInput`), as in GL26's proof.
-* `lemma_6_13`: the relative perfectness over both factors and the vanishing of `Φ_{L(t')^*K}`.
+* `isRelPerfOver_and_isZero_fibreTransform_of_notMem`: the relative perfectness over both factors
+  and the vanishing of `Φ_{L(t')^*K}`.
 
 ## Implementation notes
 
@@ -99,7 +100,8 @@ and `x` a representative of `p`, `t = x.hom`.  Then `L(t')^*K` is relatively per
 More general than the manuscript: `K` and `E` range over `D(𝒪)`, not only `D_qc` (module
 docstring, "Implementation notes").  Input:
 `LP26.PullbackDisjointInput` (Stacks 08GF, 04K5). -/
-theorem lemma_6_13 (hdisj : LP26.PullbackDisjointInput B S hS)
+theorem isRelPerfOver_and_isZero_fibreTransform_of_notMem (hdisj : LP26.PullbackDisjointInput B S
+    hS)
     (K : D B S hS (pullback f₁ f₂)) (p : Pts S')
     (hp : p ∉ ptsMap (pullback.fst f₁ f₂ ≫ f₁) '' supp _ K) (x : Representative S')
     (hx : x.Represents p) :

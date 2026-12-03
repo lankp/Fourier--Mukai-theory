@@ -13,7 +13,7 @@ algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If `Φ_K` induces an e
 
 ## What is proved
 
-`remark_2_7 : Statements.remark_2_6Statement → Statements.remark_2_7Statement`, GL26's argument:
+`isRelPerfOver_of_isEquivalenceOn : Statements.IsEquivalenceOnTFAEStatement → Statements.IsRelPerfOverOfIsEquivalenceOnStatement`, GL26's argument:
 `Φ_K : D_qc(Y₁) ⟶ D_qc(Y₂)` is exact and preserves coproducts (it is a left adjoint,
 `BaseChangeAdjoints.transformAdj`), so by Remark 2.6 (`h26`) an equivalence on any of `D_qc`,
 `D^-_coh`, `D^b_coh` or `Perf` is an equivalence on all four; in particular
@@ -28,7 +28,8 @@ that `K` is relatively perfect over each `Y_i`.
 
 ## Assumptions
 
-Premises: `h26` (GL26 Remark 2.6, `Equivalences.remark_2_6`) and `h14` (GL26 Corollary 1.4).
+Premises: `h26` (GL26 Remark 2.6, `Equivalences.isEquivalenceOn_tfae`) and `h14` (GL26 Corollary
+1.4).
 The remaining hypotheses are the tagged AxiomMath inputs of `BaseChangeAdjoints.transformAdj`.
 -/
 
@@ -63,13 +64,14 @@ set_option synthInstance.maxHeartbeats 400000 in
 `Perf`, then `K` is relatively perfect over each `Y_i`.  GL26's argument: `Φ_K` is an exact left
 adjoint on `D_qc`, so by Remark 2.6 it induces an equivalence on `D^b_coh` and on `Perf`, and
 Corollary 1.4 applies. -/
-theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
+theorem isRelPerfOver_of_isEquivalenceOn (h26 : IsEquivalenceOnTFAEStatement (B := B) (S := S) (hS
+    := hS))
     (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h06 : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08F5 : Tag08F5Input B S hS) (h08FA : Tag08FAInput B S hS)
     (hPq : LP26.PerfectQcohInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
     (hN : ProperNoetherianInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)
     (h0CR4 : Tag0CR4Input B S hS) :
-    remark_2_7Statement (B := B) (S := S) (hS := hS) := by
+    IsRelPerfOverOfIsEquivalenceOnStatement (B := B) (S := S) (hS := hS) := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hY₁ hY₂ hf₁ hf₂ K hK h
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   have := Dqc_isTriangulated h06 Y₁
