@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.EndUnit
 import Spaces.Elliptic.FibreField
 import StacksFrontier.AlgebraicGeometry.Spaces.RepresentedCohomologyAlongRingMap
@@ -18,13 +21,31 @@ big fppf site.  This file transports the ring of global functions from the schem
   `structureMap_representedGlobalSectionsRingEquiv` is the compatibility AxiomMath's
   `representedCohomologyAssociatedModuleIsoAlong` asks for (`hψρ`), so that comparison applies
   with `A = Γ(T, 𝒪_T)` (`representedGlobalSectionsRingEquiv_compat`).
-* `globalFunctionsIsField_of_isField`: `Spaces.Elliptic.GlobalFunctionsIsField h_U` when `Γ(T, 𝒪_T)` is a
+* `globalFunctionsIsField_of_isField`: `Spaces.Elliptic.GlobalFunctionsIsField h_U` when `Γ(T, 𝒪_T)`
+  is a
   field;
 * `globalFunctionsIsField_of_isGenusOneCurve`: in particular when `T` is a proper genus-one curve
   over a field (`Elliptic.IsGenusOneCurve.isIso_globalSections`, Stacks 0BUG).
 
 Uses AxiomMath's comparison of the small étale sites of `h_U` and `T`
 (`StacksFrontier/AlgebraicGeometry/Spaces/RepresentedCohomologyAlongRingMap.lean`).
+
+## Main results
+
+* `bijective_globalSectionEval_of_isTerminal`: Evaluation of global sections of a sheaf of rings at
+  a terminal object is bijective..
+* `map_op_map_op_of_isTerminal`: Restricting along `f : Y ⟶ X` and then `g : X ⟶ Y` is the identity
+  when `X` is terminal.
+* `representedIdChartTopRingEquiv`: Restriction from the image of the identity chart to the open `⊤`
+  in the small étale site of the scheme `T` …
+* `representedGlobalSectionsRingEquiv`: `Γ(h_U, 𝒪) ≅ Γ(T, 𝒪_T)` as rings.
+* `structureMap_representedGlobalSectionsRingEquiv`: The ring isomorphism
+  `representedGlobalSectionsRingEquiv`, read through the structure map of the small étale …
+* `representedGlobalSectionsRingEquiv_compat`: The compatibility `hψρ` of AxiomMath's
+  `representedCohomologyAssociatedModuleIsoAlong`.
+* `globalFunctionsIsField_of_isField`: `Γ(h_U, 𝒪)` is a field when `Γ(T, 𝒪_T)` is..
+* `globalFunctionsIsField_of_isGenusOneCurve`: The global functions of a proper genus-one curve, as
+  an algebraic space, form a field.
 -/
 
 noncomputable section
@@ -92,7 +113,8 @@ def representedGlobalSectionsRingEquiv :
   (RingEquiv.ofBijective _ (bijective_globalSectionEval_of_isTerminal
       (representedStructureRingSheaf B S hS U) (isTerminal_idChart B S hS U))).trans
     ((representedIdChartTopRingEquiv U).trans
-      (Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens)).commRingCatIsoToRingEquiv)
+      (Scheme.Opens.topIso (⊤ : ((BigFppfOver.toScheme B S hS).obj
+          U).Opens)).commRingCatIsoToRingEquiv)
 
 /-- The ring isomorphism `representedGlobalSectionsRingEquiv`, read through the structure map of
 the small étale site of `T` at `⊤`, is evaluation at the identity chart followed by restriction. -/
@@ -122,7 +144,8 @@ theorem representedGlobalSectionsRingEquiv_compat (a : Γ((BigFppfOver.toScheme 
 theorem globalFunctionsIsField_of_isField
     (h : IsField Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     Spaces.Elliptic.GlobalFunctionsIsField
-      (⟨yoneda.obj U, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) :=
+      (⟨yoneda.obj U, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S
+          hS) :=
   MulEquiv.isField h (representedGlobalSectionsRingEquiv U).toMulEquiv
 
 /-- **The global functions of a proper genus-one curve, as an algebraic space, form a field**: for
@@ -132,7 +155,8 @@ theorem globalFunctionsIsField_of_isGenusOneCurve {k : Type u} [Field k]
     (π : (BigFppfOver.toScheme B S hS).obj U ⟶ Spec (.of k)) [IsProper π]
     (h : Spaces.Elliptic.IsGenusOneCurve π) :
     Spaces.Elliptic.GlobalFunctionsIsField
-      (⟨yoneda.obj U, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) :=
+      (⟨yoneda.obj U, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S
+          hS) :=
   haveI := h.isIso_globalSections
   globalFunctionsIsField_of_isField U (MulEquiv.isField (Field.toIsField k)
     (asIso ((Scheme.ΓSpecIso (.of k)).inv ≫ π.appTop)).symm.commRingCatIsoToRingEquiv.toMulEquiv)

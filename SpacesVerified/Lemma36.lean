@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Lemma36Point
 import SpacesVerified.Perfectness
@@ -10,7 +13,12 @@ import SpacesVerified.PointHom
 Guisado Villalgordo–Lank (GL26), **Lemma 3.6** (`lem:61`), i.e. Proposition 3.12 (9) ⇒ (1)
 (`prop:perfectness6` ⇒ `prop:perfectness1`): for `X` quasi-compact quasi-separated and
 `E ∈ D^b_qc(X)` pseudo-coherent, if `ℝ𝓗om(E, Ri_*𝒪_{Spec k}) ∈ D^b_qc(X)` for every
-representative `i` of every point, then `E` is perfect (`lemma_3_6_unconditional`).
+representative `i` of every point, then `E` is perfect (`perf_of_homPointBounded`).
+
+## Main results
+
+* `perf_of_homPointBounded`: Lemma 3.6 (`lem:61`).
+* `perf_of_homBounded`: Proposition 3.12, (8) ⇒ (1) (`prop:perfectness5` ⇒ `prop:perfectness1`).
 
 ## Proof
 
@@ -54,7 +62,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 representative `i : Spec k ⟶ X` of every point (`HomPointBounded`), then `E` is perfect.  This
 is Proposition 3.12, (9) ⇒ (1) (`prop:perfectness6` ⇒ `prop:perfectness1`). -/
 @[paper GL26 "lem:61"]
-theorem lemma_3_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+theorem perf_of_homPointBounded (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     {E : D B S hS X} (hE : Dbqc X E) (hpc : IsPseudoCoherent X E) (h : HomPointBounded X E) :
     Spaces.Perf X E := by
@@ -64,11 +72,11 @@ theorem lemma_3_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
 
 /-- **Proposition 3.12, (8) ⇒ (1)** (`prop:perfectness5` ⇒ `prop:perfectness1`), unconditional:
 (8) ⇒ (9) and (9) ⇒ (1) (Lemma 3.6). -/
-theorem proposition_3_12_5_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem perf_of_homBounded (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : HomBounded X E) : Spaces.Perf X E :=
-  lemma_3_6_unconditional hZ hXqc hXqs hE hpc (homPointBounded_of_homBounded_unconditional hZ hXqs
+  perf_of_homPointBounded hZ hXqc hXqs hE hpc (homPointBounded_of_homBounded_unconditional hZ hXqs
       h)
 
 end RelativeFM.SpacesVerified

@@ -50,9 +50,9 @@ modules are outside the `Spaces` closure (`Spaces/Conservative/QuasiAffine.lean`
 stated"); here it is proved for a morphism given with such a factorization
 (`Conservative.isZero_of_isZero_push_of_factorization`), and
 `isCompactGeneratorQc_boxObj_of_factorization` is Lemma 5.4 in that case.  With Lemma 3.2 proved in
-`SpacesVerified` (`lemma_3_2_unconditional`), GL26's argument gives
+`SpacesVerified` (`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`), GL26's argument gives
 `BoxObjIsCompactGeneratorQcStatement`, the statement as printed:
-`SpacesVerified.lemma_5_4_unconditional`.
+`SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`.
 
 ## Proof of `isCompactGeneratorQc_boxObj_of_conservative` (GL26's)
 
@@ -398,7 +398,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 Proved in `SpacesVerified` (module docstring, "Lemma 5.4 as stated"); see
 `isCompactGeneratorQc_boxObj_of_conservative`, `isCompactGeneratorQc_boxObj_of_factorization`,
 `isCompactGeneratorQc_boxObj_of_isAffineHom`.  Proved, by GL26's argument, in
-`SpacesVerified.lemma_5_4_unconditional`. -/
+`SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`. -/
 def BoxObjIsCompactGeneratorQcStatement : Prop :=
   ∀ {T Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T) (f₂ : Y₂ ⟶ T),
     IsQuasiCompactSpace B S hS T.1 → IsAbsolutelyQuasiSeparated B S hS hZ T.1 →
@@ -422,7 +422,8 @@ from a quasi-compact quasi-separated `U` such that `Rh₂_*` is conservative on 
 
 GL26 takes `U` an affine étale cover of `Y₁ ×_T V`, for an affine étale surjection `V ⟶ T`, and
 obtains the conservativity from Stacks 082J, 03WN, 03WO and Lemma 3.2; this is done in
-`SpacesVerified.lemma_5_4_unconditional`, where Lemma 3.2 is proved (`lemma_3_2_unconditional`).
+`SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`, where Lemma 3.2 is proved
+(`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`).
 `T` quasi-compact is not needed here. -/
 theorem isCompactGeneratorQc_boxObj_of_conservative {T Y₁ Y₂ U : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶
     T)
@@ -495,7 +496,7 @@ factorization `s ≫ f₁ = j ≫ p` of `U ⟶ T` into a quasi-compact open imme
 morphism `p`. Then `h₂ = j' ≫ p'` is the base change of that factorization, and `Rh₂_*` is
 conservative by `Conservative.isZero_of_isZero_push_of_factorization` (Lemma 3.2 for a factorized
 morphism). In GL26's proof `U ⟶ T` is quasi-affine (Stacks 082J, 03WN), and such a factorization is
-Stacks 081X, 086S (`SpacesVerified.lemma_5_4_unconditional`). -/
+Stacks 081X, 086S (`SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`). -/
 theorem isCompactGeneratorQc_boxObj_of_factorization {T Y₁ Y₂ U P : AlgebraicSpaces B S hS} (f₁ : Y₁
     ⟶ T)
     (f₂ : Y₂ ⟶ T) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)

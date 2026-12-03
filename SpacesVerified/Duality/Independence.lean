@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.UnboundedRestriction
@@ -33,6 +36,17 @@ in `X̄₁ ×_X X̄₂`, Neeman's Construction 9.4; for algebraic spaces Stacks 
 the compactification (`nonempty_upperShriek_iso`, `Duality/Domination.lean`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `isNoetherian_of_isProper'`: An algebraic space proper over a Noetherian algebraic space is
+  Noetherian (Stacks 04ZK; the proof of …
+* `isQcqsHom_of_qcqs`: A morphism between quasi-compact quasi-separated spaces satisfies the
+  hypotheses of Stacks 0E55.
+* `upperTimesCongr`: `f^×` depends only on `f`: equal morphisms have isomorphic twisted inverse
+  images.
+* `CompactificationHom`: A morphism of compactifications.
+* `upperShriekIsoOfHom`: The morphism of compactifying spaces.
 -/
 
 noncomputable section

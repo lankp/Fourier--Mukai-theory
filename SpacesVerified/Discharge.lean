@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in
+the file LICENSE.
 -/
 import Spaces
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentWeakSerre
@@ -18,12 +19,24 @@ unconditionally.
 | input | Stacks | proved by |
 |---|---|---|
 | `Tag06UQInput` | 06UQ | `AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory` |
-| `Tag08F4Input` | 08F4 | `AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback` |
+| `Tag08F4Input` | 08F4 |
+`AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback` |
 | `Tag08F5Input` | 08F5 | `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor` |
 | `Tag08FAInput` | 08FA (1) | `AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj` |
 
 Building this file compiles the AxiomMath theorem modules above (part of the full
 AxiomMath build; see README, "Building").
+
+## Main results
+
+* `tag06UQ`: Stacks 06UQ.
+* `tag08F4`: Stacks 08F4.
+* `tag08F5`: Stacks 08F5.
+* `tag08FA`: Stacks 08FA (1).
+* `Dqc_isTriangulated`: `D_qc(X)` is a triangulated subcategory of `D(X)`, unconditionally.
+* `pullQc`: `Lf^* : D_qc(X) ⥤ D_qc(Y)`, unconditionally.
+* `tensorQc`: `E ⊗^L - : D_qc(X) ⥤ D_qc(X)`, unconditionally.
+* `pushQc`: `Rf_* : D_qc(X) ⥤ D_qc(Y)` for `f` quasi-compact and quasi-separated, unconditionally.
 -/
 
 noncomputable section

@@ -158,7 +158,8 @@ theorem isRelativelyPerfect_iff_transformOver_preserves_unconditional :
       (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS)
       (h13 := isRelativelyPerfect_tfae_unconditional B S hS) (h08F3 := tag08F3 B S hS)
       (hsum := supportedDirectSums B S hS) (h0GFD := tag0GFD B S hS) (I := stepInputs B S hS)
-      (hPQs := perfectQcohSupported B S hS) (h54 := lemma_5_4_unconditional)
+      (hPQs := perfectQcohSupported B S hS) (h54 :=
+          boxObjIsCompactGeneratorQcStatement_holds_unconditional)
       (h08I3 := tag08I3Perfect B S hS) (h06 := tag06UQ B S hS)
       (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
       (h09M8 := tag09M8 B S hS) (h09JB := tag09JB B S hS) (h073B2 := tag073BTwo B S hS)
@@ -185,13 +186,14 @@ theorem isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional (hZ :
 /-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), unconditional, as stated: for a
 Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
-(`proposition_6_8_mp_unconditional` and
+(`transformOver_preserves_dbCoh_of_isRelativelyPerfect_unconditional` and
 `isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`). -/
 @[paper GL26 "prop:preservation_of_dbcoh"]
 theorem isRelativelyPerfect_iff_transformOver_preserves_dbCoh_unconditional :
     IsRelativelyPerfectFstIffPreservesDbCohStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hf₂ _ hEq hEpc =>
-    ⟨fun hrel A hA => proposition_6_8_mp_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel A hA,
+    ⟨fun hrel A hA => transformOver_preserves_dbCoh_of_isRelativelyPerfect_unconditional hZ f₁ f₂
+        hS' hf₁ hf₂ hEq hEpc hrel A hA,
       fun h2 => isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional hZ f₁ f₂ hS' hf₁
           hf₂ hEq hEpc h2⟩
 

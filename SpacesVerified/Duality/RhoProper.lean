@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Rho
 
 /-!
@@ -7,6 +10,13 @@ import SpacesVerified.Duality.Rho
 Guisado Villalgordo–Lank (GL26), **Lemma 2.21** (`lem:neeman186`; Neeman 2023, Theorem 1.8 (iii)),
 **case (2)**: for composable `f : Z ⟶ Y`, `g : Y ⟶ X` with `g` proper, `ρ(f,g) : (g ∘ f)^! ⟶
 f^! ∘ g^!` is an isomorphism on all of `D_qc(X)`.
+
+## Main results
+
+* `isIso_upperTimesBaseChange_app_of_isClosed`: The base change map along an open and closed
+  immersion is invertible on all of `D_qc`.
+* `isIso_rho_app_of_isProper`: Lemma 2.21, case (2) (`lem:neeman186`; Neeman 2023, Theorem 1.8
+  (iii)).
 
 ## Proof
 
@@ -22,7 +32,7 @@ the step of GL26 Lemma 2.22), so that
 
 `Lu^*g^×C ≅ u^×g^×C ≅ (g ∘ u)^×C = (v ∘ f)^×C ≅ f^×v^×C ≅ f^×Lv^*C = 0`.
 
-Nothing is assumed: every input is an AxiomMath theorem.  As for `lemma_2_21_dplus`, the
+Nothing is assumed: every input is an AxiomMath theorem.  As for `isIso_rho_app_of_dplusQc`, the
 statement is for any datum `RhoData` (the compactifications defining `ρ(f,g)`); such a datum
 exists for composable separated morphisms of finite type between quasi-compact quasi-separated
 spaces (Nagata, Stacks 0F4D: `nonempty_rhoData`, `Duality/Nagata.lean`).
@@ -101,7 +111,8 @@ include hXN hYN in
 /-- **Lemma 2.21, case (2)** (`lem:neeman186`; Neeman 2023, Theorem 1.8 (iii)): for `g`
 proper, `ρ(f,g) : (g ∘ f)^! ⟶ f^! ∘ g^!` is an isomorphism on all of `D_qc(X)`. -/
 @[paper GL26 "lem:neeman186" "(2)"]
-theorem lemma_2_21_proper_g (hg : IsProper B S hS g.hom) (E : (Spaces.Dqc X).FullSubcategory) :
+theorem isIso_rho_app_of_isProper (hg : IsProper B S hS g.hom) (E : (Spaces.Dqc
+    X).FullSubcategory) :
     IsIso ((rho D hXN hYN).app E) := by
   have hF := D.facts hXN hYN
   have hp₂ := pQcqs hZ D.c₂ hXN.1 hXN.2.1
@@ -144,4 +155,4 @@ end Rho
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isClosed
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isProper

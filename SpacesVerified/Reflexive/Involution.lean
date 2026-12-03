@@ -15,7 +15,7 @@ GL26 **Lemma 8.5** (`lem:involution_for_f_perfect`) with every input proved:
 `isIso_reflexMap_and_isDerivedReflexive_upperShriek_unconditional`.  It is
 `Spaces.Reflexive.isIso_reflexMap_and_isDerivedReflexive_upperShriek` with
 
-* its premises discharged: Lemma 5.15 by `Duality.lemma_5_15`
+* its premises discharged: Lemma 5.15 by `Duality.upperShriekPreservesDplusCohStatement_holds`
   (`SpacesVerified/Duality/Lemma515.lean`), Lemma 5.7 by
   `isQuasiPerfect_of_isRelativelyPerfect_unconditional`
   (`SpacesVerified/Properness.lean`) and Lemma 5.3 (3) by
@@ -116,7 +116,8 @@ theorem isIso_reflexMap_and_isDerivedReflexive_upperShriek_unconditional {hZ : B
     (hassoc := pullTensorAssoc B S hS) (hbraid := pullTensorBraiding B S hS)
     (hT := tensorHomDiagonalPerfect B S hS) (h06 := tag06UQ B S hS) (h0AEC := tag0AEC B S hS)
     (h0AED := tag0AED B S hS) (h0GFD := tag0GFD B S hS)
-    (h57 := isQuasiPerfect_of_isRelativelyPerfect_unconditional) (h515 := lemma_5_15 hZ)
+    (h57 := isQuasiPerfect_of_isRelativelyPerfect_unconditional) (h515 :=
+        upperShriekPreservesDplusCohStatement_holds hZ)
     (h53 := isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional hZ) hf hfp c hrp hpc
 
 /-- **Lemma 8.5** (`lem:involution_for_f_perfect`), unconditional, as stated: let `f : Y ⟶ X`
@@ -150,7 +151,8 @@ theorem isIso_qcReflexMap_upperShriek_of_isRelativelyPerfect
   refine ⟨?_, hrefl⟩
   set A := (upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
     (quasiCompactSource B S hS) c hX.1 hX.2.1).obj (QuasiPerfectRest.structureQcObj X)
-  have hA : Coherence.DplusCoh Y A.obj := Duality.lemma_5_15 hZ hf c _
+  have hA : Coherence.DplusCoh Y A.obj := Duality.upperShriekPreservesDplusCohStatement_holds hZ hf
+      c _
     (structureQcObj_mem_dplusCoh (hcoi := coherentOfIso B S hS) (hcoz := coherentOfIsZero B S hS)
       hZ hX)
   have hAqc : DplusQc Y A.obj := ⟨hA.1, fun n => (hA.2 n).1⟩

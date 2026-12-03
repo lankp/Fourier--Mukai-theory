@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Discharge
 import SpacesVerified.Supported
@@ -17,16 +20,18 @@ they name (commit `f56a316`):
 |---|---|---|
 | `Tag0CR4Input` | 0CR4 | `isLeftAdjoint_ι_qcohDerived` |
 | `Tag0A8AInput` | 0A8A | `qcohDerived_smallEtaleDerivedSheafHom` |
-| `Tag08I3PerfectInput` | 08I3 / 08JP, perfect source | `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect` |
+| `Tag08I3PerfectInput` | 08I3 / 08JP, perfect source |
+`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect` |
 
 Then, with every input proved:
 
 * the coherator `Q` of a qcqs space and the internal Hom `𝐑𝓗om(E, -) = Q ∘ R𝓗om(i E, i -)` of
   `D_qc(X)`, right adjoint to `- ⊗^L E` (`internalHomAdj_unconditional`);
-* **Lemma 2.11** (`lem:internal_hom`) for qcqs `X`: `lemma_2_11_unconditional`, and with its last
-  sentence (Stacks 0A8A) `lemma_2_11_of_isPseudoCoherent_unconditional`;
+* **Lemma 2.11** (`lem:internal_hom`) for qcqs `X`: `tensorQcRightAdjointIsoQcHomUnconditional`, and
+  with its last
+  sentence (Stacks 0A8A) `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherentUnconditional`;
 * **Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom1`) for `f` a morphism of qcqs spaces:
-  `lemma_2_16_perfect_qcqs_unconditional`.
+  `isIso_qcHomPullbackMap_coheratorAdj_of_perf_unconditional`.
 
 **Lemma 2.10** (`lem:rhom_tensor_morphism`, `Spaces.tensorSheafHomIso`) uses no tagged input, so it
 is
@@ -38,7 +43,26 @@ The statements are those of `Spaces/InternalHom/` with the inputs filled in.  As
 is stated (`Spaces.tensorQcRightAdjointIsoQcHom`) for every algebraic space `X` with a right adjoint
 `Q` of
 `i : D_qc(X) ⟶ D(X)`; here `Q` is the coherator of a qcqs `X` (Stacks 0CR4).  Non-vacuity:
-`exists_coherator_affine_unconditional`, `lemma_2_11_nonVacuity_unconditional`.
+`exists_coherator_affine_unconditional`,
+`tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity_unconditional`.
+
+## Main results
+
+* `tag0CR4`: Stacks 0CR4.
+* `tag0A8A`: Stacks 0A8A.
+* `tag08I3Perfect`: Stacks 08I3 / 08JP out of a perfect object.
+* `internalHomAdj_unconditional`: The internal Hom of `D_qc(X)`.
+* `qcHomIso`: Lemma 2.11 (`lem:internal_hom`).
+* `qcHomIsoSheafHomObj`: Lemma 2.11 (`lem:internal_hom`).
+* `qcHomIsoSheafHomObjOfIsPseudoCoherent`: Lemma 2.11 (`lem:internal_hom`).
+* `tensorQcRightAdjointIsoQcHomUnconditional`: Lemma 2.11 (`lem:internal_hom`).
+* `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherentUnconditional`: Lemma 2.11
+  (`lem:internal_hom`).
+* `isIso_qcHomPullbackMap_coheratorAdj_of_perf_unconditional`: Lemma 2.16 (1)
+  (`lem:gortz_wedhorn_internal_hom1`).
+* `exists_coherator_affine_unconditional`: A coherator exists on every affine space.
+* `tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity_unconditional`: Non-vacuity of
+  Lemma 2.11.
 -/
 
 noncomputable section
@@ -134,7 +158,8 @@ quasi-separated: for every right adjoint `R` of `- ⊗^L E` on `D_qc(X)` (GL26's
 0CR4
 proved). -/
 @[paper GL26 "lem:internal_hom" "for X qcqs, Q the coherator"]
-def lemma_2_11_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+def tensorQcRightAdjointIsoQcHomUnconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces
+    B S hS}
     (hqc : IsQuasiCompactSpace B S hS X.1) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : (Spaces.Dqc X).FullSubcategory)
     {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
@@ -148,7 +173,8 @@ quasi-compact and quasi-separated: for `E` pseudo-coherent and `L ∈ D^+_qc(X)`
 with 08F5, 0CR4 and
 0A8A proved). -/
 @[paper GL26 "lem:internal_hom" "last sentence, for X qcqs, Q the coherator"]
-def lemma_2_11_of_isPseudoCoherent_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+def tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherentUnconditional (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hqc : IsQuasiCompactSpace B S hS X.1)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (E : (Spaces.Dqc X).FullSubcategory)
     {R : (Spaces.Dqc X).FullSubcategory ⥤ (Spaces.Dqc X).FullSubcategory}
@@ -166,7 +192,7 @@ morphism of quasi-compact quasi-separated algebraic spaces, with the coherators 
 an isomorphism (`Spaces.isIso_qcHomPullbackMap_coheratorAdj_of_perf` with 08F4, 0A8A, 08I3 and 0CR4
 proved). -/
 @[paper GL26 "lem:gortz_wedhorn_internal_hom" "(1)"]
-theorem lemma_2_16_perfect_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_qcHomPullbackMap_coheratorAdj_of_perf_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
@@ -181,7 +207,8 @@ theorem lemma_2_16_perfect_qcqs_unconditional (hZ : B.Contains (⊤_ Scheme.{u})
 
 /-- **A coherator exists on every affine space**, unconditional (`Spaces.exists_coherator_affine`
 with 0CR4 and the quasi-separatedness of affine spaces proved): the spaces of
-`lemma_2_11_unconditional` and `lemma_2_16_perfect_qcqs_unconditional` exist. -/
+`tensorQcRightAdjointIsoQcHomUnconditional` and
+`isIso_qcHomPullbackMap_coheratorAdj_of_perf_unconditional` exist. -/
 theorem exists_coherator_affine_unconditional (T₀ : BigFppfOver B S hS)
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ Q : D B S hS (Supported.representedSpace T₀) ⥤
@@ -193,7 +220,8 @@ theorem exists_coherator_affine_unconditional (T₀ : BigFppfOver B S hS)
 /-- **Non-vacuity of Lemma 2.11**, unconditional
 (`Spaces.tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity` with 08F5 and
 0A8A proved): on every space with a coherator, `E = L = 0` meets every hypothesis. -/
-theorem lemma_2_11_nonVacuity_unconditional {X : AlgebraicSpaces B S hS}
+theorem tensorQcRightAdjointObjIsoSheafHomObjOfIsPseudoCoherent_nonVacuity_unconditional {X :
+    AlgebraicSpaces B S hS}
     {Q : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adj : (Spaces.Dqc X).ι ⊣ Q) :
     Nonempty (tensorQcRight (tag08F5 B S hS) (zeroQc X) ⊣ qcHom adj (zeroQc X)) ∧
       IsPseudoCoherent X (zeroQc X).obj ∧ DplusQc X (zeroQc X).obj ∧

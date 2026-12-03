@@ -22,6 +22,15 @@ With it, [Nee23, Theorem 6.10] for the trivial square over an affine base follow
 (`preservesCoproducts_upperTimes_comp_pullQc_of_isAffine`): for `g : X ⟶ Z` proper with `Z`
 affine Noetherian and `a : V ⟶ X` étale from an affine `V` with `g ∘ a` perfect,
 `La^*g^×` respects coproducts.  Nothing is assumed.
+
+## Main results
+
+* `exists_locallyClosed_projectiveSpace`: A morphism of finite type between affine schemes is a
+  closed immersion into an open subscheme of `ℙⁿ` …
+* `isNoetherian_yoneda_of_isNoetherian`: A Noetherian object of the site is a Noetherian algebraic
+  space.
+* `preservesCoproducts_upperTimes_comp_pullQc_of_isAffine`: [Nee23, Theorem 6.10] for the trivial
+  square over an affine base.
 -/
 
 noncomputable section

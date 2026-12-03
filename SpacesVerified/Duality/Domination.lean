@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Independence
 import StacksFrontier.AlgebraicGeometry.Spaces.ImmersionDenseOpenInSchemeTheoreticImage
 import StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionPoints
@@ -32,6 +35,16 @@ Consequently `f^!` does not depend on the compactification (`nonempty_upperShrie
 GL26 `sec:duality_functors`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `isPullback_of_isOpenImmersion_of_denseRange`: `q⁻¹(j(T)) = k(T)`.
+* `exists_closure_fibreProduct`: The closure of `Y` in `X̄₁ ×_X X̄₂` (Neeman 2023, Construction 9.4;
+  the space `X₁₂` of the proof of Stacks …
+* `exists_dominating_compactification`: Two compactifications are dominated by a third (Neeman 2023,
+  Construction 9.4).
+* `nonempty_upperShriek_iso`: `f^!` does not depend on the compactification (GL26
+  `sec:duality_functors`; Neeman 2023, Construction 9.4).
 -/
 
 noncomputable section

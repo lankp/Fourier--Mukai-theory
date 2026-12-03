@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Duality.Basic
 import SpacesVerified.Discharge
 import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.QcqsCompactGeneration
@@ -12,7 +15,7 @@ first half: for `f : Y ⟶ X` and `E, G ∈ D_qc(X)` there is a morphism
 `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)`, bifunctorial in `(E, G)`, which is an isomorphism
 if `E` is perfect.  (The second half, `σ` for `f^!`, is `SpacesVerified/Duality/Sigma.lean`.)
 
-## What is proved, and how
+## Main results
 
 * `tag0E55` proves the tagged input `Spaces.Duality.Tag0E55Input` (Stacks 0E55) by AxiomMath's
   `AlgebraicGeometry.Space.isLeftAdjoint_quasicoherentDerivedPushforward`, so `f^×`
@@ -25,14 +28,15 @@ if `E` is perfect.  (The second half, `σ` for `f^!`, is `SpacesVerified/Duality
   `Rf_*(Lf^*E ⊗^L f^×G) ≅ E ⊗^L Rf_*f^×G` (Stacks 08IN) followed by `E ⊗^L` the trace
   `Rf_*f^×G ⟶ G`.  This is Neeman's `χ` (Neeman 2023, (1.8.9); Lipman's map (4.7.3)).
 * `chi_naturality`: bifunctoriality (AxiomMath's `compareWithPullbackTensor_naturality`).
-* `lemma_2_24_chi`: **`χ(f,E,G)` is an isomorphism for `E` perfect** (Stacks 0E5Q, AxiomMath's
+* `isIso_chi_of_perf`: **`χ(f,E,G)` is an isomorphism for `E` perfect** (Stacks 0E5Q, AxiomMath's
   `isIso_quasicoherentDerivedCompareWithPullbackTensor_of_isPerfect`).  The tree's `f^×` is, by
   definition, AxiomMath's right adjoint `quasicoherentDerivedRightAdjoint` (both are
   `Functor.rightAdjoint` of the same functor; the `IsLeftAdjoint` instances are proofs, equal by
   proof irrelevance), so AxiomMath's theorem applies verbatim.
 
-`lemma_2_24_chi` is GL26's statement (`f : Y ⟶ X` with `Y` quasi-compact quasi-separated and `X`
-quasi-separated, `IsQcqsHom`, the hypotheses of Stacks 0E55); `lemma_2_24_chi_noeth` is its case
+`isIso_chi_of_perf` is GL26's statement (`f : Y ⟶ X` with `Y` quasi-compact quasi-separated and `X`
+quasi-separated, `IsQcqsHom`, the hypotheses of Stacks 0E55); `isIso_chi_of_perf_of_isNoethSepFpHom`
+is its case
 for 1-morphisms of `(Sp/S)_{Noeth,sep,fp}` (`IsNoethSepFpHom.isQcqsHom`).
 
 ## Rendering
@@ -142,7 +146,7 @@ theorem chi_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f
 0E55 and `E, G ∈ D_qc(Y)` with `E` perfect, `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)` is an
 isomorphism (Stacks 0E5Q). -/
 @[paper GL26 "lem:neeman189" "(χ, E perfect)"]
-theorem lemma_2_24_chi {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f)
+theorem isIso_chi_of_perf {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqsHom hZ f)
     (E G : (Spaces.Dqc Y).FullSubcategory) (hE : Spaces.Perf Y E.obj) : IsIso (chi f hf E G) :=
   isIso_quasicoherentDerivedCompareWithPullbackTensor_of_isPerfect hZ f hf.srcQc hf.srcQs
     hf.tgtQs E hE G
@@ -150,14 +154,14 @@ theorem lemma_2_24_chi {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQcqs
 /-- **Lemma 2.24, `χ`, for 1-morphisms of `(Sp/S)_{Noeth,sep,fp}`** (`lem:neeman189`): for
 `f : Y ⟶ X` a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` and `E, G ∈ D_qc(X)`, the bifunctorial map
 `χ(f,E,G) : Lf^*E ⊗^L f^×G ⟶ f^×(E ⊗^L G)` is an isomorphism if `E` is perfect. -/
-theorem lemma_2_24_chi_noeth {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+theorem isIso_chi_of_perf_of_isNoethSepFpHom {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsNoethSepFpHom hZ f) (E G : (Spaces.Dqc X).FullSubcategory) (hE : Spaces.Perf X E.obj) :
     IsIso (chi f hf.isQcqsHom E G) :=
-  lemma_2_24_chi f hf.isQcqsHom E G hE
+  isIso_chi_of_perf f hf.isQcqsHom E G hE
 
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.tag0E55
 #print axioms RelativeFM.SpacesVerified.Duality.chi_naturality
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_chi
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_chi_noeth
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_chi_of_perf
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_chi_of_perf_of_isNoethSepFpHom

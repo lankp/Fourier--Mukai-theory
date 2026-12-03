@@ -20,6 +20,15 @@ The statement as printed, with `f` of finite tor-dimension, is
 `exists_rhoData_isIso_rho_of_hasFiniteTorDimension`; it reduces to the form with `f` perfect by
 Stacks 068B / 069C (`isPerfect_of_hasFiniteTorDimension`).
 
+## Main results
+
+* `isIso_rho_app_of_isPerfect`: `ρ(f,g)` is invertible for `f` perfect (GL26 Lemma 2.21, case (1),
+  `lem:neeman186`; [Nee23], Proposition 9.12 …
+* `exists_rhoData_isIso_rho_of_isPerfect`: GL26 Lemma 2.21, case (1), for `f` perfect
+  (`lem:neeman186`; [Nee23], Proposition 9.12 (i)).
+* `exists_rhoData_isIso_rho_of_hasFiniteTorDimension`: GL26 Lemma 2.21, case (1) (`lem:neeman186`;
+  [Nee23], Proposition 9.12 (i)).
+
 ## Proof ([Nee23], Proposition 9.12 (i), through Theorem 6.10)
 
 The only non-invertible constituent of `ρ` (`rho`, `SpacesVerified/Duality/Rho.lean`) is

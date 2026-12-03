@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.EllipticFibre
 import Spaces.Elliptic.EndPullback
 import StacksFrontier.AlgebraicGeometry.Spaces.StructureSharpGlobalFunctions
@@ -16,6 +19,19 @@ Elliptic.StructureMapGeneratesStatement`.  For a representative `Spec k ⟶ X` o
 `g^♯ : 𝒪_{Spec k} ⟶ g_*𝒪_W`, every endomorphism `m` of `𝒪_W` satisfies `s₀ ≫ g^♯ = g^♯ ≫ g_*m`
 for an endomorphism `s₀` of `𝒪_{Spec k}`.  Hence S5, `structureEndPullback :
 Elliptic.StructureEndPullbackStatement` (`Elliptic.structureEndPullbackStatement_of`).
+
+## Main results
+
+* `unit_hom_ext_of_isTerminal`: Maps out of the unit module are determined at a terminal object.
+* `surjective_structureMapApp_of_surjective`: The comparison of the structure map at an identity
+  chart is onto when pullback of global functions is.
+* `surjective_terminalChartPullback_schemeSpaceMap`: Pullback of functions from an identity chart of
+  `h_{U₀}` to `h_W` is onto when `π^♯` is.
+* `surjective_fSharp_app`: The structure map of the small étale ringed topoi is onto at a chart
+  where `structureMapApp` is.
+* `structureMapGenerates`: S5′ (GL26 Theorem 1.7, `thm:elliptic_fibration_autoequivalence`, the
+  endomorphisms of `𝒪_W` on the fibre come …
+* `structureEndPullback`: S5 (GL26 Theorem 1.7, `thm:elliptic_fibration_autoequivalence`).
 
 ## Proof
 

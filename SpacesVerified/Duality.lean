@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Discharge
 import SpacesVerified.LP26Inputs
@@ -19,16 +22,26 @@ Guisado Villalgordo–Lank (GL26), §2.4 (`sec:duality`).  The two tagged inputs
 | `Tag0E55Input` | 0E55 | `isLeftAdjoint_quasicoherentDerivedPushforward` |
 | `Tag04NXInput` | 04NX (2) | `isProper_of_comp_of_isSeparated` |
 
-`Tag0E55Input` writes out three AxiomMath definitions by their bodies (`QuasicoherentDerivedCategory`,
+`Tag0E55Input` writes out three AxiomMath definitions by their bodies
+(`QuasicoherentDerivedCategory`,
 `derivedModulePushforward`, `quasicoherentDerivedPushforward`); that AxiomMath's theorem proves the
 input as stated is the check that these bodies agree (the proofs that AxiomMath's statement passes
 to `quasicoherentDerivedPushforward` and the input's `hR` are equal by proof irrelevance).
 
-Then **Lemma 2.22** (`lem:neeman187`) with every input proved: `lemma_2_22_unconditional`; for a
+Then **Lemma 2.22** (`lem:neeman187`) with every input proved:
+`nonempty_upperTimes_iso_upperShriek_of_isProperHom_unconditional`; for a
 proper 1-morphism `f` of `(Sp/S)_{Noeth,sep,fp}` and any Nagata compactification `c` of `f`,
 `f^× ≅ f^!` on `D_qc`.  Its statement is that of
 `Spaces.Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom`.  Non-vacuity:
-`lemma_2_22_hypotheses_satisfiable_unconditional`.
+`nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable_unconditional`.
+
+## Main results
+
+* `tag0E55`: Stacks 0E55.
+* `tag04NX`: Stacks 04NX (2).
+* `nonempty_upperTimes_iso_upperShriek_of_isProperHom_unconditional`: Lemma 2.22 (`lem:neeman187`).
+* `nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable_unconditional`: Non-vacuity of Lemma
+  2.22.
 -/
 
 noncomputable section
@@ -67,7 +80,8 @@ variable {B S hS}
 (`Spaces.Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom` with its thirteen inputs
 proved). -/
 @[paper GL26 "lem:neeman187"]
-theorem lemma_2_22_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem nonempty_upperTimes_iso_upperShriek_of_isProperHom_unconditional {hZ : B.Contains (⊤_
+    Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (hfp : Statements.IsProperHom f) (c : Compactification f) :
     Nonempty (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf.isQcqsHom ≅
@@ -85,7 +99,8 @@ variable (B S hS) in
 Nagata compactification (`Spaces.Duality.nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable`
 with its inputs
 proved). -/
-theorem lemma_2_22_hypotheses_satisfiable_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable_unconditional (hZ : B.Contains
+    (⊤_ Scheme.{u}))
     [IsAffine S] [IsLocallyNoetherian S] :
     IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS)) ∧ Statements.IsProperHom (𝟙 (baseSpace B S hS)) ∧
       Nonempty (Compactification (𝟙 (baseSpace B S hS))) :=

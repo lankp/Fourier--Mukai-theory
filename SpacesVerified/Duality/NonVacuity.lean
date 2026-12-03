@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Sigma
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.ProperRestriction
@@ -24,14 +27,17 @@ import StacksFrontier.AlgebraicGeometry.Spaces.RepresentedKernelIdealSquareMapAg
 /-!
 # Non-vacuity of `SpacesVerified/Duality/`
 
-CLAUDE.md, verification step 5: the hypotheses of `lemma_2_24_chi_noeth`, `lemma_2_24_perfect`
-and `lemma_2_23_times_affine` (GL26 Lemmas 2.24, `lem:neeman189`, and 2.23, `lem:neeman188`) are
+CLAUDE.md, verification step 5: the hypotheses of `isIso_chi_of_perf_of_isNoethSepFpHom`,
+`isIso_chi_and_isIso_sigma_of_perf`
+and `isIso_upperTimesBaseChange_app_of_isAffine` (GL26 Lemmas 2.24, `lem:neeman189`, and 2.23,
+`lem:neeman188`) are
 jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base scheme `S` (e.g.
 `Spec k`), with `X` the base space `h_S`:
 
-* `lemma_2_24_nonVacuity`: `f = 𝟙_X` is a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with the
+* `isIso_chi_and_isIso_sigma_of_perf_nonVacuity`: `f = 𝟙_X` is a 1-morphism of
+  `(Sp/S)_{Noeth,sep,fp}` with the
   trivial compactification `𝟙 = 𝟙 ∘ 𝟙`, and `E = G = 0` (the zero object is perfect); the
-  conclusions of `lemma_2_24_perfect` hold;
+  conclusions of `isIso_chi_and_isIso_sigma_of_perf` hold;
 * `upperTimesBaseChange_open_nonVacuity`: the square of identities of `h_S`, with `g = 𝟙` proper
   between Noetherian spaces, `v = 𝟙` a quasi-compact open immersion and `E = 0 ∈ D^+_qc`, satisfies
   every hypothesis of `isIso_upperTimesBaseChange_app_of_isOpenImmersion`;
@@ -48,24 +54,59 @@ jointly satisfiable, unconditionally.  Over an affine, locally Noetherian base s
   `isIso_upperTimesBaseChange_app_of_isOpenImmersion_of_isPerfect` (`v = 𝟙`, `f = 𝟙` perfect);
 * `upperTimesBaseChange_etale_perfect_nonVacuity`: the hypotheses of
   `isIso_upperTimesBaseChange_app_of_isEtale_of_isPerfect` (`g = 𝟙_{h_S}` proper and perfect);
-* `lemma_2_21_dplus_nonVacuity`: a datum `RhoData (𝟙 h_S) (𝟙 h_S)` (trivial compactifications),
+* `isIso_rho_app_of_dplusQc_nonVacuity`: a datum `RhoData (𝟙 h_S) (𝟙 h_S)` (trivial
+  compactifications),
   with `ρ` invertible at `0 ∈ D^+_qc`;
-* `lemma_2_21_proper_g_nonVacuity`: the same datum, with `g = 𝟙_{h_S}` proper; `ρ` is invertible
-  at every `E ∈ D_qc` (`lemma_2_21_proper_g`);
-* `lemma_2_21_proper_comp_nonVacuity`: the same datum, with `g ∘ f = 𝟙 ∘ 𝟙` proper; `ρ` is
-  invertible at every `E ∈ D_qc` (`lemma_2_21_proper_comp`);
+* `isIso_rho_app_of_isProper_nonVacuity`: the same datum, with `g = 𝟙_{h_S}` proper; `ρ` is
+  invertible
+  at every `E ∈ D_qc` (`isIso_rho_app_of_isProper`);
+* `isIso_rho_app_of_isProper_comp_nonVacuity`: the same datum, with `g ∘ f = 𝟙 ∘ 𝟙` proper; `ρ` is
+  invertible at every `E ∈ D_qc` (`isIso_rho_app_of_isProper_comp`);
 * `upperShriek_etale_nonVacuity`: `t = h(𝟙_S)` (étale, quasi-affine) with its trivial
   compactification and `E = 0` satisfy every hypothesis of `upperShriekIsoPullQcOfIsEtale`
   (Stacks 0FWI);
 * `nagata_nonVacuity`: `𝟙_{h_S}` is separated and of finite type over the quasi-compact and
   quasi-separated `h_S`, the hypotheses of `nonempty_compactification` and `nonempty_rhoData`;
-* `lemma_2_23_shriek_nonVacuity`: the trivial compactification of `𝟙_{h_S}` with the squares of
+* `isIso_shriekBaseChange_app_nonVacuity`: the trivial compactification of `𝟙_{h_S}` with the
+  squares of
   identities over `v = h(𝟙_S)` (étale, quasi-affine) and `v = 𝟙` (a quasi-compact open immersion)
-  satisfies every hypothesis of `lemma_2_23_shriek_etale` and `lemma_2_23_shriek_open` with
+  satisfies every hypothesis of `isIso_shriekBaseChange_app_of_isEtale` and
+  `isIso_shriekBaseChange_app_of_isOpenImmersion` with
   `E = 0`;
-* `lemma_2_23_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat), with `g = 𝟙_X`
+* `isIso_upperTimesBaseChange_app_nonVacuity`: the square of identities over `v = h(𝟙_S)` (flat),
+  with `g = 𝟙_X`
   proper, `X = h_S` Noetherian and affine, and `E = 0 ∈ D^+_qc`; the conclusion of
-  `lemma_2_23_times_affine` holds.
+  `isIso_upperTimesBaseChange_app_of_isAffine` holds.
+
+## Main results
+
+* `isIso_chi_and_isIso_sigma_of_perf_nonVacuity`: Non-vacuity of Lemma 2.24 (`lem:neeman189`).
+* `baseObj`: The base object `S → S` of the big fppf site, whose represented space is the base
+  space.
+* `isIso_upperTimesBaseChange_app_nonVacuity`: Non-vacuity of Lemma 2.23, second part, affine case
+  (`lem:neeman188`).
+* `upperTimesBaseChange_open_nonVacuity`: Non-vacuity of the `D^+` open-immersion case of Lemma 2.23
+  (`lem:neeman188`, second part, case (2)).
+* `upperTimesBaseChange_open_perfect_nonVacuity`: Non-vacuity of Lemma 2.23, case (1), for a
+  quasi-compact open immersion and `f` perfect (`lem:neeman188`).
+* `upperTimesBaseChange_isIso_nonVacuity`: Non-vacuity of the unbounded open-immersion case of Lemma
+  2.23 (`lem:neeman188`, second part, case (1)).
+* `compactificationHom_nonVacuity`: Non-vacuity of `upperShriekIsoOfHom`.
+* `upperShriek_independence_nonVacuity`: Non-vacuity of the independence of the compactification.
+* `upperTimesBaseChange_etale_nonVacuity`: Non-vacuity of the étale case of Lemma 2.23
+  (`lem:neeman188`, second part, case (2)).
+* `upperTimesBaseChange_etale_perfect_nonVacuity`: Non-vacuity of Lemma 2.23, case (1), along an
+  étale chart, for `g` perfect (`lem:neeman188`).
+* `isIso_rho_app_of_dplusQc_nonVacuity`: Non-vacuity of Lemma 2.21, case (4) (`lem:neeman186`).
+* `isIso_shriekBaseChange_app_nonVacuity`: Non-vacuity of the `f^!` form of Lemma 2.23, case (2)
+  (`lem:neeman188`).
+* `isIso_rho_app_of_isProper_nonVacuity`: Non-vacuity of Lemma 2.21, case (2) (`lem:neeman186`).
+* `isIso_rho_app_of_isProper_comp_nonVacuity`: Non-vacuity of Lemma 2.21, case (3)
+  (`lem:neeman186`).
+* `upperShriek_etale_nonVacuity`: Non-vacuity of Stacks 0FWI for spaces
+  (`upperShriekIsoPullQcOfIsEtale`).
+* `nagata_nonVacuity`: Non-vacuity of Nagata's theorem for spaces (`nonempty_compactification`,
+  `nonempty_rhoData`).
 -/
 
 noncomputable section
@@ -86,7 +127,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- **Non-vacuity of Lemma 2.24** (`lem:neeman189`), unconditionally: over an affine, locally
 Noetherian base `S`, `f = 𝟙` on the base space is a 1-morphism of `(Sp/S)_{Noeth,sep,fp}` with a
 Nagata compactification, `E = 0` is perfect, and `χ(f,0,0)`, `σ(f,0,0)` are isomorphisms. -/
-theorem lemma_2_24_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+theorem isIso_chi_and_isIso_sigma_of_perf_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     ∃ (hf : IsNoethSepFpHom hZ (𝟙 (baseSpace B S hS)))
       (c : Compactification (𝟙 (baseSpace B S hS))),
@@ -98,7 +139,7 @@ theorem lemma_2_24_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
     (affineQuasiSeparated B S hS) hZ
   have h0 : Spaces.Perf _ (zeroQc (baseSpace B S hS)).obj := Perf_of_isZero (isZero_zero _)
-  exact ⟨hf, c, h0, lemma_2_24_perfect hf c _ _ h0⟩
+  exact ⟨hf, c, h0, isIso_chi_and_isIso_sigma_of_perf hf c _ _ h0⟩
 
 /-- The base object `S → S` of the big fppf site, whose represented space is the base space. -/
 abbrev baseObj : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
@@ -108,8 +149,9 @@ instance [IsAffine S] : IsAffine ((BigFppfOver.toScheme B S hS).obj (baseObj B S
 
 /-- **Non-vacuity of Lemma 2.23, second part, affine case** (`lem:neeman188`), unconditionally:
 over an affine, locally Noetherian base `S`, the square of identities of `h_S` over
-`v = h(𝟙_S)` satisfies every hypothesis of `lemma_2_23_times_affine` with `E = 0`. -/
-theorem lemma_2_23_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+`v = h(𝟙_S)` satisfies every hypothesis of `isIso_upperTimesBaseChange_app_of_isAffine` with
+`E = 0`. -/
+theorem isIso_upperTimesBaseChange_app_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     ∃ (sq : IsPullback (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS))
         (representedSpaceMap B S hS (𝟙 (baseObj B S hS))))
@@ -136,7 +178,8 @@ theorem lemma_2_23_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
   have hE : DerivedCategoryB.IsBoundedBelow (zeroQc (baseSpace B S hS)).obj :=
     DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _)
   exact ⟨sq, hf.isQcqsHom, hN.1, hN.2.1, hv, hp, hN, hE,
-    lemma_2_23_times_affine (𝟙 (baseObj B S hS)) sq hp hf.isQcqsHom hN hN.1 hN.2.1 hv _ hE⟩
+    isIso_upperTimesBaseChange_app_of_isAffine (𝟙 (baseObj B S hS)) sq hp hf.isQcqsHom hN hN.1
+        hN.2.1 hv _ hE⟩
 
 /-- **Non-vacuity of the `D^+` open-immersion case of Lemma 2.23** (`lem:neeman188`, second part,
 case (2)), unconditionally: over an affine, locally Noetherian base `S`, the square of identities
@@ -194,7 +237,8 @@ theorem upperTimesBaseChange_open_perfect_nonVacuity (hZ : B.Contains (⊤_ Sche
         Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom ∧
         ∀ E : (Spaces.Dqc (baseSpace B S hS)).FullSubcategory,
           IsIso ((upperTimesBaseChange sq hg hN.1 hN.2.1 hv).app E) := by
-  obtain ⟨sq, hg, -, -, hv, hp, hN, hoi, hqc, -, -⟩ := upperTimesBaseChange_open_nonVacuity B S hS hZ
+  obtain ⟨sq, hg, -, -, hv, hp, hN, hoi, hqc, -, -⟩ := upperTimesBaseChange_open_nonVacuity B S hS
+      hZ
   have hperf : Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom :=
     isPerfect_of_isFlat_of_isLocallyOfFinitePresentation _ (isFlatId B S hS (baseSpace B S hS).2)
       (isLocallyOfFinitePresentation_id B S hS (baseSpace B S hS).2)
@@ -314,7 +358,8 @@ theorem upperTimesBaseChange_etale_perfect_nonVacuity (hZ : B.Contains (⊤_ Sch
       (hg : IsQcqsHom hZ (𝟙 (baseSpace B S hS)))
       (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1)
       (hv : IsFlat B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom),
-      IsProperHom (𝟙 (baseSpace B S hS)) ∧ Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom ∧
+      IsProperHom (𝟙 (baseSpace B S hS)) ∧ Space.IsPerfect B S hS (𝟙 (baseSpace B S hS) : baseSpace
+          B S hS ⟶ _).hom ∧
         IsEtale B S hS (representedSpaceMap B S hS (𝟙 (baseObj B S hS))).hom ∧
         Statements.IsQuasiAffineHom (representedSpaceMap B S hS (𝟙 (baseObj B S hS))) ∧
         ∀ E : (Spaces.Dqc (baseSpace B S hS)).FullSubcategory,
@@ -329,7 +374,7 @@ theorem upperTimesBaseChange_etale_perfect_nonVacuity (hZ : B.Contains (⊤_ Sch
 /-- **Non-vacuity of Lemma 2.21, case (4)** (`lem:neeman186`), unconditionally: over an affine,
 locally Noetherian base `S`, `f = g = 𝟙_{h_S}` with the trivial compactifications is a datum for
 `ρ`, `h_S` is Noetherian, and `ρ` is invertible at `0 ∈ D^+_qc`. -/
-theorem lemma_2_21_dplus_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+theorem isIso_rho_app_of_dplusQc_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     ∃ (D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)))
       (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
@@ -348,14 +393,14 @@ theorem lemma_2_21_dplus_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffin
     ⟨c, c, Compactification.ofProper _ hp'⟩
   have hE : DplusQc (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=
     ⟨DerivedCategoryB.isBoundedBelow_of_isZero (isZero_zero _), (zeroQc _).property⟩
-  exact ⟨D, hN, hE, lemma_2_21_dplus D hN hN _ hE⟩
+  exact ⟨D, hN, hE, isIso_rho_app_of_dplusQc D hN hN _ hE⟩
 
 /-- **Non-vacuity of the `f^!` form of Lemma 2.23, case (2)** (`lem:neeman188`), unconditionally:
 over an affine, locally Noetherian base `S`, `f = 𝟙_{h_S}` with its trivial compactification and
 the squares of identities over `v = h(𝟙_S)` (étale, quasi-affine) and over `v = 𝟙` (a quasi-compact
-open immersion) satisfy every hypothesis of `lemma_2_23_shriek_etale` and of
-`lemma_2_23_shriek_open` with `E = 0`. -/
-theorem lemma_2_23_shriek_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+open immersion) satisfy every hypothesis of `isIso_shriekBaseChange_app_of_isEtale` and of
+`isIso_shriekBaseChange_app_of_isOpenImmersion` with `E = 0`. -/
+theorem isIso_shriekBaseChange_app_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     ∃ (c : Compactification (𝟙 (baseSpace B S hS)))
       (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
@@ -376,13 +421,15 @@ theorem lemma_2_23_shriek_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffi
   obtain ⟨sq', -, -, -, hv', -, -, hoi, hqc, hE', -⟩ :=
     upperTimesBaseChange_open_nonVacuity B S hS hZ
   let c := Compactification.ofProper (𝟙 (baseSpace B S hS)) hp
-  exact ⟨c, hN, ⟨sq, hv, hét, hqa, hE, lemma_2_23_shriek_etale sq c hN hN hv hét hqa _ hE⟩,
-    ⟨sq', hv', hoi, hqc, lemma_2_23_shriek_open sq' c hN hN hv' hoi hqc _ hE'⟩⟩
+  exact ⟨c, hN, ⟨sq, hv, hét, hqa, hE, isIso_shriekBaseChange_app_of_isEtale sq c hN hN hv hét hqa _
+      hE⟩,
+    ⟨sq', hv', hoi, hqc, isIso_shriekBaseChange_app_of_isOpenImmersion sq' c hN hN hv' hoi hqc _
+        hE'⟩⟩
 
 /-- **Non-vacuity of Lemma 2.21, case (2)** (`lem:neeman186`), unconditionally: over an affine,
 locally Noetherian base `S`, `f = g = 𝟙_{h_S}` with the trivial compactifications is a datum for
 `ρ` with `g` proper and `h_S` Noetherian, and `ρ` is invertible at every `E ∈ D_qc`. -/
-theorem lemma_2_21_proper_g_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+theorem isIso_rho_app_of_isProper_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     ∃ (D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)))
       (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
@@ -399,23 +446,23 @@ theorem lemma_2_21_proper_g_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAf
     exact hp
   let D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)) :=
     ⟨c, c, Compactification.ofProper _ hp'⟩
-  exact ⟨D, hN, hp, fun E => lemma_2_21_proper_g D hN hN hp E⟩
+  exact ⟨D, hN, hp, fun E => isIso_rho_app_of_isProper D hN hN hp E⟩
 
 /-- **Non-vacuity of Lemma 2.21, case (3)** (`lem:neeman186`), unconditionally: over an affine,
 locally Noetherian base `S`, `f = g = 𝟙_{h_S}` with the trivial compactifications is a datum for
 `ρ` with `g ∘ f` proper and `h_S` Noetherian, and `ρ` is invertible at every `E ∈ D_qc`. -/
-theorem lemma_2_21_proper_comp_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+theorem isIso_rho_app_of_isProper_comp_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     ∃ (D : RhoData (𝟙 (baseSpace B S hS)) (𝟙 (baseSpace B S hS)))
       (hN : IsNoetherian B S hS hZ (baseSpace B S hS).1),
       IsProper B S hS (𝟙 (baseSpace B S hS) ≫ 𝟙 (baseSpace B S hS) :
         baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
         ∀ E : (Spaces.Dqc (baseSpace B S hS)).FullSubcategory, IsIso ((rho D hN hN).app E) := by
-  obtain ⟨D, hN, hp, -⟩ := lemma_2_21_proper_g_nonVacuity B S hS hZ
+  obtain ⟨D, hN, hp, -⟩ := isIso_rho_app_of_isProper_nonVacuity B S hS hZ
   have hp' : IsProper B S hS (𝟙 (baseSpace B S hS) ≫ 𝟙 (baseSpace B S hS) :
       baseSpace B S hS ⟶ baseSpace B S hS).hom := by
     rw [Category.id_comp]; exact hp
-  exact ⟨D, hN, hp', fun E => lemma_2_21_proper_comp D hN hN hp' E⟩
+  exact ⟨D, hN, hp', fun E => isIso_rho_app_of_isProper_comp D hN hN hp' E⟩
 
 /-- **Non-vacuity of Stacks 0FWI for spaces** (`upperShriekIsoPullQcOfIsEtale`), unconditionally:
 over an affine, locally Noetherian base `S`, `t = h(𝟙_S)` is étale and quasi-affine, has a
@@ -459,17 +506,17 @@ theorem nagata_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
 
 end RelativeFM.SpacesVerified.Duality
 
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_chi_and_isIso_sigma_of_perf_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_open_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_isIso_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.compactificationHom_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_independence_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_dplus_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_23_shriek_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_g_nonVacuity
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_21_proper_comp_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_dplusQc_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isProper_nonVacuity
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isProper_comp_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperShriek_etale_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.nagata_nonVacuity
 #print axioms RelativeFM.SpacesVerified.Duality.upperTimesBaseChange_etale_perfect_nonVacuity

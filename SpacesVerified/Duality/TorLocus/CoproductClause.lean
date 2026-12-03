@@ -19,6 +19,15 @@ functor `La^*g^× : D_qc(Z) ⥤ D_qc(V)` respects coproducts.
 * `preservesCoproducts_upperTimes_comp_pullQc_of_isAffine_base`: the case of an affine `Z`, from
   the case of an affine `V` (`preservesCoproducts_upperTimes_comp_pullQc_of_isAffine`) through an
   affine étale surjective chart of `V`.
+
+## Main results
+
+* `reflectsIsomorphisms_pullQc`: `Lt^* : D_qc(V) ⥤ D_qc(V')` reflects isomorphisms for `t` flat and
+  surjective (GL26 Lemma 2.14 …
+* `preservesCoproducts_of_comp_pullQc`: Respecting coproducts can be tested after a flat surjective
+  pullback.
+* `preservesCoproducts_upperTimes_comp_pullQc_of_isAffine_base`: [Nee23, Theorem 6.10], coproduct
+  clause, for the trivial square over an affine base.
 -/
 
 noncomputable section
@@ -38,14 +47,15 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})}
 
 /-- `Lt^* : D_qc(V) ⥤ D_qc(V')` reflects isomorphisms for `t` flat and surjective (GL26
-Lemma 2.14, `lemma_2_14_isIso_unconditional`). -/
+Lemma 2.14, `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional`). -/
 theorem reflectsIsomorphisms_pullQc {V V' : AlgebraicSpaces B S hS} (t : V' ⟶ V)
     (htf : IsFlat B S hS t.hom) (hts : IsSurjective B S hS t.hom) :
     (pullQc t).ReflectsIsomorphisms := by
   refine ⟨fun {E F} φ hφ => ?_⟩
   have h : IsIso ((pull t).map φ.hom) :=
     (inferInstance : IsIso ((ObjectProperty.ι _).map ((pullQc t).map φ)))
-  have := lemma_2_14_isIso_unconditional t htf hts φ.hom E.property F.property h
+  have := isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional t htf hts φ.hom E.property
+      F.property h
   exact (isIso_iff_of_reflects_iso _ (ObjectProperty.ι _)).1 this
 
 /-- **Respecting coproducts can be tested after a flat surjective pullback**: if

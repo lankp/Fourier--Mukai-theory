@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.BaseChange
 import SpacesVerified.Conservative
@@ -33,12 +36,19 @@ of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` is a compact generator of `D_qc(
 
 * The tagged input `EtaleBaseChangeInput` (Stacks 08GE) of `Spaces/BoxGeneration/Inputs.lean` is
   proved by AxiomMath's `isIso_smallEtaleDerivedModuleBaseChangeMap` (`etaleBaseChange`).
-* `lemma_5_4_unconditional`: **the paper's statement** (`Spaces.BoxGeneration.BoxObjIsCompactGeneratorQcStatement`),
+* `boxObjIsCompactGeneratorQcStatement_holds_unconditional`: **the paper's statement**
+  (`Spaces.BoxGeneration.BoxObjIsCompactGeneratorQcStatement`),
   proved by GL26's argument.
 * Non-vacuity: `exists_isCompactGeneratorQc_unconditional` (every qcqs space has a compact
   generator of `D_qc`).
 
-## Proof of `lemma_5_4_unconditional`
+## Main results
+
+* `etaleBaseChange`: Stacks 08GE (étale base change for `Rf_*`).
+* `boxObjIsCompactGeneratorQcStatement_holds_unconditional`: Lemma 5.4 (`lem:neeman2023cor5_10`).
+* `exists_isCompactGeneratorQc_unconditional`: Non-vacuity of Lemma 5.4.
+
+## Proof of `boxObjIsCompactGeneratorQcStatement_holds_unconditional`
 
 As in GL26's proof, an étale surjection `s : U ⟶ Y₁` from a qcqs `U` is chosen so that `s ≫ f₁`
 is quasi-affine:
@@ -54,7 +64,8 @@ is quasi-affine:
    quasi-affine, so `s ≫ f₁` is quasi-affine (Stacks 03WN).
 4. the base change `h₂ : U ×_T Y₂ ⟶ Y₂` of `s ≫ f₁` is quasi-affine (Stacks 03WO), with
    `U ×_T Y₂` quasi-compact and quasi-separated, so `Rh₂_*` is conservative on `D_qc` (Lemma 3.2,
-   `lemma_3_2_unconditional`); apply `BoxGeneration.isCompactGeneratorQc_boxObj_of_conservative`.
+   `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`); apply
+   `BoxGeneration.isCompactGeneratorQc_boxObj_of_conservative`.
 
 This is GL26's proof.  The statement proved is `BoxObjIsCompactGeneratorQcStatement`, the paper's.
 -/
@@ -85,9 +96,10 @@ variable {B S hS}
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`), the statement of the paper, unconditional: for
 morphisms `f_i : Y_i ⟶ T` of quasi-compact quasi-separated algebraic spaces and compact
 generators `P_i` of `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` lies in `D_qc(Y₁ ×_T Y₂)` and is a compact
-generator of it (`Spaces.BoxGeneration.BoxObjIsCompactGeneratorQcStatement`).  Proof: module docstring. -/
+generator of it (`Spaces.BoxGeneration.BoxObjIsCompactGeneratorQcStatement`).  Proof: module
+docstring. -/
 @[paper GL26 "lem:neeman2023cor5_10"]
-theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem boxObjIsCompactGeneratorQcStatement_holds_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     BoxGeneration.BoxObjIsCompactGeneratorQcStatement (B := B) (S := S) (hS := hS) hZ := by
   intro T Y₁ Y₂ f₁ f₂ hTqc hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂
   -- Step 1: an affine étale surjection `v : V ⟶ T`; it is quasi-affine (082J).
@@ -133,7 +145,8 @@ theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
       (isAffineSpace_yoneda B S hS U hUaff) (isAffineSpace_yoneda B S hS V hVaff)
   have hqa : Space.IsQuasiAffineHom B S hS (s ≫ f₁).hom := by
     rw [hw]
-    exact Spaces.Conservative.quasiAffineComp (Supported.representedSpace U).2 (Supported.representedSpace V).2
+    exact Spaces.Conservative.quasiAffineComp (Supported.representedSpace U).2
+        (Supported.representedSpace V).2
       T.2 (isQuasiAffineHom_of_isAffineHom hUV) hvqa
   -- Step 4: the base change `h₂ : U ×_T Y₂ ⟶ Y₂` of `s ≫ f₁` is quasi-affine (Stacks 03WO), so
   -- `Rh₂_*` is conservative on `D_qc` (Lemma 3.2).
@@ -155,12 +168,14 @@ theorem lemma_5_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     (tag073B B S hS) (tag073BTwo B S hS) (quasiCompactSource B S hS) (tag09M8 B S hS)
     (tag09JB B S hS) (perfectQcoh B S hS) f₁ f₂ hTqs hY₁qc hY₁qs hY₂qc hY₂qs P₁ P₂ hP₁ hP₂ s hs
     hssurj hUqc hUqs fun N hN h =>
-      lemma_3_2_unconditional hZ (pullback.snd (s ≫ f₁) f₂) hh₂ hWqc hWqs hY₂qs N hN h
+      isZero_of_isZero_push_of_isQuasiAffineHom_unconditional hZ (pullback.snd (s ≫ f₁) f₂) hh₂ hWqc
+          hWqs hY₂qs N hN h
 
 /-- **Non-vacuity of Lemma 5.4**, unconditional: every quasi-compact quasi-separated algebraic
 space has a compact generator of `D_qc` (`Spaces.BoxGeneration.exists_isCompactGeneratorQc` with
 06UQ, the support input, 0AEC, 0AED and 09M8 proved), so the hypotheses of
-`lemma_5_4_unconditional` are met, for instance, by `f₁ = f₂ = 𝟙` of a qcqs space. -/
+`boxObjIsCompactGeneratorQcStatement_holds_unconditional` are met, for instance, by `f₁ = f₂ = 𝟙` of
+a qcqs space. -/
 theorem exists_isCompactGeneratorQc_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :

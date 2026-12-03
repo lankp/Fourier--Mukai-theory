@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Spaces
 import SpacesVerified.Discharge
-import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionAgree
+import
+    StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionAgree
 import StacksFrontier.AlgebraicGeometry.Spaces.IdentityMorphismProperties
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.CohomologyBaseChangeIso
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.ProperFlatSingleDegreeRankLocus
@@ -22,14 +23,16 @@ AxiomMath/Stacks declarations they name (commit `f56a316`).
 | input | Stacks | proved by |
 |---|---|---|
 | `CompIsoAgreeInput` | 0D6D | `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_eq` |
-| `FlatBaseChangeInput` | 0A1K, 08IR | `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isFlat` |
+| `FlatBaseChangeInput` | 0A1K, 08IR |
+`AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isFlat` |
 | `Tag08INInput` | 08IN | `AlgebraicGeometry.Space.isIso_smallEtaleProjectionFormulaMap` |
 
 Consequences, with the inputs of `Spaces/AxiomMathInputs.lean` proved in
 `SpacesVerified/Discharge.lean`:
 
 * **GL26 Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) over algebraic spaces,
-  unconditional: `lemma_6_11_unconditional` (`Spaces.BaseChange.isIso_alpha_app_of_isFlat`).
+  unconditional: `isIso_alpha_app_of_isFlat_unconditional`
+  (`Spaces.BaseChange.isIso_alpha_app_of_isFlat`).
 * **GL26 Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) over algebraic spaces,
   unconditional: `isIso_beta_app_of_isFlat_unconditional`.  The flat base change it needs for the
   face
@@ -43,6 +46,25 @@ Consequences, with the inputs of `Spaces/AxiomMathInputs.lean` proved in
 Setup 2.20 (`setup:fm_cube_pullback`) is `IsFMCubeSetup`; the statements of Lemmas 6.11 and 10.1
 are those of `Spaces/BaseChange/Cube.lean`.  The instance context is that of
 `Spaces/BaseChange/Inputs.lean`.
+
+## Main results
+
+* `compIsoAgree`: Stacks 0D6D, the two spellings agree.
+* `flatBaseChange`: Stacks 0A1K / 08IR (flat base change, pushed morphism flat).
+* `tag08IN`: Stacks 08IN (the projection formula).
+* `flatBaseChangePulled`: Stacks 08IR, flat base change with the pulled morphism flat.
+* `flatBaseChangeLeftQc_of_isFlat`: Flat base change on `D_qc` for the face `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T`.
+* `IsFMCubeSetup`: Setup 2.20 (`setup:fm_cube_pullback`).
+* `isIso_alpha_app_of_isFlat_unconditional`: `T` is Noetherian.
+* `isIso_beta_app_of_flatBaseChangeLeftQc_unconditional`: GL26 Lemma 10.1
+  (`lem:fm_cube_pullback_natural_isomorphism`).
+* `isIso_beta_app_of_qcqs`: `β^K` is invertible on `D_qc` (the general form of GL26 Lemma 10.1).
+* `isIso_alpha_app_id_unconditional`: Non-vacuity of Lemma 6.11, unconditional: the identity cube on
+  any algebraic space, at a zero kernel …
+* `isIso_beta_app_id_unconditional`: Non-vacuity of Lemma 10.1, unconditional: the identity cube on
+  any algebraic space, at a zero kernel …
+* `isIso_beta_app_of_isFlat_unconditional_nonVacuity`: Non-vacuity of
+  `isIso_beta_app_of_isFlat_unconditional`.
 -/
 
 noncomputable section
@@ -110,7 +132,8 @@ theorem flatBaseChangeLeftQc_of_isFlat (C : FMCube (AlgebraicSpaces B S hS))
 of algebraic spaces (`FMCube`, the diagram `diag:fm_cube_pullback`) in which `t : T ⟶ S` is a
 morphism of Noetherian algebraic spaces and `f₁ : Y₁ ⟶ S`, `f₂ : Y₂ ⟶ S` are proper and flat.
 The results stated in this setup take the properties of the cube that their proofs use (for
-instance `lemma_6_11_unconditional`: `f'₁` flat, quasi-compact and quasi-separated), which follow
+instance `isIso_alpha_app_of_isFlat_unconditional`: `f'₁` flat, quasi-compact and quasi-separated),
+which follow
 from these by base change. -/
 @[paper GL26 "setup:fm_cube_pullback"]
 structure IsFMCubeSetup (hZ : B.Contains (⊤_ Scheme.{u})) (C : FMCube (AlgebraicSpaces B S hS)) :
@@ -136,7 +159,7 @@ of `D_qc(Y₁)`.  `Spaces.BaseChange.isIso_alpha_app_of_isFlat` with its tagged 
 0D6D,
 08F4, 08F5) proved. -/
 @[paper GL26 "lem:fm_cube_flat_base_change_natural_isomorphism"]
-theorem lemma_6_11_unconditional (C : FMCube (AlgebraicSpaces B S hS))
+theorem isIso_alpha_app_of_isFlat_unconditional (C : FMCube (AlgebraicSpaces B S hS))
     (hfl : IsFlat B S hS C.f'₁.hom) (hqc : IsQuasiCompact B S hS C.f'₁.hom)
     (hqs : IsQuasiSeparated B S hS C.f'₁.hom) {K : Spaces.D B S hS C.Y₁₂}
     (hK : Spaces.Dqc C.Y₁₂ K) :
@@ -203,7 +226,7 @@ theorem isIso_beta_app_of_qcqs (C : FMCube (AlgebraicSpaces B S hS))
 
 /-- Non-vacuity of Lemma 6.11, unconditional: the identity cube on any algebraic space, at a zero
 kernel (`Spaces.BaseChange.isIso_alpha_app_id` with 08F4, 08F5 proved). -/
-theorem lemma_6_11_id_unconditional (X : AlgebraicSpaces B S hS) :
+theorem isIso_alpha_app_id_unconditional (X : AlgebraicSpaces B S hS) :
     ∀ E : Spaces.D B S hS X, Spaces.Dqc X E → IsIso (((constFMCube (AlgebraicSpaces B S hS) X).alpha
       (tensorPullPushData B S hS) (zeroObj X)).app E) :=
   isIso_alpha_app_id X (tag08F4 B S hS) (tag08F5 B S hS)
@@ -235,12 +258,12 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.compIsoAgree
 #print axioms RelativeFM.SpacesVerified.flatBaseChange
 #print axioms RelativeFM.SpacesVerified.tag08IN
-#print axioms RelativeFM.SpacesVerified.lemma_6_11_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_alpha_app_of_isFlat_unconditional
 #print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_flatBaseChangeLeftQc_unconditional
 #print axioms RelativeFM.SpacesVerified.flatBaseChangePulled
 #print axioms RelativeFM.SpacesVerified.flatBaseChangeLeftQc_of_isFlat
 #print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_isFlat_unconditional
 #print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_qcqs
 #print axioms RelativeFM.SpacesVerified.isIso_beta_app_of_isFlat_unconditional_nonVacuity
-#print axioms RelativeFM.SpacesVerified.lemma_6_11_id_unconditional
+#print axioms RelativeFM.SpacesVerified.isIso_alpha_app_id_unconditional
 #print axioms RelativeFM.SpacesVerified.isIso_beta_app_id_unconditional

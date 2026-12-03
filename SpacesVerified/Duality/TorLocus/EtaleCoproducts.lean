@@ -17,6 +17,11 @@ Then `La^*g^× : D_qc(Z) ⥤ D_qc(V)` respects coproducts.
 Proof: `La^* ≅ a^! = Li^*q'^×` (`upperShriekIsoPullQcOfPreservesCoproducts`, the step that
 replaces [Nee23, Proposition 6.8 (iii)]), so `La^*g^× ≅ Li^*q'^×g^× ≅ Li^*(g ∘ q')^×`.
 Nothing is assumed.
+
+## Main results
+
+* `preservesCoproducts_upperTimes_comp_pullQc_of_compactification`: `La^*g^×` respects coproducts,
+  given a compactification of `a` ([Nee23], proof of Theorem 6.10, for `v = id`).
 -/
 
 noncomputable section

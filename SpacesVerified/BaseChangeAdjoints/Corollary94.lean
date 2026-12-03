@@ -29,7 +29,7 @@ The "in particular" clause of GL26 Proposition 9.3 and Corollary 9.4, with every
 
 `rightAdjointKernelBoundedPseudoCoherentStatement_unconditional` is
 `BaseChangeAdjoints.rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`
-with Lemma 5.15 (`Duality.lemma_5_15`) and Lemma 5.3 (3)
+with Lemma 5.15 (`Duality.upperShriekPreservesDplusCohStatement_holds`) and Lemma 5.3 (3)
 (`isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional`) proved, and its tagged inputs
 and Proposition 6.2 (`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`)
 discharged.  `rightAdjointPreservesDbCoh_unconditional` is
@@ -85,7 +85,8 @@ theorem rightAdjointKernelBoundedPseudoCoherentStatement_unconditional :
     (hcounit := openImmersionCounit B S hS) (hres := etaleRestrictionSupport B S hS)
     (hsuppT := supportTriangulated B S hS) (hEDS := edsOfComplSubset B S hS)
     (h08GGu := tag08GGUnit B S hS) (hdisj := pullbackDisjoint B S hS) (h0AFJ := tag0AFJ B S hS)
-    (fun hZ => lemma_5_15 hZ) isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional
+    (fun hZ => upperShriekPreservesDplusCohStatement_holds hZ)
+        isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional
 
 variable (B S hS) in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`),

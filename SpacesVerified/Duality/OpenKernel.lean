@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Kill
 import SpacesVerified.LP26Inputs
 import SpacesVerified.LocallySmall
@@ -32,6 +35,19 @@ algebraic spaces, `X` quasi-compact and quasi-separated and `v` quasi-compact, w
   `c'` compact and `Lv^*s` invertible (`exists_kill_of_locallySmall`).
 
 Nothing is assumed: every input is an AxiomMath theorem proved in `SpacesVerified`.
+
+## Main results
+
+* `isZero_iff_isZero_obj`: An object of a full subcategory of a preadditive category is zero iff its
+  underlying object is.
+* `offOpen`: `T = |X| ∖ |V|`, the closed complement of an open subspace.
+* `openAdj`: `Lv^* ⊣ Rv_*` on `D_qc` (AxiomMath's `quasicoherentDerivedModuleAdjunction`).
+* `isIso_openAdj_counit`: The counit of `Lv^* ⊣ Rv_*` on `D_qc` is invertible.
+* `isCompact_compl_offOpen`: `|X| ∖ T = |V|` is quasi-compact (`V` is quasi-compact, `v` being
+  quasi-compact).
+* `openKernel`: The kernel of `Lv^* : D_qc(X) ⥤ D_qc(V)` is detected by one compact object killed by
+  `Lv^*`.
+* `exists_kill_open`: The core of Stacks 0A9C for algebraic spaces.
 -/
 
 noncomputable section

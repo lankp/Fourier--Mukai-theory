@@ -16,7 +16,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `Y` quasi-compact quasi-separated and `X` quasi-separated, `Rf_*` is conservative on `D_qc(Y)`
   (`Rf_*E ≅ 0 ⇒ E ≅ 0`). **Proved only for a morphism given with a factorization** `f = j ≫ p`, `j`
   a quasi-compact open immersion and `p` affine (`isZero_of_isZero_push_of_factorization`); the
-  statement as printed is `SpacesVerified.lemma_3_2_unconditional` ("Lemma 3.2 as stated").
+  statement as printed is `SpacesVerified.isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`
+  ("Lemma 3.2 as stated").
 
 ## Proofs
 
@@ -45,7 +46,8 @@ immersion iff `f` is quasi-affine, AxiomMath's
 and their import closure contains `StacksFrontier.RingTheory.MilnorPatching.Relative` (1 912 modules
 beyond the current closure); the relative spectrum `boundedRelativeSpec` they are built from has the
 same closure, so they cannot be written out by their bodies either.  The remaining step is done in
-`SpacesVerified` (`lemma_3_2_unconditional`), where these modules may be imported: for `f`
+`SpacesVerified` (`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`), where these modules
+may be imported: for `f`
 quasi-affine and qcqs, take `j = (toDirectImageSpec f).left`, `p` the structure morphism of
 `directImageSpec f`; `j` is an open immersion by 086S, quasi-compact because `f = j ≫ p` is and `p`
 is separated, and `p` is affine; then apply `isZero_of_isZero_push_of_factorization`.
@@ -124,7 +126,8 @@ factorization** `f = j ≫ p` through a quasi-compact open immersion `j : Y ⟶ 
 morphism `p : P ⟶ X`: for `E ∈ D_qc(Y)`, `R(j ≫ p)_*E ≅ 0` implies `E ≅ 0`.  This is GL26's
 proof after Stacks 081X/086S; that every quasi-affine morphism of qcqs spaces has such a
 factorization is proved in `SpacesVerified`, which gives GL26's Lemma 3.2 as printed
-(`lemma_3_2_unconditional`; module docstring, "Lemma 3.2 as stated"). -/
+(`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`; module docstring, "Lemma 3.2 as
+stated"). -/
 theorem isZero_of_isZero_push_of_factorization (h08FA : Tag08FAInput B S hS)
     (hcounit : LP26.OpenImmersionCounitInput B S hS)
     (haff : AffinePushforwardConservativeInput B S hS) {Y P X : AlgebraicSpaces B S hS}
@@ -141,7 +144,8 @@ theorem isZero_of_isZero_push_of_factorization (h08FA : Tag08FAInput B S hS)
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`), the statement: for a quasi-affine morphism
 `f : Y ⟶ X` with `Y` quasi-compact and quasi-separated and `X` quasi-separated, `Rf_*` is
 conservative on `D_qc(Y)`: `Rf_*E ≅ 0` implies `E ≅ 0`.  Stated as
-`SpacesVerified.lemma_3_2_unconditional` proves it (Stacks 081X and 086S are available there; see
+`SpacesVerified.isZero_of_isZero_push_of_isQuasiAffineHom_unconditional` proves it (Stacks 081X and
+086S are available there; see
 "Lemma 3.2 as stated").  A premise of GL26 Proposition 10.12 in `Spaces`
 (`DescentAscent.ascent_dbCoh_quasiAffine_fullyFaithful`). -/
 def QuasiAffinePushConservativeStatement (B : BigFppfSite.{u}) (S : Scheme.{u})
