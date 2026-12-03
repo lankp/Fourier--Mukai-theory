@@ -323,7 +323,8 @@ theorem isIso_alpha_app (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
 
 /-- The components of `β^K` at objects of `D_qc(Y₁T)` are invertible, for `K ∈ D_qc(Y₁₂)`. -/
 theorem isIso_beta_app (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
-      IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E)) (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
+      IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E))
+    (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
       IsIso (((tensorPullPushData B S hS).projMap C.t' K).app E))
     (h4 : Tag08F4Input B S hS) {K : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K) {E : D B S hS C.Y₁T}
     (hE : Dqc C.Y₁T E) : IsIso ((C.beta (tensorPullPushData B S hS) K).app E) := by
@@ -372,7 +373,8 @@ is invertible at every object of `D_qc(Y₁ ×_S T)`, i.e. restricts to a natura
 `D_qc` for `t'` (`projectionFormulaQc_of`, used by `isIso_beta_app_of_flatBaseChangeLeftQc`), and
 Stacks 08F4. -/
 theorem isIso_beta_app_of_projectionFormulaQc (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
-      IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E)) (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
+      IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E))
+    (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
       IsIso (((tensorPullPushData B S hS).projMap C.t' K).app E))
     (h4 : Tag08F4Input B S hS) {K : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K) :
     ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E → IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
@@ -383,11 +385,12 @@ projection formula discharged by AxiomMath (`Tag08INInput`, Stacks 08IN) for `t'
 and quasi-separated.  Still conditional on flat base change for the face
 `Y₁₂T = Y₁₂ ×_{Y₁} Y₁T` (Stacks 08IR for a flat pulled morphism; an open item).
 
-Deviation (stronger): GL26 assumes `p₁ = f'₂` flat and `p₂`, `q₂`, `t₁`, `t₂`, `t'`
-quasi-compact and quasi-separated; the proof uses only `f'₂` flat and `t₁`, `t'` quasi-compact and
-quasi-separated (`SpacesVerified.isIso_beta_app_of_isFlat_unconditional`), the functors being
-defined on the
-whole derived categories. -/
+General form: GL26 assumes `p₁ = f'₂` flat and `p₂`, `q₂`, `t₁`, `t₂`, `t'` quasi-compact and
+quasi-separated; the proof uses only `f'₂` flat and `t₁`, `t'` quasi-compact and quasi-separated
+(`SpacesVerified.isIso_beta_app_of_isFlat_unconditional`), the functors being defined on the
+whole derived categories.  The statement as printed is `SpacesVerified.isIso_beta_app_of_qcqs`. -/
+@[paper GL26 "lem:fm_cube_pullback_natural_isomorphism"
+  "flat base change for one face as a hypothesis"]
 theorem isIso_beta_app_of_flatBaseChangeLeftQc (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
       IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E)) (hIN : Tag08INInput B S hS)
     (h4 : Tag08F4Input B S hS) (hqc : IsQuasiCompact B S hS C.t'.hom)
