@@ -8,10 +8,9 @@
 #
 #   diff <(sed -n '/^name: CI/,$p' ci/ci.yml) .github/workflows/ci.yml
 #
-# State of the installed copy: the single `build-and-check` job at commit
-# 36684a6, which had `lake update` removed.  This version puts it back -- it is
-# what clones Mathlib, and removing it made the job 265s instead of 157s.  See
-# `results/VERIFICATION.md` for the two step tables.
+# State of the installed copy: identical to this file from `name: CI` onwards
+# (installed by the maintainer at 125e0b4, 3 December 2026).  See
+# `results/VERIFICATION.md` for the step tables.
 
 name: CI
 
