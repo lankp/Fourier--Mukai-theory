@@ -59,8 +59,7 @@ The master list of results formalized from the literature beyond GL26.  Nothing 
 except the dependencies: whatever a proof needs that they lack is proved in this repository.
 
 * **LP26**, Pat Lank and Bregje Pauwels, *Gluing weak approximability along recollements*:
-  complete, over algebraic spaces (Theorem 1.1, §5, Corollary 1.2).  Snapshot: tag
-  `lp26-complete`.
+  complete, over algebraic spaces (Theorem 1.1, §5, Corollary 1.2).
 * **Neeman**: Theorem 5.1 of *The Grothendieck duality theorem via Bousfield's techniques and
   Brown representability* (1996), both directions; from *An improvement on the base-change
   theorem and the functor `f^!`* (arXiv:1406.7599), for algebraic spaces and only what GL26

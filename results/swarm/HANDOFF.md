@@ -6,7 +6,7 @@ processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  P
 are never committed; they are passed to the successor by session message.  The manuscripts are
 in the repository (`manuscripts/`).
 
-Last updated: 2 December 2026 (wave 15 running; `results/SWARM.md`, "Current state").
+Last updated: 3 December 2026 (wave 17 running; `results/SWARM.md`, "Current state").
 
 ## Running in the background
 
@@ -30,9 +30,8 @@ The container restarts often: files survive, but swap, `vm.max_map_count` and ru
 not.  The session-start hook restores both; otherwise `swapon /home/user/.swapfile` and
 `sysctl -w vm.max_map_count=262144` before a build.
 
-**Frozen ref** (29 Nov): the tag `lp26-complete` (a GitHub release, made by the maintainer) at
-`04630ee` marks LP26 complete.  The maintainer will split the repository once both papers are
-finished.
+**Releases**: none at present (`ORCHESTRATOR.md`, "Releases").  The maintainer will split the
+repository once both papers are finished.
 
 ## Tools
 

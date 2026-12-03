@@ -1,7 +1,7 @@
 # Orchestrator handoff
 
 **Project** (maintainer, 30 November 2026): the goal is GL26, formalized over algebraic spaces from
-Mathlib and AxiomMath's Stacks Project only; LP26 is complete (tag `lp26-complete`).  Working
+Mathlib and AxiomMath's Stacks Project only; LP26 is complete.  Working
 principles are in `CLAUDE.md`: waves of direct tasks (named results, named files); nothing is
 assumed except the dependencies, anything lacking is formalized here, and items pulled from the
 literature beyond GL26 are recorded in the master list (README, "Also formalized along the way");
@@ -229,8 +229,9 @@ clean the scratchpad (CLAUDE.md, "Scratchpad").
 ## Current state
 
 See [`HANDOFF.md`](HANDOFF.md) and `results/SWARM.md`, "Current state": every numbered result of
-GL26 and LP26 is proved against the manuscripts in `manuscripts/`; wave 15 is running
-(procedures 15 (d)–(e) and 16; briefs in `wave15/`).
+GL26 and LP26 is proved against the manuscripts in `manuscripts/`; wave 17 is running
+(procedure 16 for `SpacesVerified/`; briefs in `wave17/`).
 
-**Frozen refs**: the tag `lp26-complete` (`04630ee`) marks LP26 complete.  The
-maintainer will split LP26 and GL26 into separate repositories once both are finished.
+**Releases**: none at present.  The first is made with the pilot, at a commit of `formalization`
+where `scripts/verify_all.sh --full` passes.  The maintainer will split LP26 and GL26 into
+separate repositories once both are finished.
