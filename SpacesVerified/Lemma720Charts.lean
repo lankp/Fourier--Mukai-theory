@@ -266,13 +266,6 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Lemma 7.20, (1) ⟹ (3)** (`lem:characterize_tor-independence`) as the premise
-`Mates.TorIndepOfIsIsoThetaStatement` of Lemma 7.21 (1)
-(`Lemma720Charts.torIndep_of_isIso_theta_unconditional`). -/
-theorem torIndep_of_isIso_theta (hZ : B.Contains (⊤_ Scheme.{u})) :
-    TorIndepOfIsIsoThetaStatement hZ (tag08F4 B S hS) (tag08FA B S hS) :=
-  fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ
-
 variable {hZ : B.Contains (⊤_ Scheme.{u})}
 
 section Pasting
@@ -292,7 +285,7 @@ theorem isPullback_and_torIndep_vert_comp_unconditional
     IsPullback (g' ≫ g).hom f''.hom f.hom (h' ≫ h).hom ∧ TorIndep f.hom (h' ≫ h).hom :=
   Mates.isPullback_and_torIndep_vert_comp (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
       (compIsoAgree B S hS)
-    (torIndep_of_isIso_theta hZ) sl sr hl hr
+    (fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ) sl sr hl hr
 
 /-- **Lemma 7.21** (`lem:tor-independence_and_beta_pasting`), unconditional: for a horizontal
 pasting of two fibered Tor independent squares of quasi-compact quasi-separated algebraic spaces,
@@ -330,9 +323,9 @@ theorem isPullback_and_torIndep_and_beta_vert_comp_unconditional
             (Functor.associator _ _ _).inv ≫
             whiskerRight ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp h' h).inv
               (upperTimes (tag08FA B S hS) (tag0E55 B S hS) f'') :=
-  Mates.isPullback_and_torIndep_and_beta_vert_comp (tag08F4 B S hS) (tag08FA B S hS) (tag0E55 B S
-      hS) (tag08IR B S hS)
-    (compIsoAgree B S hS) (torIndep_of_isIso_theta hZ) sl sr hl hr
+  Mates.isPullback_and_torIndep_and_beta_vert_comp (tag08F4 B S hS) (tag08FA B S hS)
+    (tag0E55 B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
+    (fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ) sl sr hl hr
 
 end Pasting
 
@@ -346,6 +339,7 @@ theorem isPullback_and_torIndep_vert_comp_id_unconditional :
       TorIndep (𝟙 X : X ⟶ X).hom ((𝟙 X : X ⟶ X) ≫ 𝟙 X).hom :=
   Mates.isPullback_and_torIndep_vert_comp_id X (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS)
       (compIsoAgree B S hS)
-    (torIndependentOfFlat B S hS) (tag0E55 B S hS) (torIndep_of_isIso_theta hZ)
+    (torIndependentOfFlat B S hS) (tag0E55 B S hS)
+    (fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ)
 
 end RelativeFM.SpacesVerified

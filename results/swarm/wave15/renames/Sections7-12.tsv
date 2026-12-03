@@ -203,3 +203,6 @@ RelativeFM.FMCube.lemma_10_1	RelativeFM.FMCube.nonempty_betaIso
 RelativeFM.FMCube.lemma_10_2	RelativeFM.FMCube.mateEquiv_alpha_eq_beta
 RelativeFM.FMCube.lemma_10_2'	RelativeFM.FMCube.mateEquiv_symm_beta_eq_alpha
 RelativeFM.FMCube.lemma_10_2_iso	RelativeFM.FMCube.mateEquiv_alphaIso_hom_eq_betaIso_hom
+# Removed duplicates (not pinned): RelativeFM.Spaces.BaseChange.isIso_beta_app (its proof is now that of
+# isIso_beta_app_of_projectionFormulaQc); RelativeFM.SpacesVerified.torIndep_of_isIso_theta (inlined as
+# fun sq hθ => Lemma720Charts.torIndep_of_isIso_theta_unconditional hZ sq hθ at its three uses).

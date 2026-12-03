@@ -102,6 +102,7 @@ import Spaces.BaseChangeAdjoints.PullbackGenerator
 import Spaces.Coherence.NonVacuity
 import Spaces.BaseChangeAdjoints.Transform
 import Spaces.DescentAscent.Proposition1012
+import Spaces.DescentAscent.SetupCube
 import Spaces.DescentAscent.Theorem1013
 import Spaces.DescentAscent.Proposition1011Two
 import Spaces.QuasiPerfectRest.Proposition512
@@ -109,6 +110,7 @@ import Spaces.QuasiPerfectRest.Proposition516
 import Spaces.QuasiPerfectRest.Prop512NonVacuity
 import Spaces.Stacks.UniverseNonVacuity
 import Spaces.Kernels.Induced
+import Spaces.Kernels.InducedQc
 
 /-!
 # Axiom audit of the algebraic-space layer
@@ -1412,6 +1414,14 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.DescentAscent.setupCube
 #print axioms RelativeFM.Spaces.DescentAscent.swapCube
 #print axioms RelativeFM.Spaces.DescentAscent.isIso_mateEquiv_symm_alphaQc
+#print axioms RelativeFM.Spaces.DescentAscent.pushQcqs_setupCube
+#print axioms RelativeFM.Spaces.DescentAscent.pushQcqs_swapCube_setupCube
+#print axioms RelativeFM.Spaces.DescentAscent.isFlat_setupCube_f'₁
+#print axioms RelativeFM.Spaces.DescentAscent.isFlat_setupCube_f'₂
+#print axioms RelativeFM.Spaces.DescentAscent.isQuasiCompact_setupCube_t'
+#print axioms RelativeFM.Spaces.DescentAscent.isQuasiSeparated_setupCube_t'
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_alphaQc_betaQc_and_mateEquiv_eq_of_setup
+#print axioms RelativeFM.Spaces.DescentAscent.isIso_leftMate_alphaQc_rightAdjointKernel
 #print axioms RelativeFM.Spaces.DescentAscent.AscentDbCohQuasiAffineStatement
 #print axioms RelativeFM.Spaces.DescentAscent.ascent_dqc
 #print axioms RelativeFM.Spaces.DescentAscent.ascent_dbCoh_quasiAffine_core
@@ -1586,6 +1596,9 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Elliptic.structureExtOneAddEquiv_smulHom_comp
 #print axioms RelativeFM.Spaces.Locus.isTorIndependentSquare_representativeCube
 #print axioms RelativeFM.Spaces.Locus.isTorIndependentSquare_residueCube
+#print axioms RelativeFM.Spaces.Locus.residueRepresentative
+#print axioms RelativeFM.Spaces.Locus.residueRepresentative_represents
+#print axioms RelativeFM.Spaces.Locus.mono_fieldMorphism_residueRepresentative
 #print axioms RelativeFM.Spaces.Elliptic.isRelativelyPerfect_shift
 #print axioms RelativeFM.Spaces.Elliptic.IsEllipticFibration.descentAscent_hypotheses_diagIdeal
 #print axioms RelativeFM.Spaces.Elliptic.Representative.extend_point
@@ -1654,6 +1667,10 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Kernels.transformOver_commShift
 #print axioms RelativeFM.Spaces.Kernels.spanTransformMap_commShift
 #print axioms RelativeFM.Spaces.Kernels.transformOverMap_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOverQc_commShift
+#print axioms RelativeFM.Spaces.Kernels.transformOverMapQc
+#print axioms RelativeFM.Spaces.Kernels.transformOverMapQc_app_hom
+#print axioms RelativeFM.Spaces.Kernels.commShift_transformOverMapQc
 #print axioms RelativeFM.Spaces.Elliptic.baseChange_comp_diagEval
 #print axioms RelativeFM.Spaces.Elliptic.exists_counit_lift
 #print axioms RelativeFM.Spaces.Elliptic.adjunctionEvaluationData

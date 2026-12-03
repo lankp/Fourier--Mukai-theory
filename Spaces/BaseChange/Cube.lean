@@ -321,21 +321,6 @@ theorem isIso_alpha_app (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
         (((tensorPullPushData B S hS).pull C.f'₂).obj E)) := isIso_hComp_app _ _ _
   exact isIso_hComp_app _ _ _
 
-/-- The components of `β^K` at objects of `D_qc(Y₁T)` are invertible, for `K ∈ D_qc(Y₁₂)`. -/
-theorem isIso_beta_app (h : ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E →
-      IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E))
-    (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
-      IsIso (((tensorPullPushData B S hS).projMap C.t' K).app E))
-    (h4 : Tag08F4Input B S hS) {K : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K) {E : D B S hS C.Y₁T}
-    (hE : Dqc C.Y₁T E) : IsIso ((C.beta (tensorPullPushData B S hS) K).app E) := by
-  have : IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E) := h E hE
-  have : IsIso (((tensorPullPushData B S hS).projMap C.t' K).app
-      (((tensorPullPushData B S hS).pull C.g'₂).obj E)) := hp K hK _ (h4 C.g'₂ E hE)
-  have : IsIso ((TwoSquare.vComp ((tensorPullPushData B S hS).projMap C.t' K)
-      ((tensorPullPushData B S hS).rho C.sq₂).hom).app
-        (((tensorPullPushData B S hS).pull C.g'₂).obj E)) := isIso_vComp_app _ _ _
-  exact isIso_vComp_app _ _ _
-
 /-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces: in
 the situation of Setup 2.20, for `K ∈ D_qc(Y₁ ×_S Y₂)` the natural transformation
 `α^K : L t₂^* ∘ Φ_K ⟶ Φ_{L(t')^*K} ∘ L t₁^*` (`FMCube.alpha`, of functors `D(Y₁) ⥤ D(Y₂ ×_S T)`) is
@@ -377,8 +362,15 @@ theorem isIso_beta_app_of_projectionFormulaQc (h : ∀ E : D B S hS C.Y₁T, Dqc
     (hp : ∀ K : D B S hS C.Y₁₂, Dqc C.Y₁₂ K → ∀ E : D B S hS C.Y₁₂T, Dqc C.Y₁₂T E →
       IsIso (((tensorPullPushData B S hS).projMap C.t' K).app E))
     (h4 : Tag08F4Input B S hS) {K : D B S hS C.Y₁₂} (hK : Dqc C.Y₁₂ K) :
-    ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E → IsIso ((C.beta (tensorPullPushData B S hS) K).app E) :=
-  fun _ hE => isIso_beta_app C h hp h4 hK hE
+    ∀ E : D B S hS C.Y₁T, Dqc C.Y₁T E → IsIso ((C.beta (tensorPullPushData B S hS) K).app E) := by
+  intro E hE
+  have : IsIso (((tensorPullPushData B S hS).theta C.sq₁).app E) := h E hE
+  have : IsIso (((tensorPullPushData B S hS).projMap C.t' K).app
+      (((tensorPullPushData B S hS).pull C.g'₂).obj E)) := hp K hK _ (h4 C.g'₂ E hE)
+  have : IsIso ((TwoSquare.vComp ((tensorPullPushData B S hS).projMap C.t' K)
+      ((tensorPullPushData B S hS).rho C.sq₂).hom).app
+        (((tensorPullPushData B S hS).pull C.g'₂).obj E)) := isIso_vComp_app _ _ _
+  exact isIso_vComp_app _ _ _
 
 /-- **Lemma 10.1** (`lem:fm_cube_pullback_natural_isomorphism`) for algebraic spaces, with the
 projection formula discharged by AxiomMath (`Tag08INInput`, Stacks 08IN) for `t'` quasi-compact
