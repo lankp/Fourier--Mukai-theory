@@ -240,7 +240,7 @@ Our arguments use the $2$-category of triangulated categories.
 See \Cref{cmp:ex:unit,cmp:rem:enhanced}.
 
 We fix notation.
-Let $f_i\colon Y_i \to S$ be proper morphisms of Noetherian algebraic spaces for $i=1,2$.
+Let $f_i\colon Y_i \to S$ be quasi-compact quasi-separated morphisms of  algebraic spaces for $i=1,2$.
 Consider the fibered square
 \begin{displaymath}
 	% https://q.uiver.app/#q=WzAsNCxbMCwwLCJZXzFcXHRpbWVzX3tTfVlfMiJdLFsxLDAsIllfMiJdLFswLDEsIllfMSJdLFsxLDEsIlMuIl0sWzAsMSwicF8yIl0sWzAsMiwicF8xIiwzXSxbMSwzLCJmXzIiXSxbMiwzLCJmXzEiLDNdXQ==
@@ -258,11 +258,9 @@ For any $K\in D_{\operatorname{qc}}(Y_1\times_S Y_2)$, the \textbf{integral tran
 	\Phi_K\colon D_{\operatorname{qc}}(Y_1)\to D_{\operatorname{qc}}(Y_2),
 	\qquad A\mapsto \mathbf{R}(p_2)_\ast(\mathbf{L}(p_1)^\ast A\otimes^{\mathbf{L}}K).
 \end{displaymath}
-More generally, the same formula defines $\Phi_K$ for any morphisms $f_i\colon Y_i \to S$ of algebraic spaces.
-Now suppose $f_1,f_2$ are proper and flat. 
-We say that $Y_1$ and $Y_2$ are \textbf{Fourier--Mukai $S$-partners} if there exists $K\in D^b_{\operatorname{coh}}(Y_1\times_S Y_2)$ such that $\Phi_K$ is an equivalence
-(this amounts to $\Phi_K$ restricting to an equivalence $D^b_{\operatorname{coh}}(Y_1)\to D^b_{\operatorname{coh}}(Y_2)$, \Cref{rmk:equivalences_induced}).
-Fourier--Mukai $S$-partnership is an equivalence relation, \Cref{rem:FMP_is_equivalence_relation}.
+We say that $Y_1$ and $Y_2$ are \textbf{Fourier--Mukai $S$-partners} if there exists a bounded pseudcoherent complex $K$ such that $\Phi_K$ is an equivalence
+(if the $f_i$ are proper and $S$ is Noetherian, this amounts to $\Phi_K$ restricting to an equivalence $D^b_{\operatorname{coh}}(Y_1)\to D^b_{\operatorname{coh}}(Y_2)$, \Cref{rmk:equivalences_induced}).
+By \Cref{rem:FMP_is_equivalence_relation}, if the $f_i$ are proper and $S$ is Noetherian, then Fourier--Mukai $S$-partnership is an equivalence relation.
 Let $p\in |S|$.
 Choose a representative $t\colon \operatorname{Spec}(k)\to S$ of $p$.
 Denote by $t^\prime\colon Y_1\times_S Y_2\times_S \operatorname{Spec}(k)\to Y_1\times_S Y_2$ the canonical morphism.
@@ -273,14 +271,14 @@ The \textbf{fiber} of $\Phi_K$ at $t$ is the integral transform
 
 \begin{question}
 	\label{question:main}
-	Let $K\in D^b_{\operatorname{coh}}(Y_1\times_S Y_2)$. 
+	Let $K$ be bounded pseudcoherent on $Y_1\times_S Y_2$. 
 	How do full faithfulness and equivalences of the fibers of $\Phi_K$ vary in $|S|$?
 \end{question}
 
 For $K\in D^b_{\operatorname{coh}}(Y_1\times_S Y_2)$, write $\operatorname{FM}(K)$ for the set of points $p\in |S|$ such that $\Phi_{\mathbf{L}(t^\prime)^\ast K}$ is an equivalence on $D_{\operatorname{qc}}$ for some representative $t$ of $p$. 
 Similarly, $\operatorname{fm}(K)$ denotes the corresponding full faithfulness locus.
 See \Cref{def:fm_locus}. 
-If $K$ is relatively perfect over each $Y_i$, then the choice of representative does not matter.
+If $K$ is relatively perfect over each $Y_i$ and $S$ is Noetherian, then the choice of representative does not matter.
 See \Cref{lem:independence_for_rep_with_ff_or_eq}.
 
 Our main result is the following.
@@ -294,7 +292,7 @@ Our main result is the following.
 		\item \label{thm:fm_locus1} $\operatorname{FM}(K)$ is an open subset of $|S|$
 		\item \label{thm:fm_locus2} $\operatorname{FM}(K)$ commutes with arbitrary base change.
 	\end{enumerate}
-	If $K$ is relatively perfect over both $Y_i$, then $\operatorname{fm}(K)$ is an open subset of $|S|$ and commutes with arbitrary base change.
+	If $K$ is relatively perfect over both $Y_i$, then a similar statement holds for $\operatorname{fm}(K)$.
 \end{theorem}
 
 \begin{proof}
@@ -302,7 +300,7 @@ Our main result is the following.
 \end{proof}
 
 For the equivalence locus, no perfectness or relative perfectness hypothesis on $K$ is required. 
-The base change assertion means that for every morphism $t\colon T\to S$ of Noetherian algebraic spaces, with induced map $t^\prime$ on the product, $t^{-1}(\operatorname{FM}(K))=\operatorname{FM}(\mathbf{L}(t^\prime)^\ast K)$. 
+The base change assertion means that for every morphism $t\colon T\to S$ of  algebraic spaces, with induced map $t^\prime$ on the product, $t^{-1}(\operatorname{FM}(K))=\operatorname{FM}(\mathbf{L}(t^\prime)^\ast K)$. 
 
 These base change results show that if $Y_1$ and $Y_2$ are Fourier--Mukai $S$-partners, then $Y_1\times_S T$ and $Y_2\times_S T$ are Fourier--Mukai $T$-partners for every Noetherian algebraic space $T$ over $S$. 
 No flatness assumption on $T\to S$ is needed.
