@@ -121,6 +121,8 @@ lake exe cache get                      # Mathlib oleans
 lake build                              # FourierMukai, WeakApprox, StatementCheck
 lake build Spaces                       # ~6 700 AxiomMath modules, more than an hour the first time
 scripts/check_statements.sh             # pinned statements (also --spaces, --verified)
+scripts/verify_all.sh                   # the seven steps below end to end, with Spaces (--help)
+scripts/verify_all.sh --full            # also SpacesVerified: the verifier, on the full build
 ```
 
 * `Spaces` imports only the AxiomMath modules of `scripts/axiommath/spaces-imports.txt`, whose

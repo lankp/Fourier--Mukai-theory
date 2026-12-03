@@ -1,129 +1,174 @@
 #!/usr/bin/env bash
-# End-to-end verification of the repository (results/VERIFICATION.md, "End-to-end run").
+# End-to-end verification of the repository: the seven steps of CLAUDE.md
+# ("Verification before anything is called proved") as one command.
 #
-#   scripts/verify_all.sh                 everything; needs the full AxiomMath build
-#   scripts/verify_all.sh --spaces-only   the same without FourierMukai, WeakApprox and
-#                                         SpacesVerified (steps 2-4 for Spaces only)
+#   scripts/verify_all.sh            FourierMukai, WeakApprox, StatementCheck, Spaces (+ Spaces.Audit)
+#   scripts/verify_all.sh --full     also SpacesVerified (needs the full AxiomMath build: the verifier)
+#   scripts/verify_all.sh --ci       the default library only (FourierMukai, WeakApprox,
+#                                    StatementCheck): what CI runs; Spaces is too large for CI
+#   scripts/verify_all.sh --clean    first remove this repository's build outputs (.lake/build)
+#                                    and fetch Mathlib's cache, so that everything is rebuilt
+#   scripts/verify_all.sh --help     this text
 #
-# Writes results/VERIFICATION_RUN.md (PASS/FAIL per step) and keeps the logs in $LOGDIR
-# (default: a fresh temporary directory).  Exit 1 if any step fails.
+# Steps (one row each in the summary table):
+#   1  build      `lake build`, `lake build Spaces Spaces.Audit`, with --full `lake build SpacesVerified`
+#   2  errors     no `error` line in any build, audit or statement-check output
+#   3  axioms     every flattened `#print axioms` of FourierMukai/Audit.lean, Spaces/Audit.lean and
+#                 of the statement checks (the SpacesVerified pins with --full) is within
+#                 {propext, Classical.choice, Quot.sound}; no sorryAx
+#   3  sources    no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, or override of
+#                 autoImplicit, relaxedAutoImplicit, maxSynthPendingDepth, outside comments and
+#                 strings (scripts/verify_sources.py scan)
+#   4  statements scripts/check_statements.sh (default, --spaces; --verified with --full)
+#   5  tags       scripts/tags.py on the built libraries: no unknown key, bad label, duplicate or
+#                 unlabelled result; with --full also 0 untagged (every numbered result of the
+#                 manuscripts has its declaration with the statement as printed)
+#   5  inputs     with --full: every `…Input`/`…Statement : Prop` of Spaces is proved or listed
+#                 as open (scripts/verify_sources.py inputs)
+#   5  docs       scripts/check_docs.py (links, paths, TODO.md and PROGRESS.md up to date)
+#
+# Logs go to $LOGDIR (default: a fresh temporary directory).  With --full the summary is also
+# written to results/VERIFICATION_RUN.md.  Exit status: 0 if every step passes, 1 otherwise,
+# 2 on a usage error.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
-FULL=1; MODE=""; [ "${1:-}" = "--spaces-only" ] && { FULL=0; MODE=" --spaces-only"; }
+
+usage() { sed -n '2,/^set -uo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; }
+FULL=0; CI=0; CLEAN=0
+for a in "$@"; do
+  case "$a" in
+    --full) FULL=1 ;;
+    --ci) CI=1 ;;
+    --clean) CLEAN=1 ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "verify_all: unknown option $a" >&2; usage >&2; exit 2 ;;
+  esac
+done
+if [ $FULL = 1 ] && [ $CI = 1 ]; then echo "verify_all: --full and --ci exclude each other" >&2; exit 2; fi
+MODE="$([ $FULL = 1 ] && echo full || ([ $CI = 1 ] && echo ci || echo default))"
 LOGDIR="${LOGDIR:-$(mktemp -d)}"; mkdir -p "$LOGDIR"
-REPORT=results/VERIFICATION_RUN.md
 OK='(propext|Classical\.choice|Quot\.sound)'
-declare -a ROWS; FAILED=0
-row() { ROWS+=("| $1 | $2 | $3 |"); [ "$2" = FAIL ] && FAILED=1; echo "== step $1: $2 — $3"; }
-
-# Flattened `#print axioms` lines of a Lean output: one "'decl' depends on axioms: [...]" per line.
+ROWS=(); FAILED=0
+row() { ROWS+=("$1|$2|$3|$4"); [ "$3" = FAIL ] && FAILED=1; echo "== $1 $2: $3 — $4"; }
+# Error lines of Lake (`error: …`) and of Lean (`file:l:c: error: …`).
+errors() { grep -cE '^error|^[^ ]+:[0-9]+:[0-9]+: error' "$1"; }
+# Flattened `#print axioms` lines: one "'decl' depends on axioms: [...]" per line.
 axiom_lines() { tr '\n' ' ' < "$1" | grep -oE "'[^[]+' depends on axioms: \[[^]]*\]"; }
-# Number of audited declarations whose axioms leave the allowed three (or include sorryAx).
-bad_axioms() {
-  axiom_lines "$1" | grep -vE "\[$OK(, *$OK)*\]$" | wc -l
-}
+bad_axioms() { axiom_lines "$1" | grep -vE "\[$OK(, *$OK)*\]$" | wc -l; }
 
-# The report is rewritten at the end; it exists from the start so that check_docs (step 7)
-# finds the path VERIFICATION.md names.
 COMMIT=$(git rev-parse HEAD); DIRTY=$(git status --porcelain --untracked-files=no | wc -l)
-echo "# Verification run (in progress)" > "$REPORT"
-
-# 1. Commit, toolchain and dependency revisions.
+echo "verify_all ($MODE): commit ${COMMIT:0:7}, $DIRTY modified tracked file(s), logs in $LOGDIR"
 {
   echo "commit $COMMIT (tracked files modified: $DIRTY)"
   echo "date $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "lean-toolchain $(cat lean-toolchain)"; lean --version; lake --version
   python3 -c 'import json; [print(p["name"], p["rev"]) for p in json.load(open("lake-manifest.json"))["packages"]]'
-} > "$LOGDIR/1-revisions.txt" 2>&1
-STACKS=$(grep '^Stacks ' "$LOGDIR/1-revisions.txt" | cut -d' ' -f2)
-row 1 PASS "commit \`${COMMIT:0:7}\`, $(cat lean-toolchain), Stacks \`${STACKS:0:7}\`, $DIRTY modified file(s)"
+} > "$LOGDIR/revisions.txt" 2>&1
 
-# 2. Build from scratch.  Removed: this repository's build outputs (.lake/build: oleans, ileans,
-# traces, IR of FourierMukai, WeakApprox, StatementCheck, Spaces, SpacesVerified; with
-# --spaces-only only those of Spaces).  Reused: .lake/packages (Mathlib's oleans from
-# `lake exe cache get`, AxiomMath's oleans built by Lake from the pinned revision; Lake rebuilds
-# any whose trace does not match).
-if [ $FULL = 1 ]; then
-  rm -rf .lake/build; TARGETS="FourierMukai WeakApprox StatementCheck Spaces SpacesVerified"
-  lake exe cache get > "$LOGDIR/2-cache.log" 2>&1
+# 1. Build.
+if [ $CLEAN = 1 ]; then
+  rm -rf .lake/build
+  lake exe cache get > "$LOGDIR/cache.log" 2>&1
+fi
+BUILDS=("default:" "Spaces:Spaces Spaces.Audit" "SpacesVerified:SpacesVerified")
+S=PASS; N=""; LOGS=()
+for b in "${BUILDS[@]}"; do
+  name=${b%%:*}; targets=${b#*:}
+  [ "$name" = Spaces ] && [ $CI = 1 ] && continue
+  [ "$name" = SpacesVerified ] && [ $FULL = 0 ] && continue
+  log="$LOGDIR/build-$name.log"; LOGS+=("$log")
+  # shellcheck disable=SC2086
+  lake build $targets > "$log" 2>&1; e=$?
+  [ $e -ne 0 ] && S=FAIL
+  jobs=$(grep -oE '[0-9]+ jobs' "$log" | tail -1)
+  N="$N${N:+; }lake build${targets:+ $targets}: exit $e, ${jobs:-no job count}"
+done
+row 1 build $S "$N"
+
+# 4 (before 3, whose axiom check reads its outputs). Statement checks.
+S=PASS; N=""; MODES=("" --spaces --verified)
+for m in "${MODES[@]}"; do
+  [ "$m" = --spaces ] && [ $CI = 1 ] && continue
+  [ "$m" = --verified ] && [ $FULL = 0 ] && continue
+  log="$LOGDIR/statements${m:-}.log"; LOGS+=("$log")
+  if TMPDIR="$LOGDIR" scripts/check_statements.sh $m > "$log" 2>&1; then r=identical
+  else S=FAIL; r=DIFFERS; fi
+  N="$N${N:+; }${m:-default}: $r"
+done
+ROW4=("$S" "$N")
+
+# 3. Axioms of the audits and of the statement checks.
+AUDITS=(FourierMukai/Audit.lean); [ $CI = 0 ] && AUDITS+=(Spaces/Audit.lean)
+S=PASS; N=""; TOTAL=0
+for f in "${AUDITS[@]}"; do
+  out="$LOGDIR/audit-$(dirname "$f").out"; LOGS+=("$out")
+  lake env lean "$f" > "$out" 2>&1 || S=FAIL
+done
+for out in "$LOGDIR"/audit-*.out "$LOGDIR"/statement-check-*.out; do
+  [ -f "$out" ] || continue
+  n=$(axiom_lines "$out" | wc -l); b=$(bad_axioms "$out"); s=$(grep -c sorryAx "$out")
+  [ "$n" -eq 0 ] || [ "$b" -ne 0 ] || [ "$s" -ne 0 ] && S=FAIL
+  TOTAL=$((TOTAL + n))
+  N="$N${N:+; }$(basename "$out" .out): $n declarations, $b outside the three axioms, $s sorryAx"
+done
+ROW3=("$S" "$N")
+
+# 2. Errors anywhere.
+E=0; for l in "${LOGS[@]}" "$LOGDIR"/statement-check-*.out; do
+  [ -f "$l" ] && E=$((E + $(errors "$l")))
+done
+row 2 errors "$([ $E -eq 0 ] && echo PASS || echo FAIL)" "$E error line(s) in ${#LOGS[@]} log(s)"
+row 3 axioms "${ROW3[0]}" "${ROW3[1]}"
+python3 -I -B scripts/verify_sources.py scan > "$LOGDIR/sources-scan.txt" 2>&1 && S=PASS || S=FAIL
+row 3 sources $S "$(tail -1 "$LOGDIR/sources-scan.txt")"
+row 4 statements "${ROW4[0]}" "${ROW4[1]}"
+
+# 5. Tags, inputs, documents.
+LIBS=FourierMukai,WeakApprox; [ $CI = 0 ] && LIBS=$LIBS,Spaces; [ $FULL = 1 ] && LIBS=$LIBS,SpacesVerified
+python3 -I -B scripts/tags.py --libs "$LIBS" > "$LOGDIR/tags.txt" 2>&1; e=$?
+SUMMARY=$(grep '^tags:' "$LOGDIR/tags.txt" | tail -1)
+count() { echo "$SUMMARY" | grep -oE "[0-9]+ $1" | grep -oE '^[0-9]+'; }
+if [ -z "$SUMMARY" ]; then S=FAIL; SUMMARY="$(tail -1 "$LOGDIR/tags.txt")"
+elif [ $FULL = 1 ]; then [ $e -eq 0 ] && S=PASS || S=FAIL
 else
-  rm -rf .lake/build/lib/lean/Spaces .lake/build/lib/lean/Spaces.* .lake/build/ir/Spaces .lake/build/ir/Spaces.*
-  TARGETS="Spaces"
+  S=PASS
+  for k in "unknown key" "bad label" duplicate unlabelled; do [ "$(count "$k")" != 0 ] && S=FAIL; done
+  SUMMARY="$SUMMARY (untagged: the results proved in libraries not built here)"
 fi
-STATUS=PASS; NOTE=""
-for t in $TARGETS; do
-  lake build "$t" > "$LOGDIR/2-build-$t.log" 2>&1; e=$?
-  errs=$(grep -cE '^error' "$LOGDIR/2-build-$t.log")
-  [ $e -ne 0 ] || [ "$errs" -ne 0 ] && STATUS=FAIL
-  NOTE="$NOTE $t: exit $e, $errs error(s), $(grep -oE '[0-9]+ jobs' "$LOGDIR/2-build-$t.log" | tail -1);"
-done
-row 2 $STATUS "$(echo ${NOTE%;})"
-
-# 4 (run before 3, whose pins it elaborates). Statement baselines regenerated into $LOGDIR.
-STATUS=PASS; NOTE=""
-for mode in "" --spaces --verified; do
-  [ $FULL = 0 ] && [ "$mode" != --spaces ] && continue
-  if TMPDIR="$LOGDIR" scripts/check_statements.sh $mode > "$LOGDIR/4-statements$mode.log" 2>&1; then
-    NOTE="$NOTE ${mode:-default}: identical;"
-  else STATUS=FAIL; NOTE="$NOTE ${mode:-default}: DIFFERS;"; fi
-done
-
-# 3. Axiom audits: FourierMukai/Audit.lean, Spaces/Audit.lean, the SpacesVerified pins.
-AUDITS="Spaces/Audit.lean"; [ $FULL = 1 ] && AUDITS="FourierMukai/Audit.lean $AUDITS"
-S3=PASS; N3=""
-for f in $AUDITS; do
-  out="$LOGDIR/3-$(basename "$(dirname "$f")").out"
-  lake env lean "$f" > "$out" 2>&1 || S3=FAIL
-  n=$(axiom_lines "$out" | wc -l); b=$(bad_axioms "$out"); s=$(grep -c sorryAx "$out")
-  [ "$b" -ne 0 ] || [ "$s" -ne 0 ] || grep -q ': error' "$out" && S3=FAIL
-  N3="$N3 $f: $n declarations, $b outside the three axioms, $s sorryAx;"
-done
+row 5 tags $S "${SUMMARY#tags: }"
 if [ $FULL = 1 ]; then
-  out="$LOGDIR/statement-check-StatementCheckVerified.out"
-  n=$(axiom_lines "$out" | wc -l); b=$(bad_axioms "$out"); s=$(grep -c sorryAx "$out")
-  [ "$b" -ne 0 ] || [ "$s" -ne 0 ] && S3=FAIL
-  N3="$N3 SpacesVerified pins: $n declarations, $b outside the three axioms, $s sorryAx;"
+  python3 -I -B scripts/verify_sources.py inputs > "$LOGDIR/inputs.txt" 2>&1 && S=PASS || S=FAIL
+  row 5 inputs $S "$(tail -1 "$LOGDIR/inputs.txt")"
 fi
-row 3 $S3 "$(echo ${N3%;})"
-row 4 $STATUS "$(echo ${NOTE%;})"
+python3 -I -B scripts/check_docs.py > "$LOGDIR/docs.txt" 2>&1 && S=PASS || S=FAIL
+row 5 docs $S "$(tail -1 "$LOGDIR/docs.txt")"
 
-# 5. Forbidden constructs in the sources.
-python3 -I -B scripts/verify_sources.py scan > "$LOGDIR/5-scan.txt" 2>&1 && S=PASS || S=FAIL
-row 5 $S "$(tail -1 "$LOGDIR/5-scan.txt")"
-
-# 6. Inputs and statements of Spaces: proved, or listed as open.
-python3 -I -B scripts/verify_sources.py inputs > "$LOGDIR/6-inputs.txt" 2>&1 && S=PASS || S=FAIL
-row 6 $S "$(tail -1 "$LOGDIR/6-inputs.txt")"
-
-# 7. Generated documents up to date.
-S=PASS; N=""
-for c in "check_docs.py" "progress.py --check"; do
-  if python3 -I -B scripts/$c > "$LOGDIR/7-${c%% *}.txt" 2>&1; then N="$N ${c%% *}: ok;"
-  else S=FAIL; N="$N ${c%% *}: FAIL;"; fi
-done
-git diff --quiet -- results/TODO.md && N="$N todo.py: ok" || { S=FAIL; N="$N todo.py: TODO.md regenerated, differs"; }
-row 7 $S "$(echo $N)"
-
-# 8. Report.
-{
-  echo "# Verification run"
-  echo
-  echo "Written by \`scripts/verify_all.sh$MODE\`; do not edit by hand."
-  echo "Procedure: [\`VERIFICATION.md\`](VERIFICATION.md), \"End-to-end run\"."
-  echo
-  echo "Commit \`$COMMIT\`, $(grep '^date' "$LOGDIR/1-revisions.txt" | cut -d' ' -f2)."
-  [ $FULL = 0 ] && echo "Partial run (\`--spaces-only\`): FourierMukai, WeakApprox and SpacesVerified not built or audited."
-  echo
-  echo "| step | result | details |"
-  echo "|---|---|---|"
-  printf '%s\n' "${ROWS[@]}"
-  echo
-  echo "## Revisions"
-  echo; echo '```'; cat "$LOGDIR/1-revisions.txt"; echo '```'
-  echo
-  echo "## Open inputs and statements (step 6)"
-  echo; echo '```'; sed -n '/^## open/,$p' "$LOGDIR/6-inputs.txt"; echo '```'
-} > "$REPORT"
-echo "verify_all: $([ $FAILED = 0 ] && echo PASS || echo FAIL); report $REPORT, logs $LOGDIR"
+# Summary.
+table() {
+  echo "| step | check | result | counts |"
+  echo "|---|---|---|---|"
+  for r in "${ROWS[@]}"; do IFS='|' read -r a b c d <<< "$r"; echo "| $a | $b | $c | $d |"; done
+}
+echo; table
+if [ $FULL = 1 ]; then
+  {
+    echo "# Verification run"
+    echo
+    echo "Written by \`scripts/verify_all.sh --full\`; do not edit by hand."
+    echo "Procedure: [\`VERIFICATION.md\`](VERIFICATION.md), \"End-to-end run\"."
+    echo
+    echo "Commit \`$COMMIT\`, $(grep '^date' "$LOGDIR/revisions.txt" | cut -d' ' -f2)."
+    echo
+    table
+    echo
+    echo "## Revisions"
+    echo; echo '```'; cat "$LOGDIR/revisions.txt"; echo '```'
+    echo
+    echo "## Open inputs and statements"
+    echo; echo '```'; sed -n '/^## open/,$p' "$LOGDIR/inputs.txt"; echo '```'
+  } > results/VERIFICATION_RUN.md
+fi
+echo
+echo "verify_all ($MODE): $([ $FAILED = 0 ] && echo PASS || echo FAIL); logs in $LOGDIR"
 exit $FAILED

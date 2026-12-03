@@ -46,32 +46,49 @@ compiles.  Only the orchestrator re-records a baseline (`--update`), for additio
 
 ## End-to-end run
 
-`scripts/verify_all.sh` checks a whole commit at once, from a fresh clone on a machine with the
-full AxiomMath build, and writes `results/VERIFICATION_RUN.md` (one PASS/FAIL row per step; the
-logs stay in `$LOGDIR`).  With `--spaces-only` it skips `FourierMukai`, `WeakApprox` and
-`SpacesVerified` (steps 2–4 for `Spaces` only); every session can run that.
+`scripts/verify_all.sh` runs the seven steps of `CLAUDE.md` ("Verification before anything is
+called proved") as one command, prints one summary table (step, check, result, counts) and exits
+non-zero if any check fails; the logs stay in `$LOGDIR`.  Three scopes:
 
-1. records the commit, `lean-toolchain`, the Lean and Lake versions and every revision of
-   `lake-manifest.json` (Mathlib, AxiomMath/Stacks, ...);
-2. builds `FourierMukai`, `WeakApprox`, `StatementCheck`, `Spaces`, `SpacesVerified` from
-   scratch: it removes `.lake/build` (all of this repository's oleans, ileans, traces and IR)
-   and reuses `.lake/packages` (Mathlib's oleans from `lake exe cache get`, AxiomMath's oleans
-   built by Lake at the pinned revision, rebuilt by Lake if a trace does not match);
-3. elaborates `FourierMukai/Audit.lean`, `Spaces/Audit.lean` and the `SpacesVerified` pins
-   (`StatementCheckVerified.lean`) and checks that every flattened axiom set is within
-   `propext`, `Classical.choice`, `Quot.sound`, with no `sorryAx`;
-4. regenerates the three statement baselines into `$LOGDIR` (`scripts/check_statements.sh`)
-   and requires them identical to `results/statement-baseline*.txt`;
-5. scans the sources, outside comments, for `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`
-   and `set_option` of `autoImplicit`, `relaxedAutoImplicit`, `maxSynthPendingDepth`
-   (`scripts/verify_sources.py scan`);
-6. checks that every `def …Input : Prop` and `def …Statement : Prop` of `Spaces` is proved,
-   unconditionally, by a named declaration of `Spaces` or `SpacesVerified`, or is listed as open
-   in `COVERAGE.md`/`TODO.md`, and prints the open ones (`scripts/verify_sources.py inputs`);
-7. runs `check_docs.py`, `progress.py --check` and checks `TODO.md`.
+* `scripts/verify_all.sh`: `FourierMukai`, `WeakApprox`, `StatementCheck` and `Spaces` (with
+  `Spaces.Audit`); every session with the `Spaces` build can run it;
+* `scripts/verify_all.sh --full`: also `SpacesVerified`, on a machine with the full AxiomMath
+  build (the verifier); it writes the table to `results/VERIFICATION_RUN.md`;
+* `scripts/verify_all.sh --ci`: the default library only, as CI runs it (`Spaces` is too large
+  for CI).
+
+`--clean` first removes `.lake/build` (all of this repository's oleans, ileans, traces and IR)
+and fetches Mathlib's cache, so that the libraries are rebuilt from scratch; `.lake/packages`
+(Mathlib's oleans, AxiomMath's oleans built by Lake at the pinned revision, rebuilt by Lake if a
+trace does not match) is reused.  The checks:
+
+1. **build**: `lake build`, `lake build Spaces Spaces.Audit`, with `--full` `lake build
+   SpacesVerified`; the commit, `lean-toolchain`, the Lean and Lake versions and every revision
+   of `lake-manifest.json` are recorded;
+2. **errors**: no error line in any build, audit or statement-check output;
+3. **axioms**: `FourierMukai/Audit.lean` and `Spaces/Audit.lean` are elaborated, and every
+   flattened `#print axioms` of them and of the statement checks (with `--full`, the
+   `SpacesVerified` pins of `StatementCheckVerified.lean`) is within `propext`,
+   `Classical.choice`, `Quot.sound`, with no `sorryAx`; **sources**: no `sorry`, `admit`,
+   `axiom`, `native_decide`, `unsafe` or `set_option` of `autoImplicit`, `relaxedAutoImplicit`,
+   `maxSynthPendingDepth` outside comments and strings (`scripts/verify_sources.py scan`);
+4. **statements**: `scripts/check_statements.sh` (default and `--spaces`; `--verified` with
+   `--full`) regenerates the statement baselines into `$LOGDIR` and requires them identical to
+   `results/statement-baseline*.txt`;
+5. **tags**: `scripts/tags.py` on the libraries built: no unknown key, bad label, duplicate or
+   unlabelled result, and with `--full` no untagged result either (every numbered result of
+   GL26 and LP26 has its declaration with the statement as printed); **inputs** (with `--full`):
+   every `def …Input : Prop` and `def …Statement : Prop` of `Spaces` is proved, unconditionally,
+   by a named declaration of `Spaces` or `SpacesVerified`, or is listed as open in
+   `COVERAGE.md`/`TODO.md` (`scripts/verify_sources.py inputs`); **docs**: `check_docs.py`
+   (links, paths, `TODO.md` and `PROGRESS.md` up to date).
+
+The step numbers are those of `CLAUDE.md`; reading the proofs and the statements against the
+manuscripts (step 4 there) and non-vacuity (step 5) are not mechanical, and are done at each
+merge.
 
 ## CI
 
 `ci/ci.yml` mirrors the installed `.github/workflows/ci.yml` (which this repository's GitHub
-connection cannot write): `lake build` and `scripts/check_statements.sh` on every push that
+connection cannot write): `lake build` and `scripts/verify_all.sh --ci` on every push that
 touches Lean.  `Spaces` and `SpacesVerified` are too large for CI and are checked as above.
