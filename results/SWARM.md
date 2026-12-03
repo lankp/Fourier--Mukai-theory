@@ -14,17 +14,9 @@ Mathlib and AxiomMath's Stacks Project only; `SpacesVerified` proves every Axiom
 `Spaces`.  `scripts/verify_all.sh --full` passes (`results/VERIFICATION_RUN.md`), and the CI
 runs `scripts/verify_all.sh --ci` on every push that changes Lean code.
 
-`FourierMukai/`, `WeakApprox/` and `Spaces/` follow Mathlib's naming and style conventions;
-`SpacesVerified/` is being brought to them (wave 17).
-
-## Wave 17: Mathlib's conventions for `SpacesVerified/`
-
-Briefs in [`swarm/wave17/`](swarm/wave17/).
-
-| task | session | scope |
-|---|---|---|
-| `verified-a` | `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier) | `SpacesVerified/Duality/` and the top-level modules A to L: merged |
-| `verified-b` | `session_0111iGd9ceBjn6Kwy76sLfgW` | the other subdirectories, the top-level modules M to Z, two names in `Spaces/QuasiPerfectRest/`: merged |
+`FourierMukai/`, `WeakApprox/`, `Spaces/` and `SpacesVerified/` follow Mathlib's naming and style
+conventions.  The rename tables of the conventions work are in `results/swarm/wave15/`,
+`results/swarm/wave16/` and `results/swarm/wave17/`.
 
 ## Sessions
 

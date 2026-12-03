@@ -28,7 +28,8 @@ the base change morphism (`shriekBaseChange`) is
 
 Nothing is assumed: every input is an AxiomMath theorem.  Case (2) for any flat `v` is
 `isIso_shriekBaseChange_app_of_isFlat` (`SpacesVerified/Duality/FlatBoundedBaseChange.lean`);
-case (1) is open (`results/swarm/wave15/neeman-thm610.md`).
+case (1) is `isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension`
+(`SpacesVerified/Duality/TorLocus/ShriekFiniteTorDimension.lean`).
 
 ## Main results
 

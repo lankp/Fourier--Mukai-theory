@@ -39,7 +39,7 @@ and 08FA discharged.  For affine `U₀ ⟶ W₀ ⟵ V₀` with rings `A ⟵ R �
   (`lem:characterize_tor-independence`; Lipman, Lemma 3.10.3.1).
 * `affineLipman_nonVacuity`: Non-vacuity of the affine case of Lemma 7.20, (1) ⟹ (3).
 
-## Proof (Lipman's, as in the brief `results/swarm/wave14/gl26-lemma720-affine-lipman.md`)
+## Proof (Lipman's)
 
 1. The source: `R(uw)_*𝒪_U ≅ Φ_R(A[0])` (`pushStructureIso`: the affine pushforward, AxiomMath's
    `isIso_representedAffineTransportUnit`, `representedAffineDerivedAssociatedSingleUnitIso`), and

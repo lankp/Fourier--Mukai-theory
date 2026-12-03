@@ -74,6 +74,7 @@ theorem existsIsGEIffHomShiftEqZeroStatement_unconditional :
 /-- **Remark 2.6** (`rmk:equivalences_induced`), unconditional: for Noetherian algebraic spaces
 `Y₁`, `Y₂` and an exact functor `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` that preserves coproducts, `Φ` is an
 equivalence iff it restricts to an equivalence on `D^-_coh`, iff on `D^b_coh`, iff on `Perf`. -/
+@[paper GL26 "rmk:equivalences_induced"]
 theorem isEquivalenceOn_tfae_unconditional : IsEquivalenceOnTFAEStatement (B := B) (S := S) (hS :=
     hS) :=
   Equivalences.isEquivalenceOn_tfae (h61 := existsIsGEIffHomShiftEqZeroStatement_unconditional B S
@@ -96,6 +97,7 @@ theorem isEquivalenceOn_tfae_unconditional : IsEquivalenceOnTFAEStatement (B := 
 morphisms of Noetherian algebraic spaces and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, if `Φ_K` induces an
 equivalence on `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively perfect over each
 `Y_i`. -/
+@[paper GL26 "rem:rel_perfect_is_free"]
 theorem isRelPerfOver_of_isEquivalenceOn_unconditional : IsRelPerfOverOfIsEquivalenceOnStatement (B
     := B) (S := S) (hS :=
     hS) :=

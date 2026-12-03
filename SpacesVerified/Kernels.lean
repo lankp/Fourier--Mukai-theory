@@ -19,10 +19,9 @@ Stacks 08F4, 08F5, 08IN, 0D6D and 0A1K/08IR (`Spaces/AxiomMathInputs.lean`,
 * **Lemma 2.26** (`lem:convolution`): `nonempty_transformOver_comp_iso_convolution`
   (`Spaces.Kernels.nonempty_transformOver_comp_iso_convolution_of_isProper`).
 
-`Spaces/InternalHom/TensorHomNatural.lean` (wave 11, Lemma 2.10's naturality in `M` and `K`,
+`Spaces/InternalHom/TensorHomNatural.lean` (Lemma 2.10's naturality in `M` and `K`,
 `tensorSheafHomIsoApp_naturality_M`, `tensorSheafHomIsoApp_naturality_K`) uses no tagged input, so
-it is already
-unconditional in `Spaces`.
+it is unconditional in `Spaces`.
 
 ## Main results
 

@@ -95,6 +95,7 @@ theorem isPseudoCoherent_push_of_isProper_unconditional (hZ : B.Contains (⊤_ S
 `Φ_K` is an equivalence `D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`
 (`Openness.isRelPerfOver_of_isEquivalenceOn_dqc` with Corollary 1.4, Lemma 6.1 and every input
 proved). -/
+@[paper GL26 "rem:rel_perfect_is_free" "case of D_qc"]
 theorem isRelPerfOver_of_isEquivalenceOn_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)

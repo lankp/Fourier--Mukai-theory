@@ -35,9 +35,9 @@ lists what is left.  Start there.  The abstract interfaces and affine models of 
 `FourierMukai/Scheme/` are not the target: a result proved only there is recorded as such.
 
 **State**: GL26 and LP26 are fully formalized: every numbered result has a declaration with the
-statement as printed, proved along the manuscript's route and tagged.  The current work
-(Mathlib's conventions for the remaining directories, then the pilot: public verification and
-tags of GL26 and LP26) is in `results/SWARM.md`.
+statement as printed, proved along the manuscript's route and tagged, and the code follows
+Mathlib's conventions.  The next work (the pilot: public verification and tags of GL26 and
+LP26) is in `results/SWARM.md`.
 
 ## Working principles
 

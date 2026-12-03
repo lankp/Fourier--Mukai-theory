@@ -11,8 +11,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.RepresentedCoherentEquivalence
 /-!
 # `p^×` preserves `D^+_coh` for a proper morphism of represented spaces (a step of GL26 Lemma 5.15)
 
-A step of GL26 **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`), piece P4 of
-`results/swarm/wave14/gl26-lemma515-plan.md`.
+A step of GL26 **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`).
 
 * `derivedCategoryBPlus_twistedInverseImage_of_isProper`: for a proper morphism `f` of Noetherian
   schemes, the twisted inverse image `f^×` (the right adjoint of `Rf_*` on `D_QCoh`, Stacks 0A9E)

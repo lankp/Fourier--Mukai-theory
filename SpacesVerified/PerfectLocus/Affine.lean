@@ -16,9 +16,8 @@ import StacksFrontier.Homology.PseudoCoherent.Coherent
 /-!
 # Perfectness spreads out along a morphism of affine objects
 
-A step of Neeman, arXiv:1406.7599, Lemma 5.14 with Lemma 5.17, piece N1 of
-`results/swarm/wave14/gl26-neeman-thm610.md`, on one affine chart.  Let `g : U' ⟶ U` be a
-morphism of affine objects of the big fppf site, with rings `R = Γ(U)`, `R' = Γ(U')`, and let
+A step of Neeman, arXiv:1406.7599, Lemma 5.14 with Lemma 5.17, on one affine chart.  Let
+`g : U' ⟶ U` be a morphism of affine objects of the big fppf site, with rings `R = Γ(U)`, `R' = Γ(U')`, and let
 `E ∈ D_qc(h_U)` with derived sections `K = RΓ(E) ∈ D(R)` (so `E ≅ K^~`).
 
 ## Main results

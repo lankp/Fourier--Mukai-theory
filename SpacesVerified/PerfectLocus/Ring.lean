@@ -13,8 +13,8 @@ import StacksFrontier.Homology.Perfect.Filtration
 # Perfectness spreads out from a flat base change (ring level)
 
 A step of Neeman, arXiv:1406.7599, Lemma 5.14 and Lemma 5.17 (the open locus where a
-pseudo-coherent complex is perfect, and its behaviour under flat base change), piece N1 of
-`results/swarm/wave14/gl26-neeman-thm610.md`, at the level of rings.
+pseudo-coherent complex is perfect, and its behaviour under flat base change), at the level of
+rings.
 
 ## Main results
 

@@ -403,13 +403,13 @@ cartesian square `W = X ×_Z Y` of Noetherian algebraic spaces with `g : X ⟶ Z
 target, so it is perfect (Stacks 068B / 069C, `isPerfect_of_hasFiniteTorDimension`), and
 `isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect` applies.
 
-The other cases of Lemma 2.23 (the first part, case (1); case (2) for a flat `v` that is neither
-étale nor an open immersion) go through Neeman, arXiv:1406.7599, Theorem 6.10
-(`results/swarm/wave15/neeman-thm610.md`); proved here: the first part, case (2), for `v` étale
-quasi-affine or open (`isIso_shriekBaseChange_app_of_isEtale`,
-`isIso_shriekBaseChange_app_of_isOpenImmersion`), the second part,
-case (2), for the same `v` (`isIso_upperTimesBaseChange_app_of_isEtale`,
-`isIso_upperTimesBaseChange_app_of_isOpenImmersion`). -/
+The other cases of Lemma 2.23 are `isIso_shriekBaseChange_app_of_isFlat_of_hasFiniteTorDimension`
+(first part, case (1), `SpacesVerified/Duality/TorLocus/ShriekFiniteTorDimension.lean`),
+`isIso_shriekBaseChange_app_of_isFlat` and `isIso_upperTimesBaseChange_app_of_isFlat` (case (2),
+`SpacesVerified/Duality/FlatBoundedBaseChange.lean`), and their étale and open-immersion forms
+`isIso_shriekBaseChange_app_of_isEtale`, `isIso_shriekBaseChange_app_of_isOpenImmersion`,
+`isIso_upperTimesBaseChange_app_of_isEtale`, `isIso_upperTimesBaseChange_app_of_isOpenImmersion`.
+-/
 @[paper GL26 "lem:neeman188" "(second part, (1))"]
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_hasFiniteTorDimension
     (sq : IsPullback u f g v) (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom)
