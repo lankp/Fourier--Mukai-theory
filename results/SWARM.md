@@ -87,5 +87,8 @@ verifier's `scripts/verify_all.sh --full` passes on `formalization` a810c34
 Sessions: `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) and
 `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) stay; `session_0111iGd6z8BVNkQUPrFwevgT` idle.
 
-Next: Mathlib's conventions for `SpacesVerified/` and the remaining directories; the pilot (public verification and tags of GL26 and LP26); then the textbook in a
+Wave 17 (`results/swarm/wave17/`): Mathlib's conventions for `SpacesVerified/`, in two
+halves: `verified-a` (the verifier) and `verified-b` (`session_0111iGd9ceBjn6Kwy76sLfgW`).
+
+Next: the pilot (public verification and tags of GL26 and LP26); then the textbook in a
 new, self-contained repository.
