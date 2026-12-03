@@ -17,9 +17,9 @@ Lemma 3.1(4) of
   P. Lank, B. Pauwels, *Gluing weak approximability along recollements*:
 if `Hom(H⟦-k⟧, Y) = 0` for all `a ≤ k ≤ b`, then `Hom(X, Y) = 0` for every
 `X ∈ ⟨H⟩^[a,b]`; and, when `H` is compact, the class `{Y : Hom(H, Y) = 0}` is
-closed under small coproducts, extensions and direct summands.  The second part
-is proved here in the stronger form where only the coproduct closure needs
-compactness.
+closed under small coproducts, extensions and direct summands.  Both claims are proved as
+printed (`hom_zero_of_mem_envelope`, `homZeroRight_closed`); of the three closure properties
+of the second claim, only the closure under coproducts uses compactness.
 
 ## Main definitions
 
@@ -39,7 +39,7 @@ compactness.
   direct summands.
 * `RelativeWeakApprox.homZeroRight_closed`: Lemma 3.1(4), compactness part, combined: If `H` is
   compact (in the coproduct-preserving sense above), then `{Y | Hom(H,Y) = 0}` is closed under small
-  coproducts.
+  coproducts, extensions and direct summands.
 -/
 
 @[expose] public section
@@ -92,7 +92,7 @@ instance homZeroLeft_isStableUnderRetracts (Y : C) :
     rw [← cancel_epi r.r, comp_zero]
     exact h _
 
-/-- **Lemma 3.1(4), first part.** If `H⟦-k⟧` has no nonzero maps to `Y`
+/-- **Lemma 3.1(4)** (`lem:closures4`), first part. If `H⟦-k⟧` has no nonzero maps to `Y`
 for `a ≤ k ≤ b`, then no object of `⟨H⟩^[a,b]` has a nonzero map to `Y`.
 No compactness hypothesis is needed. -/
 @[paper LP26 "lem:closures4" "(first claim)"]
@@ -166,7 +166,7 @@ omit [HasZeroObject C] [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangul
 theorem homZeroRight_closedUnderDirectSummands (H : C) :
     (homZeroRight H).IsStableUnderRetracts := inferInstance
 
-/-- **Lemma 3.1(4), compactness part, combined.** If `H` is compact (in the
+/-- **Lemma 3.1(4)** (`lem:closures4`), compactness part, combined. If `H` is compact (in the
 coproduct-preserving sense above), then `{Y | Hom(H,Y) = 0}` is closed under
 small coproducts, extensions and direct summands. -/
 @[paper LP26 "lem:closures4" "(second claim)"]

@@ -84,8 +84,9 @@ structure TransCat where
   /-- The translation. -/
   T : base ⥤ base
 
-/-- A 1-morphism `(F, ξ) : (C, T) → (C', T')` of categories with translation (GL26,
-Definition B.1(2)): a functor `F` with `ξ : T ⋙ F ≅ F ⋙ T'` (the paper's `ξ : FT ≅ T'F`). -/
+/-- **Definition B.1(2)** (`def:cat_with_trans`): a 1-morphism `(F, ξ) : (C, T) → (C', T')` of
+categories with translation is a functor `F` with `ξ : T ⋙ F ≅ F ⋙ T'` (the paper's
+`ξ : FT ≅ T'F`). -/
 @[ext, paper GL26 "def:cat_with_trans" "(2)"]
 structure Hom (X Y : TransCat.{v, u}) : Type (max u v) where
   /-- The underlying functor. -/

@@ -74,10 +74,10 @@ lemma isIso_sigmaMap {I : Type w} {A B : I → D}
     simp only [IsIso.inv_hom_id]
     exact Limits.Sigma.map_id
 
-/-- **Lemma 2.3(1), coproduct part.**  Let `η : F ⟶ G` be a natural
-transformation and let `A` be an `I`-indexed family.  Assume that the relevant
-coproduct of `A` exists in `C` and that `F` and `G` preserve it.  If `η` is
-an isomorphism at every `A i`, then `η` is an isomorphism at `∐ A`.
+/-- **Lemma 2.3(1)** (`lem:subcat_wher_nat_is_iso_is_closed_under_coprod_and_cofacts`), coproduct
+part.  Let `η : F ⟶ G` be a natural transformation and let `A` be an `I`-indexed family.  Assume
+that the relevant coproduct of `A` exists in `C` and that `F` and `G` preserve it.  If `η` is an
+isomorphism at every `A i`, then `η` is an isomorphism at `∐ A`.
 
 No finiteness or smallness restriction is imposed on `I`. -/
 @[paper GL26 "lem:subcat_wher_nat_is_iso_is_closed_under_coprod_and_cofacts" "(coproducts)"]
@@ -125,10 +125,10 @@ theorem isIso_of_isIso_sigmaMap [HasZeroMorphisms C]
     rw [key]
     simp [πY]
 
-/-- **Lemma 2.3(1), cofactor part.**  Let `η : F ⟶ G` be a natural
-transformation and suppose that `F` and `G` preserve a chosen coproduct
-`∐ A`.  If the component of `η` at the coproduct is an isomorphism, then every
-component at a cofactor is an isomorphism.
+/-- **Lemma 2.3(1)** (`lem:subcat_wher_nat_is_iso_is_closed_under_coprod_and_cofacts`), cofactor
+part.  Let `η : F ⟶ G` be a natural transformation and suppose that `F` and `G` preserve a chosen
+coproduct `∐ A`.  If the component of `η` at the coproduct is an isomorphism, then every component
+at a cofactor is an isomorphism.
 
 The target category is assumed to have zero morphisms, as in the preadditive
 setting of the paper; these are used to project a coproduct onto one cofactor.
@@ -171,11 +171,10 @@ variable {F G : C ⥤ D} [F.CommShift ℤ] [G.CommShift ℤ]
 
 omit [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
   [Pretriangulated D] [F.IsTriangulated] [G.IsTriangulated] in
-/-- **Lemma 2.3(2), localizing part.**  The iso-locus of a trinatural
-transformation is closed under coproducts that the two functors preserve; since it
-is triangulated (`isoLocus_isTriangulated`) and thick
-(`isoLocus_isStableUnderRetracts`), it is a localizing subcategory whenever `C`
-has the relevant coproducts. -/
+/-- **Lemma 2.3(2)** (`lem:subcat_where_trinat_is_iso_is_localizing`), localizing part.  The
+iso-locus of a trinatural transformation is closed under coproducts that the two functors preserve;
+since it is triangulated (`isoLocus_isTriangulated`) and thick (`isoLocus_isStableUnderRetracts`),
+it is a localizing subcategory whenever `C` has the relevant coproducts. -/
 @[paper GL26 "lem:subcat_where_trinat_is_iso_is_localizing" "(coproducts)"]
 lemma isIso_app_coprod (η : Trinatural F G) {I : Type w} (A : I → C)
     [HasCoproduct A]

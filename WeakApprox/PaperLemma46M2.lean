@@ -175,7 +175,7 @@ theorem envelope_jShriek_obj [HasCoproducts.{v} DU] [HasCoproducts.{v} D]
 def envelopeAndLe (G : D) (tD : TStructure D) (A : ℤ) : ObjectProperty D := fun E =>
   envelope G (-3 * A) (3 * A) E ∧ tD.le (A + 1) E
 
-/-- **Lemma 4.6.**  Every morphism from `(i^*G)[n]` to `i^*Y`, with
+/-- **Lemma 4.6** (`lem:onecell`).  Every morphism from `(i^*G)[n]` to `i^*Y`, with
 `Y ∈ D^{≤A+1}` and `-A-1 ≤ n ≤ A`, has a `P`-lift for
 `P = ⟨G⟩^[-3A,3A] ∩ D^{≤A+1}`.
 

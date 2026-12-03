@@ -41,7 +41,9 @@ open ZeroObject
 
 universe vZ uZ vD uD vU uU
 
-/-- A recollement of triangulated categories.  Here `iStar`, `iLower`, `iShriek`
+/-- **Setup 4.1** (`setup:recollement`): a recollement of triangulated categories.  The compact
+generation of `D_Z`, `D`, `D_U` assumed in the setup is a hypothesis of the results that use it.
+Here `iStar`, `iLower`, `iShriek`
 are `i^*`, `i_*`, `i^!`, and `jShriek`, `jStar`, `jUpper` are `j_!`, `j^*`,
 `j_*`.
 

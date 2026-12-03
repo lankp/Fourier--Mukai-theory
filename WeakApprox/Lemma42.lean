@@ -98,7 +98,7 @@ lemma gluedLe_zero_shift_iff (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     exact ⟨(tZ.le 0).prop_of_iso ((iStar.commShiftIso n).app E).symm hi,
       (tU.le 0).prop_of_iso ((jStar.commShiftIso n).app E).symm hj⟩
 
-/-- **Lemma 4.2, shifted description of the glued aisle.**  If `tD` is the
+/-- **Lemma 4.2** (`lem:glued`), shifted description of the glued aisle.  If `tD` is the
 glued `t`-structure, in the sense that its degree-zero aisle is the one from
 Setup 4.1, then for every integer `n` its degree-`n` aisle is detected by
 `i^*` and `j^*` in degree `n`.
@@ -115,7 +115,7 @@ theorem le_eq_gluedLe (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
   rw [le_iff_shift_zero tD n E, hzero]
   exact gluedLe_zero_shift_iff iStar jStar tZ tU n E
 
-/-- **Lemma 4.2, first containment:** `i^* D^{≤n} ⊆ D_Z^{≤n}`. -/
+/-- **Lemma 4.2** (`lem:glued`), first containment: `i^* D^{≤n} ⊆ D_Z^{≤n}`. -/
 @[paper LP26 "lem:glued" "(i^*)"]
 theorem le_iStar_obj_of_le (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
@@ -125,7 +125,7 @@ theorem le_iStar_obj_of_le (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
   rw [le_eq_gluedLe iStar jStar tD tZ tU hzero n] at hE
   exact hE.1
 
-/-- **Lemma 4.2, second containment:** `j^* D^{≤n} ⊆ D_U^{≤n}`. -/
+/-- **Lemma 4.2** (`lem:glued`), second containment: `j^* D^{≤n} ⊆ D_U^{≤n}`. -/
 @[paper LP26 "lem:glued" "(j^*)"]
 theorem le_jStar_obj_of_le (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
     [iStar.CommShift ℤ] [jStar.CommShift ℤ]
@@ -135,7 +135,7 @@ theorem le_jStar_obj_of_le (iStar : D ⥤ DZ) (jStar : D ⥤ DU)
   rw [le_eq_gluedLe iStar jStar tD tZ tU hzero n] at hE
   exact hE.2
 
-/-- **Lemma 4.2, third containment:** `i_* D_Z^{≤n} ⊆ D^{≤n}`.
+/-- **Lemma 4.2** (`lem:glued`), third containment: `i_* D_Z^{≤n} ⊆ D^{≤n}`.
 The counit of `i^* ⊣ i_*` is an isomorphism because `i_*` is fully faithful,
 and `j^*i_*` vanishes. -/
 @[paper LP26 "lem:glued" "(i_*)"]
@@ -152,7 +152,7 @@ theorem le_iLower_obj_of_le (iStar : D ⥤ DZ) (iLower : DZ ⥤ D) (jStar : D �
   · exact (tU.isLE_of_isZero
       (IsZero.of_iso (Functor.zero_obj Y) (hvanish.app Y)) n).le
 
-/-- **Lemma 4.2, fourth containment:** `j_! D_U^{≤n} ⊆ D^{≤n}`.
+/-- **Lemma 4.2** (`lem:glued`), fourth containment: `j_! D_U^{≤n} ⊆ D^{≤n}`.
 The unit of `j_! ⊣ j^*` is an isomorphism because `j_!` is fully faithful,
 and `i^*j_!` vanishes. -/
 @[paper LP26 "lem:glued" "(j_!)"]

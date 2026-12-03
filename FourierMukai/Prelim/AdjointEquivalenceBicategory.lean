@@ -281,7 +281,7 @@ section Conjugacy
 
 variable {c d : B} {l₁ l₂ : c ⟶ d} {r₁ r₂ : d ⟶ c}
 
-/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos`) in a bicategory: a
+/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos1`) in a bicategory: a
 2-morphism `α : l₂ ⟶ l₁` between left adjoints is an isomorphism if and only if its conjugate
 `r₁ ⟶ r₂` is.  As in the paper this is the functoriality of conjugacy (Lemma 7.9,
 `lem:conjugates_are_functorial`): Mathlib's `Bicategory.conjugateEquiv_iso` and
@@ -292,7 +292,7 @@ theorem isIso_conjugateEquiv_iff (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r�
     IsIso (conjugateEquiv adj₁ adj₂ α) ↔ IsIso α :=
   ⟨fun _ => conjugateEquiv_of_iso adj₁ adj₂ α, fun _ => inferInstance⟩
 
-/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos`) in a bicategory, the
+/-- **Lemma 7.11(1)** (`lem:when_mate_correspondence_preserves_isos1`) in a bicategory, the
 formula `\overline{α⁻¹} = \overline{α}⁻¹`: the conjugate of the inverse of an isomorphism is the
 inverse of its conjugate (Mathlib's `Bicategory.conjugateEquiv_comm`, that is, Lemma 7.9). -/
 @[paper GL26 "lem:when_mate_correspondence_preserves_isos1" "(inverse)"]
@@ -344,7 +344,7 @@ theorem isIso_mateEquiv_symm (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (
   dsimp only [bicategoricalComp]
   infer_instance
 
-/-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos`) in a bicategory: if
+/-- **Lemma 7.11(2)** (`lem:when_mate_correspondence_preserves_isos2`) in a bicategory: if
 `l₁ ⊣ r₁` and `l₂ ⊣ r₂` are adjoint equivalences (Lemma-Definition 7.10, `def:adj_equiv`: unit
 and counit are isomorphisms), then `α` is an isomorphism if and only if its right mate is. -/
 @[paper GL26 "lem:when_mate_correspondence_preserves_isos2"]
@@ -365,7 +365,7 @@ theorem IsEquivalence.exists_leftAdjoint {a b : B} {f : a ⟶ b} (hf : IsEquival
     inferInstanceAs (IsIso (Equivalence.mkOfAdjointifyCounit ε.symm η.symm).unit.hom),
     inferInstanceAs (IsIso (Equivalence.mkOfAdjointifyCounit ε.symm η.symm).counit.hom)⟩
 
-/-- **Lemma 7.11(3)** (`lem:when_mate_correspondence_preserves_isos`) in a bicategory: if `g`
+/-- **Lemma 7.11(3)** (`lem:when_mate_correspondence_preserves_isos3`) in a bicategory: if `g`
 and `h` (the paper's `H` and `K`) are equivalences, then `α : F'H ⟶ KF` is an isomorphism if and
 only if its right mate `HG ⟶ G'K` is.  The proof is the paper's: `g` and `h` have left adjoint
 quasi-inverses `g'`, `h'`; by Lemma 7.6 (`mateEquiv_trans_mateEquiv`) for the square of right

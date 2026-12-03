@@ -126,37 +126,37 @@ variable [HasZeroObject C] [HasShift C ℤ]
 
 variable (H : C) (a b : ℤ)
 
-/-- **Lemma 3.1(1)**, coproduct part. -/
+/-- **Lemma 3.1(1)** (`lem:closures1`), coproduct part. -/
 @[paper LP26 "lem:closures1" "(coproducts)"]
 theorem envelope_isClosedUnderColimitsOfShape_discrete [HasCoproducts.{v} C] (J : Type v) :
     (envelope H a b).IsClosedUnderColimitsOfShape (Discrete J) := by
   unfold envelope
   infer_instance
 
-/-- **Lemma 3.1(1)**, extension part. -/
+/-- **Lemma 3.1(1)** (`lem:closures1`), extension part. -/
 @[paper LP26 "lem:closures1" "(extensions)"]
 theorem envelope_isTriangulatedClosed₂ : (envelope H a b).IsTriangulatedClosed₂ := by
   unfold envelope
   infer_instance
 
-/-- **Lemma 3.1(1)**, direct-summand part. -/
+/-- **Lemma 3.1(1)** (`lem:closures1`), direct-summand part. -/
 @[paper LP26 "lem:closures1" "(direct summands)"]
 theorem envelope_isStableUnderRetracts : (envelope H a b).IsStableUnderRetracts := by
   unfold envelope
   infer_instance
 
-/-- **Lemma 3.1(1)**: the envelope is strictly full. -/
+/-- **Lemma 3.1(1)** (`lem:closures1`): the envelope is strictly full. -/
 @[paper LP26 "lem:closures1" "(strictly full)"]
 theorem envelope_isClosedUnderIsomorphisms : (envelope H a b).IsClosedUnderIsomorphisms := by
   unfold envelope
   infer_instance
 
-/-- **Lemma 3.1(1)**: the envelope contains `H[a,b]`. -/
+/-- **Lemma 3.1(1)** (`lem:closures1`): the envelope contains `H[a,b]`. -/
 @[paper LP26 "lem:closures1" "(contains H[a,b])"]
 theorem shiftInterval_le_envelope : shiftInterval H a b ≤ envelope H a b := fun X hX =>
   ObjectProperty.le_retractClosure _ X (Coprod.of_mem X hX)
 
-/-- **Lemma 3.1(1)**, minimality. -/
+/-- **Lemma 3.1(1)** (`lem:closures1`), minimality. -/
 @[paper LP26 "lem:closures1" "(smallest)"]
 theorem envelope_le_of_shiftInterval_le {Q : ObjectProperty C} [Q.IsClosedUnderIsomorphisms]
     [∀ (J : Type v), Q.IsClosedUnderColimitsOfShape (Discrete J)]

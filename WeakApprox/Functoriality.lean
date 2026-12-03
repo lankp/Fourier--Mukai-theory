@@ -137,7 +137,7 @@ lemma map_retractClosure [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ 
   obtain ⟨Y, hY, ⟨r⟩⟩ := hX
   exact (Coprod Q).retractClosure.prop_of_retract (r.map G) (map_coprod G h hY)
 
-/-- **Lemma 3.1(3).** -/
+/-- **Lemma 3.1(3)** (`lem:closures3`). -/
 @[paper LP26 "lem:closures3"]
 theorem envelope_add_map_obj [HasCoproducts.{v} C] [HasCoproducts.{v} D] (G : C ⥤ D) [G.CommShift ℤ]
     [G.IsTriangulated]
