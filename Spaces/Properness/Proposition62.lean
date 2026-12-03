@@ -14,7 +14,8 @@ claim is `isRelativelyPerfect_of_isQuasiPerfect` (`Spaces/Properness/Converse.le
 
 ## What is proved
 
-* `proposition_6_2_mp_of_proposition_3_12`: **`f`-perfect ⇒ `f`-quasi-perfect, and then `E` is
+* `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded`: **`f`-perfect ⇒
+  `f`-quasi-perfect, and then `E` is
   bounded** (`E ∈ D^b_coh(Y)`), from Proposition 3.12, (3) ⇒ (1) (`Proposition312_3_1Statement`)
   through Lemma 5.7, exactly as GL26 argues: `E ∈ D^-_coh(Y)` is pseudo-coherent (Stacks 08IK),
   and an `f`-perfect object lies in `D^b_qc(Y)` (Remark 4.2 (1)).
@@ -28,7 +29,8 @@ claim is `isRelativelyPerfect_of_isQuasiPerfect` (`Spaces/Properness/Converse.le
 **`f`-quasi-perfect ⇒ `f`-perfect** is proved in `Spaces/Properness/Converse.lean`: the last
 claim (`isRelativelyPerfect_of_isQuasiPerfect`), from Theorem 5.18
 (`thm:adjoint_dqc_for_f-quasi-perfect`), Lemma 5.10 and Lemma 6.1, and its special case
-`proposition_6_2_mpr`; `proposition_6_2 : Proposition62Statement`.
+`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`;
+`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh : Proposition62Statement`.
 
 ## Hypotheses
 
@@ -39,7 +41,8 @@ claim (`isRelativelyPerfect_of_isQuasiPerfect`), from Theorem 5.18
 
 ## Assumptions
 
-Those of `lemma_5_7_of_proposition_3_12` (`Spaces/Properness/Lemma57.lean`).
+Those of `isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`
+(`Spaces/Properness/Lemma57.lean`).
 -/
 
 noncomputable section
@@ -86,7 +89,8 @@ theorem dminusCoh_of_isPseudoCoherent (h08IK : Tag08IKInput B S hS)
 last claim is `isRelativelyPerfect_of_isQuasiPerfect`): for a proper morphism `f : Y ⟶ X` of
 Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect,
 and then `E` has bounded cohomology (`E ∈ D^b_coh(Y)`).  Proved in
-`Spaces/Properness/Converse.lean` (`proposition_6_2`); `proposition_6_2_mp_of_proposition_3_12` is
+`Spaces/Properness/Converse.lean` (`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`);
+`isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded` is
 the forward implication with the boundedness. -/
 def Proposition62Statement : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X),
@@ -110,15 +114,18 @@ include h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq h08IN hO hLE hGE 
 from Proposition 3.12, (3) ⇒ (1): for a proper morphism `f : Y ⟶ X` of Noetherian algebraic
 spaces and an `f`-perfect `E ∈ D^-_coh(Y)`, `E` is `f`-quasi-perfect and has bounded cohomology
 (`E ∈ D^b_coh(Y)`).  GL26's argument: `E` is pseudo-coherent (Stacks 08IK) and Lemma 5.7 applies;
-an `f`-perfect object is bounded (Remark 4.2 (1)).  The converse is `proposition_6_2_mpr`
+an `f`-perfect object is bounded (Remark 4.2 (1)).  The converse is
+`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`
 (`Spaces/Properness/Converse.lean`). -/
-theorem proposition_6_2_mp_of_proposition_3_12 (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded (hZ : B.Contains
+    (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
     (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) {E : D B S hS Y} (hE : DminusCoh Y E)
     (hrp : IsRelativelyPerfect f E) : IsQuasiPerfect f E ∧ DbCoh Y E := by
   have hpc := isPseudoCoherent_of_dminusCoh h08IK hZ hY hE
-  exact ⟨lemma_5_7_of_proposition_3_12 h312 h08IK h08GK hsupp hft hpct h08FA h08F5 h08FAb hPq
+  exact ⟨isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IK h08GK hsupp
+      hft hpct h08FA h08F5 h08FAb hPq
       h08IN hO hLE hGE hGEt hLEt hZ f hX hY hf hpc hrp,
-    remark_4_2_1 hO f hrp, hpc⟩
+    dbqc_of_isRelativelyPerfect hO f hrp, hpc⟩
 
 end RelativeFM.Spaces.Properness

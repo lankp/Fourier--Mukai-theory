@@ -12,11 +12,14 @@ CLAUDE.md, verification step 5: the hypothesis-carrying notions of
   quasi-separated algebraic space has a compact generator of `D_qc` in that sense.  From GL26
   Lemma A.9 at `Z = |X|` (`Supported.exists_perfect_compact_generator`, Stacks 0AEC, 0AED) and
   Stacks 09M8.
-* `lemma_5_4_nonVacuity`: at an affine `X = h_{T₀}` (for instance `T₀ = S` for an affine base
+* `isCompactGeneratorQc_boxObj_nonVacuity`: at an affine `X = h_{T₀}` (for instance `T₀ = S` for an
+  affine base
   `S`, e.g. `S = Spec ℤ`, `Supported.isAffine_terminal`), with `T = Y₁ = Y₂ = X` and
-  `f₁ = f₂ = 𝟙`, every hypothesis of `lemma_5_4_of_isAffineHom` is met (`𝟙` is affine) and the
-  lemma applies; so do the hypotheses of `lemma_5_4_of_factorization` (`s = j = 𝟙`, `p = 𝟙`) and,
-  through these, of `lemma_5_4_of_conservative`.
+  `f₁ = f₂ = 𝟙`, every hypothesis of `isCompactGeneratorQc_boxObj_of_isAffineHom` is met (`𝟙` is
+  affine) and the
+  lemma applies; so do the hypotheses of `isCompactGeneratorQc_boxObj_of_factorization`
+  (`s = j = 𝟙`, `p = 𝟙`) and,
+  through these, of `isCompactGeneratorQc_boxObj_of_conservative`.
 
 ## Assumptions
 
@@ -76,10 +79,11 @@ theorem exists_isCompactGeneratorQc (h06 : Tag06UQInput B S hS)
   exact F.map_isZero hz
 
 /-- **Non-vacuity of Lemma 5.4** (`lem:neeman2023cor5_10`): at an affine `X = h_{T₀}`, with
-`T = Y₁ = Y₂ = X` and `f₁ = f₂ = 𝟙`, the hypotheses of `lemma_5_4_of_isAffineHom` hold (`X` is
+`T = Y₁ = Y₂ = X` and `f₁ = f₂ = 𝟙`, the hypotheses of `isCompactGeneratorQc_boxObj_of_isAffineHom`
+hold (`X` is
 qcqs, `𝟙` is affine, compact generators exist by `exists_isCompactGeneratorQc`), and the lemma
 gives a compact generator `Lg₁^*P ⊗^L Lg₂^*P` of `D_qc(X ×_X X)`. -/
-theorem lemma_5_4_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isCompactGeneratorQc_boxObj_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     (h4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS) (h0A8A : Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (hpp : PerfectPullbackInput B S hS)
     (hbc : EtaleBaseChangeInput B S hS)
@@ -103,14 +107,16 @@ theorem lemma_5_4_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
   set X := representedSpace T₀
   obtain ⟨hXqc, hXqs, -, -⟩ := nonVacuity_affine_univ hqs hZ T₀ hT₀
   obtain ⟨P, hP⟩ := exists_isCompactGeneratorQc h06 hsuppT h0AEC h0AED h09M8 X hXqc hZ hXqs
-  exact ⟨P, hP, lemma_5_4_of_isAffineHom hZ h4 h08FA h0A8A h08I3 hpp hbc hex hsupp hempty h073B
+  exact ⟨P, hP, isCompactGeneratorQc_boxObj_of_isAffineHom hZ h4 h08FA h0A8A h08I3 hpp hbc hex hsupp
+      hempty h073B
     h073B2 hsrc h09M8 h09JB hPq haff (𝟙 X) (𝟙 X) (isAffineHom_id X.1) hXqs hXqc hXqs hXqc
     hXqs P P hP hP⟩
 
-/-- **Non-vacuity of `lemma_5_4_of_factorization`**: at an affine `X = h_{T₀}`, with
+/-- **Non-vacuity of `isCompactGeneratorQc_boxObj_of_factorization`**: at an affine `X = h_{T₀}`,
+with
 `T = Y₁ = Y₂ = U = P = X` and `f₁ = f₂ = s = j = p = 𝟙`, every hypothesis is met (`𝟙` is étale,
 surjective, a quasi-compact open immersion and affine), and the lemma applies. -/
-theorem lemma_5_4_of_factorization_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isCompactGeneratorQc_boxObj_of_factorization_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
     (h4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS) (h0A8A : Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (hpp : PerfectPullbackInput B S hS)
     (hbc : EtaleBaseChangeInput B S hS)
@@ -139,7 +145,8 @@ theorem lemma_5_4_of_factorization_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})
     change Function.Surjective (pointsMap B S hS X.1 (𝟙 X.1))
     rw [pointsMap_id]
     exact Function.surjective_id
-  exact ⟨P, hP, lemma_5_4_of_factorization hZ h4 h08FA h0A8A h08I3 hpp hbc hex hsupp hempty
+  exact ⟨P, hP, isCompactGeneratorQc_boxObj_of_factorization hZ h4 h08FA h0A8A h08I3 hpp hbc hex
+      hsupp hempty
     h073B h073B2 hsrc h09M8 h09JB hPq haff hcounit (𝟙 X) (𝟙 X) hXqs hXqc hXqs hXqc hXqs P P hP hP
     (𝟙 X) (isEtale_id B S hS X.1) hsurj hXqc hXqs (𝟙 X) (𝟙 X)
     (isOpenImmersion_of_isIso B S hS (𝟙 X.1)) (h073B hZ X.2 hXqs hXqc _)

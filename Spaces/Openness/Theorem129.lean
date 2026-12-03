@@ -23,7 +23,8 @@ perfect over each `Y_i`.
 ## What is proved
 
 * `isRelPerf_fibre_of_isEquivalenceOn`: at a point of `FM(E)` the fibre kernel is relatively
-  perfect over both factors (Remark 2.7 for `D_qc`, `remark_2_7_dqc`, on the fibre).
+  perfect over both factors (Remark 2.7 for `D_qc`, `isRelPerfOver_of_isEquivalenceOn_dqc`, on the
+  fibre).
 * `exists_isOpen_isRelPerf_baseChangeKernel`: there is an open `U ⊆ |S|` containing `FM(E)` such
   that, for the open subspace `j : U ⟶ S`, `E_j = L(j')^*E` is relatively perfect over each
   `Y_i ×_S U` (Proposition 12.8 and Theorem 6.16).
@@ -31,7 +32,7 @@ perfect over each `Y_i`.
   and `isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase :
   Statements.FMLocusIsOpenAndBaseChangeStatement`, from
   the statements of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of
-  Theorem 6.16 and of `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
+  Theorem 6.16 and of `isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4, Lemma 6.1).
 * `isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq :
   Statements.FMLociIsOpenAndBaseChangeStatement`, from the statements of Theorem 12.9,
   Theorem 12.3 and Corollary 12.4.
@@ -159,7 +160,8 @@ theorem isRelPerf_fibre_of_isEquivalenceOn (hf₁ : IsProperHom f₁) (hf₂ : I
   have hW := isNoetherianSpace_of_isProperHom hN hZ
     (pullback.fst (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)) hA₁
     (isProperHom_fst (isProperHom_snd hf₂))
-  exact remark_2_7_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5 h08FA h08H4 h08IKl
+  exact isRelPerfOver_of_isEquivalenceOn_dqc h14 h61 hpush h06 h09M8 hsuppT h0AEC h0AED h08F4 h08F5
+      h08FA h08H4 h08IKl
     h08IK hPq h08HP h073B hqcO hiso hle hpct hN hGEt hLEt hO hZ (pullback.snd f₁ x.hom)
     (pullback.snd f₂ x.hom) hk (isProperHom_snd hf₁) (isProperHom_snd hf₂)
     (dminusCoh_of_isPseudoCoherent h08IK hZ hW (h08F4 _ E hEq) (h08H4 _ E hEpc)) h
@@ -178,7 +180,8 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
 Theorem 12.9, `thm:fm_locus_weak_approx`): let `f_i : Y_i ⟶ S'` be proper flat with `S'`
 Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  There is an open `U ⊆ |S'|` with `FM(E) ⊆ U` such
 that, for the open subspace `j : U ⟶ S'`, `L(j')^*E` is relatively perfect over each
-`Y_i ×_{S'} U`.  `U = U₁ ∩ U₂` (Proposition 12.8); Remark 2.7 (`remark_2_7_dqc`); Theorem 6.16,
+`Y_i ×_{S'} U`.  `U = U₁ ∩ U₂` (Proposition 12.8); Remark 2.7
+(`isRelPerfOver_of_isEquivalenceOn_dqc`); Theorem 6.16,
 (3) ⇒ (1). -/
 theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
@@ -215,7 +218,8 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
       hiso hle f₁ f₂
       hf₁ hf₂ hE.1.2 hE.2 x hxE
     exact ⟨⟨x, hx, h1⟩, ⟨x, hx, h2⟩⟩
-  · refine ((thm_6_16_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2
+  · refine ((isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae hZ h08F4 h08F5 hex hsupp hempty
+      h08FA h08FAb h08IR h08IN h073B h073B2
       hsrc h44 htor hsymm hN hqs _ _ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE
       hGEt hLEt hF hpp h08H4 hj (isProperHom_snd hf₁) (isProperHom_snd hf₂)
       (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₂ _) hfl₂) hEj).out 3 1).1
@@ -231,7 +235,8 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
       (hmem x').1
     exact (isRelPerfOver_baseChangeKernel_congr f₁ f₂ (Points.hom_ofHom _) E).1.1
       (h (Points.ofHom (x'.hom ≫ openSubspaceι _ hW)) (point_ofHom_comp x' _))
-  · refine ((thm_6_16_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2
+  · refine ((isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae hZ h08F4 h08F5 hex hsupp hempty
+      h08FA h08FAb h08IR h08IN h073B h073B2
       hsrc h44 htor hsymm hN hqs _ _ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE
       hGEt hLEt hF hpp h08H4 hj (isProperHom_snd hf₁)
       (Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ _) hfl₁)
@@ -253,7 +258,8 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
   h0GFD h54 h09JB hsupp hempty h08IR hsrc h44 htor hsymm h14 h61
   hpush h08IKl h08HP hiso hle h122 h123 in
 /-- **Theorem 12.9** (`thm:fm_locus_weak_approx`), from the statements of Lemma 12.2 (`h122`)
-and Theorem 12.3 (`h123`), with Remark 2.7 in the case of `D_qc` (`remark_2_7_dqc`, from
+and Theorem 12.3 (`h123`), with Remark 2.7 in the case of `D_qc`
+(`isRelPerfOver_of_isEquivalenceOn_dqc`, from
 Corollary 1.4, `h14`, and Lemma 6.1, `h61`): let `f_i : Y_i ⟶ S'` be proper flat morphisms
 with `S'` Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then (1) `FM(E)` is open in `|S'|`;
 (2) `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'`; and whether the fibre
@@ -375,7 +381,9 @@ from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
 proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
 `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in `|S'|` and commutes with arbitrary Noetherian base
 change.  The other premises are those of Proposition 12.8 (`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), of
-Theorem 6.16 (`Dbcoh.thm_6_16_fst`, `Dbcoh.thm_6_16_snd`) and of Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4,
+Theorem 6.16 (`Dbcoh.isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
+`Dbcoh.isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae`) and of Remark 2.7 for `D_qc`
+(`isRelPerfOver_of_isEquivalenceOn_dqc`: Corollary 1.4,
 `h14`, and Lemma 6.1, `h61`). -/
 theorem isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase (h122 :
     FibreRepresentativeIndependenceStatement B S hS)

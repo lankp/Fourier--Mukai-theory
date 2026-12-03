@@ -8,11 +8,12 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 * **Lemma 2.18** (`lem:quasi-affine_via_diagonal`): for morphisms `g : Z ⟶ Y`, `f : Y ⟶ X`,
   `h : Z ⟶ X` of algebraic spaces with `g ≫ f = h`, if `h` and the diagonal `Δ_f` are
-  quasi-affine then so is `g` (`lemma_2_18`).  Proved, as stated.
+  quasi-affine then so is `g` (`isQuasiAffineHom_of_comp_of_diagonal`).  Proved, as stated.
 * **Lemma 3.2** (`lem:quasi-affine_is_conservative`): for a quasi-affine morphism `f : Y ⟶ X` with
   `Y` quasi-compact quasi-separated and `X` quasi-separated, `Rf_*` is conservative on `D_qc(Y)`
   (`Rf_*E ≅ 0 ⇒ E ≅ 0`). **Proved only for a morphism given with a factorization** `f = j ≫ p`, `j`
-  a quasi-compact open immersion and `p` affine (`lemma_3_2_of_factorization`); the statement as
+  a quasi-compact open immersion and `p` affine (`isZero_of_isZero_push_of_factorization`); the
+  statement as
   printed is `SpacesVerified.lemma_3_2_unconditional` ("Lemma 3.2 as stated").
 
 ## Proofs
@@ -46,7 +47,7 @@ remaining step is done in `SpacesVerified` (`lemma_3_2_unconditional`), where th
 imported: for `f` quasi-affine
 and qcqs, take `j = (toDirectImageSpec f).left`, `p` the structure morphism of
 `directImageSpec f`; `j` is an open immersion by 086S, quasi-compact because `f = j ≫ p` is and
-`p` is separated, and `p` is affine; then apply `lemma_3_2_of_factorization`.
+`p` is separated, and `p` is affine; then apply `isZero_of_isZero_push_of_factorization`.
 
 ## Rendering
 
@@ -55,7 +56,8 @@ and qcqs, take `j = (toDirectImageSpec f).left`, `p` the structure morphism of
   `AlgebraicSpaces B S hS`.
 * `Rf_*` is `Spaces.push f` on all of `D(𝒪_Y)`; "conservative" is GL26's "`Rf_*E ≅ 0` implies
   `E ≅ 0`" for `E ∈ D_qc(Y)`.
-* `lemma_3_2_of_factorization` needs no quasi-compactness or quasi-separatedness of `Y`, `X`.
+* `isZero_of_isZero_push_of_factorization` needs no quasi-compactness or quasi-separatedness of `Y`,
+  `X`.
 
 ## Assumptions
 
@@ -86,7 +88,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **Lemma 2.18** (`lem:quasi-affine_via_diagonal`): given `g : Z ⟶ Y`, `f : Y ⟶ X` and
 `h : Z ⟶ X` of algebraic spaces with `g ≫ f = h`, if `h` and `Δ_f : Y ⟶ Y ×_X Y` are
 quasi-affine then `g` is quasi-affine. -/
-theorem lemma_2_18 (hcomp : QuasiAffineCompInput B S hS) {X Y Z : AlgebraicSpaces B S hS}
+theorem isQuasiAffineHom_of_comp_of_diagonal (hcomp : QuasiAffineCompInput B S hS) {X Y Z :
+    AlgebraicSpaces B S hS}
     (g : Z ⟶ Y) (h : Z ⟶ X) (f : Y ⟶ X) (w : g ≫ f = h)
     (hh : Statements.IsQuasiAffineHom h)
     (hΔ : Statements.IsQuasiAffineHom (pullback.diagonal f)) :
@@ -121,7 +124,7 @@ morphism `p : P ⟶ X`: for `E ∈ D_qc(Y)`, `R(j ≫ p)_*E ≅ 0` implies `E �
 proof after Stacks 081X/086S; that every quasi-affine morphism of qcqs spaces has such a
 factorization is proved in `SpacesVerified`, which gives GL26's Lemma 3.2 as printed
 (`lemma_3_2_unconditional`; module docstring, "Lemma 3.2 as stated"). -/
-theorem lemma_3_2_of_factorization (h08FA : Tag08FAInput B S hS)
+theorem isZero_of_isZero_push_of_factorization (h08FA : Tag08FAInput B S hS)
     (hcounit : LP26.OpenImmersionCounitInput B S hS)
     (haff : AffinePushforwardConservativeInput B S hS) {Y P X : AlgebraicSpaces B S hS}
     (j : Y ⟶ P) (p : P ⟶ X) (hj : IsOpenImmersion B S hS j.hom)

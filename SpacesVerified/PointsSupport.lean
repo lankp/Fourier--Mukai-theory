@@ -24,10 +24,11 @@ Guisado Villalgordo–Lank (GL26), §2.2, **Lemma 2.9**
 and `E ∈ D_qc(X)` with coherent cohomology sheaves, `Supp(E)` is the set of points `p ∈ |X|` with
 `Li^*E ≇ 0` for a representative `i : Spec k ⟶ X` of `p` (independently of the representative).
 
-* `lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS`: the statement as written
+* `lemma_2_9_unconditional : Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS`: the statement
+  as written
   in GL26 (`Spaces/Points/Support.lean`);
 * `lemma_2_9_independent_unconditional`, `derivedFibreSupport_eq_unconditional`: the
-  independence of the representative (`Spaces.Points.lemma_2_9_independent`) with its inputs
+  independence of the representative (`Spaces.Points.isZero_pull_iff_of_point_eq`) with its inputs
   proved;
 * `lemma_2_9_nonVacuity`: `𝒪_X[0]` satisfies the hypotheses on every Noetherian `X`.
 
@@ -390,7 +391,7 @@ open CochainComplex.DerivedExtensionScalars RelativeFM.Spaces.Points.DerivedNaka
 /-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), unconditional, as
 stated: for a Noetherian algebraic space `X` and `E ∈ D_qc(X)` with coherent cohomology sheaves,
 `Supp(E)` is the set of points `p ∈ |X|` with `Li^*E ≇ 0` for a representative `i` of `p` (and,
-by `Points.lemma_2_9_independent`, for every representative).
+by `Points.isZero_pull_iff_of_point_eq`, for every representative).
 
 Proof (GL26's, on an affine étale chart): at `p`, an affine étale chart `u : U = Spec R ⟶ X`
 through `p` at the prime `𝔮` (`exists_chart_at`); `R` is Noetherian, and
@@ -402,7 +403,7 @@ Nakayama lemma for complexes with finitely generated cohomology
 (`Points.DerivedNakayama.isZero_extendScalars_residueField_iff`, after Iyengar–Lipman–Neeman,
 Lemma A.1, as in GL26) says `K ⊗ᴸ_R κ(𝔮) ≅ 0` iff every `Hⁱ(K)` vanishes at `𝔮`. -/
 @[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(main claim)"]
-theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
+theorem lemma_2_9_unconditional : Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS := by
   intro hZ X hN E hE hcoh
   ext p
   obtain ⟨U, hU, z, hz⟩ := exists_chart_at X p
@@ -436,7 +437,7 @@ theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
     (supportEmpty B S hS) (tag08F4 B S hS) E hE]
   constructor
   · intro hp x hx hzero
-    exact hfib.2 (hsupp.1 hp) ((Spaces.Points.lemma_2_9_independent (flatPullbackExact B S hS)
+    exact hfib.2 (hsupp.1 hp) ((Spaces.Points.isZero_pull_iff_of_point_eq (flatPullbackExact B S hS)
       (flatPullbackSupport B S hS) (supportEmpty B S hS) (tag08F4 B S hS) E hE
       (hx.trans hrep.symm)).1 hzero)
   · intro h
@@ -444,13 +445,14 @@ theorem lemma_2_9_unconditional : Spaces.Points.lemma_2_9Statement B S hS := by
 
 /-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), last claim,
 unconditional: for `E ∈ D_qc(X)` and two representatives `x`, `y` of the same point,
-`Lx^*E ≅ 0` if and only if `Ly^*E ≅ 0` (`Spaces.Points.lemma_2_9_independent`, with its inputs,
-flat pullback exact, flat pullback and supports, empty support, proved in `SpacesVerified`). -/
+`Lx^*E ≅ 0` if and only if `Ly^*E ≅ 0` (`Spaces.Points.isZero_pull_iff_of_point_eq`, with its
+inputs, flat pullback exact, flat pullback and supports, empty support, proved in
+`SpacesVerified`). -/
 @[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(last claim)"]
 theorem lemma_2_9_independent_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS X)
     (hE : Spaces.Dqc X E) {x y : Spaces.Statements.Representative X} (hxy : x.point = y.point) :
     IsZero ((Spaces.pull x.hom).obj E) ↔ IsZero ((Spaces.pull y.hom).obj E) :=
-  Spaces.Points.lemma_2_9_independent (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
+  Spaces.Points.isZero_pull_iff_of_point_eq (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
     (supportEmpty B S hS) (tag08F4 B S hS) E hE hxy
 
 /-- `Spaces.Points.derivedFibreSupport_eq`, unconditional. -/

@@ -93,7 +93,8 @@ theorem lemma_2_24_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
       Spaces.Perf _ (zeroQc (baseSpace B S hS)).obj ∧
         IsIso (chi (𝟙 _) hf.isQcqsHom (zeroQc _) (zeroQc _)) ∧
         IsIso (sigma c hf.noetherian_target.1 hf.noetherian_target.2.1 (zeroQc _) (zeroQc _)) := by
-  obtain ⟨hf, -, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+  obtain ⟨hf, -, ⟨c⟩⟩ := nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B S hS (tag06LT
+      B S hS)
     (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
     (affineQuasiSeparated B S hS) hZ
   have h0 : Spaces.Perf _ (zeroQc (baseSpace B S hS)).obj := Perf_of_isZero (isZero_zero _)
@@ -236,7 +237,8 @@ theorem compactificationHom_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAf
     [IsLocallyNoetherian S] :
     IsNoetherian B S hS hZ (baseSpace B S hS).1 ∧
       ∃ c : Compactification (𝟙 (baseSpace B S hS)), Nonempty (CompactificationHom c c) := by
-  obtain ⟨hf, -, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+  obtain ⟨hf, -, ⟨c⟩⟩ := nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B S hS (tag06LT
+      B S hS)
     (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
     (affineQuasiSeparated B S hS) hZ
   refine ⟨hf.noetherian_target, c, ⟨{
@@ -255,7 +257,8 @@ theorem upperShriek_independence_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) 
     IsNoetherian B S hS hZ (baseSpace B S hS).1 ∧
       IsQuasiCompact B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ baseSpace B S hS).hom ∧
       Nonempty (Compactification (𝟙 (baseSpace B S hS))) := by
-  obtain ⟨hf, -, hc⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+  obtain ⟨hf, -, hc⟩ := nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B S hS (tag06LT B
+      S hS)
     (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
     (affineQuasiSeparated B S hS) hZ
   exact ⟨hf.noetherian_target, hf.isQcqsHom.qc, hc⟩

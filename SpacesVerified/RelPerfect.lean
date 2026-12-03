@@ -31,13 +31,15 @@ Then, with every input proved:
 * **Lemma 4.4** (`lem:quasi_affine_reflects_boundedness`) **as stated** (`lemma_4_4_unconditional :
   Lemma44Statement`): for `f` quasi-affine and qcqs, the canonical factorization
   `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` (Stacks 081X), whose first map is a quasi-compact open
-  immersion (Stacks 086S, 03KS) and second map affine, and `lemma_4_4_of_factorization`;
+  immersion (Stacks 086S, 03KS) and second map affine, and
+  `pushReflectsBounded_comp_of_factorization`;
 * **Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`) **as stated**
-  (`prop_4_5_unconditional`, from `prop_4_5_of_lemma_4_4`);
+  (`prop_4_5_unconditional`, from `isRelativelyPerfect_pull_of_isQuasiAffineHom`);
 * **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`), "Moreover" clause:
   `isRelativelyPerfect_of_etaleLocallyRelativelyPerfect`;
 * **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`) **as stated** (`thm_4_8_unconditional`,
-  from `thm_4_8_of_lemma_4_4`).  Its hypothesis `hqa` (every étale `u : U' ⟶ X` from an affine is
+  from `isRelativelyPerfect_iff_etaleLocally_of_quasiAffine_charts`).  Its hypothesis `hqa` (every
+  étale `u : U' ⟶ X` from an affine is
   quasi-affine) is the case of GL26's Lemma 2.19 (`lem:quasi_affine_diagonal`) that the proof
   uses; it is proved here by Zariski's main theorem (Stacks 082J): `u` is separated (étale out of
   an affine), locally quasi-finite (étale) and quasi-compact (Stacks 073B)
@@ -89,7 +91,7 @@ variable {B S hS}
 /-- **Remark 4.2 (1)**, unconditional: an `f`-perfect object is bounded. -/
 theorem remark_4_2_1_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS Y}
     (hE : Spaces.IsRelativelyPerfect f E) : Dbqc Y E :=
-  RelPerfect.remark_4_2_1 (structureSheafQcoh B S hS) f hE
+  RelPerfect.dbqc_of_isRelativelyPerfect (structureSheafQcoh B S hS) f hE
 
 /-- **Lemma 4.3** (`lem:finite_coh_dim_implies_restriction_to_bounded`), unconditional: for `f`
 quasi-compact and quasi-separated and `X` quasi-compact, `Rf_*` carries `D^b_qc(Y)` into
@@ -99,7 +101,8 @@ theorem lemma_4_3_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : Dbqc Y E) :
     Dbqc X ((push f).obj E) :=
-  RelPerfect.lemma_4_3 (tag08FA B S hS) (tag08FABound B S hS) f hfqc hfqs hXqc hE
+  RelPerfect.dbqc_push_of_isQuasiCompact_of_isQuasiSeparated (tag08FA B S hS) (tag08FABound B S hS)
+      f hfqc hfqs hXqc hE
 
 /-! ### Lemma 4.4 -/
 
@@ -107,7 +110,7 @@ theorem lemma_4_3_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 for a quasi-affine morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces, `Rf_*`
 reflects boundedness on `D_qc(Y)` (`Spaces.RelPerfect.Lemma44Statement`).  Proof: the canonical
 factorization of Stacks 081X, the first map an open immersion (086S) and quasi-compact (03KS),
-the second affine; then `Spaces.RelPerfect.lemma_4_4_of_factorization`. -/
+the second affine; then `Spaces.RelPerfect.pushReflectsBounded_comp_of_factorization`. -/
 @[paper GL26 "lem:quasi_affine_reflects_boundedness"]
 theorem lemma_4_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     RelPerfect.Lemma44Statement B S hS hZ := by
@@ -129,7 +132,7 @@ theorem lemma_4_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
     exact hfqc
   have hjqc : IsQuasiCompact B S hS j.hom :=
     isQuasiCompact_of_comp_of_isQuasiSeparated B S hS j.hom P.obj.hom.hom Y.2 X.2 hcomp hpqs
-  have h := RelPerfect.lemma_4_4_of_factorization (tag06UQ B S hS) (tag08F4 B S hS)
+  have h := RelPerfect.pushReflectsBounded_comp_of_factorization (tag06UQ B S hS) (tag08F4 B S hS)
     (tag08FA B S hS) (qcohTruncLE B S hS) (affinePushIsLE B S hS)
     (affinePushforwardConservative B S hS) (openImmersionCounit B S hS) j P.obj.hom hj hjqc hp
   rw [hw] at h
@@ -140,7 +143,7 @@ theorem lemma_4_4_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) :
 /-- **Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`), as stated in GL26,
 unconditional: for `f : Y ⟶ X` a morphism of qcqs spaces, `s : U ⟶ X` flat and quasi-affine from
 a qcqs space, and the fibred square `s' : W ⟶ Y`, `f' : W ⟶ U`, if `E` is `f`-perfect then
-`L(s')^*E` is `f'`-perfect (`Spaces.RelPerfect.prop_4_5_of_lemma_4_4` with
+`L(s')^*E` is `f'`-perfect (`Spaces.RelPerfect.isRelativelyPerfect_pull_of_isQuasiAffineHom` with
 `lemma_4_4_unconditional` and its inputs proved). -/
 @[paper GL26 "prop:relative_perfect_smooth_locality_ascent"]
 theorem prop_4_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -151,7 +154,8 @@ theorem prop_4_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hUqc : IsQuasiCompactSpace B S hS U.1) (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.1)
     (hsfl : IsFlatHom s) (hsqa : Statements.IsQuasiAffineHom s) {E : D B S hS Y}
     (hE : Spaces.IsRelativelyPerfect f E) : Spaces.IsRelativelyPerfect f' ((pull s').obj E) :=
-  RelPerfect.prop_4_5_of_lemma_4_4 hZ (tag08F4 B S hS) (tag08F5 B S hS) (tag073B B S hS)
+  RelPerfect.isRelativelyPerfect_pull_of_isQuasiAffineHom hZ (tag08F4 B S hS) (tag08F5 B S hS)
+      (tag073B B S hS)
     (tag08FA B S hS) (tag08FABound B S hS) (flatBaseChange B S hS) (tag08IN B S hS)
     (tag073BTwo B S hS) (lemma_4_4_unconditional hZ) (quasiCompactSource B S hS) f s sq hYqc
     hYqs hXqc hXqs hUqc hUqs hsfl hsqa hE
@@ -164,18 +168,20 @@ theorem prop_4_6_unconditional {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) 
     {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s) (hsfl : IsFlatHom s)
     (hssurj : IsSurjective B S hS s.hom) {E : D B S hS Y} (hE : Spaces.Dqc Y E)
     (h : Spaces.IsRelativelyPerfect f' ((pull s').obj E)) : Spaces.IsRelativelyPerfect f E :=
-  RelPerfect.prop_4_6 (tag08F4 B S hS) (tag08F5 B S hS) (flatPullbackExact B S hS)
+  RelPerfect.isRelativelyPerfect_of_pull_of_isPullback (tag08F4 B S hS) (tag08F5 B S hS)
+      (flatPullbackExact B S hS)
     (flatPullbackSupport B S hS) (supportEmpty B S hS) f s sq hsfl hssurj hE h
 
 /-- **Corollary 4.7** (`cor:smooth_locally_f_perfect_implies_f_perfect`), unconditional
-(`Spaces.RelPerfect.cor_4_7` with its inputs proved). -/
+(`Spaces.RelPerfect.isRelativelyPerfect_of_flatLocally` with its inputs proved). -/
 @[paper GL26 "cor:smooth_locally_f_perfect_implies_f_perfect"]
 theorem cor_4_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)
     {E : D B S hS Y} (hE : Spaces.Dqc Y E) (h : FlatLocallyRelativelyPerfect f E) :
     Spaces.IsRelativelyPerfect f E :=
-  RelPerfect.cor_4_7 hZ (tag08F4 B S hS) (tag08F5 B S hS) (flatPullbackExact B S hS)
+  RelPerfect.isRelativelyPerfect_of_flatLocally hZ (tag08F4 B S hS) (tag08F5 B S hS)
+      (flatPullbackExact B S hS)
     (flatPullbackSupport B S hS) (supportEmpty B S hS) (tag073B B S hS)
     (quasiCompactSource B S hS) f hXqc hXqs hYqc hE h
 
@@ -186,7 +192,7 @@ for `X` quasi-separated, every étale `u : U' ⟶ X` from an affine object is qu
 Zariski's main theorem (Stacks 082J): `u` is separated (étale out of an affine,
 `isSeparated_of_isEtale_of_isAffine`), locally quasi-finite (étale) and quasi-compact
 (Stacks 073B).  This is the case of Lemma 2.19 that Theorem 4.8 uses; Lemma 2.19 itself (any
-morphism from a quasi-affine scheme) is `Spaces.Points.lemma_2_19`. -/
+morphism from a quasi-affine scheme) is `Spaces.Points.isQuasiAffineHom_of_isQuasiAffine`. -/
 theorem isQuasiAffineHom_of_isEtale_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (U' : BigFppfOver B S hS) (u : AlgebraicGeometry.yonedaSpace B S hS U' ⟶ X)
@@ -202,7 +208,8 @@ theorem isQuasiAffineHom_of_isEtale_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u
 let `X` be a quasi-compact quasi-separated algebraic space and `f : Y ⟶ X` a quasi-compact
 quasi-separated morphism.  Then `E ∈ D_qc(Y)` is `f`-perfect iff `Lq^*E` is `g`-perfect for every
 commutative square `q ≫ f = g ≫ p` with `p : U ⟶ X`, `q : V ⟶ Y` étale surjective morphisms from
-quasi-compact quasi-separated schemes (`Spaces.RelPerfect.thm_4_8_of_lemma_4_4` with
+quasi-compact quasi-separated schemes
+(`Spaces.RelPerfect.isRelativelyPerfect_iff_etaleLocally_of_quasiAffine_charts` with
 `lemma_4_4_unconditional`, `isQuasiAffineHom_of_isEtale_of_isAffine` and its inputs proved). -/
 @[paper GL26 "thm:relative_perf_iff_smooth_locally" "(main claim)"]
 theorem thm_4_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
@@ -210,7 +217,8 @@ theorem thm_4_8_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Algebra
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) {E : D B S hS Y} (hE : Spaces.Dqc Y E) :
     Spaces.IsRelativelyPerfect f E ↔ EtaleLocallyRelativelyPerfect f E :=
-  RelPerfect.thm_4_8_of_lemma_4_4 hZ (tag08F4 B S hS) (tag08F5 B S hS) (flatPullbackExact B S hS)
+  RelPerfect.isRelativelyPerfect_iff_etaleLocally_of_quasiAffine_charts hZ (tag08F4 B S hS) (tag08F5
+      B S hS) (flatPullbackExact B S hS)
     (flatPullbackSupport B S hS) (supportEmpty B S hS) (tag073B B S hS) (tag08FA B S hS)
     (tag08FABound B S hS) (flatBaseChange B S hS) (tag08IN B S hS) (tag073BTwo B S hS)
     (affineQuasiSeparatedYoneda B S hS) (lemma_4_4_unconditional hZ) (quasiCompactSource B S hS)
@@ -233,13 +241,15 @@ theorem isRelativelyPerfect_of_etaleLocallyRelativelyPerfect (hZ : B.Contains (�
     (tag073B B S hS) (quasiCompactSource B S hS) f hXqc hXqs hYqc hE h
 
 /-- **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`) for `X` separated, unconditional
-(`Spaces.RelPerfect.thm_4_8_of_isAbsolutelySeparated` with its inputs proved). -/
+(`Spaces.RelPerfect.isRelativelyPerfect_iff_etaleLocally_of_isAbsolutelySeparated` with its inputs
+proved). -/
 theorem thm_4_8_of_isAbsolutelySeparated_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXsep : IsAbsolutelySeparated B S hS hZ X.1) (hfqc : IsQuasiCompact B S hS f.hom)
     {E : D B S hS Y} (hE : Spaces.Dqc Y E) :
     Spaces.IsRelativelyPerfect f E ↔ EtaleLocallyRelativelyPerfect f E :=
-  RelPerfect.thm_4_8_of_isAbsolutelySeparated hZ (tag08F4 B S hS) (tag08F5 B S hS)
+  RelPerfect.isRelativelyPerfect_iff_etaleLocally_of_isAbsolutelySeparated hZ (tag08F4 B S hS)
+      (tag08F5 B S hS)
     (flatPullbackExact B S hS) (flatPullbackSupport B S hS) (supportEmpty B S hS)
     (tag073B B S hS) (tag08FA B S hS) (tag08FABound B S hS) (flatBaseChange B S hS)
     (tag08IN B S hS) (tag073BTwo B S hS) (affineQuasiSeparatedYoneda B S hS) (tag06UQ B S hS)

@@ -27,7 +27,8 @@ Mathlib's `MonoidalClosed` asks for a right adjoint of `E ⊗ -`; GL26's interna
 adjoint of `- ⊗ E`.  In the symmetric monoidal `D_qc(X)` the two are identified by the symmetry
 (`tensorLeftIsoTensorRight`), which is how the structure is built; this is a rendering, not a
 deviation.  The internal Hom depends on the coherator only up to unique isomorphism
-(`lemma_2_11`).  The `Δ`-compatibility of `⊗` and `𝐑𝓗om` is `Spaces/Mates/DeltaMonoidal.lean`.
+(`tensorQcRightAdjointIsoQcHom`).  The `Δ`-compatibility of `⊗` and `𝐑𝓗om` is
+`Spaces/Mates/DeltaMonoidal.lean`.
 
 ## Inputs
 

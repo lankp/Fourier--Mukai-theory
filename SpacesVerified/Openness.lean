@@ -21,12 +21,13 @@ and with every input and premise proved:
 * `isPseudoCoherent_push_of_isProper_unconditional`: proper pushforward preserves pseudo-coherence
   (`Openness.isPseudoCoherent_push_of_isProper`);
 * **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`), `remark_2_7_dqc_unconditional`:
-  `Openness.remark_2_7_dqc` with Corollary 1.4
+  `Openness.isRelPerfOver_of_isEquivalenceOn_dqc` with Corollary 1.4
   (`Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional`) and
-  Lemma 6.1 (`Dbcoh.lemma61Statement_of_lemma_6_1` with its inputs proved).
+  Lemma 6.1 (`Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero` with its inputs proved).
 
 Statements are those of `Spaces/Openness/`.  Non-vacuity: `Spaces/Openness/NonVacuity.lean`
-(`remark_2_7_dqc` applies to `K = 0` over the identities of the base space, whose hypotheses
+(`isRelPerfOver_of_isEquivalenceOn_dqc` applies to `K = 0` over the identities of the base space,
+whose hypotheses
 `setup_hypotheses_satisfiable_unconditional` provides).
 -/
 
@@ -78,17 +79,19 @@ theorem isPseudoCoherent_push_of_isProper_unconditional (hZ : B.Contains (⊤_ S
 /-- **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`), unconditional: let
 `f_i : Y_i ⟶ S'` be proper morphisms with `S'` Noetherian and `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`.  If
 `Φ_K` is an equivalence `D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`
-(`Openness.remark_2_7_dqc` with Corollary 1.4, Lemma 6.1 and every input proved). -/
+(`Openness.isRelPerfOver_of_isEquivalenceOn_dqc` with Corollary 1.4, Lemma 6.1 and every input
+proved). -/
 theorem remark_2_7_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K)
     (hKe : IsEquivalenceOn (Spaces.Dqc Y₁) (Spaces.Dqc Y₂) (transformOver f₁ f₂ K)) :
     IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K :=
-  Openness.remark_2_7_dqc (h14 :=
+  Openness.isRelPerfOver_of_isEquivalenceOn_dqc (h14 :=
       Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional (B := B) (S := S) (hS
           := hS))
-    (h61 := Dbcoh.lemma61Statement_of_lemma_6_1 (tag08F3 B S hS) (supportedDirectSums B S hS)
+    (h61 := Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero (tag08F3 B S hS) (supportedDirectSums B S
+        hS)
       (tag0GFD B S hS) (stepInputs B S hS) (perfectQcohSupported B S hS)
       (supportTriangulated B S hS))
     (hpush := properPushforwardMinusCoh B S hS) (h06 := tag06UQ B S hS) (h09M8 := tag09M8 B S hS)

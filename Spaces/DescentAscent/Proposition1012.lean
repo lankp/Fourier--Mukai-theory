@@ -69,7 +69,7 @@ Tagged AxiomMath inputs of Lemma 10.9 (`Lemma109.lean`), of
 ## Non-vacuity
 
 The hypotheses are those of Lemma 6.14, satisfied by the zero kernel
-(`Dbcoh.nonVacuity_lemma_6_14`); `PushQcqs` holds for the identity cube
+(`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`); `PushQcqs` holds for the identity cube
 (`BaseChange.pushQcqs_constFMCube`).
 -/
 

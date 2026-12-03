@@ -20,12 +20,13 @@ Moreover, if `A ≅ B`, `E` is derived `A`-reflexive iff it is derived `B`-refle
 
 ## What is proved
 
-* `lemma_8_3`: **(1) ⟺ (3) ⟺ (4)**, as stated.
+* `tfae_isDerivedReflexive_pull`: **(1) ⟺ (3) ⟺ (4)**, as stated.
 * `IsDerivedReflexive.nonempty_iso` (`Spaces/Reflexive/Basic.lean`): **(1) ⇒ (2)**.
 * `isDerivedReflexive_iff_of_iso` (`Spaces/Reflexive/Basic.lean`): **the last claim**, for every
   algebraic space and every `E`.
-* `lemma_8_3_of_twoImpOne`: the full equivalence (1) ⟺ (2) ⟺ (3) ⟺ (4), given **(2) ⇒ (1)**,
-  which is stated as `lemma_8_3_twoImpOneStatement` and proved in `SpacesVerified`
+* `tfae_isDerivedReflexive_nonempty_iso_pull`: the full equivalence (1) ⟺ (2) ⟺ (3) ⟺ (4), given
+  **(2) ⇒ (1)**,
+  which is stated as `IsDerivedReflexiveOfNonemptyIsoBidualStatement` and proved in `SpacesVerified`
   (`lemma_8_3_twoImpOne`; the full lemma as printed is `lemma_8_3_full_unconditional`).
 
 ## Proof
@@ -39,7 +40,8 @@ GL26's.  (1) ⇒ (3): pull the isomorphism back along `s`; by Stacks 08JB via 04
 `R𝓗om(Ls^*E, Ls^*A) ≅ Ls^*R𝓗om(E, A)`.  (3) ⇒ (4): an affine étale presentation exists since
 `X` is quasi-compact (Stacks 03H6, `RelPerfect.exists_affine_etale_chart`).  (4) ⇒ (1): `Ls^*δ_E`
 is invertible, and `s` is faithfully flat, so `δ_E` is invertible by **Lemma 2.14**
-(`Conservative.lemma_2_14_isIso`): its source `E` and its target `R𝓗om(R𝓗om(E, A), A)` lie in
+(`Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective`): its source `E` and its target
+`R𝓗om(R𝓗om(E, A), A)` lie in
 `D_qc(X)`, the latter by Stacks 0A8A (`R𝓗om(E, A)` pseudo-coherent, `A ∈ D^+_qc(X)`).
 
 GL26 argues (2) ⇒ (3) and (4) ⇒ (1) through (2) ⇒ (1); here (1) ⇒ (3) and (4) ⇒ (1) are direct,
@@ -149,7 +151,8 @@ theorem isDerivedReflexive_of_pull {X Y : AlgebraicSpaces B S hS} (s : Y ⟶ X)
   have hpull := (isIso_pull_map_reflexMap_iff hbr het s hs E A).2 inferInstance
   have hDD : Dqc X (sheafHomObj (sheafHomObj E A) A) :=
     sheafHomObj_mem_Dqc_of_isPseudoCoherent h0A8A hDb.2 hA
-  exact ⟨Conservative.lemma_2_14_isIso hex hsupp hempty h06UQ s (isFlat_of_isEtale B S hS hs)
+  exact ⟨Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective hex hsupp hempty h06UQ s
+      (isFlat_of_isEtale B S hS hs)
     hsurj (reflexMap E A) hE hDD hpull, hEb, hDb⟩
 
 end Pull
@@ -172,8 +175,9 @@ The following are equivalent:
 3. `Ls^*E` is derived `Ls^*A`-reflexive for every étale morphism `s : Y ⟶ X` from a scheme;
 4. there is an étale presentation `s : Y ⟶ X` such that `Ls^*E` is derived `Ls^*A`-reflexive.
 
-Condition (2) is `lemma_8_3_of_twoImpOne`. -/
-theorem lemma_8_3 {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E A : D B S hS X}
+Condition (2) is `tfae_isDerivedReflexive_nonempty_iso_pull`. -/
+theorem tfae_isDerivedReflexive_pull {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E A
+    : D B S hS X}
     (hE : DbCoh X E) (hA : DbCoh X A) (hEb : IsBoundedPseudoCoherent E)
     (hDb : IsBoundedPseudoCoherent (sheafHomObj E A)) :
     List.TFAE
@@ -196,7 +200,7 @@ theorem lemma_8_3 {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E 
 Noetherian and `E, A ∈ D^b_coh(X)` with `E`, `R𝓗om(E, A)` bounded pseudo-coherent, an isomorphism
 `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive.  Proved in `SpacesVerified`
 (`lemma_8_3_twoImpOne`; module docstring). -/
-def lemma_8_3_twoImpOneStatement : Prop :=
+def IsDerivedReflexiveOfNonemptyIsoBidualStatement : Prop :=
   ∀ (X : AlgebraicSpaces B S hS), IsNoetherianSpace hZ X → ∀ (E A : D B S hS X),
     DbCoh X E → DbCoh X A → IsBoundedPseudoCoherent E →
       IsBoundedPseudoCoherent (sheafHomObj E A) →
@@ -204,8 +208,9 @@ def lemma_8_3_twoImpOneStatement : Prop :=
 
 include hbr het hex hpc hsupp hempty h06UQ h0A8A in
 /-- **Lemma 8.3** (`lem:derived_reflexive_by_covers`), all four conditions, given (2) ⇒ (1)
-(`lemma_8_3_twoImpOneStatement`). -/
-theorem lemma_8_3_of_twoImpOne (h21 : lemma_8_3_twoImpOneStatement hZ (B := B) (S := S) (hS := hS))
+(`IsDerivedReflexiveOfNonemptyIsoBidualStatement`). -/
+theorem tfae_isDerivedReflexive_nonempty_iso_pull (h21 :
+    IsDerivedReflexiveOfNonemptyIsoBidualStatement hZ (B := B) (S := S) (hS := hS))
     {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E A : D B S hS X}
     (hE : DbCoh X E) (hA : DbCoh X A) (hEb : IsBoundedPseudoCoherent E)
     (hDb : IsBoundedPseudoCoherent (sheafHomObj E A)) :

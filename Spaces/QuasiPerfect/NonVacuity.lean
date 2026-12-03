@@ -15,8 +15,10 @@ quasi-separated) space `X = h_{T₀}` of an affine object `T₀` of the site:
 * `E = 0` is `𝟙`-quasi-perfect (`isQuasiPerfect_of_isZero`), pseudo-coherent and in `D_qc`;
 * `𝒪_X[0]` is bounded (degree `0`).
 
-So **Lemma 5.9** (`lemma_5_9`) and **Lemma 5.3** (`lemma_5_3_tensor`, `lemma_5_3_bounded`) apply
-(`lemma_5_9_nonVacuity`, `lemma_5_3_nonVacuity`).  Inputs used beyond those of the statements:
+So **Lemma 5.9** (`pushQcQcHomUpperTimesIso`) and **Lemma 5.3** (`isQuasiPerfect_tensorObj_of_perf`,
+`dbqc_sheafHomObj_upperTimes_structureSheafQc`) apply
+(`pushQcQcHomUpperTimesIso_nonVacuity`, `isQuasiPerfect_tensorObj_and_dbqc_sheafHomObj_nonVacuity`).
+Inputs used beyond those of the statements:
 `Supported.AffineQuasiSeparatedInput` (affine schemes are quasi-separated),
 `Statements.IsQuasiCompactOfIsIsoInput` (isomorphisms are quasi-compact), `Tag0CR4Input`; all
 AxiomMath theorems.
@@ -55,8 +57,9 @@ variable (h08IN : BaseChange.Tag08INInput B S hS) (h08F4 : Tag08F4Input B S hS)
 
 include h08IN h08F4 h08F5 h0CR4 hqsA hqcI in
 /-- **Non-vacuity of Lemma 5.9** (`lem:neeman23lem5_3`): on the affine space `X = h_{T₀}`, with
-`f = 𝟙`, the coherator of `X` and `E = 0`, every hypothesis of `lemma_5_9` holds. -/
-theorem lemma_5_9_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
+`f = 𝟙`, the coherator of `X` and `E = 0`, every hypothesis of `pushQcQcHomUpperTimesIso` holds. -/
+theorem pushQcQcHomUpperTimesIso_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S
+    hS)
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ (hqc : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
       (hqs : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
@@ -67,7 +70,8 @@ theorem lemma_5_9_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppf
           ((pushQc h08FA _ (isQcqsHom_id hZ hqcI hqc hqs).qc
             (isQcqsHom_id hZ hqcI hqc hqs).qs).obj (zeroQc _))) := by
   obtain ⟨hqc, hqs, -, -⟩ := Supported.nonVacuity_affine_univ hqsA hZ T₀ hT₀
-  exact ⟨hqc, hqs, ⟨lemma_5_9 h08IN h08F4 h08F5 h08FA h0E55 _ (isQcqsHom_id hZ hqcI hqc hqs)
+  exact ⟨hqc, hqs, ⟨pushQcQcHomUpperTimesIso h08IN h08F4 h08F5 h08FA h0E55 _ (isQcqsHom_id hZ hqcI
+      hqc hqs)
     (coheratorAdj h0CR4 hZ _ hqc hqs) (coheratorAdj h0CR4 hZ _ hqc hqs) (zeroQc _)⟩⟩
 
 variable (h0A8A : Tag0A8AInput B S hS) (h08FAb : Tag08FABoundInput B S hS)
@@ -79,8 +83,10 @@ variable (h0A8A : Tag0A8AInput B S hS) (h08FAb : Tag08FABoundInput B S hS)
 include h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI hqsA hqcI h09JB in
 /-- **Non-vacuity of Lemma 5.3** (`lem:quasi-perfect_bounded`), first two claims: on the affine
 space `X = h_{T₀}`, with `f = 𝟙` and `E = Q = 0`, `E` is `𝟙`-quasi-perfect and pseudo-coherent,
-`Q` is perfect, and the conclusions of `lemma_5_3_tensor` and `lemma_5_3_bounded` hold. -/
-theorem lemma_5_3_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
+`Q` is perfect, and the conclusions of `isQuasiPerfect_tensorObj_of_perf` and
+`dbqc_sheafHomObj_upperTimes_structureSheafQc` hold. -/
+theorem isQuasiPerfect_tensorObj_and_dbqc_sheafHomObj_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+    (T₀ : BigFppfOver B S hS)
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ (hqc : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
       (hqs : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
@@ -95,8 +101,9 @@ theorem lemma_5_3_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppf
   have hE := isQuasiPerfect_of_isZero (𝟙 (Supported.representedSpace T₀)) (isZero_zero _)
   have hpc := IsPseudoCoherent_of_isZero (X := Supported.representedSpace T₀) (isZero_zero _)
   exact ⟨hqc, hqs, hE, hpc, Perf_of_isZero (isZero_zero _),
-    lemma_5_3_tensor h08F5 hPq h09JB _ hE (Perf_of_isZero (isZero_zero _)),
-    lemma_5_3_bounded h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI hO _
+    isQuasiPerfect_tensorObj_of_perf h08F5 hPq h09JB _ hE (Perf_of_isZero (isZero_zero _)),
+    dbqc_sheafHomObj_upperTimes_structureSheafQc h08FA h0E55 h08F5 h0A8A h08FAb htr hPq h09M8 h09MB
+        hbd h0GFH h0GFI hO _
       (isQcqsHom_id hZ hqcI hqc hqs) hqc hE hpc⟩
 
 end RelativeFM.Spaces.QuasiPerfect

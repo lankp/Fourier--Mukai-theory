@@ -20,7 +20,8 @@ on `D^b_coh` (resp. on `Perf`).
 
 ## What is proved
 
-* `isRelativelyPerfect_pull_of_torIndependent`, `prop_4_5_of_torIndependent`: **GL26
+* `isRelativelyPerfect_pull_of_torIndependent`,
+  `isRelativelyPerfect_pull_of_torIndependent_of_isQuasiAffineHom`: **GL26
   Proposition 4.5** (`prop:relative_perfect_smooth_locality_ascent`) **for a tor-independent
   square, without flatness of `s`**: for a cartesian square `s' : W ⟶ Y`, `f' : W ⟶ U` over
   `f : Y ⟶ X`, `s : U ⟶ X` of quasi-compact quasi-separated spaces with `s` quasi-affine and
@@ -32,7 +33,7 @@ on `D^b_coh` (resp. on `Perf`).
   over `Y_i ×_S T`.  This is the implication (1) ⇒ (2) of GL26 Theorem 6.16
   (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), for every
   `K ∈ D_qc(Y₁ ×_S Y₂)`.
-* `lemma_6_14`: **Lemma 6.14**, as stated.
+* `fibreTransform_preserves_dbCoh_and_perf_of_isQuasiAffineHom`: **Lemma 6.14**, as stated.
 
 ## Proof (GL26's)
 
@@ -42,10 +43,12 @@ on `D^b_coh` (resp. on `Perf`).
    `L(t')^*K` is relatively perfect over `Y_i ×_S T` by Proposition 4.5 for a tor-independent
    square;
 2. over `Y₁`: `Φ_{L(t')^*K}(D^b_coh) ⊆ D^b_coh` by GL26 Proposition 6.8, (1) ⇒ (2)
-   (`proposition_6_8_mp`, proved), `L(t')^*K` being pseudo-coherent (Stacks 08H4);
+   (`transformOver_preserves_dbCoh_of_isRelativelyPerfect`, proved), `L(t')^*K` being
+   pseudo-coherent (Stacks 08H4);
 3. over `Y₂`: `L(t')^*K` is `q₂`-quasi-perfect by GL26 Lemma 5.7
-   (`Properness.lemma_5_7_of_proposition_3_12`), so `Φ_{L(t')^*K}(Perf) ⊆ Perf` by GL26
-   Proposition 5.6, (1) ⇒ (2) (`QuasiPerfectRest.proposition_5_6_mp`).
+   (`Properness.isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`), so
+   `Φ_{L(t')^*K}(Perf) ⊆ Perf` by GL26
+   Proposition 5.6, (1) ⇒ (2) (`QuasiPerfectRest.perf_transformOver_obj_of_isQuasiPerfect_snd`).
 
 "Restricts to an exact functor on `D^b_coh`" is `Φ(D^b_coh) ⊆ D^b_coh`, as in
 `Proposition68Statement` (the transform is a triangulated functor).
@@ -55,11 +58,14 @@ on `D^b_coh` (resp. on `Perf`).
 * `h44 : RelPerfect.Lemma44Statement` (GL26 Lemma 4.4 for quasi-affine morphisms) and
   `h312 : Properness.Proposition312_3_1Statement` (GL26 Proposition 3.12, (3) ⇒ (1)) are proved in
   `SpacesVerified`; in `Spaces` they are hypotheses.
-* Over `Y₁` only `f₂` flat is used, over `Y₂` only `f₁` flat; `lemma_6_14` is stated in
+* Over `Y₁` only `f₂` flat is used, over `Y₂` only `f₁` flat;
+  `fibreTransform_preserves_dbCoh_and_perf_of_isQuasiAffineHom` is stated in
   Setup 2.20.
-* AxiomMath inputs: those of `RelPerfect.prop_4_5_of_lemma_4_4`, with Stacks 08IR in general
+* AxiomMath inputs: those of `RelPerfect.isRelativelyPerfect_pull_of_isQuasiAffineHom`, with Stacks
+  08IR in general
   (`Mates.Tag08IRInput`) in place of flat base change, `Mates.TorIndependentOfFlatInput`,
-  `Mates.TorIndependentSymmInput`; those of `proposition_6_8_mp` and of Lemma 5.7.
+  `Mates.TorIndependentSymmInput`; those of `transformOver_preserves_dbCoh_of_isRelativelyPerfect`
+  and of Lemma 5.7.
 
 ## Non-vacuity
 
@@ -100,7 +106,8 @@ be the fibered square of `f : Y ⟶ X` and `s : U ⟶ X`, with `s` quasi-compact
 on `D_qc(W)` and `E` is `f`-perfect, then `L(s')^*E` is `f'`-perfect.
 
 `RelPerfect.isRelativelyPerfect_pull_of_baseChangeIso` (GL26's proof of Proposition 4.5) with
-Stacks 08IR for the tor-independent square; `RelPerfect.prop_4_5_of_pushReflectsBounded` is the
+Stacks 08IR for the tor-independent square;
+`RelPerfect.isRelativelyPerfect_pull_of_pushReflectsBounded` is the
 case "`s` flat". -/
 theorem isRelativelyPerfect_pull_of_torIndependent {Y X U W : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (s : U ⟶ X) {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s)
@@ -124,7 +131,8 @@ quasi-compact quasi-separated algebraic space, Tor independent of `f`, and `s' :
 
 GL26 states Proposition 4.5 for `s` flat (then `s`, `f` are Tor independent); flatness is not
 needed (module docstring). -/
-theorem prop_4_5_of_torIndependent (h44 : Lemma44Statement B S hS hZ)
+theorem isRelativelyPerfect_pull_of_torIndependent_of_isQuasiAffineHom (h44 : Lemma44Statement B S
+    hS hZ)
     {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (s : U ⟶ X) {s' : W ⟶ Y} {f' : W ⟶ U} (sq : IsPullback s' f' f s)
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
@@ -170,7 +178,8 @@ Lemma 6.14).  Let `t : T ⟶ S'` be a quasi-affine morphism of Noetherian algebr
 `f₁ : Y₁ ⟶ S'` proper and `f₂ : Y₂ ⟶ S'` proper and flat.  If `K` is relatively perfect over `Y₁`,
 then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T`.
 
-Proposition 4.5 for the face of the cube over `Y₁` (`prop_4_5_of_torIndependent`): `t₁` is
+Proposition 4.5 for the face of the cube over `Y₁`
+(`isRelativelyPerfect_pull_of_torIndependent_of_isQuasiAffineHom`): `t₁` is
 quasi-affine and Tor independent of the flat `p₁ = pullback.fst f₁ f₂`, as in GL26's proofs of
 Lemma 6.14 and of Theorem 6.16, (1) ⇒ (2); no hypothesis on `K` is needed. -/
 theorem isRelPerfOverFst_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
@@ -183,7 +192,8 @@ theorem isRelPerfOverFst_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
   have hU := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ t) hT (isProperHom_snd hf₁)
   have hfl : IsFlatHom (pullback.fst f₁ f₂) :=
     Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ f₂).flip hfl₂
-  exact prop_4_5_of_torIndependent h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44
+  exact isRelativelyPerfect_pull_of_torIndependent_of_isQuasiAffineHom h08F4 h08F5 h08FA h08FAb
+      h08IR hIN hZ h073B h073B2 hsrc h44
     (pullback.fst f₁ f₂) (pullback.fst f₁ t) (isPullback_cubeMap_fst f₁ f₂ t) hW.1 hW.2.1 hY₁.1
     hY₁.2.1 hU.1 hU.2.1 (hsymm (htor (pullback.fst f₁ f₂) (pullback.fst f₁ t) hfl))
     (IsQuasiAffineHom.of_isPullback
@@ -205,7 +215,8 @@ theorem isRelPerfOverSnd_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
   have hU := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₂ t) hT (isProperHom_snd hf₂)
   have hfl : IsFlatHom (pullback.snd f₁ f₂) :=
     Kernels.isFlat_of_isPullback' (IsPullback.of_hasPullback f₁ f₂) hfl₁
-  exact prop_4_5_of_torIndependent h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc h44
+  exact isRelativelyPerfect_pull_of_torIndependent_of_isQuasiAffineHom h08F4 h08F5 h08FA h08FAb
+      h08IR hIN hZ h073B h073B2 hsrc h44
     (pullback.snd f₁ f₂) (pullback.fst f₂ t) (isPullback_cubeMap_snd f₁ f₂ t) hW.1 hW.2.1 hY₂.1
     hY₂.2.1 hU.1 hU.2.1 (hsymm (htor (pullback.snd f₁ f₂) (pullback.fst f₂ t) hfl))
     (IsQuasiAffineHom.of_isPullback
@@ -241,7 +252,8 @@ As stated in GL26, with GL26's proof (module docstring): `L(t')^*K` is relativel
 `Y_i ×_{S'} T` (`isRelPerfOverFst_baseChangeKernel`, `isRelPerfOverSnd_baseChangeKernel`), then
 Proposition 6.8 (1) ⇒ (2), resp. Lemma 5.7 and Proposition 5.6 (1) ⇒ (2).  `h44` (Lemma 4.4) and
 `h312` (Proposition 3.12 (3) ⇒ (1)) are proved in `SpacesVerified`. -/
-theorem lemma_6_14 (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
+theorem fibreTransform_preserves_dbCoh_and_perf_of_isQuasiAffineHom (hS' : IsNoetherianSpace hZ S')
+    (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     (ht : IsQuasiAffineHom t) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K) :
     (IsRelPerfOverFst f₁ f₂ K → ∀ A : D B S hS (pullback f₁ t), DbCoh _ A →
@@ -255,7 +267,8 @@ theorem lemma_6_14 (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
   have hK'q : Dqc _ (baseChangeKernel f₁ f₂ t K) := h08F4 _ K hKq
   have hK'pc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 _ K hKpc
   refine ⟨fun h A hA => ?_, fun h A hA => ?_⟩
-  · exact proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso hle hpt hN
+  · exact transformOver_preserves_dbCoh_of_isRelativelyPerfect h08F4 h08F5 h08H4 h08IK hPq h08HP
+      h073B hqcs hiso hle hpt hN
       h08GK hps hft hZ (pullback.snd f₁ t) (pullback.snd f₂ t) hT (isProperHom_snd hf₁)
       (isProperHom_snd hf₂) hK'q hK'pc
       (isRelPerfOverFst_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
@@ -265,11 +278,13 @@ theorem lemma_6_14 (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     have hp : IsProperHom (pullback.snd (pullback.snd f₁ t) (pullback.snd f₂ t)) :=
       isProperHom_snd (isProperHom_snd hf₁)
     have hY := isNoetherianSpace_of_isProperHom hN hZ _ hX hp
-    have hq := lemma_5_7_of_proposition_3_12 h312 h08IKp h08GK hps hft hpt h08FA h08F5 h08FAb hPq
+    have hq := isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IKp h08GK
+        hps hft hpt h08FA h08F5 h08FAb hPq
       hIN hO hLE hGE hGEt hLEt hZ _ hX hY hp hK'pc
       (isRelPerfOverSnd_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
         h44 htor hsymm hN f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ ht h)
-    exact QuasiPerfectRest.proposition_5_6_mp (pullback.snd f₁ t) (pullback.snd f₂ t) hpp hq A hA
+    exact QuasiPerfectRest.perf_transformOver_obj_of_isQuasiPerfect_snd (pullback.snd f₁ t)
+        (pullback.snd f₂ t) hpp hq A hA
 
 end Cube
 

@@ -26,7 +26,7 @@ tor-independent square.
   `t_i = pullback.fst f_i t`, its vertex `Y₁ ×_S Y₂ ×_S T` is `pullback g₁ g₂` and
   `t' = cubeMap f₁ f₂ t`; GL26's `p₁`, `p₂` are `pullback.fst f₁ f₂`, `pullback.snd f₁ f₂`, and
   its `q₁`, `q₂` are `pullback.fst g₁ g₂`, `pullback.snd g₁ g₂`.  The six faces are listed in
-  `lemma_6_10`.
+  `isTorIndependentSquare_cube_faces_of_isFlatHom`.
 
 ## What is proved
 
@@ -36,7 +36,8 @@ tor-independent square.
 * The first claim is AxiomMath's `torIndependent_of_isFlat_left` (Stacks 08IP on the flat étale
   local ring maps), the input `Mates.TorIndependentOfFlatInput`, with the flat morphism as the
   first leg (the other case by the symmetry of 08IP); it is not restated here.
-* `lemma_6_10`: the second claim, all six faces are tor-independent squares (flatness of `p_i`,
+* `isTorIndependentSquare_cube_faces_of_isFlatHom`: the second claim, all six faces are
+  tor-independent squares (flatness of `p_i`,
   `g_i`, `q_i` by base change, Stacks 03MO).
 
 ## Input
@@ -138,7 +139,8 @@ tor-independent square.  With `g_i = pullback.snd f_i t`, `t_i = pullback.fst f_
 6. the face over `Y₂`: `t'`, `q₂` over `p₂ = pullback.snd f₁ f₂` and `t₂`.
 
 As stated in GL26 (second claim).  Input: `Mates.TorIndependentOfFlatInput`. -/
-theorem lemma_6_10 (htor : Mates.TorIndependentOfFlatInput B S hS) (hf₁ : IsFlatHom f₁)
+theorem isTorIndependentSquare_cube_faces_of_isFlatHom (htor : Mates.TorIndependentOfFlatInput B S
+    hS) (hf₁ : IsFlatHom f₁)
     (hf₂ : IsFlatHom f₂) (t : T ⟶ S') :
     IsTorIndependentSquare (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) f₁ f₂ ∧
       IsTorIndependentSquare (pullback.fst (pullback.snd f₁ t) (pullback.snd f₂ t))

@@ -32,7 +32,8 @@ no tagged input.
 
 * "Functorial" is rendered as naturality in `L` here (an isomorphism of functors of `L`, for
   fixed perfect `K` and fixed `M`); naturality in `M` and in `K` (over perfect objects) is proved
-  in `TensorHomNatural.lean` (`lemma_2_10_naturality_M`, `lemma_2_10_naturality_K`).
+  in `TensorHomNatural.lean` (`tensorSheafHomIsoApp_naturality_M`,
+  `tensorSheafHomIsoApp_naturality_K`).
 -/
 
 noncomputable section
@@ -124,7 +125,7 @@ def sheafHomIsoTensorDualLeft (E : D B S hS X) (hE : Perf X E) :
 /-- The left adjoints of the two sides of Lemma 2.10, identified: `A ⊗ R𝓗om(K, M) ≅
 (A ⊗ K^∨) ⊗ M`, from `R𝓗om(K, M) ≅ K^∨ ⊗ M` (Stacks 08JJ, `sheafHomIsoTensorDualLeft`) and the
 associator. -/
-def lemma_2_10_leftAdjointIso (K M : D B S hS X) (hK : Perf X K) :
+def tensorSheafHomObjIsoTensorDualTensor (K M : D B S hS X) (hK : Perf X K) :
     (tensor X).flip.obj (sheafHomObj K M) ≅
       (tensor X).flip.obj (dual K) ⋙ (tensor X).flip.obj M :=
   (tensor X).flip.mapIso ((sheafHomIsoTensorDualLeft K hK).app M) ≪≫
@@ -136,27 +137,28 @@ perfect and `M ∈ D(X)`.  There is an isomorphism, natural in `L ∈ D(X)`,
 `K ⊗^L R𝓗om(M, L) ≅ R𝓗om(R𝓗om(K, M), L)`,
 
 as an isomorphism of functors of `L`.  GL26 says "functorial": naturality in `M` and `K` is
-`lemma_2_10_naturality_M`, `lemma_2_10_naturality_K` (`TensorHomNatural.lean`). -/
+`tensorSheafHomIsoApp_naturality_M`, `tensorSheafHomIsoApp_naturality_K` (`TensorHomNatural.lean`).
+-/
 @[paper GL26 "lem:rhom_tensor_morphism" "(isomorphism, natural in L)"]
-def lemma_2_10 (K M : D B S hS X) (hK : Perf X K) :
+def tensorSheafHomIso (K M : D B S hS X) (hK : Perf X K) :
     (sheafHom X).obj (op M) ⋙ (tensor X).obj K ≅ (sheafHom X).obj (op (sheafHomObj K M)) :=
   Functor.isoWhiskerLeft ((sheafHom X).obj (op M))
       ((tensorBraiding X).app K ≪≫ (sheafHomDualIsoTensorRight K hK).symm) ≪≫
     (conjugateIsoEquiv ((tensorSheafHomAdj (dual K)).comp (tensorSheafHomAdj M))
-      (tensorSheafHomAdj (sheafHomObj K M))) (lemma_2_10_leftAdjointIso K M hK)
+      (tensorSheafHomAdj (sheafHomObj K M))) (tensorSheafHomObjIsoTensorDualTensor K M hK)
 
 /-- **Lemma 2.10** (`lem:rhom_tensor_morphism`), at one object `L`:
 `K ⊗^L R𝓗om(M, L) ≅ R𝓗om(R𝓗om(K, M), L)` for `K` perfect. -/
-def lemma_2_10_app (K M L : D B S hS X) (hK : Perf X K) :
+def tensorSheafHomIsoApp (K M L : D B S hS X) (hK : Perf X K) :
     tensorObj K (sheafHomObj M L) ≅ sheafHomObj (sheafHomObj K M) L :=
-  (lemma_2_10 K M hK).app L
+  (tensorSheafHomIso K M hK).app L
 
-/-- The isomorphism of `lemma_2_10` is natural in `L`. -/
-theorem lemma_2_10_naturality (K M : D B S hS X) (hK : Perf X K) {L L' : D B S hS X}
+/-- The isomorphism of `tensorSheafHomIso` is natural in `L`. -/
+theorem tensorSheafHomIsoApp_naturality (K M : D B S hS X) (hK : Perf X K) {L L' : D B S hS X}
     (g : L ⟶ L') :
     ((tensor X).obj K).map (((sheafHom X).obj (op M)).map g) ≫
-        (lemma_2_10_app K M L' hK).hom =
-      (lemma_2_10_app K M L hK).hom ≫ ((sheafHom X).obj (op (sheafHomObj K M))).map g :=
-  (lemma_2_10 K M hK).hom.naturality g
+        (tensorSheafHomIsoApp K M L' hK).hom =
+      (tensorSheafHomIsoApp K M L hK).hom ≫ ((sheafHom X).obj (op (sheafHomObj K M))).map g :=
+  (tensorSheafHomIso K M hK).hom.naturality g
 
 end RelativeFM.Spaces

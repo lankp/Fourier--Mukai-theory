@@ -65,7 +65,8 @@ variable {B S hS}
 
 /-- **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`), second claim, unconditional: for
 `f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` flat and `t : T ⟶ S'`, the six faces of the base-change cube are
-Tor-independent squares (`Spaces.Dbcoh.lemma_6_10` with Stacks 08IP proved). -/
+Tor-independent squares (`Spaces.Dbcoh.isTorIndependentSquare_cube_faces_of_isFlatHom` with Stacks
+08IP proved). -/
 @[paper GL26 "lem:fm_cube_locally_finite_tor_dimension" "(second claim)"]
 theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁ : Y₁ ⟶ S'}
     {f₂ : Y₂ ⟶ S'} (hf₁ : IsFlatHom f₁) (hf₂ : IsFlatHom f₂) (t : T ⟶ S') :
@@ -81,19 +82,21 @@ theorem lemma_6_10_unconditional {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} {f₁
       IsTorIndependentSquare (cubeMap f₁ f₂ t)
         (pullback.snd (pullback.snd f₁ t) (pullback.snd f₂ t)) (pullback.snd f₁ f₂)
         (pullback.fst f₂ t) :=
-  lemma_6_10 (torIndependentOfFlat B S hS) hf₁ hf₂ t
+  isTorIndependentSquare_cube_faces_of_isFlatHom (torIndependentOfFlat B S hS) hf₁ hf₂ t
 
 /-! ### Lemma 6.12 -/
 
 /-- **Lemma 6.12** (`lem:pushforward_coherent_support_is_image`), unconditional: for
 `f : Y ⟶ X` proper with `X` Noetherian and `Z ⊆ |Y|` closed,
-`Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)` (`Spaces.Dbcoh.lemma_6_12` with every input proved). -/
+`Rf_* D^b_{coh,Z}(Y) ⊆ D^b_{coh,f(Z)}(X)` (`Spaces.Dbcoh.dbCohSupported_push_of_isProper` with every
+input proved). -/
 @[paper GL26 "lem:pushforward_coherent_support_is_image"]
 theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hf : IsProperHom f) {Z : Set (Pts Y)}
     (hZc : IsClosed Z) {E : D B S hS Y} (hE : DbCohSupported Y Z E) :
     DbCohSupported X (ptsMap f '' Z) ((push f).obj E) :=
-  lemma_6_12 (tag08IK B S hS) (properness08GK B S hS) (properFiniteTypeSupport B S hS)
+  dbCohSupported_push_of_isProper (tag08IK B S hS) (properness08GK B S hS) (properFiniteTypeSupport
+      B S hS)
     (coherentFiniteType B S hS) (properNoetherian B S hS) hZ f hX hf (tag08FA B S hS)
     (tag0AFJ B S hS) hZc hE
 
@@ -102,7 +105,8 @@ theorem lemma_6_12_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : Alge
 /-- **Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`),
 unconditional: for `K ∈ D(Y₁ ×_{S'} Y₂)`, `p ∉ (f₁ ∘ p₁)(Supp(K))` (`p₁ = pullback.fst f₁ f₂`) and a
 representative `x` of `p`, `L(t')^*K` is relatively perfect over both factors of the fibre and its
-integral transform vanishes (`Spaces.Dbcoh.lemma_6_13` with Stacks 08GF, 04K5 proved). -/
+integral transform vanishes (`Spaces.Dbcoh.isRelPerfOver_and_isZero_fibreTransform_of_notMem` with
+Stacks 08GF, 04K5 proved). -/
 @[paper GL26 "lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case" "for K in D(𝒪)"]
 theorem lemma_6_13_unconditional {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') (K : D B S hS (pullback f₁ f₂)) (p : Pts S')
@@ -113,7 +117,7 @@ theorem lemma_6_13_unconditional {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ :
       IsRelPerfOverSnd (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom)
         (baseChangeKernel f₁ f₂ x.hom K) ∧
       ∀ E : D B S hS (pullback f₁ x.hom), IsZero ((fibreTransform f₁ f₂ x.hom K).obj E) :=
-  lemma_6_13 f₁ f₂ (pullbackDisjoint B S hS) K p hp x hx
+  isRelPerfOver_and_isZero_fibreTransform_of_notMem f₁ f₂ (pullbackDisjoint B S hS) K p hp x hx
 
 /-- **Lemma 6.13** (`lem:reflecting_bounded_pseudocoherence_perfectness_trivial_case`),
 unconditional, as stated: let `f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` be morphisms of algebraic spaces and
@@ -141,7 +145,8 @@ theorem baseChangeKernel_trivial_of_not_mem_image_supp {S' Y₁ Y₂ : Algebraic
 
 /-- **Proposition 6.8, (1) ⇒ (2)** (`prop:preservation_of_dbcoh`), unconditional: for `S'`
 Noetherian, `f_i : Y_i ⟶ S'` proper and `E ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and
-`p₁`-perfect, `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` (`Spaces.Dbcoh.proposition_6_8_mp` with every
+`p₁`-perfect, `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
+(`Spaces.Dbcoh.transformOver_preserves_dbCoh_of_isRelativelyPerfect` with every
 input proved). -/
 theorem proposition_6_8_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
@@ -149,7 +154,8 @@ theorem proposition_6_8_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {E : D B S hS (pullback f₁ f₂)} (hEq : Spaces.Dqc _ E) (hEpc : IsPseudoCoherent _ E)
     (hrel : Spaces.IsRelativelyPerfect (pullback.fst f₁ f₂) E) (A : D B S hS Y₁)
     (hA : DbCoh Y₁ A) : DbCoh Y₂ ((transformOver f₁ f₂ E).obj A) :=
-  proposition_6_8_mp (tag08F4 B S hS) (tag08F5 B S hS) (pseudoCoherentPullback B S hS)
+  transformOver_preserves_dbCoh_of_isRelativelyPerfect (tag08F4 B S hS) (tag08F5 B S hS)
+      (pseudoCoherentPullback B S hS)
     (tag08IK B S hS) (perfectQcoh B S hS) (tag08HP B S hS) (tag073B B S hS)
     (openSubspaceQuasiCompact B S hS) (coherentOfIso B S hS) (tensorIsLE B S hS)
     (perfectTensorPseudoCoherent B S hS) (properNoetherian B S hS) (properness08GK B S hS)

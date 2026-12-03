@@ -16,13 +16,13 @@ Guisado Villalgordo–Lank (GL26), §5, **Proposition 5.12**
 be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
 `f`-quasi-perfect.  For all `G, B ∈ D_qc(X)` the canonical morphism
 `𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))`, natural in `G` and `B`, is an isomorphism
-(`proposition_5_12`).
+(`isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect`).
 
 ## Proof
 
 The canonical morphism is `tensorComparisonQc` (`Prop512Perfect.lean`); it is natural in `B`
 (`tensorComparisonQcNatTrans`) and in `G` (`tensorComparisonQc_naturality_left`), and it is
-invertible for `B` perfect (`prop_5_12_perfect`, part (I) of
+invertible for `B` perfect (`isIso_tensorComparisonQc_of_perf`, part (I) of
 GL26's proof).  This file does part (II), GL26's localizing argument: both sides are triangulated
 functors of `B` (AxiomMath's exactness of `⊗^L`, `Lf^*` and `Rf_*`; `𝐑𝓗om(E, f^×(-))` is the right
 adjoint of the triangulated `Rf_*(- ⊗^L E)`, Mathlib's `Adjunction.rightAdjointCommShift` and
@@ -54,15 +54,18 @@ that `G ⊗^L -` preserves coproducts).
 AxiomMath theorems only, as tagged inputs already in the tree: those of Lemma 5.11
 (`Tag06UQInput`, `Tag08F3Input`, `Tag08F5Input`, `Tag08FAInput`, `Tag0E55Input`,
 `LP26.Tag09M8Input`, `SupportTriangulatedInput`, `Tag0AECInput`, `Tag0AEDInput`,
-`LP26.PerfectQcohInput`) and of `prop_5_12_perfect` (`Mates.PullTensorAssocInput`,
+`LP26.PerfectQcohInput`) and of `isIso_tensorComparisonQc_of_perf` (`Mates.PullTensorAssocInput`,
 `Mates.PullTensorBraidingInput`, `Mates.TensorHomDiagonalPerfectInput`, `Tag08F4Input`,
 `BaseChange.Tag08INInput`, `Tag0A8AInput`).  The dévissage is an AxiomMath theorem of the `Spaces`
 closure (`scripts/axiommath/spaces-imports.txt`).
 
 ## Non-vacuity
 
-The hypotheses of `proposition_5_12` hold for `f = 𝟙` on an affine space and `E = 0`
-(`lemma_5_10_nonVacuity`, `lemma_5_11_nonVacuity`: `IsQcqsHom`, quasi-compactness, coherators,
+The hypotheses of `isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect` hold for `f = 𝟙` on an affine
+space and `E = 0`
+(`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`,
+`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`: `IsQcqsHom`,
+quasi-compactness, coherators,
 `IsQuasiPerfect 𝟙 0`).
 -/
 
@@ -270,7 +273,8 @@ morphism `𝐑𝓗om(E, f^×G) ⊗^L Lf^*B ⟶ 𝐑𝓗om(E, f^×(G ⊗^L B))` (
 in `B`) is an isomorphism.  `𝐑𝓗om(E, -) = qcHom adjY E` for a coherator `adjY` of `Y`; a coherator
 `adjX` of `X` is also an argument (module docstring).  Naturality in `G` is not stated (module
 docstring, "Deviations"). -/
-theorem proposition_5_12 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+theorem isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f : Y ⟶
+    X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory}
     (adjY : (Dqc Y).ι ⊣ Q) {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)
     (E : (Dqc Y).FullSubcategory) (hE : IsQuasiPerfect f E.obj) (G : (Dqc X).FullSubcategory) :
@@ -281,7 +285,8 @@ theorem proposition_5_12 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQc
   have : HasCoproducts.{u} (Dqc X).FullSubcategory := h08F3 X.1 X.2
   have : HasCoproducts.{u} (Dqc Y).FullSubcategory := h08F3 Y.1 Y.2
   -- small coproducts
-  have hR := (lemma_5_11 (h06 := h06) (h08F3 := h08F3) (h08F5 := h08F5) (h08FA := h08FA)
+  have hR := (isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom (h06 := h06) (h08F3 :=
+      h08F3) (h08F5 := h08F5) (h08FA := h08FA)
     (h0E55 := h0E55) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC) (h0AED := h0AED)
     (hPq := hPq) f hf adjY E hXqc).1 hE
   have : PreservesColimitsOfSize.{u, u} (pullQc h08F4 f) :=
@@ -324,7 +329,8 @@ theorem proposition_5_12 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQc
     have hc : SumUniverse.IsCompactAb.{u} (P'⟦n⟧) := sumUniverse_isCompactAb_shift
       ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb P').1 hP.1) n
     have hp : Perf X (P'⟦n⟧).obj := (isCompactAb_iff_perf h09M8 hXqc hf.tgtQs (P'⟦n⟧)).1 hc
-    exact prop_5_12_perfect hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hT h0A8A hf adjY E G
+    exact isIso_tensorComparisonQc_of_perf hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hT h0A8A hf
+        adjY E G
       (P'⟦n⟧) hp
   exact isIso_tensorComparisonQcNatTrans_of_generator h08F4 h08F5 h08FA h0E55 hassoc hbraid h08IN
     f hf adjY E G P' hP.1 ((Stacks.isWeakTriangulatedGenerator_singleton_iff P').2 hpaper) hτ

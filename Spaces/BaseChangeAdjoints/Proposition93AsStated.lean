@@ -64,7 +64,8 @@ Tagged AxiomMath inputs, and the premises `RelativeDualBaseChangeStatement` (Lem
 `SpacesVerified` as `isIso_relativeDualBaseChange_unconditional`),
 `Properness.Proposition62Statement` (Proposition
 6.2), `RelPerfect.Lemma44Statement` (Lemma 4.4), `Reflexive.Lemma515Statement` (Lemma 5.15) and
-`Reflexive.lemma_5_3_pseudoCoherentStatement` (Lemma 5.3 (3)), all proved in `SpacesVerified`.
+`Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement` (Lemma 5.3 (3)), all proved in
+`SpacesVerified`.
 
 ## Non-vacuity
 
@@ -278,7 +279,7 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
   (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
     Reflexive.Lemma515Statement hZ h08FA h08F4 h0E55 hsrc)
   (h53 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
-    Reflexive.lemma_5_3_pseudoCoherentStatement hZ h08FA h0E55 hO)
+    Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement hZ h08FA h0E55 hO)
 
 set_option maxHeartbeats 1000000 in
 -- the statements unfold to large terms; their elaboration needs more heartbeats
@@ -306,7 +307,8 @@ theorem exists_adjunction_rightAdjointKernel : RightAdjointStatement h08FA h0E55
   have h512 : ∀ A : (Dqc Y₂).FullSubcategory, IsIso (QuasiPerfectRest.tensorComparisonQc hassoc
       hbraid h08F4 h08F5 h08FA h08IN (pullback.snd f₁ f₂) h0E55 hp adjZ K
       (QuasiPerfectRest.structureQcObj Y₂) A) := fun A => by
-    have := QuasiPerfectRest.proposition_5_12 (hassoc := hassoc) (hbraid := hbraid)
+    have := QuasiPerfectRest.isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (hassoc := hassoc)
+        (hbraid := hbraid)
       (h08F4 := h08F4) (h08F5 := h08F5) (h08FA := h08FA) (h0E55 := h0E55) (h08IN := h08IN)
       (hT := hT) (h0A8A := h0A8A) (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8)
       (hsuppT := hsuppT) (h0AEC := h0AEC) (h0AED := h0AED) (hPq := hPq) (pullback.snd f₁ f₂) hp
@@ -386,7 +388,7 @@ theorem rightAdjointKernel_baseChange :
     IsQuasiAffineHom.of_isPullback
       (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f₂ t).flip) ht
   -- `θ_□` is invertible: flat base change (Stacks 08IR)
-  have hθ : IsIso ((Mates.lemma_2_13 hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)) :=
+  have hθ : IsIso ((Mates.dqcPullPushData hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)) :=
     Mates.isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq (htor f.hom g.hom hfl)
   -- `K ∈ D^b_coh`: pseudo-coherent and relatively perfect (Proposition 6.2)
   have hK : DbCoh _ K.obj := (h62 hZ (pullback.snd f₁ f₂) hY₂ hW (isProperHom_snd hf₁) K.obj
@@ -445,7 +447,7 @@ theorem leftAdjointKernel_baseChange :
     IsQuasiAffineHom.of_isPullback
       (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f₁ t).flip) ht
   -- `θ_□` is invertible: flat base change (Stacks 08IR)
-  have hθ : IsIso ((Mates.lemma_2_13 hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)) :=
+  have hθ : IsIso ((Mates.dqcPullPushData hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)) :=
     Mates.isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq (htor f.hom g.hom hfl)
   -- `K ∈ D^b_coh`: pseudo-coherent and relatively perfect (Proposition 6.2)
   have hK : DbCoh _ K.obj := (h62 hZ (pullback.fst f₁ f₂) hY₁ hW (isProperHom_fst hf₂) K.obj

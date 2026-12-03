@@ -8,7 +8,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 `sec:funct_on_kernel`.  Let `f_i : Y_i → S` (`i = 1, 2, 3`) be morphisms of algebraic spaces with
 `f₂` proper, and `K₁ ∈ D_qc(Y₁ ×_S Y₂)`, `K₂ ∈ D_qc(Y₂ ×_S Y₃)`.  The **convolution**
 `K₂ ⋆ K₁ = Rp₁₃_*(Lp₁₂^*K₁ ⊗^L Lp₂₃^*K₂) ∈ D_qc(Y₁ ×_S Y₃)` (`convolution`), and **Lemma 2.26**:
-if moreover `f₁` is proper and flat, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc` (`lemma_2_26_of`).
+if moreover `f₁` is proper and flat, `Φ_{K₂} ∘ Φ_{K₁} ≅ Φ_{K₂ ⋆ K₁}` on `D_qc`
+(`nonempty_transformOver_comp_iso_convolution_of_isProper`).
 
 ## Proof
 
@@ -25,8 +26,10 @@ whose proof uses the projection formula (Stacks 08IN) and flat base change (Stac
 `  ⟵ Rs₃_*(Ls₁^*E ⊗ Rp₁₃_*(Lp₁₂^*K₁ ⊗ Lp₂₃^*K₂)) = Φ_{K₂⋆K₁}E` (symmetry, projection formula for `p₁₃`).
 
 Both comparisons are natural transformations on all of `D(𝒪_{Y₁})`: the left one is written out in
-the proof of `lemma_2_26_of` (see the note before `convLeft₀`), the right one is `convRight`.  They
-are invertible at objects of `D_qc(Y₁)` (in `lemma_2_26_of`, and `isIso_convRight_app`).  The
+the proof of `nonempty_transformOver_comp_iso_convolution_of_isProper` (see the note before
+`convLeft₀`), the right one is `convRight`.  They
+are invertible at objects of `D_qc(Y₁)` (in
+`nonempty_transformOver_comp_iso_convolution_of_isProper`, and `isIso_convRight_app`).  The
 morphism conditions: `q₂` is a base change of `f₁`, hence flat, quasi-compact and quasi-separated;
 `p₂₃` is a base change of `q₂`; `p₁₃` is a base change of `f₂` (`isPullback_triple`); proper
 morphisms are quasi-compact and quasi-separated.
@@ -118,7 +121,8 @@ def convPushIso :
 /-! The two non-invertible steps of the left comparison, base change and the projection map
 for `p₂₃`, are the `θ_□` and `projMap` of `tensorPullPushData` (identified with AxiomMath's maps by
 `theta_app_eq_baseChangeMap` and `projMap_app_eq`, `Spaces/BaseChange/Cube.lean`), whiskered.  They
-are written out inside the proofs below (`convLeft_spec`, `lemma_2_26_of`) rather than as
+are written out inside the proofs below (`convLeft_spec`,
+`nonempty_transformOver_comp_iso_convolution_of_isProper`) rather than as
 definitions: a definition's value has its nested instance proofs abstracted into auxiliary
 constants, after which its components no longer match the (instantiated) AxiomMath inputs
 syntactically and the kernel times out comparing them.  The identity steps below fix the spelling
@@ -292,7 +296,8 @@ left comparison `Φ_{K₂} ∘ Φ_{K₁} ⟶ N` (base change for `Y₁₂₃`, t
 07A4, associativity, 0D6D, 0D6E) and the inverse of the right comparison `Φ_{K₂⋆K₁} ⟶ N`
 (`convRight`).  Inputs: Stacks 0A1K/08IR (`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08IN,
 08F4, 08F5. -/
-theorem lemma_2_26_of (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
+theorem nonempty_transformOver_comp_iso_convolution_of_isProper (hF : FlatBaseChangeInput B S hS)
+    (hA : CompIsoAgreeInput B S hS)
     (hIN : Tag08INInput B S hS) (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hK₁ : Dqc _ K₁)
     (hK₂ : Dqc _ K₂) :

@@ -280,9 +280,11 @@ theorem fFOrEquivOn_dbCoh_baseChange_and_surjective_descent (h1012 : AscentDbCoh
   -- `L(t')^*K` over `T` satisfies the hypotheses (Corollary 6.18)
   have hKtq : Dqc _ (baseChangeKernel f₁ f₂ t K) := h4 (cubeMap f₁ f₂ t) K hKq
   have hKtpc : IsPseudoCoherent _ (baseChangeKernel f₁ f₂ t K) := h08H4 (cubeMap f₁ f₂ t) K hKpc
-  have hKt₁ := corollary_6_18_fst h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
+  have hKt₁ := isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace h4 h5 hFA h08FAb h08IR hIN hZ
+      h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h1
-  have hKt₂ := corollary_6_18_snd h4 h5 hFA h08FAb h08IR hIN hZ h073B h073B2 hsrc (h44 hZ) hTF hTS
+  have hKt₂ := isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace h4 h5 hFA h08FAb h08IR hIN hZ
+      h073B h073B2 hsrc (h44 hZ) hTF hTS
     hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h2
   have hS := ffLocus_eq_univ_iff h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5
     h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO

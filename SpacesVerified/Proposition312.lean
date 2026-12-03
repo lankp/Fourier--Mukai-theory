@@ -60,10 +60,10 @@ theorem proposition_3_12_tfae_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   tfae_have 4 → 8 := homBounded_of_fibreBounded hZ hXqc hXqs hE hpc
   tfae_have 8 → 9 := proposition_3_12_5_6_unconditional hZ hXqs
   tfae_have 9 → 1 := lemma_3_6_unconditional hZ hXqc hXqs hE hpc
-  tfae_have 4 → 5 := proposition_3_12_4_4some
+  tfae_have 4 → 5 := fibreBoundedSome_of_fibreBounded
   tfae_have 5 → 1 := proposition_3_12_4some_1_unconditional hXqc hE hpc
-  tfae_have 4 → 6 := proposition_3_12_4_4closed
-  tfae_have 6 → 7 := proposition_3_12_4closed_4someclosed
+  tfae_have 4 → 6 := fibreBoundedClosed_of_fibreBounded
+  tfae_have 6 → 7 := fibreBoundedSomeClosed_of_fibreBoundedClosed
   tfae_have 7 → 1 := Lemma39.proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc
   tfae_finish
 

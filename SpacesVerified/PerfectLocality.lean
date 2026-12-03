@@ -96,14 +96,16 @@ variable {B S hS}
 
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`), unconditional: for `X` quasi-compact
 quasi-separated, `E` is perfect iff `Ls^*E` is perfect for some étale presentation `s : U ⟶ X`
-(`Spaces.PerfectLocality.lemma_3_5` with 08G5 and 08H6 proved). -/
+(`Spaces.PerfectLocality.perf_iff_exists_isEtalePresentation_perf_pull` with 08G5 and 08H6 proved).
+-/
 @[paper GL26 "lem:perf_pullback_characterize" "(first claim)"]
 theorem lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : D B S hS X) :
     Spaces.Perf X E ↔ ∃ (U : AlgebraicSpaces B S hS) (s : U ⟶ X),
       IsEtalePresentation s ∧ Spaces.Perf U ((pull s).obj E) :=
-  PerfectLocality.lemma_3_5 (perfectEtaleCovering B S hS) (perfectPullback B S hS) hZ
+  PerfectLocality.perf_iff_exists_isEtalePresentation_perf_pull (perfectEtaleCovering B S hS)
+      (perfectPullback B S hS) hZ
     (tag073B B S hS) (tag073BTwo B S hS) hXqc hXqs E
 
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`), the "every presentation" form,
@@ -113,7 +115,8 @@ theorem lemma_3_5_forall_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (E : D B S hS X) :
     Spaces.Perf X E ↔ ∀ (U : AlgebraicSpaces B S hS) (s : U ⟶ X),
       IsEtalePresentation s → Spaces.Perf U ((pull s).obj E) :=
-  PerfectLocality.lemma_3_5_forall (perfectEtaleCovering B S hS) (perfectPullback B S hS) hZ
+  PerfectLocality.perf_iff_forall_isEtalePresentation_perf_pull (perfectEtaleCovering B S hS)
+      (perfectPullback B S hS) hZ
     (tag073B B S hS) (tag073BTwo B S hS) hXqc hXqs E
 
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`), second claim ("Moreover"), unconditional:
@@ -151,7 +154,8 @@ theorem perf_pull {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {E : D B S hS X}
 /-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), pseudo-coherence, the
 Noetherian case, unconditional: for `f : Y ⟶ X` a flat surjective morphism of Noetherian
 algebraic spaces and `E ∈ D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is
-(`Spaces.PerfectLocality.lemma_3_7` with 0DL1, 03MQ, 08FU, 08H4 and 073B proved).  The second
+(`Spaces.PerfectLocality.isPseudoCoherent_iff_isPseudoCoherent_pull` with 0DL1, 03MQ, 08FU, 08H4 and
+073B proved).  The second
 claim of Lemma 3.7 in general (`f` flat, surjective and quasi-compact) is
 `PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull`. -/
 @[paper GL26 "lem:pseudocoherence_affine_faithfully_flat_cover" "Noetherian, as an equivalence"]
@@ -159,7 +163,8 @@ theorem lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : Algeb
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Spaces.Dqc X E) :
     IsPseudoCoherent X E ↔ IsPseudoCoherent Y ((pull f).obj E) :=
-  PerfectLocality.lemma_3_7 (tag0DL1 B S hS) (fpqcOfFlatSurjective B S hS)
+  PerfectLocality.isPseudoCoherent_iff_isPseudoCoherent_pull (tag0DL1 B S hS) (fpqcOfFlatSurjective
+      B S hS)
     (pseudoCoherentPullback B S hS) (tag073B B S hS) hZ hX hY f hf hs E hE
 
 /-- **Lemma 3.7** (`lem:pseudocoherence_affine_faithfully_flat_cover`), second claim,
@@ -178,14 +183,16 @@ theorem isPseudoCoherent_of_pull_of_flat_surjective {X Y : AlgebraicSpaces B S h
 
 /-- **Lemma 3.8** (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`),
 unconditional: for `E` pseudo-coherent and a point `p`, `Li^*E ∈ D^b_coh` for some representative
-`i` of `p` iff for every representative (`Spaces.PerfectLocality.lemma_3_8` with its inputs proved).
+`i` of `p` iff for every representative
+(`Spaces.PerfectLocality.exists_dbCoh_pull_iff_forall_dbCoh_pull` with its inputs proved).
 -/
 @[paper GL26 "lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class"]
 theorem lemma_3_8_unconditional {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D B S hS X)
     (hE : IsPseudoCoherent X E) :
     (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔
       ∀ t : Representative X, t.Represents p → DbCoh t.space ((pull t.hom).obj E) :=
-  PerfectLocality.lemma_3_8 (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
+  PerfectLocality.exists_dbCoh_pull_iff_forall_dbCoh_pull (flatPullbackExact B S hS)
+      (flatPullbackSupport B S hS)
     (supportEmpty B S hS) (flatOfSmooth B S hS) (tag08F4 B S hS) (pseudoCoherentPullback B S hS)
     (tag08JL B S hS) p E hE
 
@@ -242,18 +249,21 @@ theorem perf_of_perf_pull_of_flat_surjective (hZ : B.Contains (⊤_ Scheme.{u}))
 /-! ### Non-vacuity -/
 
 variable (B S hS) in
-/-- **Non-vacuity of Lemma 3.5**, unconditional (`Spaces.PerfectLocality.nonVacuity_lemma_3_5`). -/
+/-- **Non-vacuity of Lemma 3.5**, unconditional
+(`Spaces.PerfectLocality.nonVacuity_perf_iff_exists_isEtalePresentation_perf_pull`). -/
 theorem nonVacuity_lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     IsQuasiCompactSpace B S hS (baseSpace B S hS).1 ∧
       IsAbsolutelyQuasiSeparated B S hS hZ (baseSpace B S hS).1 ∧
       (∃ (U : AlgebraicSpaces B S hS) (s : U ⟶ baseSpace B S hS), IsEtalePresentation s) ∧
       Spaces.Perf (baseSpace B S hS) (0 : D B S hS (baseSpace B S hS)) :=
-  PerfectLocality.nonVacuity_lemma_3_5 B S hS (affineQuasiSeparated B S hS) (tag073B B S hS)
+  PerfectLocality.nonVacuity_perf_iff_exists_isEtalePresentation_perf_pull B S hS
+      (affineQuasiSeparated B S hS) (tag073B B S hS)
     (tag073BTwo B S hS) hZ
 
 variable (B S hS) in
-/-- **Non-vacuity of Lemma 3.7**, unconditional (`Spaces.PerfectLocality.nonVacuity_lemma_3_7`). -/
+/-- **Non-vacuity of Lemma 3.7**, unconditional
+(`Spaces.PerfectLocality.nonVacuity_isPseudoCoherent_iff_isPseudoCoherent_pull`). -/
 theorem nonVacuity_lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     IsNoetherianSpace hZ (baseSpace B S hS) ∧ IsFlatHom (𝟙 (baseSpace B S hS)) ∧
@@ -261,6 +271,7 @@ theorem nonVacuity_lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [
       Spaces.Dqc (baseSpace B S hS) (0 : D B S hS (baseSpace B S hS)) ∧
       IsPseudoCoherent (baseSpace B S hS) (0 : D B S hS (baseSpace B S hS)) ∧
       Spaces.Perf (baseSpace B S hS) (0 : D B S hS (baseSpace B S hS)) :=
-  PerfectLocality.nonVacuity_lemma_3_7 B S hS (affineQuasiSeparated B S hS) (flatOfSmooth B S hS) hZ
+  PerfectLocality.nonVacuity_isPseudoCoherent_iff_isPseudoCoherent_pull B S hS (affineQuasiSeparated
+      B S hS) (flatOfSmooth B S hS) hZ
 
 end RelativeFM.SpacesVerified

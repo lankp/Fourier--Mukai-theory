@@ -18,10 +18,13 @@ pseudo-coherent, bounded above and `f`-quasi-perfect, then `E` is `f`-perfect.
 * `isRelativelyPerfect_of_isQuasiPerfect`: the last claim of Proposition 6.2: `f` a morphism of
   quasi-compact quasi-separated algebraic spaces (`IsQcqsHom` with `X` quasi-compact) and
   `E ∈ D_qc(Y)` pseudo-coherent, bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect.
-* `proposition_6_2_mpr`: **Proposition 6.2, "⇐"**, as in GL26 (`f` proper, `X`, `Y` Noetherian,
+* `isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`: **Proposition 6.2, "⇐"**, as in GL26 (`f`
+  proper, `X`, `Y` Noetherian,
   `E ∈ D^-_coh(Y)`).
-* `proposition_6_2`: **Proposition 6.2**, first part (`Proposition62Statement`), with
-  `proposition_6_2_mp_of_proposition_3_12` for "⇒" and the boundedness.
+* `isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`: **Proposition 6.2**, first part
+  (`Proposition62Statement`), with
+  `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded` for "⇒" and the
+  boundedness.
 
 Everything is from tagged AxiomMath inputs, and, for "⇒", the statement
 `Proposition312_3_1Statement` (GL26 Proposition 3.12 (3) ⇒ (1), proved in `SpacesVerified`).
@@ -32,18 +35,20 @@ Let `A ∈ D^b_qc(X)` and `M = E ⊗^L Lf^*A ∈ D_qc(Y)`.
 
 * `M` is bounded above: `E` is, `Lf^*` is right `t`-exact and so is `⊗^L` (Stacks 06YU).
 * `M` is bounded below, by GL26 Lemma 6.1 (`lem:boundedness_via_coaisle`) for a compact generator
-  `G` of `D_qc(Y)`: by Theorem 5.18 (`QuasiPerfectRest.theorem_5_18`), with
+  `G` of `D_qc(Y)`: by Theorem 5.18 (`QuasiPerfectRest.pushTensorQcHomDualizingAdjPullTensor`), with
   `K₀ = 𝐑𝓗om(E, f^×𝒪_X)`,
   `Hom(G[t], E ⊗^L Lf^*A) ≅ Hom(Rf_*(G[t] ⊗^L K₀), A) ≅ Hom(Rf_*(G ⊗^L K₀)[t], A)`,
   and `Rf_*(G ⊗^L K₀)` is perfect (`K₀` is `f`-quasi-perfect, Lemma 5.10), hence in `D^{≤ c}` for
   some `c`, while `A ∈ D^{≥ a}`: the group vanishes for `t > c - a`.
 
-The "⇐" of the first part is the special case `E ∈ D^-_coh(Y)` (`proposition_6_2_mpr`):
+The "⇐" of the first part is the special case `E ∈ D^-_coh(Y)`
+(`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`):
 `D^-_coh` enters as "pseudo-coherent and bounded above" (Stacks 08IK).
 
 ## Non-vacuity
 
-`Spaces/Properness/NonVacuity.lean` (`lemma_5_7_nonVacuity`: Noetherian base, `f = 𝟙` proper,
+`Spaces/Properness/NonVacuity.lean` (`isQuasiPerfect_of_isRelativelyPerfect_nonVacuity`: Noetherian
+base, `f = 𝟙` proper,
 `E = 0 ∈ D^-_coh`, which is `f`-perfect and `f`-quasi-perfect).
 -/
 
@@ -113,7 +118,8 @@ theorem isRelativelyPerfect_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f 
   have hK₀ : IsQuasiPerfect f K₀.obj :=
     isQuasiPerfect_qcHom_dualizing h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB
       hGEt hpt f hf hXqc adjY E' hE hEpc
-  let adj := theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq
+  let adj := pushTensorQcHomDualizingAdjPullTensor hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4
+      h0A8A h08FAb htr hPq
     h09JB hGEt hpt hT h06 h08F3 h09M8 hsuppT h0AEC I.h0AED h0GFD f hf hXqc adjY E' hE hEpc
   have hMq : Dqc Y (tensorObj E ((pull f).obj A)) := h08F5 Y E _ hE.1 (h08F4 f A hAq)
   refine (Perfectness.dbqc_iff _).2 ⟨?_, hMq⟩
@@ -129,7 +135,8 @@ theorem isRelativelyPerfect_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f 
     RingedSite.IsPerfect.of_iso _ (hK₀.2 _ hGp)
       ((push f).mapIso (((tensorBraiding Y).app K₀.obj).app (qcObj G)))
   obtain ⟨c, hc⟩ := I.hbdd hXqc _ hP
-  have h61 := Dbcoh.lemma61Statement_of_lemma_6_1 h08F3 hsum h0GFD I hPQs hsuppT hZ Y hf.srcQc
+  have h61 := Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero h08F3 hsum h0GFD I hPQs hsuppT hZ Y
+      hf.srcQc
     hf.srcQs G hG _ hMq
   obtain ⟨a₀, ha₀⟩ := h61.2 ⟨max 0 (c - a + 1), le_max_left _ _, fun t ht g => by
     -- `G[t]` as an object of `D_qc(Y)`, and `g` as a morphism of `D_qc(Y)`
@@ -169,7 +176,8 @@ Noetherian algebraic spaces and `E ∈ D^-_coh(Y)`, if `E` is `f`-quasi-perfect 
 `f`-perfect.  From tagged AxiomMath inputs only.  As in GL26, this is the special case of the
 last claim (`isRelativelyPerfect_of_isQuasiPerfect`); `D^-_coh` enters as "pseudo-coherent and
 bounded above" (Stacks 08IK). -/
-theorem proposition_6_2_mpr (hZ : B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
+theorem isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh (hZ : B.Contains (⊤_ Scheme.{u})) {Y X :
+    AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f)
     {E : D B S hS Y} (hE : DminusCoh Y E) (hq : IsQuasiPerfect f E) :
     IsRelativelyPerfect f E := by
@@ -191,14 +199,20 @@ include hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h
 (`Proposition62Statement`; the last claim is `isRelativelyPerfect_of_isQuasiPerfect`): for a
 proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`.
-"⇒" and the boundedness: `proposition_6_2_mp_of_proposition_3_12` (Lemma 5.7; `h312`, GL26
-Proposition 3.12 (3) ⇒ (1), is proved in `SpacesVerified`).  "⇐": `proposition_6_2_mpr`.
+"⇒" and the boundedness:
+`isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded` (Lemma 5.7; `h312`,
+GL26
+Proposition 3.12 (3) ⇒ (1), is proved in `SpacesVerified`).  "⇐":
+`isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`.
 Otherwise tagged AxiomMath inputs only. -/
-theorem proposition_6_2 : Proposition62Statement (B := B) (S := S) (hS := hS) := by
+theorem isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh : Proposition62Statement (B := B) (S := S)
+    (hS := hS) := by
   intro hZ Y X f hX hY hf E hE
-  have hmp := proposition_6_2_mp_of_proposition_3_12 h312 h08IK h08GK hps hft hpt h08FA h08F5
+  have hmp := isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IK
+      h08GK hps hft hpt h08FA h08F5
     h08FAb hPq h08IN hO hLE hGE hGEt hLEt hZ f hX hY hf hE
-  exact ⟨⟨fun h => (hmp h).1, proposition_6_2_mpr hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN
+  exact ⟨⟨fun h => (hmp h).1, isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh hassoc hbraid h08F4
+      h08F5 h08FA h0E55 h08IN
     h0CR4 h0A8A h08FAb htr hPq h09JB hGEt hpt hT h08F3 h09M8 hsuppT h0AEC h0GFD hsum I hPQs hle
     h08IK hZ f hX hY hf hE⟩,
     fun h => (hmp h).2⟩

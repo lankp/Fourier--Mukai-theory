@@ -293,7 +293,8 @@ def descentAdj (hY₂ : IsNoetherianSpace hZ Y₂) (hW : IsNoetherianSpace hZ (p
             (Kernels.isQuasiSeparated_of_isProper (isProperHom_fst hf₂)) :=
   let fsp : (⟨pullback f₁ f₂, hW.1, hW.2.1⟩ : Sp B S hS hZ) ⟶ ⟨Y₂, hY₂.1, hY₂.2.1⟩ :=
     ObjectProperty.homMk (pullback.snd f₁ f₂)
-  haveI := proposition_5_12 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h4)
+  haveI := isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (hassoc := hassoc) (hbraid := hbraid)
+      (h08F4 := h4)
     (h08F5 := h5) (h08FA := hFA) (h0E55 := h0E55) (h08IN := hIN) (hT := hT) (h0A8A := h0A8A)
     (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
     (h0AED := h0AED) (hPq := hPq) fsp.hom (isQcqsHom fsp) hY₂.1
@@ -354,7 +355,8 @@ def descentAdj' (hY₂ : IsNoetherianSpace hZ Y₂) (hW : IsNoetherianSpace hZ (
     (IsQuasiAffineHom.of_isPullback
       (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f₂ t).flip) ht)
     hθ (coheratorAdj h0CR4 hZ _ hW.1 hW.2.1) (coheratorAdj h0CR4 hZ _ hWT.1 hWT.2.1) K hKdb h2
-  haveI := proposition_5_12 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h4)
+  haveI := isIso_tensorComparisonQcNatTrans_of_isQuasiPerfect (hassoc := hassoc) (hbraid := hbraid)
+      (h08F4 := h4)
     (h08F5 := h5) (h08FA := hFA) (h0E55 := h0E55) (h08IN := hIN) (hT := hT) (h0A8A := h0A8A)
     (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
     (h0AED := h0AED) (hPq := hPq) f'sp.hom (isQcqsHom f'sp) hY₂T.1
@@ -542,14 +544,16 @@ theorem descent_dqc (hS' : IsNoetherianSpace hZ S') (hT' : IsNoetherianSpace hZ 
       IsIso ((pullQcP h4 (pullback.fst f₁ t)).map φ) → IsIso φ := fun {E F} φ h => by
     have h₃ : IsIso ((pull (pullback.fst f₁ t)).map φ.hom) :=
       @Functor.map_isIso _ _ _ _ _ _ (Dqc (pullback f₁ t)).ι _ h
-    have : IsIso ((Dqc Y₁).ι.map φ) := Conservative.lemma_2_14_isIso hex hsupp hempty h06
+    have : IsIso ((Dqc Y₁).ι.map φ) :=
+        Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective hex hsupp hempty h06
       (pullback.fst f₁ t) hflt₁ hst₁ φ.hom E.property F.property h₃
     exact isIso_of_reflects_iso _ (Dqc Y₁).ι
   have hcons₂ : ∀ {E F : (Dqc Y₂).FullSubcategory} (φ : E ⟶ F),
       IsIso ((pullQcP h4 (pullback.fst f₂ t)).map φ) → IsIso φ := fun {E F} φ h => by
     have h₃ : IsIso ((pull (pullback.fst f₂ t)).map φ.hom) :=
       @Functor.map_isIso _ _ _ _ _ _ (Dqc (pullback f₂ t)).ι _ h
-    have : IsIso ((Dqc Y₂).ι.map φ) := Conservative.lemma_2_14_isIso hex hsupp hempty h06
+    have : IsIso ((Dqc Y₂).ι.map φ) :=
+        Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective hex hsupp hempty h06
       (pullback.fst f₂ t) hflt₂ hst₂ φ.hom E.property F.property h₃
     exact isIso_of_reflects_iso _ (Dqc Y₂).ι
   -- `eq:ff_descent1`: `η'` invertible ⇒ `η` invertible

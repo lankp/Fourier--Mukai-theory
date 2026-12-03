@@ -9,7 +9,8 @@ import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.ContainingSet
 
 The five tagged AxiomMath inputs of `Spaces/Affine/Inputs.lean` are proved here by the
 AxiomMath/Stacks declarations they name (commit `f56a316`), so that **LP26 Corollary 1.2,
-affine base case** (`cor:weak_approx_spaces`; `Spaces.Affine.lp26_cor_1_2_affine`) and its
+affine base case** (`cor:weak_approx_spaces`; `Spaces.Affine.exists_satisfiesPaperWA_dqcSupported`)
+and its
 non-vacuity witness hold with nothing assumed.
 
 | input | Stacks | proved by |
@@ -68,7 +69,8 @@ variable {B S hS}
 /-- **LP26 Corollary 1.2, affine base case** (`cor:weak_approx_spaces`), unconditional: for `U` an
 object of the big fppf site with affine underlying scheme, `R = Γ(U, 𝒪)` and `I ⊆ R` finitely
 generated, `D_{qc,V(I)}(Spec R)` is a triangulated subcategory of `D(𝒪_{h_U})` and is weakly
-approximable (LP26 Definition 2.1, `def:weak_approx`).  `Spaces.Affine.lp26_cor_1_2_affine` with
+approximable (LP26 Definition 2.1, `def:weak_approx`).
+`Spaces.Affine.exists_satisfiesPaperWA_dqcSupported` with
 its four tagged inputs proved; the differences from the paper's statement are those recorded
 there (the affine base `Spec R` only). -/
 theorem lp26_cor_1_2_affine_unconditional
@@ -78,11 +80,12 @@ theorem lp26_cor_1_2_affine_unconditional
       letI := h
       PaperM2.SatisfiesPaperWA
         (Spaces.DqcSupported (space U) (zeroLocusPoints U I)).FullSubcategory :=
-  lp26_cor_1_2_affine (tag06Z0Exact B S hS) (tag06Z0Qcoh B S hS) (tag06Z0 B S hS)
+  exists_satisfiesPaperWA_dqcSupported (tag06Z0Exact B S hS) (tag06Z0Qcoh B S hS) (tag06Z0 B S hS)
     (tag07TY B S hS) U I hI
 
 /-- **Non-vacuity of LP26 Corollary 1.2, affine base case**, unconditional: `A = ℤ`, `I = (p)`,
-over a big fppf site containing `Spec ℤ` (`Spaces.Affine.lp26_cor_1_2_affine_int` with its five
+over a big fppf site containing `Spec ℤ` (`Spaces.Affine.exists_satisfiesPaperWA_dqcSupported_int`
+with its five
 tagged inputs proved). -/
 theorem lp26_cor_1_2_affine_int_unconditional (p : ℕ) :
     ∃ (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℤ))),
@@ -92,7 +95,7 @@ theorem lp26_cor_1_2_affine_int_unconditional (p : ℕ) :
         PaperM2.SatisfiesPaperWA (Spaces.DqcSupported (space (intObject B hS)) (zeroLocusPoints
           (intObject B hS) (Ideal.span
             {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).FullSubcategory := by
-  obtain ⟨B, hS, h⟩ := lp26_cor_1_2_affine_int tag021R.{0} p
+  obtain ⟨B, hS, h⟩ := exists_satisfiesPaperWA_dqcSupported_int tag021R.{0} p
   exact ⟨B, hS, h (tag06Z0Exact B _ hS) (tag06Z0Qcoh B _ hS) (tag06Z0 B _ hS) (tag07TY B _ hS)⟩
 
 end RelativeFM.SpacesVerified

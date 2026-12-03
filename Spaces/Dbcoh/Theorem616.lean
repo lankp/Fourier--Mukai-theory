@@ -31,14 +31,20 @@ base change along `t`.  Let `K ∈ D^b_coh(Y₁ ×_S Y₂)`.  The following are 
 
 ## What is proved
 
-* `thm_6_16_fst`, `thm_6_16_snd` (GL26's theorem, `f₂`, resp. `f₁`, flat): the equivalence of
+* `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
+  `isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (GL26's theorem, `f₂`, resp. `f₁`, flat): the
+  equivalence of
   the six conditions,
   from GL26 Proposition 6.2 (`h62 : Properness.Proposition62Statement`, proved by
-  `Properness.proposition_6_2`), which enters
-  only through (5) ⇒ (1) (Proposition 6.15 (3), `prop_6_15_3_fst`, `prop_6_15_3_snd`).
+  `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), which enters
+  only through (5) ⇒ (1) (Proposition 6.15 (3), `isRelPerfOverFst_of_closedFibres`,
+  `isRelPerfOverSnd_of_closedFibres`).
 * **Without Proposition 6.2**: (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5) and (1) ⇔ (6)
-  (`thm_6_16_fst_of_one`, `thm_6_16_snd_of_one`, `thm_6_16_fst_one_iff_six`,
-  `thm_6_16_snd_one_iff_six`), from tagged AxiomMath inputs and the statements `h44` (GL26
+  (`isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres`,
+  `isRelPerfOverSnd_baseChangeKernel_quasiAffine_and_fibres`,
+  `isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel`,
+  `isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel`), from tagged AxiomMath inputs and
+  the statements `h44` (GL26
   Lemma 4.4), proved in `SpacesVerified`.
 * A morphism `Spec k ⟶ X` from a field to a quasi-separated algebraic space is quasi-affine
   (Stacks 09TF, as GL26 cites here: `Points.Representative.isQuasiAffineHom_hom`).
@@ -61,7 +67,8 @@ This is GL26's proof.
 
 ## Rendering
 
-GL26's theorem is `thm_6_16_fst` (over `Y₁`, `f₂` flat) and `thm_6_16_snd` (over `Y₂`, `f₁`
+GL26's theorem is `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae` (over `Y₁`, `f₂` flat) and
+`isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (over `Y₂`, `f₁`
 flat).
 
 ## Hypotheses
@@ -117,7 +124,8 @@ include h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
 `S'` Noetherian, `f₁` proper, `f₂` proper and flat, if `K` is relatively perfect over `Y₁`, then
 `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` for every quasi-affine `t : T ⟶ S'` from a
 Noetherian algebraic space, and for every `t : Spec k ⟶ S'` from a field. -/
-theorem thm_6_16_fst_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres (hS' : IsNoetherianSpace hZ S')
+    (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : IsRelPerfOverFst f₁ f₂ K) :
     (∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
@@ -134,8 +142,10 @@ theorem thm_6_16_fst_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
 
 include h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN hqs in
 /-- **Theorem 6.16, (1) ⇒ (2) ⇒ (3) ⇒ (4) ⇒ (5), over `Y₂`**, without Proposition 6.2: as
-`thm_6_16_fst_of_one`, for `f₁` proper and flat and `f₂` proper. -/
-theorem thm_6_16_snd_of_one (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+`isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres`, for `f₁` proper and flat and `f₂`
+proper. -/
+theorem isRelPerfOverSnd_baseChangeKernel_quasiAffine_and_fibres (hS' : IsNoetherianSpace hZ S')
+    (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : IsRelPerfOverSnd f₁ f₂ K) :
     (∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T → IsQuasiAffineHom t →
@@ -157,7 +167,8 @@ include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc 
 `S'` Noetherian, `f₁` proper, `f₂` proper and flat and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, `K` is relatively
 perfect over `Y₁` iff `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` for some faithfully flat
 `t : T ⟶ S'` of Noetherian algebraic spaces.  "⇒": `t = 𝟙`; "⇐": Proposition 6.15 (1). -/
-theorem thm_6_16_fst_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
+    (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : Dqc _ K) :
     IsRelPerfOverFst f₁ f₂ K ↔
@@ -169,13 +180,16 @@ theorem thm_6_16_fst_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProp
       isRelPerfOverFst_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B h073B2 hsrc
         h44 htor hsymm hN f₁ f₂ (𝟙 S') hS' hS' hf₁ hf₂ hfl₂ (isQuasiAffineHom_id S') h⟩,
     fun ⟨_, t, _, ht, hts, h⟩ =>
-      prop_6_15_1_fst h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht hts hK h⟩
+      isRelPerfOverFst_of_faithfullyFlat_baseChangeKernel h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht
+          hts hK h⟩
 
 include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm
   hN in
-/-- **Theorem 6.16, (1) ⇔ (6), over `Y₂`**, without Proposition 6.2: as `thm_6_16_fst_one_iff_six`,
+/-- **Theorem 6.16, (1) ⇔ (6), over `Y₂`**, without Proposition 6.2: as
+`isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel`,
 for `f₁` proper and flat and `f₂` proper. -/
-theorem thm_6_16_snd_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
+    (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : Dqc _ K) :
     IsRelPerfOverSnd f₁ f₂ K ↔
@@ -187,7 +201,8 @@ theorem thm_6_16_snd_one_iff_six (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProp
       isRelPerfOverSnd_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B h073B2 hsrc
         h44 htor hsymm hN f₁ f₂ (𝟙 S') hS' hS' hf₁ hfl₁ hf₂ (isQuasiAffineHom_id S') h⟩,
     fun ⟨_, t, _, ht, hts, h⟩ =>
-      prop_6_15_1_snd h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht hts hK h⟩
+      isRelPerfOverSnd_of_faithfullyFlat_baseChangeKernel h08F4 h08F5 hex hsupp hempty f₁ f₂ t ht
+          hts hK h⟩
 
 /-! ### The equivalence of the six conditions -/
 
@@ -210,7 +225,8 @@ include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc 
 proved in `SpacesVerified`).  Let `S'` be a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper,
 `f₂ : Y₂ ⟶ S'` proper and flat and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The six conditions of the
 theorem for `Y₁` are equivalent (module docstring, in GL26's order).  As stated in GL26. -/
-theorem thm_6_16_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae (hS' : IsNoetherianSpace hZ S') (hf₁ :
+    IsProperHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) :
     List.TFAE
@@ -230,17 +246,20 @@ theorem thm_6_16_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
           IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] := by
   tfae_have 1 → 2 := fun h =>
-    (thm_6_16_fst_of_one hZ h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
+    (isRelPerfOverFst_baseChangeKernel_quasiAffine_and_fibres hZ h08F4 h08F5 h08FA h08FAb h08IR
+        h08IN h073B h073B2 hsrc h44 htor hsymm hN
       hqs f₁ f₂ hS' hf₁ hf₂ hfl₂ h).1
   tfae_have 2 → 3 := fun h x =>
     h _ x.hom (isNoetherianSpace_space hqs hZ x)
       (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)
   tfae_have 3 → 4 := fun h _ _ x _ => h x
   tfae_have 4 → 5 := fun h p hp => (exists_represents p).imp fun x hx => ⟨hx, h p hp x hx⟩
-  tfae_have 5 → 1 := prop_6_15_3_fst h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
+  tfae_have 5 → 1 := isRelPerfOverFst_of_closedFibres h312 h312c h62 h08IK h08GK hps hft hpct h08FA
+      h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hf₂ hfl₂ hK
   tfae_have 1 ↔ 6 :=
-    thm_6_16_fst_one_iff_six hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B
+    isRelPerfOverFst_iff_exists_faithfullyFlat_baseChangeKernel hZ h08F4 h08F5 hex hsupp hempty
+        h08FA h08FAb h08IR h08IN h073B
       h073B2 hsrc h44 htor hsymm hN f₁ f₂ hS' hf₁ hf₂ hfl₂ hK.1.2
   tfae_finish
 
@@ -251,7 +270,8 @@ include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc 
 algebraic space, `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper and
 `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The six conditions of the theorem for `Y₂` are equivalent.  As
 stated in GL26. -/
-theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae (hS' : IsNoetherianSpace hZ S') (hf₁ :
+    IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) :
     List.TFAE
@@ -271,17 +291,20 @@ theorem thm_6_16_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] := by
   tfae_have 1 → 2 := fun h =>
-    (thm_6_16_snd_of_one hZ h08F4 h08F5 h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44 htor hsymm hN
+    (isRelPerfOverSnd_baseChangeKernel_quasiAffine_and_fibres hZ h08F4 h08F5 h08FA h08FAb h08IR
+        h08IN h073B h073B2 hsrc h44 htor hsymm hN
       hqs f₁ f₂ hS' hf₁ hfl₁ hf₂ h).1
   tfae_have 2 → 3 := fun h x =>
     h _ x.hom (isNoetherianSpace_space hqs hZ x)
       (Points.Representative.isQuasiAffineHom_hom hS'.2.1 x)
   tfae_have 3 → 4 := fun h _ _ x _ => h x
   tfae_have 4 → 5 := fun h p hp => (exists_represents p).imp fun x hx => ⟨hx, h p hp x hx⟩
-  tfae_have 5 → 1 := prop_6_15_3_snd h312 h312c h62 h08IK h08GK hps hft hpct h08FA h08F5 h08FAb hPq
+  tfae_have 5 → 1 := isRelPerfOverSnd_of_closedFibres h312 h312c h62 h08IK h08GK hps hft hpct h08FA
+      h08F5 h08FAb hPq
     h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ hN hqs f₁ f₂ hS' hf₁ hfl₁ hf₂ hK
   tfae_have 1 ↔ 6 :=
-    thm_6_16_snd_one_iff_six hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B
+    isRelPerfOverSnd_iff_exists_faithfullyFlat_baseChangeKernel hZ h08F4 h08F5 hex hsupp hempty
+        h08FA h08FAb h08IR h08IN h073B
       h073B2 hsrc h44 htor hsymm hN f₁ f₂ hS' hf₁ hfl₁ hf₂ hK.1.2
   tfae_finish
 

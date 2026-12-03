@@ -18,7 +18,8 @@ proper and `E ∈ D_qc(Y₁ ×_S Y₂)` pseudo-coherent, if `Φ_E(D^b_coh(Y₁))
 
 ## What is proved
 
-`proposition_6_8_mpr` is GL26's proof, **conditional on two results of the paper**, each taken as
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh` is GL26's proof, **conditional on two results
+of the paper**, each taken as
 a hypothesis in the form of its statement:
 
 * `h13 : Statements.IsRelativelyPerfectTFAEStatement` — Theorem 1.3 (`thm:stacky_all_coincide`),
@@ -29,10 +30,14 @@ a hypothesis in the form of its statement:
 
 Lemma 5.4 as stated is proved in `SpacesVerified`.  Lemma 6.1 (`lem:boundedness_via_coaisle`) for
 `Z = |X|`, used on `Y₂` and on `Y₁ ×_S Y₂`, is no longer a hypothesis (wave 14): its statement
-`Lemma61Statement` is proved from `Properness.lemma_6_1` (`lemma61Statement_of_lemma_6_1`), and
-`proposition_6_8_mpr` takes the tagged inputs of that lemma instead.  `proposition_6_8` assembles
-`Proposition68Statement` from `proposition_6_8_mp` and `proposition_6_8_mpr`.  **These two are not
-the paper's result until the two hypotheses are discharged**; (1) ⇒ (2) (`proposition_6_8_mp`) is
+`Lemma61Statement` is proved from `Properness.exists_isGE_iff_hom_shift_eq_zero`
+(`exists_isGE_iff_forall_shift_hom_eq_zero`), and
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh` takes the tagged inputs of that lemma
+instead.  `isRelativelyPerfect_iff_transformOver_preserves_dbCoh` assembles
+`Proposition68Statement` from `transformOver_preserves_dbCoh_of_isRelativelyPerfect` and
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh`.  **These two are not
+the paper's result until the two hypotheses are discharged**; (1) ⇒ (2)
+(`transformOver_preserves_dbCoh_of_isRelativelyPerfect`) is
 unconditional.
 
 ## The proof (GL26)
@@ -74,7 +79,8 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 /-- **Lemma 6.1** (`lem:boundedness_via_coaisle`) for `Z = |X|`, the statement of the paper: for a
 quasi-compact quasi-separated algebraic space `X`, a compact generator `G` of `D_qc(X)` and
 `E ∈ D_qc(X)`, `E ∈ D^+_qc(X)` iff there is `i ≥ 0` such that `Hom(G[t], E) = 0` for all `t ≥ i`.
-Proved, from `Properness.lemma_6_1`, by `lemma61Statement_of_lemma_6_1`. -/
+Proved, from `Properness.exists_isGE_iff_hom_shift_eq_zero`, by
+`exists_isGE_iff_forall_shift_hom_eq_zero`. -/
 def Lemma61Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS),
     IsQuasiCompactSpace B S hS X.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →
@@ -85,7 +91,7 @@ def Lemma61Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) 
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-! ### Lemma 6.1 for `Z = |X|`, from `Properness.lemma_6_1` -/
+/-! ### Lemma 6.1 for `Z = |X|`, from `Properness.exists_isGE_iff_hom_shift_eq_zero` -/
 
 section Lemma61
 
@@ -113,11 +119,12 @@ theorem forall_shift_hom_eq_zero_iff (X : AlgebraicSpaces B S hS) [(qcohDerived 
     rw [Functor.map_zero, ← cancel_epi ((ι.commShiftIso n).inv.app H), comp_zero]
     exact h _
 
-/-- **`Lemma61Statement` holds**: it is `Properness.lemma_6_1` (GL26 Lemma 6.1,
+/-- **`Lemma61Statement` holds**: it is `Properness.exists_isGE_iff_hom_shift_eq_zero` (GL26 Lemma
+6.1,
 `lem:boundedness_via_coaisle`, proved for every closed `Z` with quasi-compact complement) at
 `Z = |X|`, read through the equivalence `D_{qc,|X|}(X) ≃ D_qc(X)`.  Inputs: those of
-`Properness.lemma_6_1` and `Supported.SupportTriangulatedInput`. -/
-theorem lemma61Statement_of_lemma_6_1 (h08F3 : Tag08F3Input B S hS)
+`Properness.exists_isGE_iff_hom_shift_eq_zero` and `Supported.SupportTriangulatedInput`. -/
+theorem exists_isGE_iff_forall_shift_hom_eq_zero (h08F3 : Tag08F3Input B S hS)
     (hsum : SupportedDirectSumsInput B S hS) (h0GFD : Tag0GFDInput B S hS)
     (I : StepInputs B S hS) (hPQ : Supported.PerfectQcohInput B S hS)
     (hsuppT : SupportTriangulatedInput B S hS) : Lemma61Statement B S hS := by
@@ -133,7 +140,8 @@ theorem lemma61Statement_of_lemma_6_1 (h08F3 : Tag08F3Input B S hS)
     have h0 : IsZero ((ιZ X Set.univ).obj F) :=
       hG.2 _ F.obj.property fun n g => (forall_shift_hom_eq_zero_iff X Set.univ G' F n).1 (hF n) g
     exact IsZero.of_full_of_faithful_of_isZero (ιZ X Set.univ) F h0
-  have key := Properness.lemma_6_1 X Set.univ h08F3 hsum h0GFD I hPQ hXqc hZ hXqs isClosed_univ
+  have key := Properness.exists_isGE_iff_hom_shift_eq_zero X Set.univ h08F3 hsum h0GFD I hPQ hXqc hZ
+      hXqs isClosed_univ
     (by rw [Set.compl_univ]; exact isCompact_empty) G' hGc hGg E'
   have hge : (∃ a : ℤ, E.IsGE a) ↔ ∃ a : ℤ, (stdT X Set.univ).IsGE E' a :=
     exists_congr fun a => (stdT_isGE_iff X Set.univ E' a).symm
@@ -205,10 +213,10 @@ end Box
 
 /-- **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`), **GL26's proof, conditional on
 Theorem 1.3 and Lemma 5.4** (hypotheses `h13`, `h54`; module docstring); Lemma 6.1 is
-`lemma61Statement_of_lemma_6_1`.  Let
+`exists_isGE_iff_forall_shift_hom_eq_zero`.  Let
 `S'` be a Noetherian algebraic space, `f_i : Y_i ⟶ S'` proper and `E ∈ D_qc(Y₁ ×_{S'} Y₂)`
 pseudo-coherent.  If `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`, then `E` is `p₁`-perfect. -/
-theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isRelativelyPerfect_of_transformOver_preserves_dbCoh (hZ : B.Contains (⊤_ Scheme.{u}))
     (h13 : IsRelativelyPerfectTFAEStatement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
     (hsum : Supported.SupportedDirectSumsInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
     (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
@@ -231,7 +239,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
     {E : D B S hS (pullback f₁ f₂)} (hEq : Dqc _ E) (hEpc : IsPseudoCoherent _ E)
     (h2 : ∀ A : D B S hS Y₁, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ E).obj A)) :
     IsRelativelyPerfect (pullback.fst f₁ f₂) E := by
-  have h61 := lemma61Statement_of_lemma_6_1 h08F3 hsum h0GFD I hPQs hsuppT
+  have h61 := exists_isGE_iff_forall_shift_hom_eq_zero h08F3 hsum h0GFD I hPQs hsuppT
   have hY₁ : IsNoetherianSpace hZ Y₁ := isNoetherianSpace_of_isProperHom hN hZ f₁ hS' hf₁
   have hY₂ : IsNoetherianSpace hZ Y₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hP : IsNoetherianSpace hZ (pullback f₁ f₂) :=
@@ -256,7 +264,8 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
   have hG₁p : Perf Y₁ (qcObj G₁) := (h09M8 hZ Y₁ hY₁.1 hY₁.2.1 G₁).1 hG₁.1
   -- `G₁^∨ ⊗^L A ∈ D^b_coh(Y₁)`, hence `Φ_E(G₁^∨ ⊗^L A) ∈ D^b_coh(Y₂)`
   have hA' : DbCoh Y₁ (tensorObj (dual (qcObj G₁)) A) :=
-    ⟨(Perfectness.proposition_3_12_1_2 hPq h08F5 hGEt hLEt hY₁.1 (perf_dual hG₁p)).2 A hA.1,
+    ⟨(Perfectness.hasFiniteFlatDimension_of_perf hPq h08F5 hGEt hLEt hY₁.1 (perf_dual hG₁p)).2 A
+        hA.1,
       hpt _ A (perf_dual hG₁p) hA.2⟩
   have hΦ := h2 _ hA'
   -- `R(p₂)_* R𝓗om(Lp₁^*G₁, M) ≅ Φ_E(G₁^∨ ⊗^L A)` is bounded below
@@ -277,8 +286,9 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), the statement of the paper,
 **conditional on Theorem 1.3 and Lemma 5.4** for the implication (2) ⇒ (1)
-(`proposition_6_8_mpr`); (1) ⇒ (2) is `proposition_6_8_mp`. -/
-theorem proposition_6_8
+(`isRelativelyPerfect_of_transformOver_preserves_dbCoh`); (1) ⇒ (2) is
+`transformOver_preserves_dbCoh_of_isRelativelyPerfect`. -/
+theorem isRelativelyPerfect_iff_transformOver_preserves_dbCoh
     (h13 : IsRelativelyPerfectTFAEStatement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
     (hsum : Supported.SupportedDirectSumsInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
     (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
@@ -299,9 +309,11 @@ theorem proposition_6_8
     (h0AEC : Supported.Tag0AECInput B S hS) (h0AED : Supported.Tag0AEDInput B S hS)
     (h09M8 : LP26.Tag09M8Input B S hS) : Proposition68Statement B S hS := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hf₂ E hEq hEpc
-  exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso
+  exact ⟨fun hrel => transformOver_preserves_dbCoh_of_isRelativelyPerfect h08F4 h08F5 h08H4 h08IK
+      hPq h08HP h073B hqcs hiso
       hle hpt hN h08GK hps hft hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc hrel,
-    proposition_6_8_mpr hZ h13 h08F3 hsum h0GFD I hPQs (h54 hZ) h08F4 h08F5 h08H4 h08IK hPq h08HP
+    isRelativelyPerfect_of_transformOver_preserves_dbCoh hZ h13 h08F3 hsum h0GFD I hPQs (h54 hZ)
+        h08F4 h08F5 h08H4 h08IK hPq h08HP
       h073B hqcs hiso hle hpt hN h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED h09M8 f₁ f₂ hS' hf₁ hf₂
       hEq hEpc⟩
 

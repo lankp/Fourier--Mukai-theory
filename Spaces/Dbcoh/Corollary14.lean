@@ -27,17 +27,21 @@ projections.  For `E ∈ D^-_coh(Y₁ ×_S Y₂)` the following are equivalent:
   Theorem 1.3**.
 * `isRelativelyPerfect_snd_iff_transformOver_preserves_perf`: the `p₂` half ("`p₂`-perfect iff
   `Φ_E(Perf) ⊆ Perf`"), from
-  Proposition 6.2, which is proved (`Properness.proposition_6_2`); Theorem 1.3 is not used.
+  Proposition 6.2, which is proved (`Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`);
+  Theorem 1.3 is not used.
 
 ## Proof
 
-* `p₁`: GL26 Proposition 6.8 (`prop:preservation_of_dbcoh`; `proposition_6_8`, whose converse
+* `p₁`: GL26 Proposition 6.8 (`prop:preservation_of_dbcoh`;
+  `isRelativelyPerfect_iff_transformOver_preserves_dbCoh`, whose converse
   uses Theorem 1.3 and Lemma 5.4).
 * `p₂`, (1) ⇒ (2): `E` is `p₂`-quasi-perfect (GL26 Lemma 5.7,
-  `Properness.lemma_5_7_of_proposition_3_12`; the proved half of Proposition 6.2), so
+  `Properness.isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded`; the proved half of
+  Proposition 6.2), so
   `Φ_E(Perf) ⊆ Perf` (Proposition 5.6, (1) ⇒ (2)).
 * `p₂`, (2) ⇒ (1): `E` is `p₂`-quasi-perfect (Proposition 5.6, (2) ⇒ (1), with Lemma 5.4), hence
-  `p₂`-perfect by Proposition 6.2, "⇐" (`Properness.proposition_6_2_mpr`).
+  `p₂`-perfect by Proposition 6.2, "⇐"
+  (`Properness.isRelativelyPerfect_of_isQuasiPerfect_of_dminusCoh`).
 
 The step "`Φ_E(D^b_coh) ⊆ D^b_coh` ⇒ `p₁`-perfect" (Proposition 6.8, "⇐") uses Theorem 1.3,
 (2) ⇒ (1), and Lemma 5.4, proved in `SpacesVerified`; Corollary 1.4 as printed is
@@ -50,11 +54,13 @@ The step "`Φ_E(D^b_coh) ⊆ D^b_coh` ⇒ `p₁`-perfect" (Proposition 6.8, "⇐
 
 `h13` (see above); `h54 : BoxGeneration.Lemma54Statement` and
 `h312 : Properness.Proposition312_3_1Statement` (proved in `SpacesVerified`); the AxiomMath
-inputs of `proposition_6_8`, of Lemma 5.7 and of `QuasiPerfectRest.proposition_5_6`.
+inputs of `isRelativelyPerfect_iff_transformOver_preserves_dbCoh`, of Lemma 5.7 and of
+`QuasiPerfectRest.isQuasiPerfect_snd_iff_perf_transformOver_obj`.
 
 ## Non-vacuity
 
-`Spaces/Dbcoh/NonVacuity.lean` (`nonVacuity_lemma_6_14`: the zero kernel lies in `D^-_coh`).
+`Spaces/Dbcoh/NonVacuity.lean` (`nonVacuity_fibreTransform_preserves_dbCoh_and_perf`: the zero
+kernel lies in `D^-_coh`).
 -/
 
 noncomputable section
@@ -129,10 +135,12 @@ theorem transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect (hZ : B.Contai
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hP := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   have hEpc : IsPseudoCoherent _ E := isPseudoCoherent_of_dminusCoh h08IKp hZ hP hE
-  exact ⟨fun hrel => proposition_6_8_mp h08F4 h08F5 h08H4 h08IK hPq h08HP h073B hqcs hiso
+  exact ⟨fun hrel => transformOver_preserves_dbCoh_of_isRelativelyPerfect h08F4 h08F5 h08H4 h08IK
+      hPq h08HP h073B hqcs hiso
       hle hpt hN h08GK hps hft hZ f₁ f₂ hS' hf₁ hf₂ (dqc_of_dminusCoh hE) hEpc hrel,
-    fun hrel => QuasiPerfectRest.proposition_5_6_mp f₁ f₂ hpp
-      (lemma_5_7_of_proposition_3_12 h312 h08IKp h08GK hps hft hpt h08FA h08F5 h08FAb hPq h08IN hO
+    fun hrel => QuasiPerfectRest.perf_transformOver_obj_of_isQuasiPerfect_snd f₁ f₂ hpp
+      (isQuasiPerfect_of_isRelativelyPerfect_of_perfOfTensorPointBounded h312 h08IKp h08GK hps hft
+          hpt h08FA h08F5 h08FAb hPq h08IN hO
         hLE hGE hGEt hLEt hZ (pullback.snd f₁ f₂) hY₂ hP (isProperHom_snd hf₁) hEpc hrel)⟩
 
 variable (h62 : Proposition62Statement (B := B) (S := S) (hS := hS))
@@ -148,7 +156,8 @@ include h62 h54 h06 hsuppT h08F3 h0GFD h0AEC h0AED h09M8 h09JB h073B2 hsrc h08F5
 /-- **Corollary 1.4, the `p₂` half** (`cor:preservation`): for a Noetherian algebraic space `S'`,
 proper `f_i : Y_i ⟶ S'` and `E ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, `E` is `p₂`-perfect iff
 `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`.  From Proposition 6.2 (`h62 : Properness.Proposition62Statement`,
-proved by `Properness.proposition_6_2`) and Proposition 5.6 (`h54`, Lemma 5.4, is proved in
+proved by `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`) and Proposition 5.6 (`h54`,
+Lemma 5.4, is proved in
 `SpacesVerified`): `p₂`-perfect ⇔ `p₂`-quasi-perfect ⇔ `Φ_E(Perf) ⊆ Perf`. -/
 theorem isRelativelyPerfect_snd_iff_transformOver_preserves_perf (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
@@ -160,7 +169,8 @@ theorem isRelativelyPerfect_snd_iff_transformOver_preserves_perf (hZ : B.Contain
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂
   have hP := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f₁ f₂) hY₂ (isProperHom_snd hf₁)
   exact ((h62 hZ (pullback.snd f₁ f₂) hY₂ hP (isProperHom_snd hf₁) E hE).1).trans
-    (QuasiPerfectRest.proposition_5_6 f₁ f₂ hZ h06 h08F5 h08FA h08IN h09JB h09M8 hPq hpp h073B
+    (QuasiPerfectRest.isQuasiPerfect_snd_iff_perf_transformOver_obj f₁ f₂ hZ h06 h08F5 h08FA h08IN
+        h09JB h09M8 hPq hpp h073B
       h073B2 hsrc hsuppT h08F3 h0AEC h0AED h0GFD (h54 hZ) hS'.1 hS'.2.1 hY₁.1 hY₁.2.1 hY₂.1
       hY₂.2.1 E (dqc_of_dminusCoh hE))
 
@@ -188,11 +198,13 @@ theorem isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_t
       h08IKp hPq h08HP h073B hqcs
     hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hf₁
     hf₂ hE
-  refine ⟨proposition_6_8 h13 h08F3 hsum h0GFD I hPQs h54 h08F4 h08F5 h08H4 h08IK hPq h08HP
+  refine ⟨isRelativelyPerfect_iff_transformOver_preserves_dbCoh h13 h08F3 hsum h0GFD I hPQs h54
+      h08F4 h08F5 h08H4 h08IK hPq h08HP
     h073B hqcs hiso hle hpt hN h08GK hps hft h08I3 hpp hGEt hLEt h06 hsuppT h0AEC h0AED
     h09M8 hZ f₁ f₂ hS' hf₁ hf₂ E hEq hEpc, hmp.2, fun h => ?_⟩
   refine ((h13 hZ (pullback.snd f₁ f₂) hY₂ hP (isProperHom_snd hf₁) E hEq hEpc).out 3 1).1 ?_
-  exact (QuasiPerfectRest.proposition_5_6 f₁ f₂ hZ h06 h08F5 h08FA h08IN h09JB h09M8 hPq hpp
+  exact (QuasiPerfectRest.isQuasiPerfect_snd_iff_perf_transformOver_obj f₁ f₂ hZ h06 h08F5 h08FA
+      h08IN h09JB h09M8 hPq hpp
     h073B h073B2 hsrc hsuppT h08F3 h0AEC h0AED h0GFD (h54 hZ) hS'.1 hS'.2.1 hY₁.1 hY₁.2.1 hY₂.1
     hY₂.2.1 E hEq).2 h
 

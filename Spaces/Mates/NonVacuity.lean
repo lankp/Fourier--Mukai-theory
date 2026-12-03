@@ -10,7 +10,7 @@ algebraic spaces (`Spaces/Mates/Qcqs.lean`, `Spaces/Mates/BaseChange.lean`).
 
 * The category `Sp` of quasi-compact quasi-separated algebraic spaces is not empty: over an
   affine, locally Noetherian base scheme `S` (e.g. `Spec k`) it contains the base space
-  (`baseSp`).  `lemma_2_13` carries no hypothesis besides its two tagged inputs, and `D_qc(X)`
+  (`baseSp`).  `dqcPullPushData` carries no hypothesis besides its two tagged inputs, and `D_qc(X)`
   contains a zero object (`Spaces.Dqc_of_isZero`).
 * For every `X` in `Sp`, the identity square on `X` is fibered (`isPullback_id`), its edge
   `q = 𝟙` is étale (AxiomMath's `isEtale_of_isIso`), and it is Tor independent (`torIndep_id`,
@@ -83,7 +83,7 @@ variable (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
 include h08IR hA hTF hTS in
 /-- **Lemma 7.19 applies**: the identity square on any object of `Sp`. -/
 theorem isIso_theta_of_isEtale_id :
-    IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback (isPullback_id X))) :=
+    IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback (isPullback_id X))) :=
   isIso_theta_of_isEtale h08F4 h08FA h08IR hA hTF hTS (isPullback_id X) (isEtale_id X)
 
 include h08IR hA hTF in
@@ -91,8 +91,8 @@ include h08IR hA hTF in
 and (2). -/
 theorem torIndep_and_isIso_theta_and_isIso_upperTimesXi_id :
     TorIndep (𝟙 X : X ⟶ X).hom (𝟙 X : X ⟶ X).hom ∧
-      IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback (isPullback_id X))) ∧
-      IsIso ((lemma_2_13 hZ h08F4 h08FA).xi (commSq_of_isPullback (isPullback_id X))
+      IsIso ((dqcPullPushData hZ h08F4 h08FA).theta (commSq_of_isPullback (isPullback_id X))) ∧
+      IsIso ((dqcPullPushData hZ h08F4 h08FA).xi (commSq_of_isPullback (isPullback_id X))
         (upperTimesAdj h08F4 h08FA h0E55 (𝟙 X)) (upperTimesAdj h08F4 h08FA h0E55 (𝟙 X))) :=
   ⟨torIndep_id X hTF,
     isIso_theta_of_torIndep h08F4 h08FA h08IR hA (isPullback_id X) (torIndep_id X hTF),

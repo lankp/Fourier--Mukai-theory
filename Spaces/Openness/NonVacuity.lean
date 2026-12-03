@@ -41,14 +41,17 @@ satisfiable.
   `isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase`,
   `isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq`): Setup 2.20
   is satisfiable and the zero kernel lies in `D^b_coh` and in `D^-_coh`
-  (`Dbcoh.nonVacuity_lemma_6_14`); the open subspace `Locus.openSubspace W hW` is defined for
+  (`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`); the open subspace
+  `Locus.openSubspace W hW` is defined for
   every open `W ⊆ |S'|` (e.g. `W = |S'|`).  The premises
   `Statements.FibreRepresentativeIndependenceStatement`,
   `Statements.FMLociIsOpenStatement`, `Statements.FMLociBaseChangeStatement` are GL26 Lemma 12.2,
   Theorem 12.3, Corollary 12.4.
-* **Remark 2.7, the case of `D_qc`** (`remark_2_7_dqc`, `isPseudoCoherent_push_of_isProper`,
+* **Remark 2.7, the case of `D_qc`** (`isRelPerfOver_of_isEquivalenceOn_dqc`,
+  `isPseudoCoherent_push_of_isProper`,
   `ProperPushforwardMinusCohInput`): proper morphisms exist (identities), the zero kernel lies in
-  `D^-_coh` (`Dbcoh.nonVacuity_lemma_6_14`), and "`Φ_K` induces an equivalence on `D_qc`" is
+  `D^-_coh` (`Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`), and
+  "`Φ_K` induces an equivalence on `D_qc`" is
   satisfiable for a functor (`Statements.isEquivalenceOn_id`); no kernel inducing an equivalence
   is constructed here.  The premises `Dbcoh.RelativelyPerfectIffPreservesStatement`,
   `Dbcoh.Lemma61Statement` are
@@ -63,7 +66,7 @@ satisfiable.
   (`Statements.isEquivalenceOn_id`).  The two hypotheses of `loci_eq_compl_of_cones` on the fibre
   transforms are what the first half of GL26's proof of Theorem 12.3 establishes for the cones of
   the unit and the counit; no instance of them is constructed here.  The premise
-  `Points.lemma_2_9Statement` is GL26 Lemma 2.9.
+  `Points.SuppEqDerivedFibreSupportStatement` is GL26 Lemma 2.9.
 * **Theorem 12.3** (`isOpen_FMLocus_and_isOpen_fmLocus`, `fibre_iff_isIso_pull_unit`): Setup 2.20 is
   satisfiable; the
   zero kernel lies in `D_qc`, is pseudo-coherent, relatively perfect over each `Y_i`
@@ -116,7 +119,7 @@ theorem fFOrEquivOn_fibreTransform_iff_of_point_eq_nonVacuity {S' Y₁ Y₂ : Al
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     {K : D B S hS (pullback f₁ f₂)} (hK : IsZero K) :
     Dqc _ K ∧ IsPseudoCoherent _ K ∧ IsRelPerfOverFst f₁ f₂ K ∧ IsRelPerfOverSnd f₁ f₂ K :=
-  have h := nonVacuity_lemma_6_14 f₁ f₂ hK
+  have h := nonVacuity_fibreTransform_preserves_dbCoh_and_perf f₁ f₂ hK
   ⟨h.2.1.1.2, h.2.1.2, h.2.2.1, h.2.2.2⟩
 
 /-- **Non-vacuity of Proposition 10.11 (1)**: an identity morphism is quasi-affine, flat and

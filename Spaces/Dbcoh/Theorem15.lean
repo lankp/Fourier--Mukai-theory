@@ -27,10 +27,14 @@ The analogous statement holds for `Y₂` in place of `Y₁`.
 each with flatness of the other morphism
 only) and `isRelPerfOver_baseChangeKernel_tfae` (both, as stated).  As in GL26, the theorem is
 Theorem 6.16
-(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`, `thm_6_16_fst`,
-`thm_6_16_snd`: its items (1), (5), (6)) combined with Corollary 6.18
-(`cor:noetherian_base_change_for_relative_perfectness`, `corollary_6_18_fst`,
-`corollary_6_18_snd`) for (1) ⇒ (2); (2) ⇒ (3) because the spectrum of a field is a Noetherian
+(`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`,
+`isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
+`isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae`: its items (1), (5), (6)) combined with
+Corollary 6.18
+(`cor:noetherian_base_change_for_relative_perfectness`,
+`isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
+`isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace`) for (1) ⇒ (2); (2) ⇒ (3) because the
+spectrum of a field is a Noetherian
 algebraic space and every point has a representative.
 
 `Y₁ ×_S T` is `pullback f₁ t`, `Y₁ ×_S Y₂ ×_S T` is the vertex
@@ -41,9 +45,11 @@ difference.
 
 ## Hypotheses
 
-Those of `thm_6_16_fst`, `thm_6_16_snd` (`Spaces/Dbcoh/Theorem616.lean`): the statements `h44` (GL26 Lemma 4.4),
+Those of `isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae`,
+`isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae` (`Spaces/Dbcoh/Theorem616.lean`): the
+statements `h44` (GL26 Lemma 4.4),
 `h312`, `h312c` (GL26 Proposition 3.12) proved in `SpacesVerified`, `h62` (GL26 Proposition 6.2,
-proved: `Properness.proposition_6_2`), and tagged AxiomMath inputs.
+proved: `Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh`), and tagged AxiomMath inputs.
 
 ## Non-vacuity
 
@@ -118,11 +124,13 @@ theorem isRelPerfOverFst_baseChangeKernel_tfae (hS' : IsNoetherianSpace hZ S') (
           IsSurjective B S hS t.hom ∧
           IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] := by
-  have h := thm_6_16_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc
+  have h := isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae hZ h08F4 h08F5 hex hsupp hempty h08FA
+      h08FAb h08IR h08IN h073B h073B2 hsrc
     h44 htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
     hLEt hF hpp h08H4 hS' hf₁ hf₂ hfl₂ hK
   tfae_have 1 → 2 := fun h₁ _ t hT =>
-    corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B h073B2 hsrc h44 htor hsymm hN
+    isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ
+        h073B h073B2 hsrc h44 htor hsymm hN
       hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ h₁
   tfae_have 2 → 3 := fun h₂ p _ => (exists_represents p).imp fun x hx =>
     ⟨hx, h₂ _ x.hom (isNoetherianSpace_space hqs hZ x)⟩
@@ -151,11 +159,13 @@ theorem isRelPerfOverSnd_baseChangeKernel_tfae (hS' : IsNoetherianSpace hZ S') (
           IsSurjective B S hS t.hom ∧
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] := by
-  have h := thm_6_16_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc
+  have h := isRelPerfOverSnd_baseChangeKernel_quasiAffine_tfae hZ h08F4 h08F5 hex hsupp hempty h08FA
+      h08FAb h08IR h08IN h073B h073B2 hsrc
     h44 htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
     hLEt hF hpp h08H4 hS' hf₁ hfl₁ hf₂ hK
   tfae_have 1 → 2 := fun h₁ _ t hT =>
-    corollary_6_18_snd h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ h073B h073B2 hsrc h44 htor hsymm hN
+    isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace h08F4 h08F5 h08FA h08FAb h08IR h08IN hZ
+        h073B h073B2 hsrc h44 htor hsymm hN
       hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ h₁
   tfae_have 2 → 3 := fun h₂ p _ => (exists_represents p).imp fun x hx =>
     ⟨hx, h₂ _ x.hom (isNoetherianSpace_space hqs hZ x)⟩

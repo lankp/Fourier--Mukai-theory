@@ -63,7 +63,8 @@ containing `G` is all of `T`.
   `Type v₁`-small coproducts), and `⟨G⟩‾` is formed with `Type v₁`-small coproducts.
 * The converse direction depends on Stacks 09SN, here the hypothesis `Tag09SN C`, with
   AxiomMath's `IsCompactObject` replaced by `IsCompactAb` (see `Prelim/Stacks09SN.lean`); it
-  is discharged in `Spaces.Stacks.lemma_2_4`, whose docstring records the differences from
+  is discharged in `Spaces.Stacks.isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb`,
+  whose docstring records the differences from
   the paper.
 -/
 
@@ -169,7 +170,8 @@ with small (`Type v₁`-indexed) coproducts satisfying Stacks 09SN, and `G` a co
 (`RelativeWeakApprox.IsCompactAb`).  Then `G` compactly generates `C` (zero detection by
 the shifts of `G`, `IsPaperGenerator G`) if and only if `⟨G⟩‾ = C`.
 
-The comparison with the paper is recorded at `Spaces.Stacks.lemma_2_4`. -/
+The comparison with the paper is recorded at
+`Spaces.Stacks.isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb`. -/
 @[paper GL26 "lem:localizing_iff_cpt_gen" "Stacks 09SN as a hypothesis"]
 theorem isPaperGenerator_iff_localizingClosure_eq_top [HasCoproducts.{v₁} C] (h09SN : Tag09SN C)
     {G : C} (hG : IsCompactAb G) :

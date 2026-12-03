@@ -10,10 +10,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 (`sec:perfectness`), for a representative `i : Spec k ⟶ X` of a point of a quasi-separated
 algebraic space `X` (`Statements.Representative`):
 
-* **Lemma 3.1** (`lem:23`): `Ri_*E ∈ D^b_qc(X)` for every `E ∈ D^b_qc(Spec k)` (`lemma_3_1`);
-  in particular `Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` (`lemma_3_1_structureSheaf`).
+* **Lemma 3.1** (`lem:23`): `Ri_*E ∈ D^b_qc(X)` for every `E ∈ D^b_qc(Spec k)`
+  (`dbqc_push_representative`);
+  in particular `Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` (`dbqc_push_representative_unitD`).
 * **Lemma 3.3** (`lem:34`): if `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` then
-  `Li^*E ∈ D^b_qc(Spec k)` (`lemma_3_3`).
+  `Li^*E ∈ D^b_qc(Spec k)` (`dbqc_pull_representative_of_dbqc_tensorObj_push`).
 
 ## Proofs
 
@@ -280,7 +281,8 @@ variable {X : AlgebraicSpaces B S hS}
 
 The proof: `i` is affine (Stacks 09TF), and `Ri_*` maps `D^b_qc` into `D^b_qc` along an affine
 morphism. -/
-theorem lemma_3_1 (h08FA : Tag08FAInput B S hS) (hLE : AffinePushforwardLEInput B S hS)
+theorem dbqc_push_representative (h08FA : Tag08FAInput B S hS) (hLE : AffinePushforwardLEInput B S
+    hS)
     (hGE : PushforwardGEInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X)
     {E : D B S hS x.space} (hE : Dbqc x.space E) : Dbqc X ((push x.hom).obj E) :=
@@ -293,12 +295,12 @@ theorem dbqc_unitD (hO : QuasiPerfect.StructureSheafQcohInput B S hS)
 
 /-- **Lemma 3.1** (`lem:23`) for `E = 𝒪_{Spec k}`, the case GL26 uses afterwards:
 `Ri_*𝒪_{Spec k} ∈ D^b_qc(X)`. -/
-theorem lemma_3_1_structureSheaf (h08FA : Tag08FAInput B S hS)
+theorem dbqc_push_representative_unitD (h08FA : Tag08FAInput B S hS)
     (hLE : AffinePushforwardLEInput B S hS) (hGE : PushforwardGEInput B S hS)
     (hO : QuasiPerfect.StructureSheafQcohInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (x : Representative X) :
     Dbqc X ((push x.hom).obj (unitD x.space)) :=
-  lemma_3_1 h08FA hLE hGE hZ hXqs x (dbqc_unitD hO x.space)
+  dbqc_push_representative h08FA hLE hGE hZ hXqs x (dbqc_unitD hO x.space)
 
 end Lemma31
 
@@ -331,7 +333,8 @@ def projectionIso (h08IN : BaseChange.Tag08INInput B S hS)
 The proof is GL26's: the
 projection formula gives `Ri_*Li^*E ∈ D^b_qc(X)`, and `Ri_*` reflects boundedness on `D_qc` since
 `i` is affine. -/
-theorem lemma_3_3 (h08F4 : Tag08F4Input B S hS) (h08IN : BaseChange.Tag08INInput B S hS)
+theorem dbqc_pull_representative_of_dbqc_tensorObj_push (h08F4 : Tag08F4Input B S hS) (h08IN :
+    BaseChange.Tag08INInput B S hS)
     (hcons : Conservative.AffinePushforwardConservativeInput B S hS)
     (hLE : AffinePushforwardLEInput B S hS) (hGE : PushforwardGEInput B S hS)
     (hO : QuasiPerfect.StructureSheafQcohInput B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))

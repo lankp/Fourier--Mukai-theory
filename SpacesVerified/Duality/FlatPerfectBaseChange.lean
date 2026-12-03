@@ -256,7 +256,7 @@ theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect_of_isQuasiAffine
     RingedSite.IsPerfect.of_iso _ hjC
       (@asIso _ _ _ _ _ hbc)
   have hv'qa : Statements.IsQuasiAffineHom v' :=
-    Points.lemma_2_19 hZ hVN.2.1 Y₀ hY₀ v'
+    Points.isQuasiAffineHom_of_isQuasiAffine hZ hVN.2.1 Y₀ hY₀ v'
   have hu'qa : Statements.IsQuasiAffineHom u' :=
     IsQuasiAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom B S hS sql).flip hv'qa
   have hu'qc : IsQuasiCompact B S hS u'.hom :=

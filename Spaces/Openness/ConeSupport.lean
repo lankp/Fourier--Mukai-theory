@@ -37,7 +37,7 @@ with `Li^*C ≇ 0` for a representative `i` of `q`), which is `Supp(C)` by Lemma
 
 ## Premise
 
-`h29 : Points.lemma_2_9Statement` (GL26 Lemma 2.9, proved in `SpacesVerified`).
+`h29 : Points.SuppEqDerivedFibreSupportStatement` (GL26 Lemma 2.9, proved in `SpacesVerified`).
 
 ## Relation to GL26
 
@@ -119,7 +119,7 @@ end Supports
 
 section Vanishing
 
-variable (h29 : Points.lemma_2_9Statement B S hS)
+variable (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS)
   (h08IK : Tag08IKInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)
@@ -152,7 +152,7 @@ theorem isZero_pull_fst_iff (hf : IsProperHom f) {C : D B S hS Y} (hCq : Dqc Y C
     have h₂ : IsZero ((pull (pullback.lift y.hom g hyg ≫ pullback.fst f x.hom)).obj C) :=
       (isZero_pull_obj _ hz).of_iso ((BaseChange.pullComp B S hS _ _).app C)
     rw [pullback.lift_fst] at h₂
-    exact hne ((Points.lemma_2_9_independent hex hsupp hempty h08F4 C hCq hy).1 h₂)
+    exact hne ((Points.isZero_pull_iff_of_point_eq hex hsupp hempty h08F4 C hCq hy).1 h₂)
   · intro hx
     have hA := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd f x.hom)
       (isNoetherianSpace_space hqs hZ x) (isProperHom_snd hf)
@@ -187,7 +187,7 @@ end Vanishing
 
 section Loci
 
-variable (h29 : Points.lemma_2_9Statement B S hS)
+variable (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS)
   (h08IK : Tag08IKInput B S hS) (hft : CoherentFiniteTypeInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS)
   (hex : Conservative.FlatPullbackExactInput B S hS)

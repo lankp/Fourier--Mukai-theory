@@ -101,7 +101,8 @@ theorem lemma_5_15_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [
       Spaces.Coherence.DplusCoh (baseSpace B S hS)
         ((upperShriek c hf.noetherian_target.1 hf.noetherian_target.2.1).obj
           (zeroQc (baseSpace B S hS))).obj := by
-  obtain ⟨hf, -, ⟨c⟩⟩ := lemma_2_22_hypotheses_satisfiable B S hS (tag06LT B S hS)
+  obtain ⟨hf, -, ⟨c⟩⟩ := nonempty_upperTimes_iso_upperShriek_hypotheses_satisfiable B S hS (tag06LT
+      B S hS)
     (isQuasiCompactOfIsIso B S hS) (universallyClosedOfIsIso B S hS)
     (affineQuasiSeparated B S hS) hZ
   have h0 : Spaces.Coherence.DplusCoh (baseSpace B S hS) (zeroQc (baseSpace B S hS)).obj :=

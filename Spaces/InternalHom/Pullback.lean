@@ -32,11 +32,14 @@ the isomorphisms of Lemma 2.11 and `ρ_f`.
 * `isIso_qcHomPullbackMap_of_isIso`: the reduction of GL26's proof ("it suffices to prove that
   `ρ_f` is an isomorphism"): if `R𝓗om(E, G)` has quasi-coherent cohomology and `ρ_f` is
   invertible at `(E, G)`, the canonical morphism is an isomorphism.
-* **`lemma_2_16_perfect`: case (1)**, from Stacks 0A8A (`Tag0A8AInput`) and Stacks 08I3 out of a
+* **`isIso_qcHomPullbackMap_of_perf`: case (1)**, from Stacks 0A8A (`Tag0A8AInput`) and Stacks 08I3
+  out of a
   perfect object (`Tag08I3PerfectInput`, AxiomMath's
   `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect`).
-* `lemma_2_16_perfect_qcqs`: case (1) with the coherators of Stacks 0CR4 for qcqs `X, Y`.
-* `lemma_2_16_pseudoCoherent_of_isIso`: case (2) given the invertibility of `ρ_f` at `(E, G)`.
+* `isIso_qcHomPullbackMap_coheratorAdj_of_perf`: case (1) with the coherators of Stacks 0CR4 for
+  qcqs `X, Y`.
+* `isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`: case (2) given the invertibility of `ρ_f`
+  at `(E, G)`.
 
 ## Case (2)
 
@@ -50,7 +53,8 @@ The étale-local proof of GL26 also needs AxiomMath's composition law for `ρ`
 (`smallEtaleDerivedPullbackSheafHomMap_comp`), its invertibility along étale maps
 (`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`) and the definition
 `AlgebraicGeometry.Space.HasFiniteTorDimension`, in modules outside the `Spaces` closure.  So case
-(2) is stated here conditionally on that invertibility (`lemma_2_16_pseudoCoherent_of_isIso`), and
+(2) is stated here conditionally on that invertibility
+(`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`), and
 proved in `SpacesVerified` (`isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`); the statement
 as printed is `SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional`.
 
@@ -58,7 +62,7 @@ as printed is `SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional`.
 
 More general than the manuscript: the coherators are data (`adjX`, `adjY`), so the lemma holds for
 every `f : Y ⟶ X` for which they exist; GL26 assumes `X`, `Y` quasi-compact and quasi-separated,
-the case `lemma_2_16_perfect_qcqs`.
+the case `isIso_qcHomPullbackMap_coheratorAdj_of_perf`.
 -/
 
 noncomputable section
@@ -132,10 +136,11 @@ theorem isIso_qcHomPullbackMap_of_isIso (h4 : Tag08F4Input B S hS) (f : Y ⟶ X)
 
 /-- **Lemma 2.16 (1)** (`lem:gortz_wedhorn_internal_hom`, `lem:gortz_wedhorn_internal_hom1`).  Let
 `f : Y ⟶ X` be a morphism of algebraic spaces with coherators `adjX`, `adjY` (they exist for `X`,
-`Y` quasi-compact and quasi-separated, Stacks 0CR4; `lemma_2_16_perfect_qcqs`).  For
+`Y` quasi-compact and quasi-separated, Stacks 0CR4; `isIso_qcHomPullbackMap_coheratorAdj_of_perf`).
+For
 `E ∈ Perf(X)` and `G ∈ D_qc(X)`, the canonical morphism
 `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism. -/
-theorem lemma_2_16_perfect (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
+theorem isIso_qcHomPullbackMap_of_perf (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (f : Y ⟶ X)
     {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)
     {QY : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ QY)
@@ -148,7 +153,8 @@ theorem lemma_2_16_perfect (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput B S 
 `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces, with the coherators of
 Stacks 0CR4 (`coheratorAdj`), `E ∈ Perf(X)` and `G ∈ D_qc(X)`, the canonical morphism
 `Lf^*𝐑𝓗om(E, G) ⟶ 𝐑𝓗om(Lf^*E, Lf^*G)` is an isomorphism. -/
-theorem lemma_2_16_perfect_qcqs (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
+theorem isIso_qcHomPullbackMap_coheratorAdj_of_perf (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput
+    B S hS)
     (h08I3 : Tag08I3PerfectInput B S hS) (h0CR4 : Tag0CR4Input B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) (f : Y ⟶ X)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
@@ -156,14 +162,14 @@ theorem lemma_2_16_perfect_qcqs (h4 : Tag08F4Input B S hS) (h0A8A : Tag0A8AInput
     (E G : (Dqc X).FullSubcategory) (hE : Perf X E.obj) :
     IsIso (qcHomPullbackMap h4 f (coheratorAdj h0CR4 hZ X hXqc hXqs)
       (coheratorAdj h0CR4 hZ Y hYqc hYqs) E G) :=
-  lemma_2_16_perfect h4 h0A8A h08I3 f _ _ E G hE
+  isIso_qcHomPullbackMap_of_perf h4 h0A8A h08I3 f _ _ E G hE
 
 /-- **Lemma 2.16 (2)** (`lem:gortz_wedhorn_internal_hom2`), conditional on `ρ_f`: for `E`
 pseudo-coherent and `G ∈ D^+_qc(X)` (Stacks 0A8A puts `R𝓗om(E, G)` in `D_qc(X)`), the canonical
 morphism is an isomorphism as soon as `ρ_f` is invertible at `(E, G)`.  GL26 deduces that
 invertibility from `f` having finite Tor dimension (Görtz–Wedhorn, Prop. 22.70, after reduction to
 schemes); that step is not formalized (module docstring), so this is **not** case (2). -/
-theorem lemma_2_16_pseudoCoherent_of_isIso (h4 : Tag08F4Input B S hS)
+theorem isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso (h4 : Tag08F4Input B S hS)
     (h0A8A : Tag0A8AInput B S hS) (f : Y ⟶ X)
     {QX : D B S hS X ⥤ (Dqc X).FullSubcategory} (adjX : (Dqc X).ι ⊣ QX)
     {QY : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ QY)

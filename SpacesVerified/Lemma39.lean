@@ -496,13 +496,13 @@ theorem proposition_3_12_4someclosed_1_unconditional (hZ : B.Contains (⊤_ Sche
 
 /-- **Proposition 3.12, the other closed-point variant ⇒ (1)** (`prop:perfectness4_any_closed` ⇒
 `prop:perfectness1`), unconditional: if every representative of every closed point has a bounded
-derived fibre, `E` is perfect (via `proposition_3_12_4closed_4someclosed`). -/
+derived fibre, `E` is perfect (via `fibreBoundedSomeClosed_of_fibreBoundedClosed`). -/
 theorem proposition_3_12_4closed_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedClosed X E) : Spaces.Perf X E :=
   proposition_3_12_4someclosed_1_unconditional hZ hXqc hXqs hE hpc
-    (Perfectness.proposition_3_12_4closed_4someclosed h)
+    (Perfectness.fibreBoundedSomeClosed_of_fibreBoundedClosed h)
 
 /-- **Non-vacuity of Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`) and of the closed-point
 variants of Proposition 3.12: a represented affine space `X = h_{T₀}` with a point `z` is

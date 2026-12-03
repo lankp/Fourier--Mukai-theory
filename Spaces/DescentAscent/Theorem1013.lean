@@ -88,7 +88,8 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
   (h32 : Conservative.Lemma32Statement B S hS) (hfl : IsFlatIdInput B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
-  (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
+  (h29 : Points.SuppEqDerivedFibreSupportStatement B S hS) (hfin :
+      Points.ClosedPointFiniteTypeStatement B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 

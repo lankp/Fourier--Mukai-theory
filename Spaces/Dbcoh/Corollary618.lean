@@ -17,9 +17,11 @@ along `t`.  Let `K ∈ D_qc(Y₁ ×_S Y₂)` be relatively perfect over `Y₁` (
 
 ## What is proved
 
-* `corollary_6_18_fst`, `corollary_6_18_snd`: **Corollary 6.18**, as stated in GL26, over `Y₁`
+* `isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
+  `isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace`: **Corollary 6.18**, as stated in GL26,
+  over `Y₁`
   and over `Y₂`.
-* `corollary_6_18 : Statements.corollary_6_18Statement B S hS`, the statement of
+* `isRelPerfOver_baseChangeKernel_of_isNoetherianSpace : Statements.IsRelPerfOverBaseChangeKernelStatement B S hS`, the statement of
   `Spaces/Statements/Main.lean`, the special case with `f₁`, `f₂` both proper and flat and `K ∈ D^b_coh`.
 * `isRelPerfOverFst_baseChangeKernel_of_cover`, `isRelPerfOverSnd_baseChangeKernel_of_cover`:
   relative perfectness of the base-changed kernel is local on `T` for flat surjective morphisms
@@ -31,7 +33,8 @@ along `t`.  Let `K ∈ D_qc(Y₁ ×_S Y₂)` be relatively perfect over `Y₁` (
 
 As in GL26, choose an étale surjective `s : U ⟶ T` from an affine scheme
 (`RelPerfect.exists_affine_etale_chart`, Stacks 03H6); `s ≫ t` is quasi-affine by Lemma 2.19
-(`Points.lemma_2_19`), `S` being quasi-separated, and `U` is Noetherian, so `L((s ≫ t)')^*K` is
+(`Points.isQuasiAffineHom_of_isQuasiAffine`), `S` being quasi-separated, and `U` is Noetherian, so
+`L((s ≫ t)')^*K` is
 relatively perfect over `Y_i ×_S U` by the quasi-affine case
 (`isRelPerfOverFst_baseChangeKernel`, `isRelPerfOverSnd_baseChangeKernel`: Theorem 6.16,
 (1) ⇒ (2)).
@@ -46,13 +49,14 @@ Y₁ ×_S Y₂ ×_S U ⟶ Y₁ ×_S Y₂ ×_S T
 
 is cartesian (both cubes have cartesian faces over `Y₁`, `isPullback_cubeMap_fst`) and its lower
 arrow is the base change of `s`, hence flat and surjective; so Proposition 4.6
-(`RelPerfect.prop_4_6`, `prop:relative_perfect_smooth_locality_descent`) applies.
+(`RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`,
+`prop:relative_perfect_smooth_locality_descent`) applies.
 
 ## Hypotheses
 
 `h44 : RelPerfect.Lemma44Statement` (GL26 Lemma 4.4 for quasi-affine morphisms) is proved in
 `SpacesVerified`; in `Spaces` it is a hypothesis.  AxiomMath inputs: those of
-`Spaces/Dbcoh/Lemma614.lean` and of `RelPerfect.prop_4_6`, and
+`Spaces/Dbcoh/Lemma614.lean` and of `RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`, and
 `Supported.AffineQuasiSeparatedInput`.
 
 ## Non-vacuity
@@ -119,7 +123,8 @@ flat topology**: for `s : U ⟶ T` flat and surjective and `K ∈ D_qc(Y₁ ×_{
 `L((s ≫ t)')^*K` is relatively perfect over `Y₁ ×_{S'} U`, then `L(t')^*K` is relatively perfect
 over `Y₁ ×_{S'} T`.
 
-Proposition 4.6 (`RelPerfect.prop_4_6`) for the cartesian square with vertices
+Proposition 4.6 (`RelPerfect.isRelativelyPerfect_of_pull_of_isPullback`) for the cartesian square
+with vertices
 `Y₁ ×_{S'} Y₂ ×_{S'} U`, `Y₁ ×_{S'} Y₂ ×_{S'} T`, `Y₁ ×_{S'} U`, `Y₁ ×_{S'} T`, which is cartesian
 because the faces of the two cubes over `Y₁` are (`isPullback_cubeMap_fst`). -/
 theorem isRelPerfOverFst_baseChangeKernel_of_cover (hsfl : IsFlatHom s)
@@ -141,7 +146,7 @@ theorem isRelPerfOverFst_baseChangeKernel_of_cover (hsfl : IsFlatHom s)
         rw [hq₁, pullbackMapOfComp, pullback.lift_fst]
         exact isPullback_cubeMap_fst f₁ f₂ (s ≫ t))
       (IsPullback.lift_snd _ _ _ _) (isPullback_cubeMap_fst f₁ f₂ t)
-  refine prop_4_6 h08F4 h08F5 hex hsupp hempty _ _ sq
+  refine isRelativelyPerfect_of_pull_of_isPullback h08F4 h08F5 hex hsupp hempty _ _ sq
     (Kernels.isFlat_of_isPullback' ha.flip hsfl)
     (isSurjective_of_isPullback B S hS ha.flip hssurj) (h08F4 _ K hK) ?_
   exact isRelativelyPerfect_of_iso
@@ -170,7 +175,7 @@ theorem isRelPerfOverSnd_baseChangeKernel_of_cover (hsfl : IsFlatHom s)
         rw [hq₁, pullbackMapOfComp, pullback.lift_fst]
         exact isPullback_cubeMap_snd f₁ f₂ (s ≫ t))
       (IsPullback.lift_snd _ _ _ _) (isPullback_cubeMap_snd f₁ f₂ t)
-  refine prop_4_6 h08F4 h08F5 hex hsupp hempty _ _ sq
+  refine isRelativelyPerfect_of_pull_of_isPullback h08F4 h08F5 hex hsupp hempty _ _ sq
     (Kernels.isFlat_of_isPullback' ha.flip hsfl)
     (isSurjective_of_isPullback B S hS ha.flip hssurj) (h08F4 _ K hK) ?_
   exact isRelativelyPerfect_of_iso
@@ -202,7 +207,8 @@ include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN h
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and
 `f₂ : Y₂ ⟶ S'` proper and flat.  If `K` is relatively perfect over `Y₁`, then `L(t')^*K` is
 relatively perfect over `Y₁ ×_{S'} T`.  As stated in GL26. -/
-theorem corollary_6_18_fst (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
+theorem isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace (hS' : IsNoetherianSpace hZ S') (hT :
+    IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : IsRelPerfOverFst f₁ f₂ K) :
     IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) := by
@@ -215,7 +221,7 @@ theorem corollary_6_18_fst (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
     (isRelPerfOverFst_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
       h44 htor hsymm hN f₁ f₂ (s ≫ t) hS'
       (isNoetherianSpace_yonedaSpace_of_isEtale hqs hZ hT U hU s hsét) hf₁ hf₂ hfl₂
-      (Points.lemma_2_19 hZ hS'.2.1 U hqa (s ≫ t)) hK)
+      (Points.isQuasiAffineHom_of_isQuasiAffine hZ hS'.2.1 U hqa (s ≫ t)) hK)
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
   hqs in
@@ -223,7 +229,8 @@ include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN h
 `t : T ⟶ S'` be a morphism of Noetherian algebraic spaces, `f₁ : Y₁ ⟶ S'` proper and flat and
 `f₂ : Y₂ ⟶ S'` proper.  If `K` is relatively perfect over `Y₂`, then `L(t')^*K` is relatively
 perfect over `Y₂ ×_{S'} T`.  As stated in GL26. -/
-theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
+theorem isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace (hS' : IsNoetherianSpace hZ S') (hT :
+    IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : IsRelPerfOverSnd f₁ f₂ K) :
     IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) := by
@@ -236,20 +243,25 @@ theorem corollary_6_18_snd (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpa
     (isRelPerfOverSnd_baseChangeKernel h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
       h44 htor hsymm hN f₁ f₂ (s ≫ t) hS'
       (isNoetherianSpace_yonedaSpace_of_isEtale hqs hZ hT U hU s hsét) hf₁ hfl₁ hf₂
-      (Points.lemma_2_19 hZ hS'.2.1 U hqa (s ≫ t)) hK)
+      (Points.isQuasiAffineHom_of_isQuasiAffine hZ hS'.2.1 U hqa (s ≫ t)) hK)
 
 include h08F4 h08F5 h08FA h08FAb h08IR hIN h073B h073B2 hsrc h44 htor hsymm hN hex hsupp hempty
   hqs in
 /-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated
-(`Statements.corollary_6_18Statement`): for `t : T ⟶ S'` a morphism of Noetherian algebraic spaces
+(`Statements.IsRelPerfOverBaseChangeKernelStatement`): for `t : T ⟶ S'` a morphism of Noetherian
+algebraic spaces
 and `f₁`, `f₂` proper with `f₂` (resp. `f₁`) flat, if `K ∈ D_qc(Y₁ ×_{S'} Y₂)` is relatively
 perfect over `Y₁` (resp. over `Y₂`), then `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T`
-(resp. over `Y₂ ×_{S'} T`) (`corollary_6_18_fst`, `corollary_6_18_snd`). -/
-theorem corollary_6_18 : corollary_6_18Statement B S hS :=
+(resp. over `Y₂ ×_{S'} T`) (`isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace`,
+`isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace`). -/
+theorem isRelPerfOver_baseChangeKernel_of_isNoetherianSpace : IsRelPerfOverBaseChangeKernelStatement
+    B S hS :=
   fun _ _ _ _ _ f₁ f₂ t hS' hT hf₁ hf₂ =>
-    ⟨fun hfl₂ _ _ hK => corollary_6_18_fst h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+    ⟨fun hfl₂ _ _ hK => isRelPerfOverFst_baseChangeKernel_of_isNoetherianSpace h08F4 h08F5 h08FA
+        h08FAb h08IR hIN hZ h073B h073B2 hsrc
         h44 htor hsymm hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hf₂ hfl₂ hK,
-      fun hfl₁ _ _ hK => corollary_6_18_snd h08F4 h08F5 h08FA h08FAb h08IR hIN hZ h073B h073B2 hsrc
+      fun hfl₁ _ _ hK => isRelPerfOverSnd_baseChangeKernel_of_isNoetherianSpace h08F4 h08F5 h08FA
+          h08FAb h08IR hIN hZ h073B h073B2 hsrc
         h44 htor hsymm hN hex hsupp hempty hqs f₁ f₂ t hS' hT hf₁ hfl₁ hf₂ hK⟩
 
 end Corollary
