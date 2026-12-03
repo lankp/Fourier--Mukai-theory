@@ -26,10 +26,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `LP26.PullbackDisjointInput`), as in GL26's proof.
 * `lemma_6_13`: the relative perfectness over both factors and the vanishing of `Φ_{L(t')^*K}`.
 
-## Deviations
+## Implementation notes
 
-Deviation (stronger): `K` is any object of `D(𝒪)` (GL26: `K ∈ D_qc`), and `Φ_{L(t')^*K}(E) ≅ 0`
-is proved for every `E ∈ D(𝒪)` (GL26: `E ∈ D_qc`).
+More general than the manuscript: `K` is any object of `D(𝒪)` (GL26: `K ∈ D_qc`), and
+`Φ_{L(t')^*K}(E) ≅ 0` is proved for every `E ∈ D(𝒪)` (GL26: `E ∈ D_qc`).  The statement as printed
+is its corollary `SpacesVerified.baseChangeKernel_trivial_of_not_mem_image_supp`.
 -/
 
 noncomputable section
@@ -95,7 +96,8 @@ and `x` a representative of `p`, `t = x.hom`.  Then `L(t')^*K` is relatively per
 `Y₁ ×_{S'} Spec(k)` and over `Y₂ ×_{S'} Spec(k)`, and `Φ_{L(t')^*K}(E) ≅ 0` for every
 `E ∈ D(Y₁ ×_{S'} Spec(k))`.  The vanishing `L(t')^*K ≅ 0` is `isZero_baseChangeKernel`.
 
-`K` and `E` range over `D(𝒪)`, not only `D_qc` (module docstring, "Deviations").  Input:
+More general than the manuscript: `K` and `E` range over `D(𝒪)`, not only `D_qc` (module
+docstring, "Implementation notes").  Input:
 `LP26.PullbackDisjointInput` (Stacks 08GF, 04K5). -/
 theorem lemma_6_13 (hdisj : LP26.PullbackDisjointInput B S hS)
     (K : D B S hS (pullback f₁ f₂)) (p : Pts S')

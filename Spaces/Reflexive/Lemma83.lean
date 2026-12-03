@@ -25,7 +25,8 @@ Moreover, if `A ≅ B`, `E` is derived `A`-reflexive iff it is derived `B`-refle
 * `isDerivedReflexive_iff_of_iso` (`Spaces/Reflexive/Basic.lean`): **the last claim**, for every
   algebraic space and every `E`.
 * `lemma_8_3_of_twoImpOne`: the full equivalence (1) ⟺ (2) ⟺ (3) ⟺ (4), given **(2) ⇒ (1)**,
-  which is stated as `lemma_8_3_twoImpOneStatement` and **not proved** (below).
+  which is stated as `lemma_8_3_twoImpOneStatement` and proved in `SpacesVerified`
+  (`lemma_8_3_twoImpOne`; the full lemma as printed is `lemma_8_3_full_unconditional`).
 
 ## Proof
 
@@ -44,16 +45,20 @@ is invertible, and `s` is faithfully flat, so `δ_E` is invertible by **Lemma 2.
 GL26 argues (2) ⇒ (3) and (4) ⇒ (1) through (2) ⇒ (1); here (1) ⇒ (3) and (4) ⇒ (1) are direct,
 and neither uses that `X` is Noetherian except (3) ⇒ (4) (quasi-compactness).
 
-## Not proved: (2) ⇒ (1)
+## (2) ⇒ (1)
 
 GL26 deduces it from Avramov–Iyengar–Lipman, *Reflexivity and rigidity for complexes, II*,
 Proposition 1.3.3, a finiteness argument: given any isomorphism `E ≅ E^{††}` (`(-)^† = R𝓗om(-, A)`),
 `δ_{E^†}` is a split monomorphism `E^† ⟶ E^{†††} ≅ E^†`, and a split-mono endomorphism of a
-pseudo-coherent object of `D(X)` on a quasi-compact space is an isomorphism.  The last step needs
+pseudo-coherent object of `D(X)` on a quasi-compact space is an isomorphism. The last step needs
 module-level finiteness on an affine étale chart (finite-dimensional derived fibres at residue
 fields and the derived Nakayama lemma); AxiomMath's tools for it
-(`exists_isBoundedAboveFiniteFree_etaleModulePullback_iso`, `Spaces/PseudoCoherent/
-AmplitudeFieldPoints.lean`) have `MilnorPatching.Relative` in their import closure.
+(`exists_isBoundedAboveFiniteFree_etaleModulePullback_iso`,
+`Spaces/PseudoCoherent/AmplitudeFieldPoints.lean`) have `MilnorPatching.Relative` in their import
+closure. The proof is in `SpacesVerified` (`lemma_8_3_twoImpOne`), made directly on `X`: the
+triangle identity makes `δ_{E^†}` a split monomorphism, and a split monomorphism `P ⟶ Q` with
+`Q ≅ P` and `P` with coherent cohomology is invertible (cancellation of finite modules on an affine
+étale chart).
 
 ## Rendering
 
@@ -187,9 +192,10 @@ theorem lemma_8_3 {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E 
       (fun n => hE.1.2 n) ⟨hA.1.1.1, fun n => hA.1.2 n⟩ hEb hDb h
   tfae_finish
 
-/-- **Lemma 8.3, (2) ⇒ (1)** (`lem:derived_reflexive_by_covers`), the open part: for `X`
+/-- **Lemma 8.3, (2) ⇒ (1)** (`lem:derived_reflexive_by_covers`), the statement: for `X`
 Noetherian and `E, A ∈ D^b_coh(X)` with `E`, `R𝓗om(E, A)` bounded pseudo-coherent, an isomorphism
-`E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive.  Not proved (module docstring). -/
+`E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive.  Proved in `SpacesVerified`
+(`lemma_8_3_twoImpOne`; module docstring). -/
 def lemma_8_3_twoImpOneStatement : Prop :=
   ∀ (X : AlgebraicSpaces B S hS), IsNoetherianSpace hZ X → ∀ (E A : D B S hS X),
     DbCoh X E → DbCoh X A → IsBoundedPseudoCoherent E →

@@ -38,28 +38,27 @@ the isomorphisms of Lemma 2.11 and `ρ_f`.
 * `lemma_2_16_perfect_qcqs`: case (1) with the coherators of Stacks 0CR4 for qcqs `X, Y`.
 * `lemma_2_16_pseudoCoherent_of_isIso`: case (2) given the invertibility of `ρ_f` at `(E, G)`.
 
-## Not proved: case (2)
+## Case (2)
 
 Case (2) needs `ρ_f` invertible for `E` pseudo-coherent, `G ∈ D^+_qc(X)` and `f` of finite Tor
 dimension.  AxiomMath (commit `f56a316`) proves this for ringed spaces
 (`isIso_derivedPullbackSheafHomMap_of_hasFiniteTorDimensionOverInverseImage`, Stacks 0GM7) and,
-over algebraic spaces, for *affine* `f` (`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isAffineHom_of_isPseudoCoherent`)
-and in the base-change form of Stacks 0DKI (3) (`geometricPointwiseBaseChange_sheafHom_of_isPseudoCoherent`),
-but not for a general morphism of algebraic spaces.  So case (2) is stated here only conditionally
-on that invertibility, and remains open.
-
-The étale-local proof of GL26 needs, besides those, AxiomMath's composition law for `ρ`
+over algebraic spaces, for *affine* `f`
+(`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isAffineHom_of_isPseudoCoherent`) and in the
+base-change form of Stacks 0DKI (3) (`geometricPointwiseBaseChange_sheafHom_of_isPseudoCoherent`).
+The étale-local proof of GL26 also needs AxiomMath's composition law for `ρ`
 (`smallEtaleDerivedPullbackSheafHomMap_comp`), its invertibility along étale maps
 (`isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`) and the definition
-`AlgebraicGeometry.Space.HasFiniteTorDimension`; all of them lie in modules whose import closure
-contains `MilnorPatching.Relative`, outside the `Spaces` closure (wave 11 report), so the proof
-belongs in `SpacesVerified`.
+`AlgebraicGeometry.Space.HasFiniteTorDimension`, in modules outside the `Spaces` closure.  So case
+(2) is stated here conditionally on that invertibility (`lemma_2_16_pseudoCoherent_of_isIso`), and
+proved in `SpacesVerified` (`isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`); the statement
+as printed is `SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional`.
 
-## Deviations
+## Implementation notes
 
-Deviation (stronger): The coherators are data (`adjX`, `adjY`), so the lemma holds for every
-`f : Y ⟶ X` for which they exist; GL26 assumes `X`, `Y` quasi-compact and quasi-separated, the
-case `lemma_2_16_perfect_qcqs`.
+More general than the manuscript: the coherators are data (`adjX`, `adjY`), so the lemma holds for
+every `f : Y ⟶ X` for which they exist; GL26 assumes `X`, `Y` quasi-compact and quasi-separated,
+the case `lemma_2_16_perfect_qcqs`.
 -/
 
 noncomputable section

@@ -28,7 +28,7 @@ are equivalent:
   conditional on that statement only (besides
   `h62`, and `h312c`, GL26 Proposition 3.12, proved in `SpacesVerified`).
 
-## The open step
+## The residual-space step
 
 `ClosedPointResidueStatement`: every closed point `p` of a Noetherian algebraic space `X` has a
 representative `i : Spec k ⟶ X` with `Ri_*𝒪_{Spec k}` pseudo-coherent.  In GL26's proof: the
@@ -39,13 +39,13 @@ being closed, a closed immersion (0H1U), so `Ri_*𝒪_{Spec k} ∈ D^b_coh(X)`. 
 pseudo-coherence of `i_*𝒪` for a closed immersion `i` into a Noetherian space
 (`isPseudoCoherent_single_structureSheafPushforward`, with
 `derivedModulePushforwardStructureModuleIso`; their modules have `MilnorPatching.Relative` in
-their closure, so this step belongs to `SpacesVerified`, where the scheme case is
-`Lemma65.isPseudoCoherent_push_unit`).
+their closure, so this step is proved in `SpacesVerified`, `closedPointResidue`, which gives
+Theorem 1.3 as printed, `isRelativelyPerfect_tfae_unconditional`).
 
 ## Proof of (2) ⇒ (3) (GL26's)
 
 Let `Q ∈ Perf(Y)`.  Taking `A = 𝒪_X` in (2), `E ∈ D^b_coh(Y)`, so `M = Rf_*(E ⊗^L Q) ∈ D^b_coh(X)`
-(`f` proper, Stacks 08GK).  For a closed point `p` and `i` as in the open step, (2) for
+(`f` proper, Stacks 08GK).  For a closed point `p` and `i` as in the residual-space step, (2) for
 `A = Ri_*𝒪` gives `Q ⊗^L E ⊗^L Lf^*Ri_*𝒪 ∈ D^b_qc(Y)`, hence
 `M ⊗^L Ri_*𝒪 ≅ Rf_*(E ⊗^L Q ⊗^L Lf^*Ri_*𝒪) ∈ D^b_qc(X)` (projection formula, Lemma 4.3), and
 `Li^*M ∈ D^b_qc(Spec k)` by Lemma 3.3.  So every closed point has a representative at which the
@@ -83,9 +83,10 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
   Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
-/-- **The open step of Theorem 1.3** (`thm:stacky_all_coincide`, (2) ⇒ (3); statement only,
-module docstring): every closed point `p` of a Noetherian algebraic space `X` has a
-representative `i : Spec k ⟶ X` such that `Ri_*𝒪_{Spec k}` is pseudo-coherent.  GL26: the
+/-- **The residual-space step of Theorem 1.3** (`thm:stacky_all_coincide`, (2) ⇒ (3); stated here
+and proved in `SpacesVerified`, `closedPointResidue`; module docstring): every closed point `p` of
+a Noetherian algebraic space `X` has a representative `i : Spec k ⟶ X` such that `Ri_*𝒪_{Spec k}`
+is pseudo-coherent.  GL26: the
 residual space at a closed point is a closed immersion `Spec k ⟶ X` (Stacks 06QZ, 0H1R, 0H1U),
 so `Ri_*𝒪_{Spec k} ∈ D^b_coh(X)`. -/
 def ClosedPointResidueStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
@@ -192,7 +193,8 @@ include h62 h312c hR h08IK h08IKl h08GK hps hft hpt h08F4 h08F5 h08FA h08FAb hPq
 /-- **Theorem 1.3** (`thm:stacky_all_coincide`), the statement of the paper
 (`Statements.IsRelativelyPerfectTFAEStatement`), **conditional on `ClosedPointResidueStatement`**
 (`hR`, the
-open step of (2) ⇒ (3); module docstring).  The other statement hypotheses are proved: `h62` is
+residual-space step of (2) ⇒ (3), proved in `SpacesVerified`;
+module docstring).  The other statement hypotheses are proved: `h62` is
 Proposition 6.2 (`proposition_6_2`), `h312c` is GL26 Proposition 3.12, closed-point variant
 (`SpacesVerified`).  (1) ⇔ (3): `isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`; (1) ⇒
 (2):

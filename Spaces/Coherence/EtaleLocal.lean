@@ -8,7 +8,7 @@ import Spaces.LP26.Inputs
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §5:
 piece **P1** of the proof of **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`,
-`f^! D^+_coh ⊆ D^+_coh`; plan in `results/swarm/wave14/gl26-lemma515-plan.md`), where coherence is
+`f^! D^+_coh ⊆ D^+_coh`; proved in `SpacesVerified`, `lemma_5_15`), where coherence is
 checked on étale presentations.  The statement is Stacks 07UB (coherence of a module on a locally
 Noetherian algebraic space is étale local), applied to the cohomology sheaves of an object of
 `D_qc`.

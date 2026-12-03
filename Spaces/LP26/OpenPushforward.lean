@@ -40,8 +40,8 @@ LP26's proof, step by step.  An open immersion is a monomorphism, hence quasi-se
   `Rj'_* D^{≤ 0}_qc(U ×_X W) ⊆ D^{≤ r}(W)`.  For `E ∈ D^{≤ 0}_qc(U)`, `L(s')^*E` lies in
   `D^{≤ 0}_qc(U ×_X W)` (Stacks 08F4, `Spaces.Tag08F4Input`, and the right t-exactness of `L(-)^*`),
   and, `s` being flat, the square is Tor independent (Stacks 08IP,
-  `Mates.TorIndependentOfFlatInput`, `Mates.TorIndependentSymmInput`), so `Ls^* Rj_* E ≅ Rj'_* L(s')^* E` by Stacks 08IR
-  (`Mates.Tag08IRInput`) and
+  `Mates.TorIndependentOfFlatInput`, `Mates.TorIndependentSymmInput`), so
+  `Ls^* Rj_* E ≅ Rj'_* L(s')^* E` by Stacks 08IR (`Mates.Tag08IRInput`) and
   `Ls^* Rj_* E ∈ D^{≤ r}(W)`.  As `s` is étale, `Hⁱ(Ls^* Rj_* E)` is the restriction of
   `Hⁱ(Rj_* E)` to `W` (`smallEtaleDerivedModulePullbackIsoEtale`,
   `Functor.mapDerivedCategoryHomologyIso`); its support
@@ -59,16 +59,15 @@ LP26's proof, step by step.  An open immersion is a monomorphism, hence quasi-se
 * The restricted statements of `push_of_isOpenImmersion_supported` follow, since coproducts and the
   bound are computed in `D(𝒪)`.
 
-## Rendering and differences from LP26
+## Rendering
 
 * `Rj_*` is `Spaces.push j` (AxiomMath's `smallEtaleDerivedModulePushforward`) on all of `D(𝒪_U)`;
   that it lands in `D_qc(X)` is Stacks 08FA (1) (`Spaces.Tag08FAInput`).
-* "Preserves small coproducts" is stated in `D(𝒪)`: for every `Type u`-indexed family of objects of
-  `D_qc(U)`, `Rj_*` preserves its coproduct (`PreservesColimit (Discrete.functor E)`).  Direct
-  sums in `D_qc(U)` and in `D_{qc,Z}(U)` are those of `D(𝒪_U)` (Stacks 08F3 and the remark before
-  0AED, `Supported.Tag08F3Input`, `Supported.SupportedDirectSumsInput`), so this is LP26's
-  statement; the reformulation as preservation by the restricted functor between the full
-  subcategories is not written out.
+* The declarations of this file state the lemma on `D(𝒪)`: "preserves small coproducts" is the
+  preservation by `Rj_*` of the coproduct of every `Type u`-indexed family of objects of
+  `D_qc(U)`.  They are variants; the statement as printed, for the functors
+  `Rj_* : D_qc(U) ⥤ D_qc(X)` and `D_{qc,|U| ∖ V}(U) ⥤ D_{qc,|X| ∖ j(V)}(X)`, is
+  `preservesCoproducts_and_isLE_pushQc_of_isOpenImmersion` (`Spaces/LP26/OpenPushforwardQc.lean`).
 * `D^{≤ n}` is `E.IsLE n` (Mathlib's standard `t`-structure on `D(𝒪)`).
 * `j(V)` is the image of `V` under the points map of `j`, and `|X| ∖ V` is `(j '' V)ᶜ`.
 * LP26 notes that `U ×_X W` is a scheme, to apply Lipman's proposition (stated for schemes);
@@ -205,20 +204,22 @@ theorem push_dqcSupported (h08FA : Tag08FAInput B S hS) (h08IR : Mates.Tag08IRIn
 
 end
 
-/-- **Lemma 5.7** (`lem:qcqs_open_pushforward`): let `j : U ⟶ X` be a quasi-compact open
-immersion of algebraic spaces with `X` quasi-compact.  Then
+/-- **Lemma 5.7** (`lem:qcqs_open_pushforward`), variant on `D(𝒪)`: let `j : U ⟶ X` be a
+quasi-compact open immersion of algebraic spaces with `X` quasi-compact.  Then
 
 1. `Rj_*` sends `D_qc(U)` into `D_qc(X)`;
 2. `Rj_*` preserves the (`Type u`-indexed) coproducts of objects of `D_qc(U)`;
 3. there is `r ≥ 0` with `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)`;
 4. for every open `V ⊆ |U|`, `Rj_*` sends `D_{qc,|U| ∖ V}(U)` into `D_{qc,|X| ∖ j(V)}(X)`.
 
-The restricted functor of LP26's last clause is `push_of_isOpenImmersion_supported`.  The proof is
+The statement as printed, for the functors between the full subcategories, is
+`preservesCoproducts_and_isLE_pushQc_of_isOpenImmersion` (`Spaces/LP26/OpenPushforwardQc.lean`).
+The proof is
 LP26's (module docstring, "Proof"): 1 and 2 are Stacks 08FA and 08FB; 3 is Lipman's Proposition
 3.9.2 (`exists_nonneg_forall_isLE_push_obj`) on an affine étale presentation `s : W ⟶ X`,
 transported by Stacks 08IR along the flat `s` and detected on cohomology sheaves along `s`; 4 is
 `push_dqcSupported`. -/
-@[paper LP26 "lem:qcqs_open_pushforward" "(Rj_*)"]
+@[paper LP26 "lem:qcqs_open_pushforward" "D(𝒪) form"]
 theorem push_of_isOpenImmersion (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08IR : Mates.Tag08IRInput B S hS) (hTorFlat : Mates.TorIndependentOfFlatInput B S hS)
@@ -295,12 +296,12 @@ theorem push_of_isOpenImmersion (h08FA : Tag08FAInput B S hS) (h08FB : Tag08FBIn
   obtain ⟨w, rfl⟩ := hssurj x
   exact Set.eq_empty_iff_forall_notMem.1 h3 w hx
 
-/-- **Lemma 5.7** (`lem:qcqs_open_pushforward`), last clause: for `j : U ⟶ X` a quasi-compact
-open immersion with `X` quasi-compact and `V ⊆ |U|` open, the restriction
+/-- **Lemma 5.7** (`lem:qcqs_open_pushforward`), last clause, variant on `D(𝒪)`: for `j : U ⟶ X`
+a quasi-compact open immersion with `X` quasi-compact and `V ⊆ |U|` open, the restriction
 `Rj_* : D_{qc,|U| ∖ V}(U) ⥤ D_{qc,|X| ∖ j(V)}(X)` is defined (lands in the target), preserves the
 coproducts of families of objects of `D_{qc,|U| ∖ V}(U)`, and there is `r ≥ 0` with
 `Rj_* D^{≤ 0}_{qc,|U| ∖ V}(U) ⊆ D^{≤ r}_{qc,|X| ∖ j(V)}(X)`. -/
-@[paper LP26 "lem:qcqs_open_pushforward" "(restricted functor)"]
+@[paper LP26 "lem:qcqs_open_pushforward" "D(𝒪) form, restricted functor"]
 theorem push_of_isOpenImmersion_supported (h08FA : Tag08FAInput B S hS)
     (h08FB : Tag08FBInput B S hS)
     (h08FAb : Tag08FABoundInput B S hS) (h08F4 : Tag08F4Input B S hS)

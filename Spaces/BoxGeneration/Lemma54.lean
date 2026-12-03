@@ -26,7 +26,7 @@ quasi-compact quasi-separated algebraic spaces and `P_i` a compact generator of 
   `Rh₂_*` is conservative on `D_qc(U ×_{S'} Y₂)` (`h₂ : U ×_{S'} Y₂ ⟶ Y₂` the projection), then
   `G` is a compact generator of `D_qc(W)`.  The zero-detection half is `isZero_of_orthogonal_box`.
 * `lemma_5_4_of_factorization`: the same when `s ≫ f₁ = j ≫ p` with `j` a quasi-compact open
-  immersion and `p` affine; the conservativity of `Rh₂_*` then follows from wave 10's
+  immersion and `p` affine; the conservativity of `Rh₂_*` then follows from
   `Conservative.lemma_3_2_of_factorization` applied to the base change `h₂ = j' ≫ p'`.
 * `lemma_5_4_of_isAffineHom`: **unconditional** (AxiomMath inputs only) when `f₁` is affine
   (`U = Y₁`, `s = 𝟙`, `h₂` affine).
@@ -36,21 +36,18 @@ quasi-compact quasi-separated algebraic spaces and `P_i` a compact generator of 
   so Lemma 5.4 implies the residue of `lemma_5_4_of_conservative`: it is exactly what remains,
   and no proof of Lemma 5.4 avoids it.
 
-## What is missing for Lemma 5.4 as stated
+## Lemma 5.4 as stated
 
 GL26 takes an étale surjection `v : V ⟶ S'` from an affine `V`, quasi-affine by Zariski's main
 theorem (Stacks 082J), and `U` an affine étale cover of `Y₁ ×_{S'} V`, so that `U ⟶ S'` is
 quasi-affine (Stacks 03WN) and so is its base change `h₂` (Stacks 03WO); it concludes with
-Lemma 3.2 (`lem:quasi-affine_is_conservative`: `Rh₂_*` is conservative).  Lemma 3.2 is proved
-in this repository only for a morphism given with a
-factorization `j ≫ p` (`Conservative.lemma_3_2_of_factorization`, wave 10): the factorization of
-a quasi-affine morphism through `\underline{Spec}(f_* 𝒪)` (Stacks 081X, 086S) is in AxiomMath
-modules whose import closure contains `MilnorPatching.Relative`, outside the `Spaces` closure
-(`Spaces/Conservative/QuasiAffine.lean`, "What is missing").  So `Lemma54Statement` (the paper's
-statement) is not proved here.  It follows from `lemma_5_4_of_factorization` once one has a
-factorization of the quasi-affine `s ≫ f₁` (Stacks 082J, 03WN) into a quasi-compact open
-immersion and an affine morphism (Stacks 081X, 086S); equivalently, Lemma 3.2 for the base
-changes `h₂`.  This is done in `SpacesVerified.lemma_5_4_unconditional`.
+Lemma 3.2 (`lem:quasi-affine_is_conservative`: `Rh₂_*` is conservative).  Lemma 3.2 needs the
+factorization of a quasi-affine morphism through `\underline{Spec}(f_* 𝒪)` (Stacks 081X, 086S),
+whose AxiomMath modules are outside the `Spaces` closure (`Spaces/Conservative/QuasiAffine.lean`,
+"Lemma 3.2 as stated"); here it is proved for a morphism given with such a factorization
+(`Conservative.lemma_3_2_of_factorization`), and `lemma_5_4_of_factorization` is Lemma 5.4 in that
+case.  With Lemma 3.2 proved in `SpacesVerified` (`lemma_3_2_unconditional`), GL26's argument gives
+`Lemma54Statement`, the statement as printed: `SpacesVerified.lemma_5_4_unconditional`.
 
 ## Proof of `lemma_5_4_of_conservative` (GL26's)
 
@@ -390,7 +387,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`), the statement of the paper: for morphisms
 `f_i : Y_i ⟶ T` of quasi-compact quasi-separated algebraic spaces and compact generators `P_i` of
 `D_qc(Y_i)`, `Lg₁^*P₁ ⊗^L Lg₂^*P₂` lies in `D_qc(Y₁ ×_T Y₂)` and is a compact generator of it.
-**Not proved** in `Spaces` (module docstring, "What is missing"); see
+Proved in `SpacesVerified` (module docstring, "Lemma 5.4 as stated"); see
 `lemma_5_4_of_conservative`, `lemma_5_4_of_factorization`, `lemma_5_4_of_isAffineHom`.  Proved,
 by GL26's argument, in `SpacesVerified.lemma_5_4_unconditional`. -/
 def Lemma54Statement : Prop :=
@@ -482,10 +479,10 @@ include h4 h08FA h0A8A h08I3 hpp hbc hex hsupp hempty h073B h073B2 hsrc h09M8 h0
   hcounit in
 /-- **Lemma 5.4** (`lem:neeman2023cor5_10`) **given a factorization of the cover**: as in
 `lemma_5_4_of_conservative`, with the conservativity of `Rh₂_*` replaced by a factorization
-`s ≫ f₁ = j ≫ p` of `U ⟶ T` into a quasi-compact open immersion `j` and an affine morphism `p`.
-Then `h₂ = j' ≫ p'` is the base change of that factorization, and `Rh₂_*` is conservative by
-`Conservative.lemma_3_2_of_factorization` (wave 10's Lemma 3.2).  In GL26's proof `U ⟶ T` is
-quasi-affine (Stacks 082J, 03WN), and such a factorization is Stacks 081X, 086S
+`s ≫ f₁ = j ≫ p` of `U ⟶ T` into a quasi-compact open immersion `j` and an affine morphism `p`. Then
+`h₂ = j' ≫ p'` is the base change of that factorization, and `Rh₂_*` is conservative by
+`Conservative.lemma_3_2_of_factorization` (Lemma 3.2 for a factorized morphism). In GL26's proof
+`U ⟶ T` is quasi-affine (Stacks 082J, 03WN), and such a factorization is Stacks 081X, 086S
 (`SpacesVerified.lemma_5_4_unconditional`). -/
 theorem lemma_5_4_of_factorization {T Y₁ Y₂ U P : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ T)
     (f₂ : Y₂ ⟶ T) (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T.1)

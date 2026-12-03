@@ -20,18 +20,19 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * `lemma_4_4_of_factorization`: **Lemma 4.4 for a morphism given with a factorization**
   `f = j ≫ p`, `j` a quasi-compact open immersion and `p` affine.  This is GL26's proof after
   Stacks 081X.
-* `Lemma44Statement`: the paper's statement, **not proved here** (see below).
+* `Lemma44Statement`: the paper's statement, proved in `SpacesVerified`
+  (`lemma_4_4_unconditional`; see "Lemma 4.4 as stated").
 
-## What is missing for Lemma 4.4 as stated
+## Lemma 4.4 as stated
 
-The same as for Lemma 3.2 (`Spaces/Conservative/QuasiAffine.lean`, "What is missing"): the
+As for Lemma 3.2 (`Spaces/Conservative/QuasiAffine.lean`, "Lemma 3.2 as stated"): the
 canonical factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` of a quasi-affine morphism
 (Stacks 081X, 086S; AxiomMath's `directImageSpec`, `toDirectImageSpec`,
 `isQuasiAffineHom_iff_isOpenImmersion_toDirectImageSpec`) lives in AxiomMath modules whose
 import closure contains `StacksFrontier.RingTheory.MilnorPatching.Relative`, outside the `Spaces`
 closure.  In `SpacesVerified`: for `f` quasi-affine and qcqs take `j = (toDirectImageSpec f).left`
 and `p` the structure morphism of `directImageSpec f`, and apply `lemma_4_4_of_factorization`;
-this proves `Lemma44Statement`.
+this proves `Lemma44Statement` (`SpacesVerified.lemma_4_4_unconditional`).
 
 ## Proof
 
@@ -87,8 +88,9 @@ def PushReflectsBounded {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) : Prop :=
 
 /-- **Lemma 4.4** (`lem:quasi_affine_reflects_boundedness`), as stated in GL26: for a quasi-affine
 morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces, `Rf_*` reflects
-boundedness on `D_qc(Y)`.  Not proved in `Spaces` (module docstring, "What is missing");
-`lemma_4_4_of_factorization` is the case of a morphism given with its factorization. -/
+boundedness on `D_qc(Y)`.  Proved in `SpacesVerified` (`lemma_4_4_unconditional`; module
+docstring, "Lemma 4.4 as stated"); `lemma_4_4_of_factorization` is the case of a morphism given
+with its factorization. -/
 def Lemma44Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hZ : B.Contains (⊤_ Scheme.{u})) : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X), Duality.IsQcqsHom hZ f →
@@ -205,8 +207,8 @@ theorem pushReflectsBounded_of_isOpenImmersion (h08F4 : Tag08F4Input B S hS)
 factorization** `f = j ≫ p` through a quasi-compact open immersion `j : Y ⟶ P` and an affine
 morphism `p : P ⟶ X`: for `E ∈ D_qc(Y)`, `R(j ≫ p)_*E ∈ D^b_qc(X)` implies `E ∈ D^b_qc(Y)`.  This
 is GL26's proof after Stacks 081X; that every quasi-affine morphism of qcqs spaces has such a
-factorization is not proved here (module docstring), so this is not yet GL26's Lemma 4.4
-(`Lemma44Statement`). -/
+factorization is proved in `SpacesVerified`, which gives GL26's Lemma 4.4 (`Lemma44Statement`,
+`lemma_4_4_unconditional`). -/
 theorem lemma_4_4_of_factorization (h06UQ : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08FA : Tag08FAInput B S hS) (htr : QuasiPerfect.QcohTruncLEInput B S hS)
     (hle : AffinePushIsLEInput B S hS)

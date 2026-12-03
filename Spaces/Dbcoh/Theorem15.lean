@@ -37,7 +37,7 @@ algebraic space and every point has a representative.
 `pullback (pullback.snd f₁ t) (pullback.snd f₂ t)` of the cube of Setup 2.20, and "relatively
 perfect over `Y₁ ×_S T`" is `IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t)`, as in
 `Spaces/Statements/Main.lean`.  "Faithfully flat" is "flat and surjective on points".  No other
-deviation.
+difference.
 
 ## Hypotheses
 

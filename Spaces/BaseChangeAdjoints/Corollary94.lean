@@ -69,7 +69,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 The statements and helpers use none.  `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel`:
 those of Proposition 5.12
 (`QuasiPerfectRest.proposition_5_12`), Lemma 5.10 and of the proof of Proposition 6.8 (Stacks 08IK,
-08GK, 09J9 and the support inputs); premises `h62` (proved) and `h93` (open).
+08GK, 09J9 and the support inputs); premises `h62` and `h93`, proved in `SpacesVerified`.
 -/
 
 noncomputable section
@@ -197,7 +197,8 @@ include hassoc hbraid h08F4 h08F5 h08FA h08IN h0E55 hT h0A8A h06 h08F3 h09M8 hsu
   h0CR4 h08FAb htr h09JB hGEt hpt h08IK h08IKp h08H4 h08HP h073B hqcs hiso hle h08GK hps hft
   hN h62 in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`),
-**from the "in particular" clause of Proposition 9.3** (`h93`, which rests on the open Lemma 5.15),
+**from the "in particular" clause of Proposition 9.3** (`h93`, which rests on Lemma 5.15; both are
+proved in `SpacesVerified`, `rightAdjointKernelBoundedPseudoCoherentStatement_unconditional`),
 by GL26's proof (module docstring): Proposition 5.12 identifies the right adjoint with
 `A ↦ R(f'₂)_*(K' ⊗^L L(f'₁)^*A)`; `K'` is `f'₁`-quasi-perfect (Lemma 5.10), hence `f'₁`-perfect
 (Proposition 6.2, `h62`, proved: `Properness.proposition_6_2`); then the argument of

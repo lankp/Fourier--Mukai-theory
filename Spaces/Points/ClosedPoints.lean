@@ -20,7 +20,8 @@ spaces*:
   a quasi-separated algebraic space is affine (**Stacks 09TF**, AxiomMath's
   `isAffineHom_of_isArtinianRing`), hence quasi-affine.  GL26 uses this in the proof of
   Proposition 10.11 (2) and of Theorem 10.13, (2) ⇒ (3).
-* `ClosedPointFiniteTypeStatement` (statement only): every closed point of a Noetherian algebraic
+* `ClosedPointFiniteTypeStatement` (stated here, proved in `SpacesVerified`,
+  `closedPointFiniteType`): every closed point of a Noetherian algebraic
   space has a representative of finite type.  GL26 uses it in the proof of Proposition 10.11 (2)
   ("suppose `s : Spec k ⟶ Y₁` represents `p` and is of finite type").
 
@@ -53,7 +54,8 @@ theorem exists_isClosedPt_of_isClosed {hZ : B.Contains (⊤_ Scheme.{u})}
       hX.2.1
   exact hZc.exists_closed_singleton hne
 
-/-- **Closed points have representatives of finite type** (statement only): every closed point
+/-- **Closed points have representatives of finite type** (proved in `SpacesVerified`,
+`closedPointFiniteType`): every closed point
 `p` of a Noetherian algebraic space `X` has a representative `Spec k ⟶ X` of finite type.  GL26
 uses it in the proof of Proposition 10.11 (2) (`prop:descent2_closed`).  It follows from the
 closed-immersion representative of a closed point (the residual space, Stacks 06QZ, 0H1R, 0H1U),

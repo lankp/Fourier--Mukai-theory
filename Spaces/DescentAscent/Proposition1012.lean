@@ -30,28 +30,30 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * `ascent_dqc`: if `Φ_K` is fully faithful (an equivalence) on `D_qc`, so is `Φ_{L(t')^*K}`.
 * **`AscentDbCohQuasiAffineStatement`, `ascent_dbCoh_quasiAffine_fullyFaithful`,
   `ascent_dbCoh_quasiAffine_of_rightAdjoint_dbCoh`: Proposition 10.12** (`prop:ascending`): the
-  fully
-  faithful case from the premises `h312`, `h44`, `h32` (all proved in `SpacesVerified`); the
-  statement, both cases, from Corollary 9.4 in addition (open; used only for equivalences).
+  fully faithful case from the premises `h312`, `h44`, `h32`, and both cases from Corollary 9.4
+  in addition (used only for equivalences).  All four premises are proved in `SpacesVerified`
+  (Corollary 9.4: `rightAdjointPreservesDbCoh_unconditional`); the statement as printed is
+  `SpacesVerified.ascent_dbCoh_quasiAffine_unconditional`.
 
-## Proof of Proposition 10.12, and the difference from GL26's
+## Proof of Proposition 10.12
 
-GL26: by Lemma 10.9, full faithfulness of `Φ_K` is `η_{G₁}` invertible; `eq:ff_descent1`
-(from Proposition 10.5 for the kernel `K'` of Proposition 9.3) transports it to
-`η'_{Lt₁^*G₁}`, and `Lt₁^*G₁` is a compact generator (Lemma A.7).  Here: Lemma 10.9 over `S'`
-gives `Φ_K` fully faithful on `D_qc`; the ascent (`Spaces/DescentAscent/Ascent.lean`) uses only
-`α^K`, `β^K` (Lemmas 6.11, 10.1, 10.2 for `K` itself) and Lemma 3.2 for `t₁`, `t₂` (the essential
-image of `Lt₁^*` detects zero, which is the content of Lemma A.7 used by GL26); then Lemma 10.9
-over `T`.  Proposition 9.3 at `t` (hence Lemma 9.2,
-`isIso_relativeDualBaseChange_of_pullbackCompactGenerator` from Lemma A.7 and Lemma 5.7) is
-**not needed**; nor is Proposition 10.5.  For equivalences, Lemma 10.9 over `T` ((1) ⇒ (2)) needs
-Corollary 9.4, as in GL26.
+GL26's proof.  `L(t')^*K` is pseudo-coherent (Stacks 08H4, the first claim of
+`lem:pseudocoherence_affine_faithfully_flat_cover`) and relatively perfect over each
+`Y_i ×_{S'} T` (Theorem 6.16, (1) ⇒ (2): `isRelPerfOverFst_baseChangeKernel`,
+`isRelPerfOverSnd_baseChangeKernel`), so Lemma 10.9 applies to `K` over `S'` and to `L(t')^*K` over
+`T`.  On `D_qc` (`ascent_dqc`, `Spaces/DescentAscent/Ascent.lean`): the essential image of `Lt_i^*`
+detects zero (Lemma 3.2 for the quasi-affine `t_i`), and `α^K`, `β^K` are isomorphisms and mates
+(Lemmas 6.11, 10.1, 10.2), so by Lemma 7.4 (4) the unit (resp. the unit and the counit) of a right
+adjoint of `Φ_{L(t')^*K}` is invertible when `Φ_K` is fully faithful (resp. an equivalence) on
+`D_qc` (Stacks 07RB).  For equivalences, Lemma 10.9 over `T` uses Corollary 9.4, as in GL26.
 
-## Hypotheses and differences from GL26
+## Hypotheses
 
-* Proposition 10.5 is proved for every `K, K' ∈ D_qc` and every pair of adjunctions; flatness of
-  `f'₁`, `f'₂` and quasi-compactness/quasi-separatedness of the cube's morphisms are what Lemma
-  10.2 uses (`PushQcqs`; in Setup 2.20 they hold, not formalized, as for Lemmas 6.11 and 10.1).
+* Proposition 10.5 is proved here for every `K, K' ∈ D_qc` and every pair of adjunctions (a
+  variant); flatness of `f'₁`, `f'₂` and quasi-compactness/quasi-separatedness of the cube's
+  morphisms are what Lemma 10.2 uses (`PushQcqs`; in Setup 2.20 they hold,
+  `pushQcqs_setupCube`).  The statement as printed is `isIso_leftMate_alphaQc_rightAdjointKernel`
+  (`Spaces/DescentAscent/SetupCube.lean`).
 * Proposition 10.12 takes GL26's hypotheses (`K ∈ D_qc` pseudo-coherent, relatively perfect over
   each `Y_i`, `t` quasi-affine, Setup 2.20).
 * Lemma 3.2 is a premise `Conservative.Lemma32Statement`, stated as
@@ -460,8 +462,10 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4 h08IK h08IKp hPq
   h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE hGEt hLEt hpp hF hA
   h08IR hTF hTS h073B2 hsrc h32 h44 in
-/-- **Proposition 10.12** (`prop:ascending`), as stated, **conditional on Corollary 9.4** (used only
-for "an equivalence"); the fully faithful case is `ascent_dbCoh_quasiAffine_fullyFaithful`. -/
+/-- **Proposition 10.12** (`prop:ascending`), as stated, from Corollary 9.4 (`h94`, used only for
+"an equivalence"; proved in `SpacesVerified`, `rightAdjointPreservesDbCoh_unconditional`, which
+gives the statement as printed, `ascent_dbCoh_quasiAffine_unconditional`); the fully faithful
+case is `ascent_dbCoh_quasiAffine_fullyFaithful`. -/
 theorem ascent_dbCoh_quasiAffine_of_rightAdjoint_dbCoh (h94 :
     BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS) :
     AscentDbCohQuasiAffineStatement B S hS :=

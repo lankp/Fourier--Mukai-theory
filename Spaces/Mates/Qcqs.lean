@@ -32,8 +32,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 ## How `lemma_2_13` renders Lipman (3.6.10)
 
 `PullPushData` (`FourierMukai/Prelim/BaseChangeMates.lean`) is the structure.  The item labels of
-Lipman's notes below are those cited in the proof of Lemma 2.13 in the manuscript (Lipman's text
-was not available to the session that wrote this file).  For
+Lipman's notes below are those cited in the proof of Lemma 2.13 in the manuscript.  For
 `P := lemma_2_13 hZ h08F4 h08FA`:
 
 | GL26 Lemma 2.13 and its proof | here |

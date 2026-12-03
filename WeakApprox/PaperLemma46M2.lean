@@ -23,10 +23,11 @@ The only universe restriction is the one already present in
 The source of the morphism is transported along the canonical shift
 commutation isomorphism; this is the identification made in the paper.
 
-The approximation triangle is unshifted explicitly.  For the Hom-exactness
-step we use the shift by one of the approximation triangle, rather than the
-paper's auxiliary morphisms `ξ[-1]` and `ξ''[1]`; the resulting cone morphism
-is negated, which takes account of the sign in the shift of a triangle.
+The approximation triangle is unshifted explicitly.  The proof is LP26's: the homological
+functor `Hom(G[n], -)` applied to the shift by `[1]` of `j_!W → j_!M → j_!V → j_!W[1]`, whose
+first morphism is `-j_!(w)[1]`, gives `ζ : G[n] ⟶ j_!W[1]` (`z` below) with
+`ξ = -j_!(w)[1] ∘ ζ`, by the vanishing `Hom(G[n], j_!V[1]) = 0`; then `ξ' := -ζ` satisfies
+`ξ = j_!(w)[1] ∘ ξ'`, and completing `ξ'` gives the triangle `j_!W → Q → G[n] → j_!W[1]`.
 
 ## Main definitions
 
@@ -215,9 +216,11 @@ theorem nonempty_pLift_shift_iStar_obj [HasCoproducts.{v} DU] [HasCoproducts.{v}
       _ = _ := R.iStarAdj.homEquiv_counit _ _ g
   let ξ : G⟦n⟧ ⟶ R.jShriek.obj (R.jStar.obj Y)⟦(1 : ℤ)⟧ :=
     g ≫ R.firstConnecting.app Y
+  -- `Hom(G[n], -)` on the shifted triangle: `ζ = z` with `ξ = -j_!(w)[1] ∘ ζ`.
   obtain ⟨z, hz⟩ := Triangle.coyoneda_exact₂ S hS ξ
     (eq_zero_of_shift_to_jShriek_obj_shift R tD tZ WU.t hglue G hvan hV hn₂ _)
   change G⟦n⟧ ⟶ R.jShriek.obj W⟦(1 : ℤ)⟧ at z
+  -- `ξ' := -ζ`; completing it and rotating backwards twice: `j_!W → Q → G[n] → j_!W[1]`.
   obtain ⟨Q, α, β, hTop⟩ := distinguished_cocone_triangle₂ (-z)
   change ξ = z ≫ ((1 : ℤ).negOnePow • (R.jShriek.map w)⟦(1 : ℤ)⟧') at hz
   simp only [Int.negOnePow_one, Units.neg_smul, one_smul] at hz

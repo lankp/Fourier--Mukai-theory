@@ -52,6 +52,7 @@ import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
 import Spaces.LP26.Lemma59
 import Spaces.LP26.NonVacuity
+import Spaces.LP26.OpenPushforwardQc
 import Spaces.LP26.PerfVanishing
 import Spaces.LP26.Proposition58
 import Spaces.LP26.Recollement
@@ -373,6 +374,7 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.LP26.push_dqcSupported
 #print axioms RelativeFM.Spaces.LP26.push_of_isOpenImmersion
 #print axioms RelativeFM.Spaces.LP26.push_of_isOpenImmersion_supported
+#print axioms RelativeFM.Spaces.LP26.preservesCoproducts_and_isLE_pushQc_of_isOpenImmersion
 #print axioms RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject_nonVacuity
 #print axioms RelativeFM.Spaces.LP26.exists_hom_obj_shift_eq_zero_of_isCompactObject_dqcZ_nonVacuity
 #print axioms RelativeFM.Spaces.LP26.isTriangulated_qcohDerived_and_cohomologySupportedOn

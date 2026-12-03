@@ -122,10 +122,10 @@ theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_fullyFaithful (hS' : IsNoetheri
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8A h4 h5 hFA hIN hN
   h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp hempty h08IKp h08H4 h62 h44 h92 h312
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl in
-/-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, for "fully faithful"
-(`equiv = false`) and "an equivalence" (`equiv = true`), **conditional on Corollary 9.4**
-(`h94`, used only for equivalences): the first two entries of the list of
-`Statements.DescentAscentTFAEStatement` are equivalent. -/
+/-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, for "fully faithful" (`equiv = false`)
+and "an equivalence" (`equiv = true`), from Corollary 9.4 (`h94`, used only for equivalences; proved
+in `SpacesVerified`, `rightAdjointPreservesDbCoh_unconditional`): the first two entries of the list
+of `Statements.DescentAscentTFAEStatement` are equivalent. -/
 theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_of_rightAdjoint_dbCoh
     (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS) (hS' : IsNoetherianSpace
         hZ S')
@@ -228,8 +228,8 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8
   h08IK h08HP hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp h32 hfl hqs h29
   hfin in
 /-- **Theorem 10.13** (`thm:descent_ascent`), as stated (`Statements.DescentAscentTFAEStatement`),
-for "fully faithful" and "an equivalence", conditional on Corollary 9.4 (`h94`) and `hfin`
-(module docstring). -/
+for "fully faithful" and "an equivalence", from Corollary 9.4 (`h94`) and `hfin` (module
+docstring), both proved in `SpacesVerified` (`tfae_descentAscent_unconditional`). -/
 theorem tfae_descentAscent_of_rightAdjoint_dbCoh (h94 :
     BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS) :
     DescentAscentTFAEStatement B S hS :=
