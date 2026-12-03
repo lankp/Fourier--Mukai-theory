@@ -3,17 +3,16 @@
 
     python3 scripts/check_docs.py
 
-Reports, for every tracked `.md` file outside `results/archive/` and `results/swarm/archive/`:
+Reports, for every tracked `.md` file:
 * links `[...](path)` to a file that does not exist;
-* backticked repository paths (not in task briefs, which name files still to be created) (`Spaces/Foo.lean`, `results/BAR.md`, `scripts/x.py`, ...) that
-  do not exist;
+* backticked repository paths (`Spaces/Foo.lean`, `results/BAR.md`, `scripts/x.py`, ...) that
+  do not exist, except in task briefs, which name files still to be created;
 * generated files that are out of date (`results/TODO.md`, `results/PROGRESS.md`).
 Exit 1 if anything is reported.
 """
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = ('results/archive/', 'results/swarm/archive/')
 TOP = ('FourierMukai', 'WeakApprox', 'Spaces', 'SpacesVerified', 'results', 'scripts', 'ci')
 PATH = re.compile(r'`((?:' + '|'.join(TOP) + r')/[A-Za-z0-9_./-]+\.(?:lean|md|py|sh|txt|yml|toml))`')
 LINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
@@ -21,7 +20,7 @@ LINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
 
 def tracked():
     out = subprocess.run(['git', '-C', ROOT, 'ls-files', '*.md'], capture_output=True, text=True)
-    return [p for p in out.stdout.split() if not p.startswith(SKIP)]
+    return out.stdout.split()
 
 
 def regenerated(script, target):

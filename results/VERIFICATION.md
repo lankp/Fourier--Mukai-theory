@@ -8,7 +8,7 @@ What is checked before a result counts as proved, and where each check runs.
 |---|---|---|---|
 | default (`FourierMukai`, `WeakApprox`, `StatementCheck`) | categorical results, LP26 §§2–4 and Theorem 1.1, the older affine and interface layers | `lake build` (~4 min with the Mathlib cache) | every session, CI |
 | `Spaces` | algebraic spaces on AxiomMath's **definitions** (`scripts/axiommath/spaces-imports.txt`); every AxiomMath theorem used is a tagged hypothesis (`…Input : Prop`, AxiomMath's statement verbatim, with its Stacks tag) | `lake build Spaces` (~6 700 AxiomMath modules; more than an hour the first time) | every session |
-| `SpacesVerified` | discharges each tagged hypothesis by the AxiomMath theorem it names, so the `Spaces` results hold with nothing assumed | `lake build SpacesVerified` (~14 700 AxiomMath modules, ~12 h, peak ~25 GB: 16 GB swap, `vm.max_map_count=262144`; the Proj/Chart/Twist cluster with `LEAN_NUM_THREADS=1`) | the sessions that keep the full AxiomMath build (the persistent verifier) |
+| `SpacesVerified` | discharges each tagged hypothesis by the AxiomMath theorem it names, so the `Spaces` results hold with nothing assumed | `lake build SpacesVerified` (~19 000 AxiomMath modules, ~12 h, peak ~25 GB: 16 GB swap, `vm.max_map_count=262144`; the Proj/Chart/Twist cluster with `LEAN_NUM_THREADS=1`) | the sessions that keep the full AxiomMath build (the persistent verifier) |
 
 Toolchain: Lean and Mathlib `v4.35.0`; AxiomMath/Stacks pinned at `f56a316`.  The project
 compiles with `autoImplicit = false`, `relaxedAutoImplicit = false`, `maxSynthPendingDepth = 3`.

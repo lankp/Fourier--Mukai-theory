@@ -11,18 +11,10 @@ import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 import Mathlib.Tactic
 
 /-!
-# Aisle closure lemmas (formerly Setup 4.4, `IsGenerator` form)
+# Aisle closure lemmas
 
-This file used to package LP26 Setup 4.4 (`setup:standing`) as the structure
-`Setup44`, with `IsGenerator` (morphism separation) for "compact generator".
-That form is empty at `D(ℤ)` (no compact object of `D(ℤ)` separates morphisms), and `Setup44`
-with its lemmas was deleted in wave 8 together with the pinned endpoint
-`SetupMainMinimal.theorem_1_1` that used it (`results/OPEN_INPUTS.md` row 7.3).
-The paper's Setup 4.4 is `PaperM2.PaperSetup44M2` (`WeakApprox/PaperSetup44M2.lean`).
-
-What remains are two general facts about a fixed degree `D^{≤n}` of a t-structure,
-used elsewhere in the tree: closure under existing colimits of any shape, and closure
-under extensions.
+Two general facts about a fixed degree `D^{≤n}` of a t-structure: closure under existing
+colimits of any shape, and closure under extensions.
 
 ## Main results
 

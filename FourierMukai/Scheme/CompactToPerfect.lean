@@ -27,10 +27,8 @@ compact object of `D(R)` is perfect.
   model, hence perfect.  Consequently `compact ⇒ Perf` does not need Stacks
   066S, although the full compact-to-model statement does.
 
-`FiniteFreeImprovementInput` is a residual input; it is not asserted for a ring.
-(`FilteredFreeModelInput` and the affine gluing endpoint built on it were deleted
-in wave 6, `results/OPEN_INPUTS.md` row 3.5.)  The
-more explicit `DegreeImprovementTriangleDatum` refines the latter, while
+`FiniteFreeImprovementInput` is an open named input (`results/OPEN_INPUTS.md`); it is not
+asserted for a ring.  The more explicit `DegreeImprovementTriangleDatum` refines the latter, while
 `TruncationCoproductDatum` belongs only to the optional bounded-above argument.
 No global coproduct existence, free resolution, filtration, or compactness
 theorem is silently assumed.

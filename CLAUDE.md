@@ -124,7 +124,7 @@ scripts/verify_all.sh --full            # also SpacesVerified: the verifier, on 
   is a tagged input (`def …Input : Prop`: tag, AxiomMath name, statement verbatim) in the task's
   `Inputs.lean`.
 * `SpacesVerified` discharges the inputs and holds what can only be proved with the full
-  AxiomMath build (~14 700 modules, ~12 h, 16 GB + 16 GB swap).  Only sessions that keep that
+  AxiomMath build (~19 000 modules, ~12 h, 16 GB + 16 GB swap).  Only sessions that keep that
   build run it (the persistent verifier; a task whose brief says so).
 * After a container restart (`uptime`) the build needs swap and `vm.max_map_count=262144`, else
   imports fail with "failed to read file ...olean".  A session-start hook in

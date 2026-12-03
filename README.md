@@ -129,7 +129,7 @@ Lean and Mathlib `v4.35.0`; AxiomMath/Stacks at `f56a316`.
 lake exe cache get          # Mathlib
 lake build                  # FourierMukai, WeakApprox (no AxiomMath)
 lake build Spaces           # algebraic spaces (~6 700 AxiomMath modules, more than an hour the first time)
-lake build SpacesVerified   # every AxiomMath input proved (~14 700 AxiomMath modules, ~12 h, 16 GB + 16 GB swap)
+lake build SpacesVerified   # every AxiomMath input proved (~19 000 AxiomMath modules, ~12 h, 16 GB + 16 GB swap)
 ```
 
 ## Layout

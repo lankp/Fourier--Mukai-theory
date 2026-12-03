@@ -72,7 +72,7 @@ Current orchestrator session: `session_0111iGd9QDKToChKA2B4cz5n`.
 
 ## Builds
 
-* **Full build.**  `SpacesVerified` needs the complete AxiomMath build (~14 700 modules,
+* **Full build.**  `SpacesVerified` needs the complete AxiomMath build (~19 000 modules,
   ~12 h, 16 GB + 16 GB swap).  Only sessions that keep it do `SpacesVerified` work; they are not
   archived between tasks, and each new task compiles only new modules.  The persistent verifier
   `session_0111iGd9FCbVBJSawK1bbwZN` is one; `results/SWARM.md` names the others.  Its

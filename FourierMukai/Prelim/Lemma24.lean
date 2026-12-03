@@ -52,10 +52,9 @@ containing `G` is all of `T`.
 `isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN`: under 09SN, the rendering
   `SinglyCompactlyGenerated` of Lemma 2.5 is the paper's "compact and detects zero", and
   Lemma 2.5 holds with the paper's hypothesis.
-* The secondary route from the named input `HasBousfieldTriangles G` (Bousfield
-  triangles, what the paper takes from Neeman, *Triangulated categories*, Remark 1.16,
-  Theorem 1.17 and Proposition 9.1.19) was deleted in wave 6 (`results/OPEN_INPUTS.md`
-  row 6.16): the headline uses 09SN.
+* The headline uses Stacks 09SN, not a named input for the Bousfield triangles the paper
+  takes from Neeman, *Triangulated categories*, Remark 1.16, Theorem 1.17 and
+  Proposition 9.1.19.
 
 ## Hypotheses
 
