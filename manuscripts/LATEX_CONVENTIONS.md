@@ -32,9 +32,11 @@ this repository (anything prepared for the papers) follows them.  The citation k
 - `\begin{equation} \label{...}` only when the display is referenced.
 - Multi-line displays: `displaymath` containing `aligned`.  `align*` only if `\intertext` or a
   footnote is needed.
-- Diagrams: plain `tikz-cd` only (no `quiver` package):
-  - curved arrows: `bend left=30` / `bend right=30` (not `curve={height=...}`);
-  - 2-cells: `Rightarrow` with `shorten <=2pt, shorten >=2pt` (not `between={...}{...}`).
+- Diagrams: plain `tikz-cd` only (no `quiver` package; the `curve` and `between` styles are
+  defined in the preamble):
+  - curvature and spacing are the author's: keep each diagram's `bend left/right=...`,
+    `curve={height=...}`, `shorten <=..., shorten >=...` and `between={...}{...}` options as
+    written, and never normalize them (maintainer, 3 December 2026);
   - an arrow that literally crosses another arrow (as in the cube of Setup 2.20): `crossing over`
     instead of `dashed`, listed after the arrows it crosses; a dashed arrow that crosses nothing
     stays `dashed`.
