@@ -23,9 +23,11 @@ The only universe restriction is the one already present in
 The source of the morphism is transported along the canonical shift
 commutation isomorphism; this is the identification made in the paper.
 
-The approximation triangle is unshifted explicitly.  The proof follows LP26: the homological
-functor `Hom(G[n-1], -)` applied to `j_!W → j_!M → j_!V` lifts `ξ[-1]` (the preimage of `ξ` under
-the shift by `1`) to `ξ'' : G[n-1] ⟶ j_!W`, and `ξ' = ξ''[1]` satisfies `ξ = j_!(w)[1] ∘ ξ'`.
+The approximation triangle is unshifted explicitly.  The proof is LP26's: the homological
+functor `Hom(G[n], -)` applied to the shift by `[1]` of `j_!W → j_!M → j_!V → j_!W[1]`, whose
+first morphism is `-j_!(w)[1]`, gives `ζ : G[n] ⟶ j_!W[1]` (`z` below) with
+`ξ = -j_!(w)[1] ∘ ζ`, by the vanishing `Hom(G[n], j_!V[1]) = 0`; then `ξ' := -ζ` satisfies
+`ξ = j_!(w)[1] ∘ ξ'`, and completing `ξ'` gives the triangle `j_!W → Q → G[n] → j_!W[1]`.
 
 ## Main definitions
 
@@ -202,6 +204,8 @@ theorem nonempty_pLift_shift_iStar_obj [HasCoproducts.{v} DU] [HasCoproducts.{v}
     exists_distTriang_jStar_obj_envelope R WU tD tZ hglue hY
   let J : Triangle D := R.jShriek.mapTriangle.obj (Triangle.mk w c d)
   have hJ : J ∈ distTriang D := R.jShriek.map_distinguished _ hT
+  let S : Triangle D := (Triangle.shiftFunctor D (1 : ℤ)).obj J
+  have hS : S ∈ distTriang D := Triangle.shift_distinguished J hJ (1 : ℤ)
   let f₀ : R.iStar.obj (G⟦n⟧) ⟶ R.iStar.obj Y :=
     (R.iStar.commShiftIso n).hom.app G ≫ f'
   let g : G⟦n⟧ ⟶ R.iLower.obj (R.iStar.obj Y) := R.iStarAdj.homEquiv _ _ f₀
@@ -212,33 +216,24 @@ theorem nonempty_pLift_shift_iStar_obj [HasCoproducts.{v} DU] [HasCoproducts.{v}
       _ = _ := R.iStarAdj.homEquiv_counit _ _ g
   let ξ : G⟦n⟧ ⟶ R.jShriek.obj (R.jStar.obj Y)⟦(1 : ℤ)⟧ :=
     g ≫ R.firstConnecting.app Y
-  -- `Hom(G[n-1], -)` applied to `j_!W → j_!M → j_!V`: `ξ[-1]` lifts to `ξ'' : G[n-1] ⟶ j_!W`.
-  let e₁ : G⟦n⟧ ≅ (G⟦n - 1⟧)⟦(1 : ℤ)⟧ := (shiftFunctorAdd' D (n - 1) 1 n (by ring)).app G
-  let ξm : G⟦n - 1⟧ ⟶ R.jShriek.obj (R.jStar.obj Y) :=
-    (shiftFunctor D (1 : ℤ)).preimage (e₁.inv ≫ ξ)
-  have hξm : (ξm)⟦(1 : ℤ)⟧' = e₁.inv ≫ ξ := Functor.map_preimage _ _
-  have hξmc : ξm ≫ J.mor₂ = 0 := by
-    apply (shiftFunctor D (1 : ℤ)).map_injective
-    rw [Functor.map_comp, hξm, Functor.map_zero, ← cancel_epi e₁.hom, comp_zero,
-      Category.assoc, Iso.hom_inv_id_assoc]
-    exact eq_zero_of_shift_to_jShriek_obj_shift R tD tZ WU.t hglue G hvan hV hn₂ _
-  obtain ⟨ξ'', hξ''⟩ := Triangle.coyoneda_exact₂ J hJ ξm hξmc
-  change ξm = ξ'' ≫ R.jShriek.map w at hξ''
-  -- `ξ' = ξ''[1]`, so that `ξ = j_!(w)[1] ∘ ξ'`.
-  let ξ' : G⟦n⟧ ⟶ (R.jShriek.obj W)⟦(1 : ℤ)⟧ := e₁.hom ≫ ξ''⟦(1 : ℤ)⟧'
-  have hcomm : ξ' ≫ (R.jShriek.map w)⟦(1 : ℤ)⟧' = g ≫ R.firstConnecting.app Y := by
-    calc ξ' ≫ (R.jShriek.map w)⟦(1 : ℤ)⟧' = e₁.hom ≫ (ξm)⟦(1 : ℤ)⟧' := by
-          rw [hξ'', Functor.map_comp, Category.assoc]
-      _ = ξ := by rw [hξm, Iso.hom_inv_id_assoc]
-  -- Completing `ξ'` and rotating backwards twice: `j_!W → Q → G[n] → j_!W[1]`.
-  obtain ⟨Q, α, β, hTop⟩ := distinguished_cocone_triangle₂ ξ'
+  -- `Hom(G[n], -)` on the shifted triangle: `ζ = z` with `ξ = -j_!(w)[1] ∘ ζ`.
+  obtain ⟨z, hz⟩ := Triangle.coyoneda_exact₂ S hS ξ
+    (eq_zero_of_shift_to_jShriek_obj_shift R tD tZ WU.t hglue G hvan hV hn₂ _)
+  change G⟦n⟧ ⟶ R.jShriek.obj W⟦(1 : ℤ)⟧ at z
+  -- `ξ' := -ζ`; completing it and rotating backwards twice: `j_!W → Q → G[n] → j_!W[1]`.
+  obtain ⟨Q, α, β, hTop⟩ := distinguished_cocone_triangle₂ (-z)
+  change ξ = z ≫ ((1 : ℤ).negOnePow • (R.jShriek.map w)⟦(1 : ℤ)⟧') at hz
+  simp only [Int.negOnePow_one, Units.neg_smul, one_smul] at hz
+  have hcomm : (-z) ≫ (R.jShriek.map w)⟦(1 : ℤ)⟧' =
+      g ≫ R.firstConnecting.app Y := by
+    simpa only [ξ, Preadditive.neg_comp, Preadditive.comp_neg] using hz.symm
   obtain ⟨q, _hq₁, hq₂⟩ := complete_distinguished_triangle_morphism₂
-    (Triangle.mk α β ξ') (R.firstTriangle Y) hTop (R.first_distinguished Y)
+    (Triangle.mk α β (-z)) (R.firstTriangle Y) hTop (R.first_distinguished Y)
     (R.jShriek.map w) g hcomm
   change Q ⟶ Y at q
   change β ≫ g = q ≫ R.iStarAdj.unit.app Y at hq₂
   have hβ : IsIso (R.iStar.map β) := by
-    let T' := R.iStar.mapTriangle.obj (Triangle.mk α β ξ')
+    let T' := R.iStar.mapTriangle.obj (Triangle.mk α β (-z))
     have hT' : T' ∈ distTriang DZ := R.iStar.map_distinguished _ hTop
     have hzero : IsZero T'.obj₁ := R.iStar_jShriek_isZero W
     have h := (T'.isZero₁_iff_isIso₂ hT').1 hzero
@@ -285,9 +280,9 @@ theorem nonempty_pLift_shift_iStar_obj [HasCoproducts.{v} DU] [HasCoproducts.{v}
   have hQenv : envelope G (-3 * WU.A) (3 * WU.A) Q := by
     let _ := envelope_isTriangulatedClosed₂ G (-3 * WU.A) (3 * WU.A)
     exact (envelope G (-3 * WU.A) (3 * WU.A)).ext_of_isTriangulatedClosed₂
-      (Triangle.mk α β ξ') hTop hJWenv hGnenv
+      (Triangle.mk α β (-z)) hTop hJWenv hGnenv
   have hQa : tD.le (WU.A + 1) Q :=
-    (tD.isLE₂ (Triangle.mk α β ξ') hTop (WU.A + 1) ⟨hJWa⟩ ⟨hGna⟩).le
+    (tD.isLE₂ (Triangle.mk α β (-z)) hTop (WU.A + 1) ⟨hJWa⟩ ⟨hGna⟩).le
   exact ⟨⟨Q, q, θ, ⟨hQenv, hQa⟩, hq⟩⟩
 
 end RelativeWeakApprox.PaperM2
