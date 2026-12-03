@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineQuasicoherentDerivedEquivalence
 import StacksFrontier.AlgebraicGeometry.Spaces.RepresentedAssociatedModuleSupport
@@ -15,16 +18,32 @@ non-vacuity witness hold with nothing assumed.
 
 | input | Stacks | proved by |
 |---|---|---|
-| `Tag06Z0ExactInput` | 06Z0 | `AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated` |
-| `Tag06Z0QcohInput` | 06Z0, 03DX (2) | `AlgebraicGeometry.Space.isQuasicoherentOnSite_representedAffineAssociated_obj` |
-| `Tag06Z0Input` | 06Z0 | `AlgebraicGeometry.Space.isEquivalence_representedAffineDerivedAssociatedQcoh` |
-| `Tag07TYInput` | 04KA, 07TY | `AlgebraicGeometry.Space.mem_supportOfSheaf_representedAssociatedModule_iff` |
+| `Tag06Z0ExactInput` | 06Z0 |
+`AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated` |
+| `Tag06Z0QcohInput` | 06Z0, 03DX (2) |
+`AlgebraicGeometry.Space.isQuasicoherentOnSite_representedAffineAssociated_obj` |
+| `Tag06Z0Input` | 06Z0 |
+`AlgebraicGeometry.Space.isEquivalence_representedAffineDerivedAssociatedQcoh` |
+| `Tag07TYInput` | 04KA, 07TY |
+`AlgebraicGeometry.Space.mem_supportOfSheaf_representedAssociatedModule_iff` |
 | `Tag021RInput` | 021R, 000J | `AlgebraicGeometry.BigFppfSite.exists_contains` |
 
 Each discharge is the AxiomMath declaration applied to the input's binders; that it
 typechecks is the check that the input's statement is AxiomMath's (up to unfolding the
 AxiomMath abbreviations written out by their bodies in `Spaces/Affine/Inputs.lean`).
 The instance context is that of `Spaces/Affine/Inputs.lean`.
+
+## Main results
+
+* `tag06Z0Exact`: Stacks 06Z0.
+* `tag06Z0Qcoh`: Stacks 06Z0 / 03DX (2).
+* `tag06Z0`: Stacks 06Z0.
+* `tag07TY`: Stacks 04KA, 07TY.
+* `tag021R`: Stacks 021R (000J).
+* `exists_satisfiesPaperWA_dqcSupported_unconditional`: LP26 Corollary 1.2, affine base case
+  (`cor:weak_approx_spaces`).
+* `exists_satisfiesPaperWA_dqcSupported_int_unconditional`: Non-vacuity of LP26 Corollary 1.2,
+  affine base case.
 -/
 
 noncomputable section
@@ -73,7 +92,7 @@ approximable (LP26 Definition 2.1, `def:weak_approx`).
 `Spaces.Affine.exists_satisfiesPaperWA_dqcSupported` with
 its four tagged inputs proved; the differences from the paper's statement are those recorded
 there (the affine base `Spec R` only). -/
-theorem lp26_cor_1_2_affine_unconditional
+theorem exists_satisfiesPaperWA_dqcSupported_unconditional
     (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) (hI : I.FG) :
     ∃ h : (Spaces.DqcSupported (space U) (zeroLocusPoints U I)).IsTriangulated,
@@ -87,14 +106,16 @@ theorem lp26_cor_1_2_affine_unconditional
 over a big fppf site containing `Spec ℤ` (`Spaces.Affine.exists_satisfiesPaperWA_dqcSupported_int`
 with its five
 tagged inputs proved). -/
-theorem lp26_cor_1_2_affine_int_unconditional (p : ℕ) :
+theorem exists_satisfiesPaperWA_dqcSupported_int_unconditional (p : ℕ) :
     ∃ (B : BigFppfSite.{0}) (hS : B.Contains (Spec (.of ℤ))),
       ∃ h : (Spaces.DqcSupported (space (intObject B hS)) (zeroLocusPoints (intObject B hS)
-          (Ideal.span {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).IsTriangulated,
+          (Ideal.span {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS),
+              ⊤))}))).IsTriangulated,
         letI := h
         PaperM2.SatisfiesPaperWA (Spaces.DqcSupported (space (intObject B hS)) (zeroLocusPoints
           (intObject B hS) (Ideal.span
-            {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).FullSubcategory := by
+            {(p : Γ((BigFppfOver.toScheme B _ hS).obj (intObject B hS), ⊤))}))).FullSubcategory :=
+                by
   obtain ⟨B, hS, h⟩ := exists_satisfiesPaperWA_dqcSupported_int tag021R.{0} p
   exact ⟨B, hS, h (tag06Z0Exact B _ hS) (tag06Z0Qcoh B _ hS) (tag06Z0 B _ hS) (tag07TY B _ hS)⟩
 
@@ -105,5 +126,5 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.tag06Z0
 #print axioms RelativeFM.SpacesVerified.tag07TY
 #print axioms RelativeFM.SpacesVerified.tag021R
-#print axioms RelativeFM.SpacesVerified.lp26_cor_1_2_affine_unconditional
-#print axioms RelativeFM.SpacesVerified.lp26_cor_1_2_affine_int_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_satisfiesPaperWA_dqcSupported_unconditional
+#print axioms RelativeFM.SpacesVerified.exists_satisfiesPaperWA_dqcSupported_int_unconditional

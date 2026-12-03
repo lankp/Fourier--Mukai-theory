@@ -21,6 +21,13 @@ with `g` proper and `v` flat, let `W₀ ⊆ W` be an open subspace on which `f` 
 * (base change clause) `Lρ^*` of the base change map `Lu^*g^×E ⟶ f^×Lv^*E` is invertible for
   every `E ∈ D_qc(Z)` (`isIso_pullQc_map_upperTimesBaseChange_app_of_isPerfect`).
 
+## Main results
+
+* `preservesCoproducts_upperTimes_comp_pullQc_comp_pullQc_of_isPerfect`: [Nee23, Theorem 6.10],
+  coproduct clause (Noetherian spaces, `v` flat and locally of finite presentation).
+* `isIso_pullQc_map_upperTimesBaseChange_app_of_isPerfect`: [Nee23, Theorem 6.10], base change
+  clause (Noetherian spaces, `v` flat and locally of finite presentation).
+
 ## Differences from [Nee23]
 
 * `v` is assumed flat **and locally of finite presentation**, as every morphism of GL26's

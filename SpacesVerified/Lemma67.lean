@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Lemma39
 import SpacesVerified.LP26Inputs
 import SpacesVerified.Perfectness
@@ -11,8 +14,22 @@ import StacksFrontier.Homology.Perfect.MinimalRepresentative.PrincipalNeighbourh
 
 Guisado Villalgordo–Lank (GL26), **Lemma 6.7** (`lem:perfect_locus_open`): for a Noetherian
 algebraic space `X` and `E ∈ D^b_coh(X)`, the set of points `p ∈ |X|` with `Ls^*E` perfect, `s` a
-representative of `p`, is open (`lemma_6_7_unconditional`; independent of the representative,
-`perfectLocus_eq_forall`; non-vacuity `lemma_6_7_nonVacuity`).
+representative of `p`, is open (`isOpen_setOf_exists_represents_perf_pull`; independent of the
+representative,
+`perfectLocus_eq_forall`; non-vacuity `isOpen_setOf_exists_represents_perf_pull_nonVacuity`).
+
+## Main results
+
+* `isBounded_of_perf`: A perfect object on a quasi-compact algebraic space is cohomologically
+  bounded (`P ≅ P ⊗^L 𝒪` and `P ⊗^L -` …
+* `tautological_hom`: The tautological point `𝟙 : Spec k ⟶ Spec k` of the space of a representative
+  is the identity.
+* `perf_iff_dbqc_of_representative`: Over a field, perfect is bounded..
+* `exists_basicOpen_isBounded`: Openness on an affine chart (Stacks 0BYP).
+* `isOpen_setOf_exists_represents_perf_pull`: Lemma 6.7 (`lem:perfect_locus_open`).
+* `perfectLocus_eq_forall`: In Lemma 6.7 "for a representative" may be read as "for every
+  representative": for `E` pseudo-coherent …
+* `isOpen_setOf_exists_represents_perf_pull_nonVacuity`: Non-vacuity of Lemma 6.7.
 
 ## Proof (GL26's)
 
@@ -130,7 +147,8 @@ theorem exists_basicOpen_isBounded (E : D B S hS X) (hEq : Spaces.Dqc X E)
           (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U z))).functor.obj K)) :=
     fun i hi => (Lemma39.isZero_homology_pull_chartRepresentative_iff U z E hEq i).1 (ha i hi)
   obtain ⟨f, hf, hperf, -⟩ :=
-    StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below.{u, u}
+    StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below.{u,
+        u}
       (chartPrime U z) K hKpc hKge a hbelow
   refine ⟨f, hf, fun z' hz' => ?_⟩
   let κ := chartResidueField U z'
@@ -180,7 +198,8 @@ The Noetherian hypothesis is the manuscript's; GL26's proof uses it only to say 
 `Lπ^*E ∈ D^b_coh(U)`, and the proof here uses of that only that `Lπ^*E` is pseudo-coherent, which
 holds for every pullback of a pseudo-coherent object, so `_hN` is not needed. -/
 @[paper GL26 "lem:perfect_locus_open"]
-theorem lemma_6_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+theorem isOpen_setOf_exists_represents_perf_pull (hZ : B.Contains (⊤_ Scheme.{u})) {X :
+    AlgebraicSpaces B S hS}
     (_hN : IsNoetherianSpace hZ X) {E : D B S hS X} (hE : DbCoh X E) :
     IsOpen {p : Pts X | ∃ s : Representative X, s.Represents p ∧
       Spaces.Perf s.space ((pull s.hom).obj E)} := by
@@ -235,7 +254,8 @@ theorem perfectLocus_eq_forall (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebrai
 /-- **Non-vacuity of Lemma 6.7**: on every Noetherian algebraic space `X`, `E = 0` lies in
 `D^b_coh(X)`; a Noetherian algebraic space exists (the base space of an affine Noetherian `S`,
 `nonVacuity_lemma_3_7_unconditional`). -/
-theorem lemma_6_7_nonVacuity (X : AlgebraicSpaces B S hS) : DbCoh X (0 : D B S hS X) :=
+theorem isOpen_setOf_exists_represents_perf_pull_nonVacuity (X : AlgebraicSpaces B S hS) : DbCoh X
+    (0 : D B S hS X) :=
   ⟨Dbqc_of_isZero (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero _)⟩
 
 end Main

@@ -19,6 +19,11 @@ with dense image which is also a closed immersion, hence an isomorphism
 The argument is that of `isPullback_of_isOpenImmersion_of_denseRange`
 (`SpacesVerified/Duality/Domination.lean`), with the closed immersion `t` in place of a section.
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `exists_isPullback_closure`: The closure of a locally closed subspace ([Nee23], proof of Theorem
+  6.10).
 -/
 
 noncomputable section

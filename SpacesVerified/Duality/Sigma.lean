@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Chi
 import SpacesVerified.LP26Inputs
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityBaseChangePasting
@@ -11,7 +14,7 @@ second half: for `f : Y ⟶ X` in `(Sp/S)_{Noeth,sep,fp}` and `E, G ∈ D_qc(X)`
 bifunctorial morphism `σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)`, an isomorphism if `E` is
 perfect, and an isomorphism if `f` is of finite tor-dimension.
 
-## What is proved
+## Main results
 
 For a Nagata compactification `c : f = p ∘ j` (`j` an open immersion, `p` proper) and
 `f^! = Lj^* ∘ p^×` (`Spaces.Duality.upperShriek`, GL26 `sec:duality_functors`, Neeman's
@@ -25,9 +28,10 @@ the inverse of `Lj^*(A ⊗ B) ≅ Lj^*A ⊗ Lj^*B` (Stacks 07A4, AxiomMath's
 `smallEtaleDerivedPullbackTensorIso`) and `Lj^*χ(p,E,G)` (`SpacesVerified/Duality/Chi.lean`).
 
 * `sigmaNat c`, `sigma c E G`, `sigma_naturality`: `σ` and its bifunctoriality;
-* `lemma_2_24_sigma`: **`σ(f,E,G)` is an isomorphism if `E` is perfect** (`χ(p,E,G)` is, Stacks
+* `isIso_sigma_of_perf`: **`σ(f,E,G)` is an isomorphism if `E` is perfect** (`χ(p,E,G)` is, Stacks
   0E5Q);
-* `lemma_2_24_perfect`: the two perfect clauses of Lemma 2.24 together, in the paper's setting.
+* `isIso_chi_and_isIso_sigma_of_perf`: the two perfect clauses of Lemma 2.24 together, in the
+  paper's setting.
 
 ## Rendering
 
@@ -134,11 +138,11 @@ theorem sigma_naturality {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compa
 /-- **Lemma 2.24, `σ`, perfect clause** (`lem:neeman189`): for a compactification `c : f = p ∘ j`
 of `f : Y ⟶ X`, `X` quasi-compact and quasi-separated, and `E, G ∈ D_qc(X)` with `E` perfect,
 `σ(f,E,G) : Lf^*E ⊗^L f^!G ⟶ f^!(E ⊗^L G)` is an isomorphism. -/
-theorem lemma_2_24_sigma {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compactification f)
+theorem isIso_sigma_of_perf {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compactification f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E G : (Spaces.Dqc X).FullSubcategory) (hE : Spaces.Perf X E.obj) :
     IsIso (sigma c hXqc hXqs E G) := by
-  have := lemma_2_24_chi c.p (pQcqs hZ c hXqc hXqs) E G hE
+  have := isIso_chi_of_perf c.p (pQcqs hZ c hXqc hXqs) E G hE
   change IsIso (_ ≫ _ ≫ (pullQc c.j).map (chi c.p (pQcqs hZ c hXqc hXqs) E G))
   refine IsIso.comp_isIso' (NatIso.hom_app_isIso _ _)
     (IsIso.comp_isIso' (NatIso.inv_app_isIso _ _) ?_)
@@ -151,16 +155,16 @@ compactification defining `f^!`, and `E, G ∈ D_qc(X)`.  If `E` is perfect, the
 isomorphisms.  The last clause of Lemma 2.24 (`σ(f,E,G)` invertible for all `E, G ∈ D_qc(X)`
 when `f` is of finite tor-dimension) is `isIso_sigma_of_hasFiniteTorDimension`. -/
 @[paper GL26 "lem:neeman189" "(σ, E perfect)"]
-theorem lemma_2_24_perfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
+theorem isIso_chi_and_isIso_sigma_of_perf {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (c : Compactification f) (E G : (Spaces.Dqc X).FullSubcategory)
     (hE : Spaces.Perf X E.obj) :
     IsIso (chi f hf.isQcqsHom E G) ∧
       IsIso (sigma c hf.noetherian_target.1 hf.noetherian_target.2.1 E G) :=
-  ⟨lemma_2_24_chi f hf.isQcqsHom E G hE,
-    lemma_2_24_sigma c hf.noetherian_target.1 hf.noetherian_target.2.1 E G hE⟩
+  ⟨isIso_chi_of_perf f hf.isQcqsHom E G hE,
+    isIso_sigma_of_perf c hf.noetherian_target.1 hf.noetherian_target.2.1 E G hE⟩
 
 end RelativeFM.SpacesVerified.Duality
 
 #print axioms RelativeFM.SpacesVerified.Duality.sigma_naturality
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_sigma
-#print axioms RelativeFM.SpacesVerified.Duality.lemma_2_24_perfect
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_sigma_of_perf
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_chi_and_isIso_sigma_of_perf

@@ -18,7 +18,8 @@ import SpacesVerified.PerfectLocality
   in Setup 2.20, for `K` pseudo-coherent and relatively perfect over `Y₂`,
   `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})` is bounded and pseudo-coherent.  It is
   `Spaces.BaseChangeAdjoints.rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent` with Lemma 5.15
-  (`Duality.lemma_5_15`) and Lemma 5.3 (3) (`lemma_5_3_pseudoCoherentStatement_unconditional`)
+  (`Duality.upperShriekPreservesDplusCohStatement_holds`) and Lemma 5.3 (3)
+  (`lemma_5_3_pseudoCoherentStatement_unconditional`)
   proved, and its tagged inputs and Proposition 6.2 (`proposition_6_2_unconditional`) discharged.
 * `rightAdjointPreservesDbCoh_unconditional`: **Corollary 9.4**
   (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`), as stated
@@ -64,7 +65,8 @@ theorem rightAdjointKernelBoundedPseudoCoherentStatement_unconditional :
     (hcounit := openImmersionCounit B S hS) (hres := etaleRestrictionSupport B S hS)
     (hsuppT := supportTriangulated B S hS) (hEDS := edsOfComplSubset B S hS)
     (h08GGu := tag08GGUnit B S hS) (hdisj := pullbackDisjoint B S hS) (h0AFJ := tag0AFJ B S hS)
-    (fun hZ => lemma_5_15 hZ) lemma_5_3_pseudoCoherentStatement_unconditional
+    (fun hZ => upperShriekPreservesDplusCohStatement_holds hZ)
+        lemma_5_3_pseudoCoherentStatement_unconditional
 
 variable (B S hS) in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`),

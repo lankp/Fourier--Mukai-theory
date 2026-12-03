@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import StacksFrontier.CategoryTheory.Triangulated.LocallySmallRoof
 
 /-!
@@ -25,6 +28,13 @@ AxiomMath's `CategoryTheory.Pretriangulated.exists_roof`, stopped one step earli
 `w`-small (such as the standard model of `D_qc` of an algebraic space), transported along a
 triangulated equivalence with a model with `w`-small morphisms exactly as AxiomMath's
 `exists_roof_of_locallySmall`.
+
+## Main results
+
+* `exists_kill`: A morphism from a compact object into the kernel of `L` is killed by a compact
+  `s : c ⟶ c₁` invertible after …
+* `exists_kill_of_locallySmall`: `exists_kill` for categories with `w`-small morphisms and
+  `Type w`-indexed direct sums.
 -/
 
 noncomputable section

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.BaseChange
 import SpacesVerified.Duality.Independence
 import SpacesVerified.Conservative
@@ -7,7 +10,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SectionSpaceFinitePart
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineTfae
 import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHomMapEtaleIso
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.DerivedPullbackPerfect
-import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffineChartwiseBaseChangeSheafHomPseudoCoherent
+import
+    StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffineChartwiseBaseChangeSheafHomPseudoCoherent
 import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.QcqsCompactGeneration
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityPushforwardTraceProper
 
@@ -27,6 +31,13 @@ those three facts in place of their derivation from affineness.  This is the arg
 Neeman, arXiv:1406.7599, Lemma 5.20 (ii) (and of Lipman's Lemma 4.6.5).
 
 Nothing is assumed.
+
+## Main results
+
+* `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects`: The base change map of Stacks 0E5D is an
+  isomorphism once it is on a perfect generator (the argument of …
+* `isIso_upperTimesBaseChange_app_of_isEtale`: GL26 Lemma 2.23, second part, case (2), along an
+  étale quasi-affine morphism (`lem:neeman188`; Stacks 0E5I's …
 -/
 
 noncomputable section
@@ -183,7 +194,8 @@ The hypotheses of `isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects`: the 
 `(M, E)` and `(Lu^*M, Lv^*E)` for a perfect generator `M` are invertible (Stacks 0GG5, AxiomMath's
 `isIso_smallEtalePushforwardTrace_of_isProper`); `R𝓗om` commutes with the étale pullbacks `Lv^*`,
 `Lu^*` (AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`); `Ru_*` reflects zero
-objects, `u` being quasi-affine (Stacks 03WO; GL26 Lemma 3.2, `lemma_3_2_unconditional`). -/
+objects, `u` being quasi-affine (Stacks 03WO; GL26 Lemma 3.2,
+`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`). -/
 @[paper GL26 "lem:neeman188" "second part (2), v étale quasi-affine"]
 theorem isIso_upperTimesBaseChange_app_of_isEtale (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
@@ -221,12 +233,14 @@ theorem isIso_upperTimesBaseChange_app_of_isEtale (sq : IsPullback u f g v)
     hYN.1 hYN.2.1 (torIndependent_of_isFlat g hvf) huqc huqs M hM hMgen E hTr hTr'
     (isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale v hv _ _)
     (isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale u hu _ _)
-    (fun E' hE' => (isZero_iff_isZero_obj _).2 (lemma_3_2_unconditional hZ u huqa hWN.1 hWN.2.1
+    (fun E' hE' => (isZero_iff_isZero_obj _).2
+        (isZero_of_isZero_push_of_isQuasiAffineHom_unconditional hZ u huqa hWN.1 hWN.2.1
       hXN.2.1 E'.obj E'.property ((isZero_iff_isZero_obj _).1 hE')))
 
 end Etale
 
 end RelativeFM.SpacesVerified.Duality
 
-#print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects
+#print axioms
+    RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChangeMap_app_of_isIso_of_reflects
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_upperTimesBaseChange_app_of_isEtale

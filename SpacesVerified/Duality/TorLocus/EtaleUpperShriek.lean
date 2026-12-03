@@ -16,6 +16,17 @@ hypothesis.  It is the step of Neeman, arXiv:1406.7599 ([Nee23]), proof of **The
 that passes from the compactification `X''` of `V ⟶ X` back to `V` (in [Nee23] by
 Proposition 6.8 (iii); here directly).
 
+## Main results
+
+* `selfFibreSection`: `m = j' ∘ Δ : V ⟶ Ȳ ×_Y V`, for the base change `c'` of `c` along `t`.
+* `selfFibreSectionLeftIso`: `Lm^*Lū^*p^× ≅ Lj^*p^× = t^!`, from `ū ∘ m = j`.
+* `selfFibreSectionRightIso`: `Lm^*p'^× ≅ LΔ^*pr₂^! ≅ L𝟙^*` for the base change `p'` of `p` along an
+  étale `t` (`selfFibreSndIso`).
+* `isIso_whiskerRight_upperTimesBaseChange_selfFibreSection`: `Lm^*` of the base change map of
+  `(ū, p', p, t)` is invertible.
+* `upperShriekIsoPullQcOfPreservesCoproducts`: `t^! ≅ Lt^*` on `D_qc` for an étale `t` whose `t^!`
+  respects coproducts (Stacks 0FWI on unbounded objects …
+
 ## Proof
 
 As in `upperShriekIsoPullQcOfIsEtale`: with `W = V ×_Y V`, the diagonal `Δ`, the base change

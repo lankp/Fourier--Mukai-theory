@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Lemma102
 import SpacesVerified.Mates
 import SpacesVerified.Perfectness
@@ -20,6 +23,21 @@ Guisado Villalgordo–Lank (GL26), **Lemma 7.20** (`lem:characterize_tor-indepen
 and 08FA discharged.  For affine `U₀ ⟶ W₀ ⟵ V₀` with rings `A ⟵ R ⟶ C` and a fibered square
 `X' ⟶ U, X' ⟶ V` over `W` of represented spaces, if `θ` is invertible at `𝒪_U` then
 `Tor_i^R(A, C) = 0` for `i > 0`.
+
+## Main results
+
+* `torIndependent_of_isZero_homology`: Tor independence from the cohomology of a derived base
+  change..
+* `torIndependent_congr`: `Algebra.TorIndependent` along equal structure maps.
+* `pushedRing`: `Γ(U₀, 𝒪)` as a `Γ(W₀, 𝒪)`-module, placed in degree `0`.
+* `pushStructureIso`: `R(uw)_*𝒪_U ≅ Φ_R(A[0])`.
+* `appLE_top_top`: The ring map `Γ(W₀) ⟶ Γ(U₀)` of the statement (`appLE ⊤ ⊤`) is `appTop`.
+* `theta_source_eq`: The source of `θ` at `𝒪_U`, as an object of `D(𝒪_V)`.
+* `theta_target_eq`: The target of `θ` at `𝒪_U`, as an object of `D(𝒪_V)`.
+* `isZero_homology_of_iso`: The geometric step of the affine case (Lipman, Lemma 3.10.3.1).
+* `affineLipman_unconditional`: The affine case of Lemma 7.20, (1) ⟹ (3)
+  (`lem:characterize_tor-independence`; Lipman, Lemma 3.10.3.1).
+* `affineLipman_nonVacuity`: Non-vacuity of the affine case of Lemma 7.20, (1) ⟹ (3).
 
 ## Proof (Lipman's, as in the brief `results/swarm/wave14/gl26-lemma720-affine-lipman.md`)
 
@@ -94,13 +112,16 @@ end Algebra
 section Push
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U₀ W₀ : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+  [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)] [IsAffine ((BigFppfOver.toScheme B S hS).obj
+      U₀)]
 
 /-- `Γ(U₀, 𝒪)` as a `Γ(W₀, 𝒪)`-module, placed in degree `0`. -/
-abbrev pushedRing (uw : U₀ ⟶ W₀) : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤)) :=
+abbrev pushedRing (uw : U₀ ⟶ W₀) : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S
+    hS).obj W₀, ⊤)) :=
   (DerivedCategory.singleFunctor _ 0).obj ((ModuleCat.restrictScalars.{u, u, u}
     (representedAffineCommRingCatHom B S hS uw).hom).obj
-      (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤) Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤)))
+      (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤) Γ((BigFppfOver.toScheme B S hS).obj
+          U₀, ⊤)))
 
 /-- **`R(uw)_*𝒪_U ≅ Φ_R(A[0])`** for a morphism `uw : U₀ ⟶ W₀` of affine objects, `A = Γ(U₀, 𝒪)`
 read over `R = Γ(W₀, 𝒪)` (the affine pushforward: AxiomMath's `isIso_representedAffineTransportUnit`
@@ -120,7 +141,8 @@ def pushStructureIso (uw : U₀ ⟶ W₀) :
       (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤)))
   (representedAffineDerivedAssociated B S hS W₀).mapIso
-      (((ModuleCat.restrictScalars (representedAffineCommRingCatHom B S hS uw).hom).mapDerivedCategorySingleFunctor 0).app
+      (((ModuleCat.restrictScalars (representedAffineCommRingCatHom B S hS
+          uw).hom).mapDerivedCategorySingleFunctor 0).app
           _).symm ≪≫
     @asIso _ _ _ _ (representedAffineTransportUnit B S hS uw _) hT ≪≫
     (smallEtaleDerivedModulePushforward B S hS (representedSpaceMap B S hS uw)).mapIso
@@ -150,10 +172,12 @@ theorem theta_source_eq (hZ : B.Contains (⊤_ Scheme.{u})) {U₀ V₀ W₀ : Bi
     (ObjectProperty.ι _).obj
       (((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).push
         (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map uw)) :
-          (⟨Supported.representedSpace U₀, hU⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace W₀, hW⟩) ⋙
+          (⟨Supported.representedSpace U₀, hU⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace W₀,
+              hW⟩) ⋙
         (dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).pull
         (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map vw)) :
-          (⟨Supported.representedSpace V₀, hV⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace W₀, hW⟩)).obj
+          (⟨Supported.representedSpace V₀, hV⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace W₀,
+              hW⟩)).obj
         (structureQc hZ (tag08F4 B S hS) (tag08FA B S hS) _)) =
     (Spaces.pull (representedSpaceMap B S hS vw)).obj
       ((Spaces.push (representedSpaceMap B S hS uw)).obj
@@ -173,7 +197,8 @@ theorem theta_target_eq (hZ : B.Contains (⊤_ Scheme.{u})) {U₀ V₀ : BigFppf
       (Spaces.push p'.hom).obj ((Spaces.pull q'.hom).obj (Kernels.structureObj _)) := rfl
 
 /-- **The geometric step of the affine case** (Lipman, Lemma 3.10.3.1): if the source and the
-target of `θ` at `𝒪_U` are isomorphic, then `Hⁱ(A[0] ⊗ᴸ_R C) = 0` for `i < 0`.  The target `Rp'_* L(q')^*𝒪_U ≅ Rp'_*𝒪_{X'}` has no
+target of `θ` at `𝒪_U` are isomorphic, then `Hⁱ(A[0] ⊗ᴸ_R C) = 0` for `i < 0`.  The target
+`Rp'_* L(q')^*𝒪_U ≅ Rp'_*𝒪_{X'}` has no
 cohomology in negative degrees (`Rp'_*` is left t-exact, AxiomMath's
 `isGE_derivedModulePushforward_obj_of_isGE`), and the source is
 `L(vw)^* R(uw)_*𝒪_U ≅ L(vw)^* Φ_R(A[0]) ≅ Φ_C(A[0] ⊗ᴸ_R C)` (`pushStructureIso`, AxiomMath's
@@ -240,25 +265,31 @@ the site, the identity square on `h_{T₀}` satisfies all hypotheses of
 theorem affineLipman_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigFppfOver B S hS)
     [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)] :
     ∃ (hT : IsQcqs hZ (Supported.representedSpace T₀))
-      (sq : IsPullback ((𝟙 _ : (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, hT⟩)).hom
-        ((𝟙 _ : (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, hT⟩)).hom
+      (sq : IsPullback ((𝟙 _ : (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶
+          ⟨Supported.representedSpace T₀, hT⟩)).hom
+        ((𝟙 _ : (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace
+            T₀, hT⟩)).hom
         (ObjectProperty.homMk (yoneda.map (𝟙 T₀)) :
           Supported.representedSpace T₀ ⟶ Supported.representedSpace T₀)
         (ObjectProperty.homMk (yoneda.map (𝟙 T₀)) :
           Supported.representedSpace T₀ ⟶ Supported.representedSpace T₀)),
       IsIso (((dqcPullPushData hZ (tag08F4 B S hS) (tag08FA B S hS)).theta
         (p := (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map (𝟙 T₀))) :
-          (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, hT⟩))
+          (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀,
+              hT⟩))
         (q := (ObjectProperty.homMk (ObjectProperty.homMk (yoneda.map (𝟙 T₀))) :
-          (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, hT⟩))
+          (⟨Supported.representedSpace T₀, hT⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀,
+              hT⟩))
         (commSq_of_isPullback sq)).app (structureQc hZ (tag08F4 B S hS) (tag08FA B S hS) _)) := by
   obtain ⟨hqc, hqs, -, -⟩ := Supported.nonVacuity_affine_univ (affineQuasiSeparatedYoneda B S hS)
     hZ T₀ inferInstance
   have hp : (ObjectProperty.homMk (yoneda.map (𝟙 T₀)) :
       Supported.representedSpace T₀ ⟶ Supported.representedSpace T₀) = 𝟙 _ :=
     ObjectProperty.hom_ext _ (yoneda.map_id T₀)
-  have sq : IsPullback ((𝟙 _ : (⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩)).hom
-      ((𝟙 _ : (⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩ : Sp B S hS hZ) ⟶ ⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩)).hom
+  have sq : IsPullback ((𝟙 _ : (⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩ : Sp B S hS hZ) ⟶
+      ⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩)).hom
+      ((𝟙 _ : (⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩ : Sp B S hS hZ) ⟶
+          ⟨Supported.representedSpace T₀, ⟨hqc, hqs⟩⟩)).hom
       (ObjectProperty.homMk (yoneda.map (𝟙 T₀)) :
         Supported.representedSpace T₀ ⟶ Supported.representedSpace T₀)
       (ObjectProperty.homMk (yoneda.map (𝟙 T₀)) :

@@ -37,6 +37,16 @@ Lemma 11.1 (any `Y`) is `isRelativelyPerfect_fst_snd_diagCone_unconditional`.
 
 Non-vacuity: `f = t = 𝟙` of the base space over an affine locally Noetherian `S`
 (`setup_hypotheses_satisfiable_unconditional`).
+
+## Main results
+
+* `pullUnitComp`: Stacks 0D6D at `𝒪`.
+* `isRelativelyPerfect_fst_snd_diagCone_unconditional`: `C_f` is relatively perfect over both
+  factors (the general form of Lemma 11.1, for any `Y`).
+* `isRelativelyPerfect_fst_snd_diagCone_of_qcqs`: Lemma 11.1 (`lem:ideal_sheaf_relatively_perfect`).
+* `nonempty_baseChangeKernel_diagCone_iso_unconditional`: Proposition 11.4 for the cone `C_f`.
+* `nonempty_baseChangeKernel_idealSheaf_iso_unconditional`: Proposition 11.4
+  (`prop:derived_pullback_ideal_sheaf`).
 -/
 
 noncomputable section

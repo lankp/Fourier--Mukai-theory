@@ -24,7 +24,8 @@ inputs that are already proved in `SpacesVerified` (`Discharge.lean`, `LP26Input
 * **Lemma A.7** (`lem:pullback_compact_generator`) **for every quasi-affine `f`**:
   `isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`, from
   `Spaces.AppendixA.isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative` and GL26
-  Lemma 3.2 (`lemma_3_2_unconditional`, `SpacesVerified/Conservative.lean`);
+  Lemma 3.2 (`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`,
+  `SpacesVerified/Conservative.lean`);
 * **Lemma A.8** (`lem:etale_nbhd_preferred_class`):
   `pec_of_isElementaryDistinguishedSquare_unconditional`;
 * **Lemma A.9** (`lem:preferred_eq_class`): `pec_of_qcqs_unconditional`.
@@ -34,6 +35,18 @@ The triangulated-subcategory instances `(qcohDerived X).IsTriangulated` and
 arguments, are the local instances `isTriangulated_qcohDerived'`, `isTriangulated_support'`
 (`SpacesVerified/Supported.lean`, Stacks 06UQ).  The statements are otherwise those of
 `Spaces/AppendixA/`.
+
+## Main results
+
+* `pull_mem_dqc_supportedOn_preimage`: Supports along `Lf^*` (the general form of Lemma A.2, for any
+  subset).
+* `pull_mem_dqc_supportedOn_preimage_of_isClosed`: Lemma A.2 (`lem:support_for_pullback`).
+* `push_mem_dqc_supportedOn`: Lemma A.3 (`lem:support_for_pushforward`).
+* `isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`: Lemma A.7
+  (`lem:pullback_compact_generator`).
+* `pec_of_isElementaryDistinguishedSquare_unconditional`: Lemma A.8
+  (`lem:etale_nbhd_preferred_class`).
+* `pec_of_qcqs_unconditional`: Lemma A.9 (`lem:preferred_eq_class`).
 -/
 
 noncomputable section
@@ -101,7 +114,7 @@ theorem push_mem_dqc_supportedOn {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 then `Lf^*G` is a compact generator of `D_{qc,f⁻¹(W)}(Y)`.
 (`Spaces.AppendixA.isCompactObject_and_isPaperGenerator_pullZ_obj_of_conservative`, with
 conservativity of `Rf_*` on `D_qc(Y)` from
-GL26 Lemma 3.2, `lemma_3_2_unconditional`.) -/
+GL26 Lemma 3.2, `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`.) -/
 @[paper GL26 "lem:pullback_compact_generator"]
 theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional (hZ :
     B.Contains (⊤_ Scheme.{u})) {Y X : AlgebraicSpaces B S hS}
@@ -116,7 +129,8 @@ theorem isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_uncon
       (tag0AFJ B S hS)
     (pullbackSupport B S hS) (tag073B B S hS) (tag073BTwo B S hS) (perfectPullback B S hS)
     (compactComplPreimage B S hS) (tag0AED B S hS) hZ hYqc hYqs hXqc hXqs f
-    (fun E hE h => lemma_3_2_unconditional hZ f hf hYqc hYqs hXqs E hE h) W hW hWc G hGc hGg
+    (fun E hE h => isZero_of_isZero_push_of_isQuasiAffineHom_unconditional hZ f hf hYqc hYqs hXqs E
+        hE h) W hW hWc G hGc hGg
 
 /-- **Lemma A.8** (`lem:etale_nbhd_preferred_class`), unconditional: for an elementary
 distinguished square of quasi-compact quasi-separated algebraic spaces, if `U` and `Y` satisfy

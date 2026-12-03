@@ -29,6 +29,36 @@ It is `Spaces.Mates.torIndep_of_isIso_theta_of_chartData` with its three open st
   with its inputs discharged);
 * the affine case, Lipman's Lemma 3.10.3.1 (`Lemma720Affine.affineLipman_unconditional`).
 
+## Main results
+
+* `spMk`: An object of `Sp` built from an algebraic space and its quasi-compactness and
+  quasi-separatedness.
+* `isQcqs_pullback`: The fibre product in `AlgebraicSpaces` of two morphisms of `Sp` is
+  quasi-compact and quasi-separated (Stacks …
+* `spPullback`: The fibre product of two morphisms of `Sp`, as an object of `Sp`.
+* `isQcqs_representedSpace`: An affine object of the site represents an object of `Sp`.
+* `isSeparated_of_isPullback`: A base change of a separated morphism of algebraic spaces is
+  separated (Stacks 03KL (1)): for …
+* `exists_chart`: An affine étale surjective chart of an object of `Sp` (Stacks 03H0), as a morphism
+  of `Sp`.
+* `exists_yoneda_map`: A morphism of `Sp` between represented spaces comes from a morphism of the
+  site (Yoneda).
+* `charts_unconditional`: The charts of GL26's proof of Lemma 7.20, (1) ⟹ (3)
+  (`lem:characterize_tor-independence`).
+* `essentialDensity_unconditional`: Lank 2026c, Proposition 1.4 (as used in GL26's proof of Lemma
+  7.20, (1) ⟹ (3)).
+* `torIndep_of_isIso_theta_unconditional`: Lemma 7.20, (1) ⟹ (3)
+  (`lem:characterize_tor-independence`).
+* `tfae_isIso_theta_isIso_upperTimesXi_torIndep_unconditional`: Lemma 7.20
+  (`lem:characterize_tor-independence`).
+* `torIndep_of_isIso_theta_nonVacuity`: Non-vacuity of Lemma 7.20, (1) ⟹ (3).
+* `torIndepOfIsIsoThetaStatement_holds`: Lemma 7.20, (1) ⟹ (3)
+  (`lem:characterize_tor-independence`).
+* `isPullback_and_torIndep_vert_comp_unconditional`: Lemma 7.21 (1) (`lem:tor-independence_pastes`).
+* `isPullback_and_torIndep_and_beta_vert_comp_unconditional`: Lemma 7.21
+  (`lem:tor-independence_and_beta_pasting`).
+* `isPullback_and_torIndep_vert_comp_id_unconditional`: Lemma 7.21 applies.
+
 ## Construction
 
 1. An affine étale surjective chart `c : W = h_{W₀} ⟶ Z` (Stacks 03H0, `Z` quasi-compact;

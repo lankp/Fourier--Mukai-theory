@@ -1,11 +1,15 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.Annihilator
 import SpacesVerified.Duality.Chi
 import SpacesVerified.Duality.BaseChange
 import StacksFrontier.CategoryTheory.Triangulated.CompactObjects.ThickSubcategory
 import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedPullback.DerivedPullbackStructureSheaf
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityPushforwardTraceProper
-import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffineChartwiseBaseChangeSheafHomPseudoCoherent
+import
+    StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffineChartwiseBaseChangeSheafHomPseudoCoherent
 import StacksFrontier.AlgebraicGeometry.Spaces.DerivedModulePushforwardLeftTExact
 
 /-!
@@ -34,6 +38,32 @@ is the one of Stacks 0A9N and 0A9P, on the small étale site:
 Nothing is assumed: every input is an AxiomMath theorem.  Not covered here: a flat `v` that is
 not an open immersion, and unbounded `E` (where the map need not be invertible unless `f` has
 finite tor-dimension: Neeman, loc. cit., Remark 5.21).
+
+## Main results
+
+* `isZero_pull_of_forall_exists_comp_eq_zero`: Vanishing on an open, tested on compact objects (the
+  restriction criterion of the proof of Stacks 0A9P).
+* `comp_eq_zero_of_natTrans'`: A morphism into `a(Q)` killed through a natural comparison
+  (AxiomMath's …
+* `isIso_pull_tensor_pull_map`: `Lu^*` inverts `Lu^*(Lg^*s ⊗^L c)` when `Lv^*s` is invertible, for a
+  commutative square `u ≫ g = f ≫ v` …
+* `upperTimesQ`: `g^×` with source and target spelled as AxiomMath's `QuasicoherentDerivedCategory`
+  (the same functor as …
+* `upperTimesQAdj`: `Rg_* ⊣ g^×` on `D_qc`, in the spelling of `upperTimesQ` and of `chiData`.
+* `Annihilates`: `Annihilates v P E`: every map `α : P ⟶ E` is killed by `I ⊗^L P ⟶ 𝒪_Z ⊗^L P ≅ P`
+  for some perfect …
+* `exists_comp_eq_zero_upperTimes_of_annihilator`: A map out of `c` into `g^×Q` is killed on a
+  neighbourhood, given an annihilator on the base (the formal half …
+* `exists_comp_eq_zero_upperTimes`: A map out of `c` into `g^×Q` is killed on a neighbourhood (the
+  core of the proof of Stacks 0A9P for algebraic …
+* `isPseudoCoherent_pushQc_of_isCompactObject`: For `g : X ⟶ Z` proper with `X`, `Z` Noetherian,
+  `Rg_*` carries compact (= perfect) objects of `D_qc(X)` to …
+* `isZero_pull_upperTimes_of_isProper`: Stacks 0A9P (2), support form, for algebraic spaces (Neeman,
+  arXiv:1406.7599, Lemma 5.20 (ii), for an open …
+* `isIso_upperTimesBaseChange_app_of_isZero`: The base change map at `E` is invertible once
+  `Lu^*g^×` kills the fibre of the unit (the reduction of Stacks …
+* `isIso_upperTimesBaseChange_app_of_isOpenImmersion`: Stacks 0A9P (2) for algebraic spaces (GL26
+  `lem:neeman188`, second part, case (2), for an open immersion …
 -/
 
 noncomputable section

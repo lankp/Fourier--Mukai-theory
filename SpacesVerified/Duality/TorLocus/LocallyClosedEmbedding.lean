@@ -21,6 +21,13 @@ factors as a closed immersion `e : V ⟶ V₀` into an open subspace `s₀ : V�
 proper `π : P ⟶ Z` (in the application `P = ℙⁿ_Z` over an affine `Z`).  Then
 `La^*g^× : D_qc(Z) ⥤ D_qc(V)` respects coproducts.
 
+## Main results
+
+* `isSmooth_of_isPullback'`: Smoothness of morphisms of algebraic spaces is stable under base change
+  (Stacks 03ZE).
+* `preservesCoproducts_upperTimes_comp_pullQc_of_locallyClosedEmbedding`: `La^*g^×` respects
+  coproducts when `V` embeds into a smooth proper space ([Nee23], proof of Theorem 6.10, for …
+
 ## Proof
 
 Let `P_X = P ×_Z X` with projections `f_P`, `π_X`, let `V₀_X = V₀ ×_P P_X ⊂ P_X` and let

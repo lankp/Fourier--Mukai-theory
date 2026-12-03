@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.RepresentedCoherent
 import StacksFrontier.AlgebraicGeometry.SectionRatioNoAmple.Pullback
 import StacksFrontier.AlgebraicGeometry.ImmersionTwistGapUniform
@@ -24,6 +27,16 @@ affine target is ample (Stacks 01QE), so it is H-quasi-projective (AxiomMath's
 H-quasi-projective morphism is an open immersion into a projective one (the closure in `ℙⁿ`).
 
 Nothing is assumed: every input is an AxiomMath theorem.
+
+## Main results
+
+* `exists_isOpenImmersion_isProper_of_isAffine`: A morphism of finite type between affine schemes
+  has a compactification by a projective morphism.
+* `coherentPullback`: `CoherentPullbackInput`, discharged (Stacks 07UB (1) ⇔ (2)).
+* `exists_siteCompactification_of_isAffine`: A compactification of `h_g` through a projective
+  scheme.
+* `exists_compactification_dplusCoh_upperShriek`: `h^!` preserves `D^+_coh` for a morphism of finite
+  type between affine Noetherian schemes of the site, for …
 -/
 
 noncomputable section
@@ -74,8 +87,8 @@ theorem exists_siteCompactification_of_isAffine {TV TU : BigFppfOver B S hS} (g 
         AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map gp) ∧ gj ≫ gp = g := by
   obtain ⟨V', j, p, hj, hp, hfac⟩ :=
     exists_isOpenImmersion_isProper_of_isAffine ((BigFppfOver.toScheme B S hS).map g)
-  haveI := hp
-  haveI : CompactSpace V' := QuasiCompact.compactSpace_of_compactSpace p
+  have := hp
+  have : CompactSpace V' := QuasiCompact.compactSpace_of_compactSpace p
   have hV' : B.Contains V' :=
     (Scheme.size_le_of_locallyOfFiniteType p).trans_lt TU.left.property
   let T := siteObject B S hS hV' (p ≫ TU.hom.hom)
@@ -109,13 +122,13 @@ theorem exists_compactification_dplusCoh_upperShriek (hZ : B.Contains (⊤_ Sche
     ∃ c : Compactification (representedSpaceMap B S hS g),
       Spaces.Coherence.DplusCoh (representedSpace TV) ((upperShriek c hUqc hUqs).obj E).obj := by
   obtain ⟨T, gj, gp, hj, hp, hfac⟩ := exists_siteCompactification_of_isAffine g
-  haveI := hp
-  haveI : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) :=
+  have := hp
+  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) :=
     LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map gp)
-  haveI : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) :=
+  have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) :=
     QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map gp)
-  haveI : IsNoetherian ((BigFppfOver.toScheme B S hS).obj T) := {}
-  haveI : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj TV) :=
+  have : IsNoetherian ((BigFppfOver.toScheme B S hS).obj T) := {}
+  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj TV) :=
     LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
   have hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T) :=
     isQuasiCompactSpace_yoneda_obj B S hS inferInstance

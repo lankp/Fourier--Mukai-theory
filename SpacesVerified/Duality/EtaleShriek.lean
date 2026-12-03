@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Duality.ShriekBaseChange
 import SpacesVerified.Statements
 import StacksFrontier.AlgebraicGeometry.Spaces.UnramifiedDiagonal
@@ -12,6 +15,20 @@ compactification `c` (`t^! = Lj^*p^×`), and `E ∈ D^+_qc(Y)`,
 
 `upperShriekIsoPullQcOfIsEtale : t^!E ≅ Lt^*E`.
 
+## Main results
+
+* `selfFibre`: `V ×_Y V`, the fibre product of presheaves, as an algebraic space.
+* `selfFibreFst`: The first projection `V ×_Y V ⟶ V`.
+* `selfFibreSnd`: The second projection `V ×_Y V ⟶ V`.
+* `selfFibreDiag`: The diagonal `V ⟶ V ×_Y V`.
+* `isPullback_selfFibre`: `V ×_Y V` is the fibre product in algebraic spaces.
+* `pullQcIdIso`: `L𝟙^* ≅ 𝟭` on `D_qc` (AxiomMath's `smallEtaleDerivedModulePullbackIdIso`).
+* `selfFibreFstIso`: `LΔ^*Lpr₁^* ≅ L𝟙^*`.
+* `selfFibreSndIso`: `LΔ^*pr₂^! ≅ L𝟙^*` for the base-changed compactification `pr₂ = p' ∘ j'`:
+  `m = j' ∘ Δ` is an open immersion …
+* `upperShriekIsoPullQcOfIsEtale`: Stacks 0FWI for algebraic spaces, on `D^+_qc` (a step of GL26
+  `lem:upper_shriek_coherent_cohomology`).
+
 ## Proof
 
 Let `W = V ×_Y V` (the fibre product of presheaves, an algebraic space) with projections
@@ -19,7 +36,7 @@ Let `W = V ×_Y V` (the fibre product of presheaves, an algebraic space) with pr
 AxiomMath's `isOpenImmersion_diagonal_of_isUnramified`).  Base change of `c` along `t` gives the
 compactification `pr₂ = p' ∘ j'` (`compactificationBaseChange`), and
 
-* `Lpr₁^*t^!E ≅ pr₂^!Lt^*E` (GL26 Lemma 2.23, `lemma_2_23_shriek_etale`; `E ∈ D^+`);
+* `Lpr₁^*t^!E ≅ pr₂^!Lt^*E` (GL26 Lemma 2.23, `isIso_shriekBaseChange_app_of_isEtale`; `E ∈ D^+`);
 * `m = j' ∘ Δ : V ⟶ W̄` is an open immersion and a section of the proper `p'`
   (`p' ∘ m = pr₂ ∘ Δ = 𝟙`), hence proper (Stacks 04NX) with closed image, so `Lm^* ≅ m^×`
   (`upperTimesIsoPullQc`) and `LΔ^*pr₂^!F = Lm^*p'^×F ≅ m^×p'^×F ≅ (p' ∘ m)^×F = 𝟙^×F ≅ F`;
@@ -148,7 +165,8 @@ def upperShriekIsoPullQcOfIsEtale (hét : IsEtale B S hS t.hom)
     (hE : DplusQc Y E.obj) :
     (upperShriek c hYN.1 hYN.2.1).obj E ≅ (pullQc t).obj E :=
   have hvf : IsFlat B S hS t.hom := isFlat_of_isEtale B S hS hét
-  have h23 := lemma_2_23_shriek_etale (isPullback_selfFibre t) c hYN hVN hvf hét hqa E hE
+  have h23 := isIso_shriekBaseChange_app_of_isEtale (isPullback_selfFibre t) c hYN hVN hvf hét hqa E
+      hE
   ((pullQcIdIso V).app _).symm ≪≫ ((selfFibreFstIso t).app _).symm ≪≫
     (pullQc (selfFibreDiag t)).mapIso
       (@asIso _ _ _ _ ((shriekBaseChange (isPullback_selfFibre t) c hYN hVN hvf).app E) h23) ≪≫

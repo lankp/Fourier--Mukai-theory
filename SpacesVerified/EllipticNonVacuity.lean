@@ -1,10 +1,14 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.Fibration
 import StacksFrontier.AlgebraicGeometry.Stacks.WeierstrassFamilyProper
 import StacksFrontier.AlgebraicGeometry.Stacks.WeierstrassFamilySmooth
 import StacksFrontier.AlgebraicGeometry.Stacks.WeierstrassFamilyFibres
 import StacksFrontier.AlgebraicGeometry.Curves.ComplementaryCurve.BaseChangeDegree
-import StacksFrontier.AlgebraicGeometry.Curves.GenusZeroPositiveDegree.ProjectiveLineCharacterization
+import
+    StacksFrontier.AlgebraicGeometry.Curves.GenusZeroPositiveDegree.ProjectiveLineCharacterization
 import StacksFrontier.AlgebraicGeometry.Variety.Geometrically.ProperGlobalSections
 import StacksFrontier.AlgebraicGeometry.Variety.Smooth.GeometricallyRegularNormal
 import StacksFrontier.AlgebraicGeometry.Variety.Curve.SmoothRelativeDimension
@@ -12,7 +16,8 @@ import StacksFrontier.AlgebraicGeometry.Variety.Curve.SmoothRelativeDimension
 /-!
 # Non-vacuity of `Elliptic.IsGenusOneCurve` (GL26 Reminder 11.2, `rem:elliptic_fibration`)
 
-`isGenusOneCurve_curveXCubedMinusX`, `isGenusOneCurve_nonVacuity`: the plane cubic `y² = x³ - x` over `ℚ` (the Weierstrass curve with
+`isGenusOneCurve_curveXCubedMinusX`, `isGenusOneCurve_nonVacuity`: the plane cubic `y² = x³ - x`
+over `ℚ` (the Weierstrass curve with
 `a₁ = a₂ = a₃ = a₆ = 0`, `a₄ = -1`, discriminant `64`) is a proper, geometrically integral,
 `1`-dimensional `ℚ`-scheme of genus one.
 
@@ -27,6 +32,15 @@ global functions are one-dimensional (`Weierstrass.genus_projectionOf`,
 `isIso_globalSections_tfae_geometricallyConnected_irreducible_integral`); an irreducible scheme
 smooth of relative dimension one over a field has dimension one
 (`topologicalKrullDim_eq_of_smoothOfRelativeDimension`).
+
+## Main results
+
+* `curveXCubedMinusX`: The Weierstrass curve `y² = x³ - x` over `ℚ`.
+* `isUnit_Δ_curveXCubedMinusX`: The discriminant of `y² = x³ - x` is `64`, a unit of `ℚ`.
+* `isGenusOneCurve_curveXCubedMinusX`: `y² = x³ - x` is a genus-one curve over `ℚ` (GL26 Reminder
+  11.2, `rem:elliptic_fibration`).
+* `isGenusOneCurve_nonVacuity`: Non-vacuity of `Elliptic.IsGenusOneCurve` (GL26 Reminder 11.2,
+  `rem:elliptic_fibration`).
 -/
 
 noncomputable section
@@ -68,7 +82,8 @@ theorem isGenusOneCurve_curveXCubedMinusX :
   exact ⟨hint, by exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension π 1,
     Weierstrass.genus_projectionOf curveXCubedMinusX⟩
 
-/-- **Non-vacuity of `Elliptic.IsGenusOneCurve`** (GL26 Reminder 11.2, `rem:elliptic_fibration`): there is a proper
+/-- **Non-vacuity of `Elliptic.IsGenusOneCurve`** (GL26 Reminder 11.2, `rem:elliptic_fibration`):
+there is a proper
 geometrically integral `1`-dimensional scheme of genus one over a field, the plane cubic
 `y² = x³ - x` over `ℚ` (`isGenusOneCurve_curveXCubedMinusX`). -/
 theorem isGenusOneCurve_nonVacuity :

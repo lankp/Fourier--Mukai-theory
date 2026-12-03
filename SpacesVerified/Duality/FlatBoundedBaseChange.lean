@@ -22,7 +22,8 @@ Theorem 1.8.8), case (2) of both parts, for an arbitrary flat `v`:
 
 This is Stacks 0E9U for algebraic spaces (AxiomMath's `Stacks.Duality.upperShriekFlatBaseChangeIso`
 is the scheme case, for schemes of finite type over a Noetherian scheme).  The proof reduces to
-Stacks 0E5I (3) (`lemma_2_23_times_affine`: `Z` and `Y` affine) by affine étale charts:
+Stacks 0E5I (3) (`isIso_upperTimesBaseChange_app_of_isAffine`: `Z` and `Y` affine) by affine étale
+charts:
 
 * the base change maps paste along a composite `Y' ⟶ Y ⟶ Z` (Stacks 0E5F,
   `isIso_upperTimesBaseChange_app_comp`), and an isomorphism for the composite descends to `v`
@@ -33,6 +34,25 @@ Stacks 0E5I (3) (`lemma_2_23_times_affine`: `Z` and `Y` affine) by affine étale
   (`isBoundedBelow_pull_of_isFlat`).
 
 First `Z` affine (chart of `Y`), then any `Z` (chart `Z' ⟶ Z`, and `Y ×_Z Z'` in place of `Y`).
+
+## Main results
+
+* `isBoundedBelow_pull_of_isFlat`: `Lv^*` preserves `D^+` for `v` flat.
+* `dplusQc_pullQc_of_isFlat`: `Lv^*` maps `D^+_qc(X)` into `D^+_qc(Y)` for `v` flat.
+* `isIso_upperTimesBaseChange_app_congr₂`: The base change map of a square depends on its top and
+  bottom arrows only through their values.
+* `upperTimesBaseChange_paste_app`: The base change maps paste (Stacks 0E5F).
+* `isIso_upperTimesBaseChange_app_comp`: Pasting isomorphisms.
+* `isIso_upperTimesBaseChange_app_of_comp`: Descent of isomorphisms along a flat surjective base
+  change.
+* `isIso_upperTimesBaseChange_app_of_isFlat_of_isAffine`: Lemma 2.23, second part, case (2), over an
+  affine base (`lem:neeman188`).
+* `isIso_upperTimesBaseChange_app_of_isFlat`: GL26 Lemma 2.23, second part, case (2)
+  (`lem:neeman188`; Neeman, arXiv:1406.7599, Theorem 1.8.8; Stacks 0E9U).
+* `isIso_shriekBaseChange_app_of_isFlat`: GL26 Lemma 2.23, first part, case (2) (`lem:neeman188`;
+  Stacks 0E9U for algebraic spaces).
+* `upperTimesBaseChange_flat_nonVacuity`: Non-vacuity of Lemma 2.23, case (2), for a flat base
+  change (`lem:neeman188`).
 -/
 
 noncomputable section
@@ -146,7 +166,7 @@ theorem isIso_upperTimesBaseChange_app_of_comp (ht' : Statements.IsFlatHom t')
   let φ := (upperTimesBaseChange sq hg hYqc hYqs hv).app E
   have hφ : IsIso ((pull t').map φ.hom) :=
     Iso.isIso_hom ((ObjectProperty.ι _).mapIso (@asIso _ _ _ _ _ h₂))
-  have := lemma_2_14_isIso_unconditional t' ht' ht's φ.hom
+  have := isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional t' ht' ht's φ.hom
     ((upperTimes g hg ⋙ pullQc u).obj E).property
     ((pullQc v ⋙ upperTimes f (isQcqsHom_of_isPullback sq hg hYqc hYqs)).obj E).property hφ
   have : IsIso ((ObjectProperty.ι (Spaces.Dqc W)).map φ) := this
@@ -164,7 +184,8 @@ variable {U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U
 /-- **Lemma 2.23, second part, case (2), over an affine base** (`lem:neeman188`): for `Z` an
 affine Noetherian scheme and `Y` any Noetherian space, `Lu^*g^×E ≅ f^×Lv^*E` for
 `E ∈ D^+_qc(Z)`.  For an affine étale surjective chart `t : Y' ⟶ Y`, the map of the rectangle
-over `v ∘ t` is invertible by Stacks 0E5I (3) (`lemma_2_23_times_affine`), that of the square
+over `v ∘ t` is invertible by Stacks 0E5I (3) (`isIso_upperTimesBaseChange_app_of_isAffine`), that
+of the square
 over `t` at `Lv^*E ∈ D^+_qc(Y)` by the étale case, and the map for `v` descends along
 `t' : W ×_Y Y' ⟶ W`. -/
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isAffine (sq : IsPullback u f g v)
@@ -192,7 +213,8 @@ theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isAffine (sq : IsPullback u 
   have hv₀f : IsFlat B S hS (representedSpaceMap B S hS v₀).hom := hv₀ ▸ htvf
   have ho := isIso_upperTimesBaseChange_app_congr₂ hZ hg hY'N.1 hY'N.2.1 rfl hv₀
     (hv₀.symm ▸ sqt.paste_horiz sq) (sqt.paste_horiz sq) hv₀f htvf E
-    (lemma_2_23_times_affine v₀ (hv₀.symm ▸ sqt.paste_horiz sq) hgp hg hZN hY'N.1 hY'N.2.1 hv₀f
+    (isIso_upperTimesBaseChange_app_of_isAffine v₀ (hv₀.symm ▸ sqt.paste_horiz sq) hgp hg hZN hY'N.1
+        hY'N.2.1 hv₀f
       E hE.1)
   -- the square over the étale chart `t`, at `Lv^*E ∈ D^+_qc(Y)`
   have hl := isIso_upperTimesBaseChange_app_of_isEtale hZ sqt hf hfp hWN hYN hY'N htét htqa htf

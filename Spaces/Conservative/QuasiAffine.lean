@@ -16,7 +16,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `Y` quasi-compact quasi-separated and `X` quasi-separated, `Rf_*` is conservative on `D_qc(Y)`
   (`Rf_*E ≅ 0 ⇒ E ≅ 0`). **Proved only for a morphism given with a factorization** `f = j ≫ p`, `j`
   a quasi-compact open immersion and `p` affine (`isZero_of_isZero_push_of_factorization`); the
-  statement as printed is `SpacesVerified.lemma_3_2_unconditional` ("Lemma 3.2 as stated").
+  statement as printed is `SpacesVerified.isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`
+  ("Lemma 3.2 as stated").
 
 ## Proofs
 
@@ -141,7 +142,8 @@ theorem isZero_of_isZero_push_of_factorization (h08FA : Tag08FAInput B S hS)
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`), the statement: for a quasi-affine morphism
 `f : Y ⟶ X` with `Y` quasi-compact and quasi-separated and `X` quasi-separated, `Rf_*` is
 conservative on `D_qc(Y)`: `Rf_*E ≅ 0` implies `E ≅ 0`.  Stated as
-`SpacesVerified.lemma_3_2_unconditional` proves it (Stacks 081X and 086S are available there; see
+`SpacesVerified.isZero_of_isZero_push_of_isQuasiAffineHom_unconditional` proves it (Stacks 081X and
+086S are available there; see
 "Lemma 3.2 as stated").  A premise of GL26 Proposition 10.12 in `Spaces`
 (`DescentAscent.ascent_dbCoh_quasiAffine_fullyFaithful`). -/
 def QuasiAffinePushConservativeStatement (B : BigFppfSite.{u}) (S : Scheme.{u})

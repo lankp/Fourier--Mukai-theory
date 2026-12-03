@@ -31,7 +31,7 @@ CLAUDE.md, verification step 5: the hypotheses of `isQuasiPerfect_snd_iff_perf_t
   (quasi-compact and quasi-separated) with `S' = Y₁ = Y₂ = h_{T₀}` and `f₁ = f₂ = 𝟙`, the spaces are
   quasi-compact and quasi-separated and `0 ∈ D_qc(Y₁ ×_{S'} Y₂)`.  The hypothesis
   `BoxObjIsCompactGeneratorQcStatement` is GL26 Lemma 5.4, proved in `SpacesVerified`
-  (`SpacesVerified.lemma_5_4_unconditional`).
+  (`SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`).
 
 * `isZero_iff_isZero_push_tensorObj_nonVacuity`: on an affine space `h_{T₀}` (quasi-compact and
   quasi-separated), `𝟙` satisfies the hypotheses of Stacks 0E55 (`QuasiPerfect.isQcqsHom_id`), a

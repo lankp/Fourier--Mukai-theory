@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.EllipticFibreCohomology
 import Spaces.Elliptic.FibreCohomology
 import Spaces.Elliptic.ExtUnit
@@ -18,6 +21,12 @@ algebraic space `h_T`, with `𝒪 = structureObj (schemeSpace U)`:
   (`structureObj_hom_shift_eq_zero_of_neg`).  For `n ≥ 2`, `Hom(𝒪, 𝒪[n]) = Hⁿ(h_T, 𝒪)`
   (`Elliptic.homStructureObjAddEquiv`), which is `Hⁿ(T, 𝒪_T) = 0` (Stacks 03DW, 03DX through
   `isZero_representedCohomology_of_topologicalKrullDim_le`; Stacks 02UZ, `dim T = 1`).
+
+## Main results
+
+* `structureObj_hom_shift_eq_zero_of_neg`: `Hom(𝒪_X, 𝒪_X[n]) = 0` for `n < 0`.
+* `structureExtVanishing`: S1 (GL26 Theorem 1.7, `thm:elliptic_fibration_autoequivalence`, the
+  vanishing of `Hⁿ(C, 𝒪_C)` for `n ≠ 0, 1` …
 -/
 
 noncomputable section

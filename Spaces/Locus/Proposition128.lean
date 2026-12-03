@@ -127,7 +127,8 @@ end Loci
 /-- **Lemma 6.7** (`lem:perfect_locus_open`): let `X` be a Noetherian algebraic space.  For any
 `E ∈ D^b_coh(X)`, the collection of `p ∈ |X|` such that `Ls^*E` is perfect, where
 `s : Spec k ⟶ X` is a representative of `p`, is open in `|X|`.  Proved in `SpacesVerified`
-(`SpacesVerified.Lemma67.lemma_6_7_unconditional`, of which this is the statement); here it is a
+(`SpacesVerified.Lemma67.isOpen_setOf_exists_represents_perf_pull`, of which this is the statement);
+here it is a
 premise. -/
 def PerfectLocusIsOpenStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}, IsNoetherianSpace hZ X →

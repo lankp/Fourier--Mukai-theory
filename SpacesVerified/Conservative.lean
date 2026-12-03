@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Discharge
 import SpacesVerified.LP26Inputs
@@ -29,18 +32,22 @@ out by their bodies):
 | `FlatPullbackSupportInput` | 07TZ (3), 03MK | `supportOfSheaf_modulePullback_eq_of_isFlat` |
 | `FlatOfSmoothInput` | 04TA | `isFlat_of_isSmooth` |
 | `QuasiAffineCompInput` | 03WN | `IsQuasiAffineHom.comp` |
-| `AffinePushforwardConservativeInput` | (0E4R) | `isZero_of_isZero_derivedModulePushforward_of_isAffineHom` |
+| `AffinePushforwardConservativeInput` | (0E4R) |
+`isZero_of_isZero_derivedModulePushforward_of_isAffineHom` |
 
 Then the headline results of `Spaces/Conservative/` with every input proved:
 
-* **Lemma 2.14** (`lem:faithfully_flat_is_conservative`): `lemma_2_14_unconditional`,
-  `lemma_2_14_isIso_unconditional`;
-* **Lemma 2.15** (`lem:zero_object_via_covers`): `lemma_2_15_unconditional`,
-  `lemma_2_15_homology_unconditional`;
-* **Lemma 2.18** (`lem:quasi-affine_via_diagonal`): `lemma_2_18_unconditional`;
+* **Lemma 2.14** (`lem:faithfully_flat_is_conservative`):
+  `isZero_of_isZero_pull_of_isFlat_of_isSurjective_unconditional`,
+  `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional`;
+* **Lemma 2.15** (`lem:zero_object_via_covers`): `tfae_isZero_pull_unconditional`,
+  `isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective_unconditional`;
+* **Lemma 2.18** (`lem:quasi-affine_via_diagonal`):
+  `isQuasiAffineHom_of_comp_of_diagonal_unconditional`;
 * **Lemma 3.2** (`lem:quasi-affine_is_conservative`) **as stated in GL26**, for every
   quasi-affine morphism with `Y` quasi-compact quasi-separated and `X` quasi-separated:
-  `lemma_3_2_unconditional`.  `Spaces/Conservative/QuasiAffine.lean` proves it only for a
+  `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`.  `Spaces/Conservative/QuasiAffine.lean`
+  proves it only for a
   morphism given with a factorization; here the factorization is GL26's: the canonical
   factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` of Stacks 081X (AxiomMath's
   `toDirectImageSpec`, `directImageSpec`), whose first map is an open immersion by Stacks 086S
@@ -52,8 +59,31 @@ Then the headline results of `Spaces/Conservative/` with every input proved:
 Lemma 3.2: the quasi-compactness of `X` is not a hypothesis (recorded at
 `Spaces.Conservative.QuasiAffinePushConservativeStatement`); the statement is otherwise GL26's.
 
-Non-vacuity: `lemma_3_2_nonVacuity_unconditional` (the identity of an affine space, which is
+Non-vacuity: `isZero_of_isZero_push_of_isQuasiAffineHom_nonVacuity` (the identity of an affine
+space, which is
 quasi-compact and quasi-separated), `nonVacuity_faithfullyFlat_unconditional`.
+
+## Main results
+
+* `flatPullbackExact`: Stacks 05VQ, 03LU.
+* `flatPullbackSupport`: Stacks 07TZ (3), 03MK.
+* `flatOfSmooth`: Stacks 04TA.
+* `affinePushforwardConservative`: The derived direct image along an affine morphism is conservative
+  on `D_QCoh` (GL26 cites Stacks 0E4R).
+* `isZero_of_isZero_pull_of_isFlat_of_isSurjective_unconditional`: Lemma 2.14
+  (`lem:faithfully_flat_is_conservative`).
+* `isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional`: Lemma 2.14
+  (`lem:faithfully_flat_is_conservative`).
+* `isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective_unconditional`: Lemma 2.15,
+  last clause (`lem:zero_object_via_covers`).
+* `tfae_isZero_pull_unconditional`: Lemma 2.15 (`lem:zero_object_via_covers`).
+* `isQuasiAffineHom_of_comp_of_diagonal_unconditional`: Lemma 2.18
+  (`lem:quasi-affine_via_diagonal`).
+* `isZero_of_isZero_push_of_factorization_unconditional`: Lemma 3.2 for a given factorization.
+* `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`: Lemma 3.2
+  (`lem:quasi-affine_is_conservative`).
+* `nonVacuity_faithfullyFlat_unconditional`: Non-vacuity of Lemmas 2.14 and 2.15.
+* `isZero_of_isZero_push_of_isQuasiAffineHom_nonVacuity`: Non-vacuity of Lemma 3.2.
 -/
 
 noncomputable section
@@ -105,7 +135,8 @@ variable {B S hS}
 flat and surjective and `E ∈ D_qc(X)`, `Lf^*E ≅ 0` implies `E ≅ 0`
 (`Spaces.Conservative.isZero_of_isZero_pull_of_isFlat_of_isSurjective` with its inputs proved). -/
 @[paper GL26 "lem:faithfully_flat_is_conservative" "zero-object form"]
-theorem lemma_2_14_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+theorem isZero_of_isZero_pull_of_isFlat_of_isSurjective_unconditional {X Y : AlgebraicSpaces B S hS}
+    (f : Y ⟶ X)
     (hf : Statements.IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X)
     (hE : Spaces.Dqc X E) (h : IsZero ((pull f).obj E)) : IsZero E :=
   Conservative.isZero_of_isZero_pull_of_isFlat_of_isSurjective (flatPullbackExact B S hS)
@@ -116,7 +147,8 @@ theorem lemma_2_14_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 unconditional (`Spaces.Conservative.isIso_of_isIso_pull_map_of_isFlat_of_isSurjective` with its
 inputs proved). -/
 @[paper GL26 "lem:faithfully_flat_is_conservative"]
-theorem lemma_2_14_isIso_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+theorem isIso_of_isIso_pull_map_of_isFlat_of_isSurjective_unconditional {X Y : AlgebraicSpaces B S
+    hS} (f : Y ⟶ X)
     (hf : Statements.IsFlatHom f) (hs : IsSurjective B S hS f.hom) {E F : D B S hS X}
     (φ : E ⟶ F) (hE : Spaces.Dqc X E) (hF : Spaces.Dqc X F) (h : IsIso ((pull f).map φ)) :
     IsIso φ :=
@@ -129,7 +161,8 @@ surjective and `Hʲ(E)` quasi-coherent, `Hʲ(Lf^*E) ≅ 0` implies `Hʲ(E) ≅ 0
 (`Spaces.Conservative.isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective` with its
 inputs proved). -/
 @[paper GL26 "lem:zero_object_via_covers" "(last claim)"]
-theorem lemma_2_15_homology_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+theorem isZero_homology_of_isZero_homology_pull_of_isFlat_of_isSurjective_unconditional {X Y :
+    AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : Statements.IsFlatHom f) (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (j : ℤ)
     (hE : qcoh X ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) j).obj E))
     (h : IsZero ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS Y.1 Y.2) j).obj
@@ -143,7 +176,7 @@ theorem lemma_2_15_homology_unconditional {X Y : AlgebraicSpaces B S hS} (f : Y 
 iff `Lf^*E ≅ 0` for every flat `f`, iff for some smooth surjective `f`, iff for some flat
 surjective `f` (`Spaces.Conservative.tfae_isZero_pull` with its inputs proved). -/
 @[paper GL26 "lem:zero_object_via_covers" "(1)-(4)"]
-theorem lemma_2_15_unconditional {X : AlgebraicSpaces B S hS} (E : D B S hS X)
+theorem tfae_isZero_pull_unconditional {X : AlgebraicSpaces B S hS} (E : D B S hS X)
     (hE : Spaces.Dqc X E) :
     List.TFAE
       [IsZero E,
@@ -163,7 +196,8 @@ and `Δ_f` quasi-affine then `g` is quasi-affine
 (`Spaces.Conservative.isQuasiAffineHom_of_comp_of_diagonal` with Stacks
 03WN proved). -/
 @[paper GL26 "lem:quasi-affine_via_diagonal"]
-theorem lemma_2_18_unconditional {X Y Z : AlgebraicSpaces B S hS} (g : Z ⟶ Y) (h : Z ⟶ X)
+theorem isQuasiAffineHom_of_comp_of_diagonal_unconditional {X Y Z : AlgebraicSpaces B S hS} (g : Z ⟶
+    Y) (h : Z ⟶ X)
     (f : Y ⟶ X) (w : g ≫ f = h) (hh : Statements.IsQuasiAffineHom h)
     (hΔ : Statements.IsQuasiAffineHom (pullback.diagonal f)) :
     Statements.IsQuasiAffineHom g :=
@@ -176,7 +210,7 @@ theorem lemma_2_18_unconditional {X Y Z : AlgebraicSpaces B S hS} (g : Z ⟶ Y) 
 open immersion and `p` affine (`Spaces.Conservative.isZero_of_isZero_push_of_factorization` with its
 inputs
 proved). -/
-theorem lemma_3_2_of_factorization_unconditional {Y P X : AlgebraicSpaces B S hS}
+theorem isZero_of_isZero_push_of_factorization_unconditional {Y P X : AlgebraicSpaces B S hS}
     (j : Y ⟶ P) (p : P ⟶ X) (hj : IsOpenImmersion B S hS j.hom)
     (hjqc : IsQuasiCompact B S hS j.hom) (hp : IsAffineHom B S hS p.hom) (E : D B S hS Y)
     (hE : Spaces.Dqc Y E) (h : IsZero ((push (j ≫ p)).obj E)) : IsZero E :=
@@ -184,14 +218,15 @@ theorem lemma_3_2_of_factorization_unconditional {Y P X : AlgebraicSpaces B S hS
     (affinePushforwardConservative B S hS) j p hj hjqc hp E hE h
 
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`): let `f : Y ⟶ X` be a quasi-affine
-morphism of algebraic spaces with `Y` quasi-compact quasi-separated and `X` quasi-separated.  Then `Rf_*` is conservative on
+morphism of algebraic spaces with `Y` quasi-compact quasi-separated and `X` quasi-separated.  Then
+`Rf_*` is conservative on
 `D_qc(Y)`: for `E ∈ D_qc(Y)`, `Rf_*E ≅ 0` implies `E ≅ 0`.
 
 GL26's proof: the canonical factorization `Y ⟶ \underline{Spec}_X(f_*𝒪_Y) ⟶ X` (Stacks 081X),
 whose first map is an open immersion (Stacks 086S) and quasi-compact (Stacks 03KS), and whose
-second map is affine; then `lemma_3_2_of_factorization_unconditional`. -/
+second map is affine; then `isZero_of_isZero_push_of_factorization_unconditional`. -/
 @[paper GL26 "lem:quasi-affine_is_conservative"]
-theorem lemma_3_2_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isZero_of_isZero_push_of_isQuasiAffineHom_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : Statements.IsQuasiAffineHom f)
     (hYqc : IsQuasiCompactSpace B S hS Y.1) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (E : D B S hS Y) (hE : Spaces.Dqc Y E)
@@ -219,7 +254,7 @@ theorem lemma_3_2_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
   have h' : IsZero ((push (j ≫ P.obj.hom)).obj E) := by
     rw [hw]
     exact h
-  exact lemma_3_2_of_factorization_unconditional j P.obj.hom hj hjqc hp E hE h'
+  exact isZero_of_isZero_push_of_factorization_unconditional j P.obj.hom hj hjqc hp E hE h'
 
 /-! ### Non-vacuity -/
 
@@ -233,8 +268,9 @@ theorem nonVacuity_faithfullyFlat_unconditional (X : AlgebraicSpaces B S hS) :
 
 /-- **Non-vacuity of Lemma 3.2**, unconditional: for an affine object `T₀` of the site, the
 represented algebraic space is quasi-compact and quasi-separated, its identity is quasi-affine,
-and `D_qc` contains `0`; so `lemma_3_2_unconditional` applies to `𝟙`. -/
-theorem lemma_3_2_nonVacuity_unconditional (T₀ : BigFppfOver B S hS)
+and `D_qc` contains `0`; so `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional` applies to
+`𝟙`. -/
+theorem isZero_of_isZero_push_of_isQuasiAffineHom_nonVacuity (T₀ : BigFppfOver B S hS)
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     Statements.IsQuasiAffineHom (𝟙 (Supported.representedSpace T₀)) ∧
       IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1 ∧

@@ -19,7 +19,7 @@ they hold with axioms `propext`, `Classical.choice`, `Quot.sound` only:
   (standard W.A., Definition 5.3): `corollary_1_2_standard_unconditional`;
 * non-vacuity: `proposition_5_8_standard_nonVacuity_unconditional`,
   `corollary_1_2_standard_nonVacuity_unconditional` (a witness: `Spec ℤ`,
-  `corollary_1_2_int_witness_unconditional`).
+  `exists_site_intObject_isAffine_nonempty_unconditional`).
 
 `Spaces/LP26/StandardWA.lean` adds no tagged input: its inputs are those of
 `Spaces.LP26.satisfiesWA_of_isElementaryDistinguishedSquare` and `satisfiesWA_of_qcqs`, and Stacks 08FA (2) (`Tag08FABoundInput`,
@@ -121,7 +121,7 @@ theorem proposition_5_8_standard_nonVacuity_unconditional (hZ : B.Contains (⊤_
 /-- Non-vacuity of `corollary_1_2_standard_unconditional`
 (`Spaces.LP26.satisfiesStandardWA_of_qcqs_nonVacuity`): a non-empty affine object `T₀` of the site
 represents a non-empty quasi-compact quasi-separated algebraic space satisfying standard W.A.;
-such objects exist over `Spec ℤ` (`corollary_1_2_int_witness_unconditional`). -/
+such objects exist over `Spec ℤ` (`exists_site_intObject_isAffine_nonempty_unconditional`). -/
 theorem corollary_1_2_standard_nonVacuity_unconditional
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (hne : Nonempty ((BigFppfOver.toScheme B S hS).obj T₀)) :
