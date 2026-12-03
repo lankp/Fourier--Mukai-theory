@@ -51,7 +51,7 @@ Tor independence of two algebraic spaces over a third (Stacks 08IP) is AxiomMath
 
 (paths relative to `StacksFrontier/AlgebraicGeometry/`, AxiomMath commit `f56a316`.)
 
-`PullTensorAssocInput` (wave 14) is used by GL26 Lemma 2.13, monoidal part
+`PullTensorAssocInput` is used by GL26 Lemma 2.13, monoidal part
 (`Spaces/Mates/MonoidalPull.lean`); `PullTensorCompInput` by the monoidality of the composition
 isomorphisms `d_{f,g}` (`Spaces/BaseChangeAdjoints/MonoidalBaseChange.lean`);
 `PullTensorBraidingInput` by its symmetric part (`Spaces/Mates/BraidedPull.lean`);

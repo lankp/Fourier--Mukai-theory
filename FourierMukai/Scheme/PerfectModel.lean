@@ -27,10 +27,6 @@ Three things are proved here, and one cited input is left.
 * `boundedFiniteProjectiveModel_mem_perf`: every bounded complex of finitely
   generated projective `A`-modules is perfect, for **every** commutative ring —
   no compactness, Noetherian hypothesis or resolution input (Stacks 066T).
-The off-path inputs `AffineAllSheavesBridgeInput` (with
-`perf_iff_affineThickGenerated`) and `BoundedProjectiveModelConverseInput` (with
-`boundedProjectiveModelInput_of_converse`) were deleted in wave 6
-(`results/OPEN_INPUTS.md` rows 3.7, 3.13).
 -/
 @[expose] public section
 namespace RelativeFM

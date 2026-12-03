@@ -281,7 +281,7 @@ lemma hasModel_le_perf : HasBoundedFiniteProjectiveModel A ≤ Perf A := by
 
 /-- **Exact reduction of the converse.**  The thick envelope is contained in
 bounded finite-projective models exactly when the latter are closed under
-retracts.  All the other closure conditions have been proved unconditionally.
+retracts.  All the other closure conditions are proved unconditionally.
 The remaining mathematical theorem is the direct-summand assertion Stacks Tag
 066S (Lemma 15.76.5), equivalently idempotent completion of the bounded
 projective model. -/

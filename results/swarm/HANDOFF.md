@@ -1,40 +1,34 @@
-# Handoff: what the orchestrator has outside the repository
+# Handoff
 
-A new orchestrator session starts in a fresh container and sees only the repository.
-Everything the current orchestrator keeps in its scratchpad, its uploads or in background
-processes, and that a successor needs, is listed here (CLAUDE.md, "Handoff").  Private items
-are never committed; they are passed to the successor by session message.  The manuscripts are
-in the repository (`manuscripts/`).
-
-Last updated: 2 December 2026 (wave 15 running; `results/SWARM.md`, "Current state").
+What the orchestrator keeps outside the repository, and how a successor redoes it.  A new
+orchestrator session starts in a fresh container and sees only the repository; private items
+are never committed and reach a successor only by session message.
 
 ## Running in the background
 
 | what | where | how to redo it |
 |---|---|---|
-| two-hourly scheduled task "FM swarm: two-hourly wave check" | fires into the orchestrator session | its prompt is the orchestration loop of `ORCHESTRATOR.md` with the current state; a successor creates its own and deletes this one |
-| persistent verifier and second full-build session | sessions named in `results/SWARM.md`, "Current state" | they keep the full AxiomMath build (`SpacesVerified`, `scripts/verify_all.sh`); never archive the verifier |
-| idle workers with a warm `Spaces` build | `results/SWARM.md`, same section | reuse for `Spaces`-side tasks |
+| scheduled task "FM swarm: two-hourly wave check" | fires into the orchestrator session | its prompt is the loop of `ORCHESTRATOR.md` with the current state; a successor creates its own and deletes this one |
+| persistent verifier and full-build sessions | named in `results/SWARM.md`, "Sessions" | they keep the full AxiomMath build; the verifier is never archived |
+| idle workers with a `Spaces` build | `results/SWARM.md`, "Sessions" | reused for `Spaces` tasks |
 
-## Outside the repository, in the orchestrator's container
+## In the orchestrator's container
 
 | what | where | for a new session |
 |---|---|---|
-| `.lake` with the `Spaces` closure of AxiomMath built (~6 800 modules) | the working directory | `lake build Spaces` rebuilds it (more than an hour the first time); the full build is not kept here |
-| the pushed branch `staging/orchestrator` | origin | unverified merges are built there before `formalization` is fast-forwarded; fetch it with an explicit refspec |
-| private material of the maintainer's (one directory, readable only by the orchestrator) | scratchpad | handed over by session message to the new orchestrator, never through the repository |
+| `.lake` with `Spaces` and its AxiomMath closure built | the working directory | `lake build Spaces` rebuilds it (more than an hour the first time) |
+| the branch `staging/orchestrator` | origin | merges are prepared and verified there before `formalization` moves forward; fetch it by name |
+| the maintainer's private material | the scratchpad | handed over by session message, never through the repository |
 
-## Container set-up after a restart
+## Container
 
-The container restarts often: files survive, but swap, `vm.max_map_count` and running builds do
-not.  The session-start hook restores both; otherwise `swapon /home/user/.swapfile` and
-`sysctl -w vm.max_map_count=262144` before a build.
-
-**Frozen ref** (29 Nov): the tag `lp26-complete` (a GitHub release, made by the maintainer) at
-`04630ee` marks LP26 complete.  The maintainer will split the repository once both papers are
-finished.
+Files survive a container restart; swap, `vm.max_map_count` and running builds do not.  The
+session-start hook in `.claude/settings.json` restores swap and `vm.max_map_count`; otherwise run
+`swapon /home/user/.swapfile` and `sysctl -w vm.max_map_count=262144` before a build.
 
 ## Tools
 
-Append-only merge conflicts (`Spaces.lean`, `Audit.lean`): `scripts/swarm/keep_both.py`.
-AxiomMath closure check: `scripts/axiommath/built.py`; AxiomMath build: `scripts/axiommath/build.sh`.
+* `scripts/swarm/verify_branch.sh`: merge a worker's branch locally and run the checks.
+* `scripts/swarm/keep_both.py`: resolve append-only conflicts in root import and audit files.
+* `scripts/axiommath/built.py`: check the `Spaces` closure; `scripts/axiommath/build.sh`: build
+  AxiomMath.

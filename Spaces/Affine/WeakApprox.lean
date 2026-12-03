@@ -30,7 +30,7 @@ big fppf site over `S` whose underlying scheme `X_U` is affine, `R = Γ(X_U, �
   `D_{V(I)}(R) ≌ D_{qc,V(I)}(h_U)` induced by `Φ`.
 * `satisfiesPaperWA_dqcSupported` and the headline `exists_satisfiesPaperWA_dqcSupported`: weak
   approximability of `D_{qc,V(I)}(h_U)` for `I` finitely generated, transported from the module
-  model (`NeemanAffineSupport.satisfiesPaperWA_of_fg`, wave 5) along that equivalence
+  model (`NeemanAffineSupport.satisfiesPaperWA_of_fg`) along that equivalence
   (`SchemeTwoOpenM3.satisfiesPaperWA_of_equivalence`).
 
 ## Assumptions

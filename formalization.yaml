@@ -73,5 +73,5 @@ assumptions:
       (every Stacks tag used, with its AxiomMath declaration); results/AXIOMMATH_MAP.md
       (fidelity audit of the definitions); results/STACKS_POLICY.md (policy);
       Spaces/AxiomMathInputs.lean and SpacesVerified/ (tagged inputs and their
-      discharge); results/ASSUMPTIONS.md and FourierMukai/Scheme/StacksInput.lean
-      (the older tagged interface of the affine layer).
+      discharge); results/OPEN_INPUTS.md (the named hypotheses of the older layer
+      FourierMukai/Scheme/).

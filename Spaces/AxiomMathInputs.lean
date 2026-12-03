@@ -14,7 +14,7 @@ AxiomMath statement verbatim (same binders, same hypotheses, same conclusion; a 
 the AxiomMath module that is outside the import list is written out by its body, which is
 said in the docstring), and which `SpacesVerified` discharges by the AxiomMath declaration it
 names.  A result of `Spaces` that takes one of these as a hypothesis is conditional on it
-until then.
+within `Spaces`.
 
 * `Tag06UQInput` — Stacks: 06UQ; AxiomMath declaration:
   `AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory`; AxiomMath file:

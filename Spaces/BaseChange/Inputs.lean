@@ -13,10 +13,9 @@ input is a `Prop` whose statement is the AxiomMath statement verbatim, discharge
 statements mention four AxiomMath *definitions* whose modules are outside the `Spaces` import list
 (and outside its import closure); each is written out by its body, as a local definition below
 whose docstring names the AxiomMath definition it copies.  Each local definition is, by
-construction, definitionally equal to the AxiomMath one.  Checked (wave 7, in a scratch file
-importing in addition the cheap AxiomMath modules
-`Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionAgree` and
-`Spaces.SmallEtaleDerivedProjectionFormula`, 13 modules beyond the closure): `moduleCompIso f g =
+construction, definitionally equal to the AxiomMath one: in a file importing in addition the
+cheap AxiomMath modules `Spaces.Morphisms.PseudoCoherent.DerivedPullbackCompositionAgree` and
+`Spaces.SmallEtaleDerivedProjectionFormula` (13 modules beyond the closure), `moduleCompIso f g =
 smallEtaleDerivedModulePullbackCompIso B S hS f g`, `projectionFormulaMap f E K =
 smallEtaleProjectionFormulaMap B S hS f E K` and the `BaseChange.map …` of `FlatBaseChangeInput` `=
 smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w E` all hold by `rfl`, and

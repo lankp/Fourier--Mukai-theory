@@ -45,5 +45,5 @@ Root module for the formalization of
 
   P. Lank, B. Pauwels, *Gluing weak approximability along recollements*.
 
-See `results/archive/WEAK_APPROX.md`.
+The map from LP26's results to the declarations is `results/COVERAGE.md`.
 -/

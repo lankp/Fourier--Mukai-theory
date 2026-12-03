@@ -16,7 +16,7 @@ in the form of AxiomMath/Stacks, and derives from it the generation statement us
 
   E. Guisado Villalgordo, P. Lank, *Relative Fourier--Mukai theory for algebraic spaces*.
 
-## Inputs (see `results/ASSUMPTIONS.md`)
+## Inputs
 
 * `StacksInterface.IsHomotopyColimit` (Stacks 090Z) is a *definition*, verbatim from
   AxiomMath/Stacks `StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean`.

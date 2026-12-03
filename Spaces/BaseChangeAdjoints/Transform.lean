@@ -96,8 +96,8 @@ for `transformLeftAdj` and `baseChangeTransformLeftAdjOfIsIso`, those of
 
 `transformAdj` has no premise beyond data that exist for quasi-compact quasi-separated spaces
 (`Spaces/BaseChangeAdjoints/NonVacuity.lean`).  The premises `h92`, `h512` are statements of GL26;
-`h92` is `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`, and the instances of `h512`
-proved so far are listed above.  The hypotheses of `transformLeftAdj` are those of Theorem 5.18
+`h92` is `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`, and the proved instances of
+`h512` are listed above.  The hypotheses of `transformLeftAdj` are those of Theorem 5.18
 (`QuasiPerfectRest.isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity`: `p₁ = 𝟙`, `K = 0`).
 -/
 

@@ -14,11 +14,10 @@ import FourierMukai.Scheme.Neeman32Inputs
 /-!
 # LP26 Theorem 1.1, GL26 Lemmas 2.4 and 2.5, small-model Neeman 3.2(i): unconditional
 
-The results below were proved in the tree from the Stacks results 09SR and 09SN, carried
-as hypotheses (`h09SR`, `h09SRZ`, `h09SN`, `h09`).  Those are now theorems of
-AxiomMath/Stacks, discharged in `Spaces/Stacks/Tags.lean` (`tag09SRPaper`,
-`tag09SR_paperForm`, `tag09SN`).  This file restates the results with the paper's
-hypotheses only.
+The results below are proved in the library from the Stacks results 09SR and 09SN, carried
+as hypotheses (`h09SR`, `h09SRZ`, `h09SN`, `h09`).  Those are theorems of AxiomMath/Stacks,
+discharged in `Spaces/Stacks/Tags.lean` (`tag09SRPaper`, `tag09SR_paperForm`, `tag09SN`).
+This file restates the results with the paper's hypotheses only.
 
 * **LP26 Theorem 1.1** (`thm:glueing_weak_approx`) for a coproduct universe `w` independent of the
   Hom universes: `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ` (categories locally
@@ -29,12 +28,12 @@ hypotheses only.
   with both 09SR hypotheses discharged.  The pinned
   `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement` is its case `w = v`.  Non-vacuity:
   `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero` (any `v`, any `w`) and, on
-  `D(𝒪_X)`, `Spaces/Stacks/UniverseNonVacuity.lean`.  Non-vacuity:
+  `D(𝒪_X)`, `Spaces/Stacks/UniverseNonVacuity.lean`; also
   `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_zero` (any triangulated `C`, the trivial
   recollement of the zero subcategory) and
   `satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_affine` (the trivial recollement
   `0 → D(A) → D(A)` of the small-Hom derived category of any commutative ring `A`, with `G'` the
-  regular module), both now with every hypothesis discharged.
+  regular module), both with every hypothesis discharged.
 * **GL26 Lemma 2.4** (`lem:localizing_iff_cpt_gen`):
   `isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb` and
   `singlyCompactlyGenerated_iff`, from `RelativeFM.isPaperGenerator_iff_localizingClosure_eq_top`
@@ -52,7 +51,7 @@ hypotheses only.
 
 ## Rendering
 
-Unchanged from the conditional statements: see the docstrings of
+As in the conditional statements: see the docstrings of
 `PaperHypothesesW6.satisfiesPaperWA_iff_eventually_hom_shift_eq_zero`
 (`WeakApprox/Theorem11Paper.lean`) and `RelativeFM.isPaperGenerator_iff_localizingClosure_eq_top`
 (`FourierMukai/Prelim/Lemma24.lean`).  Hom universe `v`, small coproducts `HasCoproducts.{v}`,
@@ -225,9 +224,9 @@ theorem satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_univ_zero (C : Typ
 /-- **LP26 Theorem 1.1** (`thm:glueing_weak_approx`), non-vacuity with a nonzero middle term: for
 every commutative ring `A`, the trivial recollement `0 → D(A) → D(A)` of the small-Hom derived
 category `D(A-Mod)`, with `G'` the regular module, meets every hypothesis of
-`satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement`.  Formerly
-`PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_smallAffineD` left Stacks 09SR for `D(A)` as a
-hypothesis; it is now discharged by AxiomMath. -/
+`satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement`.  This is
+`PaperHypothesesW6.NonVacuity.satisfiesPaperWA_iff_smallAffineD` with its hypothesis, Stacks 09SR
+for `D(A)`, discharged by AxiomMath. -/
 theorem satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement_affine (A : Type u) [CommRing A] :
     SatisfiesPaperWA
         (RelativeFM.SmallAffineD A (RelativeFM.Spaltenstein.affineSpaltensteinInput A)) ↔
@@ -255,7 +254,7 @@ with small (`Type v₁`-indexed) coproducts and `G` a compact object (`IsCompact
 if and only if `⟨G⟩‾ = C` (the localizing closure of `G` is everything).
 
 From `RelativeFM.isPaperGenerator_iff_localizingClosure_eq_top`, whose Stacks 09SN hypothesis
-is now a theorem of AxiomMath/Stacks (`tag09SN`). -/
+is a theorem of AxiomMath/Stacks (`tag09SN`). -/
 @[paper GL26 "lem:localizing_iff_cpt_gen"]
 theorem isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb {G : C} (hG : IsCompactAb G) :
     IsPaperGenerator G ↔
@@ -287,7 +286,7 @@ are compact (`IsCompactAb`) and detect zero objects through their shifts
 exact and `G` preserving small coproducts, `F` is an equivalence iff its restriction to
 compact objects is.  From
 `RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence_of_tag09SN`, whose two Stacks 09SN
-hypotheses are now theorems of AxiomMath/Stacks (`tag09SN`). -/
+hypotheses are theorems of AxiomMath/Stacks (`tag09SN`). -/
 @[paper GL26 "lem:equivalence_or_fully_faithful_via_compacts"
   "zero-detection form of compact generation"]
 theorem isEquivalence_iff_compactRestriction_isEquivalence_of_isPaperGenerator {F : C ⥤ D} {G : D ⥤
@@ -305,7 +304,7 @@ end Lemma25
 /-- Non-vacuity of the hypothesis of **Lemma 2.5**
 (`lem:equivalence_or_fully_faithful_via_compacts`): for every commutative ring `A`, the
 regular module singly compactly generates the small-Hom derived category `D(A)`
-(`RelativeFM.singlyCompactlyGenerated_smallRingObject`, whose 09SN hypothesis is now
+(`RelativeFM.singlyCompactlyGenerated_smallRingObject`, whose 09SN hypothesis is
 discharged). -/
 theorem singlyCompactlyGenerated_smallRingObject (A : Type u) [CommRing A] :
     SinglyCompactlyGenerated (SmallAffineD A (Spaltenstein.affineSpaltensteinInput A))
@@ -322,7 +321,7 @@ variable (A : Type u) [CommRing A] (H : AffineSpaltensteinInput A)
 /-- **Neeman 2024, Theorem 3.2(i)**, compact ⇒ perfect, affine case, small-Hom model
 `SmallAffineD A H`: every compact object lies in `SmallPerf A H`, the thick envelope of
 `A[0]`.  From `Neeman32Inputs.smallPerf_of_isCompactAb`, whose Stacks 09SR hypothesis is
-now a theorem of AxiomMath/Stacks (`tag09SRPaper`).  A statement about the affine model,
+a theorem of AxiomMath/Stacks (`tag09SRPaper`).  A statement about the affine model,
 not GL26's result over algebraic spaces. -/
 theorem smallPerf_of_isCompactAb {X : SmallAffineD A H} (hX : IsCompactAb X) :
     SmallPerf A H X :=

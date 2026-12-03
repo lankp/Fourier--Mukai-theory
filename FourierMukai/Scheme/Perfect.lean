@@ -25,10 +25,7 @@ import Mathlib.CategoryTheory.Triangulated.Subcategory
   shifts are proved.
 * Interfaces with the facts that are not in Mathlib: `VectorBundleCalculus`
   (restriction, tensor, dual, extensions and retracts, with 08CR/08CS thickness),
-  and `PerfectToDQCohInterface` (`Perf ⊆ D_qc`, the 09M1 direction).  The
-  compacts-versus-perfect interface (`PerfectCompactStatement`,
-  `PerfectCompactInterface`) was deleted in wave 6: its `compact` predicate was a
-  free field, so it was contentless (`results/OPEN_INPUTS.md` F4, row 5.9).
+  and `PerfectToDQCohInterface` (`Perf ⊆ D_qc`, the 09M1 direction).
 * The affine comparison: `affineThickGenerated` for `Perf(Spec A)` as the thick
   envelope of the structure sheaf, `AffinePerfectCharacterization` stating the
   two agree, and `affineThickGenerated_le_perfect` proving one inclusion under

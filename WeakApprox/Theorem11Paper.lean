@@ -17,7 +17,7 @@ Pauwels 2023, Corollary 3.10(1) and Lemma 3.7.
 The pinned `PaperM2.PaperSetupMainMinimal.satisfiesPaperWA_iff` takes as **fields** data
 the paper derives: the compactly generated `t`-structures `tD`, `tZ`, `tU`, weak
 approximation data for the specific generators `i^*G` and `G_U`, and the
-normalizing integer `m` (`results/OPEN_INPUTS.md` rows 6.17, 7.2).  This module
+normalizing integer `m`.  This module
 derives all of them from the paper's hypotheses and applies the pinned theorem.
 
 ## What is proved

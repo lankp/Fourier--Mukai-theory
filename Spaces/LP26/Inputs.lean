@@ -69,7 +69,7 @@ AxiomMath commit `f56a316`.)  The inputs from `PerfectPseudoCoherentInput` on ar
 
 The four statements marked † (`PerfectPseudoCoherentInput`, `Tag08FVTwoInput`,
 `PseudoCoherentFromOfIsLEInput`, `Tag08FU2Input`) are **proved here**: their AxiomMath modules are
-now in the `Spaces` import closure, and `perfectPseudoCoherent`, `tag08FVTwo`,
+in the `Spaces` import closure, and `perfectPseudoCoherent`, `tag08FVTwo`,
 `pseudoCoherentFromOfIsLE` and `tag08FU2` are the one-line discharges, which the users of `Spaces`
 cite instead of taking the statements as hypotheses.  The statements are kept because
 `SpacesVerified` pins them (`results/statement-baseline-verified.txt`).

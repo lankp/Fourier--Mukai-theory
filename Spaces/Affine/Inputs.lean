@@ -13,7 +13,7 @@ CLAUDE.md rule 2 and `results/STACKS_POLICY.md`, with the conventions of
 AxiomMath statement verbatim (same binders, same hypotheses, same conclusion; a definition of
 an AxiomMath module outside the import list is written out by its body, which is said in the
 docstring), and which `SpacesVerified` discharges by the AxiomMath declaration it names.  A
-result that takes one of these as a hypothesis is conditional on it until then.
+result that takes one of these as a hypothesis is conditional on it within `Spaces`.
 
 * `Tag06Z0ExactInput` — Stacks: 06Z0 (exactness of `M ↦ M^~`); AxiomMath declaration:
   `AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated`; AxiomMath file:

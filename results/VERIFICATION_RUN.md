@@ -16,7 +16,7 @@ Commit `a810c34c4ac7127bca8e8fc4ff7b9239d472bc66`, 2026-12-03T13:28:15Z.
 | 5 | inputs | PASS | inputs: 189 propositions, 189 proved, 0 open, 0 unaccounted |
 | 5 | docs | PASS | check_docs: 0 problem(s) in 21 Markdown files |
 
-## Revisions
+## Versions
 
 ```
 commit a810c34c4ac7127bca8e8fc4ff7b9239d472bc66 (tracked files modified: 0)

@@ -20,27 +20,18 @@ set, but `Hom(X, 0)` is a singleton (`not_isCompact_of_hasZeroObject`).
 `IsCoproductCompact`) is strictly stronger than the paper's additive compactness
 `IsCompactAb`.
 
-## History and fix (25 November 2026)
+## Compactness in Lemmas 2.4 and 2.5
 
-Until this date, `SinglyCompactlyGenerated` (`Prelim/Lemma25.lean`) was stated with
-`IsCompact`, so it was never satisfied and
-`RelativeFM.isEquivalence_iff_compactRestriction_isEquivalence` (GL26 Lemma 2.5) held
-vacuously; in `Prelim/Lemma24.lean` the input `CompactBousfieldLocalization` held
-trivially and `isPaperGenerator_iff_localizingClosure_eq_top`, `singlyCompactlyGenerated_iff` were
-vacuous.
+A statement with `IsCompact` among its hypotheses holds vacuously; for this reason the
+compactness of Lemmas 2.4 and 2.5 is the paper's additive one:
 
-The defect is fixed:
+* compactness in Lemmas 2.4 and 2.5 is `RelativeWeakApprox.IsCompactAb` (the
+  `AddCommGrpCat`-valued `Hom(X, -)` preserves `Type v`-small coproducts); `IsCompact` is
+  kept only as the refuted notion;
+* `isPaperGenerator_iff_localizingClosure_eq_top` and `singlyCompactlyGenerated_iff`
+  (`Prelim/Lemma24.lean`) use the tagged Stacks input `Tag09SN` (`Prelim/Stacks09SN.lean`).
 
-* compactness in Lemmas 2.4 and 2.5 is now the paper's additive one,
-  `RelativeWeakApprox.IsCompactAb` (the `AddCommGrpCat`-valued `Hom(X, -)` preserves
-  `Type v`-small coproducts); `IsCompact` is kept only as the refuted notion;
-* `CompactBousfieldLocalization` and the old
-`isPaperGenerator_iff_localizingClosure_eq_top`/`singlyCompactlyGenerated_iff`
-  are deleted; the new `isPaperGenerator_iff_localizingClosure_eq_top` uses the tagged Stacks input
-  `Tag09SN`
-  (`Prelim/Stacks09SN.lean`).
-
-## Non-vacuity of the new hypotheses
+## Non-vacuity of the hypotheses
 
 * `isCompactAb_zero`: the zero object of any preadditive category is `IsCompactAb`.
 * `smallRingObject_isCompactAb_and_isPaperGenerator`: for every commutative ring `A`, the

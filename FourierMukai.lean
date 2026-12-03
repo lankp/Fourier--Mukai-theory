@@ -131,7 +131,6 @@ import FourierMukai.SphericalTwist.NonVacuity
 /-!
 # Relative Fourier--Mukai theory for algebraic spaces: Lean formalization
 
-Root module.  See `results/archive/REPORT.md` for the state of the formalization, the
-inventory of missing prerequisites, and the list of statements that are stated
-but not proved.
+Root module of the `FourierMukai` library.  The state of the formalization is in `README.md`
+and `results/COVERAGE.md`.
 -/

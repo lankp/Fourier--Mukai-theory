@@ -35,8 +35,8 @@ whose body is that of `smallEtaleDerivedModuleAdjunction`), `BaseChange.moduleCo
 (= `smallEtaleDerivedModulePullbackSquareIso`, whose body is
 `smallEtaleDerivedModulePullbackCompIso B S hS g' f ≪≫
 smallEtaleDerivedModulePullbackCongr B S hS w`).
-This is the spelling of `BaseChange.FlatBaseChangeInput`, which wave 7 checked to be AxiomMath's
-map by `rfl`.
+This is the spelling of `BaseChange.FlatBaseChangeInput`, which is AxiomMath's map by `rfl`
+(`Spaces/BaseChange/Inputs.lean`).
 
 AxiomMath binds `f g f' g'` explicitly (section variables) and `B S hS X Y X' Y'` implicitly; the
 statement below binds `X Y X' Y' f g f' g'` implicitly, which does not change the proposition.

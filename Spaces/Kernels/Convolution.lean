@@ -128,7 +128,7 @@ def convPushIso :
 are written out inside the proofs below (`convLeft_spec`,
 `nonempty_transformOver_comp_iso_convolution_of_isProper`) rather than as definitions: a
 definition's value has its nested instance proofs abstracted into auxiliary constants, after which
-its components no longer match the (instantiated) AxiomMath inputs syntactically and the kernel
+its components do not match the (instantiated) AxiomMath inputs syntactically and the kernel
 times out comparing them.  The identity steps below fix the spelling of the functors between
 consecutive steps, so that consecutive steps share their boundary verbatim.
 -/

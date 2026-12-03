@@ -31,9 +31,9 @@ some `E ∈ D_qc(X)`.  This proves `EssentialDensityStatement` of `Spaces/Mates/
 * `SepEtale.exists_iso_biprod_pull_push`: the direct summand form, `Ls^* Rs_* F ≅ F ⊕ G'` with
   `G' ∈ D_qc(Y)` (on `D(𝒪)`).
 
-The maintainer (the author of Lank 2026c) confirmed on 29 November 2026 that the retract form is
-the statement wanted, for `s` separated étale between quasi-compact quasi-separated spaces on
-`D_qc`; the two forms are equivalent since `D_qc` is idempotent complete.  The summand form is
+The statement wanted, as confirmed by the author of Lank 2026c, is the retract form, for `s`
+separated étale between quasi-compact quasi-separated spaces on `D_qc`; the two forms are
+equivalent since `D_qc` is idempotent complete.  The summand form is
 proved here directly (it is what the proof gives), without idempotent completeness.
 
 ## Proof

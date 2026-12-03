@@ -1,7 +1,8 @@
 # LaTeX conventions for the manuscripts
 
-From the maintainer (2 December 2026).  Every piece of LaTeX written for the manuscripts in
-this repository (anything prepared for the papers) follows them.  The citation key for the Stacks Project is `StacksProject`.
+The maintainer's conventions.  Every piece of LaTeX written for the manuscripts in this
+repository (anything prepared for the papers) follows them.  The citation key for the Stacks
+Project is `StacksProject`.
 
 ## General
 
@@ -36,9 +37,9 @@ this repository (anything prepared for the papers) follows them.  The citation k
   defined in the preamble):
   - curvature and spacing are the author's: keep each diagram's `bend left/right=...`,
     `curve={height=...}`, `shorten <=..., shorten >=...` and `between={...}{...}` options as
-    written, and never normalize them (maintainer, 3 December 2026);
+    written, and never normalize them;
   - the back arrows of a cube (as in Setup 2.20) are `dashed`, as quiver exports them, not
-    `crossing over` (maintainer, 3 December 2026).
+    `crossing over`.
 - Every diagram has its q.uiver.app URL comment directly above `\begin{tikzcd}` (inside the
   `displaymath` or `equation`).
 - Layout: `\begin{displaymath}`, then `\begin{tikzcd}` indented 4 spaces, then the diagram body

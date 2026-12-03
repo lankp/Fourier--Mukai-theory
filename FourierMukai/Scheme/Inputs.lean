@@ -9,8 +9,8 @@ import WeakApprox.CompactVanishing
 
 ## Verdict
 
-The narrow claim behind the proposed refocus is **true with a stronger hypothesis
-class than Noetherian**: all three requested inputs (weak approximability,
+The claim that the scheme inputs are published holds **with a weaker hypothesis
+than Noetherian**: all three inputs (weak approximability,
 compact/perfect generation, and eventual positive Hom vanishing) are proved for
 arbitrary quasi-compact quasi-separated (**qcqs**) schemes.  Separatedness is
 not needed, and neither is finite Krull dimension.  A Noetherian scheme is qcqs
@@ -167,7 +167,7 @@ Remark 0.17 records the Noetherian consequence.  CHNS arXiv:2402.04605v1 is also
 preprint status.  Thus "Neeman's *published* work covers weak approximability"
 is correct, but "all of Remark 2.6 is published Neeman" would be false.
 
-## Feasibility conclusion for the refocus
+## Feasibility for schemes
 
 For the isolated target `D_qc(X) is weakly approximable` the scheme route is
 strictly shorter in proof dependencies: cite one published theorem instead of
@@ -181,17 +181,13 @@ inputs and its relative Fourier--Mukai geometry.
 
 ## Lean status of the declarations below
 
-`CompactHomZeroAtTop` is a proposition template to be supplied when a future
-`D_qc,Z` construction is instantiated.  The former templates `Neeman_3_2_i`,
-`Neeman_3_2_ii` and `Neeman_3_2_iv` were deleted on `wave5/neeman-prune`
-(26 November 2026): Neeman 2024, Theorem 3.2 is no longer an allowed input,
-`Neeman_3_2_ii` was a false rendering (`IsGenerator` fails for `ℤ[0]`), and the
-affine cases of (i), (ii) are proved in `Scheme/Neeman32Inputs.lean` (see
-`results/archive/NEEMAN_3_2.md`).  The only theorem proved here is the formal
-specialization of pairwise compact vanishing to the self-vanishing appearing in
-the `G'_eventual` field of Setup 4.4 (the `IsGenerator`-form
-`SetupMainMinimal.theorem_1_1` was deleted in wave 8).  The `#check`s verify the names used from the
-current project; no claim about a Mathlib `IsPerfect` implementation is made.
+`CompactHomZeroAtTop` is a proposition template to be supplied when a `D_qc,Z`
+construction is instantiated.  Neeman 2024, Theorem 3.2 is not an allowed input; a rendering
+of (ii) with `IsGenerator` would be false (`IsGenerator` fails for `ℤ[0]`), and the affine
+cases of (i), (ii) are proved in `Scheme/Neeman32Inputs.lean`.  The only theorem proved here
+is the formal specialization of pairwise compact vanishing to the self-vanishing appearing in
+the `G'_eventual` field of Setup 4.4.  The `#check`s verify the names used from the project;
+no claim about a Mathlib `IsPerfect` implementation is made.
 -/
 
 @[expose] public section

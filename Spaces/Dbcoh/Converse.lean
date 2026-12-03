@@ -31,7 +31,7 @@ of the paper**, each taken as a hypothesis in the form of its statement:
   the box product of compact generators is a compact generator.
 
 Lemma 5.4 as stated is proved in `SpacesVerified`.  Lemma 6.1 (`lem:boundedness_via_coaisle`) for
-`Z = |X|`, used on `Y₂` and on `Y₁ ×_S Y₂`, is no longer a hypothesis (wave 14): its statement
+`Z = |X|`, used on `Y₂` and on `Y₁ ×_S Y₂`, is not a hypothesis: its statement
 `ExistsIsGEIffHomShiftEqZeroStatement` is proved from `Properness.exists_isGE_iff_hom_shift_eq_zero`
 (`exists_isGE_iff_forall_shift_hom_eq_zero`), and
 `isRelativelyPerfect_of_transformOver_preserves_dbCoh` takes the tagged inputs of that lemma

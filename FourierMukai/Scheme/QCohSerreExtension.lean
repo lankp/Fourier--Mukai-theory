@@ -177,7 +177,7 @@ theorem quasiCoherent_isClosedUnderExtensions
       infer_instance
     exact isQuasicoherent_X₂_affine_of_shortExact H hSF h₁F h₃F
 
-/-- Structure-valued form matching the repository's scoreboard row 3. -/
+/-- Structure-valued form: the hypothesis `H` gives `QuasicoherentExtensionInput X`. -/
 theorem quasicoherentExtensionInput
     (H : AffineExtensionSurjectivityInput.{u}) (X : Scheme.{u}) :
     QuasicoherentExtensionInput X where

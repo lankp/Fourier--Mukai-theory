@@ -119,7 +119,7 @@ that the structure isomorphisms of `pull` and `push` are conjugate (Lipman (3.6.
 supplied by Lemma 2.13, `lem:spacey_Lipman_Hashimoto`).
 
 Mathlib's `Pseudofunctor (LocallyDiscrete S) Cat` is not used because the morphisms and
-2-morphisms of Mathlib's `Cat` are now wrapped in structures (`Cat.Hom`, `Cat.Hom₂`), which would
+2-morphisms of Mathlib's `Cat` are wrapped in structures (`Cat.Hom`, `Cat.Hom₂`), which would
 put a coercion between every statement here and the functors it is applied to. -/
 structure PullPushData (S : Type u) [Category.{v} S] where
   /-- The category attached to a space (in GL26, `D_qc(X)`). -/
