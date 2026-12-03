@@ -38,12 +38,12 @@ is recorded as such.
 **Deadline** (maintainer, 30 November 2026): GL26 fully formalized before the end of December
 2026.  Plan waves backwards from it (`results/SWARM.md`, "Timeline").
 
-**Stage** (2 December 2026): every numbered result of GL26 is proved, and the whole tree passed
-the end-to-end verification (`results/VERIFICATION_RUN.md`).  In progress, wave 15
-(`results/swarm/wave15/`): the Lean statements and proofs are brought in line with the
-manuscripts in `manuscripts/` (hard rule 3), and the code gets Mathlib's conventions and the
-tags of principle 7.
-Then reading and publication (`results/SWARM.md`, "Current state").
+**Stage** (3 December 2026): every numbered result of GL26 and LP26 has a declaration with the
+statement as printed, proved along the manuscript's route; the round trips of wave 15 are
+merged.  In progress (`results/swarm/wave15/`): the finite-tor-dimension clauses of GL26
+Lemmas 2.21, 2.23, 2.24 through Neeman's Theorem 6.10, the last as-printed forms and tags, and
+Mathlib's conventions for the remaining directories.  Then the pilot (public verification and
+tags of GL26 and LP26; `results/SWARM.md`, "Current state").
 
 ## Working principles (maintainer, 30 November 2026)
 
