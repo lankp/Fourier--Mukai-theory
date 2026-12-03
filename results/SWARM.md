@@ -74,9 +74,18 @@ LP26, Mathlib's conventions and tags for `FourierMukai/Prelim/`, `WeakApprox/`, 
 `Spaces/Supported/`, `Spaces/AppendixA/` and GL26 §§1, 7, 9-12, the appendices; Neeman's
 Theorem 6.10; the pruning of the older layers (73 modules).
 
+Wave 16 is complete (brief in `results/swarm/archive/wave16/`; rename tables and the verified
+baseline patch in `results/swarm/wave16/`): Mathlib names for the declarations named by paper
+number (`renames-naming.tsv`, 207 renames, and `renames-style.tsv`, 13 for the paper-number
+`Prop` definitions), line length, docstring refill and linter warnings; the route audit of
+`SpacesVerified` (Lemma 6.5 follows GL26's proof, no deviation left); `scripts/verify_all.sh`
+and `ci/ci.yml`.  The three baselines agree with the previous ones modulo the 220 renames
+(`scripts/check_renames.py`); `scripts/verify_all.sh` passes on the merged tree, and the
+verifier's full build of `Spaces` and `SpacesVerified` passes (668 pins, 189/189 inputs).
+
 Sessions: `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) and
 `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) stay; `session_0111iGd6z8BVNkQUPrFwevgT` idle.
 
-Next: `scripts/verify_all.sh` on the result; Mathlib's conventions for the remaining
-directories; the pilot (public verification and tags of GL26 and LP26); then the textbook in a
+Next: `scripts/verify_all.sh --full` (the verifier); Mathlib's conventions for
+`SpacesVerified/` and the remaining directories; the pilot (public verification and tags of GL26 and LP26); then the textbook in a
 new, self-contained repository.

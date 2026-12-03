@@ -1,5 +1,5 @@
-@RelativeFM.Spaces.Stacks.theorem_1_1 : ∀ {DZ : Type u_2} {D : Type u_3} {DU : Type u_4}
-  [inst : CategoryTheory.Category.{u_1, u_2} DZ] [inst_1 : CategoryTheory.Category.{u_1, u_3} D]
+@RelativeFM.Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement : ∀ {DZ : Type u_2} {D : Type u_3}
+  {DU : Type u_4} [inst : CategoryTheory.Category.{u_1, u_2} DZ] [inst_1 : CategoryTheory.Category.{u_1, u_3} D]
   [inst_2 : CategoryTheory.Category.{u_1, u_4} DU] [inst_3 : CategoryTheory.Preadditive DZ]
   [inst_4 : CategoryTheory.Preadditive D] [inst_5 : CategoryTheory.Preadditive DU]
   [inst_6 : CategoryTheory.Limits.HasZeroObject DZ] [inst_7 : CategoryTheory.Limits.HasZeroObject D]
@@ -20,22 +20,23 @@
           RelativeWeakApprox.IsPaperGenerator G' →
             (RelativeWeakApprox.PaperM2.SatisfiesPaperWA D ↔
               ∃ N, ∀ (n : ℤ), N ≤ n → ∀ (f : G' ⟶ (CategoryTheory.shiftFunctor D n).obj G'), f = 0)
-@RelativeFM.Spaces.Stacks.lemma_2_4 : ∀ {C : Type u_1} [inst : CategoryTheory.Category.{u_2, u_1} C]
-  [inst_1 : CategoryTheory.Limits.HasZeroObject C] [inst_2 : CategoryTheory.HasShift C ℤ]
-  [inst_3 : CategoryTheory.Preadditive C] [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
-  [inst_5 : CategoryTheory.Pretriangulated C] [CategoryTheory.Limits.HasCoproducts C] {G : C},
+@RelativeFM.Spaces.Stacks.isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb : ∀ {C : Type u_1}
+  [inst : CategoryTheory.Category.{u_2, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroObject C]
+  [inst_2 : CategoryTheory.HasShift C ℤ] [inst_3 : CategoryTheory.Preadditive C]
+  [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [inst_5 : CategoryTheory.Pretriangulated C]
+  [CategoryTheory.Limits.HasCoproducts C] {G : C},
   RelativeWeakApprox.IsCompactAb G →
     (RelativeWeakApprox.IsPaperGenerator G ↔
       RelativeFM.ObjectProperty.localizingClosure (CategoryTheory.ObjectProperty.singleton G) = ⊤)
-@RelativeFM.Spaces.Stacks.lemma_2_5 : ∀ {C : Type u_1} [inst : CategoryTheory.Category.{u_2, u_1} C]
-  [inst_1 : CategoryTheory.Limits.HasZeroObject C] [inst_2 : CategoryTheory.HasShift C ℤ]
-  [inst_3 : CategoryTheory.Preadditive C] [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
-  [inst_5 : CategoryTheory.Pretriangulated C] [CategoryTheory.Limits.HasCoproducts C] {D : Type u_1}
-  [inst_7 : CategoryTheory.Category.{u_2, u_1} D] [inst_8 : CategoryTheory.Limits.HasZeroObject D]
-  [inst_9 : CategoryTheory.HasShift D ℤ] [inst_10 : CategoryTheory.Preadditive D]
-  [inst_11 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive] [inst_12 : CategoryTheory.Pretriangulated D]
-  [CategoryTheory.Limits.HasCoproducts D] {F : CategoryTheory.Functor C D} {G : CategoryTheory.Functor D C}
-  (adj : F ⊣ G) (GT : C),
+@RelativeFM.Spaces.Stacks.isEquivalence_iff_compactRestriction_isEquivalence_of_isPaperGenerator : ∀ {C : Type u_1}
+  [inst : CategoryTheory.Category.{u_2, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroObject C]
+  [inst_2 : CategoryTheory.HasShift C ℤ] [inst_3 : CategoryTheory.Preadditive C]
+  [inst_4 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [inst_5 : CategoryTheory.Pretriangulated C]
+  [CategoryTheory.Limits.HasCoproducts C] {D : Type u_1} [inst_7 : CategoryTheory.Category.{u_2, u_1} D]
+  [inst_8 : CategoryTheory.Limits.HasZeroObject D] [inst_9 : CategoryTheory.HasShift D ℤ]
+  [inst_10 : CategoryTheory.Preadditive D] [inst_11 : ∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive]
+  [inst_12 : CategoryTheory.Pretriangulated D] [CategoryTheory.Limits.HasCoproducts D] {F : CategoryTheory.Functor C D}
+  {G : CategoryTheory.Functor D C} (adj : F ⊣ G) (GT : C),
   RelativeWeakApprox.IsCompactAb GT →
     RelativeWeakApprox.IsPaperGenerator GT →
       ∀ (GS : D),
@@ -176,7 +177,7 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                     ∀ (hpb : RelativeFM.Spaces.LP26.PullbackSupportInput B S hS),
                                       RelativeFM.Spaces.LP26.PerfectPullbackInput B S hS →
                                         RelativeFM.Spaces.BaseChangeAdjoints.PullbackCompactGeneratorStatement ⋯ ⋯ →
-                                          RelativeFM.Spaces.Properness.Lemma57Statement →
+                                          RelativeFM.Spaces.Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement →
                                             RelativeFM.Spaces.BaseChangeAdjoints.RelativeDualBaseChangeStatement ⋯ ⋯
                                               h0E55
 @RelativeFM.Spaces.Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre : ∀
@@ -261,18 +262,18 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                                                     RelativeFM.Spaces.LP26.PullbackDisjointInput B S
                                                                         hS →
                                                                       RelativeFM.Spaces.LP26.Tag0AFJInput B S hS →
-                                                                        RelativeFM.Spaces.Properness.Proposition62Statement →
+                                                                        RelativeFM.Spaces.Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement →
                                                                           (∀
                                                                               (hZ :
                                                                                 B.Contains
                                                                                   (⊤_ AlgebraicGeometry.Scheme)),
-                                                                              RelativeFM.Spaces.Reflexive.Lemma515Statement
+                                                                              RelativeFM.Spaces.Reflexive.UpperShriekPreservesDplusCohStatement
                                                                                 hZ ⋯ ⋯ h0E55 ⋯) →
                                                                             (∀
                                                                                 (hZ :
                                                                                   B.Contains
                                                                                     (⊤_ AlgebraicGeometry.Scheme)),
-                                                                                RelativeFM.Spaces.Reflexive.lemma_5_3_pseudoCoherentStatement
+                                                                                RelativeFM.Spaces.Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement
                                                                                   hZ ⋯ h0E55 ⋯) →
                                                                               RelativeFM.Spaces.BaseChangeAdjoints.RightAdjointStatement
                                                                                 ⋯ h0E55
@@ -332,13 +333,13 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                                                                       S hS →
                                                                                     RelativeFM.Spaces.BaseChangeAdjoints.RelativeDualBaseChangeStatement
                                                                                         ⋯ ⋯ h0E55 →
-                                                                                      RelativeFM.Spaces.Properness.Proposition62Statement →
+                                                                                      RelativeFM.Spaces.Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement →
                                                                                         (∀
                                                                                             (hZ :
                                                                                               B.Contains
                                                                                                 (⊤_
                                                                                                   AlgebraicGeometry.Scheme)),
-                                                                                            RelativeFM.Spaces.RelPerfect.Lemma44Statement
+                                                                                            RelativeFM.Spaces.RelPerfect.QuasiAffinePushReflectsBoundedStatement
                                                                                               B S hS hZ) →
                                                                                           (∀
                                                                                               (hZ :
@@ -397,20 +398,20 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                                                                 B S hS →
                                                                               RelativeFM.Spaces.Supported.Tag0GFDInput B
                                                                                   S hS →
-                                                                                RelativeFM.Spaces.Properness.Proposition62Statement →
+                                                                                RelativeFM.Spaces.Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement →
                                                                                   (∀
                                                                                       (hZ :
                                                                                         B.Contains
                                                                                           (⊤_
                                                                                             AlgebraicGeometry.Scheme)),
-                                                                                      RelativeFM.Spaces.Reflexive.Lemma515Statement
+                                                                                      RelativeFM.Spaces.Reflexive.UpperShriekPreservesDplusCohStatement
                                                                                         hZ ⋯ ⋯ h0E55 ⋯) →
                                                                                     (∀
                                                                                         (hZ :
                                                                                           B.Contains
                                                                                             (⊤_
                                                                                               AlgebraicGeometry.Scheme)),
-                                                                                        RelativeFM.Spaces.Reflexive.lemma_5_3_pseudoCoherentStatement
+                                                                                        RelativeFM.Spaces.Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement
                                                                                           hZ ⋯ h0E55 ⋯) →
                                                                                       RelativeFM.Spaces.BaseChangeAdjoints.LeftAdjointStatement
                                                                                         ⋯ h0E55
@@ -479,9 +480,15 @@ RelativeFM.Spaces.Stacks.tag09SN : ∀ (D : Type u_2) [inst : CategoryTheory.Cat
                                                                                             RelativeFM.Spaces.BaseChangeAdjoints.RelativeDualBaseChangeStatement
                                                                                                 ⋯ ⋯ h0E55 →
                                                                                               ⋯
-'RelativeFM.Spaces.Stacks.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RelativeFM.Spaces.Stacks.lemma_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RelativeFM.Spaces.Stacks.lemma_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeFM.Spaces.Stacks.satisfiesPaperWA_iff_hom_shift_eq_zero_of_recollement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.Spaces.Stacks.isPaperGenerator_iff_localizingClosure_eq_top_of_isCompactAb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RelativeFM.Spaces.Stacks.isEquivalence_iff_compactRestriction_isEquivalence_of_isPaperGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'RelativeFM.Spaces.Stacks.tag09SRPaper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Stacks.tag09SN' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RelativeFM.Spaces.Stacks.isCompactObject_iff_isCompactAb' depends on axioms: [propext, Classical.choice, Quot.sound]
