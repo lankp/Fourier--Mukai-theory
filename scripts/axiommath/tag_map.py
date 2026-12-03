@@ -31,6 +31,23 @@ def tex_citations(paper):
     # manuscripts/<paper>/main.tex, or <MANUSCRIPTS_DIR>/<paper>/main.tex when it is set.
     path = os.path.join(os.environ.get('MANUSCRIPTS_DIR', os.path.join(ROOT, 'manuscripts')), paper, 'main.tex')
     lines = open(path, encoding='utf8').read().split('\n')
+    # two passes: the first records the display of every labelled result, so that a deferred
+    # proof (`\begin{proof}[Proof of \Cref{label}]`) is attributed to the result it proves
+    known = scan(lines, paper, {})[1]
+    rows = scan(lines, paper, known)[0]
+    def fmt(w):
+        if isinstance(w, str): return w
+        pre, env = w
+        return '%s%s (%s)' % (pre, env[0], ('`%s`' % env[1]) if env[1] else 'no label')
+    return [(t, p, i, fmt(w), c) for (t, p, i, w, c) in rows]
+
+
+DEFERRED = re.compile(r'^\s*(?:\\begin\{proof\})?\s*\[Proof of \\Cref\{([^}]*)\}\]')
+
+
+def scan(lines, paper, known):
+    labels = {}
+    owner = None        # the result a deferred proof proves
     sec = 0; sub = 0; appendix = False; thm = 0
     secname = ''; seclabel = ''
     stack = []          # open numbered environments: (display, label)
@@ -58,7 +75,11 @@ def tex_citations(paper):
             num = (chr(64 + sec) if appendix else str(sec)) + '.' + str(thm)
             stack.append([m.group(1).replace('-', ' ').title().replace(' ', '-') + ' ' + num, ''])
             pending_label = 'env'
-        if '\\begin{proof}' in s: inproof = True
+        if '\\begin{proof}' in s:
+            inproof = True
+            nxt = lines[i] if i < len(lines) else ''
+            m = DEFERRED.match(s) or (DEFERRED.match(nxt) if s.strip() == '\\begin{proof}' else None)
+            owner = known.get(m.group(1)) if m else None
         for m in re.finditer(r'\\label(?:\[[^]]*\])?\{([^}]*)\}', s):
             # an equation label or an item label is not the result's own label
             if pending_label == 'env' and (m.group(1).startswith('eq:') or '\\item' in s):
@@ -71,8 +92,8 @@ def tex_citations(paper):
             tag = m.group(1).upper()
             if stack:
                 where = ('', stack[-1])   # label resolved below: it may follow the citation
-            elif inproof and last:
-                where = ('proof of ', last)
+            elif inproof and (owner or last):
+                where = ('proof of ', owner or last)
             else:
                 where = '§%s%s %s (`%s`)' % ((chr(64 + sec) if appendix else sec),
                                              ('.%d' % sub) if sub else '', secname, seclabel)
@@ -81,17 +102,14 @@ def tex_citations(paper):
         for m in re.finditer(r'\\end\{(' + '|'.join(re.escape(e) for e in NUMBERED) + r')\}', s):
             if stack:
                 closed = stack.pop()
+                if closed[1]: labels[closed[1]] = closed
                 # a proof belongs to the last provable statement (a remark may sit
                 # between a proposition and its proof)
                 if closed[0].split()[0] not in ('Remark', 'Example', 'Notation', 'Setup',
                                                 'Definition', 'Reminder', 'Question'):
                     last = closed
-        if '\\end{proof}' in s: inproof = False
-    def fmt(w):
-        if isinstance(w, str): return w
-        pre, env = w
-        return '%s%s (%s)' % (pre, env[0], ('`%s`' % env[1]) if env[1] else 'no label')
-    return [(t, p, i, fmt(w), c) for (t, p, i, w, c) in rows]
+        if '\\end{proof}' in s: inproof = False; owner = None
+    return rows, labels
 
 
 ATTR = re.compile(r'@\[[^\]]*?\bstacks\s+([0-9A-Z]{4})(?:\s+"((?:[^"\\]|\\.)*)")?', re.S)
