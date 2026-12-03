@@ -8,8 +8,7 @@
 #
 #   diff <(sed -n '/^name: CI/,$p' ci/ci.yml) .github/workflows/ci.yml
 #
-# The installed copy differs from this file only in the split of the advisory
-# linter step into two steps, until the maintainer pastes it.  See
+# The installed copy is identical to this file from `name: CI` onwards.  See
 # `results/VERIFICATION.md` for the step tables.
 
 name: CI
