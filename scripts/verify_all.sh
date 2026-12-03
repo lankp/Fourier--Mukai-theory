@@ -162,7 +162,7 @@ if [ $FULL = 1 ]; then
     echo
     table
     echo
-    echo "## Revisions"
+    echo "## Versions"
     echo; echo '```'; cat "$LOGDIR/revisions.txt"; echo '```'
     echo
     echo "## Open inputs and statements"

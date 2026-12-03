@@ -186,10 +186,9 @@ inputs and its relative Fourier--Mukai geometry.
 `Neeman_3_2_ii` and `Neeman_3_2_iv` were deleted on `wave5/neeman-prune`
 (26 November 2026): Neeman 2024, Theorem 3.2 is no longer an allowed input,
 `Neeman_3_2_ii` was a false rendering (`IsGenerator` fails for `ℤ[0]`), and the
-affine cases of (i), (ii) are proved in `Scheme/Neeman32Inputs.lean` (see
-`results/archive/NEEMAN_3_2.md`).  The only theorem proved here is the formal
-specialization of pairwise compact vanishing to the self-vanishing appearing in
-the `G'_eventual` field of Setup 4.4 (the `IsGenerator`-form
+affine cases of (i), (ii) are proved in `Scheme/Neeman32Inputs.lean`.  The only theorem
+proved here is the formal specialization of pairwise compact vanishing to the self-vanishing
+appearing in the `G'_eventual` field of Setup 4.4 (the `IsGenerator`-form
 `SetupMainMinimal.theorem_1_1` was deleted in wave 8).  The `#check`s verify the names used from the
 current project; no claim about a Mathlib `IsPerfect` implementation is made.
 -/

@@ -24,13 +24,8 @@ Also proved: the standard-`t`-structure bounds for the ring object
 (`ringObject_mem_standard_le_zero`, `..._ge_zero`, `..._le_one`) and
 `ringObject_hom_zero_of_standard_le_neg_one`.
 
-The endpoint `affine_theorem_1_1_neeman_only` and the other declarations that
-used to take the Neeman 2024, Theorem 3.2(i) interface `CompactPerfectInput A`
-here were moved on `wave5/neeman-prune` to `Scheme/Neeman32Inputs.lean` and
-renamed (the endpoint became `affine_theorem_1_1_unconditional`, since compact ⇒
-`Perf` is proved in `Scheme/M4Unconditional.lean`); that endpoint was deleted in
-wave 6, its coproduct hypothesis being uninhabited for `A ≠ 0`.  `CompactPerfectInput` was deleted
-(`results/archive/NEEMAN_3_2.md`).
+The affine case of Neeman 2024, Theorem 3.2(i), and the declarations built on it
+(`affine_theorem_1_1_neeman_only`) are in `Scheme/Neeman32Inputs.lean`.
 -/
 
 @[expose] public section

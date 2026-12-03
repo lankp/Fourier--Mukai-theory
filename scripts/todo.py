@@ -69,7 +69,7 @@ def main():
                   'algebraic spaces is still to do.', '',
                   '| # | label | status | where / note |', '|---|---|---|---|']
             L += [f'| {a} | `{b}` | {c} | {d} |' for a, b, c, d in later[paper]] + ['']
-    L.insert(6, f'**{n} items.**')
+    L.insert(6, f'**{n} item{"" if n == 1 else "s"}.**')
     L.insert(7, '')
     open(os.path.join(ROOT, 'results', 'TODO.md'), 'w', encoding='utf8').write('\n'.join(L))
     print(f'wrote results/TODO.md: {n} items')
