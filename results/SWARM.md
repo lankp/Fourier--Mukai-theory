@@ -81,11 +81,11 @@ number (`renames-naming.tsv`, 207 renames, and `renames-style.tsv`, 13 for the p
 `SpacesVerified` (Lemma 6.5 follows GL26's proof, no deviation left); `scripts/verify_all.sh`
 and `ci/ci.yml`.  The three baselines agree with the previous ones modulo the 220 renames
 (`scripts/check_renames.py`); `scripts/verify_all.sh` passes on the merged tree, and the
-verifier's full build of `Spaces` and `SpacesVerified` passes (668 pins, 189/189 inputs).
+verifier's `scripts/verify_all.sh --full` passes on `formalization` a810c34
+(`results/VERIFICATION_RUN.md`: 403 tags, 0 untagged; 668 verified pins; 189/189 inputs).
 
 Sessions: `session_0111iGd9FCbVBJSawK1bbwZN` (persistent verifier, full build) and
 `session_0111iGd9ceBjn6Kwy76sLfgW` (full build) stay; `session_0111iGd6z8BVNkQUPrFwevgT` idle.
 
-Next: `scripts/verify_all.sh --full` (the verifier); Mathlib's conventions for
-`SpacesVerified/` and the remaining directories; the pilot (public verification and tags of GL26 and LP26); then the textbook in a
+Next: Mathlib's conventions for `SpacesVerified/` and the remaining directories; the pilot (public verification and tags of GL26 and LP26); then the textbook in a
 new, self-contained repository.
