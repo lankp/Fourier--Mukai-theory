@@ -55,6 +55,8 @@ import SpacesVerified.Duality.TorLocus.CoproductClause
 import SpacesVerified.Duality.TorLocus.CoproductInduction
 import SpacesVerified.Duality.TorLocus.SigmaFiniteTorDimension
 import SpacesVerified.Duality.TorLocus.RhoFiniteTorDimension
+import SpacesVerified.PerfectLocus.MorphismDescent
+import SpacesVerified.Duality.TorLocus.ShriekFiniteTorDimension
 import SpacesVerified.Dualizable
 import SpacesVerified.Elliptic
 import SpacesVerified.EllipticFibrationNonVacuity

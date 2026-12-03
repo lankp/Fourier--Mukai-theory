@@ -317,8 +317,9 @@ but that equivalence is not proved here.
 Of Lemma 2.23, case (2) of both parts is proved for any flat `v` in
 `SpacesVerified/Duality/FlatBoundedBaseChange.lean` (`isIso_upperTimesBaseChange_app_of_isFlat`,
 `isIso_shriekBaseChange_app_of_isFlat`); the first part, case (1) (`Lu^*g^! ⟶ f^!Lv^*` on all of
-`D_qc` for `f` of finite tor-dimension) is obtained from Neeman, arXiv:1406.7599,
-Proposition 11.13 (i), through his Theorem 6.10 (`results/swarm/wave15/neeman-thm610.md`). -/
+`D_qc` for `f` of finite tor-dimension) is `isIso_shriekBaseChange_app_of_isFlat_of_isPerfect`
+(`SpacesVerified/Duality/TorLocus/ShriekFiniteTorDimension.lean`; Neeman, arXiv:1406.7599,
+Proposition 11.13 (i), through his Theorem 6.10). -/
 theorem isIso_upperTimesBaseChange_app_of_isFlat_of_isPerfect (sq : IsPullback u f g v)
     (hg : IsQcqsHom hZ g) (hgp : IsProper B S hS g.hom) (hXN : IsNoetherian B S hS hZ X.1)
     (hZN : IsNoetherian B S hS hZ Z.1) (hYN : IsNoetherian B S hS hZ Y.1)

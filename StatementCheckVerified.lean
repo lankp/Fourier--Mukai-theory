@@ -573,6 +573,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #check @RelativeFM.SpacesVerified.Duality.isIso_sigma_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isPerfect
 #check @RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_of_isPerfect
+#check @RelativeFM.SpacesVerified.PerfectLocus.perfect_of_comp_of_surjective_of_flat
+#check @RelativeFM.SpacesVerified.PerfectLocus.isPerfect_openSubspaceOfPoints_ι_comp
+#check @RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isPerfect_of_isPullback
+#check @RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isPerfect
+#check @RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat_of_isPerfect
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #check @RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
@@ -1209,6 +1214,11 @@ AxiomMath build), so it is separate from the `--spaces` check.
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_sigma_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.isIso_rho_app_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.Duality.exists_rhoData_isIso_rho_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.perfect_of_comp_of_surjective_of_flat
+#print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_openSubspaceOfPoints_ι_comp
+#print axioms RelativeFM.SpacesVerified.Duality.exists_isOpenImmersion_isPerfect_of_isPullback
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isPerfect
+#print axioms RelativeFM.SpacesVerified.Duality.isIso_shriekBaseChange_app_of_isFlat_of_isPerfect
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_congr
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1
 #print axioms RelativeFM.SpacesVerified.BaseChangeAdjoints.lemma_9_1_nonVacuity
