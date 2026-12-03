@@ -1177,7 +1177,7 @@ open RelativeFM.Spaces.AppendixA in
 #print axioms
   RelativeFM.Spaces.QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.IsIsoBidualNuStatement
-#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_of
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIsoBidualNuStatement_of_isIso_pushTensor
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_whiskerLeft_comp_of_tensorHomBijective
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.bijective_twistEvaluation
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.whiskerLeft_tensorLeftHomEquiv_twistEvaluation
@@ -1187,7 +1187,7 @@ open RelativeFM.Spaces.AppendixA in
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.bidualNu_whiskerRight_counit
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.prop516PushStatement
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect
-#print axioms RelativeFM.Spaces.QuasiPerfectRest.proposition516Statement_holds
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.isIsoBidualNuStatement_holds
 #print axioms RelativeFM.Spaces.QuasiPerfectRest.isIso_bidualNu_zero
 open RelativeFM.Spaces.QuasiPerfectRest in
 #print axioms isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity

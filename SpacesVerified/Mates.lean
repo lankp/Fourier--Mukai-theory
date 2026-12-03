@@ -20,7 +20,8 @@ discharged by the AxiomMath declarations they name:
 | input | Stacks | discharge | AxiomMath declaration |
 |---|---|---|---|
 | `Tag08IRInput` | 08IR | `tag08IR` | `isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent` |
-| `TorIndependentOfFlatInput` | (cf. 08IP) | `torIndependentOfFlat` | `torIndependent_of_isFlat_left` |
+| `TorIndependentOfFlatInput` | (cf. 08IP) | `torIndependentOfFlat` |
+`torIndependent_of_isFlat_left` |
 | `TorIndependentSymmInput` | (08IP is symmetric) | `torIndependentSymm` | `TorIndependent.symm` |
 
 With them and the discharges of 08F4, 08FA (`SpacesVerified/Discharge.lean`), 0D6D

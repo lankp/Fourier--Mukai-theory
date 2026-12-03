@@ -25,7 +25,8 @@ representative `i` of `p` is the set of `p` with `Li^*E ≇ 0` for *every* repre
 
 **The equality** `Supp(E) = {p : Li^*E ≇ 0}` itself is stated here
 (`SuppEqDerivedFibreSupportStatement`) and proved, by GL26's argument on an affine étale chart, in
-`SpacesVerified` (`lemma_2_9_unconditional`): GL26's proof uses Iyengar–Lipman–Neeman, Lemma A.1 (on
+`SpacesVerified` (`supp_eq_derivedFibreSupport_unconditional`): GL26's proof uses
+Iyengar–Lipman–Neeman, Lemma A.1 (on
 a Noetherian ring, a prime lies in the support of a complex with finitely generated cohomology iff
 the derived fibre there is nonzero), which is formalized in `Spaces/Points/DerivedNakayama.lean`
 (`isZero_extendScalars_residueField_iff`); AxiomMath has the derived Nakayama lemma only for
@@ -170,7 +171,8 @@ theorem derivedFibreSupport_eq {X : AlgebraicSpaces B S hS} (E : D B S hS X) (hE
 end Independence
 
 /-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), the statement (proved
-in `SpacesVerified`, `lemma_2_9_unconditional`; module docstring): for a Noetherian algebraic space
+in `SpacesVerified`, `supp_eq_derivedFibreSupport_unconditional`; module docstring): for a
+Noetherian algebraic space
 `X` and `E ∈ D_qc(X)` all of whose cohomology sheaves are coherent, `Supp(E)` is the set of points
 `p` with `Li^*E ≇ 0` for a representative `i` of `p`. The independence of the representative is
 `isZero_pull_iff_of_point_eq` / `derivedFibreSupport_eq`. -/

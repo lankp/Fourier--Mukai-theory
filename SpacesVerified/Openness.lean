@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Section6Rest
 import SpacesVerified.DescentAscent.Equivalences
 import StacksFrontier.AlgebraicGeometry.Spaces.DualityPushforwardTraceProper
@@ -20,7 +23,8 @@ and with every input and premise proved:
 
 * `isPseudoCoherent_push_of_isProper_unconditional`: proper pushforward preserves pseudo-coherence
   (`Openness.isPseudoCoherent_push_of_isProper`);
-* **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`), `remark_2_7_dqc_unconditional`:
+* **Remark 2.7, the case of `D_qc`** (`rem:rel_perfect_is_free`),
+  `isRelPerfOver_of_isEquivalenceOn_dqc_unconditional`:
   `Openness.isRelPerfOver_of_isEquivalenceOn_dqc` with Corollary 1.4
   (`Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional`) and
   Lemma 6.1 (`Dbcoh.exists_isGE_iff_forall_shift_hom_eq_zero` with its inputs proved).
@@ -81,7 +85,7 @@ theorem isPseudoCoherent_push_of_isProper_unconditional (hZ : B.Contains (⊤_ S
 `Φ_K` is an equivalence `D_qc(Y₁) ⟶ D_qc(Y₂)`, then `K` is relatively perfect over each `Y_i`
 (`Openness.isRelPerfOver_of_isEquivalenceOn_dqc` with Corollary 1.4, Lemma 6.1 and every input
 proved). -/
-theorem remark_2_7_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isRelPerfOver_of_isEquivalenceOn_dqc_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DminusCoh _ K)

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.BaseChange
 import SpacesVerified.Discharge
@@ -32,13 +35,18 @@ writes AxiomMath's `structureModule ⟨X, hX⟩` as `SheafOfModules.unit _` (sam
 Then, with every input proved (the other inputs from `SpacesVerified/Discharge.lean`,
 `BaseChange.lean`, `LP26Inputs.lean`, `Duality.lean`, `InternalHom.lean`):
 
-* **Lemma 5.9** (`lem:neeman23lem5_3`): `gl26_lemma_5_9_unconditional`, `gl26_lemma_5_9_app_unconditional`;
-* **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (1): `lemma_5_3_tensor_unconditional`;
-  claim (2): `lemma_5_3_bounded_of_bounded_unconditional` (GL26's statement, any
-  `P ∈ D^b_qc(X)`) and `lemma_5_3_bounded_unconditional` (the case `P = 𝒪_X`);
-* **Lemma 5.3**, claim (3): `lemma_5_3_pseudoCoherent_unconditional` (for `Y` Noetherian and
+* **Lemma 5.9** (`lem:neeman23lem5_3`): `pushQcQcHomUpperTimesIso_unconditional`,
+  `pushQcQcHomUpperTimesIsoApp_unconditional`;
+* **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (1):
+  `isQuasiPerfect_tensorObj_of_perf_unconditional`;
+  claim (2): `dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE_unconditional` (GL26's statement, any
+  `P ∈ D^b_qc(X)`) and `dbqc_sheafHomObj_upperTimes_structureSheafQc_unconditional` (the case
+  `P = 𝒪_X`);
+* **Lemma 5.3**, claim (3): `isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc` (for `Y`
+  Noetherian and
   `f^× 𝒪_X` with coherent cohomology, `ℝ𝓗om(E, f^× 𝒪_X)` is pseudo-coherent) and
-  `lemma_5_3_dbCoh_unconditional` (hence in `D^b_coh(Y)`), through Stacks 0D0S for `ℝ𝓗om`
+  `dbCoh_sheafHomObj_upperTimes_structureSheafQc` (hence in `D^b_coh(Y)`), through Stacks 0D0S for
+  `ℝ𝓗om`
   (`SpacesVerified/InternalHomCoherence.lean`).
 
 The statements are those of `Spaces/QuasiPerfect/` with the inputs filled in.
@@ -90,7 +98,8 @@ hypotheses of Stacks 0E55 (`IsQcqsHom`), coherators `adjX`, `adjY` of `X`, `Y` a
 `Rf_* 𝐑𝓗om(E, f^× P) ≅ 𝐑𝓗om(Rf_* E, P)` naturally in `P ∈ D_qc(X)`
 (`Spaces.QuasiPerfect.pushQcQcHomUpperTimesIso` with its inputs proved). -/
 @[paper GL26 "lem:neeman23lem5_3" "natural in P"]
-def gl26_lemma_5_9_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
+def pushQcQcHomUpperTimesIso_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces
+    B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {QX : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adjX : (Spaces.Dqc X).ι ⊣ QX)
     {QY : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ QY)
@@ -104,7 +113,7 @@ def gl26_lemma_5_9_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : Alge
 
 /-- **Lemma 5.9** (`lem:neeman23lem5_3`) at one object `P ∈ D_qc(X)`, unconditional. -/
 @[paper GL26 "lem:neeman23lem5_3"]
-def gl26_lemma_5_9_app_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+def pushQcQcHomUpperTimesIsoApp_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {QX : D B S hS X ⥤ (Spaces.Dqc X).FullSubcategory} (adjX : (Spaces.Dqc X).ι ⊣ QX)
     {QY : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory} (adjY : (Spaces.Dqc Y).ι ⊣ QY)
@@ -121,7 +130,7 @@ def gl26_lemma_5_9_app_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
 `f`-quasi-perfect and `Q` perfect, `E ⊗^L Q` is `f`-quasi-perfect
 (`Spaces.QuasiPerfect.isQuasiPerfect_tensorObj_of_perf` with 08F5, 08G8 and 09JB proved). -/
 @[paper GL26 "lem:quasi-perfect_bounded" "(first claim)"]
-theorem lemma_5_3_tensor_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
+theorem isQuasiPerfect_tensorObj_of_perf_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     {E Q : D B S hS Y} (hE : IsQuasiPerfect f E) (hQ : Spaces.Perf Y Q) :
     IsQuasiPerfect f (tensorObj E Q) :=
   QuasiPerfect.isQuasiPerfect_tensorObj_of_perf (tag08F5 B S hS) (perfectQcoh B S hS) (tag09JB B S
@@ -131,7 +140,7 @@ theorem lemma_5_3_tensor_unconditional {Y X : AlgebraicSpaces B S hS} (f : Y ⟶
 unconditional (`Spaces.QuasiPerfect.dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE` with its inputs
 proved). -/
 @[paper GL26 "lem:quasi-perfect_bounded" "(second claim)"]
-theorem lemma_5_3_bounded_of_bounded_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem dbqc_sheafHomObj_upperTimes_of_isGE_of_isLE_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
     (hpc : IsPseudoCoherent Y E) (P : (Spaces.Dqc X).FullSubcategory) {a b : ℤ}
@@ -148,7 +157,7 @@ theorem lemma_5_3_bounded_of_bounded_unconditional {hZ : B.Contains (⊤_ Scheme
 and pseudo-coherent, `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)`
 (`Spaces.QuasiPerfect.dbqc_sheafHomObj_upperTimes_structureSheafQc` with
 its inputs proved). -/
-theorem lemma_5_3_bounded_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem dbqc_sheafHomObj_upperTimes_structureSheafQc_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
     (hpc : IsPseudoCoherent Y E) :
@@ -169,7 +178,7 @@ Proof: `f^× 𝒪_X` is bounded below (Stacks 0E56, `QuasiPerfect.upperTimes_isG
 `ℝ𝓗om(E, f^× 𝒪_X)` is bounded (claim (2)); Stacks 0D0S for `ℝ𝓗om` and Stacks 08IK
 (`isPseudoCoherent_smallEtaleDerivedSheafHom`, `SpacesVerified/InternalHomCoherence.lean`) then
 give pseudo-coherence. -/
-theorem lemma_5_3_pseudoCoherent_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
     (hpc : IsPseudoCoherent Y E) (hY : Statements.IsNoetherianSpace hZ Y)
@@ -182,15 +191,16 @@ theorem lemma_5_3_pseudoCoherent_unconditional {hZ : B.Contains (⊤_ Scheme.{u}
     (tag08FABound B S hS) (qcohTruncLE B S hS) f hf hXqc
   have hge := hN (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X) 0
     (DerivedCategory.instIsGEObjSingleFunctor _ _)
-  obtain ⟨⟨-, hba⟩, -⟩ := lemma_5_3_bounded_unconditional f hf hXqc hE hpc
+  obtain ⟨⟨-, hba⟩, -⟩ := dbqc_sheafHomObj_upperTimes_structureSheafQc_unconditional f hf hXqc hE
+      hpc
   exact isPseudoCoherent_smallEtaleDerivedSheafHom hZ Y hY E _ hpc (0 - N) hge
     (fun i => (hω i).2) hba
 
 /-- **Lemma 5.3** (`lem:quasi-perfect_bounded`), third claim with its parenthetical, unconditional:
-under the hypotheses of `lemma_5_3_pseudoCoherent_unconditional`,
+under the hypotheses of `isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`,
 `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_coh(Y)` (claims (2) and (3)). -/
 @[paper GL26 "lem:quasi-perfect_bounded" "(last claim)"]
-theorem lemma_5_3_dbCoh_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem dbCoh_sheafHomObj_upperTimes_structureSheafQc {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y} (hE : IsQuasiPerfect f E)
     (hpc : IsPseudoCoherent Y E) (hY : Statements.IsNoetherianSpace hZ Y)
@@ -199,7 +209,7 @@ theorem lemma_5_3_dbCoh_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
         (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X)).obj) :
     DbCoh Y (sheafHomObj E ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj
       (QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X)).obj) :=
-  ⟨lemma_5_3_bounded_unconditional f hf hXqc hE hpc,
-    lemma_5_3_pseudoCoherent_unconditional f hf hXqc hE hpc hY hω⟩
+  ⟨dbqc_sheafHomObj_upperTimes_structureSheafQc_unconditional f hf hXqc hE hpc,
+    isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc f hf hXqc hE hpc hY hω⟩
 
 end RelativeFM.SpacesVerified

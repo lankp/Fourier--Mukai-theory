@@ -24,7 +24,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   factorization** `f = j ≫ p`, `j` a quasi-compact open immersion and `p` affine.  This is GL26's
   proof after Stacks 081X.
 * `QuasiAffinePushReflectsBoundedStatement`: the paper's statement, proved in `SpacesVerified`
-  (`lemma_4_4_unconditional`; see "Lemma 4.4 as stated").
+  (`quasiAffinePushReflectsBoundedStatement_unconditional`; see "Lemma 4.4 as stated").
 
 ## Lemma 4.4 as stated
 
@@ -35,7 +35,8 @@ AxiomMath's `directImageSpec`, `toDirectImageSpec`,
 closure contains `StacksFrontier.RingTheory.MilnorPatching.Relative`, outside the `Spaces` closure.
 In `SpacesVerified`: for `f` quasi-affine and qcqs take `j = (toDirectImageSpec f).left` and `p` the
 structure morphism of `directImageSpec f`, and apply `pushReflectsBounded_comp_of_factorization`;
-this proves `QuasiAffinePushReflectsBoundedStatement` (`SpacesVerified.lemma_4_4_unconditional`).
+this proves `QuasiAffinePushReflectsBoundedStatement`
+(`SpacesVerified.quasiAffinePushReflectsBoundedStatement_unconditional`).
 
 ## Proof
 
@@ -92,7 +93,8 @@ def PushReflectsBounded {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) : Prop :=
 
 /-- **Lemma 4.4** (`lem:quasi_affine_reflects_boundedness`), as stated in GL26: for a quasi-affine
 morphism `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces, `Rf_*` reflects boundedness
-on `D_qc(Y)`.  Proved in `SpacesVerified` (`lemma_4_4_unconditional`; module docstring, "Lemma 4.4
+on `D_qc(Y)`.  Proved in `SpacesVerified` (`quasiAffinePushReflectsBoundedStatement_unconditional`;
+module docstring, "Lemma 4.4
 as stated"); `pushReflectsBounded_comp_of_factorization` is the case of a morphism given with its
 factorization. -/
 def QuasiAffinePushReflectsBoundedStatement (B : BigFppfSite.{u}) (S : Scheme.{u})
@@ -213,7 +215,8 @@ factorization** `f = j ≫ p` through a quasi-compact open immersion `j : Y ⟶ 
 morphism `p : P ⟶ X`: for `E ∈ D_qc(Y)`, `R(j ≫ p)_*E ∈ D^b_qc(X)` implies `E ∈ D^b_qc(Y)`.  This is
 GL26's proof after Stacks 081X; that every quasi-affine morphism of qcqs spaces has such a
 factorization is proved in `SpacesVerified`, which gives GL26's Lemma 4.4
-(`QuasiAffinePushReflectsBoundedStatement`, `lemma_4_4_unconditional`). -/
+(`QuasiAffinePushReflectsBoundedStatement`,
+`quasiAffinePushReflectsBoundedStatement_unconditional`). -/
 theorem pushReflectsBounded_comp_of_factorization (h06UQ : Tag06UQInput B S hS) (h08F4 :
     Tag08F4Input B S hS)
     (h08FA : Tag08FAInput B S hS) (htr : QuasiPerfect.QcohTruncLEInput B S hS)

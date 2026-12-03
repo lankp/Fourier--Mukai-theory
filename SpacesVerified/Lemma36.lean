@@ -68,6 +68,7 @@ theorem proposition_3_12_5_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : HomBounded X E) : Spaces.Perf X E :=
-  lemma_3_6_unconditional hZ hXqc hXqs hE hpc (proposition_3_12_5_6_unconditional hZ hXqs h)
+  lemma_3_6_unconditional hZ hXqc hXqs hE hpc (homPointBounded_of_homBounded_unconditional hZ hXqs
+      h)
 
 end RelativeFM.SpacesVerified

@@ -130,8 +130,8 @@ theorem lemma_6_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigF
   have hN := isNoetherianSpace_representedSpace hZ T₀
   constructor
   · intro hP p hp
-    refine ⟨proposition_3_12_2_3_unconditional hZ hN.2.1
-      (proposition_3_12_1_2_unconditional hN.1 hP) (residueRep T₀ p), ?_⟩
+    refine ⟨tensorPointBounded_of_hasFiniteFlatDimension_unconditional hZ hN.2.1
+      (hasFiniteFlatDimension_of_perf_unconditional hN.1 hP) (residueRep T₀ p), ?_⟩
     exact perfectTensorPseudoCoherent B S hS _ _ hP
       (isPseudoCoherent_push_unit hZ T₀ p hp)
   · intro h
@@ -144,7 +144,8 @@ theorem lemma_6_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) (T₀ : BigF
     have hrep : (residueRep T₀ p).Represents q :=
       (schemePointsHomeomorph B S hS T₀).injective (schemePointsHomeomorph_residueRep T₀ p)
     exact ⟨residueRep T₀ p, hrep,
-      lemma_3_3_unconditional hZ hN.2.1 (residueRep T₀ p) hE.1.2 (h p hp).1⟩
+      dbqc_pull_representative_of_dbqc_tensorObj_push_unconditional hZ hN.2.1 (residueRep T₀ p)
+          hE.1.2 (h p hp).1⟩
 
 /-- **Non-vacuity of Lemma 6.5**: for a Noetherian base scheme `S`, the object `S` of the site
 (`Over.mk (𝟙 S)`, the base space) is a Noetherian scheme and `E = 0` lies in `D^b_coh` there, so

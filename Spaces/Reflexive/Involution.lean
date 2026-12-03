@@ -28,10 +28,10 @@ preserves `D^+_coh` for `f` separated of finite presentation between Noetherian 
 therefore discharge them verbatim:
 * **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`,
   `Properness.IsQuasiPerfectOfIsRelativelyPerfectStatement`; the part of Proposition 6.2, ⇒, that
-  GL26's proof uses): `SpacesVerified.gl26_lemma_5_7_unconditional`;
+  GL26's proof uses): `SpacesVerified.isQuasiPerfect_of_isRelativelyPerfect_unconditional`;
 * **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
   `IsPseudoCoherentSheafHomObjUpperTimesStatement`):
-  `SpacesVerified.lemma_5_3_pseudoCoherent_unconditional`.
+  `SpacesVerified.isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`.
 
 **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) is used as proved in `Spaces`
 (`QuasiPerfectRest.isIso_bidualNu_of_isQuasiPerfect`, with its tagged inputs).
@@ -103,7 +103,8 @@ def UpperShriekPreservesDplusCohStatement : Prop :=
 `f : Y ⟶ X` of quasi-compact quasi-separated algebraic spaces and `E` `f`-quasi-perfect and
 pseudo-coherent, if `f^×𝒪_X` has coherent cohomology and `Y` is Noetherian then
 `R𝓗om(E, f^×𝒪_X)` is pseudo-coherent.  Proved in `SpacesVerified`
-(`lemma_5_3_pseudoCoherent_unconditional`, whose binders these are), not in `Spaces`. -/
+(`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`, whose binders these are), not in
+`Spaces`. -/
 def IsPseudoCoherentSheafHomObjUpperTimesStatement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f),
     IsQuasiCompactSpace B S hS X.1 → ∀ {E : D B S hS Y}, IsQuasiPerfect f E →

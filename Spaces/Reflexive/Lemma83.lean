@@ -29,8 +29,8 @@ Moreover, if `A ≅ B`, `E` is derived `A`-reflexive iff it is derived `B`-refle
   algebraic space and every `E`.
 * `tfae_isDerivedReflexive_nonempty_iso_pull`: the full equivalence (1) ⟺ (2) ⟺ (3) ⟺ (4), given
   **(2) ⇒ (1)**, which is stated as `IsDerivedReflexiveOfNonemptyIsoBidualStatement` and proved in
-  `SpacesVerified` (`lemma_8_3_twoImpOne`; the full lemma as printed is
-  `lemma_8_3_full_unconditional`).
+  `SpacesVerified` (`isDerivedReflexive_of_nonempty_iso_bidual`; the full lemma as printed is
+  `tfae_isDerivedReflexive_nonempty_iso_pull_unconditional`).
 
 ## Proof
 
@@ -60,7 +60,8 @@ module-level finiteness on an affine étale chart (finite-dimensional derived fi
 fields and the derived Nakayama lemma); AxiomMath's tools for it
 (`exists_isBoundedAboveFiniteFree_etaleModulePullback_iso`,
 `Spaces/PseudoCoherent/AmplitudeFieldPoints.lean`) have `MilnorPatching.Relative` in their import
-closure. The proof is in `SpacesVerified` (`lemma_8_3_twoImpOne`), made directly on `X`: the
+closure. The proof is in `SpacesVerified` (`isDerivedReflexive_of_nonempty_iso_bidual`), made
+directly on `X`: the
 triangle identity makes `δ_{E^†}` a split monomorphism, and a split monomorphism `P ⟶ Q` with
 `Q ≅ P` and `P` with coherent cohomology is invertible (cancellation of finite modules on an affine
 étale chart).
@@ -202,7 +203,7 @@ theorem tfae_isDerivedReflexive_pull {X : AlgebraicSpaces B S hS} (hX : IsNoethe
 /-- **Lemma 8.3, (2) ⇒ (1)** (`lem:derived_reflexive_by_covers`), the statement: for `X`
 Noetherian and `E, A ∈ D^b_coh(X)` with `E`, `R𝓗om(E, A)` bounded pseudo-coherent, an isomorphism
 `E ≅ R𝓗om(R𝓗om(E, A), A)` makes `E` derived `A`-reflexive.  Proved in `SpacesVerified`
-(`lemma_8_3_twoImpOne`; module docstring). -/
+(`isDerivedReflexive_of_nonempty_iso_bidual`; module docstring). -/
 def IsDerivedReflexiveOfNonemptyIsoBidualStatement : Prop :=
   ∀ (X : AlgebraicSpaces B S hS), IsNoetherianSpace hZ X → ∀ (E A : D B S hS X),
     DbCoh X E → DbCoh X A → IsBoundedPseudoCoherent E →

@@ -58,7 +58,7 @@ The étale-local proof of GL26 also needs AxiomMath's composition law for `ρ`
 (2) is stated here conditionally on that invertibility
 (`isIso_qcHomPullbackMap_of_isPseudoCoherent_of_isIso`), and proved in `SpacesVerified`
 (`isIso_sheafHomPullbackMap_of_hasFiniteTorDimension`); the statement as printed is
-`SpacesVerified.lemma_2_16_pseudoCoherent_qcqs_unconditional`.
+`SpacesVerified.isIso_qcHomPullbackMap_coheratorAdj_of_isPseudoCoherent_unconditional`.
 
 ## Implementation notes
 

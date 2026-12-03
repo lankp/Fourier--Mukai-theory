@@ -413,7 +413,7 @@ theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
     obtain ⟨zv, hzv, hle⟩ := exists_chart_generalization U hZ hXqs zu q hsp
     -- step 3: Lemma 3.8 at `u`; the fibre of `K` at `u` is bounded
     have hxu : DbCoh _ ((pull (chartRepresentative U zu).hom).obj E) :=
-      (lemma_3_8_unconditional p E hpc).1 h1 _ (by
+      (exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional p E hpc).1 h1 _ (by
         rw [← hzu]
         exact chartRepresentative_represents U zu)
     let K := chartSections U E
@@ -443,7 +443,7 @@ theorem lemma_3_9_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
       (PerfectLocality.dbCoh_pull_iff_isBounded (tag08F4 B S hS) (pseudoCoherentPullback B S hS)
         (tag08JL B S hS) _ E hpc).2 hxv
     -- step 7: Lemma 3.8 at `q`
-    exact (lemma_3_8_unconditional q E hpc).1 ⟨_, by
+    exact (exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional q E hpc).1 ⟨_, by
       rw [← hzv]
       exact chartRepresentative_represents U zv, hdv⟩ t ht
   · intro h
@@ -482,12 +482,12 @@ theorem exists_isClosedPt_mem_closure (hZ : B.Contains (⊤_ Scheme.{u})) {X : A
 pseudo-coherent, if every closed point has a representative `i` with `Li^*E ∈ D^b_qc(Spec k)`,
 then `E` is perfect.  Every point `q` is a generalization of a closed point `p`
 (`exists_isClosedPt_mem_closure`), so Lemma 3.9 at `p` bounds the derived fibres at `q`, and
-(4) ⇒ (1) concludes (`proposition_3_12_4_1_unconditional`). -/
+(4) ⇒ (1) concludes (`perf_of_fibreBounded`). -/
 theorem proposition_3_12_4someclosed_1_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS X} (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedSomeClosed X E) : Spaces.Perf X E := by
-  refine proposition_3_12_4_1_unconditional hXqc hE hpc fun x => ?_
+  refine perf_of_fibreBounded hXqc hE hpc fun x => ?_
   obtain ⟨p, hp, hpq⟩ := exists_isClosedPt_mem_closure hZ hXqc hXqs x.point
   obtain ⟨i, hi, hib⟩ := h p hp
   have hic : DbCoh i.space ((pull i.hom).obj E) := ⟨hib, pseudoCoherentPullback B S hS i.hom E hpc⟩

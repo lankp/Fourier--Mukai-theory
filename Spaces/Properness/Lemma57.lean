@@ -20,7 +20,7 @@ is `f`-perfect then `E` is `f`-quasi-perfect.
   `PerfOfTensorPointBoundedStatement` (the paper's implication, for a quasi-compact quasi-separated
   `X` and a pseudo-coherent `E ∈ D^b_qc(X)`).  That implication is open in `Spaces`
   (`Spaces/Perfectness/Proposition.lean`, "What is not proved here"); it is proved unconditionally
-  in `SpacesVerified` (`SpacesVerified.proposition_3_12_3_1_unconditional`, whose statement this
+  in `SpacesVerified` (`SpacesVerified.perf_of_tensorPointBounded`, whose statement this
   `Prop` is), so the `SpacesVerified` form of Lemma 5.7 is `isQuasiPerfect_of_isRelativelyPerfect`
   applied to it and to the discharged inputs.
 * `IsQuasiPerfectOfIsRelativelyPerfectStatement`: the paper's statement, as a `Prop`;
@@ -58,8 +58,8 @@ step explicit.  The order `E ⊗^L P` of GL26's Definition 5.1 is kept.
   `IsQuasiPerfect` include `E ∈ D_qc(Y)`.
 * It is **conditional on Proposition 3.12, (3) ⇒ (1)** (`PerfOfTensorPointBoundedStatement`),
   exactly the result GL26 invokes, proved in `SpacesVerified`
-  (`proposition_3_12_3_1_unconditional`), which gives Lemma 5.7 as printed
-  (`gl26_lemma_5_7_unconditional`).
+  (`perf_of_tensorPointBounded`), which gives Lemma 5.7 as printed
+  (`isQuasiPerfect_of_isRelativelyPerfect_unconditional`).
 
 ## Assumptions
 
@@ -157,9 +157,9 @@ statement: for a quasi-compact quasi-separated algebraic space `X` and a pseudo-
 `i : Spec k ⟶ X` of every point (`TensorPointBounded`), `E` is perfect.  Proved in
 `SpacesVerified` (its chart model is outside the `Spaces` closure); it is the hypothesis of Lemma
 5.7 here.  Its
-binders are those of `RelativeFM.SpacesVerified.proposition_3_12_3_1_unconditional`
+binders are those of `RelativeFM.SpacesVerified.perf_of_tensorPointBounded`
 (`SpacesVerified/Perfectness.lean`, unconditional), which therefore discharges it verbatim:
-`@SpacesVerified.proposition_3_12_3_1_unconditional B S hS`. -/
+`@SpacesVerified.perf_of_tensorPointBounded B S hS`. -/
 def PerfOfTensorPointBoundedStatement : Prop :=
   ∀ {X : AlgebraicSpaces B S hS} {E : D B S hS X} (hZ : B.Contains (⊤_ Scheme.{u})),
     IsQuasiCompactSpace B S hS X.1 → IsAbsolutelyQuasiSeparated B S hS hZ X.1 →

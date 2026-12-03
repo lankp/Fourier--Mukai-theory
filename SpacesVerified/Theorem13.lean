@@ -16,7 +16,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.ProperClosedImmersion
 Guisado Villalgordo–Lank (GL26), **Theorem 1.3** (`thm:stacky_all_coincide`): for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is
 `f`-perfect iff `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for all `A ∈ D^b_coh(X)` iff `E` is `f`-quasi-perfect
-(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`; its
+(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2**
+(`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`; its
 last claim is `isRelativelyPerfect_of_isQuasiPerfect`).
 
 ## The open step of `Spaces/Properness/Theorem13.lean`
@@ -107,7 +108,7 @@ theorem closedPointFiniteType : Points.ClosedPointFiniteTypeStatement B S hS := 
 with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`. -/
 @[paper GL26 "prop:stacky_all_coincide" "(first claims)"]
-theorem proposition_6_2_unconditional :
+theorem isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional :
     Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS) :=
   Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh (hassoc := pullTensorAssoc B S hS)
     (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
@@ -119,7 +120,8 @@ theorem proposition_6_2_unconditional :
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
     (h0GFD := tag0GFD B S hS) (hsum := supportedDirectSums B S hS) (I := stepInputs B S hS)
     (hPQs := perfectQcohSupported B S hS) (hle := tensorIsLE B S hS)
-    (h08IK := properness08IK B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := properness08IK B S hS) (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S
+        hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hO := structureSheafQcoh B S hS)
     (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
@@ -148,19 +150,25 @@ theorem isRelativelyPerfect_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u})
     (h0GFD := tag0GFD B S hS) (hsum := supportedDirectSums B S hS) (I := stepInputs B S hS)
     (hPQs := perfectQcohSupported B S hS) (hle := tensorIsLE B S hS) f
     ⟨hYqc, hYqs, hXqs, isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.2 hXqs hYqc f.hom,
-        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ hXqc hEpc hEb hQ
+        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ hXqc hEpc
+            hEb hQ
 
-/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional: `Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
-all its inputs proved (Proposition 6.2, `proposition_6_2_unconditional`; Proposition 3.12,
-`Section6.proposition312SomeClosed`; the residual space at a closed point, `closedPointResidue`).
+/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional:
+`Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
+all its inputs proved (Proposition 6.2,
+`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`; Proposition 3.12,
+`Section6.perfOfFibreBoundedSomeClosedStatement_holds`; the residual space at a closed point,
+`closedPointResidue`).
 For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)`
 pseudo-coherent, the following are equivalent: `E` is `f`-perfect; `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for
 all `A ∈ D^b_coh(X)`; `E` is `f`-quasi-perfect. -/
 @[paper GL26 "thm:stacky_all_coincide"]
 theorem isRelativelyPerfect_tfae_unconditional : IsRelativelyPerfectTFAEStatement B S hS :=
-  Properness.isRelativelyPerfect_tfae_of_closedPointResidue (h62 := proposition_6_2_unconditional B
+  Properness.isRelativelyPerfect_tfae_of_closedPointResidue (h62 :=
+      isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B
       S hS)
-    (h312c := Section6.proposition312SomeClosed B S hS) (hR := closedPointResidue B S hS)
+    (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS) (hR := closedPointResidue
+        B S hS)
     (h08IK := properness08IK B S hS) (h08IKl := tag08IK B S hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpt := perfectTensorPseudoCoherent B S hS)

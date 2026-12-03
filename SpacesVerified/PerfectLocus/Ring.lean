@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import StacksFrontier.Homology.Perfect.BaseChangeVanishingAbove
 import StacksFrontier.Homology.Perfect.MinimalRepresentative.PrincipalNeighbourhood
 import StacksFrontier.Homology.Perfect.Local
@@ -199,7 +202,8 @@ theorem exists_away_isPerfect_nonVacuity {R : Type u} [CommRing R] :
   have h0 : IsZero (0 : DerivedCategory (ModuleCat.{u} R)) := isZero_zero _
   exact ⟨0, isPseudoCoherent_of_isPerfect.{u, u} _ (isPerfect_of_isZero _ h0),
     ⟨0, DerivedCategory.TStructure.t.isGE_of_isZero h0 0⟩,
-    isPerfect_of_isZero _ ((totalDerivedExtensionScalars.{u, u, u} (RingHom.id R)).functor.map_isZero
+    isPerfect_of_isZero _ ((totalDerivedExtensionScalars.{u, u, u} (RingHom.id
+        R)).functor.map_isZero
       h0)⟩
 
 end RelativeFM.SpacesVerified.PerfectLocus

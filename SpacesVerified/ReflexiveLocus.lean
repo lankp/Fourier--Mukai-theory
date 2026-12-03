@@ -12,10 +12,13 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackSheafHom
 
 * `etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput` (étale pullback commutes with
   `R𝓗om`), proved: AxiomMath's `isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale`;
-* `lemma67Statement : Locus.PerfectLocusIsOpenStatement` (GL26 Lemma 6.7), proved: `lemma_6_7_unconditional`;
-* `lemma32Statement : Conservative.QuasiAffinePushConservativeStatement` (GL26 Lemma 3.2), proved:
+* `perfectLocusIsOpenStatement_unconditional : Locus.PerfectLocusIsOpenStatement` (GL26 Lemma 6.7),
+  proved: `lemma_6_7_unconditional`;
+* `quasiAffinePushConservativeStatement_unconditional`
+  (`Conservative.QuasiAffinePushConservativeStatement`) (GL26 Lemma 3.2), proved:
   `lemma_3_2_unconditional`;
-* **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4): `lemma_8_3_unconditional`
+* **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4):
+  `tfae_isDerivedReflexive_pull_unconditional`
   ((2) ⟹ (1) and all four conditions: `SpacesVerified/Reflexive/Lemma83.lean`);
 * **Proposition 12.8** (`prop:relatively_perfect_locus`): `isOpen_relPerfLocusFst` (over `Y₁`,
   `f₂` flat) and `isOpen_relPerfLocusSnd` (over `Y₂`, `f₁` flat).
@@ -55,12 +58,13 @@ theorem etalePullbackSheafHom : Reflexive.EtalePullbackSheafHomInput B S hS :=
 
 /-- **Lemma 6.7** (`lem:perfect_locus_open`) as the statement-input of `Spaces/Locus`, proved
 (`lemma_6_7_unconditional`). -/
-theorem lemma67Statement : Locus.PerfectLocusIsOpenStatement B S hS :=
+theorem perfectLocusIsOpenStatement_unconditional : Locus.PerfectLocusIsOpenStatement B S hS :=
   fun hZ _ hN _ hE => Lemma67.lemma_6_7_unconditional hZ hN hE
 
 /-- **Lemma 3.2** (`lem:quasi-affine_is_conservative`) as the statement-input of
 `Spaces/Conservative`, proved (`lemma_3_2_unconditional`). -/
-theorem lemma32Statement : Conservative.QuasiAffinePushConservativeStatement B S hS :=
+theorem quasiAffinePushConservativeStatement_unconditional :
+    Conservative.QuasiAffinePushConservativeStatement B S hS :=
   fun hZ _ _ f hf hYqc hYqs hXqs E hE h => lemma_3_2_unconditional hZ f hf hYqc hYqs hXqs E hE h
 
 end Inputs
@@ -69,7 +73,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lemma 8.3** (`lem:derived_reflexive_by_covers`), (1) ⟺ (3) ⟺ (4), unconditional
 (`Reflexive.tfae_isDerivedReflexive_pull` with its inputs proved). -/
-theorem lemma_8_3_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem tfae_isDerivedReflexive_pull_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) {E A : D B S hS X}
     (hE : DbCoh X E) (hA : DbCoh X A) (hEb : IsBoundedPseudoCoherent E)
     (hDb : IsBoundedPseudoCoherent (sheafHomObj E A)) :
@@ -99,9 +103,12 @@ theorem isOpen_relPerfLocusFst (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
     (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
     IsOpen (relPerfLocusFst f₁ f₂ K) :=
-  Locus.isOpen_relPerfLocusFst (h312c := Section6.proposition312SomeClosed B S hS)
-    (h62 := proposition_6_2_unconditional B S hS) (h67 := lemma67Statement B S hS)
-    (h32 := lemma32Statement B S hS) (h08IK := properness08IK B S hS)
+  Locus.isOpen_relPerfLocusFst (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S
+      hS)
+    (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h67 :=
+        perfectLocusIsOpenStatement_unconditional B S hS)
+    (h32 := quasiAffinePushConservativeStatement_unconditional B S hS) (h08IK := properness08IK B S
+        hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
     (h08F4 := tag08F4 B S hS) (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS)
@@ -130,9 +137,12 @@ theorem isOpen_relPerfLocusSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
     IsOpen (relPerfLocusSnd f₁ f₂ K) :=
-  Locus.isOpen_relPerfLocusSnd (h312c := Section6.proposition312SomeClosed B S hS)
-    (h62 := proposition_6_2_unconditional B S hS) (h67 := lemma67Statement B S hS)
-    (h32 := lemma32Statement B S hS) (h08IK := properness08IK B S hS)
+  Locus.isOpen_relPerfLocusSnd (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S
+      hS)
+    (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h67 :=
+        perfectLocusIsOpenStatement_unconditional B S hS)
+    (h32 := quasiAffinePushConservativeStatement_unconditional B S hS) (h08IK := properness08IK B S
+        hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
     (h08F4 := tag08F4 B S hS) (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS)

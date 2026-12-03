@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Statements
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineQuasicoherentDerivedSectionsHomology
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.RepresentedAffinePushforwardPerfect
@@ -64,7 +67,8 @@ theorem fieldDual : Equivalences.FieldDualStatement B S hS := by
     (Scheme.ΓSpecIso (CommRingCat.of x.carrier)).commRingCatIsoToRingEquiv.toMulEquiv
   letI : Field R := hR.toField
   letI : Module.Injective R R := Module.injective_of_isSemisimpleRing R R
-  letI : CategoryTheory.Injective (ModuleCat.of R R) := Module.injective_object_of_injective_module R R
+  letI : CategoryTheory.Injective (ModuleCat.of R R) := Module.injective_object_of_injective_module
+      R R
   let e := DerivedCategory.homologyMapToInjectiveEquiv M (ModuleCat.of R R) n
   have h2 : ∀ φ : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (-n)).obj M ⟶
       ModuleCat.of R R, φ = 0 := fun φ => by

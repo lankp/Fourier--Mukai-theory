@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in
+the file LICENSE.
 -/
 import Spaces
 import StacksFrontier.AlgebraicGeometry.Spaces.FiniteTypePermanence
@@ -24,7 +25,8 @@ assumed.
 | `IsQuasiCompactOfIsIsoInput` | `AlgebraicGeometry.Space.isQuasiCompact_of_isIso` |
 | `UniversallyClosedOfIsIsoInput` | `AlgebraicGeometry.Space.universallyClosed_of_isIso` |
 | `IsFlatIdInput` | `AlgebraicGeometry.Space.isFlat_id` |
-| `AffineQuasiSeparatedInput` | `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isAffineSpace` |
+| `AffineQuasiSeparatedInput` |
+`AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isAffineSpace` |
 -/
 
 noncomputable section
@@ -69,7 +71,8 @@ theorem setup_hypotheses_satisfiable_unconditional (hZ : B.Contains (⊤_ Scheme
     IsNoetherianSpace hZ (Spaces.baseSpace B S hS) ∧ IsProperHom (𝟙 (Spaces.baseSpace B S hS)) ∧
       IsFlatHom (𝟙 (Spaces.baseSpace B S hS)) ∧ IsFiniteTypeHom (𝟙 (Spaces.baseSpace B S hS)) ∧
       IsQuasiAffineHom (𝟙 (Spaces.baseSpace B S hS)) ∧
-      ∀ K : Spaces.D B S hS (pullback (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS))), IsZero K →
+      ∀ K : Spaces.D B S hS (pullback (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS))),
+          IsZero K →
         Spaces.Dqc _ K ∧ Spaces.IsPseudoCoherent _ K ∧ Spaces.DbCoh _ K ∧
           IsRelPerfOverFst (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS)) K ∧
           IsRelPerfOverSnd (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS)) K :=

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.PerfectLocus.Ring
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineQuasicoherentDerivedBaseChange
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineQuasicoherentDerivedPerfect
@@ -215,7 +218,7 @@ end RelativeFM.SpacesVerified.PerfectLocus
 
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_sections_extension_of_isPerfect_pull
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.isPerfect_pull_of_isPerfect_sections_extension
-#print axioms
-  RelativeFM.SpacesVerified.PerfectLocus.isUnit_representedAffineCommRingCatHom_openSubHom
+open RelativeFM.SpacesVerified.PerfectLocus in
+#print axioms isUnit_representedAffineCommRingCatHom_openSubHom
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.exists_basicOpen_isPerfect
 #print axioms RelativeFM.SpacesVerified.PerfectLocus.isPseudoCoherent_sections_and_isGE

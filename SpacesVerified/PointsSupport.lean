@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Coherence
 import SpacesVerified.Conservative
@@ -24,13 +27,15 @@ Guisado Villalgordo–Lank (GL26), §2.2, **Lemma 2.9**
 and `E ∈ D_qc(X)` with coherent cohomology sheaves, `Supp(E)` is the set of points `p ∈ |X|` with
 `Li^*E ≇ 0` for a representative `i : Spec k ⟶ X` of `p` (independently of the representative).
 
-* `lemma_2_9_unconditional : Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS`: the statement
+* `supp_eq_derivedFibreSupport_unconditional`
+  (`Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS`): the statement
   as written
   in GL26 (`Spaces/Points/Support.lean`);
-* `lemma_2_9_independent_unconditional`, `derivedFibreSupport_eq_unconditional`: the
+* `isZero_pull_iff_of_point_eq_unconditional`, `derivedFibreSupport_eq_unconditional`: the
   independence of the representative (`Spaces.Points.isZero_pull_iff_of_point_eq`) with its inputs
   proved;
-* `lemma_2_9_nonVacuity`: `𝒪_X[0]` satisfies the hypotheses on every Noetherian `X`.
+* `supp_eq_derivedFibreSupport_unconditional_nonVacuity`: `𝒪_X[0]` satisfies the hypotheses on every
+  Noetherian `X`.
 
 ## Proof (GL26's, on an affine étale chart)
 
@@ -144,7 +149,8 @@ theorem isZero_totalDerivedExtensionScalars_comp_ringEquiv {R k k' : Type u} [Co
     ext x; simp
   have e₂ : G.obj (F.obj N) ≅ N :=
     (totalDerivedExtensionScalarsComp.{u, u} e.toRingHom e.symm.toRingHom).app N ≪≫
-      (eqToIso (congrArg (fun m => (totalDerivedExtensionScalars.{u, u, u} m).functor) hid)).app N ≪≫
+      (eqToIso (congrArg (fun m => (totalDerivedExtensionScalars.{u, u, u} m).functor) hid)).app N
+          ≪≫
       ((totalDerivedExtensionScalarsId.{u, u} k).app N).symm
   rw [e₁.isZero_iff]
   exact ⟨fun h => (G.map_isZero h).of_iso e₂.symm, fun h => F.map_isZero h⟩
@@ -181,7 +187,8 @@ def chartResidueMap : Spec (.of (chartResidueField U z)) ⟶ chartScheme U :=
     (chartScheme U).isoSpec.inv
 
 /-- The residue field point `Spec κ(𝔮) ⟶ U`, a field-valued point of the chart. -/
-def chartResiduePoint : FieldValuedPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) where
+def chartResiduePoint : FieldValuedPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))
+    where
   carrier := chartResidueField U z
   contained := contains_spec_chartResidueField U z
   toBase := chartResidueMap U z ≫ ((SmallEtale.toOver B S hS X.1).obj U).hom.hom
@@ -251,7 +258,8 @@ variable {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1) [IsAffine (cha
   (z : chartScheme U)
 
 /-- The derived sections `RΓ(U, u^*E) ∈ D(Γ(U, 𝒪))` over an affine chart `u : U ⟶ X`. -/
-abbrev chartSections (E : Spaces.D B S hS X) : DerivedCategory (ModuleCat.{u} Γ(chartScheme U, ⊤)) :=
+abbrev chartSections (E : Spaces.D B S hS X) : DerivedCategory (ModuleCat.{u} Γ(chartScheme U, ⊤))
+    :=
   haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)) :=
     ‹IsAffine (chartScheme U)›
   (representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.1).obj U)).obj
@@ -302,7 +310,8 @@ theorem isZero_pull_chartRepresentative_iff (E : Spaces.D B S hS X) (hE : Spaces
     eqToIso (congrArg (fun f => (Spaces.pull f).obj E) (chartRepresentative_hom U z))
   refine ((e' ≪≫ e).isZero_iff).trans ((isZero_representedAffineDerivedAssociated_iff _ _).trans ?_)
   have hψ : (representedAffineCommRingCatHom B S hS r.value).hom =
-      ((Scheme.ΓSpecIso (.of (chartResidueField U z))).commRingCatIsoToRingEquiv.symm.toRingHom).comp
+      ((Scheme.ΓSpecIso (.of (chartResidueField U
+          z))).commRingCatIsoToRingEquiv.symm.toRingHom).comp
         (algebraMap Γ(chartScheme U, ⊤) (chartResidueField U z)) :=
     congrArg CommRingCat.Hom.hom (chartResidueMap_appTop U z)
   exact (congrArg (fun φ => IsZero ((totalDerivedExtensionScalars.{u, u, u} φ).functor.obj
@@ -331,7 +340,8 @@ def chartSectionsHomologyEquiv (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E) (i 
 and `Γ(U, 𝒪)` is Noetherian, every `Hⁱ(RΓ(U, u^*E))` is a finite `Γ(U, 𝒪)`-module. -/
 theorem fgHomology_chartSections (E : Spaces.D B S hS X) (hE : Spaces.Dqc X E)
     (hcoh : ∀ j : ℤ,
-      Spaces.coh X ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) j).obj E)) :
+      Spaces.coh X ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} B S hS X.1 X.2) j).obj
+          E)) :
     FGHomology (chartSections U E) := by
   intro i
   obtain ⟨hq, hc⟩ := hcoh i
@@ -403,7 +413,8 @@ Nakayama lemma for complexes with finitely generated cohomology
 (`Points.DerivedNakayama.isZero_extendScalars_residueField_iff`, after Iyengar–Lipman–Neeman,
 Lemma A.1, as in GL26) says `K ⊗ᴸ_R κ(𝔮) ≅ 0` iff every `Hⁱ(K)` vanishes at `𝔮`. -/
 @[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(main claim)"]
-theorem lemma_2_9_unconditional : Spaces.Points.SuppEqDerivedFibreSupportStatement B S hS := by
+theorem supp_eq_derivedFibreSupport_unconditional : Spaces.Points.SuppEqDerivedFibreSupportStatement
+    B S hS := by
   intro hZ X hN E hE hcoh
   ext p
   obtain ⟨U, hU, z, hz⟩ := exists_chart_at X p
@@ -449,7 +460,8 @@ unconditional: for `E ∈ D_qc(X)` and two representatives `x`, `y` of the same 
 inputs, flat pullback exact, flat pullback and supports, empty support, proved in
 `SpacesVerified`). -/
 @[paper GL26 "lem:support_is_cohomological_for_finite_type_cohomology" "(last claim)"]
-theorem lemma_2_9_independent_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS X)
+theorem isZero_pull_iff_of_point_eq_unconditional {X : AlgebraicSpaces B S hS} (E : Spaces.D B S hS
+    X)
     (hE : Spaces.Dqc X E) {x y : Spaces.Statements.Representative X} (hxy : x.point = y.point) :
     IsZero ((Spaces.pull x.hom).obj E) ↔ IsZero ((Spaces.pull y.hom).obj E) :=
   Spaces.Points.isZero_pull_iff_of_point_eq (flatPullbackExact B S hS) (flatPullbackSupport B S hS)
@@ -466,11 +478,13 @@ theorem derivedFibreSupport_eq_unconditional {X : AlgebraicSpaces B S hS} (E : S
 
 /-- **Non-vacuity of Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`): on
 every Noetherian algebraic space `X`, the structure sheaf `𝒪_X[0]` satisfies the hypotheses of
-`lemma_2_9_unconditional`: it lies in `D_qc(X)`, and its cohomology sheaves (`𝒪_X` in degree `0`,
+`supp_eq_derivedFibreSupport_unconditional`: it lies in `D_qc(X)`, and its cohomology sheaves (`𝒪_X`
+in degree `0`,
 `0` elsewhere) are coherent (Stacks 07UB, AxiomMath's `isCoherent_structureSheaf`).  A Noetherian
 algebraic space exists: the base space of an affine Noetherian `S`
-(`nonVacuity_lemma_3_7_unconditional`). -/
-theorem lemma_2_9_nonVacuity {hZ : B.Contains (⊤_ Scheme.{u})} (X : AlgebraicSpaces B S hS)
+(`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`). -/
+theorem supp_eq_derivedFibreSupport_unconditional_nonVacuity {hZ : B.Contains (⊤_ Scheme.{u})} (X :
+    AlgebraicSpaces B S hS)
     (hN : Spaces.Statements.IsNoetherianSpace hZ X) :
     Spaces.Dqc X (Spaces.QuasiPerfect.structureSheafQc (structureSheafQcoh B S hS) X).obj ∧
       ∀ j : ℤ, Spaces.coh X ((DerivedCategory.homologyFunctor

@@ -57,7 +57,7 @@ theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional :
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0E55 := Duality.tag0E55 B S hS)
     (h0CR4 := tag0CR4 B S hS)
-    (h312 := Section6.proposition312_3_1 B S hS) (h08F4 := tag08F4 B S hS)
+    (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS) (h08F4 := tag08F4 B S hS)
     (h08F5 := tag08F5 B S hS) (h08H4 := pseudoCoherentPullback B S hS) (h08IK := tag08IK B S hS)
     (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS) (h08HP := tag08HP B S hS)
     (h073B := tag073B B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
@@ -80,7 +80,8 @@ theorem ascent_dbCoh_quasiAffine_unconditional :
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0E55 := Duality.tag0E55 B S hS)
     (h0CR4 := tag0CR4 B S hS)
-    (h312 := Section6.proposition312_3_1 B S hS) (h4 := tag08F4 B S hS) (h5 := tag08F5 B S hS)
+    (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS) (h4 := tag08F4 B S hS) (h5 :=
+        tag08F5 B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h08IK := tag08IK B S hS)
     (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS) (h08HP := tag08HP B S hS)
     (h073B := tag073B B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
@@ -93,8 +94,10 @@ theorem ascent_dbCoh_quasiAffine_unconditional :
     (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS) (hF := flatBaseChange B S hS)
     (hA := compIsoAgree B S hS) (h08IR := tag08IR B S hS) (hTF := torIndependentOfFlat B S hS)
     (hTS := torIndependentSymm B S hS) (h073B2 := tag073BTwo B S hS)
-    (hsrc := quasiCompactSource B S hS) (h32 := Section6.lemma32Statement B S hS)
-    (h44 := lemma_4_4_unconditional) (rightAdjointPreservesDbCoh_unconditional B S hS)
+    (hsrc := quasiCompactSource B S hS) (h32 :=
+        Section6.quasiAffinePushConservativeStatement_unconditional B S hS)
+    (h44 := quasiAffinePushReflectsBoundedStatement_unconditional)
+        (rightAdjointPreservesDbCoh_unconditional B S hS)
 
 /-- **Proposition 10.11 (1)** (`prop:descent`, `prop:descent1`), unconditional (Lemma 9.2,
 `lem:base_change_relative_dualizing_complex`, is `isIso_relativeDualBaseChange_unconditional`): in
@@ -118,9 +121,11 @@ theorem descent_dbCoh_quasiAffine_faithfullyFlat_unconditional :
     (hTF := torIndependentOfFlat B S hS) (hTS := torIndependentSymm B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IKp := properness08IK B S hS)
-    (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := lemma_4_4_unconditional) (h92 := isIso_relativeDualBaseChange_unconditional B S hS)
-    (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h08H4 := pseudoCoherentPullback B S hS) (h62 :=
+        isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS)
+    (h44 := quasiAffinePushReflectsBoundedStatement_unconditional) (h92 :=
+        isIso_relativeDualBaseChange_unconditional B S hS)
+    (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS) (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -161,9 +166,11 @@ theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional
     (hTF := torIndependentOfFlat B S hS) (hTS := torIndependentSymm B S hS)
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IKp := properness08IK B S hS)
-    (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := lemma_4_4_unconditional) (h92 := isIso_relativeDualBaseChange_unconditional B S hS)
-    (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
+    (h08H4 := pseudoCoherentPullback B S hS) (h62 :=
+        isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS)
+    (h44 := quasiAffinePushReflectsBoundedStatement_unconditional) (h92 :=
+        isIso_relativeDualBaseChange_unconditional B S hS)
+    (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS) (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h08GK := properness08GK B S hS)
@@ -171,7 +178,8 @@ theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional
     (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
     (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
     (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS)
-    (h32 := Section6.lemma32Statement B S hS) (hfl := isFlatId B S hS) (hZ := hZ) (f₁ := f₁)
+    (h32 := Section6.quasiAffinePushConservativeStatement_unconditional B S hS) (hfl := isFlatId B S
+        hS) (hZ := hZ) (f₁ := f₁)
     (f₂ := f₂) (rightAdjointPreservesDbCoh_unconditional B S hS) hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1
         h2 equiv
 
@@ -179,5 +187,7 @@ end RelativeFM.SpacesVerified.DescentAscent
 
 #print axioms RelativeFM.SpacesVerified.DescentAscent.tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional
 #print axioms RelativeFM.SpacesVerified.DescentAscent.ascent_dbCoh_quasiAffine_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.descent_dbCoh_quasiAffine_faithfullyFlat_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional
+open RelativeFM.SpacesVerified.DescentAscent in
+#print axioms descent_dbCoh_quasiAffine_faithfullyFlat_unconditional
+open RelativeFM.SpacesVerified.DescentAscent in
+#print axioms fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional

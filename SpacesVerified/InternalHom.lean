@@ -31,7 +31,8 @@ Then, with every input proved:
 **Lemma 2.10** (`lem:rhom_tensor_morphism`, `Spaces.tensorSheafHomIso`) uses no tagged input, so it
 is
 already unconditional in `Spaces`.  **Lemma 2.16 (2)** (`lem:gortz_wedhorn_internal_hom2`) is
-`lemma_2_16_pseudoCoherent_qcqs_unconditional` (`SpacesVerified/PullbackHom.lean`).
+`isIso_qcHomPullbackMap_coheratorAdj_of_isPseudoCoherent_unconditional`
+(`SpacesVerified/PullbackHom.lean`).
 
 The statements are those of `Spaces/InternalHom/` with the inputs filled in.  As in GL26, Lemma 2.11
 is stated (`Spaces.tensorQcRightAdjointIsoQcHom`) for every algebraic space `X` with a right adjoint
