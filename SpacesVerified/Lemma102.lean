@@ -70,6 +70,16 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Lemma 2.13, monoidal part -/
 
+/-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), the adjoint pair of pseudofunctors,
+unconditional: on the category `Sp` of quasi-compact quasi-separated algebraic spaces,
+`X ↦ D_qc(X)` with `f ↦ Lf^*`, `f ↦ Rf_*`, their composition isomorphisms, the adjunctions
+`Lf^* ⊣ Rf_*` and the conjugacy of the composition isomorphisms form a `PullPushData`
+(`Spaces.Mates.lemma_2_13` with Stacks 08F4 and 08FA proved). -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(adjoint pair of pseudofunctors)"]
+abbrev pullPushDataQc (hZ : B.Contains (⊤_ Scheme.{u})) :
+    BaseChangeMates.PullPushData (Sp B S hS hZ) :=
+  lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)
+
 section Monoidal
 
 variable {X X' : AlgebraicSpaces B S hS}
@@ -83,7 +93,7 @@ def pullMonoidal_unconditional (g : X' ⟶ X) :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), monoidal, unconditional: `Lg^*` is a monoidal
 functor on `D_qc` (`Spaces.Mates.pullQcMonoidal` with its inputs proved). -/
-@[instance_reducible]
+@[instance_reducible, paper GL26 "lem:spacey_Lipman_Hashimoto" "(monoidal, f^*)"]
 def pullQcMonoidal_unconditional (g : X' ⟶ X) :
     @Functor.Monoidal _ _ (monoidalDqc X (tag08F5 B S hS)) _ _ (monoidalDqc X' (tag08F5 B S hS))
       (Spaces.pullQc (tag08F4 B S hS) g) :=
@@ -108,6 +118,7 @@ variable {hZ : B.Contains (⊤_ Scheme.{u})} {X Y Z : Sp B S hS hZ} (f : X ⟶ Y
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `Lf^*` is triangulated on
 `D_qc`. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, f^*)"]
 theorem lemma_2_13_delta_pull_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).pull f).IsTriangulated :=
@@ -115,6 +126,7 @@ theorem lemma_2_13_delta_pull_unconditional :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `Rf_*` is triangulated on
 `D_qc`. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, f_*)"]
 theorem lemma_2_13_delta_push_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).push f).IsTriangulated :=
@@ -122,6 +134,7 @@ theorem lemma_2_13_delta_push_unconditional :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `Lf^* ⊣ Rf_*` on `D_qc`
 commutes with the shifts. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, adjunction)"]
 theorem lemma_2_13_delta_adj_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).adj f).CommShift ℤ :=
@@ -129,6 +142,7 @@ theorem lemma_2_13_delta_adj_unconditional :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `L(f ≫ g)^* ≅ Lf^* Lg^*`
 on `D_qc` is a `Δ`-isomorphism. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, d_{f,g})"]
 theorem lemma_2_13_delta_pullComp_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).pullComp f g).hom ℤ :=
@@ -136,6 +150,7 @@ theorem lemma_2_13_delta_pullComp_unconditional :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `L(𝟙)^* ≅ 𝟭` on `D_qc` is
 a `Δ`-isomorphism. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, d for identities)"]
 theorem lemma_2_13_delta_pullId_unconditional (X : Sp B S hS hZ) :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift ((dqcRestriction hZ (tag08F4 B S hS) (tag08FA B S hS)).pullId X).hom ℤ :=
@@ -143,6 +158,7 @@ theorem lemma_2_13_delta_pullId_unconditional (X : Sp B S hS hZ) :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `R(f ≫ g)_* ≅ Rg_* Rf_*`
 on `D_qc` is a `Δ`-isomorphism. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, c_{f,g})"]
 theorem lemma_2_13_delta_pushComp_unconditional :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift (((dqc hZ (tag08F4 B S hS) (tag08FA B S hS)).pushComp f g).hom :
@@ -153,6 +169,7 @@ theorem lemma_2_13_delta_pushComp_unconditional :
 
 /-- **Lemma 2.13** (`lem:spacey_Lipman_Hashimoto`), `Δ`, unconditional: `R(𝟙)_* ≅ 𝟭` on `D_qc` is
 a `Δ`-isomorphism. -/
+@[paper GL26 "lem:spacey_Lipman_Hashimoto" "(Δ, c for identities)"]
 theorem lemma_2_13_delta_pushId_unconditional (X : Sp B S hS hZ) :
     haveI := dqcRestriction_isTriangulated hZ (tag08F4 B S hS) (tag08FA B S hS) (tag06UQ B S hS)
     NatTrans.CommShift (((dqc hZ (tag08F4 B S hS) (tag08FA B S hS)).pushId X).hom :

@@ -60,6 +60,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 quasi-separated algebraic spaces and `E` an `f`-quasi-perfect pseudo-coherent complex on `Y`,
 `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every `P ∈ Perf(X)`
 (`Spaces.QuasiPerfectRest.lemma_5_10` with its inputs proved). -/
+@[paper GL26 "lem:Ballard_relative_perf_implies_dual_is_such" "for the derived sheaf Hom"]
 theorem lemma_5_10_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1)
     {E : D B S hS Y} (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E)
@@ -72,10 +73,31 @@ theorem lemma_5_10_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : Alge
     (hPq := perfectQcoh B S hS) (h09JB := tag09JB B S hS) (hGEt := perfectTensorGE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) f hf hXqc hE hpc P hP
 
+/-- **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`), unconditional, as stated:
+for `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
+an `f`-quasi-perfect pseudo-coherent complex, `𝐑𝓗om(E, f^× P)` is `f`-quasi-perfect for every
+`P ∈ Perf(X)`, where `𝐑𝓗om(E, -) = qcHom adjY E` is the internal Hom of `D_qc(Y)` (for a
+coherator `adjY` of `Y`, Stacks 0CR4).  By `lemma_5_10_unconditional`, `R𝓗om(E, f^× P)` is
+`f`-quasi-perfect, in particular in `D_qc(Y)`, so it is isomorphic to `𝐑𝓗om(E, f^× P)` (Lemma
+2.11, `qcHomIsoSheafHomObj`). -/
+@[paper GL26 "lem:Ballard_relative_perf_implies_dual_is_such"]
+theorem isQuasiPerfect_qcHom_upperTimes {hZ : B.Contains (⊤_ Scheme.{u})}
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
+    (hXqc : IsQuasiCompactSpace B S hS X.1) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
+    (adjY : (Spaces.Dqc Y).ι ⊣ Q) {E : (Spaces.Dqc Y).FullSubcategory}
+    (hE : IsQuasiPerfect f E.obj) (hpc : IsPseudoCoherent Y E.obj)
+    (P : (Spaces.Dqc X).FullSubcategory) (hP : Spaces.Perf X P.obj) :
+    IsQuasiPerfect f ((Spaces.Dqc Y).ι.obj
+      ((qcHom adjY E).obj ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj P))) := by
+  have h := lemma_5_10_unconditional f hf hXqc hE hpc P hP
+  exact QuasiPerfectRest.isQuasiPerfect_of_iso
+    (qcHomIsoSheafHomObj adjY E (tensorQcRightQcHomAdj (tag08F5 B S hS) adjY E) _ h.1).symm h
+
 /-- **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`), unconditional: for
 `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`, `E`
 is `f`-quasi-perfect iff `R𝓗om(E, f^×(-)) : D_qc(X) ⥤ D_qc(Y)` preserves small coproducts
 (`Spaces.QuasiPerfectRest.lemma_5_11` with its inputs proved). -/
+@[paper GL26 "lem:f-quasi-perfect_via_small_coproducts"]
 theorem lemma_5_11_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
     (adjY : (Spaces.Dqc Y).ι ⊣ Q) (E : (Spaces.Dqc Y).FullSubcategory)
@@ -121,6 +143,7 @@ theorem lemma_5_11_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D_qc(Y)`,
 `E ∈ D_qc(Y)` is zero iff `Rf_*(E ⊗^L P) ≅ 0` (`Spaces.QuasiPerfectRest.lemma_5_13` with its
 inputs proved). -/
+@[paper GL26 "lem:zero_iff_pushforward_zero"]
 theorem lemma_5_13_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (P : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) (hP : IsCompactGeneratorQc P)
@@ -133,6 +156,7 @@ theorem lemma_5_13_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 separated of finite presentation between Noetherian algebraic spaces and a Nagata
 compactification `c : f = p ∘ j`, `f^! = Lj^* ∘ p^×` preserves `D^+_qc`
 (`Spaces.QuasiPerfectRest.lemma_5_14` with its inputs proved). -/
+@[paper GL26 "lem:upper_shriek_preserves_Dplusqc"]
 theorem lemma_5_14_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (c : Compactification f) (E : (Spaces.Dqc X).FullSubcategory) (hE : ∃ a : ℤ, E.obj.IsGE a) :
@@ -146,6 +170,7 @@ theorem lemma_5_14_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
 quasi-separated, `f_i : Y_i ⟶ S'` from quasi-compact quasi-separated spaces and
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₂`-quasi-perfect iff `Φ_E(Perf(Y₁)) ⊆ Perf(Y₂)`
 (`Spaces.QuasiPerfectRest.proposition_5_6` with Lemma 5.4 and its inputs proved). -/
+@[paper GL26 "prop:preservation_of_perfect"]
 theorem proposition_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS'qc : IsQuasiCompactSpace B S hS S'.1) (hS'qs : IsAbsolutelyQuasiSeparated B S hS hZ S'.1)

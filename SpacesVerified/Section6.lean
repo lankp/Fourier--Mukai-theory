@@ -77,6 +77,7 @@ variable {S' Y₁ Y₂ T : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : 
 unconditional (`Dbcoh.prop_6_15_1` with its inputs proved): for `t : T ⟶ S'` flat and surjective
 and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, if `L(t')^*K` is relatively perfect over `Y₁ ×_{S'} T` (resp.
 `Y₂ ×_{S'} T`), then `K` is relatively perfect over `Y₁` (resp. `Y₂`). -/
+@[paper GL26 "prop:reflecting_bounded_pseudocoherence_perfectness" "(1)"]
 theorem prop_6_15_1_unconditional (ht : IsFlatHom t) (hts : IsSurjective B S hS t.hom)
     {K : D B S hS (pullback f₁ f₂)} (hK : Spaces.Dqc _ K) :
     (IsRelPerfOverFst (pullback.snd f₁ t) (pullback.snd f₂ t) (baseChangeKernel f₁ f₂ t K) →
@@ -89,6 +90,7 @@ theorem prop_6_15_1_unconditional (ht : IsFlatHom t) (hts : IsSurjective B S hS 
 
 /-- **Lemma 6.14** (`lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine`),
 unconditional (`Dbcoh.lemma_6_14` with its inputs proved). -/
+@[paper GL26 "lem:induced_dbcoh_perf_preservation_upon_pullback_with_t_affine"]
 theorem lemma_6_14_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (hS' : IsNoetherianSpace hZ S') (hT : IsNoetherianSpace hZ T)
     (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)

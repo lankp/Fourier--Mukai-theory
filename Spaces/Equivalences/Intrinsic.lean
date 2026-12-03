@@ -7,12 +7,12 @@ import Spaces.DescentAscent.Generation
 Categorical lemmas for GL26 **Remark 2.6** (`rmk:equivalences_induced`): Guisado Villalgordo–Lank,
 *Relative Fourier–Mukai theory for algebraic spaces*, §2.1.
 
-GL26 quotes Canonaco–Haesemeyer–Neeman–Stellari, *The passage among the subcategories of weakly
-approximable triangulated categories*, Theorem B, for "(1) ⇒ (2) ⇒ (3) ⇒ (4)": an equivalence
-`D_qc(Y₁) ≃ D_qc(Y₂)` restricts to `D^-_coh`, then to `D^b_coh`, then to `Perf`.  For Noetherian
-algebraic spaces each of these subcategories is cut out of the previous one by a condition on
-`Hom` groups and shifts (`Spaces/Equivalences/`); this file holds the part that is pure category
-theory.
+For "(1) ⇒ (2) ⇒ (3) ⇒ (4)" (an equivalence `D_qc(Y₁) ≃ D_qc(Y₂)` restricts to `D^-_coh`, then
+to `D^b_coh`, then to `Perf`), GL26 cites Canonaco–Haesemeyer–Neeman–Stellari, *The passage among
+the subcategories of weakly approximable triangulated categories*, Theorem B, and gives the direct
+argument, which is the one formalized: for Noetherian algebraic spaces each of these subcategories
+is cut out of the previous one by a condition on `Hom` groups and shifts (`Spaces/Equivalences/`).
+This file holds the part that is pure category theory.
 
 ## What is proved
 

@@ -510,7 +510,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Points.range_ptsMap
 #print axioms RelativeFM.Spaces.Points.ptsMap_fieldSpace_surjective
 #print axioms RelativeFM.Spaces.Points.lemma_2_8_of_mem_range
-#print axioms RelativeFM.Spaces.Points.lemma_2_8
 #print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_diagonal_overIntegers
 #print axioms RelativeFM.Spaces.Points.isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine
 #print axioms RelativeFM.Spaces.Conservative.quasiAffineComp
@@ -623,13 +622,11 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Kernels.lemma_2_25Iso
 #print axioms RelativeFM.Spaces.Kernels.lemma_2_25IsoQc
 #print axioms RelativeFM.Spaces.Kernels.lemma_2_25_of_isProper
-#print axioms RelativeFM.Spaces.Kernels.lemma_2_25
 #print axioms RelativeFM.Spaces.Kernels.convolution
 #print axioms RelativeFM.Spaces.Kernels.isIso_theta_app
 #print axioms RelativeFM.Spaces.Kernels.convRight
 #print axioms RelativeFM.Spaces.Kernels.isIso_convRight_app
 #print axioms RelativeFM.Spaces.Kernels.lemma_2_26_of
-#print axioms RelativeFM.Spaces.Kernels.lemma_2_26
 #print axioms RelativeFM.Spaces.Kernels.lemma_2_25_nonVacuity
 #print axioms RelativeFM.Spaces.Kernels.lemma_2_26_nonVacuity
 -- GL26 Lemma 5.4 (`lem:neeman2023cor5_10`), box products of compact generators (wave 11,
@@ -855,8 +852,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.isRelativelyPerfect_of_closedFibres
 #print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3_fst
 #print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3_snd
-#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_3
-#print axioms RelativeFM.Spaces.Dbcoh.prop_6_15_2
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_faithfullyFlat
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_prop_6_15
 #print axioms RelativeFM.Spaces.Dbcoh.isRelativelyPerfect_pull_of_torIndependent
@@ -870,7 +865,6 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd_one_iff_six
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_fst
 #print axioms RelativeFM.Spaces.Dbcoh.thm_6_16_snd
-#print axioms RelativeFM.Spaces.Dbcoh.thm_6_16
 #print axioms RelativeFM.Spaces.Dbcoh.nonVacuity_lemma_6_14
 #print axioms RelativeFM.Spaces.Dbcoh.RelativelyPerfectIffPreservesStatement
 #print axioms RelativeFM.Spaces.Dbcoh.transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect
@@ -1720,3 +1714,8 @@ open RelativeFM.Spaces
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_dqcBaseChange
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_eq_dqcBaseChange_of_isPullback
 #print axioms RelativeFM.Spaces.Mates.lemma_2_13_theta_app_hom_eq_baseChangeMap
+-- GL26 Proposition 5.12, naturality in `G` (wave 15)
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.internalHomStrength_naturality_right
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.comparison_naturality_right
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparison_naturality_left
+#print axioms RelativeFM.Spaces.QuasiPerfectRest.tensorComparisonQc_naturality_left

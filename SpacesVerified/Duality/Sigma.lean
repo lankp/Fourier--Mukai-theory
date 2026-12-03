@@ -101,6 +101,7 @@ theorem pQcqs {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
 /-- **`σ` as a natural transformation of bifunctors** `D_qc(X) × D_qc(X) ⥤ D_qc(Y)`, for a
 compactification `c : f = p ∘ j`:
 `Lf^*E ⊗ Lj^*p^×G ≅ Lj^*Lp^*E ⊗ Lj^*p^×G ≅ Lj^*(Lp^*E ⊗ p^×G) ⟶ Lj^*p^×(E ⊗ G)`. -/
+@[paper GL26 "lem:neeman189" "σ, bifunctorial, for X qcqs and any compactification"]
 def sigmaNat {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (c : Compactification f)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) :
     (pullQc f).prod (upperShriek c hXqc hXqs) ⋙ Functor.uncurry.obj (tensorQcBi B S hS Y) ⟶
@@ -155,7 +156,8 @@ Deviation (statement): the last clause of Lemma 2.24 (`σ(f,E,G)` invertible for
 `E, G ∈ D_qc(X)` when `f` is of finite tor-dimension) is not formalized.  GL26 does not cite
 Lemma 2.24 elsewhere.  The clause seems obtainable from Neeman, arXiv:1406.7599,
 Proposition 13.11, through his Theorem 6.10, by the route of
-`results/swarm/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+`results/swarm/archive/wave14/gl26-neeman-thm610.md`, which was not pursued. -/
+@[paper GL26 "lem:neeman189" "(σ, E perfect)"]
 theorem lemma_2_24_perfect {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X}
     (hf : IsNoethSepFpHom hZ f) (c : Compactification f) (E G : (Spaces.Dqc X).FullSubcategory)
     (hE : Spaces.Perf X E.obj) :

@@ -16,8 +16,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.ProperClosedImmersion
 Guisado Villalgordo–Lank (GL26), **Theorem 1.3** (`thm:stacky_all_coincide`): for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is
 `f`-perfect iff `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for all `A ∈ D^b_coh(X)` iff `E` is `f`-quasi-perfect
-(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2**
-(`proposition_6_2_unconditional`).
+(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`; its
+last claim is `isRelativelyPerfect_of_isQuasiPerfect`).
 
 ## The open step of `Spaces/Properness/Theorem13.lean`
 
@@ -105,6 +105,7 @@ theorem closedPointFiniteType : Points.ClosedPointFiniteTypeStatement B S hS := 
 /-- **Proposition 6.2** (`prop:stacky_all_coincide`), unconditional: `Properness.proposition_6_2`
 with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`. -/
+@[paper GL26 "prop:stacky_all_coincide" "(first claims)"]
 theorem proposition_6_2_unconditional :
     Properness.Proposition62Statement (B := B) (S := S) (hS := hS) :=
   Properness.proposition_6_2 (hassoc := pullTensorAssoc B S hS)
@@ -123,8 +124,32 @@ theorem proposition_6_2_unconditional :
     (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
     (hLEt := perfectTensorLE B S hS)
 
-/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional:
-`Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
+/-- **Proposition 6.2** (`prop:stacky_all_coincide`), last claim, unconditional: let `f : Y ⟶ X`
+be a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent,
+bounded above and `f`-quasi-perfect.  Then `E` is `f`-perfect
+(`Properness.isRelativelyPerfect_of_isQuasiPerfect` with its inputs proved; `f` satisfies the
+hypotheses of Stacks 0E55, Stacks 073B). -/
+@[paper GL26 "prop:stacky_all_coincide" "(last claim)"]
+theorem isRelativelyPerfect_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u}))
+    {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hYqc : IsQuasiCompactSpace B S hS Y.1)
+    (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (hXqc : IsQuasiCompactSpace B S hS X.1)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {E : D B S hS Y} (_hE : Spaces.Dqc Y E)
+    (hEpc : IsPseudoCoherent Y E)
+    {b : ℤ} (hEb : E.IsLE b) (hQ : Spaces.IsQuasiPerfect f E) : Spaces.IsRelativelyPerfect f E :=
+  Properness.isRelativelyPerfect_of_isQuasiPerfect (hassoc := pullTensorAssoc B S hS)
+    (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+    (h08FA := tag08FA B S hS) (h0E55 := tag0E55 B S hS) (h08IN := tag08IN B S hS)
+    (h0CR4 := tag0CR4 B S hS) (h0A8A := tag0A8A B S hS) (h08FAb := tag08FABound B S hS)
+    (htr := qcohTruncLE B S hS) (hPq := perfectQcoh B S hS) (h09JB := tag09JB B S hS)
+    (hGEt := perfectTensorGE B S hS) (hpt := perfectTensorPseudoCoherent B S hS)
+    (hT := tensorHomDiagonalPerfect B S hS) (h08F3 := tag08F3 B S hS)
+    (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
+    (h0GFD := tag0GFD B S hS) (hsum := supportedDirectSums B S hS) (I := stepInputs B S hS)
+    (hPQs := perfectQcohSupported B S hS) (hle := tensorIsLE B S hS) f
+    ⟨hYqc, hYqs, hXqs, isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.2 hXqs hYqc f.hom,
+        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ hXqc hEpc hEb hQ
+
+/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional: `Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
 all its inputs proved (Proposition 6.2, `proposition_6_2_unconditional`; Proposition 3.12,
 `Section6.proposition312SomeClosed`; the residual space at a closed point, `closedPointResidue`).
 For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)`

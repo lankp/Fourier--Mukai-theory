@@ -334,14 +334,12 @@ theorem lemma_6_11 (h : ∀ E : D B S hS C.Y₁₂, Dqc C.Y₁₂ E →
     ∀ E : D B S hS C.Y₁, Dqc C.Y₁ E → IsIso ((C.alpha (tensorPullPushData B S hS) K).app E) :=
   fun _ hE => isIso_alpha_app C h h4 h5 hK hE
 
-/-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces, with
-the flatness hypothesis of Setup 2.20 in the form the proof uses: `f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` flat,
-quasi-compact and quasi-separated.  Only AxiomMath is assumed: the tagged inputs 0A1K/08IR
-(`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5.
-
-Deviation (stronger): The hypotheses "Noetherian", "proper", "flat" of Setup 2.20
-(`setup:fm_cube_pullback`) are replaced by the properties the proof uses: `f'₁` flat,
-quasi-compact and quasi-separated (they follow from Setup 2.20 by base change). -/
+/-- **Lemma 6.11** (`lem:fm_cube_flat_base_change_natural_isomorphism`) for algebraic spaces: for
+the cube obtained by base change along `t` (`FMCube`) with `p₂ = f'₁ : Y₁ ×_S Y₂ ⟶ Y₂` flat,
+quasi-compact and quasi-separated, and `K ∈ D_qc(Y₁ ×_S Y₂)`, `α^K : L t₂^* ∘ Φ_K ⟶
+Φ_{L(t')^*K} ∘ L t₁^*` is invertible at every object of `D_qc(Y₁)`: the hypotheses of the lemma,
+with the tagged inputs 0A1K/08IR (`FlatBaseChangeInput`), 0D6D (`CompIsoAgreeInput`), 08F4, 08F5.
+The unconditional form is `SpacesVerified.lemma_6_11_unconditional`. -/
 theorem lemma_6_11_of_isFlat (hF : FlatBaseChangeInput B S hS) (hA : CompIsoAgreeInput B S hS)
     (h4 : Tag08F4Input B S hS) (h5 : Tag08F5Input B S hS) (hfl : IsFlat B S hS C.f'₁.hom)
     (hqc : IsQuasiCompact B S hS C.f'₁.hom) (hqs : IsQuasiSeparated B S hS C.f'₁.hom)

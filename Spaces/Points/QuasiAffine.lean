@@ -7,6 +7,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartSmallerBase
 import StacksFrontier.AlgebraicGeometry.Spaces.QuasiAffineRepresentable
 import StacksFrontier.CategoryTheory.Sites.Localization.RelocalizeRepresentable
 import StacksFrontier.AlgebraicGeometry.Morphisms.Affine.QuasiAffineStability
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Lemma 2.19: morphisms from quasi-affine schemes are quasi-affine
@@ -167,6 +168,7 @@ theorem isQuasiAffineHom_toIntegersSpace_of_isQuasiAffine (U : BigFppfOver B S h
 /-- **Lemma 2.19** (`lem:quasi_affine_diagonal`): let `X` be a quasi-separated algebraic space.
 Then every morphism `f : U ⟶ X` from a quasi-affine scheme `U` is quasi-affine.  Proof: Lemma 2.18
 over `Spec ℤ`, the diagonal of `X` being quasi-affine (module docstring). -/
+@[paper GL26 "lem:quasi_affine_diagonal"]
 theorem lemma_2_19 {X : AlgebraicSpaces B S hS} (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (U : BigFppfOver B S hS) (hU : Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yonedaSpace B S hS U ⟶ X) : Statements.IsQuasiAffineHom f := by

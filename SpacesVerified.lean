@@ -30,6 +30,7 @@ import SpacesVerified.Duality.Nagata
 import SpacesVerified.Duality.NonVacuity
 import SpacesVerified.Duality.OpenKernel
 import SpacesVerified.Duality.PerfectBaseChange
+import SpacesVerified.Duality.FiniteTorDimension
 import SpacesVerified.Duality.FlatPerfectBaseChange
 import SpacesVerified.Duality.Projective
 import SpacesVerified.Duality.ProperRestriction
@@ -66,6 +67,7 @@ import SpacesVerified.Lemma102
 import SpacesVerified.Lemma36
 import SpacesVerified.Lemma36Point
 import SpacesVerified.Lemma39
+import SpacesVerified.Proposition312
 import SpacesVerified.Lemma65
 import SpacesVerified.Lemma67
 import SpacesVerified.Lemma720Affine

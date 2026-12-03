@@ -26,7 +26,8 @@ For a Noetherian algebraic space `X`:
 
 "⇒".  `E` is compact in `D_qc(X)` (Stacks 09M8), so there is `N` with `Hom(E, L) = 0` for every
 `L ∈ D_qc(X) ∩ D^{≤ -N}` (Stacks 09MB (1), `LP26.Tag09MBInput`).  It is applied to `L = F[n]`,
-which lies in `D^{≤ b - n}` because `F ∈ D^b_coh(X)` is bounded above by some `b`.
+which lies in `D^{≤ b - n}` because `F ∈ D^b_coh(X)` is bounded above by some `b`; GL26 cites
+09MB, whose part (2) is this argument.
 
 "⇐".  By GL26 Proposition 3.12, (7) ⇒ (1) (`prop:perfectness4_some_closed`,
 `Dbcoh.Proposition312SomeClosedStatement`), applied to `E ∈ D^b_qc(X)` pseudo-coherent, it is
@@ -57,10 +58,10 @@ and of (3) ⇒ (4), to be discharged in `SpacesVerified`.
 
 ## Relation to GL26
 
-Recorded as a deviation at Remark 2.6 (`Spaces/Equivalences/Remark26.lean`).  GL26 quotes
-Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, for (3) ⇒ (4) (the passage from `𝒯^b_c` to `𝒯^c`).
-For Noetherian algebraic spaces the argument above replaces the citation; it uses GL26 Proposition
-3.12 and Lemma 3.1, Stacks 09MB, and the closed-point step of GL26 Theorem 1.3.
+GL26 cites Canonaco–Haesemeyer–Neeman–Stellari, Theorem B, for (3) ⇒ (4) (the passage from
+`𝒯^b_c` to `𝒯^c`), and gives the direct argument above for Noetherian algebraic spaces, which is
+the one formalized.  It uses GL26 Proposition 3.12 and Lemma 3.1, Stacks 09M8 and 09MB, and the
+closed-point step of GL26 Theorem 1.3.
 
 `Φ` need not preserve coproducts for this implication.
 
@@ -221,10 +222,11 @@ variable (h09M8 : LP26.Tag09M8Input B S hS) (h09MB : LP26.Tag09MBInput B S hS)
 include h09M8 h09MB h312c hR hF h08F4 h08FA hLE hGE hO h06 hPq h08F5 hGEt hLEt in
 /-- **Remark 2.6, (3) ⇒ (4)** (`rmk:equivalences_induced`): for Noetherian algebraic spaces
 `Y₁`, `Y₂` and `Φ : D_qc(Y₁) ⟶ D_qc(Y₂)` commuting with shifts, if `Φ` restricts to an equivalence
-`D^b_coh(Y₁) ⟶ D^b_coh(Y₂)`, then it restricts to an equivalence `Perf(Y₁) ⟶ Perf(Y₂)`.  GL26
-quotes Canonaco–Haesemeyer–Neeman–Stellari, Theorem B; here `Perf` is the class of homologically
-finite objects of `D^b_coh` (`homologicallyFinite_of_perf`, `perf_of_homologicallyFinite`), which
-an equivalence of `D^b_coh` preserves (`isEquivalenceOn_homologicallyFinite`). -/
+`D^b_coh(Y₁) ⟶ D^b_coh(Y₂)`, then it restricts to an equivalence `Perf(Y₁) ⟶ Perf(Y₂)`.  As in
+GL26 (which also cites Canonaco–Haesemeyer–Neeman–Stellari, Theorem B), `Perf` is the class of
+homologically finite objects of `D^b_coh` (`homologicallyFinite_of_perf`,
+`perf_of_homologicallyFinite`), which an equivalence of `D^b_coh` preserves
+(`isEquivalenceOn_homologicallyFinite`). -/
 theorem isEquivalenceOn_perf_of_dbCoh (hY₁ : IsNoetherianSpace hZ Y₁)
     (hY₂ : IsNoetherianSpace hZ Y₂)
     (h : IsEquivalenceOn (fun A : (Dqc Y₁).FullSubcategory => DbCoh Y₁ A.obj)

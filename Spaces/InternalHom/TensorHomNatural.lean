@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.InternalHom.TensorHom
 import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.DerivedBidualNaturality
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Lemma 2.10 (`lem:rhom_tensor_morphism`): naturality in `K` and `M`
@@ -422,6 +423,7 @@ theorem lemma_2_10_hom_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : P
 `K ⊗ R𝓗om(M', L) ⟶ R𝓗om(R𝓗om(K, M'), L)`
 
 with vertical maps `K ⊗ R𝓗om(m, L)` and `R𝓗om(R𝓗om(K, m), L)` commutes. -/
+@[paper GL26 "lem:rhom_tensor_morphism" "(naturality in M)"]
 theorem lemma_2_10_naturality_M (K : D B S hS X) (hK : Perf X K) {M' M : D B S hS X}
     (m : M' ⟶ M) (L : D B S hS X) :
     ((tensor X).obj K).map (((sheafHom X).map m.op).app L) ≫ (lemma_2_10_app K M' L hK).hom =
@@ -436,6 +438,7 @@ perfect objects, the square
 `K' ⊗ R𝓗om(M, L) ⟶ R𝓗om(R𝓗om(K', M), L)`
 
 with vertical maps `k ⊗ R𝓗om(M, L)` and `R𝓗om(R𝓗om(k, M), L)` commutes. -/
+@[paper GL26 "lem:rhom_tensor_morphism" "(naturality in K)"]
 theorem lemma_2_10_naturality_K {K K' : D B S hS X} (hK : Perf X K) (hK' : Perf X K')
     (k : K ⟶ K') (M L : D B S hS X) :
     ((tensor X).map k).app (sheafHomObj M L) ≫ (lemma_2_10_app K' M L hK').hom =

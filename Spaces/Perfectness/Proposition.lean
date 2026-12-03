@@ -1,11 +1,12 @@
 /- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
 import Spaces.Perfectness.Affine
+import FourierMukai.Tags.Attribute
 
 /-!
 # GL26 Proposition 3.12 over algebraic spaces: what is proved
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26), §3
-(`sec:perfectness`): **Definition 3.10**, finite flat dimension (no TeX label), and
+(`sec:perfectness`): **Definition 3.10** (`def:finite_flat_dimension`), finite flat dimension, and
 **Proposition 3.12** (`prop:perfectness`), the pointwise characterization of perfectness.  Let
 `X` be a quasi-compact quasi-separated algebraic space and `E ∈ D^b_qc(X)` pseudo-coherent.
 GL26 states that the following are equivalent:
@@ -22,8 +23,10 @@ GL26 states that the following are equivalent:
 9. `R𝓗om(E, Ri_*𝒪_{Spec k}) ∈ D^b_qc(X)` for every representative `i` of every point
    (`HomPointBounded`).
 
-(GL26 numbers them (1), (2), (3), (4), (4'), (4''), (4'''), (5), (6) in the order above; the
-docstrings below use GL26's labels `prop:perfectness1`, …, `prop:perfectness6`.)
+(GL26's item labels are `prop:perfectness1`, …, `prop:perfectness4`, `prop:perfectness4_some`,
+`prop:perfectness4_any_closed`, `prop:perfectness4_some_closed`, `prop:perfectness5`,
+`prop:perfectness6`, in the order above.  The declaration names below keep an older numbering:
+`4some`, `4closed`, `4someclosed`, `5`, `6` stand for (5), (6), (7), (8), (9).)
 
 ## What is proved here
 
@@ -37,22 +40,15 @@ docstrings below use GL26's labels `prop:perfectness1`, …, `prop:perfectness6`
   `Li^*E` that does not depend on the representative (`isPerfect_iff_fibreUniformlyBoundedBelow`).
   The converse direction is Stacks 068V on a quasi-compact space (`Tag068VInput`).
 
-## What is not proved here (open, recorded in `results/COVERAGE.md`)
+## Proved in `SpacesVerified`
 
-* (4) ⇒ (1) as stated (pointwise bounds that may depend on the point), hence also (3) ⇒ (1)
-  (used by GL26 Lemma 5.7), Lemma 3.4 (`lem:45`), and (9) ⇒ (1) (Lemma 3.6, `lem:61`).  By
-  `isPerfect_iff_fibreUniformlyBoundedBelow` each reduces to: *pointwise boundedness of the
-  derived fibres of a pseudo-coherent `E` gives a uniform lower bound*.  That is the
-  quasi-compactness argument of Stacks 068W (the ring-level form is
-  `StacksDraft.Perfect.isPerfect_iff_isPerfect_at_primes_of_isBoundedBelow_and_stalkwise_criteria`,
-  in the import closure), carried to `X` through an affine étale chart exactly as AxiomMath's
-  proof of `isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology` carries
-  068V.  The chart model it needs (`AlgebraicGeometry.Space.representedDerivedAssociatedModule`,
-  `specFppfOver`, `chartModelTildeIso`, `exists_isBoundedAboveFiniteFree_etaleModulePullback_iso`)
-  is defined in modules whose closure contains `MilnorPatching.Relative`, so it can be neither
-  imported nor written out in `Spaces`: it belongs to `SpacesVerified`.
-* (5) ⇒ (4) and (7) ⇒ (4): GL26 Lemmas 3.8, 3.9 and Remark 3.10 (task
-  `wave12/gl26-perfect-locality`).
+(4) ⇒ (1) as stated (pointwise bounds that may depend on the point), hence also (3) ⇒ (1), Lemma
+3.4 (`lem:45`) and (9) ⇒ (1) (Lemma 3.6, `lem:61`), are proved in `SpacesVerified/Perfectness.lean`
+(`proposition_3_12_4_1_unconditional`): the uniformity step is the quasi-compactness argument of
+Stacks 068W carried to `X` through an affine étale chart, whose chart model is defined in modules
+whose closure contains `MilnorPatching.Relative`, outside `Spaces`.  The closed-point variants,
+through Lemma 3.9 and Remark 3.11 (`rmk:topological_fact_for_stacks`), are in
+`SpacesVerified/Lemma39.lean`.
 
 ## Inputs
 
@@ -81,9 +77,9 @@ section Conditions
 
 variable (X : AlgebraicSpaces B S hS) (E : D B S hS X)
 
-/-- **Definition 3.10** (no TeX label; `main.tex`, after `lem:pullback_is_perfect_iff_closed_pt`,
-before `rmk:topological_fact_for_stacks` and `prop:perfectness`): an object `E ∈ D_qc(X)` has
+/-- **Definition 3.10** (`def:finite_flat_dimension`): an object `E ∈ D_qc(X)` has
 **finite flat dimension** if `E ⊗^L A ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`. -/
+@[paper GL26 "def:finite_flat_dimension"]
 def HasFiniteFlatDimension : Prop :=
   Dqc X E ∧ ∀ A : D B S hS X, Dbqc X A → Dbqc X (tensorObj E A)
 
@@ -200,7 +196,7 @@ theorem proposition_3_12_4closed_4someclosed (h : FibreBoundedClosed X E) :
 
 /-- **Proposition 3.12, (1) ⇒ (5)** (`prop:perfectness1` ⇒ `prop:perfectness5`): for `E`
 perfect, `R𝓗om(E, A) ≅ E^∨ ⊗^L A` (Stacks 08JJ) with `E^∨` perfect, and (1) ⇒ (2) for `E^∨`.
-(GL26 obtains (1) ⇒ (5) through (4) ⇒ (5), Lemma 3.4.) -/
+(This is the second paragraph of GL26's proof of Lemma 3.4, `lem:45`.) -/
 theorem proposition_3_12_1_5 (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input B S hS)
     (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hE : Perf X E) : HomBounded X E := fun A hA =>
@@ -273,8 +269,8 @@ theorem isPerfect_iff_fibreUniformlyBoundedBelow (hPq : LP26.PerfectQcohInput B 
 `E ∈ D^b_qc(X)` whose derived fibres `Li^*E` are bounded below uniformly in the representative
 `i` satisfies `R𝓗om(E, A) ∈ D^b_qc(X)` for every `A ∈ D^b_qc(X)`.  **Weaker than GL26's
 Lemma 3.4**, whose hypothesis is only `Li^*E ∈ D^b_qc(Spec k)` for each `i` (bounds depending on
-`i`); the gap is the uniformity step of the module docstring.  The proof goes through perfectness
-(Stacks 068V) instead of GL26's affine-local argument. -/
+`i`); the gap is the uniformity step of the module docstring.  The proof goes through perfectness,
+as GL26's does, with Stacks 068V (uniform bound) in place of 068W. -/
 theorem lemma_3_4_of_fibreUniformlyBoundedBelow (h068V : Tag068VInput B S hS)
     (hPq : LP26.PerfectQcohInput B S hS) (h08F5 : Tag08F5Input B S hS)
     (hGEt : PerfectTensorGEInput B S hS) (hLEt : PerfectTensorLEInput B S hS)

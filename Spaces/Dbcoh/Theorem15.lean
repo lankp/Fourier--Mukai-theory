@@ -41,7 +41,7 @@ deviation.
 
 ## Hypotheses
 
-Those of `thm_6_16` (`Spaces/Dbcoh/Theorem616.lean`): the statements `h44` (GL26 Lemma 4.4),
+Those of `thm_6_16_fst`, `thm_6_16_snd` (`Spaces/Dbcoh/Theorem616.lean`): the statements `h44` (GL26 Lemma 4.4),
 `h312`, `h312c` (GL26 Proposition 3.12) proved in `SpacesVerified`, `h62` (GL26 Proposition 6.2,
 proved: `Properness.proposition_6_2`), and tagged AxiomMath inputs.
 

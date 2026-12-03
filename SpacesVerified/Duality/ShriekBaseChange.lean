@@ -102,6 +102,7 @@ theorem isIso_shriekBaseChange_app (E : (Spaces.Dqc X).FullSubcategory)
 (`lem:neeman188`): for `f : Y ⟶ X` with a compactification `c`, `v : X' ⟶ X` étale and
 quasi-affine and `X`, `X'` Noetherian, `Lu^* f^! E ≅ f'^! Lv^* E` (`shriekBaseChange`) for every
 `E ∈ D^+_qc(X)`. -/
+@[paper GL26 "lem:neeman188" "first part (2), v étale quasi-affine"]
 theorem lemma_2_23_shriek_etale (hv : IsEtale B S hS v.hom)
     (hvqa : Statements.IsQuasiAffineHom v) (E : (Spaces.Dqc X).FullSubcategory)
     (hE : DplusQc X E.obj) : IsIso ((shriekBaseChange sq c hXN hX'N hvf).app E) :=
@@ -112,6 +113,7 @@ theorem lemma_2_23_shriek_etale (hv : IsEtale B S hS v.hom)
 /-- **GL26 Lemma 2.23, first part, case (2), along an open immersion** (`lem:neeman188`):
 for `v : X' ⟶ X` a quasi-compact open immersion, `Lu^* f^! E ≅ f'^! Lv^* E` for
 `E ∈ D^+_qc(X)`. -/
+@[paper GL26 "lem:neeman188" "first part (2), v a quasi-compact open immersion"]
 theorem lemma_2_23_shriek_open (hv : IsOpenImmersion B S hS v.hom)
     (hvqc : IsQuasiCompact B S hS v.hom) (E : (Spaces.Dqc X).FullSubcategory)
     (hE : DplusQc X E.obj) : IsIso ((shriekBaseChange sq c hXN hX'N hvf).app E) :=

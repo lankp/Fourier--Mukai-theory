@@ -9,7 +9,9 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * **Lemma 3.5** (`lem:perf_pullback_characterize`): for a quasi-compact quasi-separated algebraic
   space `X`, `E ∈ D(X)` is perfect iff `Ls^*E` is perfect for some étale presentation
   `s : U ⟶ X` (`lemma_3_5`).  Also: iff `Ls^*E` is perfect for *every* étale presentation
-  (`lemma_3_5_forall`).
+  (`lemma_3_5_forall`).  Moreover, for every algebraic space `X`, every étale surjective
+  `s : U ⟶ X` and every `E ∈ D(X)`, `E` is perfect whenever `Ls^*E` is
+  (`perf_of_perf_pull_of_isEtale_of_isSurjective`).
 
 An **étale presentation** (GL26 §2.2, `sec:prelim_stacks_notions`) is an étale, finitely
 presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
@@ -29,12 +31,6 @@ presented, surjective morphism to `X` from a scheme (`IsEtalePresentation`).
   and perfectness descends along étale coverings (`PerfectEtaleCoveringInput`, AxiomMath's
   `isPerfect_of_isEtaleCovering`), which is GL26's argument through `V ×_X U` for each étale
   `V ⟶ X` and Stacks 04LX, 08G5.
-
-## Deviations
-
-Deviation (stronger): The implication "`Ls^*E` perfect ⇒ `E` perfect" holds for every étale
-surjective `s` and every algebraic space `X` (`perf_of_perf_pull_of_isEtale_of_isSurjective`);
-quasi-compactness and quasi-separatedness of `X` are used only to produce an étale presentation.
 
 ## Rendering
 
@@ -104,9 +100,10 @@ theorem exists_isEtalePresentation (hZ : B.Contains (⊤_ Scheme.{u}))
 variable (hP : PerfectEtaleCoveringInput B S hS)
 
 include hP in
-/-- **Perfectness descends along an étale surjective morphism**: if `s : U ⟶ X` is étale and
-surjective and `Ls^*E` is perfect, then `E` is perfect.  For every algebraic space `X`; the
-converse half of Lemma 3.5. -/
+/-- **Lemma 3.5** (`lem:perf_pullback_characterize`), second claim ("Moreover"): for any
+algebraic space `X`, any étale surjective morphism `s : U ⟶ X` of algebraic spaces and any
+`E ∈ D(X)`, if `Ls^*E` is perfect, then `E` is perfect.  It contains the converse half of the
+first claim. -/
 theorem perf_of_perf_pull_of_isEtale_of_isSurjective {U X : AlgebraicSpaces B S hS} (s : U ⟶ X)
     (hs : IsEtale B S hS s.hom) (hsurj : IsSurjective B S hS s.hom) (E : D B S hS X)
     (h : Perf U ((pull s).obj E)) : Perf X E := by

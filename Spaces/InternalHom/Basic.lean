@@ -34,8 +34,9 @@ every right adjoint `R` of `- ⊗^L E` on `D_qc(X)`, the canonical natural isomo
 ## Rendering
 
 The coherator `Q` (a right adjoint of the inclusion `i : D_qc(X) ⟶ D(𝒪_X)`) is data, so the
-statements cover every `X` for which it exists, in particular every qcqs `X` (`coheratorAdj`);
-the comparison with the paper is recorded at `lemma_2_11`.
+statements cover every `X` for which it exists, in particular every qcqs `X` (`coheratorAdj`).
+This is GL26's hypothesis: Lemma 2.11 is stated for an algebraic space `X` such that `i` admits a
+right adjoint `Q`.
 -/
 
 noncomputable section
@@ -128,14 +129,7 @@ def tensorQcRightQcHomAdj (h : Tag08F5Input B S hS) {X : AlgebraicSpaces B S hS}
 /-- **Lemma 2.11** (`lem:internal_hom`), main statement.  Let `X` be an algebraic space with a
 coherator `adj : i ⊣ Q` and `E ∈ D_qc(X)`.  For any right adjoint `R` of `- ⊗^L E` on `D_qc(X)`
 (GL26's `𝐑𝓗om(E, -)`, defined as such a right adjoint), the canonical isomorphism
-`𝐑𝓗om(E, -) ≅ Q(R𝓗om(i E, i -))` (uniqueness of adjoints).  GL26 states it for every algebraic
-space, with `Q` constructed for qcqs `X`.
-
-Deviation (statement): The right adjoint `Q` of `i : D_qc(X) ⟶ D(𝒪_X)` is a hypothesis (any right
-adjoint), so the statement covers every `X` for which `Q` exists, in particular every qcqs `X`
-(`coheratorAdj`); GL26 states the lemma for every algebraic space, with `Q` constructed for qcqs
-`X`.  In the last sentence, `L` is asked to be bounded below (`L ∈ D^+_qc(X)`, the hypothesis of
-Stacks 0A8A) where GL26 has "locally bounded below"; the two agree for quasi-compact `X`. -/
+`𝐑𝓗om(E, -) ≅ Q(R𝓗om(i E, i -))` (uniqueness of adjoints). -/
 def lemma_2_11 (h : Tag08F5Input B S hS) {X : AlgebraicSpaces B S hS}
     {Q : D B S hS X ⥤ (Dqc X).FullSubcategory} (adj : (Dqc X).ι ⊣ Q)
     (E : (Dqc X).FullSubcategory) {R : (Dqc X).FullSubcategory ⥤ (Dqc X).FullSubcategory}
@@ -167,8 +161,7 @@ theorem lemma_2_11_of_mem_hom (h : Tag08F5Input B S hS) {X : AlgebraicSpaces B S
   rfl
 
 /-- **Lemma 2.11** (`lem:internal_hom`), last sentence (Stacks 0A8A, `Tag0A8AInput`): for `E`
-pseudo-coherent and `L ∈ D^+_qc(X)`, `R𝓗om(E, L)` has quasi-coherent cohomology.  GL26 says
-"`L` locally bounded below"; see the module docstring. -/
+pseudo-coherent and `L ∈ D^+_qc(X)`, `R𝓗om(E, L)` has quasi-coherent cohomology. -/
 theorem sheafHomObj_mem_Dqc_of_isPseudoCoherent (h : Tag0A8AInput B S hS)
     {X : AlgebraicSpaces B S hS} {E L : D B S hS X} (hE : IsPseudoCoherent X E)
     (hL : DplusQc X L) : Dqc X (sheafHomObj E L) :=

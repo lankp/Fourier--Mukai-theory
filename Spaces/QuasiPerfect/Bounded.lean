@@ -12,10 +12,10 @@ Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`), **Lemma 5.3**
 algebraic spaces.
 
 1. If `E` is `f`-quasi-perfect, so is `E ⊗^L Q` for every `Q ∈ Perf(Y)` (`lemma_5_3_tensor`).
-2. If moreover `E` is pseudo-coherent, then `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)` (`lemma_5_3_bounded`;
-   `lemma_5_3_bounded_of_bounded` for `f^× P`, any `P ∈ D^b_qc(X)`).
+2. If moreover `E` is pseudo-coherent, then `ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)` for every
+   `P ∈ D^b_qc(X)` (`lemma_5_3_bounded_of_bounded`; `lemma_5_3_bounded` is the case `P = 𝒪_X`).
 3. If moreover `f^× 𝒪_X` has coherent cohomology and `Y` is Noetherian, `ℝ𝓗om(E, f^× 𝒪_X)` is
-   pseudo-coherent.  **Not proved here** (see "Claim (3)" below).
+   pseudo-coherent.  Proved in `SpacesVerified` (see "Claim (3)" below).
 
 `ℝ𝓗om` is the derived sheaf Hom of `D(𝒪_Y)` (`sheafHomObj`, blackboard in GL26) and `f^×` the right
 adjoint of `Rf_* : D_qc(Y) ⥤ D_qc(X)` (`upperTimes`, Stacks 0E55).
@@ -42,9 +42,11 @@ Stacks 0A6H instead.  It does not use that pseudo-coherent objects are bounded a
 
 GL26 cites Stacks 0D0S (`ℝ𝓗om(D^-_coh, D^+_coh) ⊆ D^+_coh` on a locally Noetherian space).
 AxiomMath proves 0D0S only for the internal Hom *complex* of chosen models, in a raised module
-universe (`AlgebraicGeometry.Space.derivedCategoryBPlus_isCoherentOnSite_sheafHomComplex`); it does
-not identify that complex with `smallEtaleDerivedSheafHom` (`ℝ𝓗om` here).  Claim (3) is therefore
-left open (`results/COVERAGE.md`).
+universe (`AlgebraicGeometry.Space.derivedCategoryBPlus_isCoherentOnSite_sheafHomComplex`); its
+comparison with `smallEtaleDerivedSheafHom` (`ℝ𝓗om` here) uses AxiomMath modules outside the
+`Spaces` closure (`SpacesVerified/InternalHomCoherence.lean`).  Claim (3) is therefore proved in
+`SpacesVerified/QuasiPerfect.lean`: `lemma_5_3_pseudoCoherent_unconditional`, and
+`lemma_5_3_dbCoh_unconditional` for the parenthetical `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_coh(Y)`.
 
 ## Rendering
 
@@ -53,11 +55,6 @@ left open (`results/COVERAGE.md`).
 * `𝒪_X` is `𝒪_X[0] = (singleFunctor 0).obj (SheafOfModules.unit _)`, which lies in `D_qc(X)` by
   `StructureSheafQcohInput`.
 * GL26's first claim is stated for `E ∈ D_qc(Y)`; `IsQuasiPerfect` includes `E ∈ D_qc(Y)`.
-
-## Deviations
-
-Deviation (stronger): The second claim, `𝐑𝓗om(E, f^×𝒪_X) ∈ D^b_qc(Y)` for `E` pseudo-coherent, is
-proved with `𝒪_X` replaced by any `P ∈ D^b_qc(X)`.
 
 ## Assumptions
 
@@ -184,7 +181,7 @@ include h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI in
 /-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`), for `f^× P` with `P ∈ D^b_qc(X)`:
 let `f : Y ⟶ X` be a morphism of qcqs algebraic spaces (`IsQcqsHom hZ f`, `X` quasi-compact),
 `E` `f`-quasi-perfect and pseudo-coherent, and `P ∈ D_qc(X)` bounded.  Then
-`ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)`.  GL26 states it for `P = 𝒪_X` (`lemma_5_3_bounded`). -/
+`ℝ𝓗om(E, f^× P) ∈ D^b_qc(Y)`.  As stated in GL26; `lemma_5_3_bounded` is the case `P = 𝒪_X`. -/
 theorem lemma_5_3_bounded_of_bounded {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y}
     (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E) (P : (Dqc X).FullSubcategory)
@@ -250,9 +247,11 @@ def structureSheafQc (hO : StructureSheafQcohInput B S hS) (X : AlgebraicSpaces 
 
 variable {hZ} in
 include h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI in
-/-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`): let `f : Y ⟶ X` be a morphism of
-quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X` quasi-compact).  If `E` is
-`f`-quasi-perfect and pseudo-coherent, then `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)`. -/
+/-- **Lemma 5.3**, second claim (`lem:quasi-perfect_bounded`), the case `P = 𝒪_X`: let
+`f : Y ⟶ X` be a morphism of quasi-compact quasi-separated algebraic spaces (`IsQcqsHom hZ f`, `X`
+quasi-compact).  If `E` is `f`-quasi-perfect and pseudo-coherent, then
+`ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_qc(Y)`.  GL26's statement (any `P ∈ D^b_qc(X)`) is
+`lemma_5_3_bounded_of_bounded`. -/
 theorem lemma_5_3_bounded (hO : StructureSheafQcohInput B S hS) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS Y}
     (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E) :

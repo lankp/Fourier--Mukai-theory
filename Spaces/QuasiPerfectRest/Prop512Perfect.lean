@@ -35,7 +35,7 @@ quasi-separated, `X` quasi-separated, `f` quasi-compact and quasi-separated), a 
   `- ⊗^L E ⊣ 𝐑𝓗om(E, -)` (`tensorQcRightQcHomAdj`).  It is defined for all `G`, `B`: the
   projection maps are invertible on `D_qc` by Stacks 08IN (`isIso_projectionMapRight`).
 * `tensorComparisonQcNatTrans`: it is natural in `B`, a morphism of functors
-  `D_qc(X) ⥤ D_qc(Y)`.
+  `D_qc(X) ⥤ D_qc(Y)`; `tensorComparisonQc_naturality_left`: it is natural in `G`.
 * **`prop_5_12_perfect`: for `B` perfect, the canonical morphism is an isomorphism**
   (`prop_5_12_perfect_iso`: the isomorphism).  `B` is dualizable in `D_qc(X)` with dual
   `R𝓗om(B, 𝒪_X)` (`Mates.exactPairingDqc`, Stacks 0FPV), and `isIso_tensorComparison` applies.
@@ -228,6 +228,31 @@ theorem tensorComparisonQcNatTrans_app (hf : IsQcqsHom hZ f)
     (tensorComparisonQcNatTrans hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E G₀).app K =
       tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E G₀ K :=
   rfl
+
+variable {hZ} in
+/-- The canonical morphism of Proposition 5.12 is natural in `G`: for `g : G ⟶ G'` in `D_qc(X)`,
+`𝐑𝓗om(E, f^×g) ⊗^L Lf^*B` followed by the canonical morphism at `G'` is the canonical morphism
+at `G` followed by `𝐑𝓗om(E, f^×(g ⊗^L B))` (`tensorComparison_naturality_left`). -/
+theorem tensorComparisonQc_naturality_left (hf : IsQcqsHom hZ f)
+    {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
+    (E : (Dqc Y).FullSubcategory) {G₀ G₀' : (Dqc X).FullSubcategory} (g : G₀ ⟶ G₀')
+    (K : (Dqc X).FullSubcategory) :
+    letI := monoidalDqc X h08F5
+    letI := monoidalDqc Y h08F5
+    (qcHom adjY E).map ((upperTimes h08FA h0E55 f hf).map g) ▷ (pullQc h08F4 f).obj K ≫
+        tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E G₀' K =
+      tensorComparisonQc hassoc hbraid h08F4 h08F5 h08FA h08IN f h0E55 hf adjY E G₀ K ≫
+        (qcHom adjY E).map ((upperTimes h08FA h0E55 f hf).map (g ▷ K)) :=
+  letI := monoidalDqc X h08F5
+  letI := monoidalDqc Y h08F5
+  letI := (symmetricDqc X h08F5).toBraidedCategory
+  letI := (symmetricDqc Y h08F5).toBraidedCategory
+  letI := pullQcBraided hassoc hbraid h08F4 h08F5 f
+  haveI : ∀ (E : (Dqc Y).FullSubcategory) (K : (Dqc X).FullSubcategory),
+      IsIso (projectionMapRight (pullQcPushQcAdj h08F4 h08FA f hf.qc hf.qs) E K) :=
+    isIso_projectionMapRight hassoc hbraid h08F4 h08F5 h08FA h08IN f hf.qc hf.qs
+  tensorComparison_naturality_left (pullQcPushQcAdj h08F4 h08FA f hf.qc hf.qs)
+    (upperTimesAdj h08FA h0E55 f hf) (tensorQcRightQcHomAdj h08F5 adjY E) g K
 
 variable (hT : TensorHomDiagonalPerfectInput B S hS) (h0A8A : Tag0A8AInput B S hS)
 

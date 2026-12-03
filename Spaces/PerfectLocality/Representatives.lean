@@ -6,9 +6,9 @@ import Spaces.PerfectLocality.Inputs
 
 Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces* (GL26):
 
-* **Lemma 3.8** (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`): let `X` be a
-  quasi-compact quasi-separated algebraic space, `p ∈ |X|` and `E` a pseudo-coherent complex on
-  `X`.  Then `Li^*E ∈ D^b_coh(k)` for *some* `i : Spec(k) ⟶ X` representing `p` iff
+* **Lemma 3.8** (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`): let `X` be an
+  algebraic space, `p ∈ |X|` and `E` a pseudo-coherent complex on `X`.  Then `Li^*E ∈ D^b_coh(k)`
+  for *some* `i : Spec(k) ⟶ X` representing `p` iff
   `Lt^*E ∈ D^b_coh(L)` for *every* `t : Spec(L) ⟶ X` representing `p` (`lemma_3_8`).
 
 ## Proof
@@ -27,26 +27,19 @@ zero on quasi-coherent modules because `c` is faithfully flat (GL26 Lemma 2.15,
 quasi-coherence of `Lx^*E` hold for every representative (Stacks 08H4 for spaces, 08JL, 08F4), so
 `D^b_coh` membership is boundedness.  GL26 argues in the same way, through Lemmas 2.15 and 3.7.
 
-## Rendering and differences from GL26
+## Rendering
 
 * A representative of `p` is a `Representative X` (AxiomMath's field-valued point, a field `k`
   with `Spec(k)` in the site and a section of `X` over it; `Spaces/Statements/Notions.lean`),
   `x.hom : Spec(k) ⟶ X` its morphism and `x.Represents p` that its class is `p`.
   `D^b_coh(k)` is `DbCoh` of the space `Spec(k)` (bounded, pseudo-coherent, quasi-coherent
   cohomology; GL26 §2.2).
-* **Weaker hypotheses than GL26**: `X` need not be quasi-compact or quasi-separated.
 
-## Not proved here: Lemma 3.9
+## Lemma 3.9
 
-**Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`: boundedness of `Li^*E` at a closed point
-`p` implies boundedness at every generalization of `p`) is not formalized.  Two routes, each
-missing a bridge in AxiomMath: (a) GL26's, through an étale chart `U`, a lift of the
-specialization (Stacks 03K2, AxiomMath's `exists_specializes_pointsMap_eq_of_isEtale`), the local
-ring `𝒪_{U,u}` and Stacks 068W, 08HG, which needs the space-to-ring comparison of derived fibres
-on a chart at non-closed points of a localization; (b) upper semicontinuity of the Betti numbers
-`β_i` of a pseudo-coherent object (Stacks 0D1Y (2), AxiomMath's
-`upperSemicontinuous_geometricFibreBettiFunction`), which needs `β_i(x) = 0 ⇔ Hⁱ(Lx^*E) = 0`,
-i.e. finite-dimensionality of `Γ(Spec k, Hⁱ(Lx^*E))` for pseudo-coherent `E`, not in AxiomMath.
+**Lemma 3.9** (`lem:pullback_is_perfect_iff_closed_pt`) is
+`SpacesVerified.Lemma39.lemma_3_9_unconditional`; its chart comparison of derived fibres is
+outside the `Spaces` closure.
 
 ## Assumptions
 
@@ -196,9 +189,7 @@ include hex hsupp hempty hsm h08F4 h08H4 h08JL in
 /-- **Lemma 3.8** (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`): for
 `p ∈ |X|` and `E` pseudo-coherent on `X`, the following are equivalent:
 1. `Li^*E ∈ D^b_coh(k)` for some `i : Spec(k) ⟶ X` representing `p`;
-2. `Lt^*E ∈ D^b_coh(L)` for every `t : Spec(L) ⟶ X` representing `p`.
-
-Deviation (stronger): `X` is not assumed quasi-compact and quasi-separated (GL26 assumes it). -/
+2. `Lt^*E ∈ D^b_coh(L)` for every `t : Spec(L) ⟶ X` representing `p`. -/
 theorem lemma_3_8 {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D B S hS X)
     (hE : IsPseudoCoherent X E) :
     (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔

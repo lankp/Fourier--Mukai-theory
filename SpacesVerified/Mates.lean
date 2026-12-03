@@ -86,6 +86,18 @@ theorem torIndependentSymm : Mates.TorIndependentSymmInput B S hS := by
   intro F G H hF hG hH f g h
   exact TorIndependent.symm B S hS h
 
+variable {B S hS} in
+/-- **Lemma 6.10** (`lem:fm_cube_locally_finite_tor_dimension`), first claim, unconditional: a
+fibered square of algebraic spaces in which one of the two morphisms `f : X ⟶ Y`, `g : Y' ⟶ Y`
+to its corner is flat is Tor independent (AxiomMath's `torIndependent_of_isFlat_left` and
+`TorIndependent.symm`, Stacks 08IP). -/
+@[paper GL26 "lem:fm_cube_locally_finite_tor_dimension" "(first claim)"]
+theorem torIndependent_of_isFlat_or_isFlat {X Y' Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (g : Y' ⟶ Y) (h : IsFlat B S hS f.hom ∨ IsFlat B S hS g.hom) :
+    TorIndependent X.2 Y'.2 Y.2 f.hom g.hom :=
+  h.elim (torIndependent_of_isFlat_left f g) fun hg =>
+    TorIndependent.symm B S hS (torIndependent_of_isFlat_left g f hg)
+
 end Inputs
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
@@ -109,23 +121,25 @@ theorem isIso_theta_of_torIndep_unconditional (sq : IsPullback q'.hom p'.hom p.h
 /-- **Lemma 7.19** (`lem:etale_presen_bc`), unconditional: for a
 fibered square of quasi-compact quasi-separated algebraic spaces with `q` étale, the `^*`-`_*`
 base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* L(q')^*` of functors `D_qc(X) ⥤ D_qc(Z')` is an
-isomorphism (`Spaces.Mates.isIso_theta_of_isEtale` with its inputs proved). -/
+isomorphism.  GL26's proof: `q` is étale, hence flat (AxiomMath's `isFlat_of_isEtale`), so the
+fibered square is tor-independent by Lemma 6.10 (`lem:fm_cube_locally_finite_tor_dimension`,
+first claim, `torIndependent_of_isFlat_or_isFlat`), and `θ_□` is an isomorphism by Stacks 08IR
+(`isIso_theta_of_torIndep_unconditional`). -/
 @[paper GL26 "lem:etale_presen_bc"]
 theorem isIso_theta_of_isEtale_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
     (hq : IsEtale B S hS q.hom.hom) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq)) :=
-  isIso_theta_of_isEtale (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
-    (torIndependentOfFlat B S hS) (torIndependentSymm B S hS) sq hq
+  isIso_theta_of_torIndep_unconditional sq
+    (torIndependent_of_isFlat_or_isFlat p.hom q.hom (Or.inr (isFlat_of_isEtale B S hS hq)))
 
 /-- **Lemma 7.19, flat case**, unconditional: as `isIso_theta_of_isEtale_unconditional`, with `q`
-flat
-(`Spaces.Mates.isIso_theta_of_isFlat` with its inputs proved). -/
+flat (Lemma 6.10, first claim, and Stacks 08IR). -/
 @[paper GL26 "lem:etale_presen_bc" "q flat"]
 theorem isIso_theta_of_isFlat_unconditional (sq : IsPullback q'.hom p'.hom p.hom q.hom)
     (hq : IsFlat B S hS q.hom.hom) :
     IsIso ((lemma_2_13 hZ (tag08F4 B S hS) (tag08FA B S hS)).theta (commSq_of_isPullback sq)) :=
-  isIso_theta_of_isFlat (tag08F4 B S hS) (tag08FA B S hS) (tag08IR B S hS) (compIsoAgree B S hS)
-    (torIndependentOfFlat B S hS) (torIndependentSymm B S hS) sq hq
+  isIso_theta_of_torIndep_unconditional sq
+    (torIndependent_of_isFlat_or_isFlat p.hom q.hom (Or.inr hq))
 
 /-- **Lemma 7.20, (1) ⇔ (2)** (`lem:characterize_tor-independence`), unconditional: for a
 commutative square of quasi-compact quasi-separated algebraic spaces, `θ_□` is an isomorphism iff

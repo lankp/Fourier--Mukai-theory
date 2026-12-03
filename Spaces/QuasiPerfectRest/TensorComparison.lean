@@ -33,7 +33,9 @@ object `E` of `D` and a right adjoint `H` of `- ⊗ E` (`𝐑𝓗om(E, -)`).
   the adjoint of the associator followed by the evaluation), `H` of the comparison
   `F B ⊗ a G ⟶ a (B ⊗ G)` of Stacks 0A9S (48.8.0.1 in two variables: the adjoint of the inverse
   projection map followed by the counit of `G ⊣ a`), and the braiding.
-* `tensorComparison_naturality`, `tensorComparisonNatTrans`: it is natural in `B`.
+* `tensorComparison_naturality`, `tensorComparisonNatTrans`: it is natural in `B`;
+  `tensorComparison_naturality_left`: it is natural in `G` (from the naturality of the strength,
+  `internalHomStrength_naturality_right`, and of the comparison, `comparison_naturality_right`).
 * `homEquiv_symm_tensorComparison`: its adjoint is the composite of GL26 (below).
 * **`isIso_tensorComparison`: if `B` has a dual, the canonical morphism is an isomorphism.**
 
@@ -109,6 +111,43 @@ theorem isIso_projectionFormulaMap [∀ (E : D) (K : C), IsIso (projectionMapRig
   rw [projectionFormulaMap_eq]
   infer_instance
 
+/-- The strength `K ⊗ H(L) ⟶ H(K ⊗ L)` of an internal-hom adjunction is natural in `L`. -/
+@[reassoc]
+theorem internalHomStrength_naturality_right {M : D} {H : D ⥤ D} (a : tensorRight M ⊣ H) (K : D)
+    {L L' : D} (l : L ⟶ L') :
+    K ◁ H.map l ≫ internalHomStrength a K L' = internalHomStrength a K L ≫ H.map (K ◁ l) := by
+  apply (a.homEquiv _ _).symm.injective
+  rw [a.homEquiv_naturality_left_symm, a.homEquiv_naturality_right_symm]
+  simp only [internalHomStrength, Equiv.symm_apply_apply]
+  change (K ◁ H.map l) ▷ M ≫ (α_ K (H.obj L') M).hom ≫ K ◁ a.counit.app L' =
+    ((α_ K (H.obj L) M).hom ≫ K ◁ a.counit.app L) ≫ K ◁ l
+  rw [associator_naturality_middle_assoc, ← MonoidalCategory.whiskerLeft_comp, Category.assoc,
+    ← MonoidalCategory.whiskerLeft_comp]
+  exact congrArg (fun φ => (α_ K (H.obj L) M).hom ≫ K ◁ φ) (a.counit.naturality l)
+
+/-- The comparison map `F K ⊗ a L ⟶ a (K ⊗ L)` (Stacks 0A9S) is natural in `L`. -/
+@[reassoc]
+theorem comparison_naturality_right {a : C ⥤ D} (adj' : G ⊣ a)
+    [∀ (E : D) (K : C), IsIso (MonoidalProjectionFormula.projectionFormulaMap adj E K)]
+    (K : C) {L L' : C} (l : L ⟶ L') :
+    F.obj K ◁ a.map l ≫ MonoidalProjectionFormula.comparison adj adj' K L' =
+      MonoidalProjectionFormula.comparison adj adj' K L ≫ a.map (K ◁ l) := by
+  apply (adj'.homEquiv _ _).symm.injective
+  rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm,
+    Adjunction.homEquiv_counit, Adjunction.homEquiv_counit,
+    MonoidalProjectionFormula.map_comparison_comp_counit,
+    MonoidalProjectionFormula.map_comparison_comp_counit]
+  have h' : G.map (F.obj K ◁ a.map l) ≫
+      inv (MonoidalProjectionFormula.projectionFormulaMap adj (a.obj L') K) =
+      inv (MonoidalProjectionFormula.projectionFormulaMap adj (a.obj L) K) ≫
+        K ◁ G.map (a.map l) := by
+    rw [IsIso.comp_inv_eq, Category.assoc,
+      MonoidalProjectionFormula.projectionFormulaMap_naturality_right, IsIso.inv_hom_id_assoc]
+  rw [reassoc_of% h', ← MonoidalCategory.whiskerLeft_comp, Category.assoc,
+    ← MonoidalCategory.whiskerLeft_comp]
+  exact congrArg (fun φ => inv (MonoidalProjectionFormula.projectionFormulaMap adj (a.obj L) K) ≫
+    K ◁ φ) (adj'.counit.naturality l)
+
 variable {a : C ⥤ D} (adj' : G ⊣ a) {E : D} {H : D ⥤ D} (adjE : tensorRight E ⊣ H)
   [∀ (E : D) (K : C), IsIso (projectionMapRight adj E K)]
 
@@ -141,6 +180,18 @@ def tensorComparisonNatTrans (G₀ : C) :
     F ⋙ tensorLeft (H.obj (a.obj G₀)) ⟶ tensorLeft G₀ ⋙ a ⋙ H where
   app B := tensorComparison adj adj' adjE G₀ B
   naturality _ _ b := tensorComparison_naturality adj adj' adjE G₀ b
+
+/-- The canonical morphism of Proposition 5.12 is natural in `G`. -/
+@[reassoc]
+theorem tensorComparison_naturality_left {G₀ G₀' : C} (g : G₀ ⟶ G₀') (B : C) :
+    H.map (a.map g) ▷ F.obj B ≫ tensorComparison adj adj' adjE G₀' B =
+      tensorComparison adj adj' adjE G₀ B ≫ H.map (a.map (g ▷ B)) := by
+  have := isIso_projectionFormulaMap adj
+  simp only [tensorComparison, Category.assoc]
+  rw [BraidedCategory.braiding_naturality_left_assoc,
+    reassoc_of% (internalHomStrength_naturality_right adjE (F.obj B) (a.map g)), ← H.map_comp,
+    ← H.map_comp, comparison_naturality_right_assoc, ← a.map_comp,
+    BraidedCategory.braiding_naturality_right, a.map_comp, Category.assoc]
 
 /-- **Proposition 5.12 for a dualizable `B`**
 (`prop:stacky_f_perf_gives_iso_between_uppershriek_and_pullback_up_to_tensor`, the case of a

@@ -374,9 +374,8 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
 from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
 proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
 `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in `|S'|` and commutes with arbitrary Noetherian base
-change.  The other premises are those of Proposition 12.8
-(`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), of
-Theorem 6.16 (`Dbcoh.thm_6_16`) and of Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4,
+change.  The other premises are those of Proposition 12.8 (`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), of
+Theorem 6.16 (`Dbcoh.thm_6_16_fst`, `Dbcoh.thm_6_16_snd`) and of Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4,
 `h14`, and Lemma 6.1, `h61`). -/
 theorem isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase (h122 :
     FibreRepresentativeIndependenceStatement B S hS)

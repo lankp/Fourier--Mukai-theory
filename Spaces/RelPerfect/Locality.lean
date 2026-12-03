@@ -25,7 +25,8 @@ local for the flat and for the étale topology.
   quasi-compact quasi-separated schemes, then `E` is `f`-perfect.  Proved as stated (`cor_4_7`).
 * **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`): `E` is `f`-perfect if and only if
   `Lq^*E` is `g`-perfect for every such square with `p`, `q` étale surjective.  The implication
-  "⇐" is proved as stated (`isRelativelyPerfect_of_etaleLocally`); "⇒" is proved from Lemma 4.4
+  "⇐", with its "Moreover" clause, is proved as stated (`isRelativelyPerfect_of_etaleLocally`);
+  "⇒" is proved from Lemma 4.4
   for the base changes to `Y` of the étale morphisms `U' ⟶ X` from affine schemes
   (`etaleLocally_of_isRelativelyPerfect`), and the equivalence under that hypothesis is
   `thm_4_8_of_pushReflectsBounded`; see "What is missing".  **For `X` separated the theorem is
@@ -64,7 +65,7 @@ GL26 Lemma 2.15 (`dbqc_of_dbqc_pull`).
 étale chart `t : V ⟶ Y ×_X U` (`Y ×_X U` is quasi-compact: Stacks 073B), `q = t ≫ p'`,
 `g = t ≫ f'`, and `isRelativelyPerfect_of_pull`.
 
-*Theorem 4.8 "⇒"*, GL26's proof without the intermediate space `Y ×_X U`: given the square
+*Theorem 4.8 "⇒"*, GL26's proof: given the square
 `(U, V, p, q, g)`, take an affine étale chart `s : U' ⟶ U`, `u = s ≫ p`.  By Proposition 4.5,
 `L(pr₁)^*E` is `pr₂`-perfect on `Y ×_X U'`.  Put `V' = V ×_U U'` with projections `v`, `g'`; the
 morphism `k = (v ≫ q, g') : V' ⟶ Y ×_X U'` is étale (Stacks 05W3), hence flat, so
@@ -82,9 +83,6 @@ surjective, so `Lq^*E` is `g`-perfect by `isRelativelyPerfect_of_pull`.
   hypothesis.  The variants of Proposition 4.5 with weaker hypotheses
   (`prop_4_5_of_pushReflectsBounded`, `prop_4_5_of_factorization`) are steps; Proposition 4.5 is
   proved as stated (`prop_4_5_of_lemma_4_4`).
-* GL26's Definition 4.1 is stated for morphisms of qcqs spaces; `f'` in Proposition 4.6 and the
-  `g` of the squares need not be such, and `IsRelativelyPerfect` imposes the same condition on
-  every morphism (`Spaces/RelativePerfect.lean`).
 
 ## Assumptions
 
@@ -163,10 +161,7 @@ include h08F4 h08F5 hex hsupp hempty in
 /-- **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`): let `f : Y ⟶ X` and
 `s : U ⟶ X` be morphisms of algebraic spaces with `s` flat and surjective, and
 `s' : W ⟶ Y`, `f' : W ⟶ U` the fibered square.  If `E ∈ D_qc(Y)` and `L(s')^*E` is `f'`-perfect,
-then `E` is `f`-perfect.
-
-Deviation (stronger): `Y` and `X` are not assumed quasi-compact quasi-separated (GL26 assumes
-it). -/
+then `E` is `f`-perfect. -/
 theorem prop_4_6 {Y X U W : AlgebraicSpaces B S hS} (f : Y ⟶ X) (s : U ⟶ X) {s' : W ⟶ Y}
     {f' : W ⟶ U} (sq : IsPullback s' f' f s) (hsfl : IsFlatHom s)
     (hssurj : IsSurjective B S hS s.hom) {E : D B S hS Y} (hE : Dqc Y E)
@@ -358,18 +353,12 @@ variable (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag08F5Input B S hS)
   (h073B : LP26.Tag073BInput B S hS)
 
 include hZ h08F4 h08F5 hex hsupp hempty h073B in
-/-- **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`), **"⇐"**: let `f : Y ⟶ X` be a
-morphism of algebraic spaces with `X` quasi-compact quasi-separated and `Y` quasi-compact, and
-`E ∈ D_qc(Y)`.  If `Lq^*E` is `g`-perfect for every commutative square `q ≫ f = g ≫ p` with `p`,
-`q` étale surjective morphisms from quasi-compact quasi-separated schemes, then `E` is
-`f`-perfect.  (The proof of GL26 Corollary 4.7, which only uses étale presentations.)
-
-Deviation (stronger): `Y` is assumed quasi-compact only; GL26 assumes `f` a morphism of
-quasi-compact quasi-separated algebraic spaces.
-
-Deviation (proof): "⇒" takes an affine étale chart `s : U' ⟶ U`, applies Proposition 4.5 to
-`u = s ≫ p` and descends along the étale surjection `V ×_U U' ⟶ V`
-(`etaleLocally_of_isRelativelyPerfect`), without GL26's intermediate space `Y ×_X U`. -/
+/-- **Theorem 4.8** (`thm:relative_perf_iff_smooth_locally`), **"⇐"**, "Moreover" clause: let
+`f : Y ⟶ X` be a morphism of algebraic spaces with `X` quasi-compact quasi-separated and `Y`
+quasi-compact, and `E ∈ D_qc(Y)`.  If `Lq^*E` is `g`-perfect for every commutative square
+`q ≫ f = g ≫ p` with `p`, `q` étale surjective morphisms from quasi-compact quasi-separated
+schemes, then `E` is `f`-perfect.  It contains "⇐" for `f` quasi-compact quasi-separated; its
+proof is that of Corollary 4.7. -/
 theorem isRelativelyPerfect_of_etaleLocally (hsrc : LP26.QuasiCompactSourceInput B S hS)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)
@@ -400,12 +389,10 @@ theorem isRelativelyPerfect_of_etaleLocally (hsrc : LP26.QuasiCompactSourceInput
 
 include hZ h08F4 h08F5 hex hsupp hempty h073B in
 /-- **Corollary 4.7** (`cor:smooth_locally_f_perfect_implies_f_perfect`): let `f : Y ⟶ X` be a
-morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`.  If `Lq^*E` is
-`g`-perfect for every commutative square `q ≫ f = g ≫ p` where `p : U ⟶ X` and `q : V ⟶ Y` are flat
-surjective morphisms from quasi-compact quasi-separated schemes, then `E` is `f`-perfect.
-
-Deviation (stronger): `Y` is assumed quasi-compact only; GL26 assumes `Y` quasi-compact and
-quasi-separated. -/
+morphism of algebraic spaces with `X` quasi-compact quasi-separated and `Y` quasi-compact, and
+`E ∈ D_qc(Y)`.  If `Lq^*E` is `g`-perfect for every commutative square `q ≫ f = g ≫ p` where
+`p : U ⟶ X` and `q : V ⟶ Y` are flat surjective morphisms from quasi-compact quasi-separated
+schemes, then `E` is `f`-perfect. -/
 theorem cor_4_7 (hsrc : LP26.QuasiCompactSourceInput B S hS) {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (hYqc : IsQuasiCompactSpace B S hS Y.1)

@@ -47,11 +47,11 @@ of the result says how (a paragraph starting `Deviation (statement):`, `Deviatio
 | Appendices B, C | **done**: in any 2-category and in the 2-category of triangulated categories |
 | Main theorems 1.2, 1.3, 1.5, 1.6, 1.7 | **done** (unconditional) |
 
-"Done" means: proved over algebraic spaces from the two dependencies only.  Every place where
-a Lean statement or proof differs from the paper's (for example a hypothesis that turned out not
-to be needed) is stated in the docstring of that result, in a paragraph starting `Deviation (statement):`,
-`Deviation (proof):` or `Deviation (stronger):`, and collected, with LaTeX where it helps, in
-[`results/SUGGESTIONS.md`](results/SUGGESTIONS.md).
+"Done" means: proved over algebraic spaces from the two dependencies only, with the statement
+as printed in the manuscripts and along their route (`CLAUDE.md`, hard rule 3).  Where a Lean
+result is more general than printed, the printed statement has its own declaration and the
+general form is a tagged variant.  The results still open are listed in
+[`results/TODO.md`](results/TODO.md).
 
 ## Also formalized along the way
 

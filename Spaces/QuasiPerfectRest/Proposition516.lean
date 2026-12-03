@@ -8,12 +8,13 @@ import Spaces.QuasiPerfectRest.BidualityPush
 # GL26 Proposition 5.16
 
 Guisado Villalgordo–Lank (GL26), §5, **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`):
-for `f : Y ⟶ X` proper of Noetherian algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect and
-pseudo-coherent, the canonical morphism
+for `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
+`f`-quasi-perfect, the canonical morphism
 
 `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)`
 
-is an isomorphism.  **Proved** (`proposition_5_16`; GL26's form `proposition516Statement_holds`).
+is an isomorphism.  **Proved** (`proposition_5_16`; the special case with `f` proper, the
+spaces Noetherian and `E` pseudo-coherent, is `proposition516Statement_holds`).
 
 ## The canonical morphism
 
@@ -38,10 +39,10 @@ definition: tensor/hom, the switch, tensor/hom).  `𝐑𝓗om` is the internal H
 
 ## Deviations
 
-Deviation (stronger): `f` is a morphism of quasi-compact quasi-separated algebraic spaces and
-`E` is `f`-quasi-perfect; GL26 assumes moreover `f` proper, the spaces Noetherian and `E`
-pseudo-coherent, which its proof uses (with Lemmas 5.15 and 2.21) only to identify the internal
-Hom of `D_qc` with the derived sheaf Hom.
+Deviation (stronger): GL26 takes `f` a morphism of quasi-compact quasi-separated algebraic
+spaces; the Lean `f` satisfies `IsQcqsHom` (`Y` quasi-compact quasi-separated, `X`
+quasi-separated, `f` quasi-compact quasi-separated), so `X` need not be quasi-compact.  The proof
+uses compact generators of `D_qc(Y)` only.
 
 ## Inputs
 
@@ -164,8 +165,7 @@ include h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
 step** `Prop516PushStatement` (proved, `prop516PushStatement`; `proposition_5_16`): for
 `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
 `f`-quasi-perfect, the canonical morphism
-`ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an isomorphism.  GL26 assumes moreover `f` proper,
-the spaces Noetherian and `E` pseudo-coherent (module docstring). -/
+`ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` is an isomorphism. -/
 theorem proposition_5_16_of (hpush : Prop516PushStatement h08F5 h08FA h0E55 hZ)
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
@@ -179,12 +179,13 @@ theorem proposition_5_16_of (hpush : Prop516PushStatement h08F5 h08FA h0E55 hZ)
       ((Stacks.isCompactObject_iff_sumUniverse_isCompactAb (P : (Dqc Y).FullSubcategory)).1 hP.1)))
 
 variable (hZ : B.Contains (⊤_ Scheme.{u})) in
-/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), as GL26 states it (statement):
-let `f : Y ⟶ X` be a proper morphism of Noetherian algebraic spaces and `E ∈ D_qc(Y)`
-`f`-quasi-perfect and pseudo-coherent.  Then the canonical morphism
-`ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of `D_qc(Y)` for any
-coherator `adjY`) is an isomorphism.  `hf : IsQcqsHom hZ f` is the argument through which
-`f^×` is defined (Stacks 0E55); it follows from GL26's hypotheses. -/
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
+(proper, Noetherian, pseudo-coherent; statement): let `f : Y ⟶ X` be a proper morphism of Noetherian
+algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect and pseudo-coherent.  Then the canonical
+morphism `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of `D_qc(Y)` for
+any coherator `adjY`) is an isomorphism.  `hf : IsQcqsHom hZ f` is the argument through which `f^×`
+is defined (Stacks 0E55); it follows from the other hypotheses.  GL26's statement is
+`proposition_5_16`. -/
 def Proposition516Statement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (_hfp : Statements.IsProperHom f) (_hY : Statements.IsNoetherianSpace hZ Y)
@@ -195,10 +196,10 @@ def Proposition516Statement : Prop :=
 
 variable {hZ : B.Contains (⊤_ Scheme.{u})} in
 include h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
-/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) in GL26's form
-(`Proposition516Statement`) from `Prop516PushStatement` (proved, `prop516PushStatement`): the
-specialization of `proposition_5_16_of`, which does not use properness, Noetherianity or
-pseudo-coherence. -/
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
+(proper, Noetherian, pseudo-coherent; `Proposition516Statement`) from `Prop516PushStatement`
+(proved, `prop516PushStatement`): the specialization of `proposition_5_16_of`, which does not use
+properness, Noetherianity or pseudo-coherence. -/
 theorem proposition516Statement_of (hpush : Prop516PushStatement h08F5 h08FA h0E55 hZ) :
     Proposition516Statement h08F5 h08FA h0E55 hZ :=
   fun f hf _ _ _ _ adjY E hE _ =>
@@ -324,9 +325,9 @@ include h08F4 h08IN hassoc hbraid hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hP
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`).  Let `f : Y ⟶ X` be a morphism
 of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-perfect.  Then the
 canonical morphism `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of
-`D_qc(Y)` for any coherator `adjY`) is an isomorphism.  GL26 assumes moreover `f` proper, the spaces
-Noetherian and `E` pseudo-coherent (module docstring); GL26's form is
-`proposition516Statement_holds`. -/
+`D_qc(Y)` for any coherator `adjY`) is an isomorphism.  As stated in GL26, with `X` not assumed
+quasi-compact (module docstring); the special case (proper, Noetherian, pseudo-coherent)
+is `proposition516Statement_holds`. -/
 theorem proposition_5_16 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
     (E : (Dqc Y).FullSubcategory) (hE : IsQuasiPerfect f E.obj) :
@@ -336,7 +337,7 @@ theorem proposition_5_16 {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQc
 
 variable (hZ : B.Contains (⊤_ Scheme.{u})) in
 include h08F4 h08IN hassoc hbraid hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq in
-/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`) in GL26's form
+/-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
 (`Proposition516Statement`: `f` proper, `X` and `Y` Noetherian, `E` `f`-quasi-perfect and
 pseudo-coherent). -/
 theorem proposition516Statement_holds : Proposition516Statement h08F5 h08FA h0E55 hZ :=
