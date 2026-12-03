@@ -27,7 +27,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `isIso_mateEquiv_symm_of_isIso`.
 * GL26 Lemma 3.2 (`lem:quasi-affine_is_conservative`) is the premise
   `Conservative.QuasiAffinePushConservativeStatement` (proved in `SpacesVerified`,
-  `lemma_3_2_unconditional`).
+  `isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`).
 * `ascent_dqc`: if `Φ_K` is fully faithful (an equivalence) on `D_qc`, so is `Φ_{L(t')^*K}`.
 * **`AscentDbCohQuasiAffineStatement`, `ascent_dbCoh_quasiAffine_fullyFaithful`,
   `ascent_dbCoh_quasiAffine_of_rightAdjoint_dbCoh`: Proposition 10.12** (`prop:ascending`): the

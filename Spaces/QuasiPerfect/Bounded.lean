@@ -50,8 +50,9 @@ AxiomMath proves 0D0S only for the internal Hom *complex* of chosen models, in a
 universe (`AlgebraicGeometry.Space.derivedCategoryBPlus_isCoherentOnSite_sheafHomComplex`); its
 comparison with `smallEtaleDerivedSheafHom` (`ℝ𝓗om` here) uses AxiomMath modules outside the
 `Spaces` closure (`SpacesVerified/InternalHomCoherence.lean`).  Claim (3) is therefore proved in
-`SpacesVerified/QuasiPerfect.lean`: `lemma_5_3_pseudoCoherent_unconditional`, and
-`lemma_5_3_dbCoh_unconditional` for the parenthetical `ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_coh(Y)`.
+`SpacesVerified/QuasiPerfect.lean`: `isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`, and
+`dbCoh_sheafHomObj_upperTimes_structureSheafQc` for the parenthetical
+`ℝ𝓗om(E, f^× 𝒪_X) ∈ D^b_coh(Y)`.
 
 ## Rendering
 

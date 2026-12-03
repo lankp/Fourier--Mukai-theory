@@ -11,18 +11,39 @@ import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleDerivedPullbackTensorCo
 /-!
 # GL26 Lemma 9.2, unconditional
 
-The input of `Spaces/Mates/Inputs.lean` that Lemma 9.2 uses, proved from AxiomMath:
+The input of `Spaces/Mates/Inputs.lean` that Lemma 9.2 uses, proved from AxiomMath, and
+**Lemma 9.2** with every input proved.
+
+## Main results
 
 * `pullTensorComp : Mates.PullTensorCompInput` (Stacks 07A4 is compatible with the composition of
   pullbacks): AxiomMath's `smallEtaleDerivedPullbackTensorIso_comp`;
+* `pullbackCompactGeneratorStatement_unconditional`: Lemma A.7
+  (`BaseChangeAdjoints.PullbackCompactGeneratorStatement`), from
+  `isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`;
+* **Lemma 9.2** (`isIso_relativeDualBaseChange_unconditional`): the base change morphism of
+  relative duals is an isomorphism.
 
-and **Lemma 9.2** (`isIso_relativeDualBaseChange_unconditional`):
+## Implementation notes
+
+`isIso_relativeDualBaseChange_unconditional` is
 `Spaces.BaseChangeAdjoints.isIso_relativeDualBaseChange_of_pullbackCompactGenerator` with its
 premises proved, Lemma A.7 (`pullbackCompactGeneratorStatement_unconditional`, from
 `isCompactObject_and_isPaperGenerator_pullZ_obj_of_isQuasiAffineHom_unconditional`) and Lemma 5.7
-(`gl26_lemma_5_7_unconditional`), and every input proved.  The statement is
-`BaseChangeAdjoints.RelativeDualBaseChangeStatement` (GL26's, with the spaces named as there).
-Non-vacuity: `Spaces.BaseChangeAdjoints` (the identity square of the base space, `E = 0`).
+(`isQuasiPerfect_of_isRelativelyPerfect_unconditional`), and every input proved.  The statement
+is `BaseChangeAdjoints.RelativeDualBaseChangeStatement` (GL26's, with the spaces named as
+there).  Non-vacuity: `Spaces.BaseChangeAdjoints` (the identity square of the base space,
+`E = 0`).
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, Lemma 9.2, Lemma 5.7, Lemma A.7.
+* Stacks Project, Tag 07A4.
+
+## Tags
+
+relative dualizing complex, base change, Grothendieck duality, algebraic spaces
 -/
 
 noncomputable section
@@ -74,6 +95,7 @@ theorem isIso_relativeDualBaseChange_unconditional :
     (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
     (h0GFD := tag0GFD B S hS) (h09M8 := tag09M8 B S hS) (hPq := perfectQcoh B S hS)
     (hpb := pullbackSupport B S hS) (hpp := perfectPullback B S hS)
-    (pullbackCompactGeneratorStatement_unconditional B S hS) gl26_lemma_5_7_unconditional
+    (pullbackCompactGeneratorStatement_unconditional B S hS)
+        isQuasiPerfect_of_isRelativelyPerfect_unconditional
 
 end RelativeFM.SpacesVerified

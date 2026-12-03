@@ -40,10 +40,12 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   `RightAdjointKernelBoundedPseudoCoherentStatement`
 (`Corollary94.lean`), from
 * **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`,
-  `Reflexive.UpperShriekPreservesDplusCohStatement`, proved in `SpacesVerified`, `lemma_5_15`), and
+  `Reflexive.UpperShriekPreservesDplusCohStatement`, proved in `SpacesVerified`,
+  `Duality.upperShriekPreservesDplusCohStatement_holds`), and
 * **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
   `Reflexive.IsPseudoCoherentSheafHomObjUpperTimesStatement`), proved in `SpacesVerified`
-  (`lemma_5_3_pseudoCoherent_unconditional`, whose binders these are) but not in `Spaces`.
+  (`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`, whose binders these are) but not in
+  `Spaces`.
 
 ## Proof
 

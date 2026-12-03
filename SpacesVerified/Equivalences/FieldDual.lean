@@ -1,8 +1,51 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Statements
 import StacksFrontier.AlgebraicGeometry.Spaces.AffineQuasicoherentDerivedSectionsHomology
 import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.RepresentedAffinePushforwardPerfect
 import StacksFrontier.Algebra.Homology.DerivedCategory.Ext.IntoField
+
+/-!
+# Duality over a field
+
+The premise `Spaces.Equivalences.FieldDualStatement` of GL26 Remark 2.6
+(`rmk:equivalences_induced`), (3) ⇒ (4) (`Spaces/Equivalences/Perfect.lean`), proved: for a
+representative `x : Spec k ⟶ X` of a point, `N ∈ D_qc(Spec k)` and `n ∈ ℤ`, if every morphism
+`N ⟶ 𝒪_{Spec k}[n]` is zero then `H^{-n}(N) = 0`.
+
+## Main results
+
+* `fieldDual`: `Equivalences.FieldDualStatement` holds.
+
+## Implementation notes
+
+The proof uses AxiomMath's derived equivalence for the affine object `Spec k` of the site
+(Stacks 06Z0), which lies outside the import closure of `Spaces`; hence this file is in
+`SpacesVerified`.  With `R = Γ(Spec k)`, a field:
+
+* `N` is the image of `M = RΓ(N) ∈ D(R)` under the fully faithful functor
+  `representedAffineDerivedAssociated`, which sends `R[0]` to `𝒪_{Spec k}`; so every morphism
+  `M ⟶ R[n]` is zero;
+* over the field `R`, `R` is an injective module, so `Hom(M, R[n])` is the dual of `H^{-n}(M)`
+  (`DerivedCategory.homologyMapToInjectiveEquiv`), and a vector space with zero dual is zero:
+  `H^{-n}(M) = 0`;
+* `Γ(H^{-n}(N)) ≅ H^{-n}(M) = 0` (`t`-exactness of `RΓ` on `D_qc`,
+  `representedAffineDerivedSectionsHomologyIso`), and `H^{-n}(N)` is quasi-coherent on the
+  affine `Spec k`, so it is the associated module of its sections, hence zero.
+
+No boundedness of `N` is assumed.
+
+## References
+
+* GL26, Remark 2.6 (`rmk:equivalences_induced`).
+* Stacks Project, tag 06Z0.
+
+## Tags
+
+duality, vector space, derived category, field, affine algebraic space
+-/
 
 noncomputable section
 
@@ -62,9 +105,10 @@ theorem fieldDual : Equivalences.FieldDualStatement B S hS := by
   -- Step 2: over the field `R = Γ(Spec k)`, `Hom(H^{-n}(M), R) = 0`, hence `H^{-n}(M) = 0`
   have hR : IsField R := MulEquiv.isField (Field.toIsField x.carrier)
     (Scheme.ΓSpecIso (CommRingCat.of x.carrier)).commRingCatIsoToRingEquiv.toMulEquiv
-  letI : Field R := hR.toField
-  letI : Module.Injective R R := Module.injective_of_isSemisimpleRing R R
-  letI : CategoryTheory.Injective (ModuleCat.of R R) := Module.injective_object_of_injective_module R R
+  let _ : Field R := hR.toField
+  let _ : Module.Injective R R := Module.injective_of_isSemisimpleRing R R
+  let _ : CategoryTheory.Injective (ModuleCat.of R R) :=
+    Module.injective_object_of_injective_module R R
   let e := DerivedCategory.homologyMapToInjectiveEquiv M (ModuleCat.of R R) n
   have h2 : ∀ φ : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (-n)).obj M ⟶
       ModuleCat.of R R, φ = 0 := fun φ => by
@@ -89,3 +133,5 @@ theorem fieldDual : Equivalences.FieldDualStatement B S hS := by
     Functor.preservesZeroMorphisms_of_isLeftAdjoint _
   exact ((representedAffineAssociated B S hS U).map_isZero hΓ).of_iso
     (@asIso _ _ _ _ ((representedAffineAssociatedAdjunction B S hS U).counit.app Hn) hc).symm
+
+end RelativeFM.SpacesVerified

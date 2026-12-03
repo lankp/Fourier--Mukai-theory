@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in
+the file LICENSE.
 -/
 import Spaces
 import StacksFrontier.AlgebraicGeometry.Spaces.FiniteTypePermanence
@@ -18,13 +19,30 @@ are proved here by the AxiomMath theorems they name (commit `f56a316`).  Consequ
 every hypothesis of those statements holds at once (identity maps, `K = 0`), with nothing
 assumed.
 
-| input | proved by |
+## Main results
+
+* `tag06LT`, `isQuasiCompactOfIsIso`, `universallyClosedOfIsIso`, `isFlatId`,
+  `affineQuasiSeparated`: the five inputs, proved (table below).
+* `setup_hypotheses_satisfiable_unconditional`: for an affine locally Noetherian base `S`, every
+  hypothesis of GL26's headline statements holds at once.
+
+## Implementation notes
+
+| input | proved by (`AlgebraicGeometry.Space.`) |
 |---|---|
-| `Tag06LTInput` (Stacks 06LT) | `AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isEtale'` |
-| `IsQuasiCompactOfIsIsoInput` | `AlgebraicGeometry.Space.isQuasiCompact_of_isIso` |
-| `UniversallyClosedOfIsIsoInput` | `AlgebraicGeometry.Space.universallyClosed_of_isIso` |
-| `IsFlatIdInput` | `AlgebraicGeometry.Space.isFlat_id` |
-| `AffineQuasiSeparatedInput` | `AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isAffineSpace` |
+| `Tag06LTInput` (Stacks 06LT) | `isLocallyOfFiniteType_of_isEtale'` |
+| `IsQuasiCompactOfIsIsoInput` | `isQuasiCompact_of_isIso` |
+| `UniversallyClosedOfIsIsoInput` | `universallyClosed_of_isIso` |
+| `IsFlatIdInput` | `isFlat_id` |
+| `AffineQuasiSeparatedInput` | `isAbsolutelyQuasiSeparated_of_isAffineSpace` |
+
+## References
+
+* GL26 (the headline statements); Stacks Project, Tag 06LT.
+
+## Tags
+
+non-vacuity, tagged inputs, algebraic spaces
 -/
 
 noncomputable section
@@ -69,7 +87,8 @@ theorem setup_hypotheses_satisfiable_unconditional (hZ : B.Contains (⊤_ Scheme
     IsNoetherianSpace hZ (Spaces.baseSpace B S hS) ∧ IsProperHom (𝟙 (Spaces.baseSpace B S hS)) ∧
       IsFlatHom (𝟙 (Spaces.baseSpace B S hS)) ∧ IsFiniteTypeHom (𝟙 (Spaces.baseSpace B S hS)) ∧
       IsQuasiAffineHom (𝟙 (Spaces.baseSpace B S hS)) ∧
-      ∀ K : Spaces.D B S hS (pullback (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS))), IsZero K →
+      ∀ K : Spaces.D B S hS (pullback (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS))),
+          IsZero K →
         Spaces.Dqc _ K ∧ Spaces.IsPseudoCoherent _ K ∧ Spaces.DbCoh _ K ∧
           IsRelPerfOverFst (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS)) K ∧
           IsRelPerfOverSnd (𝟙 (Spaces.baseSpace B S hS)) (𝟙 (Spaces.baseSpace B S hS)) K :=

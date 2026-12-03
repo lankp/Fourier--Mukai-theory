@@ -19,7 +19,8 @@ local for the flat and for the étale topology.
   `D_qc(W)`" in place of "`s` quasi-affine"** (`isRelativelyPerfect_pull_of_pushReflectsBounded`),
   and for `s` given with a factorization into a quasi-compact open immersion and an affine morphism
   (`isRelativelyPerfect_pull_of_factorization`); the statement as printed is
-  `SpacesVerified.prop_4_5_unconditional` (see "Proposition 4.5 and Theorem 4.8 as stated").
+  `SpacesVerified.isRelativelyPerfect_pull_of_isQuasiAffineHom_unconditional` (see "Proposition 4.5
+  and Theorem 4.8 as stated").
 * **Proposition 4.6** (`prop:relative_perfect_smooth_locality_descent`): in a cartesian square with
   `s` flat and surjective, if `L(s')^*E` is `f'`-perfect (`E ∈ D_qc(Y)`) then `E` is `f`-perfect.
   Proved as stated (`isRelativelyPerfect_of_pull_of_isPullback`), from the more general
@@ -34,7 +35,8 @@ local for the flat and for the étale topology.
   proved from Lemma 4.4 for the base changes to `Y` of the étale morphisms `U' ⟶ X` from affine
   schemes (`etaleLocally_of_isRelativelyPerfect`), and the equivalence under that hypothesis is
   `isRelativelyPerfect_iff_etaleLocally_of_pushReflectsBounded`; the statement as printed is
-  `SpacesVerified.thm_4_8_unconditional` (see "Proposition 4.5 and Theorem 4.8 as stated").  **For
+  `SpacesVerified.isRelativelyPerfect_iff_etaleLocally_unconditional` (see "Proposition 4.5 and
+  Theorem 4.8 as stated").  **For
   `X` separated the theorem is proved unconditionally**
   (`isRelativelyPerfect_iff_etaleLocally_of_isAbsolutelySeparated`; more generally when the étale
   charts of `X` from affine schemes are affine morphisms,
@@ -45,7 +47,8 @@ local for the flat and for the étale topology.
 Both use GL26 Lemma 4.4 (`lem:quasi_affine_reflects_boundedness`) for a quasi-affine morphism that
 is not given with a factorization (`Spaces/RelPerfect/QuasiAffine.lean`, "Lemma 4.4 as stated":
 Stacks 081X/086S are outside the `Spaces` closure; proved in `SpacesVerified`,
-`lemma_4_4_unconditional`), and Theorem 4.8 uses GL26 Lemma 2.19 (`lem:quasi_affine_diagonal`: a
+`quasiAffinePushReflectsBoundedStatement_unconditional`), and Theorem 4.8 uses GL26 Lemma 2.19
+(`lem:quasi_affine_diagonal`: a
 morphism from an affine scheme to a quasi-separated algebraic space is quasi-affine;
 `Points.isQuasiAffineHom_of_isQuasiAffine`).  Precisely:
 

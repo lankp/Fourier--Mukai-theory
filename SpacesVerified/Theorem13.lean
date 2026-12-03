@@ -16,10 +16,25 @@ import StacksFrontier.AlgebraicGeometry.Spaces.ProperClosedImmersion
 Guisado Villalgordo–Lank (GL26), **Theorem 1.3** (`thm:stacky_all_coincide`): for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is
 `f`-perfect iff `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for all `A ∈ D^b_coh(X)` iff `E` is `f`-quasi-perfect
-(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`; its
-last claim is `isRelativelyPerfect_of_isQuasiPerfect`).
+(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2**
+(`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`; its last claim is
+`isRelativelyPerfect_of_isQuasiPerfect`).
 
-## The open step of `Spaces/Properness/Theorem13.lean`
+## Main results
+
+* `isRelativelyPerfect_tfae_unconditional`: **Theorem 1.3**.
+* `isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`: **Proposition 6.2**, and
+  `isRelativelyPerfect_of_isQuasiPerfect`, its last claim.
+* `closedPointResidue : Properness.ClosedPointResidueStatement`: the open step of
+  `Spaces/Properness/Theorem13.lean` (below).
+* `exists_representative_isClosedImmersion`: a closed point of a Noetherian algebraic space has a
+  representative that is a closed immersion.
+* `closedPointFiniteType : Points.ClosedPointFiniteTypeStatement`: closed points have
+  representatives of finite type.
+
+## Implementation notes
+
+### The open step of `Spaces/Properness/Theorem13.lean`
 
 `closedPointResidue : Properness.ClosedPointResidueStatement`: every closed point `p` of a
 Noetherian algebraic space `X` has a representative `i : Spec k ⟶ X` with `Ri_*𝒪_{Spec k}`
@@ -27,21 +42,33 @@ pseudo-coherent.  GL26's argument:
 
 * `X` is quasi-separated, hence decent (Stacks 03I8; AxiomMath's
   `isDecentSpace_of_isAbsolutelyQuasiSeparated`), so `p` has a field-valued representative `i`
-  that is a monomorphism, and `i` is a residual space of `X` at `p` (Stacks 0H1T, 0H1R; AxiomMath's
-  `isResidualSpaceAt_fieldMorphism_of_mono`);
-* `p` being closed and `X` locally Noetherian, `i` is a closed immersion (Stacks 0H1U; AxiomMath's
-  `IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`);
-* `i` is affine, so `Ri_*𝒪 ≅ (i_*𝒪)[0]` (AxiomMath's `derivedModulePushforwardStructureModuleIso`),
-  pseudo-coherent by Stacks 0CTR (5) (AxiomMath's
-  `isPseudoCoherent_single_structureSheafPushforward`), as in `Lemma65.isPseudoCoherent_push_unit`.
+  that is a monomorphism, and `i` is a residual space of `X` at `p` (Stacks 0H1T, 0H1R;
+  AxiomMath's `isResidualSpaceAt_fieldMorphism_of_mono`);
+* `p` being closed and `X` locally Noetherian, `i` is a closed immersion (Stacks 0H1U;
+  AxiomMath's `IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion`);
+* `i` is affine, so `Ri_*𝒪 ≅ (i_*𝒪)[0]` (AxiomMath's
+  `derivedModulePushforwardStructureModuleIso`), pseudo-coherent by Stacks 0CTR (5) (AxiomMath's
+  `isPseudoCoherent_single_structureSheafPushforward`), as in
+  `Lemma65.isPseudoCoherent_push_unit`.
 
 Then `isRelativelyPerfect_tfae_unconditional` is
 `Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with every input proved.  The same
 closed-immersion representative (`exists_representative_isClosedImmersion`) proves
-`Points.ClosedPointFiniteTypeStatement` (`closedPointFiniteType`, a closed immersion being of finite
-type).
-Non-vacuity: `Statements.setup_hypotheses_satisfiable_unconditional` (a Noetherian base space with
-`𝟙` proper) and `E = 0`.
+`Points.ClosedPointFiniteTypeStatement` (`closedPointFiniteType`, a closed immersion being of
+finite type).
+
+### Non-vacuity
+
+`Statements.setup_hypotheses_satisfiable_unconditional` (a Noetherian base space with `𝟙` proper)
+and `E = 0`.
+
+## References
+
+* GL26 Theorem 1.3, Proposition 6.2; Stacks Project, Tags 03I8, 0CTR, 0H1R, 0H1T, 0H1U.
+
+## Tags
+
+relatively perfect object, quasi-perfect object, proper morphism, residual space, algebraic spaces
 -/
 
 noncomputable section
@@ -107,7 +134,7 @@ theorem closedPointFiniteType : Points.ClosedPointFiniteTypeStatement B S hS := 
 with all its inputs proved.  For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and
 `E ∈ D^-_coh(Y)`, `E` is `f`-perfect iff it is `f`-quasi-perfect, and then `E ∈ D^b_coh(Y)`. -/
 @[paper GL26 "prop:stacky_all_coincide" "(first claims)"]
-theorem proposition_6_2_unconditional :
+theorem isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional :
     Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement (B := B) (S := S) (hS := hS) :=
   Properness.isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh (hassoc := pullTensorAssoc B S hS)
     (hbraid := pullTensorBraiding B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
@@ -119,7 +146,8 @@ theorem proposition_6_2_unconditional :
     (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS)
     (h0GFD := tag0GFD B S hS) (hsum := supportedDirectSums B S hS) (I := stepInputs B S hS)
     (hPQs := perfectQcohSupported B S hS) (hle := tensorIsLE B S hS)
-    (h08IK := properness08IK B S hS) (h312 := Section6.proposition312_3_1 B S hS)
+    (h08IK := properness08IK B S hS) (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S
+        hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hO := structureSheafQcoh B S hS)
     (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
@@ -148,19 +176,25 @@ theorem isRelativelyPerfect_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u})
     (h0GFD := tag0GFD B S hS) (hsum := supportedDirectSums B S hS) (I := stepInputs B S hS)
     (hPQs := perfectQcohSupported B S hS) (hle := tensorIsLE B S hS) f
     ⟨hYqc, hYqs, hXqs, isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.2 hXqs hYqc f.hom,
-        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ hXqc hEpc hEb hQ
+        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ hXqc hEpc
+            hEb hQ
 
-/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional: `Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
-all its inputs proved (Proposition 6.2, `proposition_6_2_unconditional`; Proposition 3.12,
-`Section6.proposition312SomeClosed`; the residual space at a closed point, `closedPointResidue`).
+/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional:
+`Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
+all its inputs proved (Proposition 6.2,
+`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`; Proposition 3.12,
+`Section6.perfOfFibreBoundedSomeClosedStatement_holds`; the residual space at a closed point,
+`closedPointResidue`).
 For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)`
 pseudo-coherent, the following are equivalent: `E` is `f`-perfect; `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for
 all `A ∈ D^b_coh(X)`; `E` is `f`-quasi-perfect. -/
 @[paper GL26 "thm:stacky_all_coincide"]
 theorem isRelativelyPerfect_tfae_unconditional : IsRelativelyPerfectTFAEStatement B S hS :=
-  Properness.isRelativelyPerfect_tfae_of_closedPointResidue (h62 := proposition_6_2_unconditional B
+  Properness.isRelativelyPerfect_tfae_of_closedPointResidue (h62 :=
+      isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B
       S hS)
-    (h312c := Section6.proposition312SomeClosed B S hS) (hR := closedPointResidue B S hS)
+    (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS) (hR := closedPointResidue
+        B S hS)
     (h08IK := properness08IK B S hS) (h08IKl := tag08IK B S hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpt := perfectTensorPseudoCoherent B S hS)

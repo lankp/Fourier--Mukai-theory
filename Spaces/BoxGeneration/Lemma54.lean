@@ -50,7 +50,7 @@ modules are outside the `Spaces` closure (`Spaces/Conservative/QuasiAffine.lean`
 stated"); here it is proved for a morphism given with such a factorization
 (`Conservative.isZero_of_isZero_push_of_factorization`), and
 `isCompactGeneratorQc_boxObj_of_factorization` is Lemma 5.4 in that case.  With Lemma 3.2 proved in
-`SpacesVerified` (`lemma_3_2_unconditional`), GL26's argument gives
+`SpacesVerified` (`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`), GL26's argument gives
 `BoxObjIsCompactGeneratorQcStatement`, the statement as printed:
 `SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`.
 
@@ -423,7 +423,7 @@ from a quasi-compact quasi-separated `U` such that `Rh₂_*` is conservative on 
 GL26 takes `U` an affine étale cover of `Y₁ ×_T V`, for an affine étale surjection `V ⟶ T`, and
 obtains the conservativity from Stacks 082J, 03WN, 03WO and Lemma 3.2; this is done in
 `SpacesVerified.boxObjIsCompactGeneratorQcStatement_holds_unconditional`, where Lemma 3.2 is proved
-(`lemma_3_2_unconditional`).
+(`isZero_of_isZero_push_of_isQuasiAffineHom_unconditional`).
 `T` quasi-compact is not needed here. -/
 theorem isCompactGeneratorQc_boxObj_of_conservative {T Y₁ Y₂ U : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶
     T)

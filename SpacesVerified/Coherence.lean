@@ -181,14 +181,14 @@ theorem inPreferredClass_standardTStructure_of_standardWA_unconditional
 /-- **The standard `t`-structure of `D_{qc,T}(X)` lies in the preferred equivalence class**,
 unconditional, for every quasi-compact quasi-separated `X` and closed `T ⊆ |X|` with
 quasi-compact complement: standard W.A. holds by LP26 Corollary 1.2
-(`corollary_1_2_standard_unconditional`). -/
+(`satisfiesStandardWA_of_qcqs_unconditional`). -/
 theorem inPreferredClass_standardTStructure_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ) :
     SumUniverse.InPreferredClass.{u} (standardTStructure X T) :=
   inPreferredClass_standardTStructure_of_standardWA_unconditional X T
-    (corollary_1_2_standard_unconditional hZ X hXqc hXqs) hT hTc
+    (satisfiesStandardWA_of_qcqs_unconditional hZ X hXqc hXqs) hT hTc
 
 /-- **`𝒯^-_c` and `𝒯^b_c` may be computed for the standard `t`-structure** (LP26, proof of
 Lemma 5.9), unconditional, under standard W.A. (`Spaces.LP26.minusC_boundedC_eq_standard` with
@@ -215,7 +215,7 @@ theorem minusC_boundedC_eq_standard_unconditional (hZ : B.Contains (⊤_ Scheme.
     minusC t (fun D => IsCompactObject.{u} D) = standardMinusC X T ∧
       boundedC t (fun D => IsCompactObject.{u} D) = standardBoundedC X T :=
   minusC_boundedC_eq_standard_of_standardWA_unconditional X T
-    (corollary_1_2_standard_unconditional hZ X hXqc hXqs) hT hTc t ht
+    (satisfiesStandardWA_of_qcqs_unconditional hZ X hXqc hXqs) hT hTc t ht
 
 /-- **A concrete instance of `isCoherent_dqcZ_of_isNoetherianSpace_unconditional`**: some big fppf
 site contains

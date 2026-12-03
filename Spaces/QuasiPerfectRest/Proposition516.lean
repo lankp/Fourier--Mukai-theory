@@ -17,7 +17,7 @@ for `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces a
 `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)`
 
 is an isomorphism.  **Proved** (`isIso_bidualNu_of_isQuasiPerfect`; the special case with `f`
-proper, the spaces Noetherian and `E` pseudo-coherent, is `proposition516Statement_holds`).
+proper, the spaces Noetherian and `E` pseudo-coherent, is `isIsoBidualNuStatement_holds`).
 
 ## The canonical morphism
 
@@ -208,7 +208,8 @@ Noetherian, pseudo-coherent; `IsIsoBidualNuStatement`) from `IsIsoPushTensorBidu
 (proved, `prop516PushStatement`): the specialization of
 `isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor`, which does not use properness, Noetherianity
 or pseudo-coherence. -/
-theorem proposition516Statement_of (hpush : IsIsoPushTensorBidualNuStatement h08F5 h08FA h0E55 hZ) :
+theorem isIsoBidualNuStatement_of_isIso_pushTensor (hpush : IsIsoPushTensorBidualNuStatement h08F5
+    h08FA h0E55 hZ) :
     IsIsoBidualNuStatement h08F5 h08FA h0E55 hZ :=
   fun f hf _ _ _ _ adjY E hE _ =>
     isIso_bidualNu_of_isQuasiPerfect_of_isIso_pushTensor h08F5 h08FA h0E55 h06 hsuppT h0AEC h0AED
@@ -336,7 +337,7 @@ of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)` `f`-quasi-
 canonical morphism `ν : E ⟶ 𝐑𝓗om(𝐑𝓗om(E, f^×𝒪_X), f^×𝒪_X)` (`bidualNu`, with the internal Hom of
 `D_qc(Y)` for any coherator `adjY`) is an isomorphism.  As stated in GL26, with `X` not assumed
 quasi-compact (module docstring); the special case (proper, Noetherian, pseudo-coherent)
-is `proposition516Statement_holds`. -/
+is `isIsoBidualNuStatement_holds`. -/
 theorem isIso_bidualNu_of_isQuasiPerfect {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom
     hZ f)
     {Q : D B S hS Y ⥤ (Dqc Y).FullSubcategory} (adjY : (Dqc Y).ι ⊣ Q)
@@ -351,8 +352,9 @@ include h08F4 h08IN hassoc hbraid hT h0A8A h06 hsuppT h0AEC h0AED h0GFD h09M8 hP
 /-- **Proposition 5.16** (`prop:ballard_quasi_perfect_involution`), special case
 (`IsIsoBidualNuStatement`: `f` proper, `X` and `Y` Noetherian, `E` `f`-quasi-perfect and
 pseudo-coherent). -/
-theorem proposition516Statement_holds : IsIsoBidualNuStatement h08F5 h08FA h0E55 hZ :=
-  proposition516Statement_of h08F5 h08FA h0E55 h06 hsuppT h0AEC h0AED h0GFD h09M8 hPq
+theorem isIsoBidualNuStatement_holds : IsIsoBidualNuStatement h08F5 h08FA h0E55 hZ :=
+  isIsoBidualNuStatement_of_isIso_pushTensor h08F5 h08FA h0E55 h06 hsuppT h0AEC h0AED h0GFD h09M8
+      hPq
     (prop516PushStatement h08F5 h08FA h0E55 h08F4 h08IN hassoc hbraid hT h0A8A hZ)
 
 open ZeroObject in

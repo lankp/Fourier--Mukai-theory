@@ -1,13 +1,17 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described
-    in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Theorem13
 
 /-!
 # GL26 §6 and §1 after Theorem 1.3, unconditional
 
 With Theorem 1.3 (`isRelativelyPerfect_tfae_unconditional`) and Proposition 6.2
-(`proposition_6_2_unconditional`)
-proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
+(`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`) proved, the remaining results
+of `Spaces/Dbcoh/` hold with every input proved.
+
+## Main results
 
 * **Proposition 6.15 (2), (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`, `…3`),
   as stated (`f₁`, `f₂` proper, one of them flat): `isRelPerfOverFst_of_fibres`,
@@ -18,16 +22,31 @@ proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
 * **Theorem 1.5** (`introthm:base_change`):
   `isRelPerfOver_baseChangeKernel_tfae_unconditional`;
 * **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated
-  (`Spaces.Statements.IsRelPerfOverBaseChangeKernelStatement`): `corollary_6_18_unconditional`;
-* **Corollary 1.4** (`cor:preservation`), both equivalences: `isRelativelyPerfect_iff_transformOver_preserves_unconditional`;
-* **Proposition 6.8, (2) ⟹ (1) ** (`prop:preservation_of_dbcoh`) :
-    `proposition_6_8_mpr_unconditional`.
+  (`Spaces.Statements.IsRelPerfOverBaseChangeKernelStatement`):
+  `isRelPerfOver_baseChangeKernel_of_isNoetherianSpace_unconditional`;
+* **Corollary 1.4** (`cor:preservation`), both equivalences:
+  `isRelativelyPerfect_iff_transformOver_preserves_unconditional`;
+* **Proposition 6.8, (2) ⟹ (1)** (`prop:preservation_of_dbcoh`):
+  `isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`; Proposition 6.8 as
+  stated (both directions): `isRelativelyPerfect_iff_transformOver_preserves_dbCoh_unconditional`.
+
+## Implementation notes
 
 The statements are those of `Spaces/Dbcoh` (copied verbatim; deviations from GL26 are recorded
 there).  Non-vacuity: as for `Section6` (`setup_hypotheses_satisfiable_unconditional` and zero
 kernels, `Dbcoh.nonVacuity_isRelPerfOver_of_baseChangeKernel`,
 `Dbcoh.nonVacuity_fibreTransform_preserves_dbCoh_and_perf`,
 `Dbcoh.nonVacuity_transformOver_preserves_dbCoh_of_isZero`).
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §1 (Theorems 1.3, 1.5, Corollary 1.4) and §6 (Propositions 6.2, 6.8, 6.15,
+  Theorem 6.16, Corollary 6.18).
+
+## Tags
+
+relative perfectness, Fourier–Mukai transform, base change, bounded coherent, algebraic spaces
 -/
 
 noncomputable section
@@ -83,12 +102,14 @@ theorem isRelPerfOver_baseChangeKernel_tfae_unconditional (hZ : B.Contains (⊤_
       (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
       (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
       (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
-      (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)
+      (h44 := quasiAffinePushReflectsBoundedStatement_unconditional hZ) (htor :=
+          torIndependentOfFlat B S hS)
       (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
       (hqs := affineQuasiSeparatedYoneda B S hS)
-      (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS)
+      (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS)
+      (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h08IK :=
+          properness08IK B S hS)
       (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
       (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
       (hPq := perfectQcoh B S hS) (hO := structureSheafQcoh B S hS)
@@ -102,13 +123,14 @@ theorem isRelPerfOver_baseChangeKernel_tfae_unconditional (hZ : B.Contains (⊤_
 /-- **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`) , unconditional
     (`Dbcoh.isRelPerfOver_baseChangeKernel_of_isNoetherianSpace` with its inputs proved) . -/
 @[paper GL26 "cor:noetherian_base_change_for_relative_perfectness"]
-theorem corollary_6_18_unconditional :
+theorem isRelPerfOver_baseChangeKernel_of_isNoetherianSpace_unconditional :
     IsRelPerfOverBaseChangeKernelStatement B S hS :=
   Dbcoh.isRelPerfOver_baseChangeKernel_of_isNoetherianSpace (h08F4 := tag08F4 B S hS) (h08F5 :=
       tag08F5 B S hS) (h08FA := tag08FA B S hS)
       (h08FAb := tag08FABound B S hS) (h08IR := tag08IR B S hS) (hIN := tag08IN B S hS)
       (h073B := tag073B B S hS) (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
-      (h44 := lemma_4_4_unconditional B.contains_terminal) (htor := torIndependentOfFlat B S hS)
+      (h44 := quasiAffinePushReflectsBoundedStatement_unconditional B.contains_terminal) (htor :=
+          torIndependentOfFlat B S hS)
       (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
       (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
       (hempty := supportEmpty B S hS)
@@ -122,7 +144,7 @@ theorem corollary_6_18_unconditional :
 theorem isRelativelyPerfect_iff_transformOver_preserves_unconditional :
     RelativelyPerfectIffPreservesStatement B S hS :=
   Dbcoh.isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae (h312 :=
-      Section6.proposition312_3_1 B S hS)
+      Section6.perfOfTensorPointBoundedStatement_holds B S hS)
       (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS) (h08H4 := pseudoCoherentPullback B S hS)
       (h08IK := tag08IK B S hS) (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS)
       (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
@@ -145,16 +167,19 @@ theorem isRelativelyPerfect_iff_transformOver_preserves_unconditional :
 
 
 /-- **Proposition 6.8, (2) ⟹ (1)** (`prop:preservation_of_dbcoh`), unconditional:
-`proposition_6_8_mpr_of_theorem_1_3` with Theorem 1.3 proved
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh_of_isRelativelyPerfectTFAE` with Theorem 1.3
+proved
 (`isRelativelyPerfect_tfae_unconditional`). -/
-theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : Statements.IsNoetherianSpace hZ S') (hf₁ : Statements.IsProperHom f₁)
     (hf₂ : Statements.IsProperHom f₂)
     {E : D B S hS (pullback f₁ f₂)} (hEq : Spaces.Dqc _ E) (hEpc : IsPseudoCoherent _ E)
     (h2 : ∀ A : D B S hS Y₁, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ E).obj A)) :
     Spaces.IsRelativelyPerfect (pullback.fst f₁ f₂) E :=
-  proposition_6_8_mpr_of_theorem_1_3 hZ (isRelativelyPerfect_tfae_unconditional B S hS) f₁ f₂ hS'
+  isRelativelyPerfect_of_transformOver_preserves_dbCoh_of_isRelativelyPerfectTFAE hZ
+      (isRelativelyPerfect_tfae_unconditional B S hS) f₁ f₂ hS'
       hf₁ hf₂
     hEq hEpc h2
 
@@ -162,14 +187,15 @@ theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 Noetherian algebraic space `S'`, proper morphisms `f_i : Y_i ⟶ S'` and a pseudo-coherent
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)`, `E` is `p₁`-perfect iff `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`
 (`transformOver_preserves_dbCoh_of_isRelativelyPerfect_unconditional` and
-`proposition_6_8_mpr_unconditional`). -/
+`isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`). -/
 @[paper GL26 "prop:preservation_of_dbcoh"]
-theorem proposition_6_8_unconditional : IsRelativelyPerfectFstIffPreservesDbCohStatement B S hS :=
+theorem isRelativelyPerfect_iff_transformOver_preserves_dbCoh_unconditional :
+    IsRelativelyPerfectFstIffPreservesDbCohStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hf₂ _ hEq hEpc =>
-    ⟨fun hrel A hA =>
-        transformOver_preserves_dbCoh_of_isRelativelyPerfect_unconditional hZ f₁ f₂ hS' hf₁ hf₂
-          hEq hEpc hrel A hA,
-      fun h2 => proposition_6_8_mpr_unconditional hZ f₁ f₂ hS' hf₁ hf₂ hEq hEpc h2⟩
+    ⟨fun hrel A hA => transformOver_preserves_dbCoh_of_isRelativelyPerfect_unconditional hZ f₁ f₂
+        hS' hf₁ hf₂ hEq hEpc hrel A hA,
+      fun h2 => isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional hZ f₁ f₂ hS' hf₁
+          hf₂ hEq hEpc h2⟩
 
 /-! ### Proposition 6.15 (2), (3) and Theorem 6.16
 
@@ -194,9 +220,10 @@ theorem isRelPerfOverFst_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
         (baseChangeKernel f₁ f₂ x.hom K)) :
     IsRelPerfOverFst f₁ f₂ K :=
   Dbcoh.isRelPerfOverFst_of_closedFibres
-      (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS)
+      (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS)
+      (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h08IK :=
+          properness08IK B S hS)
       (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
       (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
       (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS) (h08FAb := tag08FABound B S hS)
@@ -224,9 +251,10 @@ theorem isRelPerfOverSnd_of_closedPoints (hZ : B.Contains (⊤_ Scheme.{u}))
         (baseChangeKernel f₁ f₂ x.hom K)) :
     IsRelPerfOverSnd f₁ f₂ K :=
   Dbcoh.isRelPerfOverSnd_of_closedFibres
-      (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS)
+      (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS)
+      (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h08IK :=
+          properness08IK B S hS)
       (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
       (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
       (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS) (h08FAb := tag08FABound B S hS)
@@ -305,12 +333,14 @@ theorem tfae_isRelPerfOverFst (hZ : B.Contains (⊤_ Scheme.{u}))
       (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
       (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
       (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
-      (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)
+      (h44 := quasiAffinePushReflectsBoundedStatement_unconditional hZ) (htor :=
+          torIndependentOfFlat B S hS)
       (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
       (hqs := affineQuasiSeparatedYoneda B S hS)
-      (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS)
+      (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS)
+      (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h08IK :=
+          properness08IK B S hS)
       (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
       (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
       (hPq := perfectQcoh B S hS) (hO := structureSheafQcoh B S hS)
@@ -352,12 +382,14 @@ theorem tfae_isRelPerfOverSnd (hZ : B.Contains (⊤_ Scheme.{u}))
       (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
       (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
       (h073B2 := tag073BTwo B S hS) (hsrc := quasiCompactSource B S hS)
-      (h44 := lemma_4_4_unconditional hZ) (htor := torIndependentOfFlat B S hS)
+      (h44 := quasiAffinePushReflectsBoundedStatement_unconditional hZ) (htor :=
+          torIndependentOfFlat B S hS)
       (hsymm := torIndependentSymm B S hS) (hN := properNoetherian B S hS)
       (hqs := affineQuasiSeparatedYoneda B S hS)
-      (h312 := Section6.proposition312_3_1 B S hS)
-      (h312c := Section6.proposition312SomeClosed B S hS)
-      (h62 := proposition_6_2_unconditional B S hS) (h08IK := properness08IK B S hS)
+      (h312 := Section6.perfOfTensorPointBoundedStatement_holds B S hS)
+      (h312c := Section6.perfOfFibreBoundedSomeClosedStatement_holds B S hS)
+      (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h08IK :=
+          properness08IK B S hS)
       (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
       (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
       (hPq := perfectQcoh B S hS) (hO := structureSheafQcoh B S hS)

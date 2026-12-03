@@ -64,8 +64,10 @@ is closed because `f` is proper.
 
 Statements of GL26 results proved in `SpacesVerified` (hypotheses in `Spaces`):
 `PerfectLocusIsOpenStatement` (Lemma 6.7, `lem:perfect_locus_open`; `SpacesVerified/Lemma67.lean`,
-`lemma_6_7_unconditional`), `BoxGeneration.BoxObjIsCompactGeneratorQcStatement` (Lemma 5.4,
-`lemma_5_4_unconditional`), `Dbcoh.PerfOfFibreBoundedSomeClosedStatement` (Proposition 3.12),
+`Lemma67.isOpen_setOf_exists_represents_perf_pull`),
+`BoxGeneration.BoxObjIsCompactGeneratorQcStatement` (Lemma 5.4,
+`boxObjIsCompactGeneratorQcStatement_holds_unconditional`),
+`Dbcoh.PerfOfFibreBoundedSomeClosedStatement` (Proposition 3.12),
 `Conservative.QuasiAffinePushConservativeStatement` (Lemma 3.2).
 `Properness.IsRelativelyPerfectIffIsQuasiPerfectStatement` is GL26 Proposition 6.2, through which
 Theorem 1.3, (1) ⇔ (3), is proved

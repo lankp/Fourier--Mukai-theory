@@ -48,7 +48,7 @@ GL26 states that the following are equivalent:
 
 (4) ⇒ (1) as stated (pointwise bounds that may depend on the point), hence also (3) ⇒ (1), Lemma
 3.4 (`lem:45`) and (9) ⇒ (1) (Lemma 3.6, `lem:61`), are proved in `SpacesVerified/Perfectness.lean`
-(`proposition_3_12_4_1_unconditional`): the uniformity step is the quasi-compactness argument of
+(`perf_of_fibreBounded`): the uniformity step is the quasi-compactness argument of
 Stacks 068W carried to `X` through an affine étale chart, whose chart model is defined in modules
 whose closure contains `MilnorPatching.Relative`, outside `Spaces`.  The closed-point variants,
 through Lemma 3.9 and Remark 3.11 (`rmk:topological_fact_for_stacks`), are in

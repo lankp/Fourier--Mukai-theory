@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.BaseChange
 import SpacesVerified.BoxGeneration
@@ -23,21 +26,47 @@ import SpacesVerified.Supported
 Guisado Villalgordo–Lank (GL26), §5 (`sec:quasi-perfect`) and §6.  The results of
 `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean` use only tagged inputs proved in
 `SpacesVerified` and GL26 Lemma 5.4 (`boxObjIsCompactGeneratorQcStatement_holds_unconditional`,
-`SpacesVerified/BoxGeneration.lean`):
+`SpacesVerified/BoxGeneration.lean`).
 
-* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`): `lemma_5_10_unconditional`;
-* **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`): `lemma_5_11_unconditional`;
-* **Lemma 5.13** (`lem:zero_iff_pushforward_zero`): `lemma_5_13_unconditional`;
-* **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`): `lemma_5_14_unconditional`;
-* **Proposition 5.6** (`prop:preservation_of_perfect`): `proposition_5_6_unconditional`;
+## Main results
+
+* **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`):
+  `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional`, and as stated, for the internal
+  Hom of `D_qc(Y)`, `isQuasiPerfect_qcHom_upperTimes`;
+* **Lemma 5.11** (`lem:f-quasi-perfect_via_small_coproducts`):
+  `isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional`;
+* **Lemma 5.13** (`lem:zero_iff_pushforward_zero`):
+  `isZero_iff_isZero_push_tensorObj_unconditional`;
+* **Lemma 5.14** (`lem:upper_shriek_preserves_Dplusqc`):
+  `exists_isGE_upperShriek_obj_unconditional`;
+* **Proposition 5.6** (`prop:preservation_of_perfect`):
+  `isQuasiPerfect_snd_iff_perf_transformOver_obj_unconditional`;
 * **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`):
-  `proposition_6_8_mpr_of_theorem_1_3`, from GL26 Theorem 1.3 (`IsRelativelyPerfectTFAEStatement`),
-  every other premise proved; with Theorem 1.3 proved (`isRelativelyPerfect_tfae_unconditional`,
-  `Theorem13.lean`) it is `Section6.proposition_6_8_mpr_unconditional` (`Section6Rest.lean`).
+  `isRelativelyPerfect_of_transformOver_preserves_dbCoh_of_isRelativelyPerfectTFAE`, from GL26
+  Theorem 1.3, every other premise proved.
+
+## Implementation notes
+
+Proposition 6.8, (2) ⇒ (1) takes GL26 Theorem 1.3 (`IsRelativelyPerfectTFAEStatement`) as a
+premise, every other premise proved; with Theorem 1.3 proved
+(`isRelativelyPerfect_tfae_unconditional`, `Theorem13.lean`) it is
+`Section6.isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`
+(`Section6Rest.lean`).
 
 The statements are those of `Spaces/QuasiPerfectRest/` and `Spaces/Dbcoh/Converse.lean`.
-Non-vacuity of Lemmas 5.10 and 5.11: `lemma_5_10_nonVacuity_unconditional`,
-`lemma_5_11_nonVacuity_unconditional` (`f = 𝟙` on an affine space).
+Non-vacuity of Lemmas 5.10 and 5.11:
+`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional_nonVacuity`,
+`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional_nonVacuity`
+(`f = 𝟙` on an affine space).
+
+## References
+
+* GL26, §5 (`sec:quasi-perfect`): Lemmas 5.4, 5.10, 5.11, 5.13, 5.14, Proposition 5.6; §6,
+  Proposition 6.8 (`prop:preservation_of_dbcoh`); Theorem 1.3.
+
+## Tags
+
+quasi-perfect, relatively perfect, upper cross functor, Fourier–Mukai transform, algebraic space
 -/
 
 noncomputable section
@@ -56,12 +85,14 @@ attribute [local instance 5000] SheafOfModules.instAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-/-- **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`), unconditional: for `f : Y ⟶ X` a morphism of quasi-compact
+/-- **Lemma 5.10** (`lem:Ballard_relative_perf_implies_dual_is_such`), unconditional: for
+`f : Y ⟶ X` a morphism of quasi-compact
 quasi-separated algebraic spaces and `E` an `f`-quasi-perfect pseudo-coherent complex on `Y`,
 `R𝓗om(E, f^× P)` is `f`-quasi-perfect for every `P ∈ Perf(X)`
 (`Spaces.QuasiPerfectRest.isQuasiPerfect_sheafHomObj_upperTimes_of_perf` with its inputs proved). -/
 @[paper GL26 "lem:Ballard_relative_perf_implies_dual_is_such" "for the derived sheaf Hom"]
-theorem lemma_5_10_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
+theorem isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional {hZ : B.Contains (⊤_
+    Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f) (hXqc : IsQuasiCompactSpace B S hS X.1)
     {E : D B S hS Y} (hE : IsQuasiPerfect f E) (hpc : IsPseudoCoherent Y E)
     (P : (Spaces.Dqc X).FullSubcategory) (hP : Spaces.Perf X P.obj) :
@@ -78,7 +109,8 @@ theorem lemma_5_10_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : Alge
 for `f : Y ⟶ X` a morphism of quasi-compact quasi-separated algebraic spaces and `E ∈ D_qc(Y)`
 an `f`-quasi-perfect pseudo-coherent complex, `𝐑𝓗om(E, f^× P)` is `f`-quasi-perfect for every
 `P ∈ Perf(X)`, where `𝐑𝓗om(E, -) = qcHom adjY E` is the internal Hom of `D_qc(Y)` (for a
-coherator `adjY` of `Y`, Stacks 0CR4).  By `lemma_5_10_unconditional`, `R𝓗om(E, f^× P)` is
+coherator `adjY` of `Y`, Stacks 0CR4).  By
+`isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional`, `R𝓗om(E, f^× P)` is
 `f`-quasi-perfect, in particular in `D_qc(Y)`, so it is isomorphic to `𝐑𝓗om(E, f^× P)` (Lemma
 2.11, `qcHomIsoSheafHomObj`). -/
 @[paper GL26 "lem:Ballard_relative_perf_implies_dual_is_such"]
@@ -90,7 +122,7 @@ theorem isQuasiPerfect_qcHom_upperTimes {hZ : B.Contains (⊤_ Scheme.{u})}
     (P : (Spaces.Dqc X).FullSubcategory) (hP : Spaces.Perf X P.obj) :
     IsQuasiPerfect f ((Spaces.Dqc Y).ι.obj
       ((qcHom adjY E).obj ((upperTimes (tag08FA B S hS) (tag0E55 B S hS) f hf).obj P))) := by
-  have h := lemma_5_10_unconditional f hf hXqc hE hpc P hP
+  have h := isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional f hf hXqc hE hpc P hP
   exact QuasiPerfectRest.isQuasiPerfect_of_iso
     (qcHomIsoSheafHomObj adjY E (tensorQcRightQcHomAdj (tag08F5 B S hS) adjY E) _ h.1).symm h
 
@@ -100,7 +132,8 @@ is `f`-quasi-perfect iff `R𝓗om(E, f^×(-)) : D_qc(X) ⥤ D_qc(Y)` preserves s
 (`Spaces.QuasiPerfectRest.isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom` with its
 inputs proved). -/
 @[paper GL26 "lem:f-quasi-perfect_via_small_coproducts"]
-theorem lemma_5_11_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
+theorem isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional {hZ : B.Contains
+    (⊤_ Scheme.{u})} {Y X : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsQcqsHom hZ f) {Q : D B S hS Y ⥤ (Spaces.Dqc Y).FullSubcategory}
     (adjY : (Spaces.Dqc Y).ι ⊣ Q) (E : (Spaces.Dqc Y).FullSubcategory)
     (hXqc : IsQuasiCompactSpace B S hS X.1) :
@@ -114,10 +147,12 @@ theorem lemma_5_11_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} {Y X : Alge
     (hPq := perfectQcoh B S hS) f hf adjY E hXqc
 
 /-- **Lemma 5.10, non-vacuity**, unconditional: on an affine space `X = h_{T₀}`, with `f = 𝟙`,
-`E = 0` and `P = 0`, all hypotheses of `lemma_5_10_unconditional` hold
+`E = 0` and `P = 0`, all hypotheses of `isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional`
+hold
 (`Spaces.QuasiPerfectRest.isQuasiPerfect_sheafHomObj_upperTimes_of_perf_nonVacuity` with its inputs
 proved). -/
-theorem lemma_5_10_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiPerfect_sheafHomObj_upperTimes_of_perf_unconditional_nonVacuity (hZ : B.Contains (⊤_
+    Scheme.{u}))
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ (_ : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
       (_ : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
@@ -130,10 +165,12 @@ theorem lemma_5_10_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     hT₀
 
 /-- **Lemma 5.11, non-vacuity**, unconditional: on an affine space `X = h_{T₀}`, with `f = 𝟙`, a
-coherator of `X` exists and `0 ∈ D_qc(X)`, so all hypotheses of `lemma_5_11_unconditional` hold
+coherator of `X` exists and `0 ∈ D_qc(X)`, so all hypotheses of
+`isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional` hold
 (`Spaces.QuasiPerfectRest.isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_nonVacuity`
 with its inputs proved). -/
-theorem lemma_5_11_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiPerfect_iff_preservesCoproducts_upperTimes_comp_qcHom_unconditional_nonVacuity (hZ :
+    B.Contains (⊤_ Scheme.{u}))
     (T₀ : BigFppfOver B S hS) (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
     ∃ (_ : IsQuasiCompactSpace B S hS (Supported.representedSpace T₀).1)
       (_ : IsAbsolutelyQuasiSeparated B S hS hZ (Supported.representedSpace T₀).1),
@@ -152,7 +189,7 @@ quasi-compact quasi-separated algebraic spaces and `P` a compact generator of `D
 (`Spaces.QuasiPerfectRest.isZero_iff_isZero_push_tensorObj` with its
 inputs proved). -/
 @[paper GL26 "lem:zero_iff_pushforward_zero"]
-theorem lemma_5_13_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isZero_iff_isZero_push_tensorObj_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : IsQcqsHom hZ f)
     (P : Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) (hP : IsCompactGeneratorQc P)
     (E : D B S hS Y) (hE : Spaces.Dqc Y E) :
@@ -166,7 +203,7 @@ separated of finite presentation between Noetherian algebraic spaces and a Nagat
 compactification `c : f = p ∘ j`, `f^! = Lj^* ∘ p^×` preserves `D^+_qc`
 (`Spaces.QuasiPerfectRest.exists_isGE_upperShriek_obj` with its inputs proved). -/
 @[paper GL26 "lem:upper_shriek_preserves_Dplusqc"]
-theorem lemma_5_14_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem exists_isGE_upperShriek_obj_unconditional {hZ : B.Contains (⊤_ Scheme.{u})}
     {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (c : Compactification f) (E : (Spaces.Dqc X).FullSubcategory) (hE : ∃ a : ℤ, E.obj.IsGE a) :
     ∃ b : ℤ, ((upperShriek (tag08FA B S hS) (tag08F4 B S hS) (tag0E55 B S hS)
@@ -182,7 +219,8 @@ quasi-separated, `f_i : Y_i ⟶ S'` from quasi-compact quasi-separated spaces an
 (`Spaces.QuasiPerfectRest.isQuasiPerfect_snd_iff_perf_transformOver_obj` with Lemma 5.4 and its
 inputs proved). -/
 @[paper GL26 "prop:preservation_of_perfect"]
-theorem proposition_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiPerfect_snd_iff_perf_transformOver_obj_unconditional (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS'qc : IsQuasiCompactSpace B S hS S'.1) (hS'qs : IsAbsolutelyQuasiSeparated B S hS hZ S'.1)
     (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1) (hY₁qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₁.1)
@@ -202,11 +240,13 @@ theorem proposition_5_6_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
 
 /-- **Proposition 6.8, (2) ⇒ (1)** (`prop:preservation_of_dbcoh`), from GL26 Theorem 1.3
 (`h13 : IsRelativelyPerfectTFAEStatement`, proved as `isRelativelyPerfect_tfae_unconditional`;
-the unconditional form is `Section6.proposition_6_8_mpr_unconditional`), every other premise,
+the unconditional form is
+`Section6.isRelativelyPerfect_of_transformOver_preserves_dbCoh_unconditional`), every other premise,
 Lemma 5.4 included, proved: for `S'` Noetherian, `f_i : Y_i ⟶ S'` proper and
 `E ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent, if `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)` then `E` is
 `p₁`-perfect (`Spaces.Dbcoh.isRelativelyPerfect_of_transformOver_preserves_dbCoh`). -/
-theorem proposition_6_8_mpr_of_theorem_1_3 (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isRelativelyPerfect_of_transformOver_preserves_dbCoh_of_isRelativelyPerfectTFAE (hZ :
+    B.Contains (⊤_ Scheme.{u}))
     (h13 : Statements.IsRelativelyPerfectTFAEStatement B S hS)
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : Statements.IsNoetherianSpace hZ S') (hf₁ : Statements.IsProperHom f₁)

@@ -10,11 +10,27 @@ import SpacesVerified.Mates
 Guisado Villalgordo–Lank (GL26), **Proposition 10.5**
 (`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`),
 `isIso_mateEquiv_symm_alphaQc_unconditional`:
-`Spaces.DescentAscent.isIso_mateEquiv_symm_alphaQc` with every tagged input proved.  The statement
-is that one,
-with the deviation from GL26 recorded there (it is stated for every pair of adjunctions and every
-`K, K' ∈ D_qc`; GL26's hypotheses on `t` and `K` are not used).  Non-vacuity:
-`setup_hypotheses_satisfiable_unconditional` (identities of the base space, `K = 0`).
+`Spaces.DescentAscent.isIso_mateEquiv_symm_alphaQc` with every tagged input proved.
+
+## Main results
+
+* `isIso_mateEquiv_symm_alphaQc_unconditional`: **Proposition 10.5**, with every tagged input
+  proved.
+
+## Implementation notes
+
+The statement is that one, with the deviation from GL26 recorded there (it is stated for every
+pair of adjunctions and every `K, K' ∈ D_qc`; GL26's hypotheses on `t` and `K` are not used).
+Non-vacuity: `setup_hypotheses_satisfiable_unconditional` (identities of the base space, `K = 0`).
+
+## References
+
+* GL26, §10, Proposition 10.5
+  (`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`).
+
+## Tags
+
+integral transform, Fourier–Mukai transform, mate, base change, algebraic space
 -/
 
 noncomputable section

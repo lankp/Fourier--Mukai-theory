@@ -104,7 +104,7 @@ theorem perf_iff_dbqc_of_representative (hZ : B.Contains (⊤_ Scheme.{u}))
   obtain ⟨hqc, hqs, -, -⟩ := Supported.nonVacuity_affine_univ (affineQuasiSeparatedYoneda B S hS)
     hZ (x.siteObject B S hS X.1) (inferInstanceAs (IsAffine (Spec (.of x.carrier))))
   refine ⟨fun h => ⟨isBounded_of_perf hqc h, perfectQcoh B S hS x.space F h⟩, fun hF => ?_⟩
-  refine proposition_3_12_4_1_unconditional hqc hF hpc fun y => ?_
+  refine perf_of_fibreBounded hqc hF hpc fun y => ?_
   let t := Points.tautological hS x.contained x.toBase
   have ht : DbCoh t.space ((pull t.hom).obj F) := by
     let eF : (pull t.hom).obj F ≅ F :=
@@ -112,7 +112,7 @@ theorem perf_iff_dbqc_of_representative (hZ : B.Contains (⊤_ Scheme.{u}))
         ((BaseChange.pullPushData B S hS).pullId x.space).app F
     exact ⟨⟨Lemma39.isBounded_of_iso eF.symm hF.1, tag08F4 B S hS t.hom F hF.2⟩,
       pseudoCoherentPullback B S hS t.hom F hpc⟩
-  exact ((lemma_3_8_unconditional t.point F hpc).1 ⟨t, rfl, ht⟩ y
+  exact ((exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional t.point F hpc).1 ⟨t, rfl, ht⟩ y
     (Points.pts_fieldSpace_eq hS x.contained x.toBase y.point)).1
 
 /-! ### The bounded locus on an affine chart is open (Stacks 0BYP) -/
@@ -216,7 +216,8 @@ theorem isOpen_setOf_exists_represents_perf_pull (hZ : B.Contains (⊤_ Scheme.{
   obtain ⟨U, hU, z, hz⟩ := exists_chart_at X p
   let T := (SmallEtale.toOver B S hS X.1).obj U
   have hxz : DerivedCategoryB.IsBounded ((pull (chartRepresentative U z).hom).obj E) :=
-    (hdb _).1 ((lemma_3_8_unconditional p E hpc).1 ⟨s, hsp, (hdb s).2 ((hDb s).1 hs)⟩ _ (by
+    (hdb _).1 ((exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional p E hpc).1 ⟨s, hsp, (hdb s).2
+        ((hDb s).1 hs)⟩ _ (by
       rw [← hz]
       exact chartRepresentative_represents U z))
   obtain ⟨f, hf, hfz⟩ := exists_basicOpen_isBounded U E hEq hpc hEb.1.1 z hxz
@@ -249,11 +250,11 @@ theorem perfectLocus_eq_forall (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebrai
       ⟨fun h => ⟨h, pseudoCoherentPullback B S hS s.hom E hpc⟩, fun h => h.1⟩
   ext p
   simp only [Set.mem_ofPred_eq, hD]
-  exact lemma_3_8_unconditional p E hpc
+  exact exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional p E hpc
 
 /-- **Non-vacuity of Lemma 6.7**: on every Noetherian algebraic space `X`, `E = 0` lies in
 `D^b_coh(X)`; a Noetherian algebraic space exists (the base space of an affine Noetherian `S`,
-`nonVacuity_lemma_3_7_unconditional`). -/
+`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`). -/
 theorem isOpen_setOf_exists_represents_perf_pull_nonVacuity (X : AlgebraicSpaces B S hS) : DbCoh X
     (0 : D B S hS X) :=
   ⟨Dbqc_of_isZero (isZero_zero _), IsPseudoCoherent_of_isZero (isZero_zero _)⟩

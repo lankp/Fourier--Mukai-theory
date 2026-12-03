@@ -9,26 +9,46 @@ import SpacesVerified.BaseChangeAdjoints.Lemma92
 /-!
 # GL26 Propositions 9.3, 9.6 and Lemma 9.5 with the paper's hypotheses, unconditional
 
-Guisado Villalgordo–Lank (GL26), §9:
+Guisado Villalgordo–Lank (GL26), §9: Propositions 9.3 and 9.6, Corollary 9.4 and Lemma 9.5, with
+every premise proved.
 
-* `exists_adjunction_rightAdjointKernel` (**Proposition 9.3 (1)**, `prop:right_adjoint_pullback1`);
+## Main results
+
+* `exists_adjunction_rightAdjointKernel` (**Proposition 9.3 (1)**,
+  `prop:right_adjoint_pullback1`);
 * `rightAdjointKernel_baseChange` (**Proposition 9.3 (2)**, `prop:right_adjoint_pullback2`);
 * `dbCoh_obj_of_rightAdjointKernel`, `exists_adjunction_dbCoh_rightAdjointKernel` (**Corollary
   9.4**, `cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`: `Φ_{K^r}` restricts
-  to `D^b_coh`, and `Φ_K ⊣ Φ_{K^r}` on `D^b_coh`), from Proposition 9.3 (1) and
-  `rightAdjointPreservesDbCoh_unconditional`;
+  to `D^b_coh`, and `Φ_K ⊣ Φ_{K^r}` on `D^b_coh`);
 * `exists_adjunction_leftAdjointKernel` (**Lemma 9.5**, `lem:left_adjoint`);
 * `leftAdjointKernel_baseChange` (**Proposition 9.6**, `prop:left_adjoint_pullback`).
 
-They are the theorems of the same names in `Spaces/BaseChangeAdjoints/Proposition93AsStated.lean`
+## Implementation notes
+
+Corollary 9.4 follows from Proposition 9.3 (1) and `rightAdjointPreservesDbCoh_unconditional`.
+They are the theorems of the same names in
+`Spaces/BaseChangeAdjoints/Proposition93AsStated.lean`
 (statements and rendering there), with every premise proved: Lemma 9.2
-(`isIso_relativeDualBaseChange_unconditional`), Proposition 6.2 (`proposition_6_2_unconditional`),
+(`isIso_relativeDualBaseChange_unconditional`), Proposition 6.2
+(`isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional`),
 Lemma 4.4
-(`lemma_4_4_unconditional`), Lemma 5.15 (`Duality.upperShriekPreservesDplusCohStatement_holds`),
+(`quasiAffinePushReflectsBoundedStatement_unconditional`), Lemma 5.15
+(`Duality.upperShriekPreservesDplusCohStatement_holds`),
 Lemma 5.3 (3)
-(`lemma_5_3_pseudoCoherentStatement_unconditional`), and every tagged input.  Non-vacuity: Setup
+(`isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional`), and every tagged input.
+Non-vacuity: Setup
 2.20 with `S' = T = h_S` affine Noetherian, `f₁ = f₂ = t = 𝟙` and `K = 0`
 (`setup_hypotheses_satisfiable_unconditional`).
+
+## References
+
+* GL26, §9: Proposition 9.3 (`prop:right_adjoint_pullback1`, `prop:right_adjoint_pullback2`),
+  Corollary 9.4, Lemma 9.5 (`lem:left_adjoint`), Proposition 9.6 (`prop:left_adjoint_pullback`);
+  Lemmas 4.4, 5.3, 5.15, 9.2, Proposition 6.2, Setup 2.20.
+
+## Tags
+
+Fourier–Mukai transform, integral transform, adjoint kernel, base change, algebraic space
 -/
 
 noncomputable section
@@ -66,9 +86,10 @@ theorem exists_adjunction_rightAdjointKernel :
     (hcounit := openImmersionCounit B S hS) (hres := etaleRestrictionSupport B S hS)
     (hEDS := edsOfComplSubset B S hS) (h08GGu := tag08GGUnit B S hS)
     (hdisj := pullbackDisjoint B S hS) (h0AFJ := tag0AFJ B S hS) (h08FA := tag08FA B S hS)
-    (h0E55 := tag0E55 B S hS) (h62 := proposition_6_2_unconditional B S hS)
+    (h0E55 := tag0E55 B S hS) (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional
+        B S hS)
     (h515 := fun hZ => upperShriekPreservesDplusCohStatement_holds hZ) (h53 :=
-        lemma_5_3_pseudoCoherentStatement_unconditional)
+        isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional)
 
 /-- **Proposition 9.3 (2)** (`prop:right_adjoint_pullback2`), unconditional: for `t` quasi-affine,
 `(K^r)_T ≅ (K_T)^r`, this complex is bounded pseudo-coherent, and `Φ_{K_T} ⊣ Φ_{K_T^r}` on `D_qc`
@@ -95,11 +116,12 @@ theorem rightAdjointKernel_baseChange :
     (h0E55 := tag0E55 B S hS) (h08IR := tag08IR B S hS) (hA := compIsoAgree B S hS)
     (h073B2 := tag073BTwo B S hS) (htor := torIndependentOfFlat B S hS)
     (hsymm := torIndependentSymm B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h92 := isIso_relativeDualBaseChange_unconditional B S hS) (h62 := proposition_6_2_unconditional
+    (h92 := isIso_relativeDualBaseChange_unconditional B S hS) (h62 :=
+        isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional
         B S hS)
-    (h44 := fun hZ => lemma_4_4_unconditional hZ) (h515 := fun hZ =>
+    (h44 := fun hZ => quasiAffinePushReflectsBoundedStatement_unconditional hZ) (h515 := fun hZ =>
         upperShriekPreservesDplusCohStatement_holds hZ)
-    (h53 := lemma_5_3_pseudoCoherentStatement_unconditional)
+    (h53 := isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional)
 
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`), the
 restriction: let `f_i : Y_i ⟶ S'` be proper flat with `S'` Noetherian and
@@ -197,9 +219,9 @@ theorem exists_adjunction_leftAdjointKernel :
     (hdisj := pullbackDisjoint B S hS) (h0AFJ := tag0AFJ B S hS) (h08FA := tag08FA B S hS)
     (h0E55 := tag0E55 B S hS) (h09JB := tag09JB B S hS) (hGEt := perfectTensorGE B S hS)
     (hpt := perfectTensorPseudoCoherent B S hS) (h0GFD := tag0GFD B S hS)
-    (h62 := proposition_6_2_unconditional B S hS) (h515 := fun hZ =>
-        upperShriekPreservesDplusCohStatement_holds hZ)
-    (h53 := lemma_5_3_pseudoCoherentStatement_unconditional)
+    (h62 := isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional B S hS) (h515 := fun hZ
+        => upperShriekPreservesDplusCohStatement_holds hZ)
+    (h53 := isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional)
 
 /-- **Proposition 9.6** (`prop:left_adjoint_pullback`), unconditional: for `t` quasi-affine,
 `(K^ℓ)_T ≅ (K_T)^ℓ`, this complex is bounded pseudo-coherent, and `Φ_{K_T^ℓ} ⊣ Φ_{K_T}` on `D_qc`
@@ -226,10 +248,11 @@ theorem leftAdjointKernel_baseChange :
     (hpt := perfectTensorPseudoCoherent B S hS) (h0GFD := tag0GFD B S hS) (h08IR := tag08IR B S hS)
     (hA := compIsoAgree B S hS) (h073B2 := tag073BTwo B S hS) (htor := torIndependentOfFlat B S hS)
     (hsymm := torIndependentSymm B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h92 := isIso_relativeDualBaseChange_unconditional B S hS) (h62 := proposition_6_2_unconditional
+    (h92 := isIso_relativeDualBaseChange_unconditional B S hS) (h62 :=
+        isRelativelyPerfect_iff_isQuasiPerfect_and_dbCoh_unconditional
         B S hS)
-    (h44 := fun hZ => lemma_4_4_unconditional hZ) (h515 := fun hZ =>
+    (h44 := fun hZ => quasiAffinePushReflectsBoundedStatement_unconditional hZ) (h515 := fun hZ =>
         upperShriekPreservesDplusCohStatement_holds hZ)
-    (h53 := lemma_5_3_pseudoCoherentStatement_unconditional)
+    (h53 := isPseudoCoherentSheafHomObjUpperTimesStatement_unconditional)
 
 end RelativeFM.SpacesVerified.BaseChangeAdjoints

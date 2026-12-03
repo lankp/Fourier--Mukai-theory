@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Conservative
 import SpacesVerified.Discharge
@@ -17,19 +20,8 @@ import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherentCohomologyUnconditi
 # Locality of perfectness over algebraic spaces, unconditional: GL26 Lemmas 3.5, 3.7, 3.8
 
 Guisado Villalgordo–Lank (GL26), §3.  The five tagged inputs of
-`Spaces/PerfectLocality/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
-(commit `f56a316`):
-
-| input | Stacks | proved by (`AlgebraicGeometry.Space.`) |
-|---|---|---|
-| `PerfectEtaleCoveringInput` | 08G5, 04LX | `isPerfect_of_isEtaleCovering` |
-| `PseudoCoherentPullbackInput` | 08H4 | `isPseudoCoherent_smallEtaleDerivedModulePullback` |
-| `Tag0DL1Input` | 0DL1 | `isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering` |
-| `FpqcOfFlatSurjectiveInput` | 03MQ | `isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective` |
-| `Tag08JLInput` | 08JL | `derivedCategoryB_of_isPseudoCoherent_unconditional` |
-
-`Tag0DL1Input` and `FpqcOfFlatSurjectiveInput` state AxiomMath's theorems with the index universe
-set to `0`; the discharges are AxiomMath's theorems at that universe.
+`Spaces/PerfectLocality/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they
+name (commit `f56a316`).
 
 Then **Lemma 3.5** (`lem:perf_pullback_characterize`; its second claim is
 `perf_of_perf_pull_of_etale_surjective`), **Lemma 3.7**
@@ -38,10 +30,56 @@ Then **Lemma 3.5** (`lem:perf_pullback_characterize`; its second claim is
 (`lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class`) with every input proved; the
 statements are those of `Spaces/PerfectLocality/`.
 
-**Proposition 3.12**, (5) ⇒ (1) (`proposition_3_12_4some_1_unconditional`, by Lemma 3.8) and
+**Proposition 3.12**, (5) ⇒ (1) (`perf_of_fibreBoundedSome`, by Lemma 3.8) and
 the **last claim** (`perf_of_perf_pull_of_flat_surjective`): for `f` flat and surjective between
 Noetherian algebraic spaces, `Lf^*E` perfect implies `E` perfect.  As in GL26, it is proved by
 Lemmas 3.7 and 2.15 and Proposition 3.12, (5) ⇒ (1).
+
+## Main results
+
+* `perfectEtaleCovering`, `pseudoCoherentPullback`, `tag0DL1`, `fpqcOfFlatSurjective`,
+  `tag08JL`: the five tagged inputs, proved.
+* `perf_iff_exists_isEtalePresentation_perf_pull_unconditional`,
+  `perf_iff_forall_isEtalePresentation_perf_pull_unconditional`: Lemma 3.5, `E` is perfect iff
+  `Ls^*E` is perfect for some (every) étale presentation `s : U ⟶ X`.
+* `perf_of_perf_pull_of_etale_surjective`: Lemma 3.5, second claim.
+* `isPseudoCoherent_pull`, `perf_pull`: Lemma 3.7, first claim (`Lf^*` preserves
+  pseudo-coherence and perfectness).
+* `isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional`: Lemma 3.7, the Noetherian case, as
+  an equivalence.
+* `isPseudoCoherent_of_pull_of_flat_surjective`: Lemma 3.7, second claim.
+* `exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional`: Lemma 3.8.
+* `perf_of_fibreBoundedSome`: Proposition 3.12, (5) ⇒ (1).
+* `perf_of_perf_pull_of_flat_surjective`: Proposition 3.12, last claim.
+
+## Implementation notes
+
+The inputs and the declarations that prove them (in `AlgebraicGeometry.Space.`):
+
+* `PerfectEtaleCoveringInput` (Stacks 08G5, 04LX): `isPerfect_of_isEtaleCovering`;
+* `PseudoCoherentPullbackInput` (Stacks 08H4):
+  `isPseudoCoherent_smallEtaleDerivedModulePullback`;
+* `Tag0DL1Input` (Stacks 0DL1):
+  `isPseudoCoherentFrom_iff_forall_derivedPullback_of_isFpqcCovering`;
+* `FpqcOfFlatSurjectiveInput` (Stacks 03MQ):
+  `isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective`;
+* `Tag08JLInput` (Stacks 08JL): `derivedCategoryB_of_isPseudoCoherent_unconditional`.
+
+`Tag0DL1Input` and `FpqcOfFlatSurjectiveInput` state AxiomMath's theorems with the index universe
+set to `0`; the discharges are AxiomMath's theorems at that universe.
+
+Non-vacuity: `perf_iff_exists_isEtalePresentation_perf_pull_unconditional_nonVacuity`,
+`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, §3 (Lemmas 3.5, 3.7, 3.8, Proposition 3.12; Lemma 2.15).
+* Stacks Project, Tags 03MQ, 04LX, 08G5, 08H4, 08JL, 0DL1.
+
+## Tags
+
+perfect complex, pseudo-coherent, étale local, fpqc descent, algebraic spaces
 -/
 
 noncomputable section
@@ -99,7 +137,8 @@ quasi-separated, `E` is perfect iff `Ls^*E` is perfect for some étale presentat
 (`Spaces.PerfectLocality.perf_iff_exists_isEtalePresentation_perf_pull` with 08G5 and 08H6 proved).
 -/
 @[paper GL26 "lem:perf_pullback_characterize" "(first claim)"]
-theorem lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+theorem perf_iff_exists_isEtalePresentation_perf_pull_unconditional (hZ : B.Contains (⊤_
+    Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (E : D B S hS X) :
     Spaces.Perf X E ↔ ∃ (U : AlgebraicSpaces B S hS) (s : U ⟶ X),
@@ -110,7 +149,8 @@ theorem lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : Algebra
 
 /-- **Lemma 3.5** (`lem:perf_pullback_characterize`), the "every presentation" form,
 unconditional. -/
-theorem lemma_3_5_forall_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem perf_iff_forall_isEtalePresentation_perf_pull_unconditional (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.1)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (E : D B S hS X) :
     Spaces.Perf X E ↔ ∀ (U : AlgebraicSpaces B S hS) (s : U ⟶ X),
@@ -159,7 +199,8 @@ algebraic spaces and `E ∈ D_qc(X)`, `E` is pseudo-coherent iff `Lf^*E` is
 claim of Lemma 3.7 in general (`f` flat, surjective and quasi-compact) is
 `PerfectLocality.isPseudoCoherent_of_isPseudoCoherent_pull`. -/
 @[paper GL26 "lem:pseudocoherence_affine_faithfully_flat_cover" "Noetherian, as an equivalence"]
-theorem lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+theorem isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    {X Y : AlgebraicSpaces B S hS}
     (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y) (f : Y ⟶ X) (hf : IsFlatHom f)
     (hs : IsSurjective B S hS f.hom) (E : D B S hS X) (hE : Spaces.Dqc X E) :
     IsPseudoCoherent X E ↔ IsPseudoCoherent Y ((pull f).obj E) :=
@@ -187,7 +228,8 @@ unconditional: for `E` pseudo-coherent and a point `p`, `Li^*E ∈ D^b_coh` for 
 (`Spaces.PerfectLocality.exists_dbCoh_pull_iff_forall_dbCoh_pull` with its inputs proved).
 -/
 @[paper GL26 "lem:pullback_is_perfect_iff_for_some_or_all_in_equivalence_class"]
-theorem lemma_3_8_unconditional {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D B S hS X)
+theorem exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional {X : AlgebraicSpaces B S hS} (p : Pts
+    X) (E : D B S hS X)
     (hE : IsPseudoCoherent X E) :
     (∃ i : Representative X, i.Represents p ∧ DbCoh i.space ((pull i.hom).obj E)) ↔
       ∀ t : Representative X, t.Represents p → DbCoh t.space ((pull t.hom).obj E) :=
@@ -202,13 +244,13 @@ theorem lemma_3_8_unconditional {X : AlgebraicSpaces B S hS} (p : Pts X) (E : D 
 unconditional: for `X` quasi-compact and `E ∈ D^b_qc(X)` pseudo-coherent, if every point of `X`
 has a representative `i` with `Li^*E ∈ D^b_qc(Spec k)`, then `E` is perfect.  As in GL26: Lemma
 3.8 gives (5) ⇒ (4), and (4) ⇒ (1) holds for quasi-compact `X`
-(`proposition_3_12_4_1_unconditional`). -/
-theorem proposition_3_12_4some_1_unconditional {X : AlgebraicSpaces B S hS}
+(`perf_of_fibreBounded`). -/
+theorem perf_of_fibreBoundedSome {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.1) {E : D B S hS X} (hE : Dbqc X E)
     (hpc : IsPseudoCoherent X E) (h : Perfectness.FibreBoundedSome X E) : Spaces.Perf X E := by
-  refine proposition_3_12_4_1_unconditional hXqc hE hpc fun x => ?_
+  refine perf_of_fibreBounded hXqc hE hpc fun x => ?_
   obtain ⟨i, hi, hib⟩ := h x.point
-  exact ((lemma_3_8_unconditional x.point E hpc).1
+  exact ((exists_dbCoh_pull_iff_forall_dbCoh_pull_unconditional x.point E hpc).1
     ⟨i, hi, hib, pseudoCoherentPullback B S hS i.hom E hpc⟩ x rfl).1
 
 /-- **Proposition 3.12, last claim** (`prop:perfectness`), unconditional: for a flat surjective
@@ -216,12 +258,13 @@ morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(X)`, if `L
 then `E` is perfect.
 
 GL26's proof: `f` is quasi-compact (Stacks 073B), so `E` is pseudo-coherent by Lemma 3.7
-(`lemma_3_7_unconditional`).  The perfect complex `Lf^*E` on the quasi-compact `Y` has bounded
+(`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional`).  The perfect complex `Lf^*E` on the
+quasi-compact `Y` has bounded
 cohomology (Proposition 3.12, (1) ⇒ (2), applied to `𝒪_Y`), so `E ∈ D^b_qc(X)` by Lemma 2.15
 (`f` flat and surjective).  For `p ∈ |X|`, a point `q ∈ |Y|` with `f(q) = p` and a
 representative `y` of `q` give the representative `f ∘ y` of `p`, and
 `L(f ∘ y)^*E ≅ Ly^*Lf^*E ∈ D^b_qc(Spec k)` (Proposition 3.12, (1) ⇒ (4), on `Y`).  So (5) ⇒ (1)
-(`proposition_3_12_4some_1_unconditional`) shows that `E` is perfect. -/
+(`perf_of_fibreBoundedSome`) shows that `E` is perfect. -/
 @[paper GL26 "prop:perfectness" "(last claim)"]
 theorem perf_of_perf_pull_of_flat_surjective (hZ : B.Contains (⊤_ Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y)
@@ -229,16 +272,17 @@ theorem perf_of_perf_pull_of_flat_surjective (hZ : B.Contains (⊤_ Scheme.{u}))
     (hE : Spaces.Dqc X E) (h : Spaces.Perf Y ((pull f).obj E)) : Spaces.Perf X E := by
   have hpcY : IsPseudoCoherent Y ((pull f).obj E) :=
     RingedSite.isPseudoCoherent_of_isPerfect_general _ h
-  have hpc : IsPseudoCoherent X E := (lemma_3_7_unconditional hZ hX hY f hf hs E hE).2 hpcY
+  have hpc : IsPseudoCoherent X E := (isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional hZ hX
+      hY f hf hs E hE).2 hpcY
   have hbY : Dbqc Y ((pull f).obj E) :=
     Perfectness.dbqc_of_iso ((smallEtaleDerivedTensorProduct B S hS Y).unitIso _)
-      ((proposition_3_12_1_2_unconditional hY.1 h).2 _
+      ((hasFiniteFlatDimension_of_perf_unconditional hY.1 h).2 _
         (Perfectness.dbqc_unitD (structureSheafQcoh B S hS) Y))
   have hb : Dbqc X E := RelPerfect.dbqc_of_dbqc_pull (flatPullbackExact B S hS)
     (flatPullbackSupport B S hS) (supportEmpty B S hS) f hf hs hE hbY
   have hfibY : Perfectness.FibreBounded Y ((pull f).obj E) :=
-    (proposition_3_12_1_iff_4_unconditional hZ hY.1 hY.2.1 hbY hpcY).1 h
-  refine proposition_3_12_4some_1_unconditional hX.1 hb hpc fun p => ?_
+    (perf_iff_fibreBounded hZ hY.1 hY.2.1 hbY hpcY).1 h
+  refine perf_of_fibreBoundedSome hX.1 hb hpc fun p => ?_
   obtain ⟨Q, hQ⟩ := hs p
   obtain ⟨q, rfl⟩ := Quot.exists_rep Q
   let q' : Representative X := q.map B S hS Y.1 f.hom
@@ -251,7 +295,8 @@ theorem perf_of_perf_pull_of_flat_surjective (hZ : B.Contains (⊤_ Scheme.{u}))
 variable (B S hS) in
 /-- **Non-vacuity of Lemma 3.5**, unconditional
 (`Spaces.PerfectLocality.nonVacuity_perf_iff_exists_isEtalePresentation_perf_pull`). -/
-theorem nonVacuity_lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+theorem perf_iff_exists_isEtalePresentation_perf_pull_unconditional_nonVacuity (hZ : B.Contains (⊤_
+    Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     IsQuasiCompactSpace B S hS (baseSpace B S hS).1 ∧
       IsAbsolutelyQuasiSeparated B S hS hZ (baseSpace B S hS).1 ∧
@@ -264,7 +309,8 @@ theorem nonVacuity_lemma_3_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [
 variable (B S hS) in
 /-- **Non-vacuity of Lemma 3.7**, unconditional
 (`Spaces.PerfectLocality.nonVacuity_isPseudoCoherent_iff_isPseudoCoherent_pull`). -/
-theorem nonVacuity_lemma_3_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S]
+theorem isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity (hZ : B.Contains (⊤_
+    Scheme.{u})) [IsAffine S]
     [IsLocallyNoetherian S] :
     IsNoetherianSpace hZ (baseSpace B S hS) ∧ IsFlatHom (𝟙 (baseSpace B S hS)) ∧
       IsSurjective B S hS (𝟙 (baseSpace B S hS) : baseSpace B S hS ⟶ _).hom ∧

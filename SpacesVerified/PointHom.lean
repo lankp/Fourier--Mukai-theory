@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.PerfectFibres
 import StacksFrontier.AlgebraicGeometry.Spaces.FieldFibreDualVanishing
 
@@ -7,10 +10,21 @@ import StacksFrontier.AlgebraicGeometry.Spaces.FieldFibreDualVanishing
 
 The AxiomMath-level step of GL26 **Lemma 3.6** (`lem:61`, Proposition 3.12 (6) ⇒ (1)).
 
-**Theorem** (`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom`).  Let `Y` be a
-quasi-compact algebraic space and `E ∈ D(𝒪_Y)` pseudo-coherent and bounded below.  If for every
+**Theorem** (`isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom`).  Let `Y` be
+a quasi-compact algebraic space and `E ∈ D(𝒪_Y)` pseudo-coherent and bounded below.  If for every
 field-valued point `y : Spec k ⟶ Y` there is `c` with `Hom(Ly^*E, 𝒪_{Spec k}[m]) = 0` for all
 `m ≥ c`, then `E` is perfect.
+
+## Main results
+
+* `isPerfect_of_isPseudoCoherent_of_isGE_of_forall_fieldValuedPoint_hom`: the theorem above.
+* `exists_isZero_homology_extendScalars_residueField_of_forall_fieldValuedPoint_hom`: on an
+  étale chart, the derived fibres of the chart model `P` vanish in low degrees at every prime
+  when `Hom(Ly^*E, 𝒪[m])` vanishes for `m ≫ 0` at every field-valued point.
+* `exists_single_retract_of_not_isZero_homology_of_field`: over a field, the field in degree `n`
+  is a retract of a complex with `Hⁿ ≠ 0`.
+
+## Implementation notes
 
 Proof: on a surjective affine étale chart `h_{Spec A} ⟶ Y`, `E` is modelled by a bounded above
 complex `P` of finite free `A`-modules.  At a prime `𝔮` of `A` with residue field `κ`, the
@@ -24,6 +38,16 @@ the version of AxiomMath's `exists_single_retract_of_not_isZero_homology` in any
 at every prime, and Stacks 068W (as in `SpacesVerified/PerfectFibres.lean`) concludes.
 
 Every step is an AxiomMath theorem (commit `f56a316`); no input.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, Lemma 3.6 (`lem:61`), Proposition 3.12.
+* Stacks Project, Tag 068W.
+
+## Tags
+
+perfect complex, pseudo-coherent, field-valued point, derived fibre, algebraic spaces
 -/
 
 noncomputable section

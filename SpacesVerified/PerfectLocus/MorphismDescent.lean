@@ -15,15 +15,39 @@ import StacksFrontier.AlgebraicGeometry.Spaces.OpenSubspaceImage
 Let `u : X' ⟶ X` be a flat morphism of algebraic spaces, locally of finite presentation, and
 `g : X ⟶ Z` a morphism with `g ∘ u` perfect.  The image of `|X'| → |X|` is open (Stacks 042S),
 so it is the set of points of an open subspace `X₀ ⊆ X`, and `g` restricted to `X₀` is perfect
-(`isPerfect_openSubspaceOfPoints_ι_comp`): perfectness of morphisms of schemes is local on the
-source for the fppf topology (Stacks 069D, AxiomMath's `Perfect.isLocalAtSource_fppfPrecoverage`),
-and the statement for algebraic spaces follows along étale charts.
+(`isPerfect_openSubspaceOfPoints_ι_comp`).
+
+## Main results
+
+* `isPerfect_openSubspaceOfPoints_ι_comp`: for `u` flat and locally of finite presentation and
+  `g ∘ u` perfect, `g` is perfect on the open subspace `X₀ ⊆ X` whose points are the image of `u`.
+* `perfect_of_comp_of_surjective_of_flat`: Stacks 069D for one member: for `g : X' ⟶ X`
+  surjective, flat and locally of finite presentation, a morphism of schemes `f : X ⟶ Y` with
+  `g ≫ f` perfect is perfect.
+
+## Implementation notes
+
+Perfectness of morphisms of schemes is local on the source for the fppf topology (Stacks 069D,
+AxiomMath's `Perfect.isLocalAtSource_fppfPrecoverage`), and the statement for algebraic spaces
+follows along étale charts.
 
 This is the descent used for GL26 Lemma 2.23 (`lem:neeman188`), first part, case (1): in a
 cartesian square of `(Sp/S)_{Noeth,sep,fp}` with `v` flat, `u` is flat and locally of finite
 presentation, `g ∘ u = v ∘ f` is perfect as soon as `f` is, and `u` factors through the open
 subspace of `X` on which `g` is perfect (Neeman, arXiv:1406.7599, uses the open set `U` of
 Theorem 6.10 in the same way).  Nothing is assumed.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, Lemma 2.23 (`lem:neeman188`).
+* A. Neeman, *An improvement on the base-change theorem and the functor f^!*, arXiv:1406.7599,
+  Theorem 6.10.
+* Stacks Project, Tags 042S, 069D.
+
+## Tags
+
+perfect morphism, flat, finite presentation, fppf local, open image, algebraic spaces
 -/
 
 noncomputable section

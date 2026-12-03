@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Coherence
 import SpacesVerified.PerfectLocality
@@ -10,10 +13,25 @@ import StacksFrontier.AlgebraicGeometry.Spaces.CoherentStructureSheaf
 # Non-vacuity of GL26 Lemma 5.3, claim (3)
 
 Guisado Villalgordo–Lank (GL26), **Lemma 5.3** (`lem:quasi-perfect_bounded`), claim (3)
-(`lemma_5_3_pseudoCoherent_unconditional`, `SpacesVerified/QuasiPerfect.lean`) assumes that `Y`
+(`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`, `SpacesVerified/QuasiPerfect.lean`)
+assumes that `Y`
 is Noetherian and that `f^× 𝒪_X` has coherent cohomology.  Here all its hypotheses are exhibited
 at once, for `f = 𝟙` on a Noetherian algebraic space and `E = 0`
-(`lemma_5_3_pseudoCoherent_nonVacuity`):
+(`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc_nonVacuity`).
+
+## Main definitions
+
+* `pushQcIdIso`: `R𝟙_* ≅ 𝟭` on `D_qc(X)`.
+* `upperTimesIdIso`: `𝟙^× ≅ 𝟭` on `D_qc(X)`.
+
+## Main results
+
+* `upperTimes_id_structureSheaf_coh`: `𝟙^× 𝒪_X` has coherent cohomology on a Noetherian
+  algebraic space `X`.
+* `isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc_nonVacuity`: non-vacuity of Lemma
+  5.3, claim (3).
+
+## Implementation notes
 
 * `𝟙^× ≅ 𝟭` on `D_qc(X)`, by uniqueness of right adjoints from `R𝟙_* ≅ 𝟭`
   (`upperTimesIdIso`);
@@ -21,7 +39,16 @@ at once, for `f = 𝟙` on a Noetherian algebraic space and `E = 0`
   coherent on a locally Noetherian algebraic space (Stacks 07UB, AxiomMath's instance
   `isCoherent_structureSheaf`) (`upperTimes_id_structureSheaf_coh`);
 * a Noetherian algebraic space exists: the base space of an affine Noetherian `S`
-  (`nonVacuity_lemma_3_7_unconditional`).
+  (`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`).
+
+## References
+
+* GL26, Lemma 5.3 (`lem:quasi-perfect_bounded`).
+* Stacks Project, tag 07UB.
+
+## Tags
+
+non-vacuity, quasi-perfect, pseudo-coherent, upper cross functor, Noetherian algebraic space
 -/
 
 noncomputable section
@@ -84,11 +111,13 @@ theorem upperTimes_id_structureSheaf_coh {hZ : B.Contains (⊤_ Scheme.{u})}
 
 /-- **Non-vacuity of Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`): on every Noetherian
 algebraic space `X`, `f = 𝟙 X` and `E = 0` satisfy every hypothesis of
-`lemma_5_3_pseudoCoherent_unconditional`: `f` is a morphism of quasi-compact quasi-separated
+`isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc`: `f` is a morphism of quasi-compact
+quasi-separated
 spaces (`QuasiPerfect.isQcqsHom_id`), `E` is `f`-quasi-perfect and pseudo-coherent, and
 `f^× 𝒪_X` has coherent cohomology.  A Noetherian algebraic space exists: the base space of an
-affine Noetherian `S` (`nonVacuity_lemma_3_7_unconditional`). -/
-theorem lemma_5_3_pseudoCoherent_nonVacuity (hZ : B.Contains (⊤_ Scheme.{u}))
+affine Noetherian `S` (`isPseudoCoherent_iff_isPseudoCoherent_pull_unconditional_nonVacuity`). -/
+theorem isPseudoCoherent_sheafHomObj_upperTimes_structureSheafQc_nonVacuity (hZ : B.Contains (⊤_
+    Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : Statements.IsNoetherianSpace hZ X) :
     IsQcqsHom hZ (𝟙 X) ∧ IsQuasiPerfect (𝟙 X) (0 : D B S hS X) ∧
       IsPseudoCoherent X (0 : D B S hS X) ∧

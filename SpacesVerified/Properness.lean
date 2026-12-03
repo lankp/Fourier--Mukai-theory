@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.Discharge
 import SpacesVerified.LP26Inputs
@@ -18,26 +21,46 @@ import StacksFrontier.AlgebraicGeometry.Spaces.PseudoCoherent.PseudoCoherentIffC
 
 Guisado Villalgordo–Lank (GL26), Lemma 5.7 and §6 (`sec:properness`).  The five tagged inputs of
 `Spaces/Properness/Inputs.lean` are proved here by the AxiomMath/Stacks declarations they name
-(commit `f56a316`):
+(commit `f56a316`).  Then, with every input proved, Lemma 5.7, Lemma 6.1 and the forward
+implication of Proposition 6.2 hold.
 
-| input | Stacks | proved by (`AlgebraicGeometry.Space.`) |
-|---|---|---|
-| `Tag08IKInput` | 08IK | `isPseudoCoherent_iff_isCoherent_homology` |
-| `Tag08GKInput` | 08GK | `derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport` |
-| `ProperFiniteTypeSupportInput` | 0CZD, 0CZI | `hasProperSupport_toSheaf_of_isProper` |
-| `CoherentFiniteTypeInput` | 01BV, 07UA | `isFiniteTypeOnSite_of_isCoherentOnSite` |
-| `PerfectTensorPseudoCoherentInput` | 09J9 (2) | `isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect`|
+## Main results
 
-Then, with every input proved:
-
-* **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`) as stated (`gl26_lemma_5_7_unconditional :
-  IsQuasiPerfectOfIsRelativelyPerfectStatement`), with Proposition 3.12, (3) ⇒ (1) (`proposition_3_12_3_1_unconditional`);
-* **Lemma 6.1** (`lem:boundedness_via_coaisle`): `lemma_6_1_unconditional`, and its `D^-` clause
-  `lemma_6_1_minus_unconditional`;
+* `properness08IK`, `properness08GK`, `properFiniteTypeSupport`, `coherentFiniteType`,
+  `perfectTensorPseudoCoherent`: the five tagged inputs, proved.
+* **Lemma 5.7** (`lem:f_perf_implies_perf_preserved`) as stated
+  (`isQuasiPerfect_of_isRelativelyPerfect_unconditional :
+  IsQuasiPerfectOfIsRelativelyPerfectStatement`), with Proposition 3.12, (3) ⇒ (1)
+  (`perf_of_tensorPointBounded`);
+* **Lemma 6.1** (`lem:boundedness_via_coaisle`): `exists_isGE_iff_hom_shift_eq_zero_unconditional`,
+  and its `D^-` clause
+  `exists_isLE_iff_hom_shift_neg_eq_zero_unconditional`;
 * **Proposition 6.2** (`prop:stacky_all_coincide`), forward implication with the boundedness:
-  `proposition_6_2_mp_unconditional`.
+  `isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_unconditional`.
+
+## Implementation notes
+
+The inputs and the declarations that prove them (in `AlgebraicGeometry.Space.`):
+
+* `Tag08IKInput` (Stacks 08IK): `isPseudoCoherent_iff_isCoherent_homology`;
+* `Tag08GKInput` (Stacks 08GK):
+  `derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport`;
+* `ProperFiniteTypeSupportInput` (Stacks 0CZD, 0CZI): `hasProperSupport_toSheaf_of_isProper`;
+* `CoherentFiniteTypeInput` (Stacks 01BV, 07UA): `isFiniteTypeOnSite_of_isCoherentOnSite`;
+* `PerfectTensorPseudoCoherentInput` (Stacks 09J9 (2)):
+  `isPseudoCoherent_smallEtaleDerivedTensor_of_isPerfect`.
 
 The statements are those of `Spaces/Properness/`.
+
+## References
+
+* GL26: Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic spaces*,
+  arXiv:2609.01298, Lemma 5.7, §6 (Lemma 6.1, Proposition 6.2), Proposition 3.12.
+* Stacks Project, Tags 01BV, 07UA, 08GK, 08IK, 09J9, 0CZD, 0CZI.
+
+## Tags
+
+proper morphism, relatively perfect, quasi-perfect, bounded coherent, algebraic spaces
 -/
 
 noncomputable section
@@ -104,8 +127,9 @@ is `f`-perfect then `E` is `f`-quasi-perfect
 (`Spaces.Properness.isQuasiPerfect_of_isRelativelyPerfect` with
 Proposition 3.12, (3) ⇒ (1) and every input proved). -/
 @[paper GL26 "lem:f_perf_implies_perf_preserved"]
-theorem gl26_lemma_5_7_unconditional : IsQuasiPerfectOfIsRelativelyPerfectStatement (B := B) (S := S) (hS := hS) :=
-  isQuasiPerfect_of_isRelativelyPerfect (@proposition_3_12_3_1_unconditional B S hS) (properness08IK
+theorem isQuasiPerfect_of_isRelativelyPerfect_unconditional :
+    IsQuasiPerfectOfIsRelativelyPerfectStatement (B := B) (S := S) (hS := hS) :=
+  isQuasiPerfect_of_isRelativelyPerfect (@perf_of_tensorPointBounded B S hS) (properness08IK
       B S hS)
     (properness08GK B S hS) (properFiniteTypeSupport B S hS) (coherentFiniteType B S hS)
     (perfectTensorPseudoCoherent B S hS) (tag08FA B S hS) (tag08F5 B S hS)
@@ -128,7 +152,7 @@ quasi-separated, `T ⊆ |X|` closed with quasi-compact complement, `G` a compact
 triangulated-subcategory
 instances are those of `SpacesVerified/Supported.lean`). -/
 @[paper GL26 "lem:boundedness_via_coaisle" "(main claim)"]
-theorem lemma_6_1_unconditional (X : AlgebraicSpaces B S hS)
+theorem exists_isGE_iff_hom_shift_eq_zero_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) {T : Set (points B S hS X.1)}
     (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
@@ -145,7 +169,7 @@ bounded above iff `Hom(G[-t], E) = 0` for all `t ≫ 0`
 (`Spaces.Properness.exists_isLE_iff_hom_shift_neg_eq_zero` with
 every input proved). -/
 @[paper GL26 "lem:boundedness_via_coaisle" "(last claim)"]
-theorem lemma_6_1_minus_unconditional (X : AlgebraicSpaces B S hS)
+theorem exists_isLE_iff_hom_shift_neg_eq_zero_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (G : DqcZ X Set.univ) (hGc : IsCompactObject.{u} G) (hGg : IsPaperGenerator G)
@@ -165,12 +189,13 @@ unconditional: for a proper morphism `f : Y ⟶ X` of Noetherian algebraic space
 `f`-perfect `E ∈ D^-_coh(Y)`, `E` is `f`-quasi-perfect and lies in `D^b_coh(Y)`
 (`Spaces.Properness.isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded`
 with every input proved). -/
-theorem proposition_6_2_mp_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_unconditional (hZ : B.Contains (⊤_
+    Scheme.{u}))
     {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hX : IsNoetherianSpace hZ X)
     (hY : IsNoetherianSpace hZ Y) (hf : IsProperHom f) {E : D B S hS Y} (hE : DminusCoh Y E)
     (hrp : Spaces.IsRelativelyPerfect f E) : IsQuasiPerfect f E ∧ DbCoh Y E :=
   isQuasiPerfect_and_dbCoh_of_isRelativelyPerfect_of_perfOfTensorPointBounded
-      (@proposition_3_12_3_1_unconditional B S hS)
+      (@perf_of_tensorPointBounded B S hS)
     (properness08IK B S hS) (properness08GK B S hS) (properFiniteTypeSupport B S hS)
     (coherentFiniteType B S hS) (perfectTensorPseudoCoherent B S hS) (tag08FA B S hS)
     (tag08F5 B S hS) (tag08FABound B S hS) (perfectQcoh B S hS) (tag08IN B S hS)
