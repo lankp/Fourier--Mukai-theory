@@ -176,7 +176,9 @@ Proof (GL26's): at `p`, an affine étale chart `U` with a point `z` over `p`
 morphisms are open on points, AxiomMath's `isOpenMap_pointsMap_of_isEtale`, Stacks 03IR).  Over
 a field, perfect is bounded (`perf_iff_dbqc_of_representative`).
 
-The Noetherian hypothesis `_hN` is not used by the proof. -/
+The Noetherian hypothesis is the manuscript's; GL26's proof uses it only to say that
+`Lπ^*E ∈ D^b_coh(U)`, and the proof here uses of that only that `Lπ^*E` is pseudo-coherent, which
+holds for every pullback of a pseudo-coherent object, so `_hN` is not needed. -/
 @[paper GL26 "lem:perfect_locus_open"]
 theorem lemma_6_7_unconditional (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (_hN : IsNoetherianSpace hZ X) {E : D B S hS X} (hE : DbCoh X E) :

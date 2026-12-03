@@ -186,7 +186,7 @@ for `X` quasi-separated, every étale `u : U' ⟶ X` from an affine object is qu
 Zariski's main theorem (Stacks 082J): `u` is separated (étale out of an affine,
 `isSeparated_of_isEtale_of_isAffine`), locally quasi-finite (étale) and quasi-compact
 (Stacks 073B).  This is the case of Lemma 2.19 that Theorem 4.8 uses; Lemma 2.19 itself (any
-morphism from a quasi-affine scheme) is not proved here. -/
+morphism from a quasi-affine scheme) is `Spaces.Points.lemma_2_19`. -/
 theorem isQuasiAffineHom_of_isEtale_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (U' : BigFppfOver B S hS) (u : AlgebraicGeometry.yonedaSpace B S hS U' ⟶ X)

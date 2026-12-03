@@ -284,9 +284,8 @@ variable {X'' X' X Y'' Y' Y : Sp B S hS hZ} {g' : X'' ⟶ X'} {g : X' ⟶ X} {h'
 
 /-- **Lemma 7.21 (1)** (`lem:tor-independence_pastes`), unconditional: if the two
 squares of a horizontal pasting of algebraic spaces are fibered and Tor independent, so is the
-outer rectangle (`Spaces.Mates.isPullback_and_torIndep_vert_comp` with Lemma 7.20, (1) ⟹ (3) and its
-inputs
-proved). -/
+outer rectangle (`Spaces.Mates.isPullback_and_torIndep_vert_comp` with Lemma 7.20, (1) ⟹ (3) and
+its inputs proved). -/
 @[paper GL26 "lem:tor-independence_pastes"]
 theorem isPullback_and_torIndep_vert_comp_unconditional
     (sl : IsPullback g'.hom f''.hom f'.hom h'.hom) (sr : IsPullback g.hom f'.hom f.hom h.hom)

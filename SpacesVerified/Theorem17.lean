@@ -30,10 +30,10 @@ S4 `serreVanishing` and S5 `structureEndPullback`), and the field-point statemen
 `fieldPointCoherentFree`).  The hypothesis is satisfiable
 (`isEllipticFibration_nonVacuity`: the Weierstrass curve `y² = x³ - x` over `Spec ℚ`).
 
-The proof deviates from GL26 as
-`Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre` does (recorded
-at
-`isEquivalenceOn_transformOver_diagIdeal_unconditional`).
+The proof is GL26's, as recorded at
+`Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`
+(`Spaces/Elliptic/Theorem17.lean`): the reduction to the fibres over closed points by
+Theorem 10.13, and the spherical twist on the fibre (`Spaces/Elliptic/EllipticFibre.lean`).
 -/
 
 noncomputable section
@@ -57,9 +57,9 @@ theorem ellipticFibreStatement : Spaces.Elliptic.EllipticFibreStatement B S hS :
 (`Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre` with every
 premise and input proved; module docstring).
 
-The differences from the paper's proof are those recorded at
-`Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`
-(`Spaces/Elliptic/Theorem17.lean`) and in `Spaces/Elliptic/EllipticFibre.lean`. -/
+The proof is GL26's
+(`Elliptic.isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`,
+`Spaces/Elliptic/Theorem17.lean`; the fibre statement in `Spaces/Elliptic/EllipticFibre.lean`). -/
 @[paper GL26 "thm:elliptic_fibration_autoequivalence"]
 theorem isEquivalenceOn_transformOver_diagIdeal_unconditional :
     Spaces.Statements.EllipticFibrationAutoequivalenceStatement B S hS :=

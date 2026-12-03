@@ -22,8 +22,14 @@ AxiomMath's `schemePointRepresentative T₀ p` (`Spec κ(p) ⟶ X`, `X.fromSpecR
 
 ## Proof
 
-The proof differs from GL26's (which passes to the stalks `E_p` and uses Stacks 068W) and uses
-Proposition 3.12 instead:
+Deviation (proof): GL26 reduces to the small Zariski site (Stacks 071Q) and proves the converse at
+the stalks: for a closed point `p`, `E_p ⊗^L Ri'_*𝒪_{Spec κ(p)} ∈ D^b_coh(𝒪_{X,p})` (through
+`Spec κ(p) ⟶ Spec 𝒪_{X,p} ⟶ X`), so `E_p` is perfect, and perfectness at the stalks at closed
+points gives `E` perfect (Stacks 068W).  The Lean proof stays on the small étale site and uses
+Lemma 3.3 and Proposition 3.12, (4, some closed point) ⟹ (1), instead (below).  Missing to follow
+GL26: the stalk at a point of a Noetherian scheme on `D(𝒪)` with its compatibility with `⊗^L`
+and `Ri_*`, the local criterion (`E_p ⊗^L κ(p)` bounded ⟹ `E_p` perfect) and Stacks 068W in this
+setting; alternatively the manuscript may take the route below, as it did for Lemma 6.7.
 
 * (⟹) `E` perfect has finite flat dimension, so `E ⊗^L Ri_*𝒪 ∈ D^b_qc(X)` (Proposition 3.12,
   (1) ⟹ (2) ⟹ (3)); it is pseudo-coherent as the tensor product of a perfect and a pseudo-coherent
