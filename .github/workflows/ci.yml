@@ -5,9 +5,8 @@ name: CI
 #   * a Lake build against Mathlib's olean cache (`lake exe cache get`), and
 #   * an independent check of the *statements* the project claims.
 #
-# Both used to be separate jobs.  They are one job now: the statement check
-# needs exactly the oleans the build produces, so a second job only bought a
-# second `lake update` and a second Mathlib cache fetch.
+# Both run in one job: the statement check needs exactly the oleans the build
+# produces.
 
 on:
   push:
@@ -51,15 +50,11 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      # `lake update` is kept even though `lake-manifest.json` is committed and
-      # already pins the resolution.  It is not doing resolution work here: it is
-      # what clones Mathlib, about 70s.  Dropping it moved that clone inside
-      # `lake exe cache get`, which then cost 119s on top of the cache restore:
-      # run 13 took 265s against run 12's 157s with this step present.  Measured,
-      # then reverted; see results/VERIFICATION.md.
+      # `lake-manifest.json` pins the resolution; `lake update` clones Mathlib
+      # (about 70s), which is cheaper here than leaving the clone to
+      # `lake exe cache get` (results/VERIFICATION.md).
       - name: Resolve dependencies
         run: lake update
-
 
       # Two caches: the project's own oleans, and the dependency build
       # directories that `lake exe cache get` would otherwise repopulate from
@@ -104,13 +99,19 @@ jobs:
           python3 scripts/check_renames.py --self-test
           python3 scripts/tags.py --self-test
 
-      # Advisory while the tree is brought up to Mathlib's linter standard; the
-      # statement check above is the blocking quality gate.
-      - name: Declaration and style linters (advisory)
+      # Advisory: the older layer `FourierMukai/Scheme/` does not meet Mathlib's
+      # linter standard, so these steps report without failing the run.  They are
+      # separate steps so that the style linter runs whatever the declaration
+      # linter finds; the statement check above is the blocking quality gate.
+      - name: Declaration linter (advisory)
         continue-on-error: true
-        run: |
-          lake exe runLinter
-          lake exe lint-style
+        run: lake exe runLinter
+        env:
+          LAKE_NO_CACHE: "1"
+
+      - name: Style linter (advisory)
+        continue-on-error: true
+        run: lake exe lint-style
         env:
           LAKE_NO_CACHE: "1"
 
