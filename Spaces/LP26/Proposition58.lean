@@ -25,9 +25,11 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26), §5:
 ## Proof (LP26's)
 
 Fix `S`.  The open–closed recollement `D_{qc,|U| ∩ S}(U) → D_{qc,S}(X) → D_{qc,S ∩ T}(X)`,
-`T = |X| ∖ |U|` (GL26 Lemma A.4, `lemma_A_4`).  The left term is weakly approximable because `U`
+`T = |X| ∖ |U|` (GL26 Lemma A.4, `exists_recollement_dqcZ_of_isOpenImmersion`).  The left term is
+weakly approximable because `U`
 satisfies W.A. (`|U| ∖ (|U| ∩ S)` is quasi-compact, `CompactComplPreimageInput`); the right term
-is equivalent to `D_{qc,f⁻¹(S ∩ T)}(Y)` (GL26 Lemma A.6, `lemma_A_6`), which is weakly
+is equivalent to `D_{qc,f⁻¹(S ∩ T)}(Y)` (GL26 Lemma A.6, `isIso_edsAdj_unit_counit_and_tExact`),
+which is weakly
 approximable because `Y` does, and weak approximability is invariant under triangulated
 equivalences (`SumUniverse.satisfiesPaperWA_iff_of_equivalence`).  `D_{qc,S}(X)` has a compact
 generator `G'` (Stacks 0AEC, 0AED) with `Hom(G', G'[n]) = 0` for `n ≫ 0` (LP26 Lemma 5.6,
@@ -64,7 +66,8 @@ terms.  This is `satisfiesStandardWA_of_isElementaryDistinguishedSquare`
 
 ## Assumptions
 
-The tagged AxiomMath inputs of `lemma_A_4`, `lemma_A_6`,
+The tagged AxiomMath inputs of `exists_recollement_dqcZ_of_isOpenImmersion`,
+`isIso_edsAdj_unit_counit_and_tExact`,
 `exists_hom_shift_eq_zero_of_isCompactObject_dqcZ` and `Tag073BInput`, `Tag0AECInput`,
 `Tag0AEDInput` (all named in the hypotheses); for non-vacuity also `SupportEmptyInput`,
 `EDSTopInput`, `OpenSubspaceQuasiCompactInput`; nothing else.
@@ -149,7 +152,8 @@ variable {U X : AlgebraicSpaces B S hS} [(qcohDerived U).IsTriangulated]
   (R : Recollement (DqcZ U (pointsMap B S hS U.1 j.hom ⁻¹' W)) (DqcZ X W)
     (DqcZ X (W ∩ (Set.range (pointsMap B S hS U.1 j.hom))ᶜ)))
 
-/-- In the recollement of GL26 Lemma A.4 (`lemma_A_4`) for an open immersion `j`,
+/-- In the recollement of GL26 Lemma A.4 (`exists_recollement_dqcZ_of_isOpenImmersion`) for an open
+immersion `j`,
 `i^* = Lj^*` preserves the standard aisles: `j` is flat.  (Proofs of LP26 Proposition 5.8 and of
 GL26 Lemma A.8, the first step of the bound `eq:i_shriek_right_amplitude`.) -/
 theorem standardTStructure_le_iStar_of_le (hj : IsOpenImmersion B S hS j.hom)
@@ -165,7 +169,8 @@ theorem standardTStructure_le_iStar_of_le (hj : IsOpenImmersion B S hS j.hom)
   exact fun i hi => isZero_homology_pull_of_isEtale j (isEtale_of_isOpenImmersion B S hS hj) _ i
     (hE i hi)
 
-/-- In the recollement of GL26 Lemma A.4 (`lemma_A_4`), `i_* = Rj_*` has amplitude `r` for the
+/-- In the recollement of GL26 Lemma A.4 (`exists_recollement_dqcZ_of_isOpenImmersion`),
+`i_* = Rj_*` has amplitude `r` for the
 standard `t`-structures as soon as `Rj_* D^{≤ 0}_qc(U) ⊆ D^{≤ r}(X)` (LP26 Lemma 5.7; Lipman,
 Proposition 3.9.2): `Rj_* D^{≤ n}_{qc,|U| ∩ W}(U) ⊆ D^{≤ n + r}_{qc,W}(X)` for every `n`, since
 `Rj_*` commutes with the shift.  (Proofs of LP26 Proposition 5.8 and of GL26 Lemma A.8, the
@@ -189,7 +194,8 @@ theorem standardTStructure_le_iLower_of_le {r : ℤ}
   have := ((standardTStructure X W).le_iff_isLE _ _).1 h2
   exact ((standardTStructure X W).isLE_of_shift (R.iLower.obj M) (n + r) n r (by omega)).le
 
-/-- In the recollement of GL26 Lemma A.4 (`lemma_A_4`), `j_!` is the natural inclusion
+/-- In the recollement of GL26 Lemma A.4 (`exists_recollement_dqcZ_of_isOpenImmersion`), `j_!` is
+the natural inclusion
 `D_{qc,Z ∩ W}(X) ⊆ D_{qc,W}(X)` (the functor `i_*` of the proof of GL26 Lemma A.8): it preserves
 and reflects the standard aisles. -/
 theorem standardTStructure_le_jShriek_iff (eJ : R.jShriek ⋙ ιZ X W ≅ ιZ X _) (n : ℤ)
@@ -244,7 +250,8 @@ theorem satisfiesWA_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S
   have hjqc : IsQuasiCompact B S hS j.hom := h073B hZ X.2 hXqs hUqc j.hom
   let T := (Set.range (pointsMap B S hS (edsOpenSpace hsq).1 j.hom))ᶜ
   -- the recollement (GL26 Lemma A.4)
-  have hR := lemma_A_4 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC h0AED
+  have hR := exists_recollement_dqcZ_of_isOpenImmersion h08FA h08F4 h0AFJ hpb hdisj hres hcounit
+      hperf h08F3 hsum h0AEC h0AED
     h079Q h0A8G hRAC hqcs hcpt hZ hXqc hXqs j hj hjqc W hW hWc
   let R := hR.choose
   -- the left term
@@ -263,7 +270,8 @@ theorem satisfiesWA_of_isElementaryDistinguishedSquare (h08FA : Tag08FAInput B S
   have hVW : SumUniverse.SatisfiesPaperWA.{u} (DqcZ (edsEtaleSpace hsq) (edsW hsq (W ∩ T))) :=
     hY _ (hWT.preimage (continuous_pointsMap B S hS (edsEtaleMap hsq).hom))
       (hcpt hZ (edsEtaleMap hsq) hVqc hXqs (W ∩ T) hWT hWTc)
-  have hA6 := lemma_A_6_aux h08FA h08F4 h0AFJ hpb h08GGu h08GGc h073B h073B2 hsq hZ hXqs hVqc hVqs
+  have hA6 := isIso_edsAdj_unit_counit_and_preserves_isLE_isGE h08FA h08F4 h0AFJ hpb h08GGu h08GGc
+      h073B h073B2 hsq hZ hXqs hVqc hVqs
     (W ∩ T) hWT Set.inter_subset_right
   let adj := edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs (W ∩ T) hWT
   have := hA6.1

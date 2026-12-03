@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.BetaPasting
 
 /-!
@@ -14,7 +17,7 @@ right adjoints `f^×` of `Rf_*`.  Mathlib only; nothing is assumed.
 (`PullPushData.beta`), defined for squares with invertible `^*`-`_*` base change map `θ_□`.
 
 * `beta_vert_comp_app`: Lemma 7.21 (2) (`lem:upper_star_upper_cross_pastes_horizontally`,
-  `lemma_7_21_beta`) on components: for a horizontal pasting,
+  `beta_vert_comp`) on components: for a horizontal pasting,
   `β_rect(E) = (β_l(Lh^*E)) ∘ L(g')^*(β_r(E))` up to the pseudofunctoriality isomorphisms.
 * `isIso_beta_vert_comp_app`: if `β_r(E)` and `β_l(Lh^*E)` are invertible, so is `β_rect(E)`.
 * `isIso_map_beta_app_of_vert_comp`: if `β_rect(E)` and `β_l(Lh^*E)` are invertible, so is
@@ -61,7 +64,7 @@ theorem beta_vert_comp_app (E : P.obj Y) :
     (P.beta (sl.vert_comp sr) cf cf'').app E =
       (P.pullComp g' g).hom.app (Cf.obj E) ≫ (P.pull g').map ((P.beta sr cf cf').app E) ≫
         (P.beta sl cf' cf'').app ((P.pull h).obj E) ≫ Cf''.map ((P.pullComp h' h).inv.app E) := by
-  rw [P.lemma_7_21_beta sl sr cf cf' cf'']
+  rw [P.beta_vert_comp sl sr cf cf' cf'']
   simp
 
 /-- If `β_r(E)` and `β_l(Lh^*E)` are invertible, so is `β_rect(E)`. -/

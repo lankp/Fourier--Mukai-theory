@@ -21,8 +21,6 @@ closed under small coproducts, extensions and direct summands.  The second part
 is proved here in the stronger form where only the coproduct closure needs
 compactness.
 
-Found by a member of the Ultramath run `smwufzlp4` (direction D4).
-
 ## Main definitions
 
 * `RelativeWeakApprox.homZeroLeft`: Objects `X` for which every morphism `X ⟶ Y` is zero.

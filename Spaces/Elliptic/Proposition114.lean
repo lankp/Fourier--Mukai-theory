@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.DiagonalIdeal
 import Spaces.Kernels.Diagonal
 import Spaces.Statements.NonVacuity
@@ -21,9 +24,10 @@ spaces.  Then `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`, where
 `t'` is `Statements.cubeMap f f t` (Setup 2.20 with `Y₁ = Y₂ = Y`), and `L(t')^*K` is
 `Statements.baseChangeKernel f f t K`; `𝓘_{Δ_f}` is `diagIdeal f = C_f[-1]`
 (`Spaces/Elliptic/DiagonalIdeal.lean`), isomorphic for `f` proper to the ideal sheaf of `Δ_f` in
-degree zero (`nonempty_diagIdeal_iso`); `proposition_11_4_idealSheaf` is the statement for the
+degree zero (`nonempty_diagIdeal_iso`); `nonempty_baseChangeKernel_idealSheaf_iso` is the statement
+for the
 ideal sheaf itself.  The statement is an isomorphism `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`
-(`Nonempty`), as in the paper; `proposition_11_4_cone_of` is the same for `C_f`.
+(`Nonempty`), as in the paper; `nonempty_baseChangeKernel_diagCone_iso` is the same for `C_f`.
 
 ## Proof (GL26's)
 
@@ -37,8 +41,9 @@ separated); so the base change morphism `L(t')^*R(Δ_f)_*𝒪_Y ⟶ R(Δ_{f'})_*
 (`nonempty_pull_structureCone_iso`), the two inner morphisms are isomorphisms, hence so is
 `L(t')^*𝓘_{Δ_f} ⟶ 𝓘_{Δ_{f'}}`.
 
-The statement as printed is `proposition_11_4_idealSheaf` (for the ideal sheaf in degree zero);
-`proposition_11_4_of` is the same for `𝓘_{Δ_f} = C_f[-1]`.
+The statement as printed is `nonempty_baseChangeKernel_idealSheaf_iso` (for the ideal sheaf in
+degree zero);
+`nonempty_baseChangeKernel_diagIdeal_iso` is the same for `𝓘_{Δ_f} = C_f[-1]`.
 
 ## Inputs
 
@@ -111,7 +116,7 @@ theorem torIndependent_diagonal_cubeMap (hsymm : Mates.TorIndependentSymmInput B
 
 /-- **Proposition 11.4 for the cone `C_f`**, with only the hypotheses its proof uses (`f` proper
 and flat): `L(t')^*C_f ≅ C_{f'}`. -/
-theorem proposition_11_4_cone_of (hIR : Mates.Tag08IRInput B S hS)
+theorem nonempty_baseChangeKernel_diagCone_iso (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) (hf : IsProperHom f) (hfl : IsFlatHom f) :
     Nonempty (baseChangeKernel f f t (diagCone f) ≅ diagCone (pullback.snd f t)) :=
@@ -123,11 +128,11 @@ theorem proposition_11_4_cone_of (hIR : Mates.Tag08IRInput B S hS)
 `f : Y ⟶ X` proper and flat and any `t : T ⟶ X`, `L(t')^*𝓘_{Δ_f} ≅ 𝓘_{Δ_{f'}}`.  Inputs: Stacks
 08IR, the symmetry of 08IP, flatness of identities, Stacks 0D6D at `𝒪`. -/
 @[paper GL26 "prop:derived_pullback_ideal_sheaf" "for C_f[-1]"]
-theorem proposition_11_4_of (hIR : Mates.Tag08IRInput B S hS)
+theorem nonempty_baseChangeKernel_diagIdeal_iso (hIR : Mates.Tag08IRInput B S hS)
     (hU : PullUnitCompInput B S hS) (hsymm : Mates.TorIndependentSymmInput B S hS)
     (hid : IsFlatIdInput B S hS) (hf : IsProperHom f) (hfl : IsFlatHom f) :
     Nonempty (baseChangeKernel f f t (diagIdeal f) ≅ diagIdeal (pullback.snd f t)) := by
-  obtain ⟨e⟩ := proposition_11_4_cone_of f t hIR hU hsymm hid hf hfl
+  obtain ⟨e⟩ := nonempty_baseChangeKernel_diagCone_iso f t hIR hU hsymm hid hf hfl
   exact ⟨((pull (cubeMap f f t)).commShiftIso (-1 : ℤ)).app (diagCone f) ≪≫
     (shiftFunctor _ (-1 : ℤ)).mapIso e⟩
 

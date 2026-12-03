@@ -28,8 +28,6 @@ renamed (the endpoint became `affine_theorem_1_1_unconditional`, since compact â
 `Perf` is proved in `Scheme/M4Unconditional.lean`); that endpoint was deleted in
 wave 6, its coproduct hypothesis being uninhabited for `A â‰  0`.  `CompactPerfectInput` was deleted
 (`results/archive/NEEMAN_3_2.md`).
-
-Found by a member of the Ultramath run `smwv1bkrk` (direction AF6).
 -/
 
 @[expose] public section

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Section6Rest
 import SpacesVerified.Lemma67
 import SpacesVerified.BoxGeneration
@@ -89,6 +92,7 @@ a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper, `f₂ : Y₂ ⟶ S'` 
 `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The set of `p ∈ |S'|` such that `L(t')^*K` is relatively perfect over
 `Y₁ ×_{S'} Spec k`, for a representative `t : Spec k ⟶ S'` of `p`, is open
 (`Locus.isOpen_relPerfLocusFst` with its inputs proved). -/
+@[paper GL26 "prop:relatively_perfect_locus" "(over Y₁)"]
 theorem isOpen_relPerfLocusFst (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hf₂ : IsProperHom f₂)
@@ -100,8 +104,8 @@ theorem isOpen_relPerfLocusFst (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
     (h08F4 := tag08F4 B S hS) (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS)
-    (hPq := perfectQcoh B S hS) 
-    (hO := structureSheafQcoh B S hS) 
+    (hPq := perfectQcoh B S hS)
+    (hO := structureSheafQcoh B S hS)
     (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
     (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)
@@ -119,6 +123,7 @@ a Noetherian algebraic space, `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂
 `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The set of `p ∈ |S'|` such that `L(t')^*K` is relatively perfect over
 `Y₂ ×_{S'} Spec k`, for a representative `t : Spec k ⟶ S'` of `p`, is open
 (`Locus.isOpen_relPerfLocusSnd` with its inputs proved). -/
+@[paper GL26 "prop:relatively_perfect_locus" "(over Y₂)"]
 theorem isOpen_relPerfLocusSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
@@ -130,8 +135,8 @@ theorem isOpen_relPerfLocusSnd (hZ : B.Contains (⊤_ Scheme.{u}))
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)
     (hft := coherentFiniteType B S hS) (hpct := perfectTensorPseudoCoherent B S hS)
     (h08F4 := tag08F4 B S hS) (h08FA := tag08FA B S hS) (h08F5 := tag08F5 B S hS)
-    (hPq := perfectQcoh B S hS) 
-    (hO := structureSheafQcoh B S hS) 
+    (hPq := perfectQcoh B S hS)
+    (hO := structureSheafQcoh B S hS)
     (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
     (hF := flatBaseChange B S hS) (hpp := perfectPullback B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (hN := properNoetherian B S hS)

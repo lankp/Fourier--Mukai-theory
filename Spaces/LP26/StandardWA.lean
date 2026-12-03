@@ -56,11 +56,13 @@ Lank–Pauwels, *Gluing weak approximability along recollements* (LP26):
 ## Proof (LP26's)
 
 Fix `S` closed with quasi-compact complement and the recollement
-`D_{qc,|U| ∩ S}(U) → D_{qc,S}(X) → D_{qc,S ∩ T}(X)` of GL26 Lemma A.4 (`lemma_A_4`), with
+`D_{qc,|U| ∩ S}(U) → D_{qc,S}(X) → D_{qc,S ∩ T}(X)` of GL26 Lemma A.4
+(`exists_recollement_dqcZ_of_isOpenImmersion`), with
 `i^* = Lj^*`, `i_* = Rj_*`, `j_! = ` the inclusion.  On `D_Z` the standard `t`-structure carries
 weak approximation data (`U` satisfies standard W.A.); on `D_U` so does the transport of the
 standard `t`-structure of `D_{qc,f⁻¹(S ∩ T)}(Y)` along the `t`-exact equivalence `Lf^*` (GL26
-Lemma A.6, `lemma_A_6_aux`), which is the standard `t`-structure of `D_U`.  The comparison of LP26:
+Lemma A.6, `isIso_edsAdj_unit_counit_and_preserves_isLE_isGE`), which is the standard `t`-structure
+of `D_U`.  The comparison of LP26:
 there is `r ≥ 0` with `Rj_* D^{≤ n}_qc(U) ⊆ D^{≤ n + r}_qc(X)` (Lipman's Proposition 3.9.2,
 `exists_nonneg_forall_isLE_push_obj`, from Stacks 08FA (2), `Tag08FABoundInput`; the bounds are
 `standardTStructure_le_iLower_of_le` and its companions); from the first gluing triangle
@@ -467,7 +469,8 @@ theorem satisfiesStandardWA_of_isElementaryDistinguishedSquare (h08FA : Tag08FAI
   have hjqs := isQuasiSeparated_of_isOpenImmersion j hj
   let T := (Set.range (pointsMap B S hS (edsOpenSpace hsq).1 j.hom))ᶜ
   -- the recollement (GL26 Lemma A.4)
-  have hR := lemma_A_4 h08FA h08F4 h0AFJ hpb hdisj hres hcounit hperf h08F3 hsum h0AEC h0AED
+  have hR := exists_recollement_dqcZ_of_isOpenImmersion h08FA h08F4 h0AFJ hpb hdisj hres hcounit
+      hperf h08F3 hsum h0AEC h0AED
     h079Q h0A8G hRAC hqcs hcpt hZ hXqc hXqs j hj hjqc W hW hWc
   let R := hR.choose
   obtain ⟨⟨eL⟩, ⟨eS⟩, ⟨eJ⟩⟩ := hR.choose_spec
@@ -486,7 +489,8 @@ theorem satisfiesStandardWA_of_isElementaryDistinguishedSquare (h08FA : Tag08FAI
     exact hWc.union (isCompact_range (continuous_pointsMap B S hS j.hom))
   obtain ⟨WY, hWY⟩ := hY _ (hWT.preimage (continuous_pointsMap B S hS (edsEtaleMap hsq).hom))
     (hcpt hZ (edsEtaleMap hsq) hVqc hXqs (W ∩ T) hWT hWTc)
-  have hA6 := lemma_A_6_aux h08FA h08F4 h0AFJ hpb h08GGu h08GGc h073B h073B2 hsq hZ hXqs hVqc hVqs
+  have hA6 := isIso_edsAdj_unit_counit_and_preserves_isLE_isGE h08FA h08F4 h0AFJ hpb h08GGu h08GGc
+      h073B h073B2 hsq hZ hXqs hVqc hVqs
     (W ∩ T) hWT Set.inter_subset_right
   let adj := edsAdj h08FA h08F4 h0AFJ hpb h073B h073B2 hsq hZ hXqs hVqc hVqs (W ∩ T) hWT
   have := hA6.1

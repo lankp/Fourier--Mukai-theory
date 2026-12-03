@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.UpperTimes
 import Spaces.InternalHom.Pullback
 import Spaces.BoxGeneration.Lemma54
@@ -26,12 +29,15 @@ canonical morphism
   first morphism `InternalHom.qcHomPullbackMap` (GL26 Lemma 2.16) and the second
   `𝐑𝓗om(1, -)` of `betaStructure`, i.e. of `β_{f,g}(𝒪_S)` (`upperTimesBeta`) followed by
   `(f')^×(Lg^*𝒪_S ≅ 𝒪_{S'})`.
-* `Lemma92Statement`: **Lemma 9.2**, the statement, proved as `lemma_9_2_of` (`Lemma92.lean`).
+* `RelativeDualBaseChangeStatement`: **Lemma 9.2**, the statement, proved as
+  `isIso_relativeDualBaseChange_of_pullbackCompactGenerator` (`Lemma92.lean`).
 
 ## The general case
 
-Lemma 9.2 for `E ∈ D^b_coh` `f`-perfect and `g` quasi-affine is `Lemma92Statement`, proved in
-`Lemma92.lean` (`lemma_9_2_of`) from Lemma A.7 and Lemma 5.7, by GL26's argument through the
+Lemma 9.2 for `E ∈ D^b_coh` `f`-perfect and `g` quasi-affine is `RelativeDualBaseChangeStatement`,
+proved in
+`Lemma92.lean` (`isIso_relativeDualBaseChange_of_pullbackCompactGenerator`) from Lemma A.7 and Lemma
+5.7, by GL26's argument through the
 duality of Stacks 0GG5 and the compatibilities of `θ_□`, `β_□` with the cup products and the traces
 (Stacks 0H9A, 0E5L).  That proof does not use Lemma 9.1.
 
@@ -41,8 +47,10 @@ Those of `UpperTimes.lean`.
 
 ## Non-vacuity
 
-`Spaces/BaseChangeAdjoints/NonVacuity.lean` (`lemma_9_2_nonVacuity`): the hypotheses of
-`Lemma92Statement` hold on the identity square of the base space; coherators exist for
+`Spaces/BaseChangeAdjoints/NonVacuity.lean` (`isIso_relativeDualBaseChange_nonVacuity`): the
+hypotheses of
+`RelativeDualBaseChangeStatement` hold on the identity square of the base space; coherators exist
+for
 quasi-compact quasi-separated spaces (Stacks 0CR4, `coheratorAdj`).
 -/
 
@@ -110,9 +118,10 @@ canonical morphism `θ_E : L(g')^* 𝐑𝓗om(E, f^!𝒪_X) ⟶ 𝐑𝓗om(L(g')
 `X ⟶ S`, `S' ⟶ S`); `f^! = f^×` (Lemma 2.22); the morphism is defined for every invertible `θ_□`
 (flat base change, which holds here since `f` is flat) and every pair of coherators, and the
 statement quantifies over them.  Proved from Lemmas A.7 and 5.7, without Lemma 9.1
-(`lemma_9_2_of`, `Lemma92.lean`).  A premise of GL26 Proposition 10.11
-(`DescentAscent.proposition_10_11_one_fullyFaithful`). -/
-def Lemma92Statement (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
+(`isIso_relativeDualBaseChange_of_pullbackCompactGenerator`, `Lemma92.lean`).  A premise of GL26
+Proposition 10.11
+(`DescentAscent.descent_dbCoh_quasiAffine_faithfullyFlat_fullyFaithful`). -/
+def RelativeDualBaseChangeStatement (h08F4 : Tag08F4Input B S hS) (h08FA : Tag08FAInput B S hS)
     (h0E55 : Duality.Tag0E55Input B S hS) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {Y X X' Y' : Sp B S hS hZ} {f : Y ⟶ X} {g : X' ⟶ X}
     {f' : Y' ⟶ X'} {g' : Y' ⟶ Y} (sq : IsPullback g'.hom f'.hom f.hom g.hom),

@@ -120,9 +120,11 @@ theorem theorem_1_1_dqcZ_unconditional {X₁ X X₂ : AlgebraicSpaces B S hS}
 
 /-- **Non-vacuity of `theorem_1_1_dqcZ_unconditional`**: for every quasi-compact
 quasi-separated algebraic space `X`, the recollement of GL26 Lemma A.4
-(`lemma_A_4_unconditional`) along `𝟙 : X ⟶ X` with `W = |X|` has closed supports, its outer
+(`exists_recollement_dqcZ_of_isOpenImmersion_unconditional`) along `𝟙 : X ⟶ X` with `W = |X|` has
+closed supports, its outer
 terms are weakly approximable (LP26 Corollary 1.2, `corollary_1_2_unconditional`), and its middle
-term `D_qc(X)` has a compact generator (GL26 Lemma A.9, `lemma_A_9_unconditional`).  Such `X`
+term `D_qc(X)` has a compact generator (GL26 Lemma A.9, `dqcZ_compactlyGenerated_unconditional`).
+Such `X`
 exist: `theorem_1_1_dqcZ_nonVacuity_affine_unconditional`. -/
 theorem theorem_1_1_dqcZ_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.1)
@@ -139,7 +141,8 @@ theorem theorem_1_1_dqcZ_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.
     rw [Set.compl_univ]; exact isCompact_empty
   have hoi : IsOpenImmersion B S hS (𝟙 X : X ⟶ X).hom := isOpenImmersion_id X
   have hjqc : IsQuasiCompact B S hS (𝟙 X : X ⟶ X).hom := isQuasiCompact_of_isIso' (𝟙 X.1)
-  obtain ⟨R, -⟩ := lemma_A_4_unconditional hZ hqc hqs (𝟙 X) hoi hjqc Set.univ hcl hco
+  obtain ⟨R, -⟩ := exists_recollement_dqcZ_of_isOpenImmersion_unconditional hZ hqc hqs (𝟙 X) hoi
+      hjqc Set.univ hcl hco
   have hWA := corollary_1_2_unconditional hZ X hqc hqs
   have hid : pointsMap B S hS X.1 (𝟙 X : X ⟶ X).hom = id := by
     change pointsMap B S hS _ (𝟙 X.1) = id
@@ -149,7 +152,8 @@ theorem theorem_1_1_dqcZ_nonVacuity_unconditional (hZ : B.Contains (⊤_ Scheme.
   have h₂ : (Set.univ : Set (points B S hS X.1)) ∩
       (Set.range (pointsMap B S hS X.1 (𝟙 X : X ⟶ X).hom))ᶜ = ∅ := by
     rw [hid, Set.range_id, Set.compl_univ, Set.inter_empty]
-  obtain ⟨-, ⟨G', -, hG'c, hG'g, -⟩, -⟩ := lemma_A_9_unconditional X hqc hZ hqs Set.univ hcl hco
+  obtain ⟨-, ⟨G', -, hG'c, hG'g, -⟩, -⟩ := dqcZ_compactlyGenerated_unconditional X hqc hZ hqs
+      Set.univ hcl hco
   refine ⟨_, _, R, ?_, ?_, hWA _ ?_ ?_, hWA _ ?_ ?_, G', hG'c, hG'g⟩
   · rw [h₁]; exact isClosed_univ
   · rw [h₂]; exact isClosed_empty

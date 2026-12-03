@@ -159,7 +159,7 @@ noncomputable def iStarBiprodShiftIso (G' : D) (GU : DU) (m : ℤ) :
   haveI : R.iStar.Additive := Functor.IsTriangulated.instAdditive _
   haveI := preservesBinaryBiproducts_of_preservesBiproducts R.iStar
   R.iStar.mapBiprod _ _ ≪≫
-    (isoBiprodZero (IsZero.of_iso (Functor.zero_obj GU) (R.iStar_jShriek.app GU))).symm ≪≫
+    (isoBiprodZero (IsZero.of_iso (Functor.zero_obj GU) (R.jShriekCompIStarIso.app GU))).symm ≪≫
     (R.iStar.commShiftIso m).app G'
 
 /-- The categorical part of the proof of GL26 **Lemma A.8** (`lem:etale_nbhd_preferred_class`),

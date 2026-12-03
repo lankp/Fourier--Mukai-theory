@@ -17,9 +17,6 @@ Lemma 3.1(2) of
 `shiftImage P s` is the paper's `P⟦s⟧` (the isomorphism-closed image of `P` under
 the shift), as opposed to Mathlib's preimage operation `ObjectProperty.shift`.
 
-Found by a member of the Ultramath run `smwufzlp4` (direction D2); the proof was
-ported to the `Coprod`/`envelope` definitions of `WeakApprox/Basic.lean`.
-
 ## Main definitions
 
 * `RelativeWeakApprox.shiftImage`: The isomorphism-closed image of an object property under the

@@ -19,8 +19,6 @@ This file packages Setup 4.4 of P. Lank and B. Pauwels, *Gluing weak
 approximability along recollements*, using the project's existing recollement,
 weak-approximation, envelope, and compactly-generated-aisle definitions.
 
-Found by a member of the Ultramath run `smwunmkmj` (direction D1).
-
 The two compact-generation assertions and the gluing assertion for the normalized
 generator are fields, rather than reproofs of Lemma 4.3(2)--(3).  The two weak
 approximation data are required to have the displayed t-structures, generators,

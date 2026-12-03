@@ -21,7 +21,8 @@ proper and `E ∈ D_qc(Y₁ ×_S Y₂)` pseudo-coherent, if `Φ_E(D^b_coh(Y₁))
 `proposition_6_8_mpr` is GL26's proof, **conditional on two results of the paper**, each taken as
 a hypothesis in the form of its statement:
 
-* `h13 : Statements.theorem_1_3Statement` — Theorem 1.3 (`thm:stacky_all_coincide`), used for
+* `h13 : Statements.IsRelativelyPerfectTFAEStatement` — Theorem 1.3 (`thm:stacky_all_coincide`),
+  used for
   (2) ⇒ (1): `p₁`-perfectness may be tested on `A ∈ D^b_coh(Y₁)`;
 * `h54 : BoxGeneration.Lemma54Statement` — Lemma 5.4 (`lem:neeman2023cor5_10`): the box product
   of compact generators is a compact generator.
@@ -208,7 +209,7 @@ Theorem 1.3 and Lemma 5.4** (hypotheses `h13`, `h54`; module docstring); Lemma 6
 `S'` be a Noetherian algebraic space, `f_i : Y_i ⟶ S'` proper and `E ∈ D_qc(Y₁ ×_{S'} Y₂)`
 pseudo-coherent.  If `Φ_E(D^b_coh(Y₁)) ⊆ D^b_coh(Y₂)`, then `E` is `p₁`-perfect. -/
 theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h13 : theorem_1_3Statement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
+    (h13 : IsRelativelyPerfectTFAEStatement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
     (hsum : Supported.SupportedDirectSumsInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
     (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
     (h54 : Lemma54Statement (S := S) (hS := hS) hZ)
@@ -278,7 +279,7 @@ theorem proposition_6_8_mpr (hZ : B.Contains (⊤_ Scheme.{u}))
 **conditional on Theorem 1.3 and Lemma 5.4** for the implication (2) ⇒ (1)
 (`proposition_6_8_mpr`); (1) ⇒ (2) is `proposition_6_8_mp`. -/
 theorem proposition_6_8
-    (h13 : theorem_1_3Statement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
+    (h13 : IsRelativelyPerfectTFAEStatement B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
     (hsum : Supported.SupportedDirectSumsInput B S hS) (h0GFD : Supported.Tag0GFDInput B S hS)
     (I : Supported.StepInputs B S hS) (hPQs : Supported.PerfectQcohInput B S hS)
     (h54 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), Lemma54Statement (S := S) (hS := hS) hZ)

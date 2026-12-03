@@ -30,8 +30,6 @@ reduction further: it proves extension closure on an arbitrary scheme from the
 single affine statement of Stacks 01IE (Lemma 26.7.8), proves that statement
 equivalent to affine extension closure, and proves coproduct, biproduct and
 split-extension closure with no input at all.
-
-Found by a member of the Ultramath run `smwv1bkrk` (direction AF1).
 -/
 
 namespace RelativeFM

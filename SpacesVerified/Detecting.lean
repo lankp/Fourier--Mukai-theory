@@ -71,7 +71,7 @@ that of `Spaces/Supported/Preferred.lean`.
 ## Headline results
 
 * `supportedDetectsBelowStatement_unconditional`: the supported Stacks 0GFI on `D_{qc,T}(X)`;
-* `lemma_A_9_preferred_unconditional`, `lemma_A_9_detectsBelowUniformly_unconditional`: **GL26
+* `tStructureEquivalent_stdT_unconditional`, `detectsBelowUniformly_stdT_unconditional`: **GL26
   Lemma A.9**, preferred-class clause and its uniform bound, for every closed `T` with
   quasi-compact complement;
 * non-vacuity: `nonVacuity_detectsBelowUniformly_unconditional` (general `T`) and
@@ -316,7 +316,7 @@ quasi-compact complement, the standard `t`-structure of `D_{qc,T}(X)` is equival
 (`Spaces.Supported.tStructureEquivalent_stdT` with its inputs proved).  **Difference from the
 paper** (as there): the existence of the compactly generated `tG` is not part of the
 statement. -/
-theorem lemma_A_9_preferred_unconditional (X : AlgebraicSpaces B S hS)
+theorem tStructureEquivalent_stdT_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
@@ -329,7 +329,7 @@ theorem lemma_A_9_preferred_unconditional (X : AlgebraicSpaces B S hS)
 /-- **GL26 Lemma A.9** (`lem:preferred_eq_class`), preferred-class clause, uniform bound,
 unconditional: a compact generator `G` of `D_{qc,T}(X)` detects boundedness below uniformly
 for the standard `t`-structure (`Spaces.Supported.detectsBelowUniformly_stdT`). -/
-theorem lemma_A_9_detectsBelowUniformly_unconditional (X : AlgebraicSpaces B S hS)
+theorem detectsBelowUniformly_stdT_unconditional (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.1) (hZ : B.Contains (⊤_ Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
     (T : Set (points B S hS X.1)) (hT : IsClosed T) (hTc : _root_.IsCompact Tᶜ)
@@ -391,7 +391,7 @@ end RelativeFM.SpacesVerified
 #print axioms RelativeFM.SpacesVerified.supportPullbackEtale
 #print axioms RelativeFM.SpacesVerified.stepInputs
 #print axioms RelativeFM.SpacesVerified.supportedDetectsBelowStatement_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_preferred_unconditional
-#print axioms RelativeFM.SpacesVerified.lemma_A_9_detectsBelowUniformly_unconditional
+#print axioms RelativeFM.SpacesVerified.tStructureEquivalent_stdT_unconditional
+#print axioms RelativeFM.SpacesVerified.detectsBelowUniformly_stdT_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_unconditional
 #print axioms RelativeFM.SpacesVerified.nonVacuity_detectsBelowUniformly_affine_general_unconditional

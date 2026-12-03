@@ -8,8 +8,6 @@ import FourierMukai.Tags.Attribute
 /-!
 # Definition 4.5: lifts through an object property
 
-Found by a member of the Ultramath run `smwunmkmj` (direction D2).
-
 This file formalizes Definition 4.5 of Lank--Pauwels, *Gluing weak
 approximability along recollements*, and its elementary isomorphism API.
 

@@ -18,8 +18,6 @@ import FourierMukai.Tags.Attribute
 # Lemma 4.6: lifts to aisles
 
 This file proves the core lift construction of Lemma 4.6 of Lank--Pauwels.
-
-Found by a member of the Ultramath run `smwunmkmj` (direction D3).
 The only universe restriction is the one already present in
 `WeakApprox.Functoriality`: the three categories have a common hom universe.
 The source of the morphism is transported along the canonical shift
@@ -141,7 +139,7 @@ theorem eq_zero_of_shift_to_jShriek_obj_shift (R : Recollement DZ D DU)
     (f : G⟦n⟧ ⟶ R.jShriek.obj V⟦(1 : ℤ)⟧) : f = 0 := by
   have hjV : tD.le (-2 * A) (R.jShriek.obj V) :=
     le_jShriek_obj_of_le R.iStar R.jShriek R.jStar tD tZ tU hglue
-      R.jShriekAdj R.iStar_jShriek (-2 * A) hV
+      R.jShriekAdj R.jShriekCompIStarIso (-2 * A) hV
   have hs : tD.le (n - 1 - 2 * A) (R.jShriek.obj V⟦1 - n⟧) :=
     tD.le_shift (-2 * A) (1 - n) (n - 1 - 2 * A) (by ring) _ hjV
   have hs' : tD.le (-A) (R.jShriek.obj V⟦1 - n⟧) :=
@@ -266,7 +264,7 @@ theorem nonempty_pLift_shift_iStar_obj [HasCoproducts.{v} DU] [HasCoproducts.{v}
     envelope_jShriek_obj R WU G hGU hW
   have hJWa : tD.le (WU.A + 1) (R.jShriek.obj W) :=
     le_jShriek_obj_of_le R.iStar R.jShriek R.jStar tD tZ WU.t hglue
-      R.jShriekAdj R.iStar_jShriek (WU.A + 1) hWa
+      R.jShriekAdj R.jShriekCompIStarIso (WU.A + 1) hWa
   have hGnenv : envelope G (-3 * WU.A) (3 * WU.A) (G⟦n⟧) := by
     apply envelope_mono G (a := -WU.A) (b := WU.A + 1)
       (by have := WU.A_pos; omega) (by have := WU.A_pos; omega)

@@ -27,16 +27,16 @@ by AxiomMath's notion of Noetherian algebraic space; always satisfied, AxiomMath
 
 | GL26 result | TeX label | Lean name | gap |
 |---|---|---|---|
-| Theorem 1.2 (= Thm 12.9; `fm` clause = Thm 12.3 + Cor 12.4) | `thm:fm_locus` | `theorem_1_2Statement` | none |
-| Theorem 12.9 | `thm:fm_locus_weak_approx` | `theorem_12_9Statement` | none |
-| Corollary 12.4 | `cor:deform` | `corollary_12_4Statement` | none |
-| Theorem 1.3 (= Props 6.2 + 6.8) | `thm:stacky_all_coincide` | `theorem_1_3Statement` | none |
-| Theorem 1.6 | `introthm:descent_ascent` | `theorem_1_6Statement` | none |
-| Theorem 10.13 | `thm:descent_ascent` | `theorem_10_13Statement` | none |
+| Theorem 1.2 (= Thm 12.9; `fm` clause = Thm 12.3 + Cor 12.4) | `thm:fm_locus` | `FMLociIsOpenAndBaseChangeStatement` | none |
+| Theorem 12.9 | `thm:fm_locus_weak_approx` | `FMLocusIsOpenAndBaseChangeStatement` | none |
+| Corollary 12.4 | `cor:deform` | `FMLociBaseChangeStatement` | none |
+| Theorem 1.3 (= Props 6.2 + 6.8) | `thm:stacky_all_coincide` | `IsRelativelyPerfectTFAEStatement` | none |
+| Theorem 1.6 | `introthm:descent_ascent` | `DescentAscentClosedFibresTFAEStatement` | none |
+| Theorem 10.13 | `thm:descent_ascent` | `DescentAscentTFAEStatement` | none |
 | Corollary 6.18 | `cor:noetherian_base_change_for_relative_perfectness` | `corollary_6_18Statement` | none |
-| Lemma 12.2 | `lem:independence_for_rep_with_ff_or_eq` | `lemma_12_2Statement` | none |
-| Theorem 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | `theorem_12_3Statement` | none |
-| Theorem 1.7 (= Prop 11.4) | `thm:elliptic_fibration_autoequivalence` | `theorem_1_7SpacesStatement` (`Spaces/Elliptic/Statement.lean`) | none |
+| Lemma 12.2 | `lem:independence_for_rep_with_ff_or_eq` | `FibreRepresentativeIndependenceStatement` | none |
+| Theorem 12.3 | `thm:openness_for_equivalence_fullfaithful_dbcoh` | `FMLociIsOpenStatement` | none |
+| Theorem 1.7 (= Prop 11.4) | `thm:elliptic_fibration_autoequivalence` | `EllipticFibrationAutoequivalenceStatement` (`Spaces/Elliptic/Statement.lean`) | none |
 
 "none" means: hypotheses and conclusion as in the manuscript, read through the conventions of
 `Notions.lean` (AxiomMath's model of `|X|` and of its representatives; "on `D_qc`" and "on

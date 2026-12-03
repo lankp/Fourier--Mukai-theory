@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.DescentAscent.Proposition1011
 import Spaces.Dbcoh.Triangulated
 import Spaces.Openness.ConeSupport
@@ -26,7 +29,7 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   (Stacks 03BT, 03BU, `Dbcoh.exists_representative_over`), so `Ly^*C ≅ Lh^*Lt^*C ≅ 0` and
   `q ∉ Supp C` by Lemma 2.9 (`Openness.isZero_pull_fst_iff`, "⇒"), which is absurd.  So
   `Supp C = ∅` and `C ≅ 0`.
-* **`Proposition1011TwoStatement`, `proposition_10_11_two_of`: Proposition 10.11 (2)**, both
+* **`DescentDbCohClosedFibresStatement`, `descent_dbCoh_closedFibres`: Proposition 10.11 (2)**, both
   cases.  As in GL26: the unit `η_P` of `Φ_K ⊣ Φ_{K'}` (`descentAdj`) at `P ∈ D^b_coh(Y₁)`, and
   for equivalences the counit `ε_Q` at `Q ∈ D^b_coh(Y₂)`, are invertible after pulling back to
   every closed fibre (`eq_ff_descent`, the fibre transform being fully faithful, resp. an
@@ -148,7 +151,7 @@ relatively perfect over each `Y_i`.  If `Φ_{L(t')^*K}` is fully faithful (`equi
 equivalence (`equiv = true`), on `D^b_coh` for every finite-type representative
 `t : Spec k ⟶ S'` of a closed point of `|S'|`, then so is `Φ_K`.  (The base `T = Spec k` is
 Noetherian, as Setup 2.20 requires.) -/
-def Proposition1011TwoStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def DescentDbCohClosedFibresStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
@@ -183,7 +186,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
   (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
-  (h92 : BaseChangeAdjoints.Lemma92Statement h4 hFA h0E55)
+  (h92 : BaseChangeAdjoints.RelativeDualBaseChangeStatement h4 hFA h0E55)
   (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IK : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
  (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
@@ -197,7 +200,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (hpp : LP26.PerfectPullbackInput B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (h29 : Points.lemma_2_9Statement B S hS) (hfin : Points.ClosedPointFiniteTypeStatement B S hS)
-  (h94 : BaseChangeAdjoints.Corollary94Statement B S hS)
+  (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
   (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
   (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
@@ -211,7 +214,8 @@ Lemma 10.9 over `Spec k`: it is pseudo-coherent (Stacks 08H4) and relatively per
 factors (`isRelPerfOver*_baseChangeKernel`, `x` being quasi-affine by Stacks 09TF,
 `Points.Representative.isQuasiAffineHom_hom`).  Only `D_qc` and pseudo-coherence are used on the
 fibre (no boundedness of `L(x')^*K`). -/
-theorem lemma_10_9_representative (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_representative (hS' : IsNoetherianSpace hZ S') (hf₁ :
+    IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
     (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) (x : Representative S') :
@@ -221,14 +225,15 @@ theorem lemma_10_9_representative (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPro
         FullyFaithfulOn (Perf _) (Perf _) (fibreTransform f₁ f₂ x.hom K)] ∧
     (IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K) →
       IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)) ∧
-    (BaseChangeAdjoints.Corollary94Statement B S hS →
+    (BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS →
       List.TFAE
         [IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K),
           IsEquivalenceOn (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ x.hom K),
           IsEquivalenceOn (Perf _) (Perf _) (fibreTransform f₁ f₂ x.hom K)]) := by
   have hT' := isNoetherianSpace_space hqs hZ x
   have hxqa := Points.Representative.isQuasiAffineHom_hom hS'.2.1 x
-  exact lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4 h5 h08H4
+  exact tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h4
+      h5 h08H4
     h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft hFA h08FAb hIN hO hLE hGE
     hGEt hLEt hpp hZ (pullback.snd f₁ x.hom) (pullback.snd f₂ x.hom) hT'
     (isNoetherianSpace_of_isProperHom hN hZ _ hT' (isProperHom_snd hf₁))
@@ -253,7 +258,7 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8
 /-- **Proposition 10.11 (2)** (`prop:descent`, case `prop:descent2_closed`), for fixed data: if
 the fibre transforms at the finite-type representatives of closed points are fully faithful
 (resp. equivalences) on `D^b_coh`, so is `Φ_K` (module docstring). -/
-theorem proposition_10_11_two_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem descent_dbCoh_closedFibres_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K)
     (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) :
@@ -319,7 +324,8 @@ theorem proposition_10_11_two_core (hS' : IsNoetherianSpace hZ S') (hf₁ : IsPr
         (baseChangeKernel f₁ f₂ x.hom K) :=
       (h62 hZ _ hY₂T hWT (isProperHom_snd (isProperHom_snd hf₁)) _ hKTm).1.1 h2T
     -- Lemma 10.9 over `Spec k` (on `D_qc` only: no boundedness of `L(x')^*K` is used)
-    have hTl := lemma_10_9_representative h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 h4 h5
+    have hTl := tfae_fFOrEquivOn_dqc_dbCoh_perf_representative h06 h08F3 h09M8 hsuppT h0AEC h0AED
+        hPq h0E55 h0CR4 h4 h5
       hFA hIN hN h073B h073B2 hsrc h08FAb h08IR hTF hTS h08IKp h08H4 h44 h312 h08IK h08HP
       hqcs hiso hle hpt h08GK hps hft hO hLE hGE hGEt hLEt hpp hqs hZ f₁ f₂ hS' hf₁ hfl₁ hf₂
       hfl₂ hKq hKpc h1 h2 x
@@ -386,9 +392,10 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8
 From tagged AxiomMath inputs and the premises `h312`, `h44`, `h62`, `h29` (proved in
 `SpacesVerified`), `h92` (Lemma 9.2), `h94` (Corollary 9.4) and `hfin` (closed points have
 finite-type representatives). -/
-theorem proposition_10_11_two_of : Proposition1011TwoStatement B S hS :=
+theorem descent_dbCoh_closedFibres : DescentDbCohClosedFibresStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ _ hKq hKpc h1 h2 equiv h => by
-    have hc := proposition_10_11_two_core h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc
+    have hc := descent_dbCoh_closedFibres_core h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4
+        hassoc
       hbraid hT h0A8A h4 h5 hFA hIN hN h073B h073B2 hsrc h08FAb hF hA h08IR hTF hTS hex hsupp
       hempty h08IKp h08H4 h62 h44 h92 h312 h08IK h08HP hqcs hiso hle hpt h08GK hps hft
       hO hLE hGE hGEt hLEt hpp hqs h29 hfin h94 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2

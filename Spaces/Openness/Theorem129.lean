@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Openness.Corollary124
 import Spaces.Locus.Proposition128
 import Spaces.Openness.Remark27
@@ -24,16 +27,19 @@ perfect over each `Y_i`.
 * `exists_isOpen_isRelPerf_baseChangeKernel`: there is an open `U ⊆ |S|` containing `FM(E)` such
   that, for the open subspace `j : U ⟶ S`, `E_j = L(j')^*E` is relatively perfect over each
   `Y_i ×_S U` (Proposition 12.8 and Theorem 6.16).
-* `theorem_12_9` (Theorem 12.9 as stated), and `theorem_12_9_of :
-  Statements.theorem_12_9Statement`, from
+* `isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq` (Theorem 12.9 as stated),
+  and `isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase :
+  Statements.FMLocusIsOpenAndBaseChangeStatement`, from
   the statements of Lemma 12.2 and Theorem 12.3 (and the premises of Proposition 12.8, of
   Theorem 6.16 and of `remark_2_7_dqc`: Corollary 1.4, Lemma 6.1).
-* `theorem_1_2_of : Statements.theorem_1_2Statement`, from the statements of Theorem 12.9,
+* `isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq :
+  Statements.FMLociIsOpenAndBaseChangeStatement`, from the statements of Theorem 12.9,
   Theorem 12.3 and Corollary 12.4.
 
 ## Proof (GL26's)
 
-`U = U₁ ∩ U₂`, the relatively perfect loci of Proposition 12.8 (`Locus.proposition_12_8`), is
+`U = U₁ ∩ U₂`, the relatively perfect loci of Proposition 12.8
+(`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), is
 open; `FM(E) ⊆ U` by Remark 2.7 (the case of `D_qc`, `Spaces/Openness/Remark27.lean`); `E_j` is
 relatively perfect over each `Y_i ×_S U` by Theorem 6.16, (3) ⇒ (1), on the Noetherian algebraic
 space `U`, the fibre of `E_j` at `a : Spec k ⟶ U` being the fibre of `E` at `j ∘ a`
@@ -124,12 +130,12 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS)
-  (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
+  (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
   (h08IKl : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS)
   (hle : TensorIsLEInput B S hS)
-  (h122 : lemma_12_2Statement B S hS) (h123 : theorem_12_3Statement B S hS)
+  (h122 : FibreRepresentativeIndependenceStatement B S hS) (h123 : FMLociIsOpenStatement B S hS)
   {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
 include h08IK hpct h08F4 h08FA h08F5 hPq hO hGEt hLEt h08H4 hZ hN hqs hqcO h06 h09M8 h073B hsuppT
@@ -184,7 +190,8 @@ theorem exists_isOpen_isRelPerf_baseChangeKernel (hS' : IsNoetherianSpace hZ S')
         IsRelPerfOverSnd (pullback.snd f₁ (openSubspaceι W hW))
           (pullback.snd f₂ (openSubspaceι W hW))
           (baseChangeKernel f₁ f₂ (openSubspaceι W hW) E) := by
-  obtain ⟨hU₁, hU₂⟩ := proposition_12_8 (h312c := h312c) (h62 := h62) (h67 := h67) (h32 := h32)
+  obtain ⟨hU₁, hU₂⟩ := isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd (h312c := h312c) (h62 :=
+      h62) (h67 := h67) (h32 := h32)
       (h08IK := h08IK) (h08GK := h08GK) (hps := hps) (hft := hft) (hpct := hpct) (h08F4 := h08F4)
       (h08FA := h08FA) (h08F5 := h08F5) (hPq := hPq) (hO := hO) (hGEt := hGEt) (hLEt := hLEt)
       (hF := hF) (hpp := hpp) (h08H4 := h08H4) (hZ := hZ) (h54 := h54) (hN := hN) (hqs := hqs)
@@ -252,7 +259,8 @@ with `S'` Noetherian and `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then (1) `FM(E)` i
 (2) `|t|⁻¹(FM(E)) = FM(L(t')^*E)` for every morphism `t : T ⟶ S'`; and whether the fibre
 transform of `E` at a representative of a point is an equivalence does not depend on the
 representative.  `T` is any algebraic space (module docstring). -/
-theorem theorem_12_9 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq (hS' :
+    IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {E : D B S hS (pullback f₁ f₂)} (hE : DbCoh _ E) :
     IsOpen (FMLocus f₁ f₂ E) ∧
@@ -353,7 +361,7 @@ variable (h312 : Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h08IR : Mates.Tag08IRInput B S hS) (hsrc : LP26.QuasiCompactSourceInput B S hS)
   (h44 : ∀ hZ, Lemma44Statement B S hS hZ) (htor : Mates.TorIndependentOfFlatInput B S hS)
   (hsymm : Mates.TorIndependentSymmInput B S hS)
-  (h14 : Corollary14Statement B S hS) (h61 : Lemma61Statement B S hS)
+  (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h61 : Lemma61Statement B S hS)
   (hpush : ProperPushforwardMinusCohInput B S hS)
   (h08IKl : LP26.Tag08IKInput B S hS) (h08HP : LP26.Tag08HPInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS)
@@ -366,13 +374,15 @@ include h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 h08FAb
 from the statements of Lemma 12.2 (`h122`) and Theorem 12.3 (`h123`): for
 proper flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and
 `E ∈ D^b_coh(Y₁ ×_{S'} Y₂)`, `FM(E)` is open in `|S'|` and commutes with arbitrary Noetherian base
-change.  The other premises are those of Proposition 12.8 (`Locus.proposition_12_8`), of
+change.  The other premises are those of Proposition 12.8 (`Locus.isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`), of
 Theorem 6.16 (`Dbcoh.thm_6_16_fst`, `Dbcoh.thm_6_16_snd`) and of Remark 2.7 for `D_qc` (`remark_2_7_dqc`: Corollary 1.4,
 `h14`, and Lemma 6.1, `h61`). -/
-theorem theorem_12_9_of (h122 : lemma_12_2Statement B S hS)
-    (h123 : theorem_12_3Statement B S hS) : theorem_12_9Statement B S hS :=
+theorem isOpen_FMLocus_and_preimage_FMLocus_eq_of_relPerfCase (h122 :
+    FibreRepresentativeIndependenceStatement B S hS)
+    (h123 : FMLociIsOpenStatement B S hS) : FMLocusIsOpenAndBaseChangeStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' _ _ hf₁ hfl₁ hf₂ hfl₂ _ hE =>
-    have h := theorem_12_9 h312 h312c h62 h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5
+    have h := isOpen_FMLocus_and_preimage_FMLocus_eq_and_isEquivalenceOn_of_point_eq h312 h312c h62
+        h67 h32 h08IK h08GK hps hft hpct h08F4 h08FA h08F5
       h08FAb hPq h08IN hO hLE hGE hGEt hLEt hF hpp h08H4 hZ (h54 hZ) hN hqs hex hqcO h06 h09M8
       h073B h073B2 hsuppT h08F3 h0AEC h0AED h0GFD h09JB hsupp hempty h08IR hsrc (h44 hZ) htor
       hsymm h14
@@ -386,9 +396,10 @@ statements of Theorem 12.9 (`h129`), Theorem 12.3 (`h123`) and Corollary 12.4 (`
 flat morphisms `f_i : Y_i ⟶ S'` of Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`,
 `FM(K)` is open in `|S'|` and commutes with arbitrary base change; if `K` is relatively perfect
 over each `Y_i`, the same holds for `fm(K)`.  GL26's proof. -/
-theorem theorem_1_2_of (h129 : theorem_12_9Statement B S hS)
-    (h123 : theorem_12_3Statement B S hS) (h124 : corollary_12_4Statement B S hS) :
-    theorem_1_2Statement B S hS :=
+theorem isOpen_FMLocus_fmLocus_and_preimage_eq_of_isOpen_of_preimage_eq (h129 :
+    FMLocusIsOpenAndBaseChangeStatement B S hS)
+    (h123 : FMLociIsOpenStatement B S hS) (h124 : FMLociBaseChangeStatement B S hS) :
+    FMLociIsOpenAndBaseChangeStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK =>
     ⟨h129 hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK, fun h1 h2 =>
       ⟨(h123 hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hK.1.2 hK.2 h1 h2).2, fun _ t =>

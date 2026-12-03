@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.RelativeDual
 import Spaces.QuasiPerfectRest.Theorem518
 
@@ -30,29 +33,36 @@ is the integral transform `Φ_K` of GL26 Setup 2.20 (`setup:fm_cube_pullback`: `
   is invertible at every `A` (so that `𝐑𝓗om(K, p₂^×𝒪) ⊗^L L(p₂)^*A ≅ 𝐑𝓗om(K, p₂^×A)`,
   `QuasiPerfectRest.qcHomUpperTimesIso`), then, for every `K' ≅ 𝐑𝓗om(K, p₂^×𝒪)`,
   `Φ_K ⊣ (A ↦ R(p₁)_*(K' ⊗^L L(p₂)^*A))`.
-* **`prop_9_3_of`: Proposition 9.3**, from Lemma 9.2 for `K` (`h92`: the morphism `θ_K` of
+* **`baseChangeTransformAdjOfIsIso`: Proposition 9.3**, from Lemma 9.2 for `K` (`h92`: the morphism
+  `θ_K` of
   `RelativeDual.lean` is invertible) and Proposition 5.12 for `(g'₁, L(t')^*K)` at `G = 𝒪`
   (`h512`): `Φ_{L(t')^*K} ⊣ (A ↦ R(g'₂)_*(L(t')^*K' ⊗^L L(g'₁)^*A))` with
   `K' = 𝐑𝓗om(K, (f'₁)^×𝒪_{Y₂})`, the right adjoint being `Φ_{L(t')^*K'}` as displayed in GL26's
   proof.
-* `transformLeftAdjOfIso`, **`lemma_9_5_of`: Lemma 9.5**, from the adjunction of Theorem 5.18
+* `transformLeftAdjOfIso`, **`transformLeftAdjOfPushTensorAdj`: Lemma 9.5**, from the adjunction of
+  Theorem 5.18
   (`thm:adjoint_dqc_for_f-quasi-perfect`) for `(p₁, K)` (`adj518`):
   `(E ↦ R(p₁)_*(L(p₂)^*E ⊗^L K')) ⊣ (G ↦ R(p₂)_*(K ⊗^L L(p₁)^*G))` with
   `K' = 𝐑𝓗om(K, p₁^×𝒪)`: the left adjoint of `Φ_K` is `Φ_{K'}`.
-* **`lemma_9_5`: Lemma 9.5 from tagged inputs**, for `K` pseudo-coherent and `p₁`-quasi-perfect:
-  `lemma_9_5_of` with `QuasiPerfectRest.theorem_5_18`.
-* **`prop_9_6_of`: Proposition 9.6**, from Lemma 9.2 for `K` (`h92`) and the adjunction of
+* **`transformLeftAdj`: Lemma 9.5 from tagged inputs**, for `K` pseudo-coherent and
+  `p₁`-quasi-perfect:
+  `transformLeftAdjOfPushTensorAdj` with `QuasiPerfectRest.theorem_5_18`.
+* **`baseChangeTransformLeftAdjOfPushTensorAdj`: Proposition 9.6**, from Lemma 9.2 for `K` (`h92`)
+  and the adjunction of
   Theorem 5.18 for `(g'₂, L(t')^*K)` (`adj518`): `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` with
   `K' = 𝐑𝓗om(K, (f'₂)^×𝒪_{Y₁})`.
-* **`prop_9_6_of_lemma_9_2`: Proposition 9.6 from Lemma 9.2 alone** (`h92`), for `L(t')^*K`
-  pseudo-coherent and `g'₂`-quasi-perfect: `prop_9_6_of` with `QuasiPerfectRest.theorem_5_18`.
+* **`baseChangeTransformLeftAdjOfIsIso`: Proposition 9.6 from Lemma 9.2 alone** (`h92`), for
+  `L(t')^*K`
+  pseudo-coherent and `g'₂`-quasi-perfect: `baseChangeTransformLeftAdjOfPushTensorAdj` with
+  `QuasiPerfectRest.theorem_5_18`.
 
 ## Premises, and what remains
 
 The premises are conclusions of GL26 results:
 
 * `h92`: Lemma 9.2 (`lem:base_change_relative_dualizing_complex`) for `K`; proved as
-  `lemma_9_2_of` (`Lemma92.lean`), from Lemma A.7 and Lemma 5.7.
+  `isIso_relativeDualBaseChange_of_pullbackCompactGenerator` (`Lemma92.lean`), from Lemma A.7 and
+  Lemma 5.7.
 * `h512`: Proposition 5.12 at `G = 𝒪` for all `B`; proved for `B` perfect
   (`QuasiPerfectRest.prop_5_12_perfect`); the general case is its part (II), which needs
   `L(t')^*K` to be `g'₁`-quasi-perfect (GL26:
@@ -60,7 +70,8 @@ The premises are conclusions of GL26 results:
   for `K` pseudo-coherent and relatively perfect over `Y₂`).
 * `adj518`: Theorem 5.18, an adjunction, hence data.  **Proved**:
   `QuasiPerfectRest.theorem_5_18` (`Spaces/QuasiPerfectRest/Theorem518.lean`), for a
-  pseudo-coherent quasi-perfect kernel; `lemma_9_5` and `prop_9_6_of_lemma_9_2` use it.
+  pseudo-coherent quasi-perfect kernel; `transformLeftAdj` and `baseChangeTransformLeftAdjOfIsIso`
+  use it.
 
 The geometric hypotheses of GL26 (Noetherian spaces, `f₁`, `f₂` proper and flat, `t`
 quasi-affine, `K` pseudo-coherent and relatively perfect) enter only through these premises.
@@ -79,14 +90,17 @@ Lemma 5.15 and are not rendered.
 
 `Mates.PullTensorAssocInput`, `Mates.PullTensorBraidingInput`, `Spaces.Tag08F4Input`,
 `Spaces.Tag08F5Input`, `Spaces.Tag08FAInput`, `BaseChange.Tag08INInput`, `Duality.Tag0E55Input`;
-for `lemma_9_5` and `prop_9_6_of_lemma_9_2`, those of `QuasiPerfectRest.theorem_5_18`.
+for `transformLeftAdj` and `baseChangeTransformLeftAdjOfIsIso`, those of
+`QuasiPerfectRest.theorem_5_18`.
 
 ## Non-vacuity
 
 `transformAdj` has no premise beyond data that exist for quasi-compact quasi-separated spaces
 (`Spaces/BaseChangeAdjoints/NonVacuity.lean`).  The premises `h92`, `h512` are statements of
-GL26; `h92` is `lemma_9_2_of`, and the instances of `h512` proved so far are listed above.  The
-hypotheses of `lemma_9_5` are those of Theorem 5.18 (`QuasiPerfectRest.lemma_5_10_nonVacuity`:
+GL26; `h92` is `isIso_relativeDualBaseChange_of_pullbackCompactGenerator`, and the instances of
+`h512` proved so far are listed above.  The
+hypotheses of `transformLeftAdj` are those of Theorem 5.18
+(`QuasiPerfectRest.lemma_5_10_nonVacuity`:
 `p₁ = 𝟙`, `K = 0`).
 -/
 
@@ -177,7 +191,7 @@ def transformLeftAdjOfIso (hp₁qc : IsQuasiCompact B S hS p₁.hom)
 for `(p₁, K)`, then `Φ_{K'} ⊣ Φ_K` on `D_qc`:
 `(E ↦ R(p₁)_*(L(p₂)^*E ⊗^L K')) ⊣ (G ↦ R(p₂)_*(K ⊗^L L(p₁)^*G))`.  GL26 assumes `K`
 pseudo-coherent and relatively perfect over `Y₁`, which gives `adj518`. -/
-def lemma_9_5_of (hp₁ : IsQcqsHom hZ p₁) (hp₂qc : IsQuasiCompact B S hS p₂.hom)
+def transformLeftAdjOfPushTensorAdj (hp₁ : IsQcqsHom hZ p₁) (hp₂qc : IsQuasiCompact B S hS p₂.hom)
     (hp₂qs : IsQuasiSeparated B S hS p₂.hom)
     (adj518 : tensorQcRight h08F5 ((qcHom adjZ K).obj
           ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQcObj Y₁))) ⋙
@@ -208,20 +222,23 @@ variable (h0CR4 : Tag0CR4Input B S hS) (h0A8A : Tag0A8AInput B S hS)
 
 `(E ↦ R(p₁)_*(L(p₂)^*E ⊗^L K')) ⊣ (G ↦ R(p₂)_*(K ⊗^L L(p₁)^*G))`.
 
-`lemma_9_5_of` with the adjunction of Theorem 5.18 (`QuasiPerfectRest.theorem_5_18`).  GL26
+`transformLeftAdjOfPushTensorAdj` with the adjunction of Theorem 5.18
+(`QuasiPerfectRest.theorem_5_18`).  GL26
 writes `p₁^!` for `p₁^×` (Lemma 2.22, `p₁` proper).
 
-Deviation (stronger): GL26 assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces
+General form: GL26 assumes Setup 2.20 and `K` relatively perfect over `Y₁`, and deduces
 that `K` is `p₁`-quasi-perfect (Corollary 1.4, `cor:preservation`; Lemma 5.7,
 `lem:f_perf_implies_perf_preserved`, `p₁` being proper between Noetherian spaces); the hypothesis
-here is that conclusion, with `p₁` as in Stacks 0E55 and `Y₁` quasi-compact. -/
-def lemma_9_5 (hp₁ : IsQcqsHom hZ p₁) (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1)
+here is that conclusion, with `p₁` as in Stacks 0E55 and `Y₁` quasi-compact.  The statement as
+printed is `SpacesVerified.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel`. -/
+@[paper GL26 "lem:left_adjoint" "K quasi-perfect over p₁ in place of relatively perfect"]
+def transformLeftAdj (hp₁ : IsQcqsHom hZ p₁) (hY₁qc : IsQuasiCompactSpace B S hS Y₁.1)
     (hp₂qc : IsQuasiCompact B S hS p₂.hom) (hp₂qs : IsQuasiSeparated B S hS p₂.hom)
     (hK : IsQuasiPerfect p₁ K.obj) (hKpc : IsPseudoCoherent Z K.obj) :
     transform h08F4 h08F5 h08FA p₂ p₁ hp₁.qc hp₁.qs
         ((qcHom adjZ K).obj ((upperTimes h08FA h0E55 p₁ hp₁).obj (structureQcObj Y₁))) ⊣
       pullQc h08F4 p₁ ⋙ tensorQc h08F5 K ⋙ pushQc h08FA p₂ hp₂qc hp₂qs :=
-  lemma_9_5_of h08F4 h08F5 h08FA h0E55 p₁ p₂ adjZ K hp₁ hp₂qc hp₂qs
+  transformLeftAdjOfPushTensorAdj h08F4 h08F5 h08FA h0E55 p₁ p₂ adjZ K hp₁ hp₂qc hp₂qs
     (theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB
       hGEt hpt hT h06 h08F3 h09M8 hsuppT h0AEC h0AED h0GFD p₁ hp₁ hY₁qc adjZ K hK hKpc)
 
@@ -248,7 +265,7 @@ Proposition 5.12 for `(f', L(g')^*K)` at `G = 𝒪` is invertible at every `A` (
 on `D_qc`.  GL26 assumes Noetherian spaces, `f₁`, `f₂` proper flat, `t` quasi-affine and `K`
 pseudo-coherent and relatively perfect over `Y₂`; these give `h92` and `h512` (module
 docstring). -/
-def prop_9_3_of
+def baseChangeTransformAdjOfIsIso
     (h92 : IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K))
     (h512 : ∀ A : (Dqc X'.obj).FullSubcategory, IsIso (tensorComparisonQc hassoc hbraid h08F4
       h08F5 h08FA h08IN f'.hom h0E55 (isQcqsHom f') adjY' ((pullQc h08F4 g'.hom).obj K)
@@ -270,7 +287,7 @@ fibered square `g' = t' : Y' ⟶ Y`, `f' = g'₂ : Y' ⟶ X'`, `f = f'₂ : Y �
 `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` on `D_qc`:
 
 `(E ↦ R(g'₂)_*(L(g'₁)^*E ⊗^L L(t')^*K')) ⊣ (G ↦ R(g'₁)_*(L(t')^*K ⊗^L L(g'₂)^*G))`. -/
-def prop_9_6_of
+def baseChangeTransformLeftAdjOfPushTensorAdj
     (h92 : IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K))
     (adj518 : tensorQcRight h08F5 ((qcHom adjY' ((pullQc h08F4 g'.hom).obj K)).obj
           ((upperTimes h08FA h0E55 f').obj (structureQcObj X'.obj))) ⋙
@@ -286,12 +303,13 @@ def prop_9_6_of
 
 /-- **Proposition 9.6** (`prop:left_adjoint_pullback`), from Lemma 9.2 alone (`h92`), the
 adjunction of Theorem 5.18 for `(f', L(t')^*K)` being `QuasiPerfectRest.theorem_5_18`: in the
-situation of `prop_9_6_of`, if `θ_K` is invertible and `L(t')^*K` is `f'`-quasi-perfect and
+situation of `baseChangeTransformLeftAdjOfPushTensorAdj`, if `θ_K` is invertible and `L(t')^*K` is
+`f'`-quasi-perfect and
 pseudo-coherent, then `Φ_{L(t')^*K'} ⊣ Φ_{L(t')^*K}` on `D_qc`.  In GL26's setting (`t`
 quasi-affine, `K` pseudo-coherent and relatively perfect over `Y₁`) `L(t')^*K` is pseudo-coherent
 (Stacks 08H4) and relatively perfect over `Y₁ ×_S T` (`Dbcoh.isRelPerfOverFst_baseChangeKernel`),
 hence `f'`-quasi-perfect (GL26 Lemma 5.7). -/
-def prop_9_6_of_lemma_9_2
+def baseChangeTransformLeftAdjOfIsIso
     (h92 : IsIso (relativeDualBaseChange h08F4 h08FA h0E55 sq hθ adjY adjY' K))
     (hK' : IsQuasiPerfect f'.hom ((pullQc h08F4 g'.hom).obj K).obj)
     (hKpc' : IsPseudoCoherent Y'.obj ((pullQc h08F4 g'.hom).obj K).obj) :
@@ -300,7 +318,7 @@ def prop_9_6_of_lemma_9_2
           ((qcHom adjY K).obj ((upperTimes h08FA h0E55 f).obj (structureQcObj X.obj)))) ⊣
       pullQc h08F4 f'.hom ⋙ tensorQc h08F5 ((pullQc h08F4 g'.hom).obj K) ⋙
         pushQc h08FA q.hom (isQcqsHom q).qc (isQcqsHom q).qs :=
-  prop_9_6_of h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' q K h92
+  baseChangeTransformLeftAdjOfPushTensorAdj h08F4 h08F5 h08FA h0E55 sq hθ adjY adjY' q K h92
     (theorem_5_18 hassoc hbraid h08F4 h08F5 h08FA h0E55 h08IN h0CR4 h0A8A h08FAb htr hPq h09JB
       hGEt hpt hT h06 h08F3 h09M8 hsuppT h0AEC h0AED h0GFD f'.hom (isQcqsHom f') X'.property.1
       adjY' ((pullQc h08F4 g'.hom).obj K) hK' hKpc')

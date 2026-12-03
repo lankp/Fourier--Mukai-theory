@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.DescentAscent.Generation
 
 /-!
@@ -33,7 +36,7 @@ with adjunctions `t₁ ⊣ u₁`, `t₂ ⊣ u₂` and a 2-cell `α : t₂ ∘ Φ
   zero objects and `t_i` commuting with the shift, if `α` and `β` are invertible and `Φ` is fully
   faithful (resp. an equivalence), then so is `Φ'`.
 
-## Proof of the ascent (recorded as a deviation at `Proposition1012Statement`)
+## Proof of the ascent (recorded as a deviation at `AscentDbCohQuasiAffineStatement`)
 
 GL26 tests full faithfulness on a compact generator `G₁` (Lemma 10.9) and transports the unit
 along `η'_{t₁^*G₁} = Φ_{L(t')^*K'}(λ^K)⁻¹ ∘ α^{K'} ∘ t₁^*(η_{G₁})` (`eq:ff_descent1`), which

@@ -28,8 +28,6 @@ The off-path inputs `AffineAllSheavesBridgeInput` (with
 `perf_iff_affineThickGenerated`) and `BoundedProjectiveModelConverseInput` (with
 `boundedProjectiveModelInput_of_converse`) were deleted in wave 6
 (`results/OPEN_INPUTS.md` rows 3.7, 3.13).
-
-Found by a member of the Ultramath run `smwv1bkrk` (direction AF4).
 -/
 @[expose] public section
 namespace RelativeFM

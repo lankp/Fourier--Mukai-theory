@@ -17,8 +17,6 @@ It uses the `PLift` of `WeakApprox/PLift.lean`: a `P`-lift of
 `f' : E' ⟶ iStar.obj Y` consists of `q : E ⟶ Y` with `E ∈ P` and
 `θ : iStar.obj E ≅ E'` such that `iStar.map q = θ.hom ≫ f'`.
 
-Found by a member of the Ultramath run `smwunmkmj` (direction D4).
-
 The theorem `liftableClass_closure` takes Lemma 4.6 as the explicit hypothesis
 `hlemma46`.  The small coproducts are indexed by the hom universe of `DZ`;
 `iStar` is assumed to preserve them and `P` to be closed under them.  The

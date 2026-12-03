@@ -5,7 +5,8 @@ import SpacesVerified.Theorem13
 /-!
 # GL26 §6 and §1 after Theorem 1.3, unconditional
 
-With Theorem 1.3 (`theorem_1_3_unconditional`) and Proposition 6.2 (`proposition_6_2_unconditional`)
+With Theorem 1.3 (`isRelativelyPerfect_tfae_unconditional`) and Proposition 6.2
+(`proposition_6_2_unconditional`)
 proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
 
 * **Proposition 6.15 (2), (3)** (`prop:reflecting_bounded_pseudocoherence_perfectness2`, `…3`),
@@ -15,10 +16,10 @@ proved, the remaining results of `Spaces/Dbcoh/` hold with every input proved:
 * **Theorem 6.16** (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`), all
   conditions, as stated: `tfae_isRelPerfOverFst`, `tfae_isRelPerfOverSnd`;
 * **Theorem 1.5** (`introthm:base_change`):
-  `theorem_1_5_unconditional`;
+  `isRelPerfOver_baseChangeKernel_tfae_unconditional`;
 * **Corollary 6.18** (`cor:noetherian_base_change_for_relative_perfectness`), as stated
   (`Spaces.Statements.corollary_6_18Statement`): `corollary_6_18_unconditional`;
-* **Corollary 1.4** (`cor:preservation`), both equivalences: `corollary_1_4_unconditional`;
+* **Corollary 1.4** (`cor:preservation`), both equivalences: `isRelativelyPerfect_iff_transformOver_preserves_unconditional`;
 * **Proposition 6.8, (2) ⟹ (1) ** (`prop:preservation_of_dbcoh`) :
     `proposition_6_8_mpr_unconditional`.
 
@@ -47,8 +48,9 @@ attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Theorem 1.5** (`introthm:base_change`) , unconditional
-    (`Dbcoh.theorem_1_5` with its inputs proved) . -/
-theorem theorem_1_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
+    (`Dbcoh.isRelPerfOver_baseChangeKernel_tfae` with its inputs proved) . -/
+@[paper GL26 "introthm:base_change"]
+theorem isRelPerfOver_baseChangeKernel_tfae_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
@@ -75,7 +77,7 @@ theorem theorem_1_5_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
           IsSurjective B S hS t.hom ∧
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] :=
-  Dbcoh.theorem_1_5 (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
+  Dbcoh.isRelPerfOver_baseChangeKernel_tfae (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
       (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
       (hempty := supportEmpty B S hS) (h08FA := tag08FA B S hS) (h08FAb := tag08FABound B S hS)
       (h08IR := tag08IR B S hS) (h08IN := tag08IN B S hS) (h073B := tag073B B S hS)
@@ -112,10 +114,13 @@ theorem corollary_6_18_unconditional :
     (hZ := B.contains_terminal)
 
 /-- **Corollary 1.4** (`cor:preservation`) , both equivalences, unconditional
-    (`Dbcoh.corollary_1_4_of_theorem_1_3` with Theorem 1.3 and its other inputs proved) . -/
-theorem corollary_1_4_unconditional :
-    Corollary14Statement B S hS :=
-  Dbcoh.corollary_1_4_of_theorem_1_3 (h312 := Section6.proposition312_3_1 B S hS)
+    (`Dbcoh.isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae` with
+    Theorem 1.3 and its other inputs proved) . -/
+@[paper GL26 "cor:preservation"]
+theorem isRelativelyPerfect_iff_transformOver_preserves_unconditional :
+    RelativelyPerfectIffPreservesStatement B S hS :=
+  Dbcoh.isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae (h312 :=
+      Section6.proposition312_3_1 B S hS)
       (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS) (h08H4 := pseudoCoherentPullback B S hS)
       (h08IK := tag08IK B S hS) (h08IKp := properness08IK B S hS) (hPq := perfectQcoh B S hS)
       (h08HP := tag08HP B S hS) (h073B := tag073B B S hS)
@@ -127,17 +132,18 @@ theorem corollary_1_4_unconditional :
       (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
       (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
       (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS)
-      (h13 := theorem_1_3_unconditional B S hS) (h08F3 := tag08F3 B S hS)
+      (h13 := isRelativelyPerfect_tfae_unconditional B S hS) (h08F3 := tag08F3 B S hS)
       (hsum := supportedDirectSums B S hS) (h0GFD := tag0GFD B S hS) (I := stepInputs B S hS)
       (hPQs := perfectQcohSupported B S hS) (h54 := lemma_5_4_unconditional)
       (h08I3 := tag08I3Perfect B S hS) (h06 := tag06UQ B S hS)
       (hsuppT := supportTriangulated B S hS) (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS)
       (h09M8 := tag09M8 B S hS) (h09JB := tag09JB B S hS) (h073B2 := tag073BTwo B S hS)
       (hsrc := quasiCompactSource B S hS)
-    
+
 
 /-- **Proposition 6.8, (2) ⟹ (1)** (`prop:preservation_of_dbcoh`), unconditional:
-`proposition_6_8_mpr_of_theorem_1_3` with Theorem 1.3 proved (`theorem_1_3_unconditional`). -/
+`proposition_6_8_mpr_of_theorem_1_3` with Theorem 1.3 proved
+(`isRelativelyPerfect_tfae_unconditional`). -/
 theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : Statements.IsNoetherianSpace hZ S') (hf₁ : Statements.IsProperHom f₁)
@@ -145,7 +151,8 @@ theorem proposition_6_8_mpr_unconditional (hZ : B.Contains (⊤_ Scheme.{u}))
     {E : D B S hS (pullback f₁ f₂)} (hEq : Spaces.Dqc _ E) (hEpc : IsPseudoCoherent _ E)
     (h2 : ∀ A : D B S hS Y₁, DbCoh Y₁ A → DbCoh Y₂ ((transformOver f₁ f₂ E).obj A)) :
     Spaces.IsRelativelyPerfect (pullback.fst f₁ f₂) E :=
-  proposition_6_8_mpr_of_theorem_1_3 hZ (theorem_1_3_unconditional B S hS) f₁ f₂ hS' hf₁ hf₂
+  proposition_6_8_mpr_of_theorem_1_3 hZ (isRelativelyPerfect_tfae_unconditional B S hS) f₁ f₂ hS'
+      hf₁ hf₂
     hEq hEpc h2
 
 /-- **Proposition 6.8** (`prop:preservation_of_dbcoh`), unconditional, as stated: for a

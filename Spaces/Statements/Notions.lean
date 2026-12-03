@@ -266,24 +266,45 @@ section Loci
 
 variable {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
 
-/-- **`fm(K)`** (Definition 12.1, `def:fm_locus`): for `f_i : Y_i ⟶ S'` and
-`K ∈ D_qc(Y₁ ×_{S'} Y₂)`, the points `p ∈ |S'|` at which `Φ_K` is fully faithful, i.e. for which
+/-- **`fm(K)`** (Definition 12.1, `def:fm_locus`), for any morphisms `f_i : Y_i ⟶ S'` and any
+`K ∈ D(Y₁ ×_{S'} Y₂)`: the points `p ∈ |S'|` at which `Φ_K` is fully faithful, i.e. for which
 `Φ_{L(t')^*K}` is fully faithful on `D_qc` for *some* representative `t : Spec k ⟶ S'` of `p`.
-
-Deviation (stronger): GL26 defines the locus for `f₁`, `f₂` proper; the set makes sense for any
-`f_i` and is defined so here, every result about it assuming `f_i` proper. -/
-@[paper GL26 "def:fm_locus" "(fm)"]
+GL26 defines the locus for `f₁`, `f₂` proper and `K ∈ D_qc` (`fmLocusOfIsProper`); the set
+makes sense without these hypotheses, and every result about it assumes them. -/
+@[paper GL26 "def:fm_locus" "(fm) for any morphisms f_i and any K"]
 def fmLocus (K : D B S hS (pullback f₁ f₂)) : Set (Pts S') :=
   {p | ∃ x : Representative S', x.Represents p ∧
     FullyFaithfulOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)}
 
-/-- **`FM(K)`** (Definition 12.1, `def:fm_locus`): the points at which `Φ_K` is an
-equivalence, i.e. `Φ_{L(t')^*K}` is an equivalence on `D_qc` for some representative `t`.  As for
-`fmLocus`, `f₁`, `f₂` need not be proper. -/
-@[paper GL26 "def:fm_locus" "(FM)"]
+/-- **`FM(K)`** (Definition 12.1, `def:fm_locus`), for any morphisms `f_i : Y_i ⟶ S'` and any
+`K ∈ D(Y₁ ×_{S'} Y₂)`: the points at which `Φ_K` is an equivalence, i.e. `Φ_{L(t')^*K}` is an
+equivalence on `D_qc` for some representative `t`.  As for `fmLocus`, GL26's hypotheses are
+those of `FMLocusOfIsProper`. -/
+@[paper GL26 "def:fm_locus" "(FM) for any morphisms f_i and any K"]
 def FMLocus (K : D B S hS (pullback f₁ f₂)) : Set (Pts S') :=
   {p | ∃ x : Representative S', x.Represents p ∧
     IsEquivalenceOn (Dqc _) (Dqc _) (fibreTransform f₁ f₂ x.hom K)}
+
+
+/-- **Definition 12.1** (`def:fm_locus`), `fm(K) = fm(K; Y₁, Y₂, S')`: let `f₁ : Y₁ ⟶ S'` and
+`f₂ : Y₂ ⟶ S'` be proper morphisms of algebraic spaces and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`.  `Φ_K` is
+*fully faithful at* `p ∈ |S'|` if `Φ_{L(t')^*K}` is fully faithful on `D_qc` for some
+representative `t : Spec k ⟶ S'` of `p`; `fm(K)` is the set of these points.  It is `fmLocus`,
+which is defined without the hypotheses. -/
+@[paper GL26 "def:fm_locus" "(fm)"]
+def fmLocusOfIsProper (_hf₁ : IsProperHom f₁) (_hf₂ : IsProperHom f₂)
+    (K : D B S hS (pullback f₁ f₂)) (_hK : Dqc _ K) : Set (Pts S') :=
+  fmLocus f₁ f₂ K
+
+/-- **Definition 12.1** (`def:fm_locus`), `FM(K) = FM(K; Y₁, Y₂, S')`: for proper
+`f₁ : Y₁ ⟶ S'`, `f₂ : Y₂ ⟶ S'` and `K ∈ D_qc(Y₁ ×_{S'} Y₂)`, the set of points `p ∈ |S'|` at
+which `Φ_K` is an *equivalence*: `Φ_{L(t')^*K}` is an equivalence on `D_qc` for some
+representative `t : Spec k ⟶ S'` of `p`.  It is `FMLocus`, which is defined without the
+hypotheses. -/
+@[paper GL26 "def:fm_locus" "(FM)"]
+def FMLocusOfIsProper (_hf₁ : IsProperHom f₁) (_hf₂ : IsProperHom f₂)
+    (K : D B S hS (pullback f₁ f₂)) (_hK : Dqc _ K) : Set (Pts S') :=
+  FMLocus f₁ f₂ K
 
 end Loci
 

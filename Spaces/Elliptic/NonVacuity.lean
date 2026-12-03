@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.Fibration
 import Spaces.Statements.NonVacuity
 import Spaces.RelPerfect.NonVacuity
@@ -7,9 +10,10 @@ import Spaces.RelPerfect.NonVacuity
 # Non-vacuity for `Spaces/Elliptic/` (GL26 §11)
 
 CLAUDE.md, verification step 5: the hypotheses of Proposition 11.4, Lemma 11.1 and Theorem 1.7
-(`theorem_1_7SpacesStatement`) are satisfiable.
+(`EllipticFibrationAutoequivalenceStatement`) are satisfiable.
 
-* **Proposition 11.4 and Lemma 11.1** (`nonVacuity_proposition_11_4`): over an affine, locally
+* **Proposition 11.4 and Lemma 11.1** (`nonempty_baseChangeKernel_diagIdeal_iso_nonVacuity`): over
+  an affine, locally
   Noetherian base scheme `S` (e.g. `Spec k`), the base `S` as an algebraic space is Noetherian, and
   its identity is proper, flat and affine (`Statements.setup_hypotheses_satisfiable`,
   `RelPerfect.id_properties`).
@@ -77,7 +81,7 @@ example (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of PUnit.{u + 1})))
 /-- **The hypotheses of Proposition 11.4 and of Lemma 11.1 are satisfiable**: over an affine,
 locally Noetherian base scheme `S`, take `X = Y = T` the base space and `f = t = 𝟙`: Noetherian,
 proper, flat and affine. -/
-theorem nonVacuity_proposition_11_4 (h06LT : Tag06LTInput B S hS)
+theorem nonempty_baseChangeKernel_diagIdeal_iso_nonVacuity (h06LT : Tag06LTInput B S hS)
     (hqc : IsQuasiCompactOfIsIsoInput B S hS) (huc : UniversallyClosedOfIsIsoInput B S hS)
     (hfl : IsFlatIdInput B S hS) (hqs : AffineQuasiSeparatedInput B S hS)
     (hZ : B.Contains (⊤_ Scheme.{u})) [IsAffine S] [IsLocallyNoetherian S] :

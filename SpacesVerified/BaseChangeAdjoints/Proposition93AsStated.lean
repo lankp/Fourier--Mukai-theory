@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.Proposition93AsStated
 import SpacesVerified.BaseChangeAdjoints.Corollary94
 import SpacesVerified.BaseChangeAdjoints.Lemma92
@@ -13,13 +16,14 @@ Guisado Villalgordo–Lank (GL26), §9:
 * `dbCoh_obj_of_rightAdjointKernel`, `exists_adjunction_dbCoh_rightAdjointKernel` (**Corollary
   9.4**, `cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`: `Φ_{K^r}` restricts
   to `D^b_coh`, and `Φ_K ⊣ Φ_{K^r}` on `D^b_coh`), from Proposition 9.3 (1) and
-  `corollary_9_4_unconditional`;
+  `rightAdjointPreservesDbCoh_unconditional`;
 * `exists_adjunction_leftAdjointKernel` (**Lemma 9.5**, `lem:left_adjoint`);
 * `leftAdjointKernel_baseChange` (**Proposition 9.6**, `prop:left_adjoint_pullback`).
 
 They are the theorems of the same names in `Spaces/BaseChangeAdjoints/Proposition93AsStated.lean`
 (statements and rendering there), with every premise proved: Lemma 9.2
-(`lemma_9_2_unconditional`), Proposition 6.2 (`proposition_6_2_unconditional`), Lemma 4.4
+(`isIso_relativeDualBaseChange_unconditional`), Proposition 6.2 (`proposition_6_2_unconditional`),
+Lemma 4.4
 (`lemma_4_4_unconditional`), Lemma 5.15 (`Duality.lemma_5_15`), Lemma 5.3 (3)
 (`lemma_5_3_pseudoCoherentStatement_unconditional`), and every tagged input.  Non-vacuity: Setup
 2.20 with `S' = T = h_S` affine Noetherian, `f₁ = f₂ = t = 𝟙` and `K = 0`
@@ -44,6 +48,7 @@ over a Noetherian `S'` and `K` pseudo-coherent and relatively perfect over `Y₂
 `D_qc` and `K^r = 𝐑𝓗om(K, p₂^!𝒪_{Y₂})` is bounded pseudo-coherent
 (`Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel` with every premise and input
 proved). -/
+@[paper GL26 "prop:right_adjoint_pullback1"]
 theorem exists_adjunction_rightAdjointKernel :
     Spaces.BaseChangeAdjoints.RightAdjointStatement (tag08FA B S hS) (tag0E55 B S hS) :=
   Spaces.BaseChangeAdjoints.exists_adjunction_rightAdjointKernel
@@ -67,6 +72,7 @@ theorem exists_adjunction_rightAdjointKernel :
 `(K^r)_T ≅ (K_T)^r`, this complex is bounded pseudo-coherent, and `Φ_{K_T} ⊣ Φ_{K_T^r}` on `D_qc`
 (`Spaces.BaseChangeAdjoints.rightAdjointKernel_baseChange` with every premise and input
 proved). -/
+@[paper GL26 "prop:right_adjoint_pullback2"]
 theorem rightAdjointKernel_baseChange :
     Spaces.BaseChangeAdjoints.RightAdjointKernelBaseChangeStatement (tag08F4 B S hS)
       (tag08FA B S hS) (tag0E55 B S hS) :=
@@ -87,7 +93,8 @@ theorem rightAdjointKernel_baseChange :
     (h0E55 := tag0E55 B S hS) (h08IR := tag08IR B S hS) (hA := compIsoAgree B S hS)
     (h073B2 := tag073BTwo B S hS) (htor := torIndependentOfFlat B S hS)
     (hsymm := torIndependentSymm B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h92 := lemma_9_2_unconditional B S hS) (h62 := proposition_6_2_unconditional B S hS)
+    (h92 := isIso_relativeDualBaseChange_unconditional B S hS) (h62 := proposition_6_2_unconditional
+        B S hS)
     (h44 := fun hZ => lemma_4_4_unconditional hZ) (h515 := fun hZ => lemma_5_15 hZ)
     (h53 := lemma_5_3_pseudoCoherentStatement_unconditional)
 
@@ -95,8 +102,11 @@ theorem rightAdjointKernel_baseChange :
 restriction: let `f_i : Y_i ⟶ S'` be proper flat with `S'` Noetherian and
 `K ∈ D_qc(Y₁ ×_{S'} Y₂)` pseudo-coherent and relatively perfect over each `Y_i`.  Then the integral
 transform `Φ_{K^r}` of Proposition 9.3 (1) restricts to `D^b_coh`: every functor `G` on `D_qc`
-lifting `Φ_{K^r}` sends `D^b_coh(Y₂)` into `D^b_coh(Y₁)` (`corollary_9_4_unconditional` for the
+lifting `Φ_{K^r}` sends `D^b_coh(Y₂)` into `D^b_coh(Y₁)` (`rightAdjointPreservesDbCoh_unconditional`
+for the
 right adjoint `G` of `Φ_K` given by `exists_adjunction_rightAdjointKernel`). -/
+@[paper GL26 "cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh"
+  "(restriction to D^b_coh)"]
 theorem dbCoh_obj_of_rightAdjointKernel (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
@@ -115,7 +125,8 @@ theorem dbCoh_obj_of_rightAdjointKernel (hZ : B.Contains (⊤_ Scheme.{u}))
   obtain ⟨adj⟩ := (exists_adjunction_rightAdjointKernel B S hS hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K
     hKpc hK₂ hp adjZ).1 (Spaces.BaseChangeAdjoints.transform (tag08F4 B S hS) (tag08F5 B S hS)
       (tag08FA B S hS) (pullback.fst f₁ f₂) (pullback.snd f₁ f₂) hp.qc hp.qs K) G (Iso.refl _) eG
-  exact corollary_9_4_unconditional B S hS hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K.obj K.property hKpc hK₁
+  exact rightAdjointPreservesDbCoh_unconditional B S hS hZ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K.obj
+      K.property hKpc hK₁
     hK₂ _ (Iso.refl _) G adj A hA
 
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`), the
@@ -123,6 +134,8 @@ adjunction: in the situation of `dbCoh_obj_of_rightAdjointKernel`, `Φ_K ⊣ Φ_
 for all functors `F`, `G` on `D^b_coh` lifting `Φ_K` and `Φ_{K^r}`, `F ⊣ G`.  The adjunction of
 Proposition 9.3 (1) restricted to the full subcategories `D^b_coh ⊆ D_qc`
 (`Adjunction.restrictFullyFaithful`). -/
+@[paper GL26 "cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh"
+  "(adjunction on D^b_coh)"]
 theorem exists_adjunction_dbCoh_rightAdjointKernel (hZ : B.Contains (⊤_ Scheme.{u}))
     {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S')
     (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
@@ -162,6 +175,7 @@ and `K` pseudo-coherent and relatively perfect over `Y₁`, `Φ_{K^ℓ} ⊣ Φ_K
 `K^ℓ = 𝐑𝓗om(K, p₁^!𝒪_{Y₁})` is bounded pseudo-coherent
 (`Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel` with every premise and input
 proved). -/
+@[paper GL26 "lem:left_adjoint"]
 theorem exists_adjunction_leftAdjointKernel :
     Spaces.BaseChangeAdjoints.LeftAdjointStatement (tag08FA B S hS) (tag0E55 B S hS) :=
   Spaces.BaseChangeAdjoints.exists_adjunction_leftAdjointKernel
@@ -186,6 +200,7 @@ theorem exists_adjunction_leftAdjointKernel :
 /-- **Proposition 9.6** (`prop:left_adjoint_pullback`), unconditional: for `t` quasi-affine,
 `(K^ℓ)_T ≅ (K_T)^ℓ`, this complex is bounded pseudo-coherent, and `Φ_{K_T^ℓ} ⊣ Φ_{K_T}` on `D_qc`
 (`Spaces.BaseChangeAdjoints.leftAdjointKernel_baseChange` with every premise and input proved). -/
+@[paper GL26 "prop:left_adjoint_pullback"]
 theorem leftAdjointKernel_baseChange :
     Spaces.BaseChangeAdjoints.LeftAdjointKernelBaseChangeStatement (tag08F4 B S hS)
       (tag08FA B S hS) (tag0E55 B S hS) :=
@@ -207,7 +222,8 @@ theorem leftAdjointKernel_baseChange :
     (hpt := perfectTensorPseudoCoherent B S hS) (h0GFD := tag0GFD B S hS) (h08IR := tag08IR B S hS)
     (hA := compIsoAgree B S hS) (h073B2 := tag073BTwo B S hS) (htor := torIndependentOfFlat B S hS)
     (hsymm := torIndependentSymm B S hS) (h08H4 := pseudoCoherentPullback B S hS)
-    (h92 := lemma_9_2_unconditional B S hS) (h62 := proposition_6_2_unconditional B S hS)
+    (h92 := isIso_relativeDualBaseChange_unconditional B S hS) (h62 := proposition_6_2_unconditional
+        B S hS)
     (h44 := fun hZ => lemma_4_4_unconditional hZ) (h515 := fun hZ => lemma_5_15 hZ)
     (h53 := lemma_5_3_pseudoCoherentStatement_unconditional)
 

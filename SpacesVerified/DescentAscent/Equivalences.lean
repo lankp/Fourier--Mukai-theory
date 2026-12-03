@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.DescentAscent.Theorem1013
 import Spaces.DescentAscent.Lemma109
 import SpacesVerified.BaseChangeAdjoints.Corollary94
@@ -11,14 +14,17 @@ import SpacesVerified.Section6
 # GL26 Lemma 10.9, Propositions 10.11 (1) and 10.12, Theorem 10.13 (1) ⇔ (2)
 
 The `§10` results of `Spaces/DescentAscent/` with Corollary 9.4 proved
-(`corollary_9_4_unconditional`) and every tagged input discharged:
+(`rightAdjointPreservesDbCoh_unconditional`) and every tagged input discharged:
 
-* `lemma_10_9_unconditional`: **Lemma 10.9** (`lem:equivalences_induced`), as stated;
-* `proposition_10_12_unconditional`: **Proposition 10.12** (`prop:ascending`), as stated;
-* `proposition_10_11_one_unconditional`: **Proposition 10.11 (1)** (`prop:descent`,
+* `tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional`: **Lemma 10.9** (`lem:equivalences_induced`), as
+  stated;
+* `ascent_dbCoh_quasiAffine_unconditional`: **Proposition 10.12** (`prop:ascending`), as stated;
+* `descent_dbCoh_quasiAffine_faithfullyFlat_unconditional`: **Proposition 10.11 (1)**
+  (`prop:descent`,
   `prop:descent1`), as stated, with **Lemma 9.2** (`lem:base_change_relative_dualizing_complex`)
-  proved (`lemma_9_2_unconditional`);
-* `theorem_10_13_one_iff_two_unconditional`: **Theorem 10.13** (`thm:descent_ascent`), (1) ⇔ (2),
+  proved (`isIso_relativeDualBaseChange_unconditional`);
+* `fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional`: **Theorem 10.13**
+  (`thm:descent_ascent`), (1) ⇔ (2),
   likewise.
 
 The statements are those of `Spaces`; their deviations are recorded there.  Non-vacuity: the
@@ -44,8 +50,10 @@ space, `f_i : Y_i ⟶ S'` proper flat morphisms from Noetherian algebraic spaces
 `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)` relatively perfect over each `Y_i`.  Then `Φ_K` is fully faithful (an
 equivalence) on `D_qc` iff it restricts to a fully faithful functor (an equivalence) on `D^b_coh`
 iff it does so on `Perf`. -/
-theorem lemma_10_9_unconditional : Spaces.DescentAscent.Lemma109Statement B S hS :=
-  Spaces.DescentAscent.lemma_10_9_of_corollary_9_4 (h06 := tag06UQ B S hS)
+@[paper GL26 "lem:equivalences_induced"]
+theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional :
+    Spaces.DescentAscent.FFOrEquivOnDqcDbCohPerfTFAEStatement B S hS :=
+  Spaces.DescentAscent.tfae_fFOrEquivOn_dqc_dbCoh_perf_of_rightAdjoint_dbCoh (h06 := tag06UQ B S hS)
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0E55 := Duality.tag0E55 B S hS)
     (h0CR4 := tag0CR4 B S hS)
@@ -60,13 +68,15 @@ theorem lemma_10_9_unconditional : Spaces.DescentAscent.Lemma109Statement B S hS
     (h08IN := tag08IN B S hS) (hO := structureSheafQcoh B S hS)
     (hLE := affinePushforwardLE B S hS) (hGE := pushforwardGE B S hS)
     (hGEt := perfectTensorGE B S hS) (hLEt := perfectTensorLE B S hS)
-    (hpp := perfectPullback B S hS) (corollary_9_4_unconditional B S hS)
+    (hpp := perfectPullback B S hS) (rightAdjointPreservesDbCoh_unconditional B S hS)
 
 /-- **Proposition 10.12** (`prop:ascending`), unconditional: in Setup 2.20 with `S'`, `T`
 Noetherian and `t : T ⟶ S'` quasi-affine, if `Φ_K` is fully faithful (an equivalence) on
 `D^b_coh`, so is the transform `Φ_{K_T}` of the base change to `T`. -/
-theorem proposition_10_12_unconditional : Spaces.DescentAscent.Proposition1012Statement B S hS :=
-  Spaces.DescentAscent.proposition_10_12_of_corollary_9_4 (h06 := tag06UQ B S hS)
+@[paper GL26 "prop:ascending"]
+theorem ascent_dbCoh_quasiAffine_unconditional :
+    Spaces.DescentAscent.AscentDbCohQuasiAffineStatement B S hS :=
+  Spaces.DescentAscent.ascent_dbCoh_quasiAffine_of_rightAdjoint_dbCoh (h06 := tag06UQ B S hS)
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (h0E55 := Duality.tag0E55 B S hS)
     (h0CR4 := tag0CR4 B S hS)
@@ -84,15 +94,18 @@ theorem proposition_10_12_unconditional : Spaces.DescentAscent.Proposition1012St
     (hA := compIsoAgree B S hS) (h08IR := tag08IR B S hS) (hTF := torIndependentOfFlat B S hS)
     (hTS := torIndependentSymm B S hS) (h073B2 := tag073BTwo B S hS)
     (hsrc := quasiCompactSource B S hS) (h32 := Section6.lemma32Statement B S hS)
-    (h44 := lemma_4_4_unconditional) (corollary_9_4_unconditional B S hS)
+    (h44 := lemma_4_4_unconditional) (rightAdjointPreservesDbCoh_unconditional B S hS)
 
 /-- **Proposition 10.11 (1)** (`prop:descent`, `prop:descent1`), unconditional (Lemma 9.2,
-`lem:base_change_relative_dualizing_complex`, is `lemma_9_2_unconditional`): in Setup 2.20 with
+`lem:base_change_relative_dualizing_complex`, is `isIso_relativeDualBaseChange_unconditional`): in
+Setup 2.20 with
 `S'`, `T` Noetherian and `t : T ⟶ S'` faithfully flat (flat and surjective) and quasi-affine, if
 `Φ_{K_T}` is fully faithful (an equivalence) on `D^b_coh`, so is `Φ_K`. -/
-theorem proposition_10_11_one_unconditional :
-    Spaces.DescentAscent.Proposition1011OneStatement B S hS :=
-  Spaces.DescentAscent.proposition_10_11_one_of_corollary_9_4 (h06 := tag06UQ B S hS)
+@[paper GL26 "prop:descent" "(1)"]
+theorem descent_dbCoh_quasiAffine_faithfullyFlat_unconditional :
+    Spaces.DescentAscent.DescentDbCohQuasiAffineFaithfullyFlatStatement B S hS :=
+  Spaces.DescentAscent.descent_dbCoh_quasiAffine_faithfullyFlat_of_rightAdjoint_dbCoh (h06 :=
+      tag06UQ B S hS)
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (hPq := perfectQcoh B S hS)
     (h0E55 := Duality.tag0E55 B S hS) (h0CR4 := tag0CR4 B S hS)
@@ -106,7 +119,7 @@ theorem proposition_10_11_one_unconditional :
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IKp := properness08IK B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := lemma_4_4_unconditional) (h92 := lemma_9_2_unconditional B S hS)
+    (h44 := lemma_4_4_unconditional) (h92 := isIso_relativeDualBaseChange_unconditional B S hS)
     (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
@@ -115,23 +128,27 @@ theorem proposition_10_11_one_unconditional :
     (hO := structureSheafQcoh B S hS) (hLE := affinePushforwardLE B S hS)
     (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
     (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS)
-    (corollary_9_4_unconditional B S hS)
+    (rightAdjointPreservesDbCoh_unconditional B S hS)
 
 /-- **Theorem 10.13** (`thm:descent_ascent`), **(1) ⇔ (2)**, unconditional (Lemma 9.2,
-`lem:base_change_relative_dualizing_complex`, is `lemma_9_2_unconditional`): in Setup 2.20 with
+`lem:base_change_relative_dualizing_complex`, is `isIso_relativeDualBaseChange_unconditional`): in
+Setup 2.20 with
 `S'` Noetherian and `K` pseudo-coherent and relatively perfect over both factors, `Φ_K` is fully
 faithful (an equivalence) on `D^b_coh` iff `Φ_{K_T}` is so for every quasi-affine `t : T ⟶ S'`
 from a Noetherian space. -/
-theorem theorem_10_13_one_iff_two_unconditional
+@[paper GL26 "thm:descent_ascent" "(1) ⇔ (2)"]
+theorem fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional
     (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS} (f₁ : Y₁ ⟶ S')
     (f₂ : Y₂ ⟶ S') (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
-    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)} (hKq : Spaces.Dqc _ K)
+    (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)} (hKq : Spaces.Dqc _
+      K)
     (hKpc : IsPseudoCoherent _ K) (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K)
     (equiv : Bool) :
     FFOrEquivOn equiv (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) ↔
       ∀ (T : AlgebraicSpaces B S hS) (t : T ⟶ S'), IsNoetherianSpace hZ T →
         IsQuasiAffineHom t → FFOrEquivOn equiv (DbCoh _) (DbCoh _) (fibreTransform f₁ f₂ t K) :=
-  Spaces.DescentAscent.theorem_10_13_one_iff_two_of_corollary_9_4 (h06 := tag06UQ B S hS)
+  Spaces.DescentAscent.fFOrEquivOn_dbCoh_iff_forall_quasiAffine_of_rightAdjoint_dbCoh (h06 :=
+      tag06UQ B S hS)
     (h08F3 := tag08F3 B S hS) (h09M8 := tag09M8 B S hS) (hsuppT := supportTriangulated B S hS)
     (h0AEC := tag0AEC B S hS) (h0AED := tag0AED B S hS) (hPq := perfectQcoh B S hS)
     (h0E55 := Duality.tag0E55 B S hS) (h0CR4 := tag0CR4 B S hS)
@@ -145,7 +162,7 @@ theorem theorem_10_13_one_iff_two_unconditional
     (hex := flatPullbackExact B S hS) (hsupp := flatPullbackSupport B S hS)
     (hempty := supportEmpty B S hS) (h08IKp := properness08IK B S hS)
     (h08H4 := pseudoCoherentPullback B S hS) (h62 := proposition_6_2_unconditional B S hS)
-    (h44 := lemma_4_4_unconditional) (h92 := lemma_9_2_unconditional B S hS)
+    (h44 := lemma_4_4_unconditional) (h92 := isIso_relativeDualBaseChange_unconditional B S hS)
     (h312 := Section6.proposition312_3_1 B S hS) (h08IK := tag08IK B S hS)
     (h08HP := tag08HP B S hS) (hqcs := openSubspaceQuasiCompact B S hS)
     (hiso := coherentOfIso B S hS) (hle := tensorIsLE B S hS)
@@ -155,11 +172,12 @@ theorem theorem_10_13_one_iff_two_unconditional
     (hGE := pushforwardGE B S hS) (hGEt := perfectTensorGE B S hS)
     (hLEt := perfectTensorLE B S hS) (hpp := perfectPullback B S hS)
     (h32 := Section6.lemma32Statement B S hS) (hfl := isFlatId B S hS) (hZ := hZ) (f₁ := f₁)
-    (f₂ := f₂) (corollary_9_4_unconditional B S hS) hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1 h2 equiv
+    (f₂ := f₂) (rightAdjointPreservesDbCoh_unconditional B S hS) hS' hf₁ hfl₁ hf₂ hfl₂ hKq hKpc h1
+        h2 equiv
 
 end RelativeFM.SpacesVerified.DescentAscent
 
-#print axioms RelativeFM.SpacesVerified.DescentAscent.lemma_10_9_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_12_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.proposition_10_11_one_unconditional
-#print axioms RelativeFM.SpacesVerified.DescentAscent.theorem_10_13_one_iff_two_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.ascent_dbCoh_quasiAffine_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.descent_dbCoh_quasiAffine_faithfullyFlat_unconditional
+#print axioms RelativeFM.SpacesVerified.DescentAscent.fFOrEquivOn_dbCoh_iff_forall_quasiAffine_unconditional

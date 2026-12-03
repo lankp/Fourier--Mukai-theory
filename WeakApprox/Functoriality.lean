@@ -19,9 +19,6 @@ The proof is the paper's: for `Y = H⟦-k⟧` with `a ≤ k ≤ b`, commutation 
 with the shift gives `F(H⟦-k⟧) ≅ F(H)⟦-k⟧ ∈ ⟨H'⟩^[c+k,d+k] ⊆ ⟨H'⟩^[a+c,b+d]`;
 this is pushed through coproducts, extensions and retracts.
 
-Found by a member of the Ultramath run `smwufzlp4` (direction D3), ported to the
-`Coprod`/`envelope` of `WeakApprox/Basic.lean`.
-
 ## Main results
 
 * `RelativeWeakApprox.envelope_add_map_obj`: Lemma 3.1(3).

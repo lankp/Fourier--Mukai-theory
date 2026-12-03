@@ -14,8 +14,6 @@ import FourierMukai.Tags.Attribute
 This file formalizes Lemma 4.2 of P. Lank and B. Pauwels,
 *Gluing weak approximability along recollements*.
 
-Found by a member of the Ultramath run `smwun9hk2` (direction D2).
-
 The degree-zero aisle of the glued `t`-structure is specified by the two
 conditions involving `i^*` and `j^*`.  We do not construct the glued
 `t`-structure itself: an existing `tD : TStructure D` and the equality

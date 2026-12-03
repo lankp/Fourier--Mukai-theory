@@ -29,8 +29,6 @@ category.  This supplies precisely the octahedron axiom used in the proof.
 The intersection in the conclusion is written as the conjunction of envelope
 membership and aisle membership.
 
-Found by a member of the Ultramath run `smwun9hk2` (direction D5).
-
 ## Main results
 
 * `RelativeWeakApprox.PaperM2.exists_distTriang_envelope_le_of_le_zero`: Lemma 3.4 (iterated weak

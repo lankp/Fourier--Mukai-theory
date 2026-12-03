@@ -18,12 +18,14 @@ are equivalent:
 
 ## What is proved
 
-* `theorem_1_3_one_iff_three`, `theorem_1_3_one_imp_two`: (1) ⇔ (3) and (1) ⇒ (2), from
+* `isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`,
+  `dbCoh_tensorObj_pull_of_isRelativelyPerfect`: (1) ⇔ (3) and (1) ⇒ (2), from
   Proposition 6.2 (`h62 : Proposition62Statement`, proved: `proposition_6_2`,
   `Spaces/Properness/Converse.lean`) and tagged AxiomMath inputs.
 * `isQuasiPerfect_of_dbCoh_tensor`: (2) ⇒ (3), **conditional on `ClosedPointResidueStatement`**
   (below), by GL26's proof.
-* `theorem_1_3_of`: `Statements.theorem_1_3Statement`, conditional on that statement only (besides
+* `isRelativelyPerfect_tfae_of_closedPointResidue`: `Statements.IsRelativelyPerfectTFAEStatement`,
+  conditional on that statement only (besides
   `h62`, and `h312c`, GL26 Proposition 3.12, proved in `SpacesVerified`).
 
 ## The open step
@@ -120,7 +122,8 @@ include h62 h08IK in
 Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is `f`-perfect iff it is
 `f`-quasi-perfect.  This is Proposition 6.2 (`h62`, proved by `proposition_6_2`), a pseudo-coherent
 object of `D_qc(Y)` being in `D^-_coh(Y)` (Stacks 08IK). -/
-theorem theorem_1_3_one_iff_three (hX : IsNoetherianSpace hZ X) (hY : IsNoetherianSpace hZ Y)
+theorem isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent (hX : IsNoetherianSpace hZ X) (hY
+    : IsNoetherianSpace hZ Y)
     (hf : IsProperHom f) {E : D B S hS Y} (hEq : Dqc Y E) (hEpc : IsPseudoCoherent Y E) :
     IsRelativelyPerfect f E ↔ IsQuasiPerfect f E :=
   (h62 hZ f hX hY hf E (dminusCoh_of_isPseudoCoherent h08IK hZ hY hEq hEpc)).1
@@ -130,7 +133,8 @@ include h08IKl h08F4 h08F5 hPq h08H4 h08HP h073B hqcs hiso hle hpt in
 pseudo-coherent and `f`-perfect, `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for every `A ∈ D^b_coh(X)`: it is
 bounded by `f`-perfectness and pseudo-coherent as a tensor product of pseudo-coherent objects
 (Stacks 08H4, 09J9). -/
-theorem theorem_1_3_one_imp_two (hY : IsNoetherianSpace hZ Y) {E : D B S hS Y} (hEq : Dqc Y E)
+theorem dbCoh_tensorObj_pull_of_isRelativelyPerfect (hY : IsNoetherianSpace hZ Y) {E : D B S hS Y}
+    (hEq : Dqc Y E)
     (hEpc : IsPseudoCoherent Y E) (h : IsRelativelyPerfect f E) (A : D B S hS X)
     (hA : DbCoh X A) : DbCoh Y (tensorObj E ((pull f).obj A)) :=
   ⟨h.2 A hA.1, Dbcoh.isPseudoCoherent_tensorObj h08IKl hZ hY h08F5 hPq h08HP h073B hqcs hiso
@@ -186,16 +190,21 @@ theorem isQuasiPerfect_of_dbCoh_tensor (hX : IsNoetherianSpace hZ X)
 include h62 h312c hR h08IK h08IKl h08GK hps hft hpt h08F4 h08F5 h08FA h08FAb hPq h08IN hO hLE hGE
   hGEt hLEt hcons h08H4 h08HP h073B hqcs hiso hle in
 /-- **Theorem 1.3** (`thm:stacky_all_coincide`), the statement of the paper
-(`Statements.theorem_1_3Statement`), **conditional on `ClosedPointResidueStatement`** (`hR`, the
+(`Statements.IsRelativelyPerfectTFAEStatement`), **conditional on `ClosedPointResidueStatement`**
+(`hR`, the
 open step of (2) ⇒ (3); module docstring).  The other statement hypotheses are proved: `h62` is
 Proposition 6.2 (`proposition_6_2`), `h312c` is GL26 Proposition 3.12, closed-point variant
-(`SpacesVerified`).  (1) ⇔ (3): `theorem_1_3_one_iff_three`; (1) ⇒ (2):
-`theorem_1_3_one_imp_two`; (2) ⇒ (3): `isQuasiPerfect_of_dbCoh_tensor`. -/
-theorem theorem_1_3_of : theorem_1_3Statement B S hS := by
+(`SpacesVerified`).  (1) ⇔ (3): `isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`; (1) ⇒
+(2):
+`dbCoh_tensorObj_pull_of_isRelativelyPerfect`; (2) ⇒ (3): `isQuasiPerfect_of_dbCoh_tensor`. -/
+theorem isRelativelyPerfect_tfae_of_closedPointResidue : IsRelativelyPerfectTFAEStatement B S hS :=
+    by
   intro hZ X Y f hX hY hf E hEq hEpc
-  tfae_have 1 ↔ 3 := theorem_1_3_one_iff_three h62 h08IK hZ f hX hY hf hEq hEpc
+  tfae_have 1 ↔ 3 := isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent h62 h08IK hZ f hX hY
+      hf hEq hEpc
   tfae_have 1 → 2 := fun h A hA =>
-    theorem_1_3_one_imp_two h08IKl hpt h08F4 h08F5 hPq h08H4 h08HP h073B hqcs hiso hle hZ f
+    dbCoh_tensorObj_pull_of_isRelativelyPerfect h08IKl hpt h08F4 h08F5 hPq h08H4 h08HP h073B hqcs
+        hiso hle hZ f
       hY hEq hEpc h A hA
   tfae_have 2 → 3 := isQuasiPerfect_of_dbCoh_tensor h312c hR h08IK h08GK hps hft hpt h08F4 h08F5
     h08FA h08FAb hPq h08IN hO hLE hGE hGEt hLEt hcons hZ f hX hY hf hEq hEpc

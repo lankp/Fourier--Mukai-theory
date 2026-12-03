@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.FibreTwist
 import Spaces.Elliptic.Proposition114
 import Spaces.Elliptic.Lemma111
@@ -26,13 +29,15 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
   (`isEquivalence_resFunctor_diagCone`) and the geometric inputs;
 * `isEquivalenceOn_transform_diagCone_of_iso`: it is invariant under isomorphisms of the fibre;
 * `sphericalFibreTwist_of`: `SphericalFibreTwistStatement`;
-* **`theorem_1_7_of`: Theorem 1.7**, as stated (`Statements.theorem_1_7SpacesStatement`).
+* **`isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre`: Theorem 1.7**, as
+  stated (`Statements.EllipticFibrationAutoequivalenceStatement`).
 
 ## What is used
 
 Tagged AxiomMath inputs, and the premises
-* `h1013 : theorem_10_13Statement` (GL26 Theorem 10.13; `DescentAscent.theorem_10_13_of`),
-* `h94 : Corollary94Statement` (GL26 Corollary 9.4),
+* `h1013 : DescentAscentTFAEStatement` (GL26 Theorem 10.13;
+  `DescentAscent.tfae_descentAscent_of_rightAdjoint_dbCoh`),
+* `h94 : RightAdjointPreservesDbCohStatement` (GL26 Corollary 9.4),
 * `hfib : EllipticFibreStatement` (the fibres of an elliptic fibration at the closed points are
   spherical, `IsSphericalFibre`; GL26, first paragraph of the proof),
 * `hext : FieldPointExtStatement`, `hsplit : FieldPointSplitStatement` (`D^b_coh` of the spectrum
@@ -211,7 +216,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS) (h08F5 : Tag0
   (h073B : LP26.Tag073BInput B S hS) (hqcs : LP26.OpenSubspaceQuasiCompactInput B S hS)
   (hiso : LP26.CoherentOfIsoInput B S hS) (hleT : TensorIsLEInput B S hS)
   (hpt : PerfectTensorPseudoCoherentInput B S hS) (hF : FlatBaseChangeInput B S hS)
-  (h94 : Corollary94Statement B S hS)
+  (h94 : RightAdjointPreservesDbCohStatement B S hS)
 
 include h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK h08GK hps hft hN h08H4 hPq h08HP h073B
   hqcs hiso hleT hpt hF h94 in
@@ -238,7 +243,7 @@ theorem isEquivalenceOn_transform_diagCone_of (hZ : B.Contains (⊤_ Scheme.{u})
   have hC := isNoetherianSpace_of_isProperHom hN hZ π hP hπ
   have hW := isNoetherianSpace_of_isProperHom hN hZ (pullback.snd π π) hC (isProperHom_snd hπ)
   have hK := dbCoh_diagCone h06 h08IK h08GK hps hft hN hZ π hP hπ
-  obtain ⟨h1, h2⟩ := lemma_11_1_of π h06 h08F4 h08FA hIN hex hle hπ hfl
+  obtain ⟨h1, h2⟩ := isRelativelyPerfect_fst_snd_diagCone π h06 h08F4 h08FA hIN hex hle hπ hfl
   have hpull : ∀ V, DbCoh P V → DbCoh C ((pull π).obj V) := fun V hV =>
     ⟨RelPerfect.dbqc_pull_of_isFlat h08F4 hex π hfl hV.1, h08H4 π V hV.2⟩
   have hpush : ∀ F, DbCoh C F → DbCoh P ((push π).obj F) := fun F hF =>
@@ -287,7 +292,7 @@ variable (hIR : Mates.Tag08IRInput B S hS) (hU : PullUnitCompInput B S hS)
 include h06 h08F4 h08F5 h08FA h0E55 h0CR4 hIN hex hle h08IK h08GK hps hft hN h08H4 hPq h08HP h073B
   hqcs hiso hleT hpt hF h94 hqsA hext hsplit hIR hU hsymm hid hTF in
 /-- **Theorem 1.7** (`thm:elliptic_fibration_autoequivalence`), as stated
-(`Statements.theorem_1_7SpacesStatement`): for an elliptic `X`-fibration `f : Y ⟶ X`,
+(`Statements.EllipticFibrationAutoequivalenceStatement`): for an elliptic `X`-fibration `f : Y ⟶ X`,
 `Φ_{𝓘_{Δ_f}}` induces an autoequivalence of `D^b_coh(Y)`.
 
 GL26's proof: `𝓘_{Δ_f} = C_f[-1]` is relatively perfect over both factors (Lemma 11.1 and the
@@ -303,20 +308,22 @@ the spherical object `𝒪` of the fibre over the residue field (`EllipticFibreS
 Premises that are not tagged AxiomMath inputs: `h1013` (Theorem 10.13), `h94` (Corollary 9.4),
 `hfib` (`EllipticFibreStatement`: the fibres are spherical), `hext`, `hsplit` (`D^b_coh` of the
 spectrum of a field). -/
-theorem theorem_1_7_of (h1013 : theorem_10_13Statement B S hS)
-    (hfib : EllipticFibreStatement B S hS) : theorem_1_7SpacesStatement B S hS := by
+theorem isEquivalenceOn_transformOver_diagIdeal_of_descentAscent_of_ellipticFibre (h1013 :
+    DescentAscentTFAEStatement B S hS)
+    (hfib : EllipticFibreStatement B S hS) : EllipticFibrationAutoequivalenceStatement B S hS := by
   intro hZ X Y f hf
   have hfl : IsFlatHom f :=
     (isFlat_iff_forall_isFlatAt B S hS f.hom).2 fun y => (hf.isGorenstein y).1
   have hK := dbCoh_diagCone h06 h08IK h08GK hps hft hN hZ f hf.isNoetherian_base hf.isProper
   have hI : DbCoh _ (diagIdeal f) := dbCoh_shift h06 hK (-1)
-  obtain ⟨h1, h2⟩ := lemma_11_1_of f h06 h08F4 h08FA hIN hex hle hf.isProper hfl
+  obtain ⟨h1, h2⟩ := isRelativelyPerfect_fst_snd_diagCone f h06 h08F4 h08FA hIN hex hle hf.isProper
+      hfl
   have h := h1013 hZ f f hf.isNoetherian_base hf.isProper hfl hf.isProper hfl (diagIdeal f)
     hI.1.2 hI.2 (isRelativelyPerfect_shift h06 _ h1 (-1)) (isRelativelyPerfect_shift h06 _ h2 (-1))
     true
   refine (h.out 1 4).2 fun p hp => ?_
   obtain ⟨x, C, e, hx, hs⟩ := hfib hZ f hf p hp
-  obtain ⟨κ⟩ := proposition_11_4_of f x.hom hIR hU hsymm hid hf.isProper hfl
+  obtain ⟨κ⟩ := nonempty_baseChangeKernel_diagIdeal_iso f x.hom hIR hU hsymm hid hf.isProper hfl
   -- the fibre `C ⟶ Spec k` is the base change of `f`: proper and flat
   have sq : IsPullback (e.hom ≫ pullback.fst f x.hom) (e.hom ≫ pullback.snd f x.hom) f x.hom :=
     IsPullback.of_iso (IsPullback.of_hasPullback f x.hom) e.symm (Iso.refl _) (Iso.refl _)

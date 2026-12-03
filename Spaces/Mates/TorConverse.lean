@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Mates.TorCharts
 import Spaces.Mates.ThetaPasting
 import Spaces.Kernels.Basic
@@ -23,7 +26,8 @@ Lipman's Lemma 3.10.3.1.  In the tree:
   (`Spaces/Mates/TorCharts.lean`, Stacks 0FXV and 08IQ (4) ⟹ (1)).
 
 The steps not available are stated here as targets (CLAUDE.md, hard rule 1: a target not yet
-proved is a `def …Statement : Prop`), and `lemma_7_20_one_imp_three_of` proves (1) ⟹ (3) from
+proved is a `def …Statement : Prop`), and `torIndep_of_isIso_theta_of_chartData` proves (1) ⟹ (3)
+from
 them:
 
 * `EssentialDensityStatement`: **Lank 2026c, Proposition 1.4**, as used in GL26's proof (the
@@ -78,7 +82,7 @@ abbrev structureQc (X : Sp B S hS hZ) : (lemma_2_13 hZ h08F4 h08FA).obj X :=
 
 /-- The base change map `θ_□ : Lq^* Rp_* ⟶ Rp'_* Lq'^*` of Lemma 2.13 for a fibered square `sq`
 is invertible at `𝒪_X` (`X` the source of `p`).  A named predicate, so that the hypothesis of
-`AffineLipmanStatement` and its proof in `lemma_7_20_one_imp_three_of` (by
+`AffineLipmanStatement` and its proof in `torIndep_of_isIso_theta_of_chartData` (by
 `thetaIsoAtStructure_of_isIso`) are compared by the kernel without unfolding `lemma_2_13`. -/
 def ThetaIsoAtStructure {X' X Z' Z : Sp B S hS hZ} {p : X ⟶ Z} {q : Z' ⟶ Z} {p' : X' ⟶ Z'}
     {q' : X' ⟶ X} (sq : IsPullback q'.hom p'.hom p.hom q.hom) : Prop :=
@@ -276,7 +280,7 @@ independent over `Z`.  GL26's proof:
    (`torIndep_of_affine_chart_diagram`).
 
 Inputs: 08F4, 08FA (1), 08IR, 0D6D, "flat ⟹ Tor independent" and its symmetry. -/
-theorem lemma_7_20_one_imp_three_of (h08IR : Tag08IRInput B S hS)
+theorem torIndep_of_isIso_theta_of_chartData (h08IR : Tag08IRInput B S hS)
     (hA : BaseChange.CompIsoAgreeInput B S hS) (hTF : TorIndependentOfFlatInput B S hS)
     (hTS : TorIndependentSymmInput B S hS)
     (hED : EssentialDensityStatement hZ h08F4 h08FA) (hL : AffineLipmanStatement hZ h08F4 h08FA)
@@ -295,9 +299,9 @@ theorem lemma_7_20_one_imp_three_of (h08IR : Tag08IRInput B S hS)
       (commSq_of_isPullback sq) (commSq_of_isPullback cd.sqW) (commSq_of_isPullback cd.sqX)
       cd.cube (ObjectProperty.hom_ext _ cd.sqY.w) E inferInstance
       (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _
-        (lemma_7_19 h08F4 h08FA h08IR hA hTF hTS cd.sq₁ cd.t_etale) _)
+        (isIso_theta_of_isEtale h08F4 h08FA h08IR hA hTF hTS cd.sq₁ cd.t_etale) _)
       (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _
-        (lemma_7_19 h08F4 h08FA h08IR hA hTF hTS cd.sqX cd.c_etale) _)
+        (isIso_theta_of_isEtale h08F4 h08FA h08IR hA hTF hTS cd.sqX cd.c_etale) _)
   -- 2. Prop 1.4
   have hθW' : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback cd.sqW)) :=
     (lemma_2_13 hZ h08F4 h08FA).isIso_of_isIso_app_pull_of_retract cd.s _ hθW
@@ -305,7 +309,7 @@ theorem lemma_7_20_one_imp_three_of (h08IR : Tag08IRInput B S hS)
   -- 3. base change along `v`
   have hθV : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta ((commSq_of_isPullback cd.sqV).vert_comp
       (commSq_of_isPullback cd.sqW))) := by
-    have hl := lemma_7_19 h08F4 h08FA h08IR hA hTF hTS cd.sqV cd.v_etale
+    have hl := isIso_theta_of_isEtale h08F4 h08FA h08IR hA hTF hTS cd.sqV cd.v_etale
     have : ∀ F, IsIso (((lemma_2_13 hZ h08F4 h08FA).theta ((commSq_of_isPullback cd.sqV).vert_comp
         (commSq_of_isPullback cd.sqW))).app F) := fun F =>
       (lemma_2_13 hZ h08F4 h08FA).isIso_theta_vert_comp_app (commSq_of_isPullback cd.sqV)
@@ -314,7 +318,7 @@ theorem lemma_7_20_one_imp_three_of (h08IR : Tag08IRInput B S hS)
     exact NatIso.isIso_of_isIso_app _
   -- 4. base change along `u`
   have hθT : IsIso ((lemma_2_13 hZ h08F4 h08FA).theta (commSq_of_isPullback cd.sqT)) :=
-    lemma_7_20_three_imp_one h08F4 h08FA h08IR hA cd.sqT
+    isIso_theta_of_torIndep h08F4 h08FA h08IR hA cd.sqT
       (hTF cd.u.hom (cd.gV ≫ cd.g₂).hom (isFlat_of_isEtale B S hS cd.u_etale))
   have hθD := (lemma_2_13 hZ h08F4 h08FA).isIso_theta_horiz_comp (commSq_of_isPullback cd.sqT)
     ((commSq_of_isPullback cd.sqV).vert_comp (commSq_of_isPullback cd.sqW))

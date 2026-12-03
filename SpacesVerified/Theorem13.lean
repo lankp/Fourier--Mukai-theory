@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Dualizable
 import SpacesVerified.Lemma65
 import SpacesVerified.Section6
@@ -13,7 +16,7 @@ import StacksFrontier.AlgebraicGeometry.Spaces.ProperClosedImmersion
 Guisado Villalgordo–Lank (GL26), **Theorem 1.3** (`thm:stacky_all_coincide`): for a proper
 morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)` pseudo-coherent, `E` is
 `f`-perfect iff `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for all `A ∈ D^b_coh(X)` iff `E` is `f`-quasi-perfect
-(`theorem_1_3_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`; its
+(`isRelativelyPerfect_tfae_unconditional`), and **Proposition 6.2** (`proposition_6_2_unconditional`; its
 last claim is `isRelativelyPerfect_of_isQuasiPerfect`).
 
 ## The open step of `Spaces/Properness/Theorem13.lean`
@@ -32,7 +35,8 @@ pseudo-coherent.  GL26's argument:
   pseudo-coherent by Stacks 0CTR (5) (AxiomMath's
   `isPseudoCoherent_single_structureSheafPushforward`), as in `Lemma65.isPseudoCoherent_push_unit`.
 
-Then `theorem_1_3_unconditional` is `Properness.theorem_1_3_of` with every input proved.  The same
+Then `isRelativelyPerfect_tfae_unconditional` is
+`Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with every input proved.  The same
 closed-immersion representative (`exists_representative_isClosedImmersion`) proves
 `Points.ClosedPointFiniteTypeStatement` (`closedPointFiniteType`, a closed immersion being of finite
 type).
@@ -145,14 +149,16 @@ theorem isRelativelyPerfect_of_isQuasiPerfect (hZ : B.Contains (⊤_ Scheme.{u})
     ⟨hYqc, hYqs, hXqs, isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.2 hXqs hYqc f.hom,
         isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y.2 hYqs f.hom⟩ hXqc hEpc hEb hQ
 
-/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional: `Properness.theorem_1_3_of` with
+/-- **Theorem 1.3** (`thm:stacky_all_coincide`), unconditional: `Properness.isRelativelyPerfect_tfae_of_closedPointResidue` with
 all its inputs proved (Proposition 6.2, `proposition_6_2_unconditional`; Proposition 3.12,
 `Section6.proposition312SomeClosed`; the residual space at a closed point, `closedPointResidue`).
 For a proper morphism `f : Y ⟶ X` of Noetherian algebraic spaces and `E ∈ D_qc(Y)`
 pseudo-coherent, the following are equivalent: `E` is `f`-perfect; `E ⊗^L Lf^*A ∈ D^b_coh(Y)` for
 all `A ∈ D^b_coh(X)`; `E` is `f`-quasi-perfect. -/
-theorem theorem_1_3_unconditional : theorem_1_3Statement B S hS :=
-  Properness.theorem_1_3_of (h62 := proposition_6_2_unconditional B S hS)
+@[paper GL26 "thm:stacky_all_coincide"]
+theorem isRelativelyPerfect_tfae_unconditional : IsRelativelyPerfectTFAEStatement B S hS :=
+  Properness.isRelativelyPerfect_tfae_of_closedPointResidue (h62 := proposition_6_2_unconditional B
+      S hS)
     (h312c := Section6.proposition312SomeClosed B S hS) (hR := closedPointResidue B S hS)
     (h08IK := properness08IK B S hS) (h08IKl := tag08IK B S hS)
     (h08GK := properness08GK B S hS) (hps := properFiniteTypeSupport B S hS)

@@ -12,8 +12,6 @@ import FourierMukai.Tags.Attribute
 This file defines recollements of triangulated categories, following §2.1.4 and
 Setup 4.1 of Lank--Pauwels, *Gluing weak approximability along recollements*.
 
-Found by a member of the Ultramath run `smwun9hk2` (direction D1).
-
 The six functors are exact: their `CommShift` and `IsTriangulated` data are
 fields (Mathlib derives additivity from the latter).  The kernel condition is
 written with chosen isomorphisms, as in the paper.  The two connecting maps are
@@ -76,17 +74,17 @@ structure Recollement (DZ : Type uZ) (D : Type uD) (DU : Type uU)
   /-- The lower-star functor `j_* : D_U ⥤ D`. -/
   jUpper : DU ⥤ D
   /-- `i^*` commutes with integer shifts. -/
-  [iStar_commShift : iStar.CommShift ℤ]
+  [iStarCommShift : iStar.CommShift ℤ]
   /-- `i_*` commutes with integer shifts. -/
-  [iLower_commShift : iLower.CommShift ℤ]
+  [iLowerCommShift : iLower.CommShift ℤ]
   /-- `i^!` commutes with integer shifts. -/
-  [iShriek_commShift : iShriek.CommShift ℤ]
+  [iShriekCommShift : iShriek.CommShift ℤ]
   /-- `j_!` commutes with integer shifts. -/
-  [jShriek_commShift : jShriek.CommShift ℤ]
+  [jShriekCommShift : jShriek.CommShift ℤ]
   /-- `j^*` commutes with integer shifts. -/
-  [jStar_commShift : jStar.CommShift ℤ]
+  [jStarCommShift : jStar.CommShift ℤ]
   /-- `j_*` commutes with integer shifts. -/
-  [jUpper_commShift : jUpper.CommShift ℤ]
+  [jUpperCommShift : jUpper.CommShift ℤ]
   /-- `i^*` is exact. -/
   [iStar_exact : iStar.IsTriangulated]
   /-- `i_*` is exact. -/
@@ -123,11 +121,11 @@ structure Recollement (DZ : Type uZ) (D : Type uD) (DU : Type uU)
   kernel (X : D) :
     Nonempty (jStar.obj X ≅ 0) ↔ ∃ Y : DZ, Nonempty (X ≅ iLower.obj Y)
   /-- The composite `j^* i_*` is naturally isomorphic to zero. -/
-  jStar_iLower : iLower ⋙ jStar ≅ 0
+  iLowerCompJStarIso : iLower ⋙ jStar ≅ 0
   /-- The composite `i^! j_*` is naturally isomorphic to zero. -/
-  iShriek_jUpper : jUpper ⋙ iShriek ≅ 0
+  jUpperCompIShriekIso : jUpper ⋙ iShriek ≅ 0
   /-- The composite `i^* j_!` is naturally isomorphic to zero. -/
-  iStar_jShriek : jShriek ⋙ iStar ≅ 0
+  jShriekCompIStarIso : jShriek ⋙ iStar ≅ 0
   /-- The natural connecting map in the first gluing triangle. -/
   firstConnecting :
     iStar ⋙ iLower ⟶ jStar ⋙ jShriek ⋙ shiftFunctor D (1 : ℤ)
@@ -143,9 +141,9 @@ structure Recollement (DZ : Type uZ) (D : Type uD) (DU : Type uU)
     Triangle.mk (iLowerAdj.counit.app X) (jStarAdj.unit.app X)
       (secondConnecting.app X) ∈ distTriang D
 
-attribute [instance] Recollement.iStar_commShift Recollement.iLower_commShift
-  Recollement.iShriek_commShift Recollement.jShriek_commShift
-  Recollement.jStar_commShift Recollement.jUpper_commShift
+attribute [instance] Recollement.iStarCommShift Recollement.iLowerCommShift
+  Recollement.iShriekCommShift Recollement.jShriekCommShift
+  Recollement.jStarCommShift Recollement.jUpperCommShift
   Recollement.iStar_exact Recollement.iLower_exact Recollement.iShriek_exact
   Recollement.jShriek_exact Recollement.jStar_exact Recollement.jUpper_exact
   Recollement.iLower_full Recollement.iLower_faithful
@@ -236,15 +234,15 @@ def secondTriangleFunctor : D ⥤ Triangle D where
 
 /-- Objectwise vanishing of `j^* i_*`. -/
 lemma jStar_iLower_isZero (X : DZ) : IsZero (R.jStar.obj (R.iLower.obj X)) :=
-  (Functor.zero_obj X).of_iso (R.jStar_iLower.app X)
+  (Functor.zero_obj X).of_iso (R.iLowerCompJStarIso.app X)
 
 /-- Objectwise vanishing of `i^! j_*`. -/
 lemma iShriek_jUpper_isZero (X : DU) : IsZero (R.iShriek.obj (R.jUpper.obj X)) :=
-  (Functor.zero_obj X).of_iso (R.iShriek_jUpper.app X)
+  (Functor.zero_obj X).of_iso (R.jUpperCompIShriekIso.app X)
 
 /-- Objectwise vanishing of `i^* j_!`. -/
 lemma iStar_jShriek_isZero (X : DU) : IsZero (R.iStar.obj (R.jShriek.obj X)) :=
-  (Functor.zero_obj X).of_iso (R.iStar_jShriek.app X)
+  (Functor.zero_obj X).of_iso (R.jShriekCompIStarIso.app X)
 
 end Recollement
 end RelativeWeakApprox

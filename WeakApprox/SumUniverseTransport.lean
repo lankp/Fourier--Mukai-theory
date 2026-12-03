@@ -389,9 +389,9 @@ noncomputable def Recollement.transport (R : Recollement DZ D DU) : Recollement 
         exact IsZero.of_iso (IsZero.of_iso (isZero_zero _) e₀)
           (R.jStar.mapIso (eD.inverse.mapIso eY ≪≫ (eD.unitIso.app _).symm))
       exact ⟨(Functor.map_isZero eU.functor h0).isoZero⟩
-  jStar_iLower := transportIsoZero eZ eU eD R.iLower R.jStar R.jStar_iLower
-  iShriek_jUpper := transportIsoZero eU eZ eD R.jUpper R.iShriek R.iShriek_jUpper
-  iStar_jShriek := transportIsoZero eU eZ eD R.jShriek R.iStar R.iStar_jShriek
+  iLowerCompJStarIso := transportIsoZero eZ eU eD R.iLower R.jStar R.iLowerCompJStarIso
+  jUpperCompIShriekIso := transportIsoZero eU eZ eD R.jUpper R.iShriek R.jUpperCompIShriekIso
+  jShriekCompIStarIso := transportIsoZero eU eZ eD R.jShriek R.iStar R.jShriekCompIStarIso
   firstConnecting := transportConnecting eZ eU eD R.iStar R.iLower R.jStar R.jShriek
     R.firstConnecting
   secondConnecting := transportConnecting eU eZ eD R.jStar R.jUpper R.iShriek R.iLower

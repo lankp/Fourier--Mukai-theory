@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.BaseChangeAdjoints.Proposition93
 import Spaces.Dbcoh.Lemma614
 import Spaces.InternalHom.TensorHom
@@ -39,7 +42,7 @@ algebraic spaces, `t' = cubeMap f₁ f₂ t` and `K_T = L(t')^*K`.
   (`transformAdjOfIso`); `K^r ∈ D^b_coh` by Lemmas 5.15 and 5.3
   (`dbCoh_qcHom_upperTimes_structure`).
 * 9.5: `K` is `p₁`-quasi-perfect (Proposition 6.2) and Theorem 5.18 gives the adjunction
-  (`lemma_9_5`); `K^ℓ ∈ D^b_coh` as above.
+  (`transformLeftAdj`); `K^ℓ ∈ D^b_coh` as above.
 * 9.3 (2), 9.6: the isomorphism of kernels is Lemma 9.2 on the face `(t', q₂, p₂, t₂)` (resp.
   `(t', q₁, p₁, t₁)`) of the cube, `θ_□` being invertible by flat base change (Stacks 08IR); `K_T`
   is pseudo-coherent (Stacks 08H4) and relatively perfect over `Y₂ ×_{S'} T` (resp.
@@ -57,8 +60,9 @@ follow from `S'`, `T` Noetherian and `f_i` proper.
 
 ## Inputs
 
-Tagged AxiomMath inputs, and the premises `Lemma92Statement` (Lemma 9.2, proved in
-`SpacesVerified` as `lemma_9_2_unconditional`), `Properness.Proposition62Statement` (Proposition
+Tagged AxiomMath inputs, and the premises `RelativeDualBaseChangeStatement` (Lemma 9.2, proved in
+`SpacesVerified` as `isIso_relativeDualBaseChange_unconditional`),
+`Properness.Proposition62Statement` (Proposition
 6.2), `RelPerfect.Lemma44Statement` (Lemma 4.4), `Reflexive.Lemma515Statement` (Lemma 5.15) and
 `Reflexive.lemma_5_3_pseudoCoherentStatement` (Lemma 5.3 (3)), all proved in `SpacesVerified`.
 
@@ -268,7 +272,7 @@ variable (hassoc : Mates.PullTensorAssocInput B S hS)
   (hGEt : Perfectness.PerfectTensorGEInput B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
   (h0GFD : Supported.Tag0GFDInput B S hS)
-  (h92 : Lemma92Statement h08F4 h08FA h0E55)
+  (h92 : RelativeDualBaseChangeStatement h08F4 h08FA h0E55)
   (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
   (h44 : ∀ hZ : B.Contains (⊤_ Scheme.{u}), RelPerfect.Lemma44Statement B S hS hZ)
   (h515 : ∀ hZ : B.Contains (⊤_ Scheme.{u}),
@@ -338,7 +342,8 @@ theorem exists_adjunction_leftAdjointKernel : LeftAdjointStatement h08FA h0E55 :
       h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8 h09MB hbd h0GFH h0GFI h04NX h073B
       hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ h515 h53 (pullback.fst f₁ f₂) hY₁ hW
       (isProperHom_fst hf₂) hp adjZ K hKpc hKrp⟩
-  let adj₀ := lemma_9_5 (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4) (h08F5 := h08F5)
+  let adj₀ := transformLeftAdj (hassoc := hassoc) (hbraid := hbraid) (h08F4 := h08F4) (h08F5 :=
+      h08F5)
     (h08FA := h08FA) (h08IN := h08IN) (h0E55 := h0E55) (h0CR4 := h0CR4) (h0A8A := h0A8A)
     (h08FAb := h08FAb) (htr := htr) (hPq := hPq) (h09JB := h09JB) (hGEt := hGEt) (hpt := hpt)
     (hT := hT) (h06 := h06) (h08F3 := h08F3) (h09M8 := h09M8) (hsuppT := hsuppT) (h0AEC := h0AEC)
@@ -382,7 +387,7 @@ theorem rightAdjointKernel_baseChange :
       (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f₂ t).flip) ht
   -- `θ_□` is invertible: flat base change (Stacks 08IR)
   have hθ : IsIso ((Mates.lemma_2_13 hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)) :=
-    Mates.lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sq (htor f.hom g.hom hfl)
+    Mates.isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq (htor f.hom g.hom hfl)
   -- `K ∈ D^b_coh`: pseudo-coherent and relatively perfect (Proposition 6.2)
   have hK : DbCoh _ K.obj := (h62 hZ (pullback.snd f₁ f₂) hY₂ hW (isProperHom_snd hf₁) K.obj
     (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K.property hKpc)).2 hKrp
@@ -441,7 +446,7 @@ theorem leftAdjointKernel_baseChange :
       (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f₁ t).flip) ht
   -- `θ_□` is invertible: flat base change (Stacks 08IR)
   have hθ : IsIso ((Mates.lemma_2_13 hZ h08F4 h08FA).theta (Mates.commSq_of_isPullback sq)) :=
-    Mates.lemma_7_20_three_imp_one h08F4 h08FA h08IR hA sq (htor f.hom g.hom hfl)
+    Mates.isIso_theta_of_torIndep h08F4 h08FA h08IR hA sq (htor f.hom g.hom hfl)
   -- `K ∈ D^b_coh`: pseudo-coherent and relatively perfect (Proposition 6.2)
   have hK : DbCoh _ K.obj := (h62 hZ (pullback.fst f₁ f₂) hY₁ hW (isProperHom_fst hf₂) K.obj
     (dminusCoh_of_isPseudoCoherent h08IKp hZ hW K.property hKpc)).2 hKrp

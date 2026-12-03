@@ -14,8 +14,6 @@ import FourierMukai.Tags.Attribute
 /-!
 # Lemma 4.3(1) and (4): normalization and eventual Hom-vanishing
 
-Found by a member of the Ultramath run `smwunmkmj` (direction D5).
-
 The eventual Hom-vanishing observation is proved on the whole finite thick
 (triangulated) envelope of the generator. `IsGenerator` in `WeakApprox/Basic`
 is only a separation condition, so the standard theorem that the compact objects

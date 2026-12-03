@@ -61,6 +61,7 @@ import Spaces.DescentAscent.Proposition1011
 import Spaces.DescentAscent.Proposition1011Two
 import Spaces.DescentAscent.Theorem1013
 import Spaces.DescentAscent.Proposition1012
+import Spaces.DescentAscent.SetupCube
 import Spaces.Duality.Basic
 import Spaces.Duality.Inputs
 import Spaces.Duality.NonVacuity
@@ -121,6 +122,7 @@ import Spaces.Kernels.Basic
 import Spaces.Kernels.Convolution
 import Spaces.Kernels.Diagonal
 import Spaces.Kernels.Induced
+import Spaces.Kernels.InducedQc
 import Spaces.Kernels.NonVacuity
 import Spaces.LP26.Coherence
 import Spaces.LP26.Corollary12
@@ -140,6 +142,7 @@ import Spaces.Locus.NonVacuity
 import Spaces.Locus.OpenSubspace
 import Spaces.Locus.Proposition128
 import Spaces.Mates.BaseChange
+import Spaces.Mates.BaseChangeMorphisms
 import Spaces.Mates.BetaPasting
 import Spaces.Mates.BraidedPull
 import Spaces.Mates.ClopenSplit

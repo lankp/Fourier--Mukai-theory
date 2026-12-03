@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.DescentAscent.Generation
 import Spaces.BaseChangeAdjoints.Corollary94
 import Spaces.BaseChangeAdjoints.Transform
@@ -21,16 +24,20 @@ In particular these conditions can be tested on a single compact generator.
 
 ## What is proved
 
-* `Lemma109Statement`: the statement, with `Φ_K = transformOver f₁ f₂ K` on `D(𝒪_{Y₁})` and the
+* `FFOrEquivOnDqcDbCohPerfTFAEStatement`: the statement, with `Φ_K = transformOver f₁ f₂ K` on
+  `D(𝒪_{Y₁})` and the
   restrictions of `Statements/Notions.lean` (`FFOrEquivOn`).
-* `lemma_10_9_core`: the fully faithful case, the implication (2) ⇒ (1) for equivalences, and
+* `tfae_fFOrEquivOn_dqc_dbCoh_perf_core`: the fully faithful case, the implication (2) ⇒ (1) for
+  equivalences, and
   the equivalence case from Corollary 9.4, for `K ∈ D_qc` pseudo-coherent (boundedness of `K` is
   not used), from tagged AxiomMath inputs and `h312` (Proposition 3.12 (3) ⇒ (1), proved in
   `SpacesVerified`).
-* `lemma_10_9_fullyFaithful`: **the fully faithful case**, as stated.
-* `lemma_10_9_of_corollary_9_4`: **the statement**, both cases, from Corollary 9.4
-  (`BaseChangeAdjoints.Corollary94Statement`, open) for the equivalence case.
-* `lemma_10_9_generator`: **the "in particular" clause** (GL26's precise statement at the end of
+* `tfae_fFOrEquivOn_dqc_dbCoh_perf_fullyFaithful`: **the fully faithful case**, as stated.
+* `tfae_fFOrEquivOn_dqc_dbCoh_perf_of_rightAdjoint_dbCoh`: **the statement**, both cases, from
+  Corollary 9.4
+  (`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`, open) for the equivalence case.
+* `tfae_fFOrEquivOn_dqc_dbCoh_perf_generator`: **the "in particular" clause** (GL26's precise
+  statement at the end of
   the proof): with `η`, `ε` the unit and counit of `Φ_K ⊣ R` on `D_qc` (`transformAdj`), and
   compact generators `G_i` of `D_qc(Y_i)`, `Φ_K` is fully faithful iff `η_{G₁}` is invertible, and
   an equivalence iff `η_{G₁}` and `ε_{G₂}` are invertible.  Unconditional up to the inputs
@@ -63,7 +70,7 @@ fully faithful case (GL26 needs it for Proposition 9.3, `prop:right_adjoint_pull
 
 Tagged AxiomMath inputs (all of `Spaces/AxiomMathInputs.lean` conventions); `h312`
 (`Properness.Proposition312_3_1Statement`, proved in `SpacesVerified`); for the equivalence case
-`BaseChangeAdjoints.Corollary94Statement`.
+`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`.
 
 ## Non-vacuity
 
@@ -99,8 +106,9 @@ for "fully faithful" (`equiv = false`) and for "an equivalence" (`equiv = true`)
 1. `Φ_K` is so on `D_qc`;
 2. `Φ_K` restricts to such a functor on `D^b_coh`;
 3. `Φ_K` restricts to such a functor on `Perf`.
-The "in particular" clause is `lemma_10_9_generator`. -/
-def Lemma109Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+The "in particular" clause is `tfae_fFOrEquivOn_dqc_dbCoh_perf_generator`. -/
+def FFOrEquivOnDqcDbCohPerfTFAEStatement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {S' Y₁ Y₂ : AlgebraicSpaces B S hS}
     (f₁ : Y₁ ⟶ S') (f₂ : Y₂ ⟶ S'),
     IsNoetherianSpace hZ S' → IsNoetherianSpace hZ Y₁ → IsNoetherianSpace hZ Y₂ →
@@ -255,7 +263,8 @@ equivalence iff `η_{G₁}` and `ε_{G₂}` are invertible.
 GL26 assumes the hypotheses of Lemma 10.9 (`S'` Noetherian, `f_i` proper flat, `K ∈ D^b_coh`
 relatively perfect over both `Y_i`); only those stated are used (the projections are assumed
 quasi-compact quasi-separated morphisms of qcqs spaces, `isQcqsHom_fst`, `isQcqsHom_snd`). -/
-theorem lemma_10_9_generator [(Dqc Y₁).IsTriangulated] [(Dqc Y₂).IsTriangulated]
+theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_generator [(Dqc Y₁).IsTriangulated] [(Dqc
+    Y₂).IsTriangulated]
     [(Dqc (pullback f₁ f₂)).IsTriangulated] (hY₁ : IsNoetherianSpace hZ Y₁)
     (hY₂ : IsNoetherianSpace hZ Y₂) (hf₁ : IsProperHom f₁)
     (K : (Dqc (pullback f₁ f₂)).FullSubcategory)
@@ -300,7 +309,8 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h0
 the fully faithful case; (2) ⇒ (1) for equivalences, which needs no Corollary 9.4; and the
 equivalence case from Corollary 9.4.  `K` is only assumed in `D_qc` and pseudo-coherent (GL26:
 `K ∈ D^b_coh`; boundedness is not used). -/
-theorem lemma_10_9_core (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpace hZ Y₁)
+theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_core (hS' : IsNoetherianSpace hZ S') (hY₁ :
+    IsNoetherianSpace hZ Y₁)
     (hY₂ : IsNoetherianSpace hZ Y₂) (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hKq : Dqc _ K) (hKpc : IsPseudoCoherent _ K) (h1 : IsRelPerfOverFst f₁ f₂ K)
@@ -311,7 +321,7 @@ theorem lemma_10_9_core (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpa
         FullyFaithfulOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)] ∧
     (IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K) →
       IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K)) ∧
-    (Corollary94Statement B S hS →
+    (RightAdjointPreservesDbCohStatement B S hS →
       List.TFAE
         [IsEquivalenceOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
           IsEquivalenceOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
@@ -390,10 +400,12 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h0
   hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
 /-- **Lemma 10.9** (`lem:equivalences_induced`), **fully faithful case**: in the setting of
-`Lemma109Statement`, `Φ_K` is fully faithful on `D_qc` iff it restricts to a fully faithful functor
+`FFOrEquivOnDqcDbCohPerfTFAEStatement`, `Φ_K` is fully faithful on `D_qc` iff it restricts to a
+fully faithful functor
 on `D^b_coh` iff it restricts to a fully faithful functor on `Perf`.  From tagged AxiomMath inputs
 and `h312` (Proposition 3.12 (3) ⇒ (1), proved in `SpacesVerified`). -/
-theorem lemma_10_9_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoetherianSpace hZ Y₁)
+theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hY₁ :
+    IsNoetherianSpace hZ Y₁)
     (hY₂ : IsNoetherianSpace hZ Y₂) (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) (h1 : IsRelPerfOverFst f₁ f₂ K) (h2 : IsRelPerfOverSnd f₁ f₂ K) :
@@ -401,7 +413,8 @@ theorem lemma_10_9_fullyFaithful (hS' : IsNoetherianSpace hZ S') (hY₁ : IsNoet
       [FullyFaithfulOn (Dqc Y₁) (Dqc Y₂) (transformOver f₁ f₂ K),
         FullyFaithfulOn (DbCoh Y₁) (DbCoh Y₂) (transformOver f₁ f₂ K),
         FullyFaithfulOn (Perf Y₁) (Perf Y₂) (transformOver f₁ f₂ K)] :=
-  (lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4
+  (tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4
+      h08F5 h08H4
     h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE
     hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ (dbCoh_le_dqc K hK) hK.2 h1 h2).1
 
@@ -433,11 +446,13 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h0
   hpp in
 /-- **Lemma 10.9** (`lem:equivalences_induced`), as stated, **conditional on Corollary 9.4**
 (`h94`, used only for "an equivalence": the right adjoint of `Φ_K` maps `D^b_coh` into
-`D^b_coh`).  The fully faithful case is `lemma_10_9_fullyFaithful`. -/
-theorem lemma_10_9_of_corollary_9_4 (h94 : Corollary94Statement B S hS) :
-    Lemma109Statement B S hS :=
+`D^b_coh`).  The fully faithful case is `tfae_fFOrEquivOn_dqc_dbCoh_perf_fullyFaithful`. -/
+theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_of_rightAdjoint_dbCoh (h94 :
+    RightAdjointPreservesDbCohStatement B S hS) :
+    FFOrEquivOnDqcDbCohPerfTFAEStatement B S hS :=
   fun hZ _ _ _ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ K hK h1 h2 equiv => by
-    have h := lemma_10_9_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5
+    have h := tfae_fFOrEquivOn_dqc_dbCoh_perf_core h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4
+        h312 h08F4 h08F5
       h08H4 h08IK h08IKp hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN
       hO hLE hGE hGEt hLEt hpp hZ f₁ f₂ hS' hY₁ hY₂ hf₁ hfl₁ hf₂ hfl₂ (dbCoh_le_dqc K hK) hK.2 h1 h2
     cases equiv

@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Openness.CubeComposition
 import Spaces.Points.Residual
 import Spaces.Statements.Main
@@ -15,9 +18,11 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 
 ## What is proved
 
-* `corollary_12_4_of : Statements.corollary_12_4Statement B S hS`, the statement of
-  `Spaces/Statements/Main.lean`, from Lemma 12.2 (`Statements.lemma_12_2Statement`, a premise:
-  `Openness.lemma_12_2_of`).
+* `preimage_fmLocus_eq_and_preimage_FMLocus_eq_of_representativeIndependence :
+  Statements.FMLociBaseChangeStatement B S hS`, the statement of
+  `Spaces/Statements/Main.lean`, from Lemma 12.2
+  (`Statements.FibreRepresentativeIndependenceStatement`, a premise:
+  `Openness.fFOrEquivOn_fibreTransform_iff_of_point_eq_of_descent`).
 * `fmLocus_baseChangeKernel_subset`, `FMLocus_baseChangeKernel_subset`:
   `fm(L(t')^*K) ⊆ t⁻¹(fm(K))`, `FM(L(t')^*K) ⊆ t⁻¹(FM(K))` for every `K` and every `t`, with no
   hypothesis.
@@ -113,11 +118,13 @@ theorem FMLocus_baseChangeKernel_subset (K : D B S hS (pullback f₁ f₂)) :
 end Corollary
 
 /-- **Corollary 12.4** (`cor:deform`), as stated in `Spaces/Statements/Main.lean`, from Lemma 12.2
-(`h122 : Statements.lemma_12_2Statement`): in Setup 2.20, for `K ∈ D_qc(Y₁ ×_{S'} Y₂)`
+(`h122 : Statements.FibreRepresentativeIndependenceStatement`): in Setup 2.20, for
+`K ∈ D_qc(Y₁ ×_{S'} Y₂)`
 pseudo-coherent and relatively perfect over each `Y_i`, `|t|⁻¹(fm(K)) = fm(L(t')^*K)` and
 `|t|⁻¹(FM(K)) = FM(L(t')^*K)`. -/
-theorem corollary_12_4_of (h08F4 : Tag08F4Input B S hS) (h122 : lemma_12_2Statement B S hS) :
-    corollary_12_4Statement B S hS := by
+theorem preimage_fmLocus_eq_and_preimage_FMLocus_eq_of_representativeIndependence (h08F4 :
+    Tag08F4Input B S hS) (h122 : FibreRepresentativeIndependenceStatement B S hS) :
+    FMLociBaseChangeStatement B S hS := by
   intro hZ S' Y₁ Y₂ T f₁ f₂ t hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2
   have key : ∀ (equiv : Bool) (q : Pts T),
       (∃ x : Representative S', x.Represents (ptsMap t q) ∧

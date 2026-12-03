@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Elliptic.StructureCone
 import Spaces.Elliptic.IdealSheaf
 import Spaces.Elliptic.EllipticFibre
@@ -117,7 +120,8 @@ theorem conj_pull_single_map {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Cont
             (smallEtaleRingedToposHom B S hS g).toModulesHom).inv) := by
   let φ := smallEtaleRingedToposHom B S hS g
   let K := (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
-    (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O))
+    (SheafOfModules.unit
+      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O))
   have hK := Stacks.SheafOfModules.isKFlat_single_unit (smallEtaleRingedTopos B S hS Y).O
   have hfl := fun j : ℤ => isFlat_single_unit_X (Y := smallEtaleRingedTopos B S hS Y) j
   let η := (pull g).mapIso ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _) ≪≫

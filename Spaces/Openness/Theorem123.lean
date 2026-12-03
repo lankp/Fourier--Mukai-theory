@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Openness.ConeSupport
 import Spaces.DescentAscent.Proposition1011
 import Spaces.Locus.CompactGenerator
@@ -19,7 +22,7 @@ and `fm(K)` (Definition 12.1) are open in `|S'|`.
   `Φ_K ⊣ Φ_{K'}` over `S'` (`DescentAscent.descentAdj`, unit `η`, counit `ε`) and compact
   generators `G_i` of `D_qc(Y_i)`: `Φ_{L(t')^*K}` is fully faithful on `D_qc` iff `Lt₁^*(η_{G₁})`
   is invertible, and an equivalence iff moreover `Lt₂^*(ε_{G₂})` is invertible.
-* `theorem_12_3_of : Statements.theorem_12_3Statement`.
+* `isOpen_FMLocus_and_isOpen_fmLocus : Statements.FMLociIsOpenStatement`.
 
 ## Proof (GL26's), and the boundedness hypotheses it uses
 
@@ -96,7 +99,7 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Supported.Tag08F3Input B S hS)
   (h08H4 : PerfectLocality.PseudoCoherentPullbackInput B S hS)
   (h62 : Properness.Proposition62Statement (B := B) (S := S) (hS := hS))
   (h44 : ∀ hZ, RelPerfect.Lemma44Statement B S hS hZ)
-  (h92 : BaseChangeAdjoints.Lemma92Statement h4 hFA h0E55)
+  (h92 : BaseChangeAdjoints.RelativeDualBaseChangeStatement h4 hFA h0E55)
   (h312 : Properness.Proposition312_3_1Statement (B := B) (S := S) (hS := hS))
   (h32 : Conservative.Lemma32Statement B S hS)
   (hpt : Properness.PerfectTensorPseudoCoherentInput B S hS)
@@ -241,7 +244,7 @@ theorem fibre_iff_isIso_pull_unit (hS' : IsNoetherianSpace hZ S') (hT' : IsNoeth
         (heq.trans (and_congr hu hc))⟩
 
 variable (h29 : Points.lemma_2_9Statement B S hS)
-  (h94 : BaseChangeAdjoints.Corollary94Statement B S hS)
+  (h94 : BaseChangeAdjoints.RightAdjointPreservesDbCohStatement B S hS)
   (hqs : Supported.AffineQuasiSeparatedInput B S hS)
   (hempty : LP26.SupportEmptyInput B S hS) (hex : Conservative.FlatPullbackExactInput B S hS)
   (hsupp : Conservative.FlatPullbackSupportInput B S hS)
@@ -264,7 +267,7 @@ include h06 h08F3 h09M8 hsuppT h0AEC h0AED hPq h0E55 h0CR4 hassoc hbraid hT h0A8
 `C₂ = cone(ε_{G₂})` lie in `D^b_coh(Y_i)` (Proposition 6.8, Corollary 9.4), and
 `fm(K) = |S'| ∖ f₁(Supp C₁)`, `FM(K) = |S'| ∖ (f₁(Supp C₁) ∪ f₂(Supp C₂))`
 (`fibre_iff_isIso_pull_unit`, `loci_eq_compl_of_cones`). -/
-theorem theorem_12_3_of : theorem_12_3Statement (B := B) (S := S) (hS := hS) := by
+theorem isOpen_FMLocus_and_isOpen_fmLocus : FMLociIsOpenStatement (B := B) (S := S) (hS := hS) := by
   intro hZ S' Y₁ Y₂ f₁ f₂ hS' hf₁ hfl₁ hf₂ hfl₂ K hKq hKpc h1 h2
   have hY₁ := isNoetherianSpace_of_isProperHom hN hZ f₁ hS' hf₁
   have hY₂ := isNoetherianSpace_of_isProperHom hN hZ f₂ hS' hf₂

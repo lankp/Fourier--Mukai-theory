@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces
 import SpacesVerified.BaseChange
 import SpacesVerified.Discharge
@@ -20,9 +23,12 @@ Guisado Villalgordo–Lank (GL26):
   with shifts, and the pseudofunctoriality isomorphisms are `Δ`-isomorphisms
   (`lemma_2_13_delta_*_unconditional`);
 * **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`) on `D_qc`: the mate equation
-  (`lemma_10_2_qc_unconditional`), the counit and unit squares, and the form from flatness
-  (`lemma_10_2_qc_of_isFlat_unconditional`: `α^K` (Lemma 6.11), `β^K` (Lemma 10.1) are
-  isomorphisms and mates), with non-vacuity `lemma_10_2_qc_id_unconditional`.
+  (`mateEquiv_alphaQc_eq_betaQc_unconditional`), the counit and unit squares, and the form from
+  flatness
+  (`isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat_unconditional`: `α^K` (Lemma 6.11), `β^K` (Lemma
+  10.1) are
+  isomorphisms and mates), with non-vacuity
+  `isIso_alphaQc_betaQc_and_mateEquiv_eq_id_unconditional`.
 
 The statements are those of `Spaces/Mates/MonoidalPull.lean`, `Spaces/Mates/DeltaQc.lean` and
 `Spaces/BaseChange/Lemma102.lean`, with their inputs proved in `SpacesVerified`.
@@ -181,37 +187,44 @@ variable {C : FMCube (AlgebraicSpaces B S hS)} (hC : PushQcqs C) {K : D B S hS C
   (hK : Spaces.Dqc C.Y₁₂ K)
 
 /-- **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`), the mate equation on
-`D_qc`, unconditional: `β^K` is the right mate of `α^K` (`Spaces.BaseChange.lemma_10_2_qc` with
+`D_qc`, unconditional: `β^K` is the right mate of `α^K`
+(`Spaces.BaseChange.mateEquiv_alphaQc_eq_betaQc` with
 its inputs proved). -/
-theorem lemma_10_2_qc_unconditional :
+@[paper GL26 "lem:integral_transform_is_morphism_of_adjoints"
+  "cube hypotheses in place of Setup 2.20"]
+theorem mateEquiv_alphaQc_eq_betaQc_unconditional :
     mateEquiv (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₁ hC.qc_t₁ hC.qs_t₁)
         (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₂ hC.qc_t₂ hC.qs_t₂)
         (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK) =
       betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK :=
-  lemma_10_2_qc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
+  mateEquiv_alphaQc_eq_betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
 
-/-- **Lemma 10.2**, the counit square (condition (2) of Lemma 7.4, `lem:morph_adj`), unconditional. -/
-theorem lemma_10_2_counitSquare_qc_unconditional :
+/-- **Lemma 10.2**, the counit square (condition (2) of Lemma 7.4, `lem:morph_adj`), unconditional.
+-/
+theorem counitSquare_alphaQc_betaQc_unconditional :
     CounitSquare (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₁ hC.qc_t₁ hC.qs_t₁)
       (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₂ hC.qc_t₂ hC.qs_t₂)
       (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK)
       (betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK) :=
-  lemma_10_2_counitSquare_qc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
+  counitSquare_alphaQc_betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
 
 /-- **Lemma 10.2**, the unit square (condition (3) of Lemma 7.4, `lem:morph_adj`), unconditional. -/
-theorem lemma_10_2_unitSquare_qc_unconditional :
+theorem unitSquare_alphaQc_betaQc_unconditional :
     UnitSquare (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₁ hC.qc_t₁ hC.qs_t₁)
       (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₂ hC.qc_t₂ hC.qs_t₂)
       (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK)
       (betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK) :=
-  lemma_10_2_unitSquare_qc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
+  unitSquare_alphaQc_betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
 
 /-- **Lemma 10.2** (`lem:integral_transform_is_morphism_of_adjoints`) for algebraic spaces,
 unconditional: in a cube of algebraic spaces with `f'₁`, `f'₂` flat and `f'₁`, `g'₁`, `t₁`, `t₂`,
 `t'` quasi-compact and quasi-separated, for `K ∈ D_qc(Y₁ ×_S Y₂)`, `α^K` (Lemma 6.11) and `β^K`
 (Lemma 10.1) are isomorphisms of functors between the categories `D_qc` and are mates
-(`Spaces.BaseChange.lemma_10_2_qc_of_isFlat` with its inputs proved). -/
-theorem lemma_10_2_qc_of_isFlat_unconditional (hfl₁ : IsFlat B S hS C.f'₁.hom)
+(`Spaces.BaseChange.isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat` with its inputs proved). -/
+@[paper GL26 "lem:integral_transform_is_morphism_of_adjoints"
+  "cube hypotheses in place of Setup 2.20, with α^K and β^K invertible"]
+theorem isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat_unconditional (hfl₁ : IsFlat B S hS
+    C.f'₁.hom)
     (hfl₂ : IsFlat B S hS C.f'₂.hom) (hqc : IsQuasiCompact B S hS C.t'.hom)
     (hqs : IsQuasiSeparated B S hS C.t'.hom) :
     IsIso (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK) ∧
@@ -220,15 +233,18 @@ theorem lemma_10_2_qc_of_isFlat_unconditional (hfl₁ : IsFlat B S hS C.f'₁.ho
           (adjQc (tag08F4 B S hS) (tag08FA B S hS) C.t₂ hC.qc_t₂ hC.qs_t₂)
           (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK) =
         betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK :=
-  lemma_10_2_qc_of_isFlat (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC hK
+  isIso_alphaQc_betaQc_and_mateEquiv_eq_of_isFlat (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS)
+      hC hK
     (flatBaseChange B S hS) (compIsoAgree B S hS) (tag08IR B S hS) (torIndependentOfFlat B S hS)
     (torIndependentSymm B S hS) (tag08IN B S hS) hfl₁ hfl₂ hqc hqs
 
 end Lemma102
 
 /-- **Lemma 10.2 applies**, unconditional: the identity cube on a quasi-compact quasi-separated
-algebraic space at the zero kernel (`Spaces.BaseChange.lemma_10_2_qc_id`). -/
-theorem lemma_10_2_qc_id_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} (X : Sp B S hS hZ) :
+algebraic space at the zero kernel (`Spaces.BaseChange.isIso_alphaQc_betaQc_and_mateEquiv_eq_id`).
+-/
+theorem isIso_alphaQc_betaQc_and_mateEquiv_eq_id_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} (X
+    : Sp B S hS hZ) :
     IsIso (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (pushQcqs_constFMCube X)
         (Spaces.Dqc_of_isZero (isZero_zeroObj X.obj))) ∧
       IsIso (betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (pushQcqs_constFMCube X)
@@ -241,6 +257,6 @@ theorem lemma_10_2_qc_id_unconditional {hZ : B.Contains (⊤_ Scheme.{u})} (X : 
             (Spaces.Dqc_of_isZero (isZero_zeroObj X.obj))) =
         betaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) (pushQcqs_constFMCube X)
           (Spaces.Dqc_of_isZero (isZero_zeroObj X.obj)) :=
-  lemma_10_2_qc_id (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) X
+  isIso_alphaQc_betaQc_and_mateEquiv_eq_id (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) X
 
 end RelativeFM.SpacesVerified

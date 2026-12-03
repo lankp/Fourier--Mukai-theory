@@ -23,8 +23,6 @@ Around that:
   relate the quasicoherent model to quasicoherent *cohomology* on the all-sheaf
   model; it is the only unproved geometric input here, and it cites Stacks 36.3.5
   and 06Z0.  `affineDerivedCohomologyEquivalence` is the combined dictionary.
-
-Found by a member of the Ultramath run `smwuz1thx` (direction B1).
 -/
 
 @[expose] public section

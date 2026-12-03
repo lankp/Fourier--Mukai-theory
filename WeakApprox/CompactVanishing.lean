@@ -85,8 +85,6 @@ under `CompactsBounded`), so the two directions are genuinely different; this is
 why the shortcut `t.ge n X → t.le m Y → EventuallyHomZero X Y` is false (a heart
 object of infinite projective dimension is a counterexample: it is bounded and
 its self-`Ext` does not vanish).
-
-Found by a member of the Ultramath run `smwuug9t7` (direction D4).
 -/
 
 @[expose] public section

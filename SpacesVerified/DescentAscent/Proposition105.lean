@@ -1,12 +1,17 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SpacesVerified.Mates
 
 /-!
 # GL26 Proposition 10.5, unconditional
 
 Guisado Villalgordo–Lank (GL26), **Proposition 10.5**
-(`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`), `proposition_10_5_unconditional`:
-`Spaces.DescentAscent.proposition_10_5` with every tagged input proved.  The statement is that one,
+(`prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms`),
+`isIso_mateEquiv_symm_alphaQc_unconditional`:
+`Spaces.DescentAscent.isIso_mateEquiv_symm_alphaQc` with every tagged input proved.  The statement
+is that one,
 with the deviation from GL26 recorded there (it is stated for every pair of adjunctions and every
 `K, K' ∈ D_qc`; GL26's hypotheses on `t` and `K` are not used).  Non-vacuity:
 `setup_hypotheses_satisfiable_unconditional` (identities of the base space, `K = 0`).
@@ -39,8 +44,11 @@ unconditional.  Let `C` be a cube of algebraic spaces (Setup 2.20) with `f'₁`,
 `f'_i`, `g'_i`, `t_i`, `t'` quasi-compact and quasi-separated, and `K, K' ∈ D_qc(Y₁ ×_S Y₂)`.  For
 every pair of adjunctions `Φ_K ⊣ Φ_{K'}` and `Φ_{L(t')^*K} ⊣ Φ_{L(t')^*K'}` on `D_qc`, the left
 mate `λ^K : Φ_{L(t')^*K} L t₁^* ⟶ L t₂^* Φ_K` of `α^{K'}` (Lemma 6.11) is an isomorphism
-(`Spaces.DescentAscent.proposition_10_5` with every input proved). -/
-theorem proposition_10_5_unconditional (C : FMCube (AlgebraicSpaces B S hS)) (hC : PushQcqs C)
+(`Spaces.DescentAscent.isIso_mateEquiv_symm_alphaQc` with every input proved). -/
+@[paper GL26 "prop:pullbacks_is_a_morphism_of_adjoint_integral_transforms"
+  "any adjunctions, cube hypotheses in place of Setup 2.20"]
+theorem isIso_mateEquiv_symm_alphaQc_unconditional (C : FMCube (AlgebraicSpaces B S hS)) (hC :
+    PushQcqs C)
     (hC' : PushQcqs (swapCube C)) {K K' : D B S hS C.Y₁₂} (hK : Spaces.Dqc C.Y₁₂ K)
     (hK' : Spaces.Dqc C.Y₁₂ K') (hfl₁ : IsFlat B S hS C.f'₁.hom) (hfl₂ : IsFlat B S hS C.f'₂.hom)
     (hqc : IsQuasiCompact B S hS C.t'.hom) (hqs : IsQuasiSeparated B S hS C.t'.hom)
@@ -50,7 +58,7 @@ theorem proposition_10_5_unconditional (C : FMCube (AlgebraicSpaces B S hS)) (hC
       PhiTQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC' hK') :
     IsIso ((mateEquiv adj adj').symm
       (alphaQc (tag08F4 B S hS) (tag08F5 B S hS) (tag08FA B S hS) hC' hK')) :=
-  DescentAscent.proposition_10_5 (h4 := tag08F4 B S hS) (h5 := tag08F5 B S hS)
+  DescentAscent.isIso_mateEquiv_symm_alphaQc (h4 := tag08F4 B S hS) (h5 := tag08F5 B S hS)
     (hFA := tag08FA B S hS) (hF := flatBaseChange B S hS) (hA := compIsoAgree B S hS)
     (h08IR := tag08IR B S hS) (hTF := torIndependentOfFlat B S hS)
     (hTS := torIndependentSymm B S hS) (hIN := tag08IN B S hS) C hC hC' hK hK' hfl₁ hfl₂ hqc hqs

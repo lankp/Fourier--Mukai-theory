@@ -82,10 +82,10 @@ open RelativeFM
 #print axioms RelativeFM.BaseChangeMates.constPullPushData_isIso_theta
 -- GL26 Lemmas 6.11, 10.1, 10.2 in the cube of Setup 2.20 (`Scheme/FMCube.lean`):
 #print axioms RelativeFM.FMCube.lemma_6_11
-#print axioms RelativeFM.FMCube.lemma_10_1
-#print axioms RelativeFM.FMCube.lemma_10_2
-#print axioms RelativeFM.FMCube.lemma_10_2'
-#print axioms RelativeFM.FMCube.lemma_10_2_iso
+#print axioms RelativeFM.FMCube.nonempty_betaIso
+#print axioms RelativeFM.FMCube.mateEquiv_alpha_eq_beta
+#print axioms RelativeFM.FMCube.mateEquiv_symm_beta_eq_alpha
+#print axioms RelativeFM.FMCube.mateEquiv_alphaIso_hom_eq_betaIso_hom
 #print axioms RelativeFM.FMCube.constFMCube_flatBaseChangeLeft
 #print axioms RelativeFM.FMCube.constFMCube_flatBaseChangeRight
 #print axioms RelativeFM.FMCube.constFMCube_projectionFormula

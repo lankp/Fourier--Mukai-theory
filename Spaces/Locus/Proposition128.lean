@@ -1,4 +1,7 @@
-/- Copyright (c) 2026 Formalization of Lank--Pauwels. Released under Apache 2.0 license as described in the file LICENSE. -/
+/-
+Copyright (c) 2026 Formalization of Lank--Pauwels.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Spaces.Dbcoh.Theorem616
 import Spaces.Points.Residual
 import Spaces.QuasiPerfectRest.Preservation
@@ -25,7 +28,8 @@ the collection of `p ∈ |S|` such that `L(t'_p)^*K` is relatively perfect over 
   representative `t : Spec k ⟶ S` of `p` (as for `Statements.fmLocus`; GL26 takes the residue
   field representative `t_p`).
 * `isOpen_relPerfLocusFst`, `isOpen_relPerfLocusSnd`: Proposition 12.8, each locus is open
-  (with flatness of the other morphism).  `proposition_12_8`: both loci are open for `f₁`, `f₂`
+  (with flatness of the other morphism).  `isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd`: both
+  loci are open for `f₁`, `f₂`
   proper and flat (the form Theorem 12.9 uses).
 * `relPerfLocusFst_eq_forall`, `relPerfLocusSnd_eq_forall`: "some representative" may be read as
   "every representative", so the choice of `t_p` is immaterial.
@@ -64,7 +68,8 @@ Statements of GL26 results proved in `SpacesVerified` (hypotheses in `Spaces`):
 `lemma_5_4_unconditional`), `Dbcoh.Proposition312SomeClosedStatement` (Proposition 3.12),
 `Conservative.Lemma32Statement` (Lemma 3.2).  `Properness.Proposition62Statement` is GL26
 Proposition 6.2, through which Theorem 1.3, (1) ⇔ (3), is proved
-(`Properness.theorem_1_3_one_iff_three`).  AxiomMath inputs: those of
+(`Properness.isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent`).  AxiomMath inputs: those
+of
 `Spaces/Dbcoh/Reflecting.lean`, of `QuasiPerfectRest.isQuasiPerfect_of_compactGenerator`, of
 `BoxGeneration.exists_isCompactGeneratorQc` and `BoxGeneration.perf_boxObj` (Stacks 09JB),
 `LP26.OpenSubspaceQuasiCompactInput`, `Conservative.FlatPullbackExactInput`.
@@ -199,7 +204,8 @@ theorem mem_perfectFibreLocus_of_isRelativelyPerfect (hf : IsProperHom f)
   have hγ : IsProperHom γ := (isProper_isStableUnderBaseChange B S hS).of_isPullback sq hg
   have hW' := isNoetherianSpace_of_isProperHom hN hZ γ hA hγ
   have hqp : IsQuasiPerfect γ ((pull c').obj K) :=
-    (theorem_1_3_one_iff_three h62 h08IK hZ γ hA hW' hγ (h08F4 c' K hKq) (h08H4 c' K hKpc)).1 h
+    (isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent h62 h08IK hZ γ hA hW' hγ (h08F4 c' K
+        hKq) (h08H4 c' K hKpc)).1 h
   have hbc := hF sq hg.2.1.2 (isQuasiSeparated_of_isSeparated B S hS hg.1) hgfl _
     (h08F5 W K P hKq (hPq W P hP))
   have h₁ : Perf (pullback f x.hom) ((pull (pullback.fst f x.hom)).obj
@@ -296,7 +302,8 @@ theorem isRelativelyPerfect_of_forall_mem_perfectFibreLocus (hS' : IsNoetherianS
     QuasiPerfectRest.isQuasiPerfect_of_compactGenerator hZ h06 h08F5 h08FA h09M8 hPq hsuppT h08F3
       h0AED h0GFD γ hW'.1 hW'.2.1 hA.1 hA.2.1 hγ.2.1.2
       (isQuasiSeparated_of_isSeparated B S hS hγ.1) (h08F4 c' K hKq) ⟨_, hGq'⟩ hG' h₂
-  exact (theorem_1_3_one_iff_three h62 h08IK hZ γ hA hW' hγ (h08F4 c' K hKq)
+  exact (isRelativelyPerfect_iff_isQuasiPerfect_of_isPseudoCoherent h62 h08IK hZ γ hA hW' hγ (h08F4
+      c' K hKq)
     (h08H4 c' K hK.2)).2 hq
 
 include h312c h62 h67 h08IK h08GK hps hft hpct h08F4 h08FA h08F5 hPq hO hGEt hLEt hF hpp h08H4 hN
@@ -594,7 +601,8 @@ morphisms and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  Then the collections of `p �
 `L(t'_p)^*K` is relatively perfect over `Y₁^p`, resp. `Y₂^p`, are open.  The loci are
 `relPerfLocusFst`, `relPerfLocusSnd` (for some, equivalently every, representative `t` of `p`:
 `relPerfLocusFst_eq_forall`, `relPerfLocusSnd_eq_forall`). -/
-theorem proposition_12_8 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isOpen_relPerfLocusFst_and_isOpen_relPerfLocusSnd (hS' : IsNoetherianSpace hZ S') (hf₁ :
+    IsProperHom f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂)
     {K : D B S hS (pullback f₁ f₂)} (hK : DbCoh _ K) :
     IsOpen (relPerfLocusFst f₁ f₂ K) ∧ IsOpen (relPerfLocusSnd f₁ f₂ K) :=

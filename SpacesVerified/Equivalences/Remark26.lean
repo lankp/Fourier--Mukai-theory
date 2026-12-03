@@ -68,7 +68,7 @@ equivalence on `D_qc`, `D^-_coh`, `D^b_coh` or `Perf`, then `K` is relatively pe
 `Y_i`. -/
 theorem remark_2_7_unconditional : remark_2_7Statement (B := B) (S := S) (hS := hS) :=
   Equivalences.remark_2_7 (h26 := remark_2_6_unconditional B S hS)
-    (h14 := Section6.corollary_1_4_unconditional (B := B) (S := S) (hS := hS))
+    (h14 := Section6.isRelativelyPerfect_iff_transformOver_preserves_unconditional (B := B) (S := S) (hS := hS))
     (h06 := tag06UQ B S hS) (h08F4 := tag08F4 B S hS) (h08F5 := tag08F5 B S hS)
     (h08FA := tag08FA B S hS) (hPq := perfectQcoh B S hS) (hiso := coherentOfIso B S hS)
     (hN := properNoetherian B S hS) (h0E55 := tag0E55 B S hS) (h0CR4 := tag0CR4 B S hS)

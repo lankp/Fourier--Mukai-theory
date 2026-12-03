@@ -38,8 +38,6 @@ derived functors, additivity of exact derived functors via the localization, and
 `preservesFiniteLimits_tilde_of_isClosedUnderSubobjects`, so that subobject
 closure of quasicoherent sheaves (AF1) discharges the `tilde` exactness field
 through `affineDerivedGammaInputOfSubobjects`.
-
-Found by a member of the Ultramath run `smwv1bkrk` (direction AF2).
 -/
 
 @[expose] public section

@@ -27,8 +27,6 @@ exactly the complexes with bounded, degreewise finite-dimensional cohomology.
   `Scheme/Neeman32Inputs.lean`, with no input (moved there on
   `wave5/neeman-prune`, when the interface `CompactPerfectInput` it used to take
   was deleted).
-
-Found by a member of the Ultramath run `smwv1bkrk` (direction AF3).
 -/
 
 @[expose] public section

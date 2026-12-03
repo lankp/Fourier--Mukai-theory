@@ -44,8 +44,6 @@ Corollary 2.3 and Krause 2010 §4; no Stacks tag is claimed for the sequence, si
 faithfulness fields, the kernel condition, the three zero composites and both
 distinguished triangles, and identifies `Lj^*`, `Rj_*` and the supported
 inclusion definitionally.
-
-Found by a member of the Ultramath run `smwv1bkrk` (direction AF5).
 -/
 
 @[expose] public section
@@ -502,7 +500,7 @@ structure AffineRecollementInput (A : Type u) [CommRing A] (f : A) where
   existence is supplied by GL26, Lemma `lem:spacey_recollement`. -/
   iShriek : AffineD A ⥤ AffineD (Away A f)
   /-- Shift compatibility of `j^×`. -/
-  [iShriek_commShift : iShriek.CommShift ℤ]
+  [iShriekCommShift : iShriek.CommShift ℤ]
   /-- Exactness of `j^×`. -/
   [iShriek_exact : iShriek.IsTriangulated]
   /-- The second open adjunction `Rj_* ⊣ j^×`. -/
@@ -512,7 +510,7 @@ structure AffineRecollementInput (A : Type u) [CommRing A] (f : A) where
   (Gao--Psaroudakis 2018, Lemma 2.2(ii)). -/
   jStar : AffineD A ⥤ AffineDZ A f
   /-- Shift compatibility of `RΓ_Z`. -/
-  [jStar_commShift : jStar.CommShift ℤ]
+  [jStarCommShift : jStar.CommShift ℤ]
   /-- Exactness of `RΓ_Z`. -/
   [jStar_exact : jStar.IsTriangulated]
   /-- The adjunction `i_* ⊣ RΓ_Z`. -/
@@ -522,7 +520,7 @@ structure AffineRecollementInput (A : Type u) [CommRing A] (f : A) where
   Corollary 2.3 and Gao--Psaroudakis 2018, Lemma 2.2(ii). -/
   jUpper : AffineDZ A f ⥤ AffineD A
   /-- Shift compatibility of this supported adjoint. -/
-  [jUpper_commShift : jUpper.CommShift ℤ]
+  [jUpperCommShift : jUpper.CommShift ℤ]
   /-- Exactness of this supported adjoint. -/
   [jUpper_exact : jUpper.IsTriangulated]
   /-- The adjunction `RΓ_Z ⊣ i^*`. -/
@@ -538,7 +536,7 @@ structure AffineRecollementInput (A : Type u) [CommRing A] (f : A) where
       ∃ Y : AffineD (Away A f), Nonempty (X ≅ derivedRestrictionScalars A f |>.obj Y)
   /-- The mixed supported/open composite vanishes, from the same Verdier
   localization sequence (Krause 2010, §4; GL26, Lemma `lem:spacey_recollement`). -/
-  iShriek_jUpper : jUpper ⋙ iShriek ≅ 0
+  jUpperCompIShriekIso : jUpper ⋙ iShriek ≅ 0
   /-- First gluing connecting morphism of the localization triangle
   (LP Setup 4.1; GL26, Lemma `lem:spacey_recollement`). -/
   firstConnecting :
@@ -561,9 +559,9 @@ structure AffineRecollementInput (A : Type u) [CommRing A] (f : A) where
     Triangle.mk (iLowerAdj.counit.app X) (jStarAdj.unit.app X)
       (secondConnecting.app X) ∈ distTriang (AffineD A)
 
-attribute [instance] AffineRecollementInput.iShriek_commShift
-  AffineRecollementInput.iShriek_exact AffineRecollementInput.jStar_commShift
-  AffineRecollementInput.jStar_exact AffineRecollementInput.jUpper_commShift
+attribute [instance] AffineRecollementInput.iShriekCommShift
+  AffineRecollementInput.iShriek_exact AffineRecollementInput.jStarCommShift
+  AffineRecollementInput.jStar_exact AffineRecollementInput.jUpperCommShift
   AffineRecollementInput.jUpper_exact AffineRecollementInput.jStarAdj_isIso_counit
 
 namespace AffineRecollementInput
@@ -613,9 +611,9 @@ noncomputable def toRecollement : AffineRecollement A f where
   jUpper_full := I.jUpperFullyFaithful.full
   jUpper_faithful := I.jUpperFullyFaithful.faithful
   kernel := I.kernel
-  jStar_iLower := I.jStarRestrictionIsoZero
-  iShriek_jUpper := I.iShriek_jUpper
-  iStar_jShriek := derivedExtensionScalars_affineDZι_isoZero A f
+  iLowerCompJStarIso := I.jStarRestrictionIsoZero
+  jUpperCompIShriekIso := I.jUpperCompIShriekIso
+  jShriekCompIStarIso := derivedExtensionScalars_affineDZι_isoZero A f
   firstConnecting := I.firstConnecting
   first_distinguished := I.first_distinguished
   secondConnecting := I.secondConnecting

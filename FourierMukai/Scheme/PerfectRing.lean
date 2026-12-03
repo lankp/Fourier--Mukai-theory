@@ -31,8 +31,6 @@ finitely generated projectives, Stacks 066S/0656) was deleted in wave 6.
 `wave5/neeman-prune`: compact ⇒ `Perf` is proved in
 `Scheme/M4Unconditional.lean` and from Stacks 09SR in `Scheme/Neeman32Inputs.lean`,
 perfect ⇒ compact in `Scheme/PerfectCompactThick.lean`.)
-
-Found by a member of the Ultramath run `smwuz1thx` (direction B2).
 -/
 
 @[expose] public section

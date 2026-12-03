@@ -56,7 +56,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 set_option maxHeartbeats 400000 in
 -- `Φ_K = Rp₂_* ∘ (- ⊗ K) ∘ Lp₁^*` on `D_qc`, its shift structure and its right adjoint are large
 set_option synthInstance.maxHeartbeats 400000 in
--- the shift structure of `Φ_K` (as in `lemma_10_9_core`)
+-- the shift structure of `Φ_K` (as in `tfae_fFOrEquivOn_dqc_dbCoh_perf_core`)
 /-- **Remark 2.7** (`rem:rel_perfect_is_free`), from Remark 2.6 (`h26`) and Corollary 1.4
 (`h14`): for `f_i : Y_i ⟶ S'` proper morphisms of Noetherian algebraic spaces and
 `K ∈ D^-_coh(Y₁ ×_{S'} Y₂)`, if `Φ_K` induces an equivalence on `D_qc`, `D^-_coh`, `D^b_coh` or
@@ -64,7 +64,7 @@ set_option synthInstance.maxHeartbeats 400000 in
 adjoint on `D_qc`, so by Remark 2.6 it induces an equivalence on `D^b_coh` and on `Perf`, and
 Corollary 1.4 applies. -/
 theorem remark_2_7 (h26 : remark_2_6Statement (B := B) (S := S) (hS := hS))
-    (h14 : Corollary14Statement B S hS) (h06 : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
+    (h14 : RelativelyPerfectIffPreservesStatement B S hS) (h06 : Tag06UQInput B S hS) (h08F4 : Tag08F4Input B S hS)
     (h08F5 : Tag08F5Input B S hS) (h08FA : Tag08FAInput B S hS)
     (hPq : LP26.PerfectQcohInput B S hS) (hiso : LP26.CoherentOfIsoInput B S hS)
     (hN : ProperNoetherianInput B S hS) (h0E55 : Duality.Tag0E55Input B S hS)

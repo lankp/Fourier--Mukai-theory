@@ -23,8 +23,10 @@ The analogous statement holds for `Y₂` in place of `Y₁`.
 
 ## What is proved
 
-`theorem_1_5_fst`, `theorem_1_5_snd` (the two cases, each with flatness of the other morphism
-only) and `theorem_1_5` (both, as stated).  As in GL26, the theorem is Theorem 6.16
+`isRelPerfOverFst_baseChangeKernel_tfae`, `isRelPerfOverSnd_baseChangeKernel_tfae` (the two cases,
+each with flatness of the other morphism
+only) and `isRelPerfOver_baseChangeKernel_tfae` (both, as stated).  As in GL26, the theorem is
+Theorem 6.16
 (`thm:bounded_pseudocoherence_perfectness_faithfully_flat_affine`, `thm_6_16_fst`,
 `thm_6_16_snd`: its items (1), (5), (6)) combined with Corollary 6.18
 (`cor:noetherian_base_change_for_relative_perfectness`, `corollary_6_18_fst`,
@@ -101,7 +103,8 @@ relatively perfect over `Y₁ ×_{S'} T` for every morphism `t : T ⟶ S'` from 
 space; (3) every closed point of `|S'|` has a representative `t : Spec k ⟶ S'` with `L(t')^*K`
 relatively perfect over `Y₁ ×_{S'} Spec k`; (4) `L(t')^*K` is relatively perfect over
 `Y₁ ×_{S'} T` for some faithfully flat `t : T ⟶ S'` from a Noetherian algebraic space. -/
-theorem theorem_1_5_fst (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+theorem isRelPerfOverFst_baseChangeKernel_tfae (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
+    f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) :
     List.TFAE
@@ -131,8 +134,10 @@ include h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc 
   hqs h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt hLEt hF hpp h08H4 in
 /-- **Theorem 1.5, over `Y₂`** (`introthm:base_change`): let `S'` be a Noetherian algebraic
 space, `f₁ : Y₁ ⟶ S'` proper and flat, `f₂ : Y₂ ⟶ S'` proper, and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.
-The four conditions of `theorem_1_5_fst`, for `Y₂` in place of `Y₁`, are equivalent. -/
-theorem theorem_1_5_snd (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+The four conditions of `isRelPerfOverFst_baseChangeKernel_tfae`, for `Y₂` in place of `Y₁`, are
+equivalent. -/
+theorem isRelPerfOverSnd_baseChangeKernel_tfae (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom
+    f₁)
     (hfl₁ : IsFlatHom f₁) (hf₂ : IsProperHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) :
     List.TFAE
@@ -171,7 +176,8 @@ Noetherian algebraic spaces and `K ∈ D^b_coh(Y₁ ×_{S'} Y₂)`.  The followi
    `L(t')^*K` is relatively perfect over `Y_i ×_{S'} Spec k`;
 4. there is a faithfully flat morphism `t : T ⟶ S'` of Noetherian algebraic spaces such that
    `L(t')^*K` is relatively perfect over `Y_i ×_{S'} T`. -/
-theorem theorem_1_5 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (hfl₁ : IsFlatHom f₁)
+theorem isRelPerfOver_baseChangeKernel_tfae (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁)
+    (hfl₁ : IsFlatHom f₁)
     (hf₂ : IsProperHom f₂) (hfl₂ : IsFlatHom f₂) {K : D B S hS (pullback f₁ f₂)}
     (hK : DbCoh _ K) :
     List.TFAE
@@ -196,10 +202,12 @@ theorem theorem_1_5 (hS' : IsNoetherianSpace hZ S') (hf₁ : IsProperHom f₁) (
           IsSurjective B S hS t.hom ∧
           IsRelPerfOverSnd (pullback.snd f₁ t) (pullback.snd f₂ t)
             (baseChangeKernel f₁ f₂ t K)] :=
-  ⟨theorem_1_5_fst hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
+  ⟨isRelPerfOverFst_baseChangeKernel_tfae hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN
+      h073B h073B2 hsrc h44
       htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
       hLEt hF hpp h08H4 hS' hf₁ hf₂ hfl₂ hK,
-    theorem_1_5_snd hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN h073B h073B2 hsrc h44
+    isRelPerfOverSnd_baseChangeKernel_tfae hZ h08F4 h08F5 hex hsupp hempty h08FA h08FAb h08IR h08IN
+        h073B h073B2 hsrc h44
       htor hsymm hN hqs f₁ f₂ h312 h312c h62 h08IK h08GK hps hft hpct hPq hO hLE hGE hGEt
       hLEt hF hpp h08H4 hS' hf₁ hfl₁ hf₂ hK⟩
 
