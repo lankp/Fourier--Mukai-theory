@@ -20,15 +20,13 @@ same point, `Lx^*E ≅ 0` iff `Ly^*E ≅ 0`.  Hence the set of `p` with `Li^*E �
 representative `i` of `p` is the set of `p` with `Li^*E ≇ 0` for *every* representative
 (`derivedFibreSupport_eq`), the set GL26's statement refers to.
 
-**What is not proved** is the equality `Supp(E) = {p : Li^*E ≇ 0}` itself; its statement is
-`lemma_2_9Statement`.  GL26's proof uses Iyengar–Lipman–Neeman, Lemma A.1 (on a Noetherian scheme,
-a point lies in the support of a complex with coherent cohomology iff the derived fibre there is
-nonzero), transported to the small étale site of an étale chart (Stacks 071Q, 07TY).  AxiomMath
-has the derived Nakayama lemma only for pseudo-coherent (bounded above) complexes, over a local
-ring (`StacksDraft.Perfect.isZero_homology_of_fibreCohomologyVanishes_maximalIdeal`, Stacks 068U)
-or globally on a space (`isLE_of_isPseudoCoherent_of_forall_fieldValuedPoint_isLE`, 068V); GL26's
-`E` is not assumed bounded above, and the pointwise comparison on the small étale site of a space
-is not in AxiomMath.
+**The equality** `Supp(E) = {p : Li^*E ≇ 0}` itself is stated here (`lemma_2_9Statement`) and
+proved, by GL26's argument on an affine étale chart, in `SpacesVerified`
+(`lemma_2_9_unconditional`): GL26's proof uses Iyengar–Lipman–Neeman, Lemma A.1 (on a Noetherian
+ring, a prime lies in the support of a complex with finitely generated cohomology iff the derived
+fibre there is nonzero), which is formalized in `Spaces/Points/DerivedNakayama.lean`
+(`isZero_extendScalars_residueField_iff`); AxiomMath has the derived Nakayama lemma only for
+pseudo-coherent complexes (Stacks 068U, 068V), and GL26's `E` is not assumed bounded above.
 
 ## Proof of the independence (GL26's argument)
 
@@ -166,10 +164,10 @@ theorem derivedFibreSupport_eq {X : AlgebraicSpaces B S hS} (E : D B S hS X) (hE
 
 end Independence
 
-/-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), **statement
-only** (not proved here; module docstring): for a Noetherian algebraic space `X` and
-`E ∈ D_qc(X)` all of whose cohomology sheaves are coherent, `Supp(E)` is the set of points `p`
-with `Li^*E ≇ 0` for a representative `i` of `p`.  The independence of the representative is
+/-- **Lemma 2.9** (`lem:support_is_cohomological_for_finite_type_cohomology`), the statement (proved
+in `SpacesVerified`, `lemma_2_9_unconditional`; module docstring): for a Noetherian algebraic space
+`X` and `E ∈ D_qc(X)` all of whose cohomology sheaves are coherent, `Supp(E)` is the set of points
+`p` with `Li^*E ≇ 0` for a representative `i` of `p`. The independence of the representative is
 `lemma_2_9_independent` / `derivedFibreSupport_eq`. -/
 def lemma_2_9Statement (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS), IsNoetherianSpace hZ X →

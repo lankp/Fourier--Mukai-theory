@@ -40,7 +40,8 @@ Guisado Villalgordo–Lank, *Relative Fourier–Mukai theory for algebraic space
 * `rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`: the clause at `t = 1`,
   `RightAdjointKernelBoundedPseudoCoherentStatement`
 (`Corollary94.lean`), from
-* **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`, `Reflexive.Lemma515Statement`, open), and
+* **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`, `Reflexive.Lemma515Statement`, proved in
+  `SpacesVerified`, `lemma_5_15`), and
 * **Lemma 5.3, claim (3)** (`lem:quasi-perfect_bounded`,
   `Reflexive.lemma_5_3_pseudoCoherentStatement`),
   proved in `SpacesVerified` (`lemma_5_3_pseudoCoherent_unconditional`, whose binders these are)
@@ -191,7 +192,7 @@ include hassoc hbraid h08IN hT h06 h08F3 h0AEC h0AED h0CR4 h09JB hGEt hpt h08IK 
   hosqc hle h08GK hps hft h08F4 hqcs hN h08IKp h62 hcoi hcoz hO h08F5 h0A8A h08FAb htr hPq h09M8
   h09MB hbd h0GFH h0GFI h04NX h073B hcounit hres hsuppT hEDS h08GGu hdisj h0AFJ in
 /-- **Corollary 9.4** (`cor:relatively_perfect_y2_implies_right_adjoint_restrict_to_dbcoh`) from
-**Lemma 5.15** (`h515`, open) and Lemma 5.3, claim (3) (`h53`, proved in `SpacesVerified`):
+**Lemma 5.15** (`h515`) and Lemma 5.3, claim (3) (`h53`), both proved in `SpacesVerified`:
 `rightAdjointPreservesDbCoh_of_boundedPseudoCoherentKernel` with the "in particular" clause of
 Proposition 9.3 given by
 `rightAdjointKernelBoundedPseudoCoherentStatement_of_upperShriekCoherent`. -/

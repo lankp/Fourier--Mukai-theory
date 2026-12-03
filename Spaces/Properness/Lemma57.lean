@@ -52,7 +52,8 @@ step explicit.  The order `E ⊗^L P` of GL26's Definition 5.1 is kept.
   (`IsNoetherianSpace`, Stacks 03EA), `E` pseudo-coherent; `IsRelativelyPerfect` and
   `IsQuasiPerfect` include `E ∈ D_qc(Y)`.
 * It is **conditional on Proposition 3.12, (3) ⇒ (1)** (`Proposition312_3_1Statement`), exactly
-  the result GL26 invokes, which is not yet proved in `Spaces`.
+  the result GL26 invokes, proved in `SpacesVerified` (`proposition_3_12_3_1_unconditional`), which
+  gives Lemma 5.7 as printed (`gl26_lemma_5_7_unconditional`).
 
 ## Assumptions
 
@@ -147,8 +148,9 @@ end Pushforward
 /-- **Proposition 3.12, (3) ⇒ (1)** (`prop:perfectness3` ⇒ `prop:perfectness1`), the paper's
 statement: for a quasi-compact quasi-separated algebraic space `X` and a pseudo-coherent
 `E ∈ D^b_qc(X)` with `E ⊗^L Ri_*𝒪_{Spec k} ∈ D^b_qc(X)` for every representative
-`i : Spec k ⟶ X` of every point (`TensorPointBounded`), `E` is perfect.  **Not proved** in
-`Spaces` (`Spaces/Perfectness/Proposition.lean`); it is the hypothesis of Lemma 5.7 here.  Its
+`i : Spec k ⟶ X` of every point (`TensorPointBounded`), `E` is perfect.  Proved in
+`SpacesVerified` (its chart model is outside the `Spaces` closure); it is the hypothesis of Lemma
+5.7 here.  Its
 binders are those of `RelativeFM.SpacesVerified.proposition_3_12_3_1_unconditional`
 (`SpacesVerified/Perfectness.lean`, unconditional), which therefore discharges it verbatim:
 `@SpacesVerified.proposition_3_12_3_1_unconditional B S hS`. -/

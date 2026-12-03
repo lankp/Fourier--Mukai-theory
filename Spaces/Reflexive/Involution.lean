@@ -86,7 +86,7 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **Lemma 5.15** (`lem:upper_shriek_coherent_cohomology`), the statement: for a separated
 morphism of finite presentation `f : Y ⟶ X` of Noetherian algebraic spaces,
 `f^!(D^+_coh(X)) ⊆ D^+_coh(Y)`, for `f^! = Lj^* ∘ p^×` defined by any Nagata compactification
-`c : f = p ∘ j`.  In progress (wave 14, `wave14/gl26-lemma515`); a premise of `lemma_8_5`. -/
+`c : f = p ∘ j`.  Proved in `SpacesVerified` (`lemma_5_15`); a premise of `lemma_8_5`. -/
 def Lemma515Statement : Prop :=
   ∀ {Y X : AlgebraicSpaces B S hS} {f : Y ⟶ X} (hf : IsNoethSepFpHom hZ f)
     (c : Compactification f) (E : (Dqc X).FullSubcategory), DplusCoh X E.obj →

@@ -35,7 +35,9 @@ In particular these conditions can be tested on a single compact generator.
 * `tfae_fFOrEquivOn_dqc_dbCoh_perf_fullyFaithful`: **the fully faithful case**, as stated.
 * `tfae_fFOrEquivOn_dqc_dbCoh_perf_of_rightAdjoint_dbCoh`: **the statement**, both cases, from
   Corollary 9.4
-  (`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`, open) for the equivalence case.
+  (`BaseChangeAdjoints.RightAdjointPreservesDbCohStatement`, proved in `SpacesVerified`,
+  `rightAdjointPreservesDbCoh_unconditional`) for the equivalence case; the statement as printed
+  is `SpacesVerified.tfae_fFOrEquivOn_dqc_dbCoh_perf_unconditional`.
 * `tfae_fFOrEquivOn_dqc_dbCoh_perf_generator`: **the "in particular" clause** (GL26's precise
   statement at the end of
   the proof): with `η`, `ε` the unit and counit of `Φ_K ⊣ R` on `D_qc` (`transformAdj`), and
@@ -444,9 +446,10 @@ variable (h06 : Tag06UQInput B S hS) (h08F3 : Tag08F3Input B S hS)
 include h06 h08F3 h09M8 hsuppT h0AEC h0AED h0E55 h0CR4 h312 h08F4 h08F5 h08H4 h08IK h08IKp
   hPq h08HP h073B hqcs hiso hle hpt hN h08GK hps hft h08FA h08FAb h08IN hO hLE hGE hGEt hLEt
   hpp in
-/-- **Lemma 10.9** (`lem:equivalences_induced`), as stated, **conditional on Corollary 9.4**
-(`h94`, used only for "an equivalence": the right adjoint of `Φ_K` maps `D^b_coh` into
-`D^b_coh`).  The fully faithful case is `tfae_fFOrEquivOn_dqc_dbCoh_perf_fullyFaithful`. -/
+/-- **Lemma 10.9** (`lem:equivalences_induced`), as stated, from Corollary 9.4 (`h94`, used only for
+"an equivalence": the right adjoint of `Φ_K` maps `D^b_coh` into `D^b_coh`; proved in
+`SpacesVerified`, `rightAdjointPreservesDbCoh_unconditional`). The fully faithful case is
+`tfae_fFOrEquivOn_dqc_dbCoh_perf_fullyFaithful`. -/
 theorem tfae_fFOrEquivOn_dqc_dbCoh_perf_of_rightAdjoint_dbCoh (h94 :
     RightAdjointPreservesDbCohStatement B S hS) :
     FFOrEquivOnDqcDbCohPerfTFAEStatement B S hS :=

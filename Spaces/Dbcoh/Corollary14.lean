@@ -19,9 +19,8 @@ projections.  For `E ∈ D^-_coh(Y₁ ×_S Y₂)` the following are equivalent:
 * `RelativelyPerfectIffPreservesStatement`: the statement, as in GL26.
 * `isRelativelyPerfect_iff_transformOver_preserves_of_isRelativelyPerfect_tfae`: **Corollary 1.4
   from Theorem 1.3**
-  (`h13 : Statements.IsRelativelyPerfectTFAEStatement`, GL26 `thm:stacky_all_coincide`; reduced to
-  one open
-  step in `Spaces/Properness/Theorem13.lean`,
+  (`h13 : Statements.IsRelativelyPerfectTFAEStatement`, GL26 `thm:stacky_all_coincide`, proved in
+  `SpacesVerified`, `isRelativelyPerfect_tfae_unconditional`, from
   `Properness.isRelativelyPerfect_tfae_of_closedPointResidue`), by GL26's proof:
   "combine Propositions 5.6, 6.2 and 6.8".
 * `transformOver_preserves_dbCoh_perf_of_isRelativelyPerfect`: the implications (1) ⇒ (2), **without
@@ -40,8 +39,9 @@ projections.  For `E ∈ D^-_coh(Y₁ ×_S Y₂)` the following are equivalent:
 * `p₂`, (2) ⇒ (1): `E` is `p₂`-quasi-perfect (Proposition 5.6, (2) ⇒ (1), with Lemma 5.4), hence
   `p₂`-perfect by Proposition 6.2, "⇐" (`Properness.proposition_6_2_mpr`).
 
-So what remains open in Corollary 1.4 is only "`Φ_E(D^b_coh) ⊆ D^b_coh` ⇒ `p₁`-perfect"
-(Proposition 6.8, "⇐"), which uses Theorem 1.3, (2) ⇒ (1).
+The step "`Φ_E(D^b_coh) ⊆ D^b_coh` ⇒ `p₁`-perfect" (Proposition 6.8, "⇐") uses Theorem 1.3,
+(2) ⇒ (1), and Lemma 5.4, proved in `SpacesVerified`; Corollary 1.4 as printed is
+`SpacesVerified.isRelativelyPerfect_iff_transformOver_preserves_unconditional`.
 
 `E ∈ D^-_coh` enters as "`E ∈ D_qc` and pseudo-coherent" (Stacks 08IK on the Noetherian space
 `Y₁ ×_S Y₂`).  "`Φ_E(𝒫) ⊆ 𝒬`" is `∀ A, 𝒫 A → 𝒬 (Φ_E A)`, as in `Proposition68Statement`.
