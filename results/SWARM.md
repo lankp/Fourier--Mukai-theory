@@ -28,5 +28,6 @@ At most six sessions work at once, the verifier included (`CLAUDE.md`, "Usage").
 
 ## Next
 
-1. The pilot: public verification pages and tags of GL26 and LP26, and the first release.
-2. The textbook (`CLAUDE.md`, "What the project is"), in a new, self-contained repository.
+1. The refactor to Mathlib's standard (`CLAUDE.md`, "What the project is"): the plan is being
+   measured and is recorded here before the first wave.
+2. The first public release of the verification of GL26 and LP26.

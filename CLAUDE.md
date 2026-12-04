@@ -10,19 +10,18 @@ If they disagree, fix the one that is out of date and say so in the commit messa
 *Relative Fourier–Mukai theory for algebraic spaces* (arXiv:2609.01298; the target is the
 manuscript in `manuscripts/GL26/`).
 
-**Long-term nature of the repository**: an open-source textbook on
-Fourier–Mukai theory and its applications, in the manner of the Stacks Project and Kerodon, at
-`fouriermukai.github.io`.  Its parts:
-* chapters (to be decided) whose results are text and LaTeX, each linked to its Lean code;
-* a public Lean package (dependencies: Mathlib and AxiomMath's Stacks Project only) that others
-  can use to formalize and verify their own work;
-* verification pages for preprints (GL26, LP26, ...), and a record of what of the literature is
-  formalized (past, present and future);
-* feedback by a blueprint (as AxiomMath's), pull requests, or an e-mail link, not by comments on
-  the site.
-So every result of a source carries a tag (principle 7), and the site, `COVERAGE.md` and
-`TODO.md` are generated from the tags.  Whether parts go to Mathlib is open.  The design of the
-textbook is in progress; until it is recorded here, work continues on GL26 as below.
+**Nature of the repository**: a public repository that formally verifies the maintainer's
+work (GL26, LP26, and later preprints).  It is not a textbook.  Every result of a source carries
+a tag (principle 7), and `COVERAGE.md` and `TODO.md` are generated from the tags.
+
+**Standard**: Mathlib's quality throughout: Mathlib's style guide
+(https://mathlib.org/contribute/style.html), naming conventions and documentation requirements.
+The code does not meet this standard yet; the refactor that brings it there is planned in
+`results/SWARM.md`.  Its decisions: the older layer `FourierMukai/Scheme/` is deleted; no theorem
+is taken as a hypothesis (no `…Input` or `…Statement` premises, no `_unconditional` copies); the
+AxiomMath code the formalizations need is adapted into this repository with attribution
+(`NOTICE`, and a line in the module docstring of each adapted file), so that Mathlib becomes the
+only dependency.
 
 **Dependencies: only Mathlib and AxiomMath's Stacks Project** (`results/STACKS_POLICY.md`).
 Everything else GL26 needs is proved here.  Results formalized along the way (LP26; parts of
@@ -35,9 +34,8 @@ lists what is left.  Start there.  The abstract interfaces and affine models of 
 `FourierMukai/Scheme/` are not the target: a result proved only there is recorded as such.
 
 **State**: GL26 and LP26 are fully formalized: every numbered result has a declaration with the
-statement as printed, proved along the manuscript's route and tagged, and the code follows
-Mathlib's conventions.  The next work (the pilot: public verification and tags of GL26 and
-LP26) is in `results/SWARM.md`.
+statement as printed, proved along the manuscript's route and tagged.  The next work, the
+refactor to Mathlib's standard, is in `results/SWARM.md`.
 
 ## Working principles
 
@@ -61,9 +59,8 @@ LP26) is in `results/SWARM.md`.
    definitions or inputs (reuse, do not redefine), no dead code, no scratch files, docstrings
    that state the result.  Refactor duplication when found.
 
-6. **Write for publication.**  The repository will become open source, with a site modelled
-   on the Stacks Project (https://stacks.math.columbia.edu/) and AxiomMath's
-   (https://stacks.axiommath.ai/).  So: every result keeps a stable identifier (paper number
+6. **Write for publication.**  The repository becomes public.  So: every result keeps a
+   stable identifier (paper number
    and TeX label in its docstring, checked against the manuscript), docstrings read as
    mathematics for a human reader, names are descriptive, and `COVERAGE.md` stays an exact map
    from results to declarations.
