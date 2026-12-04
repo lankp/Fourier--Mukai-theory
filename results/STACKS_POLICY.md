@@ -1,12 +1,12 @@
 # Policy: what this repository takes from AxiomMath/Stacks
 
-**Rule.**  The dependencies are Mathlib and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks),
-the Axiom Math formalization of the Stacks Project, and nothing else (`CLAUDE.md`, hard rule 2).
-AxiomMath's definitions and theorems may be used freely: a Stacks result that AxiomMath has
-formalized counts as available and is not re-proved here to avoid depending on it, and a
-declaration here that duplicates an AxiomMath result is replaced by it (`CLAUDE.md`,
-principle 7).  Mathlib comes first: what Mathlib has is taken from Mathlib (hard rule 5).
-Every use of an AxiomMath theorem is marked, as below.
+**Rule.**  The only dependency is Mathlib (`CLAUDE.md`, "What the project is").  The AxiomMath
+code the library uses is adapted into `FourierMukai/Stacks/` with attribution (`docs/STYLE.md`,
+"Adapted code"), Mathlib first; no theorem is taken as a hypothesis (`CLAUDE.md`, hard rule 2).
+This file describes how the current code uses AxiomMath/Stacks, the Axiom Math formalization of
+the Stacks Project, until the refactor replaces it: wave A removes the tagged inputs below and
+merges `Spaces` with `SpacesVerified`; wave C adapts the AxiomMath code used and removes the
+dependency.
 
 ## AxiomMath as a Lake dependency
 

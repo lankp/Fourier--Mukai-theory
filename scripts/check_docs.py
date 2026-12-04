@@ -6,14 +6,14 @@
 Reports, for every tracked `.md` file:
 * links `[...](path)` to a file that does not exist;
 * backticked repository paths (`Spaces/Foo.lean`, `results/BAR.md`, `scripts/x.py`, ...) that
-  do not exist, except in task briefs, which name files still to be created;
+  do not exist;
 * generated files that are out of date (`results/TODO.md`, `results/PROGRESS.md`).
 Exit 1 if anything is reported.
 """
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOP = ('FourierMukai', 'WeakApprox', 'Spaces', 'SpacesVerified', 'results', 'scripts', 'ci')
+TOP = ('FourierMukai', 'WeakApprox', 'Spaces', 'SpacesVerified', 'docs', 'results', 'scripts', 'ci')
 PATH = re.compile(r'`((?:' + '|'.join(TOP) + r')/[A-Za-z0-9_./-]+\.(?:lean|md|py|sh|txt|yml|toml))`')
 LINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
 
@@ -42,8 +42,6 @@ def main():
                 if re.match(r'[a-z]+:', target): continue
                 if not os.path.exists(os.path.normpath(os.path.join(ROOT, base, target))):
                     problems.append(f'{md}:{n}: broken link {target}')
-            # task briefs name the files a worker is to create: skip their path check
-            if re.match(r'results/swarm/wave\d+/', md): continue
             for target in PATH.findall(line):
                 if '*' in target or '<' in target: continue
                 if '`' + target + '` (deleted)' in line: continue

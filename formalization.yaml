@@ -6,12 +6,14 @@ project:
   name: "FourierMukai"
   authors: [Pat Lank, Elías Guisado Villalgordo, Bregje Pauwels]
   description: >-
-    A Lean 4 formalization of two papers on derived categories of algebraic spaces:
-    *Gluing weak approximability along recollements* (Lank–Pauwels) and *Relative
-    Fourier–Mukai theory for algebraic spaces* (Guisado Villalgordo–Lank,
-    arXiv:2609.01298), in full generality, LP26 first.  The only external input is
-    AxiomMath/Stacks, a pinned Lake dependency; everything else comes from Mathlib or
-    is proved here.
+    An open-source repository of Lean 4 formalizations in Fourier–Mukai theory and
+    related subjects (derived categories of algebraic spaces, relative integral
+    transforms, base change and duality, triangulated categories).  It formalizes in
+    full *Relative Fourier–Mukai theory for algebraic spaces* (Guisado Villalgordo–Lank,
+    arXiv:2609.01298) and *Gluing weak approximability along recollements*
+    (Lank–Pauwels, arXiv:2610.22161), with what their proofs need from other works
+    (docs/LITERATURE.md).  The dependency is Mathlib; the AxiomMath/Stacks foundations
+    the library uses are being adapted into the repository with attribution.
   responsible_maintainers: [Pat Lank]
   license: "Apache-2.0"
 
@@ -22,24 +24,23 @@ sources:
     type: "article"
     relationship: "formalizes"
     note: >-
-      Target: the current manuscript (manuscripts/GL26/), newer than the arXiv
-      posting.  Proved so far: the categorical results of
-      §2.1, §7 and Appendices B, C (in categorical form), Lemmas 2.25, 2.26 and 5.4
-      in abstract six-functor form, Lemmas 6.11, 10.1, 10.2 over a six-functor cube,
-      Lemma A.4 in the affine case.  The headline results (Theorems 1.2, 1.3, 1.6,
-      1.7, 12.3, Corollary 6.18, Lemma 12.2) are being restated over algebraic
-      spaces, on the `Spaces` layer (GL26 §2.2, nothing assumed).  Per-result
-      status: results/COVERAGE.md.
+      Every numbered result, over algebraic spaces; the reference is the manuscript in
+      manuscripts/GL26/.  Per-result map: results/COVERAGE.md.
   - title: "Gluing weak approximability along recollements"
     authors: [Pat Lank, Bregje Pauwels]
-    id: "preprint, November 2026"
+    id: "arXiv:2610.22161"
     type: "article"
     relationship: "formalizes"
     note: >-
-      §2–§4, and Theorem 1.1 with the paper's hypotheses and nothing assumed
-      (`Spaces.Stacks.theorem_1_1`).  Corollary 1.2: the affine base case
-      (Neeman's weak approximability of D_{V(I)}(A-Mod), I finitely generated) is
-      proved with no input; the case of qcqs algebraic spaces is in progress.
+      Every numbered result, over algebraic spaces; the reference is the manuscript in
+      manuscripts/LP26/.  Per-result map: results/COVERAGE.md.
+  - title: "The Stacks Project"
+    authors: [The Stacks project authors]
+    id: "https://stacks.math.columbia.edu"
+    type: "book"
+    relationship: "uses"
+    note: >-
+      Foundational statements, through AxiomMath/Stacks; every result carries its tag.
 
 classification:
   arxiv: [math.AG, math.CT]
@@ -47,25 +48,23 @@ classification:
 
 status:
   scope: >-
-    The categorical layer of both papers, the affine layer, and LP26 Theorem 1.1
-    with the paper's hypotheses.  Neeman, Acta Math. 233 (2024), Theorem 3.2 is
-    not assumed: what the project needs from it is proved here.  The only external
-    input is AxiomMath/Stacks.
+    GL26 and LP26 in full, and the parts of other works listed in docs/LITERATURE.md.
+    The code is being refactored to Mathlib's standard (docs/STYLE.md).
   sorry_count: 0
   sorry_in_definitions: 0
   sorry_location: >-
-    None.  The nine interface targets that used to be `sorry` were removed on 26
-    November 2026; the open results are listed in results/COVERAGE.md.
+    None; the open items are listed in results/TODO.md.
   axioms: [propext, Classical.choice, Quot.sound]
   build: >-
     `lake exe cache get && lake build` (Lean and Mathlib v4.35.0); the
     algebraic-space layer: `lake build Spaces`; full verification against the
-    AxiomMath theorems: `lake build SpacesVerified` (about 14 GB of memory).
+    AxiomMath theorems: `lake build SpacesVerified` (16 GB of memory and 16 GB of swap).
 
 assumptions:
   - name: "AxiomMath/Stacks"
     used_for: >-
-      the only external mathematical input: definitions of algebraic spaces, D(O_X)
+      a build dependency until its code used here is adapted into the repository:
+      definitions of algebraic spaces, D(O_X)
       on the small étale site, D_qc, Perf, Lf^*, Rf_*, the derived tensor, and the
       Stacks Project theorems the papers cite, each marked with its tag.
     in_tree: >-
