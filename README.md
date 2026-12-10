@@ -1,5 +1,7 @@
 # Fourier–Mukai theory in Lean 4
 
+UPDATE: This has moved to the [Formalization Project](https://github.com/lankp/Formalization-Project). 
+
 An open-source repository of Lean 4 formalizations in Fourier–Mukai theory and related subjects:
 derived categories of algebraic spaces, relative Fourier–Mukai transforms, base change and
 duality, and the triangulated-category theory they rest on.  It formally verifies research
